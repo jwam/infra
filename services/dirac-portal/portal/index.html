@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dirac Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Dirac</p>
+        <h1>Portail</h1>
+        <p class="lead">Cours, documents et notebooks depuis un point d'entree unique.</p>
+      </section>
+
+      <section class="search-panel" aria-label="Recherche de fichiers">
+        <div>
+          <p class="eyebrow">Recherche</p>
+          <h2>Trouver un fichier</h2>
+        </div>
+        <form id="search-form" class="search-form">
+          <input
+            id="search-input"
+            name="q"
+            type="search"
+            placeholder="fourier, hamiltonien, notebook, pendule..."
+            autocomplete="off"
+          >
+          <select id="scope-select" name="scope" aria-label="Emplacement">
+            <option value="all">Tout</option>
+            <option value="documents">Documents</option>
+            <option value="codex">Codex</option>
+          </select>
+        </form>
+        <div id="search-meta" class="search-meta">Tape une recherche pour explorer les fichiers.</div>
+        <div id="results" class="results"></div>
+      </section>
+
+      <section class="grid" aria-label="Services">
+        <a class="card" id="filebrowser-link" href="#">
+          <span class="kicker">Fichiers</span>
+          <strong>File Browser</strong>
+          <span>Importer, deplacer, telecharger et organiser les fichiers.</span>
+        </a>
+
+        <a class="card" id="jupyter-link" href="#">
+          <span class="kicker">Notebooks</span>
+          <strong>JupyterLab</strong>
+          <span>Ouvrir et executer les notebooks de /data/codex.</span>
+        </a>
+      </section>
+
+      <section class="fact-panel" aria-label="Fait historique">
+        <p class="eyebrow">Nobel de physique</p>
+        <h2 id="fact-title">Un fait a retenir</h2>
+        <p id="fact-body"></p>
+        <div class="fact-actions">
+          <a id="fact-link" class="pill-link" href="#" target="_blank" rel="noopener">En savoir plus</a>
+          <button id="fact-notebook" class="pill-button" type="button">Generer un notebook</button>
+        </div>
+        <div id="fact-status" class="fact-status"></div>
+      </section>
+    </main>
+  </body>
+</html>

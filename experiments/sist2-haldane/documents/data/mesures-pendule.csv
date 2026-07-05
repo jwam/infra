@@ -1,0 +1,10 @@
+temps_s,angle_rad,commentaire
+0.00,0.120,depart
+0.10,0.117,oscillation
+0.20,0.108,oscillation
+0.30,0.094,oscillation
+0.40,0.075,oscillation
+0.50,0.052,oscillation
+0.60,0.026,passage proche equilibre
+0.70,-0.002,equilibre
+0.80,-0.031,oscillation retour

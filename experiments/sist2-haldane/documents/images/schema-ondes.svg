@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240">
+  <rect width="720" height="240" fill="#f5f1e8"/>
+  <path d="M20 120 C80 30 140 210 200 120 S320 30 380 120 S500 210 560 120 S680 30 700 120" fill="none" stroke="#1f6f78" stroke-width="6"/>
+  <text x="32" y="42" font-family="Georgia, serif" font-size="28" fill="#202020">Onde sinusoidale - test SIST2</text>
+  <text x="32" y="214" font-family="Georgia, serif" font-size="18" fill="#202020">Mots cles: fourier, onde, frequence, physique</text>
+</svg>

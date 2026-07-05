@@ -1,0 +1,44 @@
+{"sist2-admin": "Starting sist2 command with args ['/root/sist2', 'scan', '/host/documents', '--threads=1', '--thumbnail-quality=50', '--thumbnail-count=1', '--thumbnail-size=552', '--content-size=32768', '--output=/sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2', '--depth=-1', '--archive=recurse', '--mem-buffer=2000', '--incremental', '--name=test-documents', '--treemap-threshold=0.0005', '--json-logs', '--very-verbose']"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "WARNING", "filepath": "main.c", "message": "Could not open original index for incremental scan: /sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2. Will not perform incremental scan."}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg tn_quality=0.000000"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg tn_size=552"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg tn_count=1"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg content_size=32768"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg threads=1"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg incremental=0"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg output=/sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg rewrite_url="}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg name=test-documents"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg depth=2147483647"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg path=/host/documents/"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg archive=recurse"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg archive_passphrase=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg tesseract_lang=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg tesseract_path=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg exclude=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg fast=0"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg fast_epub=0"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg treemap_threshold=0.000500"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg max_memory_buffer_mib=2000"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "cli.c", "message": "arg list_path=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Initializing database /sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2 (0)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2 (0x55e04feb51b8)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "INFO", "filepath": "main.c", "message": "sist2 v3.5.0"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Initializing database /dev/shm/sist2-ipc-17.sqlite"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "INFO", "filepath": "tpool.c", "message": "Starting thread pool with 1 threads"}
+{"thread": "T1", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2 (0)"}
+{"thread": "T1", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /dev/shm/sist2-ipc-17.sqlite (1)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /dev/shm/sist2-ipc-17.sqlite (2)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "tpool.c", "message": "Waiting for worker threads to finish"}
+{"thread": "T1", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2 (0x55e04feec678)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "INFO", "filepath": "tpool.c", "message": "Worker threads finished"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "INFO", "filepath": "tpool.c", "message": "Destroying thread pool"}
+{"thread": "T1", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /dev/shm/sist2-ipc-17.sqlite (0x55e04fef1c68)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /dev/shm/sist2-ipc-17.sqlite (0x55e04feeaa88)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "tpool.c", "message": "Child process terminated with status code 0"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2 (0)"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "INFO", "filepath": "database.c", "message": "Generating stats"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "INFO", "filepath": "database.c", "message": "Done!"}
+{"thread": "T0", "datetime": "2026-07-04 22:04:53", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /sist2-admin/scan-test-documents-2026-07-04 22:04:53.557448.sist2 (0x55e04ff10168)"}
+{"sist2-admin": "Save last_index_date=2026-07-04 22:04:53.916581"}

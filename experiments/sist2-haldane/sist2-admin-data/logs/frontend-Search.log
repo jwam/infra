@@ -1,0 +1,9 @@
+{"stderr": "Required positional argument: PATH.\n"}
+{"stderr": "Required positional argument: PATH.\n"}
+{"stderr": "T0 [2026-07-04 22:19:04] [INFO main.c] Loaded index: [test-documents]\n"}
+{"stderr": "T0 [2026-07-04 22:19:04] [INFO serve.c] Starting web server @ http://0.0.0.0:4090\n"}
+{"stderr": "T0 [2026-07-04 22:24:35] [WARNING serve.c] sist2 was not linked with latest mongoose version, serving file from disk might not work as expected. \n"}
+{"stderr": "T0 [2026-07-04 22:24:44] [WARNING serve.c] sist2 was not linked with latest mongoose version, serving file from disk might not work as expected. \n"}
+{"stderr": "T0 [2026-07-04 22:24:57] [WARNING serve.c] sist2 was not linked with latest mongoose version, serving file from disk might not work as expected. \n"}
+{"stderr": "T0 [2026-07-04 22:25:10] [WARNING serve.c] sist2 was not linked with latest mongoose version, serving file from disk might not work as expected. \n"}
+{"stderr": "T0 [2026-07-04 22:44:29] [WARNING serve.c] sist2 was not linked with latest mongoose version, serving file from disk might not work as expected. \n"}

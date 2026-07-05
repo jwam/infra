@@ -1,0 +1,36 @@
+{"sist2-admin": "Starting sist2 command with args ['/root/sist2', 'index', '/sist2-admin/scan-test-documents-2026-07-04 22:05:37.620365.sist2', '--threads=1', '--es-url=http://elasticsearch:9200', '--es-index=sist2', '--batch-size=70', '--incremental-index', '--json-logs', '--very-verbose']"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg es_url=http://elasticsearch:9200"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg es_index=sist2"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg es_insecure_ssl=0"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg index_path=/sist2-admin/scan-test-documents-2026-07-04 22:05:37.620365.sist2"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg script_path=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg async_script=0"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg print=0"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg es_mappings_path=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg es_mappings=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg es_settings_path=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg es_settings=(null)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg batch_size=70"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "cli.c", "message": "arg force_reset=0"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "INFO", "filepath": "elastic.c", "message": "Elasticsearch version is 7.17.9 (supported=1, legacy=0)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /sist2-admin/scan-test-documents-2026-07-04 22:05:37.620365.sist2 (0)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /sist2-admin/scan-test-documents-2026-07-04 22:05:37.620365.sist2 (0x56456b18a5d8)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "main.c", "message": "Index version 3.5.0"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Initializing database /dev/shm/sist2-ipc-45.sqlite"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "INFO", "filepath": "tpool.c", "message": "Starting thread pool with 1 threads"}
+{"thread": "T1", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /dev/shm/sist2-ipc-45.sqlite (1)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /dev/shm/sist2-ipc-45.sqlite (2)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Opening database /sist2-admin/scan-test-documents-2026-07-04 22:05:37.620365.sist2 (0)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /sist2-admin/scan-test-documents-2026-07-04 22:05:37.620365.sist2 (0x56456b1d6c58)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "tpool.c", "message": "Waiting for worker threads to finish"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "INFO", "filepath": "tpool.c", "message": "Worker threads finished"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "INFO", "filepath": "tpool.c", "message": "Destroying thread pool"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /dev/shm/sist2-ipc-45.sqlite (0x56456b1b78f8)"}
+{"thread": "T1", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "elastic.c", "message": "Indexed 9 documents (4kB) <200>"}
+{"thread": "T1", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "elastic.c", "message": "Destroying indexer"}
+{"thread": "T1", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "database.c", "message": "Closing database /dev/shm/sist2-ipc-45.sqlite (0x7fda04001138)"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "DEBUG", "filepath": "tpool.c", "message": "Child process terminated with status code 0"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "INFO", "filepath": "elastic.c", "message": "Refresh index <200>"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "INFO", "filepath": "elastic.c", "message": "Merge index <200>"}
+{"thread": "T0", "datetime": "2026-07-04 22:05:38", "level": "INFO", "filepath": "elastic.c", "message": "Set refresh interval <200>"}
+{"sist2-admin": "Sist2Scan task finished return_code=0, duration=datetime.timedelta(microseconds=184711), ok=True"}

@@ -1,0 +1,8 @@
+Fiche de cours - Transformee de Fourier
+
+La transformee de Fourier permet de decomposer un signal en frequences.
+Elle est centrale en physique mathematique, mecanique quantique, traitement du
+signal, equations differentielles et analyse spectrale.
+
+Mots cles:
+fourier, convolution, distribution de Dirac, spectre, onde plane, ENS ULM

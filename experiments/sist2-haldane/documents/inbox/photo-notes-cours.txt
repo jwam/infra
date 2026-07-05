@@ -1,0 +1,6 @@
+Simulation d'un fichier depose depuis iPhone.
+
+Sujet: notes de cours ENS ULM
+Contenu: analyse complexe, Fourier, mecanique quantique, TD numero 1.
+
+Ce fichier represente un document brut arrive dans /data/documents/inbox.

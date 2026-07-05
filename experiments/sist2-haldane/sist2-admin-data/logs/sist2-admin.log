@@ -1,0 +1,29 @@
+2026-07-04 21:57:51 [INFO] Initialized database.
+2026-07-04 21:57:51 [INFO] Started sist2-admin. Hello!
+2026-07-04 22:04:52 [INFO] Submitted task to queue Scan [test-documents]
+2026-07-04 22:04:52 [INFO] Submitted task to queue Index [test-documents]
+2026-07-04 22:04:53 [INFO] Started task Scan [test-documents]
+2026-07-04 22:04:53 [INFO] Completed Scan [test-documents] (return_code=0)
+2026-07-04 22:04:54 [INFO] Started task Index [test-documents]
+2026-07-04 22:04:54 [DEBUG] Fetched search backend options for elasticsearch
+2026-07-04 22:04:55 [INFO] Completed Index [test-documents] (return_code=0)
+2026-07-04 22:05:37 [INFO] Submitted task to queue Scan [test-documents]
+2026-07-04 22:05:37 [INFO] Submitted task to queue Index [test-documents]
+2026-07-04 22:05:37 [INFO] Started task Scan [test-documents]
+2026-07-04 22:05:37 [INFO] Completed Scan [test-documents] (return_code=0)
+2026-07-04 22:05:38 [INFO] Started task Index [test-documents]
+2026-07-04 22:05:38 [DEBUG] Fetched search backend options for elasticsearch
+2026-07-04 22:05:38 [INFO] Completed Index [test-documents] (return_code=0)
+2026-07-04 22:12:39 [DEBUG] Fetched search backend options for elasticsearch
+2026-07-04 22:12:39 [INFO] Starting frontend /root/sist2 web --bind=0.0.0.0:4090 --tagline=Lightning-fast file system indexer and search tool --lang=en --es-url=http://elasticsearch:9200 --es-index=sist2
+2026-07-04 22:12:39 [INFO] Web frontend exited with return code 0
+2026-07-04 22:12:40 [ERROR] Frontend exited too quickly, check /sist2-admin/logs/frontend-Search.log for more details:
+2026-07-04 22:12:40 [ERROR] {"stderr": "Required positional argument: PATH.\n"}
+2026-07-04 22:12:47 [DEBUG] Fetched search backend options for elasticsearch
+2026-07-04 22:12:47 [INFO] Starting frontend /root/sist2 web --bind=0.0.0.0:4090 --tagline=Lightning-fast file system indexer and search tool --lang=en --es-url=http://elasticsearch:9200 --es-index=sist2
+2026-07-04 22:12:47 [INFO] Web frontend exited with return code 0
+2026-07-04 22:12:47 [ERROR] Frontend exited too quickly, check /sist2-admin/logs/frontend-Search.log for more details:
+2026-07-04 22:12:47 [ERROR] {"stderr": "Required positional argument: PATH.\n"}
+2026-07-04 22:12:47 [ERROR] {"stderr": "Required positional argument: PATH.\n"}
+2026-07-04 22:19:04 [DEBUG] Fetched search backend options for elasticsearch
+2026-07-04 22:19:04 [INFO] Starting frontend /root/sist2 web --bind=0.0.0.0:4090 --tagline=Lightning-fast file system indexer and search tool --lang=en --es-url=http://elasticsearch:9200 --es-index=sist2 /sist2-admin/scan-test-documents-2026-07-04 22:05:37.620365.sist2
