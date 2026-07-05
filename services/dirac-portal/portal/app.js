@@ -167,15 +167,15 @@ function scheduleSearch() {
 
 function laureatesText(yearEntry) {
   if (!yearEntry.awarded || !yearEntry.laureates.length) {
-    return "Aucun laureat cette annee.";
+    return "";
   }
 
   const parts = yearEntry.laureates.map((laureate) => {
-    const countries = (laureate.countries || []).join(", ");
-    if (!countries) {
+    const descriptor = (laureate.descriptor || "").trim();
+    if (!descriptor) {
       return laureate.name;
     }
-    return `${laureate.name} (${countries})`;
+    return `${laureate.name} (${descriptor})`;
   });
 
   return `Laureats : ${parts.join(" ; ")}`;
@@ -201,7 +201,9 @@ function renderNobelYear(year) {
   nobelYear.value = String(year);
   factTitle.textContent = entry.title;
   factBody.textContent = entry.summary;
-  factMeta.textContent = laureatesText(entry);
+  const metaText = laureatesText(entry);
+  factMeta.textContent = metaText;
+  factMeta.hidden = !metaText;
   factLink.href = entry.learnUrl;
   updateNobelNavState();
 }
@@ -217,7 +219,7 @@ function shiftNobelYear(delta) {
 
 async function setupNobelExplorer() {
   try {
-    const response = await fetch("nobel-physics.json?v=20260705c", { cache: "no-store" });
+    const response = await fetch("nobel-physics.json?v=20260705f", { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }

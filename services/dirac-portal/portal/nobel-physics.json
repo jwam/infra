@@ -1,20 +1,20 @@
 {
-  "updatedFrom": "api.nobelprize.org 2.1",
+  "updatedFrom": "api.nobelprize.org 2.1 + Wikipedia descriptions",
   "category": "physics",
   "years": [
     {
       "year": 1901,
       "awarded": true,
-      "title": "Nobel de physique 1901",
-      "summary": "in recognition of the extraordinary services he has rendered by the discovery of the remarkable rays subsequently named after him",
+      "title": "Rayons X",
+      "summary": "En 1901, le prix recompense la decouverte des rayons X, qui rendent l'interieur de la matiere et du corps humain directement observable.",
+      "summaryOfficialEn": "in recognition of the extraordinary services he has rendered by the discovery of the remarkable rays subsequently named after him",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1901/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "1",
           "name": "Wilhelm Conrad Röntgen",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "in recognition of the extraordinary services he has rendered by the discovery of the remarkable rays subsequently named after him",
           "portion": "1"
         }
@@ -23,25 +23,23 @@
     {
       "year": 1902,
       "awarded": true,
-      "title": "Nobel de physique 1902",
-      "summary": "in recognition of the extraordinary service they rendered by their researches into the influence of magnetism upon radiation phenomena",
+      "title": "Magnetisme et lumiere",
+      "summary": "En 1902, le prix distingue l'effet du magnetisme sur la lumiere emise par les atomes, une porte d'entree vers la physique atomique moderne.",
+      "summaryOfficialEn": "in recognition of the extraordinary service they rendered by their researches into the influence of magnetism upon radiation phenomena",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1902/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "2",
-          "name": "Hendrik A. Lorentz",
-          "countries": [
-            "the Netherlands"
-          ],
+          "name": "Hendrik Antoon Lorentz",
+          "descriptor": "ne en Pays-Bas, affilie a Pays-Bas",
           "motivation": "in recognition of the extraordinary service they rendered by their researches into the influence of magnetism upon radiation phenomena",
           "portion": "1/2"
         },
         {
           "id": "3",
           "name": "Pieter Zeeman",
-          "countries": [
-            "the Netherlands"
-          ],
+          "descriptor": "ne en Pays-Bas, affilie a Pays-Bas",
           "motivation": "in recognition of the extraordinary service they rendered by their researches into the influence of magnetism upon radiation phenomena",
           "portion": "1/2"
         }
@@ -50,34 +48,30 @@
     {
       "year": 1903,
       "awarded": true,
-      "title": "Nobel de physique 1903",
-      "summary": "in recognition of the extraordinary services he has rendered by his discovery of spontaneous radioactivity in recognition of the extraordinary services they have rendered by their joint researches on the radiation phenomena discovered by Professor Henri Becquerel",
+      "title": "Radioactivite",
+      "summary": "En 1903, le prix consacre la radioactivite: la matiere revele qu'elle porte en elle des transformations et des energies inattendues.",
+      "summaryOfficialEn": "in recognition of the extraordinary services he has rendered by his discovery of spontaneous radioactivity in recognition of the extraordinary services they have rendered by their joint researches on the radiation phenomena discovered by Professor Henri Becquerel",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1903/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "4",
-          "name": "Henri Becquerel",
-          "countries": [
-            "France"
-          ],
+          "name": "Antoine Henri Becquerel",
+          "descriptor": "ne en France, affilie a France",
           "motivation": "in recognition of the extraordinary services he has rendered by his discovery of spontaneous radioactivity",
           "portion": "1/2"
         },
         {
           "id": "5",
           "name": "Pierre Curie",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "ne en France, affilie a France",
           "motivation": "in recognition of the extraordinary services they have rendered by their joint researches on the radiation phenomena discovered by Professor Henri Becquerel",
           "portion": "1/4"
         },
         {
           "id": "6",
-          "name": "Marie Curie",
-          "countries": [
-            "Poland"
-          ],
+          "name": "Marie Curie, née Skłodowska",
+          "descriptor": "nee en Pologne, affilie a France",
           "motivation": "in recognition of the extraordinary services they have rendered by their joint researches on the radiation phenomena discovered by Professor Henri Becquerel",
           "portion": "1/4"
         }
@@ -86,16 +80,16 @@
     {
       "year": 1904,
       "awarded": true,
-      "title": "Nobel de physique 1904",
-      "summary": "for his investigations of the densities of the most important gases and for his discovery of argon in connection with these studies",
+      "title": "Argon et gaz",
+      "summary": "En 1904, le prix recompense la mesure precise des gaz et la decouverte de l'argon, qui enrichit la comprehension de l'atmosphere.",
+      "summaryOfficialEn": "for his investigations of the densities of the most important gases and for his discovery of argon in connection with these studies",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1904/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "8",
-          "name": "Lord Rayleigh",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Lord Rayleigh (John William Strutt)",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for his investigations of the densities of the most important gases and for his discovery of argon in connection with these studies",
           "portion": "1"
         }
@@ -104,16 +98,16 @@
     {
       "year": 1905,
       "awarded": true,
-      "title": "Nobel de physique 1905",
-      "summary": "for his work on cathode rays",
+      "title": "Rayons cathodiques",
+      "summary": "En 1905, le prix distingue les rayons cathodiques, essentiels pour comprendre les electrons et les decharges electriques dans les gaz.",
+      "summaryOfficialEn": "for his work on cathode rays",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1905/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "9",
-          "name": "Philipp Lenard",
-          "countries": [
-            "Germany"
-          ],
+          "name": "Philipp Eduard Anton von Lenard",
+          "descriptor": "ne en Slovaquie, affilie a Allemagne",
           "motivation": "for his work on cathode rays",
           "portion": "1"
         }
@@ -122,16 +116,16 @@
     {
       "year": 1906,
       "awarded": true,
-      "title": "Nobel de physique 1906",
-      "summary": "in recognition of the great merits of his theoretical and experimental investigations on the conduction of electricity by gases",
+      "title": "Electricite dans les gaz",
+      "summary": "En 1906, le prix recompense les travaux sur la conduction de l'electricite dans les gaz, au coeur de la physique de l'electron.",
+      "summaryOfficialEn": "in recognition of the great merits of his theoretical and experimental investigations on the conduction of electricity by gases",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1906/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "10",
-          "name": "J.J. Thomson",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Joseph John Thomson",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "in recognition of the great merits of his theoretical and experimental investigations on the conduction of electricity by gases",
           "portion": "1"
         }
@@ -140,16 +134,16 @@
     {
       "year": 1907,
       "awarded": true,
-      "title": "Nobel de physique 1907",
-      "summary": "for his optical precision instruments and the spectroscopic and metrological investigations carried out with their aid",
+      "title": "Optique de precision",
+      "summary": "En 1907, le prix salue des instruments optiques de precision qui transforment la spectroscopie et la mesure des longueurs.",
+      "summaryOfficialEn": "for his optical precision instruments and the spectroscopic and metrological investigations carried out with their aid",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1907/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "11",
-          "name": "Albert A. Michelson",
-          "countries": [
-            "USA"
-          ],
+          "name": "Albert Abraham Michelson",
+          "descriptor": "ne en Pologne, affilie a Etats-Unis",
           "motivation": "for his optical precision instruments and the spectroscopic and metrological investigations carried out with their aid",
           "portion": "1"
         }
@@ -158,16 +152,16 @@
     {
       "year": 1908,
       "awarded": true,
-      "title": "Nobel de physique 1908",
-      "summary": "for his method of reproducing colours photographically based on the phenomenon of interference",
+      "title": "Couleurs par interference",
+      "summary": "En 1908, le prix distingue une methode de photographie des couleurs fondee sur les interferences lumineuses.",
+      "summaryOfficialEn": "for his method of reproducing colours photographically based on the phenomenon of interference",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1908/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "12",
           "name": "Gabriel Lippmann",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "ne en Luxembourg, affilie a France",
           "motivation": "for his method of reproducing colours photographically based on the phenomenon of interference",
           "portion": "1"
         }
@@ -176,25 +170,23 @@
     {
       "year": 1909,
       "awarded": true,
-      "title": "Nobel de physique 1909",
-      "summary": "in recognition of their contributions to the development of wireless telegraphy",
+      "title": "Telegraphie sans fil",
+      "summary": "En 1909, le prix recompense la telegraphie sans fil, ou les ondes electromagnetiques deviennent un moyen de communication mondial.",
+      "summaryOfficialEn": "in recognition of their contributions to the development of wireless telegraphy",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1909/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "13",
           "name": "Guglielmo Marconi",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "ne en Italie, affilie a Royaume-Uni",
           "motivation": "in recognition of their contributions to the development of wireless telegraphy",
           "portion": "1/2"
         },
         {
           "id": "14",
-          "name": "Ferdinand Braun",
-          "countries": [
-            "Germany"
-          ],
+          "name": "Karl Ferdinand Braun",
+          "descriptor": "ne en Allemagne, affilie a France",
           "motivation": "in recognition of their contributions to the development of wireless telegraphy",
           "portion": "1/2"
         }
@@ -203,16 +195,16 @@
     {
       "year": 1910,
       "awarded": true,
-      "title": "Nobel de physique 1910",
-      "summary": "for his work on the equation of state for gases and liquids",
+      "title": "Equation d'etat",
+      "summary": "En 1910, le prix consacre l'equation d'etat des gaz et des liquides, qui relie pression, volume et temperature.",
+      "summaryOfficialEn": "for his work on the equation of state for gases and liquids",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1910/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "15",
           "name": "Johannes Diderik van der Waals",
-          "countries": [
-            "the Netherlands"
-          ],
+          "descriptor": "ne en Pays-Bas, affilie a Pays-Bas",
           "motivation": "for his work on the equation of state for gases and liquids",
           "portion": "1"
         }
@@ -221,16 +213,16 @@
     {
       "year": 1911,
       "awarded": true,
-      "title": "Nobel de physique 1911",
-      "summary": "for his discoveries regarding the laws governing the radiation of heat",
+      "title": "Rayonnement thermique",
+      "summary": "En 1911, le prix distingue les lois du rayonnement thermique, une etape cle vers la physique quantique.",
+      "summaryOfficialEn": "for his discoveries regarding the laws governing the radiation of heat",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1911/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "16",
           "name": "Wilhelm Wien",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Russie, affilie a Allemagne",
           "motivation": "for his discoveries regarding the laws governing the radiation of heat",
           "portion": "1"
         }
@@ -239,16 +231,16 @@
     {
       "year": 1912,
       "awarded": true,
-      "title": "Nobel de physique 1912",
-      "summary": "for his invention of automatic regulators for use in conjunction with gas accumulators for illuminating lighthouses and buoys",
+      "title": "Phares automatiques",
+      "summary": "En 1912, le prix recompense des regulateurs automatiques pour l'eclairage maritime, application de precision au service des phares et balises.",
+      "summaryOfficialEn": "for his invention of automatic regulators for use in conjunction with gas accumulators for illuminating lighthouses and buoys",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1912/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "17",
-          "name": "Gustaf Dalén",
-          "countries": [
-            "Sweden"
-          ],
+          "name": "Nils Gustaf Dalén",
+          "descriptor": "ne en Suede, affilie a Suede",
           "motivation": "for his invention of automatic regulators for use in conjunction with gas accumulators for illuminating lighthouses and buoys",
           "portion": "1"
         }
@@ -257,16 +249,16 @@
     {
       "year": 1913,
       "awarded": true,
-      "title": "Nobel de physique 1913",
-      "summary": "for his investigations on the properties of matter at low temperatures which led, inter alia, to the production of liquid helium",
+      "title": "Helium liquide",
+      "summary": "En 1913, le prix consacre la physique des basses temperatures et la liquefaction de l'helium.",
+      "summaryOfficialEn": "for his investigations on the properties of matter at low temperatures which led, inter alia, to the production of liquid helium",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1913/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "18",
           "name": "Heike Kamerlingh Onnes",
-          "countries": [
-            "the Netherlands"
-          ],
+          "descriptor": "ne en Pays-Bas, affilie a Pays-Bas",
           "motivation": "for his investigations on the properties of matter at low temperatures which led, inter alia, to the production of liquid helium",
           "portion": "1"
         }
@@ -275,16 +267,16 @@
     {
       "year": 1914,
       "awarded": true,
-      "title": "Nobel de physique 1914",
-      "summary": "for his discovery of the diffraction of X-rays by crystals",
+      "title": "Rayons X et cristaux",
+      "summary": "En 1914, le prix distingue la diffraction des rayons X par les cristaux, qui rend visible l'ordre atomique des solides.",
+      "summaryOfficialEn": "for his discovery of the diffraction of X-rays by crystals",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1914/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "19",
           "name": "Max von Laue",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for his discovery of the diffraction of X-rays by crystals",
           "portion": "1"
         }
@@ -293,25 +285,23 @@
     {
       "year": 1915,
       "awarded": true,
-      "title": "Nobel de physique 1915",
-      "summary": "for their services in the analysis of crystal structure by means of X-rays",
+      "title": "Cristallographie X",
+      "summary": "En 1915, le prix recompense l'analyse des structures cristallines par rayons X, devenue une methode centrale pour sonder la matiere.",
+      "summaryOfficialEn": "for their services in the analysis of crystal structure by means of X-rays",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1915/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "20",
-          "name": "William Bragg",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Sir William Henry Bragg",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for their services in the analysis of crystal structure by means of X-rays",
           "portion": "1/2"
         },
         {
           "id": "21",
-          "name": "Lawrence Bragg",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "William Lawrence Bragg",
+          "descriptor": "ne en Australie, affilie a Royaume-Uni",
           "motivation": "for their services in the analysis of crystal structure by means of X-rays",
           "portion": "1/2"
         }
@@ -320,24 +310,26 @@
     {
       "year": 1916,
       "awarded": false,
-      "title": "Nobel de physique 1916",
-      "summary": "No Nobel Prize was awarded this year. The prize money was allocated to the Special Fund of this prize section.",
+      "title": "Le prix suspendu par la guerre",
+      "summary": "En 1916, la Premiere Guerre mondiale fracture l'Europe savante: laboratoires, correspondances et voyages scientifiques sont bouleverses. Le comite ne decerne pas le prix et verse la dotation au fonds special de la categorie.",
+      "summaryOfficialEn": "No Nobel Prize was awarded this year. The prize money was allocated to the Special Fund of this prize section.",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1916/summary/",
+      "reason": "Le prix n'a pas ete attribue en raison du contexte de la Premiere Guerre mondiale; la somme a ete versee au fonds special de la categorie.",
       "laureates": []
     },
     {
       "year": 1917,
       "awarded": true,
-      "title": "Nobel de physique 1917",
-      "summary": "for his discovery of the characteristic R&ouml;ntgen radiation of the elements",
+      "title": "Spectres X des elements",
+      "summary": "En 1917, le prix salue la decouverte du rayonnement X caracteristique des elements, outil majeur de spectroscopie atomique.",
+      "summaryOfficialEn": "for his discovery of the characteristic R&ouml;ntgen radiation of the elements",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1917/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "22",
           "name": "Charles Glover Barkla",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for his discovery of the characteristic R&ouml;ntgen radiation of the elements",
           "portion": "1"
         }
@@ -346,16 +338,16 @@
     {
       "year": 1918,
       "awarded": true,
-      "title": "Nobel de physique 1918",
-      "summary": "in recognition of the services he rendered to the advancement of Physics by his discovery of energy quanta",
+      "title": "Quanta d'energie",
+      "summary": "En 1918, le prix consacre les quanta d'energie de Planck, point de depart de la revolution quantique.",
+      "summaryOfficialEn": "in recognition of the services he rendered to the advancement of Physics by his discovery of energy quanta",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1918/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "23",
-          "name": "Max Planck",
-          "countries": [
-            "Germany"
-          ],
+          "name": "Max Karl Ernst Ludwig Planck",
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "in recognition of the services he rendered to the advancement of Physics by his discovery of energy quanta",
           "portion": "1"
         }
@@ -364,16 +356,16 @@
     {
       "year": 1919,
       "awarded": true,
-      "title": "Nobel de physique 1919",
-      "summary": "for his discovery of the Doppler effect in canal rays and the splitting of spectral lines in electric fields",
+      "title": "Doppler et effet Stark",
+      "summary": "En 1919, le prix distingue l'effet Doppler dans les rayons canaux et le dedoublement des raies spectrales par champ electrique.",
+      "summaryOfficialEn": "for his discovery of the Doppler effect in canal rays and the splitting of spectral lines in electric fields",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1919/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "24",
           "name": "Johannes Stark",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for his discovery of the Doppler effect in canal rays and the splitting of spectral lines in electric fields",
           "portion": "1"
         }
@@ -382,16 +374,16 @@
     {
       "year": 1920,
       "awarded": true,
-      "title": "Nobel de physique 1920",
-      "summary": "in recognition of the service he has rendered to precision measurements in Physics by his discovery of anomalies in nickel steel alloys",
+      "title": "Alliages de precision",
+      "summary": "En 1920, le prix recompense la decouverte d'anomalies dans les alliages nickel-acier, cruciales pour les mesures de precision.",
+      "summaryOfficialEn": "in recognition of the service he has rendered to precision measurements in Physics by his discovery of anomalies in nickel steel alloys",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1920/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "25",
           "name": "Charles Edouard Guillaume",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "ne en Suisse, affilie a France",
           "motivation": "in recognition of the service he has rendered to precision measurements in Physics by his discovery of anomalies in nickel steel alloys",
           "portion": "1"
         }
@@ -400,16 +392,16 @@
     {
       "year": 1921,
       "awarded": true,
-      "title": "Nobel de physique 1921",
-      "summary": "for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect",
+      "title": "Effet photoelectrique",
+      "summary": "En 1921, le prix distingue la physique theorique d'Einstein, en particulier la loi de l'effet photoelectrique.",
+      "summaryOfficialEn": "for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1921/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "26",
           "name": "Albert Einstein",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "physicien theoricien germano-suisse",
           "motivation": "for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect",
           "portion": "1"
         }
@@ -418,16 +410,16 @@
     {
       "year": 1922,
       "awarded": true,
-      "title": "Nobel de physique 1922",
-      "summary": "for his services in the investigation of the structure of atoms and of the radiation emanating from them",
+      "title": "Structure de l'atome",
+      "summary": "En 1922, le prix consacre la structure de l'atome et le rayonnement qu'il emet, au coeur du modele quantique de Bohr.",
+      "summaryOfficialEn": "for his services in the investigation of the structure of atoms and of the radiation emanating from them",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1922/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "27",
-          "name": "Niels Bohr",
-          "countries": [
-            "Denmark"
-          ],
+          "name": "Niels Henrik David Bohr",
+          "descriptor": "ne en Danemark, affilie a Danemark",
           "motivation": "for his services in the investigation of the structure of atoms and of the radiation emanating from them",
           "portion": "1"
         }
@@ -436,16 +428,16 @@
     {
       "year": 1923,
       "awarded": true,
-      "title": "Nobel de physique 1923",
-      "summary": "for his work on the elementary charge of electricity and on the photoelectric effect",
+      "title": "Charge de l'electron",
+      "summary": "En 1923, le prix recompense la mesure de la charge elementaire et les travaux sur l'effet photoelectrique.",
+      "summaryOfficialEn": "for his work on the elementary charge of electricity and on the photoelectric effect",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1923/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "28",
-          "name": "Robert A. Millikan",
-          "countries": [
-            "USA"
-          ],
+          "name": "Robert Andrews Millikan",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his work on the elementary charge of electricity and on the photoelectric effect",
           "portion": "1"
         }
@@ -454,16 +446,16 @@
     {
       "year": 1924,
       "awarded": true,
-      "title": "Nobel de physique 1924",
-      "summary": "for his discoveries and research in the field of X-ray spectroscopy",
+      "title": "Spectroscopie X",
+      "summary": "En 1924, le prix distingue la spectroscopie des rayons X, qui identifie les elements par leurs signatures atomiques.",
+      "summaryOfficialEn": "for his discoveries and research in the field of X-ray spectroscopy",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1924/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "29",
-          "name": "Manne Siegbahn",
-          "countries": [
-            "Sweden"
-          ],
+          "name": "Karl Manne Georg Siegbahn",
+          "descriptor": "ne en Suede, affilie a Suede",
           "motivation": "for his discoveries and research in the field of X-ray spectroscopy",
           "portion": "1"
         }
@@ -472,25 +464,23 @@
     {
       "year": 1925,
       "awarded": true,
-      "title": "Nobel de physique 1925",
-      "summary": "for their discovery of the laws governing the impact of an electron upon an atom",
+      "title": "Collisions electron-atome",
+      "summary": "En 1925, le prix recompense les lois de collision entre electrons et atomes, preuve directe des niveaux d'energie quantifies.",
+      "summaryOfficialEn": "for their discovery of the laws governing the impact of an electron upon an atom",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1925/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "30",
           "name": "James Franck",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for their discovery of the laws governing the impact of an electron upon an atom",
           "portion": "1/2"
         },
         {
           "id": "31",
-          "name": "Gustav Hertz",
-          "countries": [
-            "Germany"
-          ],
+          "name": "Gustav Ludwig Hertz",
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for their discovery of the laws governing the impact of an electron upon an atom",
           "portion": "1/2"
         }
@@ -499,16 +489,16 @@
     {
       "year": 1926,
       "awarded": true,
-      "title": "Nobel de physique 1926",
-      "summary": "for his work on the discontinuous structure of matter, and especially for his discovery of sedimentation equilibrium",
+      "title": "Matiere discontinue",
+      "summary": "En 1926, le prix salue l'etude de la structure discontinue de la matiere et l'equilibre de sedimentation.",
+      "summaryOfficialEn": "for his work on the discontinuous structure of matter, and especially for his discovery of sedimentation equilibrium",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1926/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "32",
           "name": "Jean Baptiste Perrin",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "ne en France, affilie a France",
           "motivation": "for his work on the discontinuous structure of matter, and especially for his discovery of sedimentation equilibrium",
           "portion": "1"
         }
@@ -517,25 +507,23 @@
     {
       "year": 1927,
       "awarded": true,
-      "title": "Nobel de physique 1927",
-      "summary": "for his discovery of the effect named after him for his method of making the paths of electrically charged particles visible by condensation of vapour",
+      "title": "Photons et traces de particules",
+      "summary": "En 1927, le prix relie diffusion des photons et trajectoires de particules chargees, avec l'effet Compton et la chambre a brouillard.",
+      "summaryOfficialEn": "for his discovery of the effect named after him for his method of making the paths of electrically charged particles visible by condensation of vapour",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1927/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "33",
-          "name": "Arthur H. Compton",
-          "countries": [
-            "USA"
-          ],
+          "name": "Arthur Holly Compton",
+          "descriptor": "physicien americain",
           "motivation": "for his discovery of the effect named after him",
           "portion": "1/2"
         },
         {
           "id": "34",
-          "name": "C.T.R. Wilson",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Charles Thomson Rees Wilson",
+          "descriptor": "ne en Scotland, affilie a Royaume-Uni",
           "motivation": "for his method of making the paths of electrically charged particles visible by condensation of vapour",
           "portion": "1/2"
         }
@@ -544,16 +532,16 @@
     {
       "year": 1928,
       "awarded": true,
-      "title": "Nobel de physique 1928",
-      "summary": "for his work on the thermionic phenomenon and especially for the discovery of the law named after him",
+      "title": "Emission thermoionique",
+      "summary": "En 1928, le prix distingue l'emission thermoionique, ou la chaleur permet d'arracher des electrons a un metal.",
+      "summaryOfficialEn": "for his work on the thermionic phenomenon and especially for the discovery of the law named after him",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1928/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "35",
           "name": "Owen Willans Richardson",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for his work on the thermionic phenomenon and especially for the discovery of the law named after him",
           "portion": "1"
         }
@@ -562,16 +550,16 @@
     {
       "year": 1929,
       "awarded": true,
-      "title": "Nobel de physique 1929",
-      "summary": "for his discovery of the wave nature of electrons",
+      "title": "Ondes de matiere",
+      "summary": "En 1929, le prix consacre l'idee de de Broglie: les electrons ont aussi une nature ondulatoire.",
+      "summaryOfficialEn": "for his discovery of the wave nature of electrons",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1929/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "36",
-          "name": "Louis de Broglie",
-          "countries": [
-            "France"
-          ],
+          "name": "Prince Louis-Victor Pierre Raymond de Broglie",
+          "descriptor": "ne en France, affilie a France",
           "motivation": "for his discovery of the wave nature of electrons",
           "portion": "1"
         }
@@ -580,16 +568,16 @@
     {
       "year": 1930,
       "awarded": true,
-      "title": "Nobel de physique 1930",
-      "summary": "for his work on the scattering of light and for the discovery of the effect named after him",
+      "title": "Effet Raman",
+      "summary": "En 1930, le prix recompense l'effet Raman, qui revele les vibrations de la matiere par diffusion de la lumiere.",
+      "summaryOfficialEn": "for his work on the scattering of light and for the discovery of the effect named after him",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1930/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "37",
           "name": "Sir Chandrasekhara Venkata Raman",
-          "countries": [
-            "India"
-          ],
+          "descriptor": "ne en Inde, affilie a Inde",
           "motivation": "for his work on the scattering of light and for the discovery of the effect named after him",
           "portion": "1"
         }
@@ -598,24 +586,26 @@
     {
       "year": 1931,
       "awarded": false,
-      "title": "Nobel de physique 1931",
-      "summary": "No Nobel Prize was awarded this year. The prize money was allocated to the Special Fund of this prize section.",
+      "title": "Une annee sans laureat",
+      "summary": "En 1931, la physique avance pourtant a grande vitesse entre mecanique quantique et noyau atomique. Mais le comite ne retient aucun travail comme suffisamment decisif cette annee-la, et le prix reste sans laureat.",
+      "summaryOfficialEn": "No Nobel Prize was awarded this year. The prize money was allocated to the Special Fund of this prize section.",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1931/summary/",
+      "reason": "Le prix n'a pas ete attribue faute de candidature jugee suffisamment convaincante; la somme a ete versee au fonds special de la categorie.",
       "laureates": []
     },
     {
       "year": 1932,
       "awarded": true,
-      "title": "Nobel de physique 1932",
-      "summary": "for the creation of quantum mechanics, the application of which has, inter alia, led to the discovery of the allotropic forms of hydrogen",
+      "title": "Mecanique quantique",
+      "summary": "En 1932, le prix distingue la creation de la mecanique quantique et ses consequences sur la structure de la matiere.",
+      "summaryOfficialEn": "for the creation of quantum mechanics, the application of which has, inter alia, led to the discovery of the allotropic forms of hydrogen",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1932/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "38",
-          "name": "Werner Heisenberg",
-          "countries": [
-            "Germany"
-          ],
+          "name": "Werner Karl Heisenberg",
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for the creation of quantum mechanics, the application of which has, inter alia, led to the discovery of the allotropic forms of hydrogen",
           "portion": "1"
         }
@@ -624,25 +614,23 @@
     {
       "year": 1933,
       "awarded": true,
-      "title": "Nobel de physique 1933",
-      "summary": "for the discovery of new productive forms of atomic theory",
+      "title": "Theorie atomique moderne",
+      "summary": "En 1933, le prix consacre les formes nouvelles de la theorie atomique: equation d'onde de Schrodinger et mecanique de Dirac.",
+      "summaryOfficialEn": "for the discovery of new productive forms of atomic theory",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1933/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "39",
           "name": "Erwin Schrödinger",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Autriche, affilie a Allemagne",
           "motivation": "for the discovery of new productive forms of atomic theory",
           "portion": "1/2"
         },
         {
           "id": "40",
-          "name": "Paul A.M. Dirac",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Paul Adrien Maurice Dirac",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for the discovery of new productive forms of atomic theory",
           "portion": "1/2"
         }
@@ -651,24 +639,26 @@
     {
       "year": 1934,
       "awarded": false,
-      "title": "Nobel de physique 1934",
-      "summary": "No Nobel Prize was awarded this year. 1/3 of the prize money was allocated to the main fund and 2/3 was allocated to the special fund of this prize section.",
+      "title": "Le jury retient son choix",
+      "summary": "En 1934, l'entre-deux-guerres est scientifiquement bouillonnant, mais le jury ne trouve pas de decouverte a distinguer selon le seuil exige par le testament Nobel. La dotation est alors repartie entre fonds principal et fonds special.",
+      "summaryOfficialEn": "No Nobel Prize was awarded this year. 1/3 of the prize money was allocated to the main fund and 2/3 was allocated to the special fund of this prize section.",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1934/summary/",
+      "reason": "Le prix n'a pas ete attribue faute de candidature jugee suffisamment convaincante; un tiers a ete reverse au fonds principal et le reste au fonds special de la categorie.",
       "laureates": []
     },
     {
       "year": 1935,
       "awarded": true,
-      "title": "Nobel de physique 1935",
-      "summary": "for the discovery of the neutron",
+      "title": "Neutron",
+      "summary": "En 1935, le prix recompense la decouverte du neutron, piece manquante pour comprendre le noyau atomique.",
+      "summaryOfficialEn": "for the discovery of the neutron",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1935/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "41",
           "name": "James Chadwick",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for the discovery of the neutron",
           "portion": "1"
         }
@@ -677,25 +667,23 @@
     {
       "year": 1936,
       "awarded": true,
-      "title": "Nobel de physique 1936",
-      "summary": "for his discovery of cosmic radiation for his discovery of the positron",
+      "title": "Rayons cosmiques et positon",
+      "summary": "En 1936, le prix distingue le rayonnement cosmique et le positon, premiere antiparticule observee.",
+      "summaryOfficialEn": "for his discovery of cosmic radiation for his discovery of the positron",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1936/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "42",
-          "name": "Victor F. Hess",
-          "countries": [
-            "Austria"
-          ],
+          "name": "Victor Franz Hess",
+          "descriptor": "ne en Autriche, affilie a Autriche",
           "motivation": "for his discovery of cosmic radiation",
           "portion": "1/2"
         },
         {
           "id": "43",
-          "name": "Carl D. Anderson",
-          "countries": [
-            "USA"
-          ],
+          "name": "Carl David Anderson",
+          "descriptor": "physicien americain",
           "motivation": "for his discovery of the positron",
           "portion": "1/2"
         }
@@ -704,25 +692,23 @@
     {
       "year": 1937,
       "awarded": true,
-      "title": "Nobel de physique 1937",
-      "summary": "for their experimental discovery of the diffraction of electrons by crystals",
+      "title": "Diffraction des electrons",
+      "summary": "En 1937, le prix recompense la diffraction des electrons par les cristaux, confirmation spectaculaire de leur nature ondulatoire.",
+      "summaryOfficialEn": "for their experimental discovery of the diffraction of electrons by crystals",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1937/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "44",
-          "name": "Clinton Davisson",
-          "countries": [
-            "USA"
-          ],
+          "name": "Clinton Joseph Davisson",
+          "descriptor": "physicien americain",
           "motivation": "for their experimental discovery of the diffraction of electrons by crystals",
           "portion": "1/2"
         },
         {
           "id": "45",
           "name": "George Paget Thomson",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for their experimental discovery of the diffraction of electrons by crystals",
           "portion": "1/2"
         }
@@ -731,16 +717,16 @@
     {
       "year": 1938,
       "awarded": true,
-      "title": "Nobel de physique 1938",
-      "summary": "for his demonstrations of the existence of new radioactive elements produced by neutron irradiation, and for his related discovery of nuclear reactions brought about by slow neutrons",
+      "title": "Neutrons lents",
+      "summary": "En 1938, le prix salue les reactions nucleaires provoquees par les neutrons lents et la production d'elements radioactifs artificiels.",
+      "summaryOfficialEn": "for his demonstrations of the existence of new radioactive elements produced by neutron irradiation, and for his related discovery of nuclear reactions brought about by slow neutrons",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1938/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "46",
           "name": "Enrico Fermi",
-          "countries": [
-            "Italy"
-          ],
+          "descriptor": "ne en Italie, affilie a Italie",
           "motivation": "for his demonstrations of the existence of new radioactive elements produced by neutron irradiation, and for his related discovery of nuclear reactions brought about by slow neutrons",
           "portion": "1"
         }
@@ -749,16 +735,16 @@
     {
       "year": 1939,
       "awarded": true,
-      "title": "Nobel de physique 1939",
-      "summary": "for the invention and development of the cyclotron and for results obtained with it, especially with regard to artificial radioactive elements",
+      "title": "Cyclotron",
+      "summary": "En 1939, le prix distingue le cyclotron, accelerateur compact qui ouvre une nouvelle ere de physique nucleaire.",
+      "summaryOfficialEn": "for the invention and development of the cyclotron and for results obtained with it, especially with regard to artificial radioactive elements",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1939/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "47",
-          "name": "Ernest Lawrence",
-          "countries": [
-            "USA"
-          ],
+          "name": "Ernest Orlando Lawrence",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the invention and development of the cyclotron and for results obtained with it, especially with regard to artificial radioactive elements",
           "portion": "1"
         }
@@ -767,40 +753,46 @@
     {
       "year": 1940,
       "awarded": false,
-      "title": "Nobel de physique 1940",
-      "summary": "No Nobel Prize was awarded this year. 1/3 of the prize money was allocated to the main fund and 2/3 was allocated to the special fund of this prize section.",
+      "title": "La physique dans la guerre",
+      "summary": "En 1940, la Seconde Guerre mondiale coupe brutalement les echanges scientifiques europeens. Dans ce climat d'occupation, d'exil et de mobilisation, le prix de physique n'est pas attribue.",
+      "summaryOfficialEn": "No Nobel Prize was awarded this year. 1/3 of the prize money was allocated to the main fund and 2/3 was allocated to the special fund of this prize section.",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1940/summary/",
+      "reason": "Le prix n'a pas ete attribue en raison de la Seconde Guerre mondiale; un tiers a ete reverse au fonds principal et le reste au fonds special de la categorie.",
       "laureates": []
     },
     {
       "year": 1941,
       "awarded": false,
-      "title": "Nobel de physique 1941",
-      "summary": "No Nobel Prize was awarded this year. 1/3 of the prize money was allocated to the main fund and 2/3 was allocated to the special fund of this prize section.",
+      "title": "Prix interrompu par la guerre",
+      "summary": "En 1941, la guerre s'etend et la recherche bascule vers l'urgence militaire ou le secret. Le Nobel de physique reste en suspens, signe que la communaute scientifique internationale ne fonctionne plus normalement.",
+      "summaryOfficialEn": "No Nobel Prize was awarded this year. 1/3 of the prize money was allocated to the main fund and 2/3 was allocated to the special fund of this prize section.",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1941/summary/",
+      "reason": "Le prix n'a pas ete attribue en raison de la Seconde Guerre mondiale; un tiers a ete reverse au fonds principal et le reste au fonds special de la categorie.",
       "laureates": []
     },
     {
       "year": 1942,
       "awarded": false,
-      "title": "Nobel de physique 1942",
-      "summary": "No Nobel Prize was awarded this year. 1/3 of the prize money was allocated to the main fund and 2/3 was allocated to the special fund of this prize section.",
+      "title": "Science, guerre et secret",
+      "summary": "En 1942, au coeur du conflit mondial, une partie de la physique nucleaire devient strategique et confidentielle. Le prix n'est pas decerne: l'histoire de la science se joue alors loin des ceremonies publiques.",
+      "summaryOfficialEn": "No Nobel Prize was awarded this year. 1/3 of the prize money was allocated to the main fund and 2/3 was allocated to the special fund of this prize section.",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1942/summary/",
+      "reason": "Le prix n'a pas ete attribue en raison de la Seconde Guerre mondiale; un tiers a ete reverse au fonds principal et le reste au fonds special de la categorie.",
       "laureates": []
     },
     {
       "year": 1943,
       "awarded": true,
-      "title": "Nobel de physique 1943",
-      "summary": "for his contribution to the development of the molecular ray method and his discovery of the magnetic moment of the proton",
+      "title": "Jets moleculaires",
+      "summary": "En 1943, le prix recompense la methode des jets moleculaires et la mesure du moment magnetique du proton.",
+      "summaryOfficialEn": "for his contribution to the development of the molecular ray method and his discovery of the magnetic moment of the proton",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1943/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "48",
           "name": "Otto Stern",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Pologne, affilie a Etats-Unis",
           "motivation": "for his contribution to the development of the molecular ray method and his discovery of the magnetic moment of the proton",
           "portion": "1"
         }
@@ -809,16 +801,16 @@
     {
       "year": 1944,
       "awarded": true,
-      "title": "Nobel de physique 1944",
-      "summary": "for his resonance method for recording the magnetic properties of atomic nuclei",
+      "title": "Resonance nucleaire",
+      "summary": "En 1944, le prix salue la resonance magnetique des noyaux atomiques, principe qui deviendra central en physique et en imagerie.",
+      "summaryOfficialEn": "for his resonance method for recording the magnetic properties of atomic nuclei",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1944/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "49",
           "name": "Isidor Isaac Rabi",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Pologne, affilie a Etats-Unis",
           "motivation": "for his resonance method for recording the magnetic properties of atomic nuclei",
           "portion": "1"
         }
@@ -827,16 +819,16 @@
     {
       "year": 1945,
       "awarded": true,
-      "title": "Nobel de physique 1945",
-      "summary": "for the discovery of the Exclusion Principle, also called the Pauli Principle",
+      "title": "Principe d'exclusion",
+      "summary": "En 1945, le prix consacre le principe d'exclusion de Pauli, cle de la structure electronique des atomes.",
+      "summaryOfficialEn": "for the discovery of the Exclusion Principle, also called the Pauli Principle",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1945/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "50",
           "name": "Wolfgang Pauli",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Autriche, affilie a Etats-Unis",
           "motivation": "for the discovery of the Exclusion Principle, also called the Pauli Principle",
           "portion": "1"
         }
@@ -845,16 +837,16 @@
     {
       "year": 1946,
       "awarded": true,
-      "title": "Nobel de physique 1946",
-      "summary": "for the invention of an apparatus to produce extremely high pressures, and for the discoveries he made therewith in the field of high pressure physics",
+      "title": "Hautes pressions",
+      "summary": "En 1946, le prix distingue la physique des tres hautes pressions, ou la matiere adopte des comportements nouveaux.",
+      "summaryOfficialEn": "for the invention of an apparatus to produce extremely high pressures, and for the discoveries he made therewith in the field of high pressure physics",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1946/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "51",
-          "name": "Percy W. Bridgman",
-          "countries": [
-            "USA"
-          ],
+          "name": "Percy Williams Bridgman",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the invention of an apparatus to produce extremely high pressures, and for the discoveries he made therewith in the field of high pressure physics",
           "portion": "1"
         }
@@ -863,16 +855,16 @@
     {
       "year": 1947,
       "awarded": true,
-      "title": "Nobel de physique 1947",
-      "summary": "for his investigations of the physics of the upper atmosphere especially for the discovery of the so-called Appleton layer",
+      "title": "Haute atmosphere",
+      "summary": "En 1947, le prix recompense l'etude de la haute atmosphere et la decouverte de la couche ionisee dite couche d'Appleton.",
+      "summaryOfficialEn": "for his investigations of the physics of the upper atmosphere especially for the discovery of the so-called Appleton layer",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1947/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "52",
-          "name": "Edward V. Appleton",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Sir Edward Victor Appleton",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for his investigations of the physics of the upper atmosphere especially for the discovery of the so-called Appleton layer",
           "portion": "1"
         }
@@ -881,16 +873,16 @@
     {
       "year": 1948,
       "awarded": true,
-      "title": "Nobel de physique 1948",
-      "summary": "for his development of the Wilson cloud chamber method, and his discoveries therewith in the fields of nuclear physics and cosmic radiation",
+      "title": "Chambre a brouillard",
+      "summary": "En 1948, le prix salue la chambre a brouillard de Wilson et ses decouvertes en physique nucleaire et rayons cosmiques.",
+      "summaryOfficialEn": "for his development of the Wilson cloud chamber method, and his discoveries therewith in the fields of nuclear physics and cosmic radiation",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1948/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "53",
-          "name": "Patrick M.S. Blackett",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Patrick Maynard Stuart Blackett",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for his development of the Wilson cloud chamber method, and his discoveries therewith in the fields of nuclear physics and cosmic radiation",
           "portion": "1"
         }
@@ -899,17 +891,16 @@
     {
       "year": 1949,
       "awarded": true,
-      "title": "Nobel de physique 1949",
-      "summary": "for his prediction of the existence of mesons on the basis of theoretical work on nuclear forces",
+      "title": "Mesons",
+      "summary": "En 1949, le prix distingue la prediction des mesons, particules mediatrices des forces nucleaires.",
+      "summaryOfficialEn": "for his prediction of the existence of mesons on the basis of theoretical work on nuclear forces",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1949/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "54",
           "name": "Hideki Yukawa",
-          "countries": [
-            "USA",
-            "Japan"
-          ],
+          "descriptor": "ne en Japon, affilie a Etats-Unis",
           "motivation": "for his prediction of the existence of mesons on the basis of theoretical work on nuclear forces",
           "portion": "1"
         }
@@ -918,16 +909,16 @@
     {
       "year": 1950,
       "awarded": true,
-      "title": "Nobel de physique 1950",
-      "summary": "for his development of the photographic method of studying nuclear processes and his discoveries regarding mesons made with this method",
+      "title": "Photographies nucleaires",
+      "summary": "En 1950, le prix recompense la methode photographique d'etude des processus nucleaires et les decouvertes sur les mesons.",
+      "summaryOfficialEn": "for his development of the photographic method of studying nuclear processes and his discoveries regarding mesons made with this method",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1950/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "55",
-          "name": "Cecil Powell",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Cecil Frank Powell",
+          "descriptor": "physicien britannique",
           "motivation": "for his development of the photographic method of studying nuclear processes and his discoveries regarding mesons made with this method",
           "portion": "1"
         }
@@ -936,25 +927,23 @@
     {
       "year": 1951,
       "awarded": true,
-      "title": "Nobel de physique 1951",
-      "summary": "for their pioneer work on the transmutation of atomic nuclei by artificially accelerated atomic particles",
+      "title": "Transmutation des noyaux",
+      "summary": "En 1951, le prix salue la transmutation des noyaux par particules accelerees, premiere demonstration controlee de reactions nucleaires.",
+      "summaryOfficialEn": "for their pioneer work on the transmutation of atomic nuclei by artificially accelerated atomic particles",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1951/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "56",
-          "name": "John Cockcroft",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Sir John Douglas Cockcroft",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for their pioneer work on the transmutation of atomic nuclei by artificially accelerated atomic particles",
           "portion": "1/2"
         },
         {
           "id": "57",
-          "name": "Ernest T.S. Walton",
-          "countries": [
-            "Ireland"
-          ],
+          "name": "Ernest Thomas Sinton Walton",
+          "descriptor": "ne en Irlande, affilie a Irlande",
           "motivation": "for their pioneer work on the transmutation of atomic nuclei by artificially accelerated atomic particles",
           "portion": "1/2"
         }
@@ -963,25 +952,23 @@
     {
       "year": 1952,
       "awarded": true,
-      "title": "Nobel de physique 1952",
-      "summary": "for their development of new methods for nuclear magnetic precision measurements and discoveries in connection therewith",
+      "title": "Resonance magnetique nucleaire",
+      "summary": "En 1952, le prix distingue les methodes de mesure par resonance magnetique nucleaire.",
+      "summaryOfficialEn": "for their development of new methods for nuclear magnetic precision measurements and discoveries in connection therewith",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1952/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "58",
           "name": "Felix Bloch",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Suisse, affilie a Etats-Unis",
           "motivation": "for their development of new methods for nuclear magnetic precision measurements and discoveries in connection therewith",
           "portion": "1/2"
         },
         {
           "id": "59",
-          "name": "E. M. Purcell",
-          "countries": [
-            "USA"
-          ],
+          "name": "Edward Mills Purcell",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their development of new methods for nuclear magnetic precision measurements and discoveries in connection therewith",
           "portion": "1/2"
         }
@@ -990,16 +977,16 @@
     {
       "year": 1953,
       "awarded": true,
-      "title": "Nobel de physique 1953",
-      "summary": "for his demonstration of the phase contrast method, especially for his invention of the phase contrast microscope",
+      "title": "Microscope a contraste de phase",
+      "summary": "En 1953, le prix recompense le contraste de phase, qui rend visibles des structures transparentes au microscope.",
+      "summaryOfficialEn": "for his demonstration of the phase contrast method, especially for his invention of the phase contrast microscope",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1953/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "60",
           "name": "Frits Zernike",
-          "countries": [
-            "the Netherlands"
-          ],
+          "descriptor": "ne en Pays-Bas, affilie a Pays-Bas",
           "motivation": "for his demonstration of the phase contrast method, especially for his invention of the phase contrast microscope",
           "portion": "1"
         }
@@ -1008,25 +995,23 @@
     {
       "year": 1954,
       "awarded": true,
-      "title": "Nobel de physique 1954",
-      "summary": "for his fundamental research in quantum mechanics, especially for his statistical interpretation of the wavefunction for the coincidence method and his discoveries made therewith",
+      "title": "Fonction d'onde et coincidences",
+      "summary": "En 1954, le prix salue l'interpretation statistique de la fonction d'onde et la methode des coincidences.",
+      "summaryOfficialEn": "for his fundamental research in quantum mechanics, especially for his statistical interpretation of the wavefunction for the coincidence method and his discoveries made therewith",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1954/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "61",
           "name": "Max Born",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "ne en Pologne, affilie a Royaume-Uni",
           "motivation": "for his fundamental research in quantum mechanics, especially for his statistical interpretation of the wavefunction",
           "portion": "1/2"
         },
         {
           "id": "62",
           "name": "Walther Bothe",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for the coincidence method and his discoveries made therewith",
           "portion": "1/2"
         }
@@ -1035,25 +1020,23 @@
     {
       "year": 1955,
       "awarded": true,
-      "title": "Nobel de physique 1955",
-      "summary": "for his discoveries concerning the fine structure of the hydrogen spectrum for his precision determination of the magnetic moment of the electron",
+      "title": "Hydrogene et moment electronique",
+      "summary": "En 1955, le prix distingue la structure fine de l'hydrogene et la mesure precise du moment magnetique de l'electron.",
+      "summaryOfficialEn": "for his discoveries concerning the fine structure of the hydrogen spectrum for his precision determination of the magnetic moment of the electron",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1955/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "63",
-          "name": "Willis E. Lamb",
-          "countries": [
-            "USA"
-          ],
+          "name": "Willis Eugene Lamb",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his discoveries concerning the fine structure of the hydrogen spectrum",
           "portion": "1/2"
         },
         {
           "id": "64",
           "name": "Polykarp Kusch",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Etats-Unis",
           "motivation": "for his precision determination of the magnetic moment of the electron",
           "portion": "1/2"
         }
@@ -1062,34 +1045,30 @@
     {
       "year": 1956,
       "awarded": true,
-      "title": "Nobel de physique 1956",
-      "summary": "for their researches on semiconductors and their discovery of the transistor effect",
+      "title": "Transistor",
+      "summary": "En 1956, le prix consacre le transistor, composant qui fonde l'electronique moderne.",
+      "summaryOfficialEn": "for their researches on semiconductors and their discovery of the transistor effect",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1956/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "65",
-          "name": "William B. Shockley",
-          "countries": [
-            "USA"
-          ],
+          "name": "William Bradford Shockley",
+          "descriptor": "ne en Royaume-Uni, affilie a Etats-Unis",
           "motivation": "for their researches on semiconductors and their discovery of the transistor effect",
           "portion": "1/3"
         },
         {
           "id": "66",
           "name": "John Bardeen",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their researches on semiconductors and their discovery of the transistor effect",
           "portion": "1/3"
         },
         {
           "id": "67",
-          "name": "Walter H. Brattain",
-          "countries": [
-            "USA"
-          ],
+          "name": "Walter Houser Brattain",
+          "descriptor": "ne en Chine, affilie a Etats-Unis",
           "motivation": "for their researches on semiconductors and their discovery of the transistor effect",
           "portion": "1/3"
         }
@@ -1098,25 +1077,23 @@
     {
       "year": 1957,
       "awarded": true,
-      "title": "Nobel de physique 1957",
-      "summary": "for their penetrating investigation of the so-called parity laws which has led to important discoveries regarding the elementary particles",
+      "title": "Violation de parite",
+      "summary": "En 1957, le prix recompense la mise en cause de la parite dans les interactions faibles, choc conceptuel pour les symetries.",
+      "summaryOfficialEn": "for their penetrating investigation of the so-called parity laws which has led to important discoveries regarding the elementary particles",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1957/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "68",
           "name": "Chen Ning Yang",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Chine, affilie a Etats-Unis",
           "motivation": "for their penetrating investigation of the so-called parity laws which has led to important discoveries regarding the elementary particles",
           "portion": "1/2"
         },
         {
           "id": "69",
-          "name": "Tsung-Dao Lee",
-          "countries": [
-            "USA"
-          ],
+          "name": "Tsung-Dao (T.D.) Lee",
+          "descriptor": "ne en Chine, affilie a Etats-Unis",
           "motivation": "for their penetrating investigation of the so-called parity laws which has led to important discoveries regarding the elementary particles",
           "portion": "1/2"
         }
@@ -1125,34 +1102,30 @@
     {
       "year": 1958,
       "awarded": true,
-      "title": "Nobel de physique 1958",
-      "summary": "for the discovery and the interpretation of the Cherenkov effect",
+      "title": "Effet Tcherenkov",
+      "summary": "En 1958, le prix distingue l'effet Tcherenkov, lumiere emise quand une particule traverse un milieu plus vite que la lumiere dans ce milieu.",
+      "summaryOfficialEn": "for the discovery and the interpretation of the Cherenkov effect",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1958/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "70",
-          "name": "Pavel A. Cherenkov",
-          "countries": [
-            "USSR"
-          ],
+          "name": "Pavel Alekseyevich Cherenkov",
+          "descriptor": "ne en Russie, affilie a Russie",
           "motivation": "for the discovery and the interpretation of the Cherenkov effect",
           "portion": "1/3"
         },
         {
           "id": "721",
-          "name": "Il´ja M. Frank",
-          "countries": [
-            "USSR"
-          ],
+          "name": "Il´ja Mikhailovich Frank",
+          "descriptor": "ne en Russie, affilie a Russie",
           "motivation": "for the discovery and the interpretation of the Cherenkov effect",
           "portion": "1/3"
         },
         {
           "id": "71",
-          "name": "Igor Y. Tamm",
-          "countries": [
-            "USSR"
-          ],
+          "name": "Igor Yevgenyevich Tamm",
+          "descriptor": "ne en Russie, affilie a Russie",
           "motivation": "for the discovery and the interpretation of the Cherenkov effect",
           "portion": "1/3"
         }
@@ -1161,25 +1134,23 @@
     {
       "year": 1959,
       "awarded": true,
-      "title": "Nobel de physique 1959",
-      "summary": "for their discovery of the antiproton",
+      "title": "Antiproton",
+      "summary": "En 1959, le prix recompense la decouverte de l'antiproton, preuve experimentale de l'antimatiere baryonique.",
+      "summaryOfficialEn": "for their discovery of the antiproton",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1959/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "72",
-          "name": "Emilio Segrè",
-          "countries": [
-            "USA"
-          ],
+          "name": "Emilio Gino Segrè",
+          "descriptor": "ne en Italie, affilie a Etats-Unis",
           "motivation": "for their discovery of the antiproton",
           "portion": "1/2"
         },
         {
           "id": "73",
           "name": "Owen Chamberlain",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their discovery of the antiproton",
           "portion": "1/2"
         }
@@ -1188,16 +1159,16 @@
     {
       "year": 1960,
       "awarded": true,
-      "title": "Nobel de physique 1960",
-      "summary": "for the invention of the bubble chamber",
+      "title": "Chambre a bulles",
+      "summary": "En 1960, le prix salue la chambre a bulles, detecteur qui photographie les trajectoires de particules.",
+      "summaryOfficialEn": "for the invention of the bubble chamber",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1960/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "74",
-          "name": "Donald A. Glaser",
-          "countries": [
-            "USA"
-          ],
+          "name": "Donald Arthur Glaser",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the invention of the bubble chamber",
           "portion": "1"
         }
@@ -1206,26 +1177,23 @@
     {
       "year": 1961,
       "awarded": true,
-      "title": "Nobel de physique 1961",
-      "summary": "for his pioneering studies of electron scattering in atomic nuclei and for his thereby achieved discoveries concerning the structure of the nucleons for his researches concerning the resonance absorption of gamma radiation and his discovery in this connection of the effect which bears his name",
+      "title": "Nucleons et effet Mossbauer",
+      "summary": "En 1961, le prix distingue la structure des nucleons par diffusion d'electrons et l'absorption resonante des rayons gamma.",
+      "summaryOfficialEn": "for his pioneering studies of electron scattering in atomic nuclei and for his thereby achieved discoveries concerning the structure of the nucleons for his researches concerning the resonance absorption of gamma radiation and his discovery in this connection of the effect which bears his name",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1961/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "75",
           "name": "Robert Hofstadter",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his pioneering studies of electron scattering in atomic nuclei and for his thereby achieved discoveries concerning the structure of the nucleons",
           "portion": "1/2"
         },
         {
           "id": "76",
-          "name": "Rudolf Mössbauer",
-          "countries": [
-            "Germany",
-            "USA"
-          ],
+          "name": "Rudolf Ludwig Mössbauer",
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for his researches concerning the resonance absorption of gamma radiation and his discovery in this connection of the effect which bears his name",
           "portion": "1/2"
         }
@@ -1234,16 +1202,16 @@
     {
       "year": 1962,
       "awarded": true,
-      "title": "Nobel de physique 1962",
-      "summary": "for his pioneering theories for condensed matter, especially liquid helium",
+      "title": "Matiere condensee",
+      "summary": "En 1962, le prix recompense les theories pionnieres de la matiere condensee, notamment l'helium liquide.",
+      "summaryOfficialEn": "for his pioneering theories for condensed matter, especially liquid helium",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1962/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "77",
-          "name": "Lev Landau",
-          "countries": [
-            "USSR"
-          ],
+          "name": "Lev Davidovich Landau",
+          "descriptor": "ne en Azerbaijan, affilie a Russie",
           "motivation": "for his pioneering theories for condensed matter, especially liquid helium",
           "portion": "1"
         }
@@ -1252,34 +1220,30 @@
     {
       "year": 1963,
       "awarded": true,
-      "title": "Nobel de physique 1963",
-      "summary": "for his contributions to the theory of the atomic nucleus and the elementary particles, particularly through the discovery and application of fundamental symmetry principles for their discoveries concerning nuclear shell structure",
+      "title": "Structure du noyau",
+      "summary": "En 1963, le prix relie symetries fondamentales et structure en couches du noyau atomique.",
+      "summaryOfficialEn": "for his contributions to the theory of the atomic nucleus and the elementary particles, particularly through the discovery and application of fundamental symmetry principles for their discoveries concerning nuclear shell structure",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1963/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "78",
-          "name": "Eugene Wigner",
-          "countries": [
-            "USA"
-          ],
+          "name": "Eugene Paul Wigner",
+          "descriptor": "ne en Hongrie, affilie a Etats-Unis",
           "motivation": "for his contributions to the theory of the atomic nucleus and the elementary particles, particularly through the discovery and application of fundamental symmetry principles",
           "portion": "1/2"
         },
         {
           "id": "79",
           "name": "Maria Goeppert Mayer",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "nee en Pologne, affilie a Etats-Unis",
           "motivation": "for their discoveries concerning nuclear shell structure",
           "portion": "1/4"
         },
         {
           "id": "80",
           "name": "J. Hans D. Jensen",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for their discoveries concerning nuclear shell structure",
           "portion": "1/4"
         }
@@ -1288,34 +1252,30 @@
     {
       "year": 1964,
       "awarded": true,
-      "title": "Nobel de physique 1964",
-      "summary": "for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle",
+      "title": "Masers et lasers",
+      "summary": "En 1964, le prix consacre l'electronique quantique, base des masers et des lasers.",
+      "summaryOfficialEn": "for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1964/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "81",
-          "name": "Charles H. Townes",
-          "countries": [
-            "USA"
-          ],
+          "name": "Charles Hard Townes",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle",
           "portion": "1/2"
         },
         {
           "id": "82",
-          "name": "Nicolay G. Basov",
-          "countries": [
-            "USSR"
-          ],
+          "name": "Nicolay Gennadiyevich Basov",
+          "descriptor": "ne en Russie, affilie a Russie",
           "motivation": "for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle",
           "portion": "1/4"
         },
         {
           "id": "83",
-          "name": "Aleksandr M. Prokhorov",
-          "countries": [
-            "USSR"
-          ],
+          "name": "Aleksandr Mikhailovich Prokhorov",
+          "descriptor": "ne en Australie, soviet physicien",
           "motivation": "for fundamental work in the field of quantum electronics, which has led to the construction of oscillators and amplifiers based on the maser-laser principle",
           "portion": "1/4"
         }
@@ -1324,34 +1284,30 @@
     {
       "year": 1965,
       "awarded": true,
-      "title": "Nobel de physique 1965",
-      "summary": "for their fundamental work in quantum electrodynamics, with deep-ploughing consequences for the physics of elementary particles",
+      "title": "Electrodynamique quantique",
+      "summary": "En 1965, le prix recompense l'electrodynamique quantique, theorie de precision des interactions entre lumiere et matiere.",
+      "summaryOfficialEn": "for their fundamental work in quantum electrodynamics, with deep-ploughing consequences for the physics of elementary particles",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1965/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "84",
           "name": "Sin-Itiro Tomonaga",
-          "countries": [
-            "Japan"
-          ],
+          "descriptor": "ne en Japon, affilie a Japon",
           "motivation": "for their fundamental work in quantum electrodynamics, with deep-ploughing consequences for the physics of elementary particles",
           "portion": "1/3"
         },
         {
           "id": "85",
           "name": "Julian Schwinger",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their fundamental work in quantum electrodynamics, with deep-ploughing consequences for the physics of elementary particles",
           "portion": "1/3"
         },
         {
           "id": "86",
           "name": "Richard P. Feynman",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their fundamental work in quantum electrodynamics, with deep-ploughing consequences for the physics of elementary particles",
           "portion": "1/3"
         }
@@ -1360,16 +1316,16 @@
     {
       "year": 1966,
       "awarded": true,
-      "title": "Nobel de physique 1966",
-      "summary": "for the discovery and development of optical methods for studying Hertzian resonances in atoms",
+      "title": "Resonances atomiques",
+      "summary": "En 1966, le prix salue les methodes optiques permettant d'etudier les resonances hertziennes des atomes.",
+      "summaryOfficialEn": "for the discovery and development of optical methods for studying Hertzian resonances in atoms",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1966/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "87",
           "name": "Alfred Kastler",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "ne en Allemagne, francais physicien",
           "motivation": "for the discovery and development of optical methods for studying Hertzian resonances in atoms",
           "portion": "1"
         }
@@ -1378,16 +1334,16 @@
     {
       "year": 1967,
       "awarded": true,
-      "title": "Nobel de physique 1967",
-      "summary": "for his contributions to the theory of nuclear reactions, especially his discoveries concerning the energy production in stars",
+      "title": "Energie des etoiles",
+      "summary": "En 1967, le prix distingue les reactions nucleaires qui expliquent la production d'energie dans les etoiles.",
+      "summaryOfficialEn": "for his contributions to the theory of nuclear reactions, especially his discoveries concerning the energy production in stars",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1967/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "88",
-          "name": "Hans Bethe",
-          "countries": [
-            "USA"
-          ],
+          "name": "Hans Albrecht Bethe",
+          "descriptor": "ne en France, affilie a Etats-Unis",
           "motivation": "for his contributions to the theory of nuclear reactions, especially his discoveries concerning the energy production in stars",
           "portion": "1"
         }
@@ -1396,16 +1352,16 @@
     {
       "year": 1968,
       "awarded": true,
-      "title": "Nobel de physique 1968",
-      "summary": "for his decisive contributions to elementary particle physics, in particular the discovery of a large number of resonance states, made possible through his development of the technique of using hydrogen bubble chamber and data analysis",
+      "title": "Resonances de particules",
+      "summary": "En 1968, le prix recompense la decouverte de nombreux etats de resonance en physique des particules.",
+      "summaryOfficialEn": "for his decisive contributions to elementary particle physics, in particular the discovery of a large number of resonance states, made possible through his development of the technique of using hydrogen bubble chamber and data analysis",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1968/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "89",
-          "name": "Luis Alvarez",
-          "countries": [
-            "USA"
-          ],
+          "name": "Luis Walter Alvarez",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his decisive contributions to elementary particle physics, in particular the discovery of a large number of resonance states, made possible through his development of the technique of using hydrogen bubble chamber and data analysis",
           "portion": "1"
         }
@@ -1414,16 +1370,16 @@
     {
       "year": 1969,
       "awarded": true,
-      "title": "Nobel de physique 1969",
-      "summary": "for his contributions and discoveries concerning the classification of elementary particles and their interactions",
+      "title": "Classification des particules",
+      "summary": "En 1969, le prix consacre la classification des particules elementaires et de leurs interactions.",
+      "summaryOfficialEn": "for his contributions and discoveries concerning the classification of elementary particles and their interactions",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1969/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "90",
           "name": "Murray Gell-Mann",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his contributions and discoveries concerning the classification of elementary particles and their interactions",
           "portion": "1"
         }
@@ -1432,25 +1388,23 @@
     {
       "year": 1970,
       "awarded": true,
-      "title": "Nobel de physique 1970",
-      "summary": "for fundamental work and discoveries in magnetohydro-dynamics with fruitful applications in different parts of plasma physics for fundamental work and discoveries concerning antiferromagnetism and ferrimagnetism which have led to important applications in solid state physics",
+      "title": "Plasmas et magnetisme",
+      "summary": "En 1970, le prix associe magnetohydrodynamique des plasmas et magnetisme de la matiere solide.",
+      "summaryOfficialEn": "for fundamental work and discoveries in magnetohydro-dynamics with fruitful applications in different parts of plasma physics for fundamental work and discoveries concerning antiferromagnetism and ferrimagnetism which have led to important applications in solid state physics",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1970/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "91",
-          "name": "Hannes Alfvén",
-          "countries": [
-            "Sweden"
-          ],
+          "name": "Hannes Olof Gösta Alfvén",
+          "descriptor": "ne en Suede, affilie a Suede",
           "motivation": "for fundamental work and discoveries in magnetohydro-dynamics with fruitful applications in different parts of plasma physics",
           "portion": "1/2"
         },
         {
           "id": "92",
-          "name": "Louis Néel",
-          "countries": [
-            "France"
-          ],
+          "name": "Louis Eugène Félix Néel",
+          "descriptor": "ne en France, affilie a France",
           "motivation": "for fundamental work and discoveries concerning antiferromagnetism and ferrimagnetism which have led to important applications in solid state physics",
           "portion": "1/2"
         }
@@ -1459,16 +1413,16 @@
     {
       "year": 1971,
       "awarded": true,
-      "title": "Nobel de physique 1971",
-      "summary": "for his invention and development of the holographic method",
+      "title": "Holographie",
+      "summary": "En 1971, le prix distingue l'holographie, methode qui enregistre l'amplitude et la phase de la lumiere.",
+      "summaryOfficialEn": "for his invention and development of the holographic method",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1971/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "93",
           "name": "Dennis Gabor",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "physicien hongrois-britannique",
           "motivation": "for his invention and development of the holographic method",
           "portion": "1"
         }
@@ -1477,34 +1431,30 @@
     {
       "year": 1972,
       "awarded": true,
-      "title": "Nobel de physique 1972",
-      "summary": "for their jointly developed theory of superconductivity, usually called the BCS-theory",
+      "title": "Supraconductivite BCS",
+      "summary": "En 1972, le prix consacre la theorie BCS de la supraconductivite.",
+      "summaryOfficialEn": "for their jointly developed theory of superconductivity, usually called the BCS-theory",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1972/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "66",
           "name": "John Bardeen",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their jointly developed theory of superconductivity, usually called the BCS-theory",
           "portion": "1/3"
         },
         {
           "id": "95",
-          "name": "Leon N. Cooper",
-          "countries": [
-            "USA"
-          ],
+          "name": "Leon Neil Cooper",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their jointly developed theory of superconductivity, usually called the BCS-theory",
           "portion": "1/3"
         },
         {
           "id": "96",
-          "name": "Robert Schrieffer",
-          "countries": [
-            "USA"
-          ],
+          "name": "John Robert Schrieffer",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their jointly developed theory of superconductivity, usually called the BCS-theory",
           "portion": "1/3"
         }
@@ -1513,34 +1463,30 @@
     {
       "year": 1973,
       "awarded": true,
-      "title": "Nobel de physique 1973",
-      "summary": "for their experimental discoveries regarding tunneling phenomena in semiconductors and superconductors, respectively for his theoretical predictions of the properties of a supercurrent through a tunnel barrier, in particular those phenomena which are generally known as the Josephson effects",
+      "title": "Effet tunnel et Josephson",
+      "summary": "En 1973, le prix recompense l'effet tunnel dans les semi-conducteurs et supraconducteurs, ainsi que l'effet Josephson.",
+      "summaryOfficialEn": "for their experimental discoveries regarding tunneling phenomena in semiconductors and superconductors, respectively for his theoretical predictions of the properties of a supercurrent through a tunnel barrier, in particular those phenomena which are generally known as the Josephson effects",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1973/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "97",
           "name": "Leo Esaki",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Japon, affilie a Etats-Unis",
           "motivation": "for their experimental discoveries regarding tunneling phenomena in semiconductors and superconductors, respectively",
           "portion": "1/4"
         },
         {
           "id": "98",
           "name": "Ivar Giaever",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Norvege, affilie a Etats-Unis",
           "motivation": "for their experimental discoveries regarding tunneling phenomena in semiconductors and superconductors, respectively",
           "portion": "1/4"
         },
         {
           "id": "99",
-          "name": "Brian D. Josephson",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Brian David Josephson",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for his theoretical predictions of the properties of a supercurrent through a tunnel barrier, in particular those phenomena which are generally known as the Josephson effects",
           "portion": "1/2"
         }
@@ -1549,25 +1495,23 @@
     {
       "year": 1974,
       "awarded": true,
-      "title": "Nobel de physique 1974",
-      "summary": "for their pioneering research in radio astrophysics: Ryle for his observations and inventions, in particular of the aperture synthesis technique, and Hewish for his decisive role in the discovery of pulsars",
+      "title": "Radioastronomie et pulsars",
+      "summary": "En 1974, le prix distingue la radioastronomie, la synthese d'ouverture et la decouverte des pulsars.",
+      "summaryOfficialEn": "for their pioneering research in radio astrophysics: Ryle for his observations and inventions, in particular of the aperture synthesis technique, and Hewish for his decisive role in the discovery of pulsars",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1974/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "100",
-          "name": "Martin Ryle",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Sir Martin Ryle",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for their pioneering research in radio astrophysics: Ryle for his observations and inventions, in particular of the aperture synthesis technique, and Hewish for his decisive role in the discovery of pulsars",
           "portion": "1/2"
         },
         {
           "id": "101",
           "name": "Antony Hewish",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "radioastronome britannique",
           "motivation": "for their pioneering research in radio astrophysics: Ryle for his observations and inventions, in particular of the aperture synthesis technique, and Hewish for his decisive role in the discovery of pulsars",
           "portion": "1/2"
         }
@@ -1576,34 +1520,30 @@
     {
       "year": 1975,
       "awarded": true,
-      "title": "Nobel de physique 1975",
-      "summary": "for the discovery of the connection between collective motion and particle motion in atomic nuclei and the development of the theory of the structure of the atomic nucleus based on this connection",
+      "title": "Noyau collectif",
+      "summary": "En 1975, le prix relie mouvement collectif et mouvement individuel des particules dans le noyau atomique.",
+      "summaryOfficialEn": "for the discovery of the connection between collective motion and particle motion in atomic nuclei and the development of the theory of the structure of the atomic nucleus based on this connection",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1975/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "102",
-          "name": "Aage N. Bohr",
-          "countries": [
-            "Denmark"
-          ],
+          "name": "Aage Niels Bohr",
+          "descriptor": "physicien danois",
           "motivation": "for the discovery of the connection between collective motion and particle motion in atomic nuclei and the development of the theory of the structure of the atomic nucleus based on this connection",
           "portion": "1/3"
         },
         {
           "id": "103",
-          "name": "Ben R. Mottelson",
-          "countries": [
-            "Denmark"
-          ],
+          "name": "Ben Roy Mottelson",
+          "descriptor": "physicien nucleaire americain-danois",
           "motivation": "for the discovery of the connection between collective motion and particle motion in atomic nuclei and the development of the theory of the structure of the atomic nucleus based on this connection",
           "portion": "1/3"
         },
         {
           "id": "104",
-          "name": "James Rainwater",
-          "countries": [
-            "USA"
-          ],
+          "name": "Leo James Rainwater",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of the connection between collective motion and particle motion in atomic nuclei and the development of the theory of the structure of the atomic nucleus based on this connection",
           "portion": "1/3"
         }
@@ -1612,25 +1552,23 @@
     {
       "year": 1976,
       "awarded": true,
-      "title": "Nobel de physique 1976",
-      "summary": "for their pioneering work in the discovery of a heavy elementary particle of a new kind",
+      "title": "Nouvelle particule lourde",
+      "summary": "En 1976, le prix salue la decouverte d'une particule elementaire lourde, signe d'une nouvelle famille de quarks.",
+      "summaryOfficialEn": "for their pioneering work in the discovery of a heavy elementary particle of a new kind",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1976/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "105",
           "name": "Burton Richter",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien americain",
           "motivation": "for their pioneering work in the discovery of a heavy elementary particle of a new kind",
           "portion": "1/2"
         },
         {
           "id": "106",
-          "name": "Samuel C.C. Ting",
-          "countries": [
-            "USA"
-          ],
+          "name": "Samuel Chao Chung Ting",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their pioneering work in the discovery of a heavy elementary particle of a new kind",
           "portion": "1/2"
         }
@@ -1639,34 +1577,30 @@
     {
       "year": 1977,
       "awarded": true,
-      "title": "Nobel de physique 1977",
-      "summary": "for their fundamental theoretical investigations of the electronic structure of magnetic and disordered systems",
+      "title": "Desordre electronique",
+      "summary": "En 1977, le prix recompense la theorie de la structure electronique des systemes magnetiques et desordonnes.",
+      "summaryOfficialEn": "for their fundamental theoretical investigations of the electronic structure of magnetic and disordered systems",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1977/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "107",
-          "name": "Philip W. Anderson",
-          "countries": [
-            "USA"
-          ],
+          "name": "Philip Warren Anderson",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their fundamental theoretical investigations of the electronic structure of magnetic and disordered systems",
           "portion": "1/3"
         },
         {
           "id": "108",
-          "name": "Sir Nevill F. Mott",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Sir Nevill Francis Mott",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for their fundamental theoretical investigations of the electronic structure of magnetic and disordered systems",
           "portion": "1/3"
         },
         {
           "id": "109",
-          "name": "John H. Van Vleck",
-          "countries": [
-            "USA"
-          ],
+          "name": "John Hasbrouck Van Vleck",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their fundamental theoretical investigations of the electronic structure of magnetic and disordered systems",
           "portion": "1/3"
         }
@@ -1675,34 +1609,30 @@
     {
       "year": 1978,
       "awarded": true,
-      "title": "Nobel de physique 1978",
-      "summary": "for his basic inventions and discoveries in the area of low-temperature physics for their discovery of cosmic microwave background radiation",
+      "title": "Basses temperatures et fond cosmique",
+      "summary": "En 1978, le prix distingue la physique des basses temperatures et la decouverte du rayonnement fossile cosmologique.",
+      "summaryOfficialEn": "for his basic inventions and discoveries in the area of low-temperature physics for their discovery of cosmic microwave background radiation",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1978/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "110",
-          "name": "Pyotr Kapitsa",
-          "countries": [
-            "USSR"
-          ],
+          "name": "Pyotr Leonidovich Kapitsa",
+          "descriptor": "ne en Russie, affilie a Russie",
           "motivation": "for his basic inventions and discoveries in the area of low-temperature physics",
           "portion": "1/2"
         },
         {
           "id": "111",
-          "name": "Arno Penzias",
-          "countries": [
-            "USA"
-          ],
+          "name": "Arno Allan Penzias",
+          "descriptor": "physicien americain",
           "motivation": "for their discovery of cosmic microwave background radiation",
           "portion": "1/4"
         },
         {
           "id": "112",
           "name": "Robert Woodrow Wilson",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their discovery of cosmic microwave background radiation",
           "portion": "1/4"
         }
@@ -1711,35 +1641,30 @@
     {
       "year": 1979,
       "awarded": true,
-      "title": "Nobel de physique 1979",
-      "summary": "for their contributions to the theory of the unified weak and electromagnetic interaction between elementary particles, including, inter alia, the prediction of the weak neutral current",
+      "title": "Interaction electrofaible",
+      "summary": "En 1979, le prix consacre l'unification electromagnetique et faible, qui predit notamment le courant neutre faible.",
+      "summaryOfficialEn": "for their contributions to the theory of the unified weak and electromagnetic interaction between elementary particles, including, inter alia, the prediction of the weak neutral current",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1979/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "113",
-          "name": "Sheldon Glashow",
-          "countries": [
-            "USA"
-          ],
+          "name": "Sheldon Lee Glashow",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their contributions to the theory of the unified weak and electromagnetic interaction between elementary particles, including, inter alia, the prediction of the weak neutral current",
           "portion": "1/3"
         },
         {
           "id": "114",
           "name": "Abdus Salam",
-          "countries": [
-            "Italy",
-            "United Kingdom"
-          ],
+          "descriptor": "physicien theoricien pakistanais",
           "motivation": "for their contributions to the theory of the unified weak and electromagnetic interaction between elementary particles, including, inter alia, the prediction of the weak neutral current",
           "portion": "1/3"
         },
         {
           "id": "115",
           "name": "Steven Weinberg",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their contributions to the theory of the unified weak and electromagnetic interaction between elementary particles, including, inter alia, the prediction of the weak neutral current",
           "portion": "1/3"
         }
@@ -1748,25 +1673,23 @@
     {
       "year": 1980,
       "awarded": true,
-      "title": "Nobel de physique 1980",
-      "summary": "for the discovery of violations of fundamental symmetry principles in the decay of neutral K-mesons",
+      "title": "Symetries brisees",
+      "summary": "En 1980, le prix recompense la violation de symetries fondamentales dans la desintegration des mesons K neutres.",
+      "summaryOfficialEn": "for the discovery of violations of fundamental symmetry principles in the decay of neutral K-mesons",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1980/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "116",
-          "name": "James Cronin",
-          "countries": [
-            "USA"
-          ],
+          "name": "James Watson Cronin",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of violations of fundamental symmetry principles in the decay of neutral K-mesons",
           "portion": "1/2"
         },
         {
           "id": "117",
-          "name": "Val Fitch",
-          "countries": [
-            "USA"
-          ],
+          "name": "Val Logsdon Fitch",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of violations of fundamental symmetry principles in the decay of neutral K-mesons",
           "portion": "1/2"
         }
@@ -1775,34 +1698,30 @@
     {
       "year": 1981,
       "awarded": true,
-      "title": "Nobel de physique 1981",
-      "summary": "for their contribution to the development of laser spectroscopy for his contribution to the development of high-resolution electron spectroscopy",
+      "title": "Spectroscopies de precision",
+      "summary": "En 1981, le prix distingue la spectroscopie laser et la spectroscopie electronique de haute resolution.",
+      "summaryOfficialEn": "for their contribution to the development of laser spectroscopy for his contribution to the development of high-resolution electron spectroscopy",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1981/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "118",
           "name": "Nicolaas Bloembergen",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Pays-Bas, affilie a Etats-Unis",
           "motivation": "for their contribution to the development of laser spectroscopy",
           "portion": "1/4"
         },
         {
           "id": "119",
-          "name": "Arthur L. Schawlow",
-          "countries": [
-            "USA"
-          ],
+          "name": "Arthur Leonard Schawlow",
+          "descriptor": "physicien americain",
           "motivation": "for their contribution to the development of laser spectroscopy",
           "portion": "1/4"
         },
         {
           "id": "120",
           "name": "Kai M. Siegbahn",
-          "countries": [
-            "Sweden"
-          ],
+          "descriptor": "ne en Suede, affilie a Suede",
           "motivation": "for his contribution to the development of high-resolution electron spectroscopy",
           "portion": "1/2"
         }
@@ -1811,16 +1730,16 @@
     {
       "year": 1982,
       "awarded": true,
-      "title": "Nobel de physique 1982",
-      "summary": "for his theory for critical phenomena in connection with phase transitions",
+      "title": "Transitions de phase",
+      "summary": "En 1982, le prix consacre la theorie des phenomenes critiques pres des transitions de phase.",
+      "summaryOfficialEn": "for his theory for critical phenomena in connection with phase transitions",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1982/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "121",
           "name": "Kenneth G. Wilson",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his theory for critical phenomena in connection with phase transitions",
           "portion": "1"
         }
@@ -1829,25 +1748,23 @@
     {
       "year": 1983,
       "awarded": true,
-      "title": "Nobel de physique 1983",
-      "summary": "for his theoretical studies of the physical processes of importance to the structure and evolution of the stars for his theoretical and experimental studies of the nuclear reactions of importance in the formation of the chemical elements in the universe",
+      "title": "Etoiles et elements",
+      "summary": "En 1983, le prix relie evolution des etoiles et reactions nucleaires responsables de la formation des elements.",
+      "summaryOfficialEn": "for his theoretical studies of the physical processes of importance to the structure and evolution of the stars for his theoretical and experimental studies of the nuclear reactions of importance in the formation of the chemical elements in the universe",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1983/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "122",
           "name": "Subrahmanyan Chandrasekhar",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Pakistan, affilie a Etats-Unis",
           "motivation": "for his theoretical studies of the physical processes of importance to the structure and evolution of the stars",
           "portion": "1/2"
         },
         {
           "id": "123",
-          "name": "William A. Fowler",
-          "countries": [
-            "USA"
-          ],
+          "name": "William Alfred Fowler",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his theoretical and experimental studies of the nuclear reactions of importance in the formation of the chemical elements in the universe",
           "portion": "1/2"
         }
@@ -1856,25 +1773,23 @@
     {
       "year": 1984,
       "awarded": true,
-      "title": "Nobel de physique 1984",
-      "summary": "for their decisive contributions to the large project, which led to the discovery of the field particles W and Z, communicators of weak interaction",
+      "title": "Bosons W et Z",
+      "summary": "En 1984, le prix recompense la decouverte des bosons W et Z, messagers de l'interaction faible.",
+      "summaryOfficialEn": "for their decisive contributions to the large project, which led to the discovery of the field particles W and Z, communicators of weak interaction",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1984/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "124",
           "name": "Carlo Rubbia",
-          "countries": [
-            "Switzerland"
-          ],
+          "descriptor": "physicien des particules italien",
           "motivation": "for their decisive contributions to the large project, which led to the discovery of the field particles W and Z, communicators of weak interaction",
           "portion": "1/2"
         },
         {
           "id": "125",
           "name": "Simon van der Meer",
-          "countries": [
-            "Switzerland"
-          ],
+          "descriptor": "ne en Pays-Bas, affilie a Suisse",
           "motivation": "for their decisive contributions to the large project, which led to the discovery of the field particles W and Z, communicators of weak interaction",
           "portion": "1/2"
         }
@@ -1883,16 +1798,16 @@
     {
       "year": 1985,
       "awarded": true,
-      "title": "Nobel de physique 1985",
-      "summary": "for the discovery of the quantized Hall effect",
+      "title": "Effet Hall quantique",
+      "summary": "En 1985, le prix distingue l'effet Hall quantique, ou la resistance devient quantifiee avec une precision remarquable.",
+      "summaryOfficialEn": "for the discovery of the quantized Hall effect",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1985/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "126",
           "name": "Klaus von Klitzing",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Pologne, affilie a Allemagne",
           "motivation": "for the discovery of the quantized Hall effect",
           "portion": "1"
         }
@@ -1901,34 +1816,30 @@
     {
       "year": 1986,
       "awarded": true,
-      "title": "Nobel de physique 1986",
-      "summary": "for his fundamental work in electron optics, and for the design of the first electron microscope for their design of the scanning tunneling microscope",
+      "title": "Microscopes de l'invisible",
+      "summary": "En 1986, le prix salue le microscope electronique et le microscope a effet tunnel, deux outils pour voir la matiere autrement.",
+      "summaryOfficialEn": "for his fundamental work in electron optics, and for the design of the first electron microscope for their design of the scanning tunneling microscope",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1986/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "127",
           "name": "Ernst Ruska",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for his fundamental work in electron optics, and for the design of the first electron microscope",
           "portion": "1/2"
         },
         {
           "id": "128",
           "name": "Gerd Binnig",
-          "countries": [
-            "Switzerland"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Suisse",
           "motivation": "for their design of the scanning tunneling microscope",
           "portion": "1/4"
         },
         {
           "id": "129",
           "name": "Heinrich Rohrer",
-          "countries": [
-            "Switzerland"
-          ],
+          "descriptor": "ne en Suisse, affilie a Suisse",
           "motivation": "for their design of the scanning tunneling microscope",
           "portion": "1/4"
         }
@@ -1937,25 +1848,23 @@
     {
       "year": 1987,
       "awarded": true,
-      "title": "Nobel de physique 1987",
-      "summary": "for their important break-through in the discovery of superconductivity in ceramic materials",
+      "title": "Supraconducteurs ceramiques",
+      "summary": "En 1987, le prix recompense la decouverte de supraconducteurs ceramiques a temperature critique elevee.",
+      "summaryOfficialEn": "for their important break-through in the discovery of superconductivity in ceramic materials",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1987/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "130",
           "name": "J. Georg Bednorz",
-          "countries": [
-            "Switzerland"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Suisse",
           "motivation": "for their important break-through in the discovery of superconductivity in ceramic materials",
           "portion": "1/2"
         },
         {
           "id": "131",
-          "name": "K. Alex Müller",
-          "countries": [
-            "Switzerland"
-          ],
+          "name": "K. Alexander Müller",
+          "descriptor": "ne en Suisse, affilie a Suisse",
           "motivation": "for their important break-through in the discovery of superconductivity in ceramic materials",
           "portion": "1/2"
         }
@@ -1964,34 +1873,30 @@
     {
       "year": 1988,
       "awarded": true,
-      "title": "Nobel de physique 1988",
-      "summary": "for the neutrino beam method and the demonstration of the doublet structure of the leptons through the discovery of the muon neutrino",
+      "title": "Neutrino muonique",
+      "summary": "En 1988, le prix distingue la methode des faisceaux de neutrinos et la decouverte du neutrino muonique.",
+      "summaryOfficialEn": "for the neutrino beam method and the demonstration of the doublet structure of the leptons through the discovery of the muon neutrino",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1988/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "132",
           "name": "Leon M. Lederman",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the neutrino beam method and the demonstration of the doublet structure of the leptons through the discovery of the muon neutrino",
           "portion": "1/3"
         },
         {
           "id": "133",
           "name": "Melvin Schwartz",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the neutrino beam method and the demonstration of the doublet structure of the leptons through the discovery of the muon neutrino",
           "portion": "1/3"
         },
         {
           "id": "134",
           "name": "Jack Steinberger",
-          "countries": [
-            "Switzerland"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Suisse",
           "motivation": "for the neutrino beam method and the demonstration of the doublet structure of the leptons through the discovery of the muon neutrino",
           "portion": "1/3"
         }
@@ -2000,34 +1905,30 @@
     {
       "year": 1989,
       "awarded": true,
-      "title": "Nobel de physique 1989",
-      "summary": "for the invention of the separated oscillatory fields method and its use in the hydrogen maser and other atomic clocks for the development of the ion trap technique",
+      "title": "Horloges atomiques et pieges a ions",
+      "summary": "En 1989, le prix recompense les champs oscillants separes, les horloges atomiques et les pieges a ions.",
+      "summaryOfficialEn": "for the invention of the separated oscillatory fields method and its use in the hydrogen maser and other atomic clocks for the development of the ion trap technique",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1989/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "135",
           "name": "Norman F. Ramsey",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the invention of the separated oscillatory fields method and its use in the hydrogen maser and other atomic clocks",
           "portion": "1/2"
         },
         {
           "id": "136",
           "name": "Hans G. Dehmelt",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Etats-Unis",
           "motivation": "for the development of the ion trap technique",
           "portion": "1/4"
         },
         {
           "id": "137",
           "name": "Wolfgang Paul",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for the development of the ion trap technique",
           "portion": "1/4"
         }
@@ -2036,34 +1937,30 @@
     {
       "year": 1990,
       "awarded": true,
-      "title": "Nobel de physique 1990",
-      "summary": "for their pioneering investigations concerning deep inelastic scattering of electrons on protons and bound neutrons, which have been of essential importance for the development of the quark model in particle physics",
+      "title": "Quarks dans le proton",
+      "summary": "En 1990, le prix salue la diffusion profondement inelastique, decisive pour etablir le modele des quarks.",
+      "summaryOfficialEn": "for their pioneering investigations concerning deep inelastic scattering of electrons on protons and bound neutrons, which have been of essential importance for the development of the quark model in particle physics",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1990/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "138",
           "name": "Jerome I. Friedman",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their pioneering investigations concerning deep inelastic scattering of electrons on protons and bound neutrons, which have been of essential importance for the development of the quark model in particle physics",
           "portion": "1/3"
         },
         {
           "id": "139",
           "name": "Henry W. Kendall",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their pioneering investigations concerning deep inelastic scattering of electrons on protons and bound neutrons, which have been of essential importance for the development of the quark model in particle physics",
           "portion": "1/3"
         },
         {
           "id": "140",
           "name": "Richard E. Taylor",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Canada, affilie a Etats-Unis",
           "motivation": "for their pioneering investigations concerning deep inelastic scattering of electrons on protons and bound neutrons, which have been of essential importance for the development of the quark model in particle physics",
           "portion": "1/3"
         }
@@ -2072,16 +1969,16 @@
     {
       "year": 1991,
       "awarded": true,
-      "title": "Nobel de physique 1991",
-      "summary": "for discovering that methods developed for studying order phenomena in simple systems can be generalized to more complex forms of matter, in particular to liquid crystals and polymers",
+      "title": "Matiere molle",
+      "summary": "En 1991, le prix distingue l'ordre dans la matiere complexe, des cristaux liquides aux polymeres.",
+      "summaryOfficialEn": "for discovering that methods developed for studying order phenomena in simple systems can be generalized to more complex forms of matter, in particular to liquid crystals and polymers",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1991/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "141",
           "name": "Pierre-Gilles de Gennes",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "ne en France, affilie a France",
           "motivation": "for discovering that methods developed for studying order phenomena in simple systems can be generalized to more complex forms of matter, in particular to liquid crystals and polymers",
           "portion": "1"
         }
@@ -2090,17 +1987,16 @@
     {
       "year": 1992,
       "awarded": true,
-      "title": "Nobel de physique 1992",
-      "summary": "for his invention and development of particle detectors, in particular the multiwire proportional chamber",
+      "title": "Detecteurs de particules",
+      "summary": "En 1992, le prix recompense la chambre proportionnelle multifils, detecteur cle de la physique des particules.",
+      "summaryOfficialEn": "for his invention and development of particle detectors, in particular the multiwire proportional chamber",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1992/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "142",
           "name": "Georges Charpak",
-          "countries": [
-            "France",
-            "Switzerland"
-          ],
+          "descriptor": "ne en Pologne, affilie a France",
           "motivation": "for his invention and development of particle detectors, in particular the multiwire proportional chamber",
           "portion": "1"
         }
@@ -2109,25 +2005,23 @@
     {
       "year": 1993,
       "awarded": true,
-      "title": "Nobel de physique 1993",
-      "summary": "for the discovery of a new type of pulsar, a discovery that has opened up new possibilities for the study of gravitation",
+      "title": "Pulsar binaire",
+      "summary": "En 1993, le prix consacre le pulsar binaire, laboratoire cosmique pour tester la gravitation.",
+      "summaryOfficialEn": "for the discovery of a new type of pulsar, a discovery that has opened up new possibilities for the study of gravitation",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1993/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "143",
           "name": "Russell A. Hulse",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of a new type of pulsar, a discovery that has opened up new possibilities for the study of gravitation",
           "portion": "1/2"
         },
         {
           "id": "144",
           "name": "Joseph H. Taylor Jr.",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of a new type of pulsar, a discovery that has opened up new possibilities for the study of gravitation",
           "portion": "1/2"
         }
@@ -2136,25 +2030,23 @@
     {
       "year": 1994,
       "awarded": true,
-      "title": "Nobel de physique 1994",
-      "summary": "for the development of neutron spectroscopy for the development of the neutron diffraction technique",
+      "title": "Neutrons et matiere",
+      "summary": "En 1994, le prix distingue la spectroscopie neutronique et la diffraction des neutrons.",
+      "summaryOfficialEn": "for the development of neutron spectroscopy for the development of the neutron diffraction technique",
       "learnUrl": "https://www.nobelprize.org/prizes/physics/1994/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "145",
           "name": "Bertram N. Brockhouse",
-          "countries": [
-            "Canada"
-          ],
+          "descriptor": "physicien canadien",
           "motivation": "for the development of neutron spectroscopy",
           "portion": "1/2"
         },
         {
           "id": "146",
           "name": "Clifford G. Shull",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien americain",
           "motivation": "for the development of the neutron diffraction technique",
           "portion": "1/2"
         }
@@ -2163,25 +2055,23 @@
     {
       "year": 1995,
       "awarded": true,
-      "title": "Nobel de physique 1995",
-      "summary": "for the discovery of the tau lepton for the detection of the neutrino",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/1995/advanced-information/",
+      "title": "Tau et neutrino",
+      "summary": "En 1995, le prix recompense la decouverte du lepton tau et la detection du neutrino.",
+      "summaryOfficialEn": "for the discovery of the tau lepton for the detection of the neutrino",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/1995/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "147",
           "name": "Martin L. Perl",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of the tau lepton",
           "portion": "1/2"
         },
         {
           "id": "148",
           "name": "Frederick Reines",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the detection of the neutrino",
           "portion": "1/2"
         }
@@ -2190,34 +2080,30 @@
     {
       "year": 1996,
       "awarded": true,
-      "title": "Nobel de physique 1996",
-      "summary": "for their discovery of superfluidity in helium-3",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/1996/advanced-information/",
+      "title": "Superfluidite helium-3",
+      "summary": "En 1996, le prix salue la superfluidite de l'helium-3, fluide quantique aux proprietes etonnantes.",
+      "summaryOfficialEn": "for their discovery of superfluidity in helium-3",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/1996/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "149",
           "name": "David M. Lee",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien et americain",
           "motivation": "for their discovery of superfluidity in helium-3",
           "portion": "1/3"
         },
         {
           "id": "150",
           "name": "Douglas D. Osheroff",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien americain",
           "motivation": "for their discovery of superfluidity in helium-3",
           "portion": "1/3"
         },
         {
           "id": "151",
           "name": "Robert C. Richardson",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their discovery of superfluidity in helium-3",
           "portion": "1/3"
         }
@@ -2226,34 +2112,30 @@
     {
       "year": 1997,
       "awarded": true,
-      "title": "Nobel de physique 1997",
-      "summary": "for development of methods to cool and trap atoms with laser light",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/1997/advanced-information/",
+      "title": "Atomes refroidis par laser",
+      "summary": "En 1997, le prix distingue le refroidissement et le piegeage d'atomes par laser.",
+      "summaryOfficialEn": "for development of methods to cool and trap atoms with laser light",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/1997/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "152",
           "name": "Steven Chu",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for development of methods to cool and trap atoms with laser light",
           "portion": "1/3"
         },
         {
           "id": "153",
           "name": "Claude Cohen-Tannoudji",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "physicien francais",
           "motivation": "for development of methods to cool and trap atoms with laser light",
           "portion": "1/3"
         },
         {
           "id": "154",
           "name": "William D. Phillips",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for development of methods to cool and trap atoms with laser light",
           "portion": "1/3"
         }
@@ -2262,34 +2144,30 @@
     {
       "year": 1998,
       "awarded": true,
-      "title": "Nobel de physique 1998",
-      "summary": "for their discovery of a new form of quantum fluid with fractionally charged excitations",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/1998/advanced-information/",
+      "title": "Charges fractionnaires",
+      "summary": "En 1998, le prix consacre un fluide quantique dont les excitations portent des charges fractionnaires.",
+      "summaryOfficialEn": "for their discovery of a new form of quantum fluid with fractionally charged excitations",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/1998/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "155",
           "name": "Robert B. Laughlin",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their discovery of a new form of quantum fluid with fractionally charged excitations",
           "portion": "1/3"
         },
         {
           "id": "156",
           "name": "Horst L. Störmer",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Etats-Unis",
           "motivation": "for their discovery of a new form of quantum fluid with fractionally charged excitations",
           "portion": "1/3"
         },
         {
           "id": "157",
           "name": "Daniel C. Tsui",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien chinois-americain",
           "motivation": "for their discovery of a new form of quantum fluid with fractionally charged excitations",
           "portion": "1/3"
         }
@@ -2298,25 +2176,23 @@
     {
       "year": 1999,
       "awarded": true,
-      "title": "Nobel de physique 1999",
-      "summary": "for elucidating the quantum structure of electroweak interactions in physics",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/1999/advanced-information/",
+      "title": "Interactions electrofaibles",
+      "summary": "En 1999, le prix recompense la structure quantique des interactions electrofaibles.",
+      "summaryOfficialEn": "for elucidating the quantum structure of electroweak interactions in physics",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/1999/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "158",
           "name": "Gerardus 't Hooft",
-          "countries": [
-            "the Netherlands"
-          ],
+          "descriptor": "ne en Pays-Bas, affilie a Pays-Bas",
           "motivation": "for elucidating the quantum structure of electroweak interactions in physics",
           "portion": "1/2"
         },
         {
           "id": "159",
           "name": "Martinus J.G. Veltman",
-          "countries": [
-            "the Netherlands"
-          ],
+          "descriptor": "ne en Pays-Bas",
           "motivation": "for elucidating the quantum structure of electroweak interactions in physics",
           "portion": "1/2"
         }
@@ -2325,34 +2201,30 @@
     {
       "year": 2000,
       "awarded": true,
-      "title": "Nobel de physique 2000",
-      "summary": "for developing semiconductor heterostructures used in high-speed- and opto-electronics for his part in the invention of the integrated circuit",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2000/popular-information/",
+      "title": "Electronique moderne",
+      "summary": "En 2000, le prix relie heterostructures semi-conductrices et circuit integre, deux piliers de l'electronique moderne.",
+      "summaryOfficialEn": "for developing semiconductor heterostructures used in high-speed- and opto-electronics for his part in the invention of the integrated circuit",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2000/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "726",
-          "name": "Zhores Alferov",
-          "countries": [
-            "Russia"
-          ],
+          "name": "Zhores I. Alferov",
+          "descriptor": "ne en Belarus, affilie a Russie",
           "motivation": "for developing semiconductor heterostructures used in high-speed- and opto-electronics",
           "portion": "1/4"
         },
         {
           "id": "727",
           "name": "Herbert Kroemer",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Etats-Unis",
           "motivation": "for developing semiconductor heterostructures used in high-speed- and opto-electronics",
           "portion": "1/4"
         },
         {
           "id": "728",
-          "name": "Jack Kilby",
-          "countries": [
-            "USA"
-          ],
+          "name": "Jack S. Kilby",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his part in the invention of the integrated circuit",
           "portion": "1/2"
         }
@@ -2361,34 +2233,30 @@
     {
       "year": 2001,
       "awarded": true,
-      "title": "Nobel de physique 2001",
-      "summary": "for the achievement of Bose-Einstein condensation in dilute gases of alkali atoms, and for early fundamental studies of the properties of the condensates",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2001/popular-information/",
+      "title": "Condensat de Bose-Einstein",
+      "summary": "En 2001, le prix consacre la condensation de Bose-Einstein dans des gaz atomiques dilues.",
+      "summaryOfficialEn": "for the achievement of Bose-Einstein condensation in dilute gases of alkali atoms, and for early fundamental studies of the properties of the condensates",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2001/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "738",
-          "name": "Eric Cornell",
-          "countries": [
-            "USA"
-          ],
+          "name": "Eric A. Cornell",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the achievement of Bose-Einstein condensation in dilute gases of alkali atoms, and for early fundamental studies of the properties of the condensates",
           "portion": "1/3"
         },
         {
           "id": "739",
           "name": "Wolfgang Ketterle",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Etats-Unis",
           "motivation": "for the achievement of Bose-Einstein condensation in dilute gases of alkali atoms, and for early fundamental studies of the properties of the condensates",
           "portion": "1/3"
         },
         {
           "id": "740",
-          "name": "Carl Wieman",
-          "countries": [
-            "USA"
-          ],
+          "name": "Carl E. Wieman",
+          "descriptor": "physicien americain",
           "motivation": "for the achievement of Bose-Einstein condensation in dilute gases of alkali atoms, and for early fundamental studies of the properties of the condensates",
           "portion": "1/3"
         }
@@ -2397,34 +2265,30 @@
     {
       "year": 2002,
       "awarded": true,
-      "title": "Nobel de physique 2002",
-      "summary": "for pioneering contributions to astrophysics, in particular for the detection of cosmic neutrinos for pioneering contributions to astrophysics, which have led to the discovery of cosmic X-ray sources",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2002/popular-information/",
+      "title": "Messagers cosmiques",
+      "summary": "En 2002, le prix distingue l'astrophysique des neutrinos cosmiques et des sources cosmiques de rayons X.",
+      "summaryOfficialEn": "for pioneering contributions to astrophysics, in particular for the detection of cosmic neutrinos for pioneering contributions to astrophysics, which have led to the discovery of cosmic X-ray sources",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2002/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "753",
           "name": "Raymond Davis Jr.",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for pioneering contributions to astrophysics, in particular for the detection of cosmic neutrinos",
           "portion": "1/4"
         },
         {
           "id": "754",
           "name": "Masatoshi Koshiba",
-          "countries": [
-            "Japan"
-          ],
+          "descriptor": "ne en Japon, affilie a Japon",
           "motivation": "for pioneering contributions to astrophysics, in particular for the detection of cosmic neutrinos",
           "portion": "1/4"
         },
         {
           "id": "755",
           "name": "Riccardo Giacconi",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Italie, affilie a Etats-Unis",
           "motivation": "for pioneering contributions to astrophysics, which have led to the discovery of cosmic X-ray sources",
           "portion": "1/2"
         }
@@ -2433,34 +2297,30 @@
     {
       "year": 2003,
       "awarded": true,
-      "title": "Nobel de physique 2003",
-      "summary": "for pioneering contributions to the theory of superconductors and superfluids",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2003/popular-information/",
+      "title": "Supraconducteurs et superfluides",
+      "summary": "En 2003, le prix recompense les theories des supraconducteurs et des superfluides.",
+      "summaryOfficialEn": "for pioneering contributions to the theory of superconductors and superfluids",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2003/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "766",
-          "name": "Alexei Abrikosov",
-          "countries": [
-            "USA"
-          ],
+          "name": "Alexei Alexeyevich Abrikosov",
+          "descriptor": "ne en Russie, affilie a Etats-Unis",
           "motivation": "for pioneering contributions to the theory of superconductors and superfluids",
           "portion": "1/3"
         },
         {
           "id": "767",
-          "name": "Vitaly L. Ginzburg",
-          "countries": [
-            "Russia"
-          ],
+          "name": "Vitaly Lazarevich Ginzburg",
+          "descriptor": "ne en Russie, affilie a Russie",
           "motivation": "for pioneering contributions to the theory of superconductors and superfluids",
           "portion": "1/3"
         },
         {
           "id": "768",
           "name": "Anthony J. Leggett",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Etats-Unis",
           "motivation": "for pioneering contributions to the theory of superconductors and superfluids",
           "portion": "1/3"
         }
@@ -2469,34 +2329,30 @@
     {
       "year": 2004,
       "awarded": true,
-      "title": "Nobel de physique 2004",
-      "summary": "for the discovery of asymptotic freedom in the theory of the strong interaction",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2004/popular-information/",
+      "title": "Liberte asymptotique",
+      "summary": "En 2004, le prix consacre la liberte asymptotique, propriete essentielle de l'interaction forte.",
+      "summaryOfficialEn": "for the discovery of asymptotic freedom in the theory of the strong interaction",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2004/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "776",
           "name": "David J. Gross",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien des particules et theoricien des cordes americain",
           "motivation": "for the discovery of asymptotic freedom in the theory of the strong interaction",
           "portion": "1/3"
         },
         {
           "id": "777",
           "name": "H. David Politzer",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of asymptotic freedom in the theory of the strong interaction",
           "portion": "1/3"
         },
         {
           "id": "778",
           "name": "Frank Wilczek",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of asymptotic freedom in the theory of the strong interaction",
           "portion": "1/3"
         }
@@ -2505,34 +2361,30 @@
     {
       "year": 2005,
       "awarded": true,
-      "title": "Nobel de physique 2005",
-      "summary": "for his contribution to the quantum theory of optical coherence for their contributions to the development of laser-based precision spectroscopy, including the optical frequency comb technique",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2005/popular-information/",
+      "title": "Coherence optique",
+      "summary": "En 2005, le prix distingue la coherence optique quantique et les peignes de frequences optiques.",
+      "summaryOfficialEn": "for his contribution to the quantum theory of optical coherence for their contributions to the development of laser-based precision spectroscopy, including the optical frequency comb technique",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2005/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "791",
           "name": "Roy J. Glauber",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for his contribution to the quantum theory of optical coherence",
           "portion": "1/2"
         },
         {
           "id": "792",
           "name": "John L. Hall",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their contributions to the development of laser-based precision spectroscopy, including the optical frequency comb technique",
           "portion": "1/4"
         },
         {
           "id": "793",
           "name": "Theodor W. Hänsch",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for their contributions to the development of laser-based precision spectroscopy, including the optical frequency comb technique",
           "portion": "1/4"
         }
@@ -2541,25 +2393,23 @@
     {
       "year": 2006,
       "awarded": true,
-      "title": "Nobel de physique 2006",
-      "summary": "for their discovery of the blackbody form and anisotropy of the cosmic microwave background radiation",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2006/popular-information/",
+      "title": "Rayonnement fossile",
+      "summary": "En 2006, le prix recompense la forme de corps noir et les anisotropies du rayonnement fossile cosmologique.",
+      "summaryOfficialEn": "for their discovery of the blackbody form and anisotropy of the cosmic microwave background radiation",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2006/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "804",
           "name": "John C. Mather",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their discovery of the blackbody form and anisotropy of the cosmic microwave background radiation",
           "portion": "1/2"
         },
         {
           "id": "805",
           "name": "George F. Smoot",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for their discovery of the blackbody form and anisotropy of the cosmic microwave background radiation",
           "portion": "1/2"
         }
@@ -2568,25 +2418,23 @@
     {
       "year": 2007,
       "awarded": true,
-      "title": "Nobel de physique 2007",
-      "summary": "for the discovery of Giant Magnetoresistance",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2007/popular-information/",
+      "title": "Magnetoresistance geante",
+      "summary": "En 2007, le prix salue la magnetoresistance geante, qui permet de lire des donnees magnetiques avec une sensibilite nouvelle.",
+      "summaryOfficialEn": "for the discovery of Giant Magnetoresistance",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2007/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "814",
           "name": "Albert Fert",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "physicien francais",
           "motivation": "for the discovery of Giant Magnetoresistance",
           "portion": "1/2"
         },
         {
           "id": "815",
           "name": "Peter Grünberg",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Tchequie, affilie a Allemagne",
           "motivation": "for the discovery of Giant Magnetoresistance",
           "portion": "1/2"
         }
@@ -2595,34 +2443,30 @@
     {
       "year": 2008,
       "awarded": true,
-      "title": "Nobel de physique 2008",
-      "summary": "for the discovery of the mechanism of spontaneous broken symmetry in subatomic physics for the discovery of the origin of the broken symmetry which predicts the existence of at least three families of quarks in nature",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2008/popular-information/",
+      "title": "Brisure de symetrie",
+      "summary": "En 2008, le prix consacre la brisure spontanee de symetrie et l'origine de familles de quarks.",
+      "summaryOfficialEn": "for the discovery of the mechanism of spontaneous broken symmetry in subatomic physics for the discovery of the origin of the broken symmetry which predicts the existence of at least three families of quarks in nature",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2008/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "826",
           "name": "Yoichiro Nambu",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Japon, affilie a Etats-Unis",
           "motivation": "for the discovery of the mechanism of spontaneous broken symmetry in subatomic physics",
           "portion": "1/2"
         },
         {
           "id": "827",
           "name": "Makoto Kobayashi",
-          "countries": [
-            "Japan"
-          ],
+          "descriptor": "ne en Japon, affilie a Japon",
           "motivation": "for the discovery of the origin of the broken symmetry which predicts the existence of at least three families of quarks in nature",
           "portion": "1/4"
         },
         {
           "id": "828",
           "name": "Toshihide Maskawa",
-          "countries": [
-            "Japan"
-          ],
+          "descriptor": "ne en Japon, affilie a Japon",
           "motivation": "for the discovery of the origin of the broken symmetry which predicts the existence of at least three families of quarks in nature",
           "portion": "1/4"
         }
@@ -2631,35 +2475,30 @@
     {
       "year": 2009,
       "awarded": true,
-      "title": "Nobel de physique 2009",
-      "summary": "for groundbreaking achievements concerning the transmission of light in fibers for optical communication for the invention of an imaging semiconductor circuit - the CCD sensor",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2009/popular-information/",
+      "title": "Fibres optiques et CCD",
+      "summary": "En 2009, le prix relie fibres optiques de communication et capteurs CCD, deux technologies majeures de l'information.",
+      "summaryOfficialEn": "for groundbreaking achievements concerning the transmission of light in fibers for optical communication for the invention of an imaging semiconductor circuit - the CCD sensor",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2009/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "838",
-          "name": "Charles K. Kao",
-          "countries": [
-            "United Kingdom",
-            "China"
-          ],
+          "name": "Charles Kuen Kao",
+          "descriptor": "hong kong electrical ingenieur",
           "motivation": "for groundbreaking achievements concerning the transmission of light in fibers for optical communication",
           "portion": "1/2"
         },
         {
           "id": "839",
           "name": "Willard S. Boyle",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Canada, affilie a Etats-Unis",
           "motivation": "for the invention of an imaging semiconductor circuit - the CCD sensor",
           "portion": "1/4"
         },
         {
           "id": "840",
           "name": "George E. Smith",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the invention of an imaging semiconductor circuit - the CCD sensor",
           "portion": "1/4"
         }
@@ -2668,25 +2507,23 @@
     {
       "year": 2010,
       "awarded": true,
-      "title": "Nobel de physique 2010",
-      "summary": "for groundbreaking experiments regarding the two-dimensional material graphene",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2010/popular-information/",
+      "title": "Graphene",
+      "summary": "En 2010, le prix distingue le graphene, cristal de carbone epais d'un seul atome aux proprietes exceptionnelles.",
+      "summaryOfficialEn": "for groundbreaking experiments regarding the two-dimensional material graphene",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2010/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "849",
           "name": "Andre Geim",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "physicien neerlandais-britannique",
           "motivation": "for groundbreaking experiments regarding the two-dimensional material graphene",
           "portion": "1/2"
         },
         {
           "id": "850",
           "name": "Konstantin Novoselov",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "ne en Russie, affilie a Royaume-Uni",
           "motivation": "for groundbreaking experiments regarding the two-dimensional material graphene",
           "portion": "1/2"
         }
@@ -2695,34 +2532,30 @@
     {
       "year": 2011,
       "awarded": true,
-      "title": "Nobel de physique 2011",
-      "summary": "for the discovery of the accelerating expansion of the Universe through observations of distant supernovae",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2011/popular-information/",
+      "title": "Expansion acceleree",
+      "summary": "En 2011, le prix recompense la decouverte de l'expansion acceleree de l'Univers par l'observation de supernovas lointaines.",
+      "summaryOfficialEn": "for the discovery of the accelerating expansion of the Universe through observations of distant supernovae",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2011/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "864",
           "name": "Saul Perlmutter",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for the discovery of the accelerating expansion of the Universe through observations of distant supernovae",
           "portion": "1/2"
         },
         {
           "id": "865",
           "name": "Brian P. Schmidt",
-          "countries": [
-            "Australia"
-          ],
+          "descriptor": "astrophysicien australien",
           "motivation": "for the discovery of the accelerating expansion of the Universe through observations of distant supernovae",
           "portion": "1/4"
         },
         {
           "id": "866",
           "name": "Adam G. Riess",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "astrophysicien americain",
           "motivation": "for the discovery of the accelerating expansion of the Universe through observations of distant supernovae",
           "portion": "1/4"
         }
@@ -2731,25 +2564,23 @@
     {
       "year": 2012,
       "awarded": true,
-      "title": "Nobel de physique 2012",
-      "summary": "for ground-breaking experimental methods that enable measuring and manipulation of individual quantum systems",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2012/popular-information/",
+      "title": "Systemes quantiques individuels",
+      "summary": "En 2012, le prix consacre la mesure et la manipulation de systemes quantiques individuels.",
+      "summaryOfficialEn": "for ground-breaking experimental methods that enable measuring and manipulation of individual quantum systems",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2012/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "876",
           "name": "Serge Haroche",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "ne en Morocco, affilie a France",
           "motivation": "for ground-breaking experimental methods that enable measuring and manipulation of individual quantum systems",
           "portion": "1/2"
         },
         {
           "id": "877",
           "name": "David J. Wineland",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien americain",
           "motivation": "for ground-breaking experimental methods that enable measuring and manipulation of individual quantum systems",
           "portion": "1/2"
         }
@@ -2758,25 +2589,23 @@
     {
       "year": 2013,
       "awarded": true,
-      "title": "Nobel de physique 2013",
-      "summary": "for the theoretical discovery of a mechanism that contributes to our understanding of the origin of mass of subatomic particles, and which recently was confirmed through the discovery of the predicted fundamental particle, by the ATLAS and CMS experiments at CERN's Large Hadron Collider",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2013/popular-information/",
+      "title": "Mecanisme de Higgs",
+      "summary": "En 2013, le prix distingue le mecanisme de Higgs, qui explique l'origine de la masse de particules elementaires.",
+      "summaryOfficialEn": "for the theoretical discovery of a mechanism that contributes to our understanding of the origin of mass of subatomic particles, and which recently was confirmed through the discovery of the predicted fundamental particle, by the ATLAS and CMS experiments at CERN's Large Hadron Collider",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2013/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "887",
           "name": "François Englert",
-          "countries": [
-            "Belgium"
-          ],
+          "descriptor": "ne en Belgique, affilie a Belgique",
           "motivation": "for the theoretical discovery of a mechanism that contributes to our understanding of the origin of mass of subatomic particles, and which recently was confirmed through the discovery of the predicted fundamental particle, by the ATLAS and CMS experiments at CERN's Large Hadron Collider",
           "portion": "1/2"
         },
         {
           "id": "888",
-          "name": "Peter Higgs",
-          "countries": [
-            "United Kingdom"
-          ],
+          "name": "Peter W. Higgs",
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for the theoretical discovery of a mechanism that contributes to our understanding of the origin of mass of subatomic particles, and which recently was confirmed through the discovery of the predicted fundamental particle, by the ATLAS and CMS experiments at CERN's Large Hadron Collider",
           "portion": "1/2"
         }
@@ -2785,34 +2614,30 @@
     {
       "year": 2014,
       "awarded": true,
-      "title": "Nobel de physique 2014",
-      "summary": "for the invention of efficient blue light-emitting diodes which has enabled bright and energy-saving white light sources",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2014/popular-information/",
+      "title": "LED bleues",
+      "summary": "En 2014, le prix recompense les diodes electroluminescentes bleues, qui rendent possibles les sources de lumiere blanche efficaces.",
+      "summaryOfficialEn": "for the invention of efficient blue light-emitting diodes which has enabled bright and energy-saving white light sources",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2014/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "906",
           "name": "Isamu Akasaki",
-          "countries": [
-            "Japan"
-          ],
+          "descriptor": "ne en Japon, affilie a Japon",
           "motivation": "for the invention of efficient blue light-emitting diodes which has enabled bright and energy-saving white light sources",
           "portion": "1/3"
         },
         {
           "id": "907",
           "name": "Hiroshi Amano",
-          "countries": [
-            "Japan"
-          ],
+          "descriptor": "ne en Japon, affilie a Japon",
           "motivation": "for the invention of efficient blue light-emitting diodes which has enabled bright and energy-saving white light sources",
           "portion": "1/3"
         },
         {
           "id": "908",
           "name": "Shuji Nakamura",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Japon, affilie a Etats-Unis",
           "motivation": "for the invention of efficient blue light-emitting diodes which has enabled bright and energy-saving white light sources",
           "portion": "1/3"
         }
@@ -2821,25 +2646,23 @@
     {
       "year": 2015,
       "awarded": true,
-      "title": "Nobel de physique 2015",
-      "summary": "for the discovery of neutrino oscillations, which shows that neutrinos have mass",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2015/popular-information/",
+      "title": "Oscillations de neutrinos",
+      "summary": "En 2015, le prix consacre les oscillations de neutrinos, preuve que ces particules ont une masse.",
+      "summaryOfficialEn": "for the discovery of neutrino oscillations, which shows that neutrinos have mass",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2015/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "919",
           "name": "Takaaki Kajita",
-          "countries": [
-            "Japan"
-          ],
+          "descriptor": "ne en Japon, affilie a Japon",
           "motivation": "for the discovery of neutrino oscillations, which shows that neutrinos have mass",
           "portion": "1/2"
         },
         {
           "id": "920",
           "name": "Arthur B. McDonald",
-          "countries": [
-            "Canada"
-          ],
+          "descriptor": "astrophysicien canadien",
           "motivation": "for the discovery of neutrino oscillations, which shows that neutrinos have mass",
           "portion": "1/2"
         }
@@ -2848,34 +2671,30 @@
     {
       "year": 2016,
       "awarded": true,
-      "title": "Nobel de physique 2016",
-      "summary": "for theoretical discoveries of topological phase transitions and topological phases of matter",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2016/popular-information/",
+      "title": "Topologie de la matiere",
+      "summary": "En 2016, le prix distingue les transitions de phase topologiques et les phases topologiques de la matiere.",
+      "summaryOfficialEn": "for theoretical discoveries of topological phase transitions and topological phases of matter",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2016/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "928",
           "name": "David J. Thouless",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Etats-Unis",
           "motivation": "for theoretical discoveries of topological phase transitions and topological phases of matter",
           "portion": "1/2"
         },
         {
           "id": "929",
           "name": "F. Duncan M. Haldane",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Etats-Unis",
           "motivation": "for theoretical discoveries of topological phase transitions and topological phases of matter",
           "portion": "1/4"
         },
         {
           "id": "930",
           "name": "J. Michael Kosterlitz",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Etats-Unis",
           "motivation": "for theoretical discoveries of topological phase transitions and topological phases of matter",
           "portion": "1/4"
         }
@@ -2884,34 +2703,30 @@
     {
       "year": 2017,
       "awarded": true,
-      "title": "Nobel de physique 2017",
-      "summary": "for decisive contributions to the LIGO detector and the observation of gravitational waves",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2017/popular-information/",
+      "title": "LIGO et ondes gravitationnelles",
+      "summary": "En 2017, le prix recompense LIGO et la premiere observation directe des ondes gravitationnelles.",
+      "summaryOfficialEn": "for decisive contributions to the LIGO detector and the observation of gravitational waves",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2017/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "941",
           "name": "Rainer Weiss",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Allemagne",
           "motivation": "for decisive contributions to the LIGO detector and the observation of gravitational waves",
           "portion": "1/2"
         },
         {
           "id": "942",
           "name": "Barry C. Barish",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien americain",
           "motivation": "for decisive contributions to the LIGO detector and the observation of gravitational waves",
           "portion": "1/4"
         },
         {
           "id": "943",
           "name": "Kip S. Thorne",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis",
           "motivation": "for decisive contributions to the LIGO detector and the observation of gravitational waves",
           "portion": "1/4"
         }
@@ -2920,35 +2735,30 @@
     {
       "year": 2018,
       "awarded": true,
-      "title": "Nobel de physique 2018",
-      "summary": "for the optical tweezers and their application to biological systems for their method of generating high-intensity, ultra-short optical pulses",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2018/popular-information/",
+      "title": "Pinces optiques et lasers ultracourts",
+      "summary": "En 2018, le prix relie pinces optiques et impulsions laser ultracourtes, deux manieres de saisir ou sonder l'infiniment petit.",
+      "summaryOfficialEn": "for the optical tweezers and their application to biological systems for their method of generating high-intensity, ultra-short optical pulses",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2018/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "960",
           "name": "Arthur Ashkin",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien americain",
           "motivation": "for the optical tweezers and their application to biological systems",
           "portion": "1/2"
         },
         {
           "id": "961",
           "name": "Gérard Mourou",
-          "countries": [
-            "France",
-            "USA"
-          ],
+          "descriptor": "ne en France, affilie a France",
           "motivation": "for their method of generating high-intensity, ultra-short optical pulses",
           "portion": "1/4"
         },
         {
           "id": "962",
           "name": "Donna Strickland",
-          "countries": [
-            "Canada"
-          ],
+          "descriptor": "physicienne et ingenieure canadienne",
           "motivation": "for their method of generating high-intensity, ultra-short optical pulses",
           "portion": "1/4"
         }
@@ -2957,35 +2767,30 @@
     {
       "year": 2019,
       "awarded": true,
-      "title": "Nobel de physique 2019",
-      "summary": "for theoretical discoveries in physical cosmology for the discovery of an exoplanet orbiting a solar-type star",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2019/popular-information/",
+      "title": "Cosmologie et exoplanetes",
+      "summary": "En 2019, le prix distingue la cosmologie physique et la decouverte d'une exoplanete autour d'une etoile semblable au Soleil.",
+      "summaryOfficialEn": "for theoretical discoveries in physical cosmology for the discovery of an exoplanet orbiting a solar-type star",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2019/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "973",
           "name": "James Peebles",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Canada, affilie a Etats-Unis",
           "motivation": "for theoretical discoveries in physical cosmology",
           "portion": "1/2"
         },
         {
           "id": "974",
           "name": "Michel Mayor",
-          "countries": [
-            "Switzerland"
-          ],
+          "descriptor": "ne en Suisse, affilie a Suisse",
           "motivation": "for the discovery of an exoplanet orbiting a solar-type star",
           "portion": "1/4"
         },
         {
           "id": "975",
           "name": "Didier Queloz",
-          "countries": [
-            "Switzerland",
-            "United Kingdom"
-          ],
+          "descriptor": "astronome suisse",
           "motivation": "for the discovery of an exoplanet orbiting a solar-type star",
           "portion": "1/4"
         }
@@ -2994,35 +2799,30 @@
     {
       "year": 2020,
       "awarded": true,
-      "title": "Nobel de physique 2020",
-      "summary": "for the discovery that black hole formation is a robust prediction of the general theory of relativity for the discovery of a supermassive compact object at the centre of our galaxy",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2020/popular-information/",
+      "title": "Trous noirs",
+      "summary": "En 2020, le prix consacre les trous noirs, de leur prediction relativiste a l'objet compact au centre de la Voie lactee.",
+      "summaryOfficialEn": "for the discovery that black hole formation is a robust prediction of the general theory of relativity for the discovery of a supermassive compact object at the centre of our galaxy",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2020/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "988",
           "name": "Roger Penrose",
-          "countries": [
-            "United Kingdom"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Royaume-Uni",
           "motivation": "for the discovery that black hole formation is a robust prediction of the general theory of relativity",
           "portion": "1/2"
         },
         {
           "id": "989",
           "name": "Reinhard Genzel",
-          "countries": [
-            "Germany",
-            "USA"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for the discovery of a supermassive compact object at the centre of our galaxy",
           "portion": "1/4"
         },
         {
           "id": "990",
           "name": "Andrea Ghez",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "astronome americaine",
           "motivation": "for the discovery of a supermassive compact object at the centre of our galaxy",
           "portion": "1/4"
         }
@@ -3031,34 +2831,30 @@
     {
       "year": 2021,
       "awarded": true,
-      "title": "Nobel de physique 2021",
-      "summary": "for the physical modelling of Earth’s climate, quantifying variability and reliably predicting global warming for the discovery of the interplay of disorder and fluctuations in physical systems from atomic to planetary scales",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2021/popular-information/",
+      "title": "Climat, hasard et fluctuations",
+      "summary": "En 2021, le prix relie modelisation du climat et physique des systemes desordonnes, ou fluctuations et hasard deviennent calculables.",
+      "summaryOfficialEn": "for the physical modelling of Earth’s climate, quantifying variability and reliably predicting global warming for the discovery of the interplay of disorder and fluctuations in physical systems from atomic to planetary scales",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2021/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "999",
           "name": "Syukuro Manabe",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Japon, affilie a Etats-Unis",
           "motivation": "for the physical modelling of Earth’s climate, quantifying variability and reliably predicting global warming",
           "portion": "1/4"
         },
         {
           "id": "1000",
           "name": "Klaus Hasselmann",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "ne en Allemagne, affilie a Allemagne",
           "motivation": "for the physical modelling of Earth’s climate, quantifying variability and reliably predicting global warming",
           "portion": "1/4"
         },
         {
           "id": "1001",
           "name": "Giorgio Parisi",
-          "countries": [
-            "Italy"
-          ],
+          "descriptor": "ne en Italie, affilie a Italie",
           "motivation": "for the discovery of the interplay of disorder and fluctuations in physical systems from atomic to planetary scales",
           "portion": "1/2"
         }
@@ -3067,34 +2863,30 @@
     {
       "year": 2022,
       "awarded": true,
-      "title": "Nobel de physique 2022",
-      "summary": "for experiments with entangled photons, establishing the violation of Bell inequalities and  pioneering quantum information science",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2022/popular-information/",
+      "title": "Intrication quantique",
+      "summary": "En 2022, le prix recompense l'intrication quantique, les inegalites de Bell et les bases experimentales de l'information quantique.",
+      "summaryOfficialEn": "for experiments with entangled photons, establishing the violation of Bell inequalities and  pioneering quantum information science",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2022/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "1012",
           "name": "Alain Aspect",
-          "countries": [
-            "France"
-          ],
+          "descriptor": "physicien francais",
           "motivation": "for experiments with entangled photons, establishing the violation of Bell inequalities and  pioneering quantum information science",
           "portion": "1/3"
         },
         {
           "id": "1013",
-          "name": "John Clauser",
-          "countries": [
-            "USA"
-          ],
+          "name": "John F. Clauser",
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for experiments with entangled photons, establishing the violation of Bell inequalities and  pioneering quantum information science",
           "portion": "1/3"
         },
         {
           "id": "1014",
           "name": "Anton Zeilinger",
-          "countries": [
-            "Austria"
-          ],
+          "descriptor": "physicien quantique autrichien",
           "motivation": "for experiments with entangled photons, establishing the violation of Bell inequalities and  pioneering quantum information science",
           "portion": "1/3"
         }
@@ -3103,34 +2895,30 @@
     {
       "year": 2023,
       "awarded": true,
-      "title": "Nobel de physique 2023",
-      "summary": "for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2023/popular-information/",
+      "title": "Impulsions attosecondes",
+      "summary": "En 2023, le prix distingue les impulsions attosecondes, assez breves pour suivre le mouvement des electrons dans la matiere.",
+      "summaryOfficialEn": "for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2023/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "1026",
           "name": "Pierre Agostini",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "physicien francais",
           "motivation": "for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter",
           "portion": "1/3"
         },
         {
           "id": "1027",
           "name": "Ferenc Krausz",
-          "countries": [
-            "Germany"
-          ],
+          "descriptor": "physicien hongrois-autrichien",
           "motivation": "for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter",
           "portion": "1/3"
         },
         {
           "id": "1028",
           "name": "Anne L’Huillier",
-          "countries": [
-            "Sweden"
-          ],
+          "descriptor": "physicienne franco-suedoise",
           "motivation": "for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter",
           "portion": "1/3"
         }
@@ -3139,25 +2927,23 @@
     {
       "year": 2024,
       "awarded": true,
-      "title": "Nobel de physique 2024",
-      "summary": "for foundational discoveries and inventions that enable machine learning with artificial neural networks",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2024/popular-information/",
+      "title": "Reseaux de neurones",
+      "summary": "En 2024, le prix recompense les idees physiques qui ont rendu possibles les reseaux de neurones artificiels modernes.",
+      "summaryOfficialEn": "for foundational discoveries and inventions that enable machine learning with artificial neural networks",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2024/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "1037",
           "name": "John J. Hopfield",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Etats-Unis, affilie a Etats-Unis",
           "motivation": "for foundational discoveries and inventions that enable machine learning with artificial neural networks",
           "portion": "1/2"
         },
         {
           "id": "1038",
           "name": "Geoffrey Hinton",
-          "countries": [
-            "Canada"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Canada",
           "motivation": "for foundational discoveries and inventions that enable machine learning with artificial neural networks",
           "portion": "1/2"
         }
@@ -3166,34 +2952,30 @@
     {
       "year": 2025,
       "awarded": true,
-      "title": "Nobel de physique 2025",
-      "summary": "for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit",
-      "learnUrl": "https://www.nobelprize.org/prizes/physics/2025/popular-information/",
+      "title": "Circuit quantique macroscopique",
+      "summary": "En 2025, le prix consacre l'effet tunnel quantique macroscopique et la quantification de l'energie dans un circuit electrique.",
+      "summaryOfficialEn": "for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit",
+      "learnUrl": "https://www.nobelprize.org/prizes/physics/2025/summary/",
+      "reason": "",
       "laureates": [
         {
           "id": "1050",
           "name": "John Clarke",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en Royaume-Uni, affilie a Etats-Unis",
           "motivation": "for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit",
           "portion": "1/3"
         },
         {
           "id": "1051",
           "name": "Michel H. Devoret",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "ne en France, affilie a Etats-Unis",
           "motivation": "for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit",
           "portion": "1/3"
         },
         {
           "id": "1052",
           "name": "John M. Martinis",
-          "countries": [
-            "USA"
-          ],
+          "descriptor": "affilie a Etats-Unis",
           "motivation": "for the discovery of macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit",
           "portion": "1/3"
         }
