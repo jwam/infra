@@ -48,3 +48,40 @@ interfaces. Ne pas exposer ces ports sur Internet.
 File Browser et JupyterLab sont sans authentification dans cette premiere
 version, pour garder l'usage fluide sur le tailnet. Si le tailnet accueille des
 machines non familiales, ajouter une authentification avant usage reel.
+
+## Diagnostic rapide
+
+Sur Dirac :
+
+```bash
+hostname
+whoami
+tailscale status
+tailscale ip -4
+mountpoint /data
+lsblk -f
+cd ~/workspace/infra/services/dirac-portal
+cat .env
+docker compose ps
+docker compose logs --tail=80
+curl -I "http://$(tailscale ip -4 | head -n 1):8090/"
+curl -I "http://$(tailscale ip -4 | head -n 1):8092/"
+curl -I "http://$(tailscale ip -4 | head -n 1):8888/lab"
+```
+
+Depuis le MacBook :
+
+```bash
+ssh dirac 'tailscale ip -4 | head -n 1'
+ssh dirac 'cd ~/workspace/infra/services/dirac-portal && docker compose ps'
+curl -I "http://$(ssh dirac 'tailscale ip -4 | head -n 1'):8090/"
+curl -I "http://$(ssh dirac 'tailscale ip -4 | head -n 1'):8092/"
+curl -I "http://$(ssh dirac 'tailscale ip -4 | head -n 1'):8888/lab"
+```
+
+Cas frequents :
+
+- `/data` existe mais n'est pas un point de montage : le script refuse a juste titre pour ne pas ecrire sur le NVMe systeme.
+- `TAILSCALE_IP` dans `services/dirac-portal/.env` ne correspond plus a `tailscale ip -4` : relancer `TARGET_USER=ulygaufre ./bootstrap/install-dirac-portal.sh`.
+- Un conteneur est `Exited` : lire `docker compose logs --tail=80`.
+- `curl` depuis Dirac fonctionne mais pas depuis le MacBook ou l'iPhone : verifier que le client est bien connecte au tailnet et qu'il atteint l'IP Tailscale de Dirac.
