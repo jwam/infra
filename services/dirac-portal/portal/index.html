@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dirac Portal</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=20260705c">
+    <script src="app.js?v=20260705c" defer></script>
   </head>
   <body>
     <main class="shell">
@@ -54,13 +54,17 @@
 
       <section class="fact-panel" aria-label="Fait historique">
         <p class="eyebrow">Nobel de physique</p>
-        <h2 id="fact-title">Un fait a retenir</h2>
+        <h2 id="fact-title">Explorer par annee</h2>
         <p id="fact-body"></p>
+        <p id="fact-meta" class="fact-meta"></p>
+        <form id="nobel-form" class="search-form nobel-form">
+          <select id="nobel-year" name="nobel-year" aria-label="Annee Nobel de physique"></select>
+        </form>
         <div class="fact-actions">
+          <button id="nobel-prev" class="pill-link" type="button">Annee precedente</button>
           <a id="fact-link" class="pill-link" href="#" target="_blank" rel="noopener">En savoir plus</a>
-          <button id="fact-notebook" class="pill-button" type="button">Generer un notebook</button>
+          <button id="nobel-next" class="pill-link" type="button">Annee suivante</button>
         </div>
-        <div id="fact-status" class="fact-status"></div>
       </section>
     </main>
   </body>

@@ -7,52 +7,22 @@ const filebrowserLink = document.querySelector("#filebrowser-link");
 const jupyterLink = document.querySelector("#jupyter-link");
 const factTitle = document.querySelector("#fact-title");
 const factBody = document.querySelector("#fact-body");
+const factMeta = document.querySelector("#fact-meta");
 const factLink = document.querySelector("#fact-link");
-const factNotebook = document.querySelector("#fact-notebook");
-const factStatus = document.querySelector("#fact-status");
+const nobelForm = document.querySelector("#nobel-form");
+const nobelYear = document.querySelector("#nobel-year");
+const nobelPrev = document.querySelector("#nobel-prev");
+const nobelNext = document.querySelector("#nobel-next");
 
 let timer = null;
 let controller = null;
+let currentNobelYear = null;
+let nobelDataset = [];
 
 const labels = {
   documents: "DOC",
   codex: "CODE"
 };
-
-const facts = [
-  {
-    slug: "physics-1921-einstein",
-    title: "1921 - Einstein et l'effet photoelectrique",
-    body: "Le Nobel 1921 recompense l'explication de l'effet photoelectrique. C'est une porte d'entree concrete vers la quantification de la lumiere, l'energie hf et le lien entre mesure experimentale et modele theorique.",
-    learnUrl: "https://www.nobelprize.org/prizes/physics/1921/summary/"
-  },
-  {
-    slug: "physics-2012-haroche-wineland",
-    title: "2012 - Haroche et Wineland, les systemes quantiques individuels",
-    body: "Le Nobel 2012 marque une etape cle dans le controle d'objets quantiques uniques. C'est un excellent point d'entree vers les oscillations de Rabi, la mesure quantique et l'information quantique experimentale.",
-    learnUrl: "https://www.nobelprize.org/prizes/physics/2012/summary/"
-  },
-  {
-    slug: "physics-2017-ligo",
-    title: "2017 - LIGO et les ondes gravitationnelles",
-    body: "Le Nobel 2017 consacre la detection directe des ondes gravitationnelles. Cela relie relativite generale, traitement du signal et astrophysique observationnelle dans un meme recit scientifique.",
-    learnUrl: "https://www.nobelprize.org/prizes/physics/2017/summary/"
-  },
-  {
-    slug: "physics-2022-entanglement",
-    title: "2022 - Aspect, Clauser, Zeilinger et l'intrication",
-    body: "Le Nobel 2022 s'appuie sur des tests de Bell et sur l'intrication quantique. C'est un pivot naturel pour parler de correlations, d'inegalites CHSH et d'information quantique.",
-    learnUrl: "https://www.nobelprize.org/prizes/physics/2022/summary/"
-  },
-  {
-    slug: "physics-2023-attosecond",
-    title: "2023 - Les impulsions attosecondes",
-    body: "Le Nobel 2023 ouvre la porte aux dynamiques ultrarapides de l'electron. Le sujet est ideal pour relier onde electromagnetique, enveloppe temporelle et echelles de temps extremes.",
-    learnUrl: "https://www.nobelprize.org/prizes/physics/2023/summary/"
-  }
-];
-
-let currentFact = facts[0];
 
 function serviceUrl(port, path = "") {
   return `${window.location.protocol}//${window.location.hostname}:${port}${path}`;
@@ -61,14 +31,6 @@ function serviceUrl(port, path = "") {
 function setupServiceLinks() {
   filebrowserLink.href = serviceUrl(8092);
   jupyterLink.href = serviceUrl(8888, "/lab");
-}
-
-function setupFact() {
-  currentFact = facts[Math.floor(Math.random() * facts.length)];
-  factTitle.textContent = currentFact.title;
-  factBody.textContent = currentFact.body;
-  factLink.href = currentFact.learnUrl;
-  factStatus.textContent = "";
 }
 
 function escapeHtml(value) {
@@ -102,45 +64,27 @@ function formatSize(bytes) {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
-async function createNotebook() {
-  if (!currentFact) {
-    return;
-  }
-
-  factNotebook.disabled = true;
-  factStatus.textContent = "Generation du notebook...";
+async function fetchWithSearchApiFallback(path, options = {}) {
+  let response;
 
   try {
-    let response = await fetch("/api/nobel-notebook", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ slug: currentFact.slug })
-    });
-
-    if (response.status === 502 || response.status === 503 || response.status === 504) {
-      response = await fetch(serviceUrl(8091, "/api/nobel-notebook"), {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ slug: currentFact.slug })
-      });
-    }
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-    factStatus.textContent = "Notebook cree. Ouverture dans JupyterLab...";
-    window.open(serviceUrl(8888, `/lab/tree/${data.jupyter_path}`), "_blank", "noopener");
+    response = await fetch(path, options);
   } catch (error) {
-    factStatus.textContent = `Echec generation notebook: ${error.message}`;
-  } finally {
-    factNotebook.disabled = false;
+    response = null;
+    if (error.name === "AbortError") {
+      throw error;
+    }
   }
+
+  if (response?.ok) {
+    return response;
+  }
+
+  if (response && response.status < 500) {
+    return response;
+  }
+
+  return fetch(serviceUrl(8091, path), options);
 }
 
 function render(items, query) {
@@ -200,15 +144,9 @@ async function searchNow() {
   });
 
   try {
-    let response = await fetch(`/api/search?${params}`, {
+    const response = await fetchWithSearchApiFallback(`/api/search?${params}`, {
       signal: controller.signal
     });
-
-    if (response.status === 502 || response.status === 503 || response.status === 504) {
-      response = await fetch(serviceUrl(8091, `/api/search?${params}`), {
-        signal: controller.signal
-      });
-    }
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
@@ -227,8 +165,86 @@ function scheduleSearch() {
   timer = setTimeout(searchNow, 140);
 }
 
+function laureatesText(yearEntry) {
+  if (!yearEntry.awarded || !yearEntry.laureates.length) {
+    return "Aucun laureat cette annee.";
+  }
+
+  const parts = yearEntry.laureates.map((laureate) => {
+    const countries = (laureate.countries || []).join(", ");
+    if (!countries) {
+      return laureate.name;
+    }
+    return `${laureate.name} (${countries})`;
+  });
+
+  return `Laureats : ${parts.join(" ; ")}`;
+}
+
+function yearIndex(year) {
+  return nobelDataset.findIndex((entry) => entry.year === year);
+}
+
+function updateNobelNavState() {
+  const index = yearIndex(currentNobelYear);
+  nobelPrev.disabled = index <= 0;
+  nobelNext.disabled = index === -1 || index >= nobelDataset.length - 1;
+}
+
+function renderNobelYear(year) {
+  const entry = nobelDataset.find((item) => item.year === year);
+  if (!entry) {
+    return;
+  }
+
+  currentNobelYear = year;
+  nobelYear.value = String(year);
+  factTitle.textContent = entry.title;
+  factBody.textContent = entry.summary;
+  factMeta.textContent = laureatesText(entry);
+  factLink.href = entry.learnUrl;
+  updateNobelNavState();
+}
+
+function shiftNobelYear(delta) {
+  const index = yearIndex(currentNobelYear);
+  const nextIndex = index + delta;
+  if (nextIndex < 0 || nextIndex >= nobelDataset.length) {
+    return;
+  }
+  renderNobelYear(nobelDataset[nextIndex].year);
+}
+
+async function setupNobelExplorer() {
+  try {
+    const response = await fetch("nobel-physics.json?v=20260705c", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const payload = await response.json();
+    nobelDataset = payload.years || [];
+    if (!nobelDataset.length) {
+      throw new Error("empty dataset");
+    }
+
+    nobelYear.innerHTML = nobelDataset
+      .map((entry) => `<option value="${entry.year}">${entry.year}</option>`)
+      .join("");
+
+    renderNobelYear(nobelDataset[nobelDataset.length - 1].year);
+  } catch (error) {
+    factTitle.textContent = "Nobel de physique";
+    factBody.textContent = `Impossible de charger les donnees Nobel: ${error.message}`;
+    factMeta.textContent = "";
+    factLink.href = "https://www.nobelprize.org/prizes/physics/";
+    nobelPrev.disabled = true;
+    nobelNext.disabled = true;
+  }
+}
+
 setupServiceLinks();
-setupFact();
+setupNobelExplorer();
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -237,4 +253,16 @@ form.addEventListener("submit", (event) => {
 
 input.addEventListener("input", scheduleSearch);
 scope.addEventListener("change", searchNow);
-factNotebook.addEventListener("click", createNotebook);
+nobelForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderNobelYear(Number(nobelYear.value));
+});
+nobelYear.addEventListener("change", () => {
+  renderNobelYear(Number(nobelYear.value));
+});
+nobelPrev.addEventListener("click", () => {
+  shiftNobelYear(-1);
+});
+nobelNext.addEventListener("click", () => {
+  shiftNobelYear(1);
+});

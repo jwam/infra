@@ -21,70 +21,6 @@ ROOTS = {
 }
 PORT = int(os.environ.get("SEARCH_PORT", "8091"))
 FD_BIN = os.environ.get("FD_BIN") or shutil.which("fd") or shutil.which("fdfind")
-NOTEBOOK_DIR = "nobel-physics"
-
-NOBEL_NOTEBOOKS = {
-    "physics-1921-einstein": {
-        "title": "Albert Einstein - Nobel de physique 1921",
-        "summary": "Effet photoelectrique, quanta de lumiere et seuil en frequence.",
-        "context": "Ce notebook prend le Nobel 1921 comme porte d'entree vers la naissance de la physique quantique experimentale.",
-        "course": "Le point cle est la relation E = h f. Au-dessus d'une frequence seuil, un metal peut emettre des electrons. L'energie cinetique maximale depend lineairement de la frequence.",
-        "equations": "$$E_{photon} = h f$$\n$$K_{max} = h f - \\phi$$\n$$e V_s = h f - \\phi$$",
-        "links": [
-            ["Nobel Prize summary", "https://www.nobelprize.org/prizes/physics/1921/summary/"],
-            ["Nobel Prize presentation speech", "https://www.nobelprize.org/prizes/physics/1921/ceremony-speech/"],
-        ],
-        "plot_code": """import numpy as np\nimport matplotlib.pyplot as plt\nfrom ipywidgets import FloatSlider, interact\n\nh = 4.135667696e-15  # eV.s\n\ndef photoelectric(phi=2.3, fmin=4.0, fmax=12.0):\n    freq = np.linspace(fmin, fmax, 400) * 1e14\n    kinetic = np.maximum(h * freq - phi, 0)\n    threshold = phi / h / 1e14\n\n    plt.figure(figsize=(8, 4.5))\n    plt.plot(freq / 1e14, kinetic, lw=2)\n    plt.axvline(threshold, ls='--', color='crimson', label=f'seuil = {threshold:.2f} x 1e14 Hz')\n    plt.xlabel('Frequence (x 1e14 Hz)')\n    plt.ylabel('Energie cinetique max (eV)')\n    plt.title('Effet photoelectrique')\n    plt.grid(alpha=0.25)\n    plt.legend()\n    plt.show()\n\ninteract(photoelectric, phi=FloatSlider(value=2.3, min=1.5, max=4.0, step=0.1, description='travail phi'))\n""",
-    },
-    "physics-2012-haroche-wineland": {
-        "title": "Haroche et Wineland - Nobel de physique 2012",
-        "summary": "Mesure et manipulation de systemes quantiques individuels.",
-        "context": "Ce notebook relie le Nobel 2012 aux oscillations de Rabi, a la mesure quantique et au controle coherent d'etats a deux niveaux.",
-        "course": "Un systeme a deux niveaux pilote par un champ coherent presente des oscillations de population. Ces experiences sont centrales en information quantique et en metrologie.",
-        "equations": "$$P_e(t) = \\sin^2(\\Omega t / 2)$$\n$$H = \\frac{\\hbar \\Omega}{2}\\sigma_x$$",
-        "links": [
-            ["Nobel Prize summary", "https://www.nobelprize.org/prizes/physics/2012/summary/"],
-            ["Nobel Prize press release", "https://www.nobelprize.org/prizes/physics/2012/press-release/"],
-        ],
-        "plot_code": """import numpy as np\nimport matplotlib.pyplot as plt\nfrom ipywidgets import FloatSlider, interact\n\ndef rabi(omega=4.0, detuning=0.0):\n    t = np.linspace(0, 8, 600)\n    omega_eff = np.sqrt(omega**2 + detuning**2)\n    pe = (omega**2 / omega_eff**2) * np.sin(0.5 * omega_eff * t)**2\n\n    plt.figure(figsize=(8, 4.5))\n    plt.plot(t, pe, lw=2)\n    plt.xlabel('Temps arbitraire')\n    plt.ylabel('Population excitee')\n    plt.title('Oscillations de Rabi pour un systeme a deux niveaux')\n    plt.ylim(-0.02, 1.02)\n    plt.grid(alpha=0.25)\n    plt.show()\n\ninteract(\n    rabi,\n    omega=FloatSlider(value=4.0, min=0.5, max=8.0, step=0.25, description='Omega'),\n    detuning=FloatSlider(value=0.0, min=0.0, max=6.0, step=0.25, description='delta'),\n)\n""",
-    },
-    "physics-2017-ligo": {
-        "title": "LIGO - Nobel de physique 2017",
-        "summary": "Detection directe des ondes gravitationnelles.",
-        "context": "Ce notebook prend la detection GW150914 comme point d'appui pour parler de relativite generale, interferometrie et traitement du signal.",
-        "course": "Une fusion de trous noirs produit un signal en chirp: frequence et amplitude augmentent ensemble jusqu'au merger. LIGO detecte ce signal par interference laser.",
-        "equations": "$$h(t) \\approx A(t) \\cos(\\phi(t))$$\n$$f(t) = \\frac{1}{2\\pi}\\frac{d\\phi}{dt}$$",
-        "links": [
-            ["Nobel Prize summary", "https://www.nobelprize.org/prizes/physics/2017/summary/"],
-            ["PRL discovery paper", "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.061102"],
-        ],
-        "plot_code": """import numpy as np\nimport matplotlib.pyplot as plt\nfrom ipywidgets import FloatSlider, interact\n\ndef chirp(duration=2.0, f0=20.0, f1=220.0):\n    t = np.linspace(0, duration, 2000)\n    tau = t / duration\n    freq = f0 + (f1 - f0) * tau**2\n    phase = 2 * np.pi * np.cumsum(freq) * (t[1] - t[0])\n    envelope = 0.15 + 0.85 * tau**3\n    signal = envelope * np.sin(phase)\n\n    fig, axes = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True)\n    axes[0].plot(t, signal, lw=1.6)\n    axes[0].set_ylabel('h(t) arbitraire')\n    axes[0].set_title('Signal chirp simplifie')\n    axes[0].grid(alpha=0.25)\n    axes[1].plot(t, freq, color='crimson', lw=2)\n    axes[1].set_xlabel('Temps (s)')\n    axes[1].set_ylabel('Frequence (Hz)')\n    axes[1].grid(alpha=0.25)\n    plt.show()\n\ninteract(\n    chirp,\n    duration=FloatSlider(value=2.0, min=0.8, max=5.0, step=0.2, description='duree'),\n    f0=FloatSlider(value=20.0, min=5.0, max=60.0, step=1.0, description='f0'),\n    f1=FloatSlider(value=220.0, min=80.0, max=400.0, step=5.0, description='f1'),\n)\n""",
-    },
-    "physics-2022-entanglement": {
-        "title": "Aspect, Clauser, Zeilinger - Nobel de physique 2022",
-        "summary": "Intrication quantique et tests des inegalites de Bell.",
-        "context": "Ce notebook relie le Nobel 2022 a une version simple du test CHSH et a la geometrie des correlations entre mesures polarisees.",
-        "course": "Des mesures sur des paires intriquees montrent des correlations incompatibles avec certaines theories a variables cachees locales. Le cadre CHSH donne un test quantitatif.",
-        "equations": "$$E(a,b) = \\cos(2(a-b))$$\n$$S = E(a,b) - E(a,b') + E(a',b) + E(a',b')$$",
-        "links": [
-            ["Nobel Prize summary", "https://www.nobelprize.org/prizes/physics/2022/summary/"],
-            ["Nobel Prize press release", "https://www.nobelprize.org/prizes/physics/2022/press-release/"],
-        ],
-        "plot_code": """import numpy as np\nimport matplotlib.pyplot as plt\nfrom ipywidgets import FloatSlider, interact\n\ndef chsh(a=0.0, ap=45.0, b=22.5, bp=67.5):\n    def E(x, y):\n        return np.cos(np.deg2rad(2 * (x - y)))\n\n    s = E(a, b) - E(a, bp) + E(ap, b) + E(ap, bp)\n    theta = np.linspace(0, 180, 400)\n    corr = np.cos(np.deg2rad(2 * (theta - b)))\n\n    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))\n    axes[0].plot(theta, corr, lw=2)\n    axes[0].axvline(a, ls='--', color='tab:blue', label='a')\n    axes[0].axvline(ap, ls='--', color='tab:orange', label=\"a'\")\n    axes[0].set_xlabel('Angle (deg)')\n    axes[0].set_ylabel('Correlation E(theta, b)')\n    axes[0].grid(alpha=0.25)\n    axes[0].legend()\n    axes[1].bar(['S'], [s], color='seagreen')\n    axes[1].axhline(2, color='crimson', ls='--', label='borne locale')\n    axes[1].axhline(2 * np.sqrt(2), color='black', ls=':', label='borne quantique')\n    axes[1].set_ylim(-3.2, 3.2)\n    axes[1].set_title(f'CHSH S = {s:.3f}')\n    axes[1].legend()\n    plt.show()\n\ninteract(\n    chsh,\n    a=FloatSlider(value=0.0, min=0.0, max=180.0, step=1.0),\n    ap=FloatSlider(value=45.0, min=0.0, max=180.0, step=1.0),\n    b=FloatSlider(value=22.5, min=0.0, max=180.0, step=1.0),\n    bp=FloatSlider(value=67.5, min=0.0, max=180.0, step=1.0),\n)\n""",
-    },
-    "physics-2023-attosecond": {
-        "title": "Agostini, Krausz, L'Huillier - Nobel de physique 2023",
-        "summary": "Impulsions attosecondes et dynamique electronique ultrarapide.",
-        "context": "Ce notebook introduit l'idee d'impulsions ultracourtes et leur utilite pour sonder le mouvement electronique sur des echelles de temps extremes.",
-        "course": "Une impulsion attoseconde peut etre vue comme une onde porteuse a haute frequence multipliee par une enveloppe tres courte. Le contenu spectral et temporel sont intimement lies.",
-        "equations": "$$E(t) = E_0 e^{-t^2 / (2\\tau^2)} \\cos(\\omega t + \\phi)$$\n$$\\Delta t \\cdot \\Delta \\omega \\gtrsim \\frac{1}{2}$$",
-        "links": [
-            ["Nobel Prize summary", "https://www.nobelprize.org/prizes/physics/2023/summary/"],
-            ["Nobel Prize press release", "https://www.nobelprize.org/prizes/physics/2023/press-release/"],
-        ],
-        "plot_code": """import numpy as np\nimport matplotlib.pyplot as plt\nfrom ipywidgets import FloatSlider, interact\n\ndef pulse(cycles=8.0, width=250.0, phase=0.0):\n    t = np.linspace(-1200, 1200, 4000)\n    omega = 2 * np.pi * cycles / 1200.0\n    envelope = np.exp(-(t**2) / (2 * width**2))\n    field = envelope * np.cos(omega * t + phase)\n\n    plt.figure(figsize=(9, 4.5))\n    plt.plot(t, field, lw=1.8)\n    plt.xlabel('Temps (as, echelle schematique)')\n    plt.ylabel('Champ electrique normalise')\n    plt.title('Impulsion ultracourte simplifiee')\n    plt.grid(alpha=0.25)\n    plt.show()\n\ninteract(\n    pulse,\n    cycles=FloatSlider(value=8.0, min=2.0, max=20.0, step=1.0, description='cycles'),\n    width=FloatSlider(value=250.0, min=80.0, max=500.0, step=20.0, description='largeur'),\n    phase=FloatSlider(value=0.0, min=0.0, max=6.28, step=0.1, description='phase'),\n)\n""",
-    },
-}
 
 
 def normalize(value):
@@ -202,79 +138,6 @@ def search(query, scope, limit):
     return rows[:limit]
 
 
-def markdown_cell(source):
-    return {
-        "cell_type": "markdown",
-        "metadata": {},
-        "source": source,
-    }
-
-
-def code_cell(source):
-    return {
-        "cell_type": "code",
-        "metadata": {},
-        "execution_count": None,
-        "outputs": [],
-        "source": source,
-    }
-
-
-def build_notebook(entry):
-    links = "\n".join(f"- [{label}]({url})" for label, url in entry["links"])
-    cells = [
-        markdown_cell(
-            f"# {entry['title']}\n\n"
-            f"## Mise en contexte\n{entry['context']}\n\n"
-            f"## Cours\n{entry['course']}\n\n"
-            f"## Equations\n{entry['equations']}\n\n"
-            f"## Articles importants\n{links}\n"
-        ),
-        code_cell(
-            "import numpy as np\n"
-            "import matplotlib.pyplot as plt\n"
-            "plt.style.use('seaborn-v0_8-whitegrid')\n"
-        ),
-        code_cell(entry["plot_code"]),
-    ]
-    return {
-        "cells": cells,
-        "metadata": {
-            "kernelspec": {
-                "display_name": "Python 3",
-                "language": "python",
-                "name": "python3",
-            },
-            "language_info": {
-                "name": "python",
-            },
-        },
-        "nbformat": 4,
-        "nbformat_minor": 5,
-    }
-
-
-def create_notebook(slug):
-    entry = NOBEL_NOTEBOOKS.get(slug)
-    if not entry:
-        raise KeyError("unknown slug")
-
-    codex_root = ROOTS["codex"]
-    target_dir = codex_root / NOTEBOOK_DIR
-    target_dir.mkdir(parents=True, exist_ok=True)
-    target = target_dir / f"{slug}.ipynb"
-    notebook = build_notebook(entry)
-    target.write_text(json.dumps(notebook, ensure_ascii=False, indent=2), encoding="utf-8")
-    relative = target.relative_to(codex_root).as_posix()
-    return {
-        "ok": True,
-        "slug": slug,
-        "title": entry["title"],
-        "path": relative,
-        "jupyter_path": quote(relative),
-    }
-
-
 class Handler(BaseHTTPRequestHandler):
     server_version = "DiracSearch/0.1"
 
@@ -290,29 +153,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
         self.send_response(HTTPStatus.NO_CONTENT)
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
-
-    def do_POST(self):
-        parsed = urlparse(self.path)
-
-        if parsed.path != "/api/nobel-notebook":
-            self.send_error(HTTPStatus.NOT_FOUND)
-            return
-
-        try:
-            length = int(self.headers.get("Content-Length", "0"))
-            payload = json.loads(self.rfile.read(length) or b"{}")
-            slug = payload.get("slug", "")
-            response = create_notebook(slug)
-            self.send_json(response, HTTPStatus.CREATED)
-        except KeyError:
-            self.send_json({"error": "unknown slug"}, HTTPStatus.BAD_REQUEST)
-        except json.JSONDecodeError:
-            self.send_json({"error": "invalid json"}, HTTPStatus.BAD_REQUEST)
-        except Exception as error:
-            self.send_json({"error": str(error)}, HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def do_GET(self):
         parsed = urlparse(self.path)
@@ -322,8 +165,7 @@ class Handler(BaseHTTPRequestHandler):
                 {
                     "ok": True,
                     "fd": FD_BIN,
-                    "roots": {k: str(v) for k, v in ROOTS.items()},
-                    "nobel_notebooks": sorted(NOBEL_NOTEBOOKS),
+                    "roots": {key: str(value) for key, value in ROOTS.items()},
                 }
             )
             return

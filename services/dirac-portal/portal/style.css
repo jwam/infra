@@ -254,6 +254,13 @@ select {
   margin-bottom: 10px;
 }
 
+.fact-meta {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  color: var(--green-dark);
+  line-height: 1.45;
+}
+
 .fact-actions {
   display: flex;
   gap: 10px;
@@ -261,8 +268,11 @@ select {
   margin-top: 18px;
 }
 
-.pill-link,
-.pill-button {
+.nobel-form {
+  margin-top: 16px;
+}
+
+.pill-link {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
@@ -278,25 +288,14 @@ select {
   cursor: pointer;
 }
 
-.pill-button {
-  font: inherit;
-}
-
-.pill-link:hover,
-.pill-button:hover {
+.pill-link:hover {
   background: #fffdf7;
 }
 
-.pill-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.fact-status {
-  min-height: 22px;
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 0.94rem;
+.pill-link[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 h2 {

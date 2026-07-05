@@ -187,5 +187,5 @@ http://<tailscale-ip-dirac>:8888/lab  # JupyterLab
 ```
 
 `/data/documents` est un fourre-tout non structure. `/data/codex` contient les
-notebooks et projets actifs. Le portail ajoute aussi une note aleatoire sur un
-Nobel de physique et peut generer un notebook Jupyter associe.
+notebooks et projets actifs. Le portail ajoute aussi un explorateur des Nobel
+de physique par annee avec un lien de lecture pedagogique.

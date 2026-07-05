@@ -21,8 +21,8 @@ services:
       SEARCH_ROOT_CODEX: /data/codex
       SEARCH_PORT: "8091"
     volumes:
-      - /data/documents:/data/documents:ro
-      - /data/codex:/data/codex
+      - "${DATA_ROOT:-/data}/documents:/data/documents:ro"
+      - "${DATA_ROOT:-/data}/codex:/data/codex"
 
   filebrowser:
     image: filebrowser/filebrowser:latest
@@ -30,10 +30,10 @@ services:
     restart: unless-stopped
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     volumes:
-      - /data/documents:/srv/documents
-      - /data/codex:/srv/codex
-      - /data/.dirac-portal/filebrowser/database:/database
-      - /data/.dirac-portal/filebrowser/config:/config
+      - "${DATA_ROOT:-/data}/documents:/srv/documents"
+      - "${DATA_ROOT:-/data}/codex:/srv/codex"
+      - "${DATA_ROOT:-/data}/.dirac-portal/filebrowser/database:/database"
+      - "${DATA_ROOT:-/data}/.dirac-portal/filebrowser/config:/config"
     ports:
       - "${TAILSCALE_IP}:${FILEBROWSER_PORT:-8092}:8080"
     command:
@@ -60,7 +60,7 @@ services:
       CHOWN_HOME: "yes"
       CHOWN_HOME_OPTS: "-R"
     volumes:
-      - /data/codex:/home/jovyan/work
+      - "${DATA_ROOT:-/data}/codex:/home/jovyan/work"
     ports:
       - "${TAILSCALE_IP}:${JUPYTER_PORT:-8888}:8888"
     command:

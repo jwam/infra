@@ -5,8 +5,7 @@ Portail minimal pour Dirac :
 - recherche de fichiers dans `/data/documents` et `/data/codex` ;
 - File Browser pour importer, deplacer et telecharger des fichiers ;
 - JupyterLab pour travailler sur les notebooks de `/data/codex` ;
-- note aleatoire sur un Nobel de physique avec lien officiel ;
-- bouton pour generer un notebook Jupyter sur ce Nobel, avec contexte, equations et plot interactif.
+- explorateur des Nobel de physique par annee, avec lien de lecture pedagogique.
 
 ## Chemins
 
@@ -29,6 +28,41 @@ TARGET_USER=ulygaufre ./bootstrap/install-dirac-portal.sh
 
 Le script refuse de continuer si `/data` n'est pas un point de montage, afin
 d'eviter d'ecrire par erreur sur le disque systeme.
+
+## Test local sur Haldane
+
+Pour tester la stack sur `haldane` sans utiliser `/data`, preparer un espace de
+test separe et passer `DATA_ROOT` a Docker Compose.
+
+```bash
+mkdir -p /tmp/dirac-portal-test/documents
+mkdir -p /tmp/dirac-portal-test/codex
+mkdir -p /tmp/dirac-portal-test/.dirac-portal/filebrowser/database
+mkdir -p /tmp/dirac-portal-test/.dirac-portal/filebrowser/config
+
+cd ~/workspace/infra/services/dirac-portal
+cat > .env <<EOF
+TAILSCALE_IP=127.0.0.1
+HOST_UID=$(id -u)
+HOST_GID=$(id -g)
+PORTAL_PORT=8090
+FILEBROWSER_PORT=8092
+JUPYTER_PORT=8888
+DATA_ROOT=/tmp/dirac-portal-test
+EOF
+
+docker compose up -d --build
+curl -L http://127.0.0.1:8090/ | head
+curl -L http://127.0.0.1:8092/ | head
+curl -L http://127.0.0.1:8888/lab | head
+```
+
+Pour arreter le test :
+
+```bash
+cd ~/workspace/infra/services/dirac-portal
+docker compose down
+```
 
 ## URLs
 
