@@ -1,0 +1,135 @@
+:root {
+  --ens-ink: #16201d;
+  --ens-muted: #59665f;
+  --ens-accent: #1f6f4a;
+  --ens-accent-dark: #123b2d;
+  --ens-gold: #c28f31;
+  --ens-paper: #f7f1e3;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(194, 143, 49, 0.16), transparent 28rem),
+    linear-gradient(180deg, #fbf7ee 0%, #f4f0e5 100%);
+  color: var(--ens-ink);
+}
+
+.navbar,
+.sidebar-navigation {
+  backdrop-filter: blur(10px);
+}
+
+.hero-block {
+  margin: 1.5rem 0 2rem;
+  padding: 1.2rem 1.3rem;
+  border-left: 4px solid var(--ens-gold);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 245, 0.9);
+  box-shadow: 0 18px 44px rgba(18, 59, 45, 0.08);
+}
+
+.semester-grid,
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.semester-card,
+.course-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(22, 32, 29, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 245, 0.86);
+  box-shadow: 0 12px 30px rgba(18, 59, 45, 0.06);
+}
+
+.semester-card h3,
+.course-card h3 {
+  margin-top: 0;
+}
+
+.muted-card {
+  background: rgba(247, 241, 227, 0.66);
+  color: var(--ens-muted);
+}
+
+.nav-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(22, 32, 29, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.9);
+  color: var(--ens-accent-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-return:hover {
+  background: #fffdf8;
+  color: var(--ens-accent-dark);
+}
+
+.callout {
+  border-radius: 0.75rem;
+}
+
+.quarto-title-banner {
+  background:
+    radial-gradient(circle at left top, rgba(194, 143, 49, 0.28), transparent 18rem),
+    linear-gradient(135deg, rgba(31, 111, 74, 0.94), rgba(18, 59, 45, 0.98));
+}
+
+.quarto-title-banner .title,
+.quarto-title-banner .subtitle,
+.quarto-title-banner .quarto-categories {
+  color: #fffdf7;
+}
+
+.mermaid {
+  margin: 1.25rem 0;
+}
+
+code {
+  color: var(--ens-accent-dark);
+}
+
+a {
+  color: var(--ens-accent);
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero-block,
+  .semester-card,
+  .course-card {
+    padding: 0.95rem;
+  }
+
+  .nav-return {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .sidebar nav[role="doc-toc"] ul > li > a,
+  .sidebar nav[role="doc-toc"] ul > li > ul > li > a {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+}
