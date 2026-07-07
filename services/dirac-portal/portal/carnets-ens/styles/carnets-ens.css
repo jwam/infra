@@ -54,24 +54,6 @@ body {
   color: var(--ens-muted);
 }
 
-.pending-course {
-  background: rgba(247, 241, 227, 0.58);
-}
-
-.pending-course h3::after {
-  content: "a peupler";
-  display: inline-flex;
-  margin-left: 0.5rem;
-  padding: 0.12rem 0.45rem;
-  border: 1px solid rgba(22, 32, 29, 0.12);
-  border-radius: 999px;
-  color: var(--ens-muted);
-  font-family: Avenir Next, Optima, Trebuchet MS, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
 .nav-return {
   display: inline-flex;
   align-items: center;

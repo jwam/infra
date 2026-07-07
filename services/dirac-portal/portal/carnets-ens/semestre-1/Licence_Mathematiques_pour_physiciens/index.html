@@ -72,6 +72,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../styles/carnets-ens.css">
 </head>
@@ -119,7 +148,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul>
-  <li><a href="#carnets-disponibles" id="toc-carnets-disponibles" class="nav-link active" data-scroll-target="#carnets-disponibles">Carnets disponibles</a>
+  <li><a href="#repere-officiel" id="toc-repere-officiel" class="nav-link active" data-scroll-target="#repere-officiel">Repere officiel</a></li>
+  <li><a href="#carnets-disponibles" id="toc-carnets-disponibles" class="nav-link" data-scroll-target="#carnets-disponibles">Carnets disponibles</a>
   <ul class="collapse">
   <li><a href="#espace-l2" id="toc-espace-l2" class="nav-link" data-scroll-target="#espace-l2">Espace L2</a></li>
   </ul></li>
@@ -151,6 +181,17 @@ ul.task-list li input[type="checkbox"] {
 
 <p><a href="../../semestre-1/index.html" class="nav-return">← Retour au Semestre 1</a></p>
 <p>Ce cours sert de colonne vertebrale mathematique pour les objets que l’on retrouve ensuite en mecanique quantique, en physique statistique et dans l’analyse des milieux continus.</p>
+<section id="repere-officiel" class="level2">
+<h2 class="anchored" data-anchor-id="repere-officiel">Repere officiel</h2>
+<ul>
+<li><strong>ECTS</strong> : 9</li>
+<li><strong>Saison</strong> : Automne - Hiver</li>
+<li><strong>Langue</strong> : français</li>
+<li><strong>Enseignant</strong> : <a href="https://www.phys.ens.psl.eu/fr/annuaire/62/amir-kian-kashani-poor" target="_blank" rel="noopener">Amir-Kian Kashani-Poor</a></li>
+<li><strong>Page ENS</strong> : <a href="https://www.phys.ens.psl.eu/index%2ephp/fr/cours/mathematiques-pour-physiciens" target="_blank" rel="noopener">Mathématiques pour physiciens</a></li>
+</ul>
+<p>L’objectif officiel est double : installer des techniques mathematiques utiles a tout physicien, et donner assez de recul pour permettre des approfondissements autonomes. Le programme annonce notamment analyse dans <span class="math inline">\(\mathbb{R}^n\)</span>, theorie de la mesure, probabilites, analyse complexe et analyse fonctionnelle.</p>
+</section>
 <section id="carnets-disponibles" class="level2">
 <h2 class="anchored" data-anchor-id="carnets-disponibles">Carnets disponibles</h2>
 <div class="course-list">
@@ -181,10 +222,6 @@ ul.task-list li input[type="checkbox"] {
 
   function link(target, label) {
     return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
-  }
-
-  function externalLink(target, label) {
-    return `<a class="carnets-nav-link" href="${target}" target="_blank" rel="noopener">${label}</a>`;
   }
 
   function installProgressiveNav() {
@@ -219,18 +256,13 @@ ul.task-list li input[type="checkbox"] {
                       ${link("semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html", "Bases impropres x et p")}
                     </div>
                   </details>
-                  <details class="carnets-nav-details">
-                    <summary class="carnets-nav-summary">Cours officiels a peupler</summary>
-                    <div class="carnets-nav-panel">
-                      ${externalLink("https://www.phys.ens.psl.eu/index%2ephp/fr/cours/elements-de-mecanique-analytique-0", "Licence - Éléments de mécanique analytique")}
-                      ${externalLink("https://www.phys.ens.psl.eu/index%2ephp/fr/cours/mecanique-des-milieux-continus-0", "Licence - Mécanique des milieux continus")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/physique-statistique-des-systemes-en-equilibre-0", "Licence - Physique statistique")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/physique-experimentale-i-et-ii", "Licence - Physique expérimentale I et II")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/python-pour-scientifiques-i-traitement-des-donnees-et-interfacage-dexperiences-0", "Licence - Python pour scientifiques I")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/immersion-en-laboratoire-0", "Licence - Immersion en laboratoire")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/international-physicist-tournament", "Licence - International Physicist Tournament")}
-                    </div>
-                  </details>
+                  ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Licence - Éléments de mécanique analytique")}
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Licence - Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Licence - Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Licence - Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Licence - Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Licence - Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "Licence - International Physicist Tournament")}
                 </div>
               </details>
               <details class="carnets-nav-details">

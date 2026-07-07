@@ -119,7 +119,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul>
-  <li><a href="#carnets-disponibles" id="toc-carnets-disponibles" class="nav-link active" data-scroll-target="#carnets-disponibles">Carnets disponibles</a>
+  <li><a href="#repere-officiel" id="toc-repere-officiel" class="nav-link active" data-scroll-target="#repere-officiel">Repere officiel</a></li>
+  <li><a href="#carnets-disponibles" id="toc-carnets-disponibles" class="nav-link" data-scroll-target="#carnets-disponibles">Carnets disponibles</a>
   <ul class="collapse">
   <li><a href="#bases-impropres-x-et-p" id="toc-bases-impropres-x-et-p" class="nav-link" data-scroll-target="#bases-impropres-x-et-p">Bases impropres x et p</a></li>
   </ul></li>
@@ -151,6 +152,17 @@ ul.task-list li input[type="checkbox"] {
 
 <p><a href="../../semestre-1/index.html" class="nav-return">← Retour au Semestre 1</a></p>
 <p>Ce cours introduit le langage des etats, des observables et des representations. Les carnets associes insistent sur les intuitions et les points de vigilance du formalisme.</p>
+<section id="repere-officiel" class="level2">
+<h2 class="anchored" data-anchor-id="repere-officiel">Repere officiel</h2>
+<ul>
+<li><strong>ECTS</strong> : 9</li>
+<li><strong>Saison</strong> : Automne - Hiver</li>
+<li><strong>Langue</strong> : français et anglais</li>
+<li><strong>Enseignant</strong> : <a href="https://www.phys.ens.psl.eu/fr/annuaire/17/adel-bilal" target="_blank" rel="noopener">Adel Bilal</a></li>
+<li><strong>Page ENS</strong> : <a href="https://www.phys.ens.psl.eu/index%2ephp/fr/cours/introduction-quantum-mechanics-i" target="_blank" rel="noopener">Introduction to quantum mechanics I</a></li>
+</ul>
+<p>Le cours part de systemes a deux etats, puis passe aux systemes composes, a l’intrication, aux inegalites de Bell et aux protocoles quantiques. La seconde moitie introduit les espaces de Hilbert de dimension infinie, les operateurs auto-adjoints, le theoreme spectral, Fourier, les bases impropres de position et d’impulsion, puis les potentiels unidimensionnels et l’oscillateur harmonique.</p>
+</section>
 <section id="carnets-disponibles" class="level2">
 <h2 class="anchored" data-anchor-id="carnets-disponibles">Carnets disponibles</h2>
 <div class="course-list">
@@ -181,10 +193,6 @@ ul.task-list li input[type="checkbox"] {
 
   function link(target, label) {
     return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
-  }
-
-  function externalLink(target, label) {
-    return `<a class="carnets-nav-link" href="${target}" target="_blank" rel="noopener">${label}</a>`;
   }
 
   function installProgressiveNav() {
@@ -219,18 +227,13 @@ ul.task-list li input[type="checkbox"] {
                       ${link("semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html", "Bases impropres x et p")}
                     </div>
                   </details>
-                  <details class="carnets-nav-details">
-                    <summary class="carnets-nav-summary">Cours officiels a peupler</summary>
-                    <div class="carnets-nav-panel">
-                      ${externalLink("https://www.phys.ens.psl.eu/index%2ephp/fr/cours/elements-de-mecanique-analytique-0", "Licence - Éléments de mécanique analytique")}
-                      ${externalLink("https://www.phys.ens.psl.eu/index%2ephp/fr/cours/mecanique-des-milieux-continus-0", "Licence - Mécanique des milieux continus")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/physique-statistique-des-systemes-en-equilibre-0", "Licence - Physique statistique")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/physique-experimentale-i-et-ii", "Licence - Physique expérimentale I et II")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/python-pour-scientifiques-i-traitement-des-donnees-et-interfacage-dexperiences-0", "Licence - Python pour scientifiques I")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/immersion-en-laboratoire-0", "Licence - Immersion en laboratoire")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/international-physicist-tournament", "Licence - International Physicist Tournament")}
-                    </div>
-                  </details>
+                  ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Licence - Éléments de mécanique analytique")}
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Licence - Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Licence - Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Licence - Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Licence - Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Licence - Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "Licence - International Physicist Tournament")}
                 </div>
               </details>
               <details class="carnets-nav-details">

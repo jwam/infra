@@ -392,10 +392,6 @@ Astuce
     return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
   }
 
-  function externalLink(target, label) {
-    return `<a class="carnets-nav-link" href="${target}" target="_blank" rel="noopener">${label}</a>`;
-  }
-
   function installProgressiveNav() {
     const collapse = document.getElementById("navbarCollapse");
     if (!collapse || collapse.dataset.carnetsNav === "ready") {
@@ -428,18 +424,13 @@ Astuce
                       ${link("semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html", "Bases impropres x et p")}
                     </div>
                   </details>
-                  <details class="carnets-nav-details">
-                    <summary class="carnets-nav-summary">Cours officiels a peupler</summary>
-                    <div class="carnets-nav-panel">
-                      ${externalLink("https://www.phys.ens.psl.eu/index%2ephp/fr/cours/elements-de-mecanique-analytique-0", "Licence - Éléments de mécanique analytique")}
-                      ${externalLink("https://www.phys.ens.psl.eu/index%2ephp/fr/cours/mecanique-des-milieux-continus-0", "Licence - Mécanique des milieux continus")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/physique-statistique-des-systemes-en-equilibre-0", "Licence - Physique statistique")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/physique-experimentale-i-et-ii", "Licence - Physique expérimentale I et II")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/python-pour-scientifiques-i-traitement-des-donnees-et-interfacage-dexperiences-0", "Licence - Python pour scientifiques I")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/immersion-en-laboratoire-0", "Licence - Immersion en laboratoire")}
-                      ${externalLink("https://www.phys.ens.psl.eu/fr/cours/international-physicist-tournament", "Licence - International Physicist Tournament")}
-                    </div>
-                  </details>
+                  ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Licence - Éléments de mécanique analytique")}
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Licence - Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Licence - Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Licence - Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Licence - Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Licence - Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "Licence - International Physicist Tournament")}
                 </div>
               </details>
               <details class="carnets-nav-details">
