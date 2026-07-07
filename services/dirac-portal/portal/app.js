@@ -31,10 +31,13 @@ function serviceUrl(port, path = "") {
 }
 
 function setupServiceLinks() {
-  filebrowserLink.href = serviceUrl(8092);
-  jupyterLink.href = serviceUrl(8888, "/lab");
-  filebrowserNavLink.href = filebrowserLink.href;
-  jupyterNavLink.href = jupyterLink.href;
+  const filebrowserUrl = serviceUrl(8092);
+  const jupyterUrl = serviceUrl(8888, "/lab");
+
+  if (filebrowserLink) filebrowserLink.href = filebrowserUrl;
+  if (jupyterLink) jupyterLink.href = jupyterUrl;
+  if (filebrowserNavLink) filebrowserNavLink.href = filebrowserUrl;
+  if (jupyterNavLink) jupyterNavLink.href = jupyterUrl;
 }
 
 function escapeHtml(value) {
