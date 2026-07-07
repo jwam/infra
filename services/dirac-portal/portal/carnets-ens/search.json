@@ -4,469 +4,258 @@
     "href": "semestre-2/index.html",
     "title": "Semestre 2",
     "section": "",
-    "text": "← Retour aux Carnets ENS\nCette section est reservee pour les futurs carnets du second semestre.\nPour le moment, elle reste volontairement legere : on garde la place dans la navigation sans inventer de contenu trop tot.\n\nLes dossiers de cours seront ajoutes au fil de l’annee, avec la meme convention de nommage : Licence_... ou DENS_... pour les chemins, et des libelles lisibles dans l’interface.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 2",
-      "En preparation"
-    ]
+    "text": "← Retour aux Carnets ENS\nCette section est reservee pour les futurs carnets du second semestre.\nPour le moment, elle reste volontairement legere : on garde la place dans la navigation sans inventer de contenu trop tot.\n\nLes dossiers de cours seront ajoutes au fil de l’annee, avec la meme convention de nommage : Licence_... ou DENS_... pour les chemins, et des libelles lisibles dans l’interface."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/index.html",
     "href": "semestre-1/Licence_Mecanique_quantique_I/index.html",
     "title": "Licence - Mécanique quantique I",
     "section": "",
-    "text": "← Retour au Semestre 1\nCe cours introduit le langage des etats, des observables et des representations. Les carnets associes insistent sur les intuitions et les points de vigilance du formalisme.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Vue du cours"
-    ]
+    "text": "← Retour au Semestre 1\nCe cours introduit le langage des etats, des observables et des representations. Les carnets associes insistent sur les intuitions et les points de vigilance du formalisme."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Mecanique_quantique_I/index.html#carnets-disponibles",
     "title": "Licence - Mécanique quantique I",
     "section": "Carnets disponibles",
-    "text": "Carnets disponibles\n\n\nBases impropres x et p\nComment utiliser les bases de position et d’impulsion sans les confondre avec des bases ordinaires de vecteurs normalisables.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Vue du cours"
-    ]
+    "text": "Carnets disponibles\n\n\nBases impropres x et p\nComment utiliser les bases de position et d’impulsion sans les confondre avec des bases ordinaires de vecteurs normalisables."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/index.html#role-dans-le-parcours",
     "href": "semestre-1/Licence_Mecanique_quantique_I/index.html#role-dans-le-parcours",
     "title": "Licence - Mécanique quantique I",
     "section": "Role dans le parcours",
-    "text": "Role dans le parcours\nLa mécanique quantique I transforme les objets de l’analyse fonctionnelle en outils physiques : amplitudes, mesures, operateurs, spectres et changements de representation.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Vue du cours"
-    ]
+    "text": "Role dans le parcours\nLa mécanique quantique I transforme les objets de l’analyse fonctionnelle en outils physiques : amplitudes, mesures, operateurs, spectres et changements de representation."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html",
     "title": "Espace L2",
     "section": "",
-    "text": "← Retour au cours",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "← Retour au cours"
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#pourquoi-introduire-l2",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#pourquoi-introduire-l2",
     "title": "Espace L2",
     "section": "Pourquoi introduire \\(L^2\\) ?",
-    "text": "Pourquoi introduire \\(L^2\\) ?\nDans beaucoup de problemes physiques, on manipule des fonctions :\n\nune amplitude d’onde \\(\\psi(x)\\) ;\nun signal temporel \\(f(t)\\) ;\nun champ selon une variable d’espace ;\nune decomposition en modes de Fourier.\n\nLe besoin n’est pas seulement de tracer ces fonctions, mais de leur donner une geometrie. On veut pouvoir dire :\n\nsi une fonction est petite ou grande ;\nsi deux fonctions se ressemblent ou non ;\nsi elles sont orthogonales ;\nsi une suite de fonctions converge vers une limite qui garde un sens physique.\n\nL’espace \\(L^2\\) repond a cela en organisant les fonctions a carre integrable comme un espace vectoriel muni d’un produit scalaire.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Pourquoi introduire \\(L^2\\) ?\nDans beaucoup de problemes physiques, on manipule des fonctions :\n\nune amplitude d’onde \\(\\psi(x)\\) ;\nun signal temporel \\(f(t)\\) ;\nun champ selon une variable d’espace ;\nune decomposition en modes de Fourier.\n\nLe besoin n’est pas seulement de tracer ces fonctions, mais de leur donner une geometrie. On veut pouvoir dire :\n\nsi une fonction est petite ou grande ;\nsi deux fonctions se ressemblent ou non ;\nsi elles sont orthogonales ;\nsi une suite de fonctions converge vers une limite qui garde un sens physique.\n\nL’espace \\(L^2\\) repond a cela en organisant les fonctions a carre integrable comme un espace vectoriel muni d’un produit scalaire."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#mesure-lebesgue-et-lidee-de-taille-globale",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#mesure-lebesgue-et-lidee-de-taille-globale",
     "title": "Espace L2",
     "section": "Mesure, Lebesgue, et l’idee de “taille globale”",
-    "text": "Mesure, Lebesgue, et l’idee de “taille globale”\nSur \\(\\mathbb{R}\\), l’integrale de Lebesgue permet d’integrer des fonctions plus souplement que l’integrale de Riemann. Le point de vue n’est plus seulement : “decouper l’axe en petits intervalles”, mais aussi : “mesurer l’ensemble des points ou la fonction prend telle ou telle valeur”.\nPour \\(L^2\\), on regarde la quantite\n\\[\n\\int_{\\mathbb{R}} |f(x)|^2 \\, dx.\n\\]\nSi cette integrale est finie, on dit que \\(f\\) est dans \\(L^2(\\mathbb{R})\\).\nL’idee importante est la suivante :\n\non ne demande pas que \\(f\\) soit continue ;\non ne demande pas qu’elle soit born ee ;\non demande seulement que son energie quadratique totale soit finie.\n\nCe point de vue colle bien a de nombreuses quantites physiques ou la norme au carre joue le role d’une densite d’energie, d’une probabilite ou d’une puissance.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Mesure, Lebesgue, et l’idee de “taille globale”\nSur \\(\\mathbb{R}\\), l’integrale de Lebesgue permet d’integrer des fonctions plus souplement que l’integrale de Riemann. Le point de vue n’est plus seulement : “decouper l’axe en petits intervalles”, mais aussi : “mesurer l’ensemble des points ou la fonction prend telle ou telle valeur”.\nPour \\(L^2\\), on regarde la quantite\n\\[\n\\int_{\\mathbb{R}} |f(x)|^2 \\, dx.\n\\]\nSi cette integrale est finie, on dit que \\(f\\) est dans \\(L^2(\\mathbb{R})\\).\nL’idee importante est la suivante :\n\non ne demande pas que \\(f\\) soit continue ;\non ne demande pas qu’elle soit born ee ;\non demande seulement que son energie quadratique totale soit finie.\n\nCe point de vue colle bien a de nombreuses quantites physiques ou la norme au carre joue le role d’une densite d’energie, d’une probabilite ou d’une puissance."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#egales-presque-partout",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#egales-presque-partout",
     "title": "Espace L2",
     "section": "Egales presque partout",
-    "text": "Egales presque partout\nEn theorie de Lebesgue, deux fonctions sont considerees comme identiques si elles ne different que sur un ensemble de mesure nulle.\nOn ecrit :\n\\[\nf = g \\quad \\text{presque partout}\n\\]\nsi l’ensemble des points ou \\(f(x) \\neq g(x)\\) a une mesure nulle.\n\nPourquoi cette convention ?\nParce que pour l’integrale, changer la valeur d’une fonction sur un ensemble trop petit au sens de la mesure ne change rien :\n\\[\n\\int |f|^2 = \\int |g|^2.\n\\]\nAutrement dit, dans \\(L^2\\), on ne manipule pas vraiment des fonctions point par point, mais des classes d’equivalence de fonctions egales presque partout.\n\n\n\n\n\n\nNote\n\n\n\nPiege classique : dire “cette fonction n’est pas definie en un point, donc elle ne peut pas etre dans \\(L^2\\)”. Un point isole ne pese rien pour la mesure de Lebesgue. Ce qui compte ici, c’est le comportement global.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Egales presque partout\nEn theorie de Lebesgue, deux fonctions sont considerees comme identiques si elles ne different que sur un ensemble de mesure nulle.\nOn ecrit :\n\\[\nf = g \\quad \\text{presque partout}\n\\]\nsi l’ensemble des points ou \\(f(x) \\neq g(x)\\) a une mesure nulle.\n\nPourquoi cette convention ?\nParce que pour l’integrale, changer la valeur d’une fonction sur un ensemble trop petit au sens de la mesure ne change rien :\n\\[\n\\int |f|^2 = \\int |g|^2.\n\\]\nAutrement dit, dans \\(L^2\\), on ne manipule pas vraiment des fonctions point par point, mais des classes d’equivalence de fonctions egales presque partout.\n\n\n\n\n\n\nNote\n\n\n\nPiege classique : dire “cette fonction n’est pas definie en un point, donc elle ne peut pas etre dans \\(L^2\\)”. Un point isole ne pese rien pour la mesure de Lebesgue. Ce qui compte ici, c’est le comportement global."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#norme-et-produit-scalaire",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#norme-et-produit-scalaire",
     "title": "Espace L2",
     "section": "Norme et produit scalaire",
-    "text": "Norme et produit scalaire\nLa norme \\(L^2\\) d’une fonction \\(f\\) est\n\\[\n\\|f\\|_{L^2} = \\left( \\int_{\\mathbb{R}} |f(x)|^2 \\, dx \\right)^{1/2}.\n\\]\nLe produit scalaire standard est\n\\[\n\\langle f, g \\rangle = \\int_{\\mathbb{R}} \\overline{f(x)} g(x) \\, dx.\n\\]\nOn retrouve alors les reflexes de la geometrie euclidienne :\n\n\\(\\|f\\|^2 = \\langle f, f \\rangle\\) ;\northogonalite si \\(\\langle f, g \\rangle = 0\\) ;\nprojection sur une base orthonormee ;\ninegalite de Cauchy-Schwarz.\n\nCette geometrie est l’une des raisons majeures pour lesquelles \\(L^2\\) est si naturel en physique.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Norme et produit scalaire\nLa norme \\(L^2\\) d’une fonction \\(f\\) est\n\\[\n\\|f\\|_{L^2} = \\left( \\int_{\\mathbb{R}} |f(x)|^2 \\, dx \\right)^{1/2}.\n\\]\nLe produit scalaire standard est\n\\[\n\\langle f, g \\rangle = \\int_{\\mathbb{R}} \\overline{f(x)} g(x) \\, dx.\n\\]\nOn retrouve alors les reflexes de la geometrie euclidienne :\n\n\\(\\|f\\|^2 = \\langle f, f \\rangle\\) ;\northogonalite si \\(\\langle f, g \\rangle = 0\\) ;\nprojection sur une base orthonormee ;\ninegalite de Cauchy-Schwarz.\n\nCette geometrie est l’une des raisons majeures pour lesquelles \\(L^2\\) est si naturel en physique."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#pourquoi-l2-est-un-espace-de-hilbert",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#pourquoi-l2-est-un-espace-de-hilbert",
     "title": "Espace L2",
     "section": "Pourquoi \\(L^2\\) est un espace de Hilbert",
-    "text": "Pourquoi \\(L^2\\) est un espace de Hilbert\nUn espace de Hilbert est un espace prehilbertien complet. Ici :\n\nle produit scalaire est bien defini ;\nla norme associee permet de parler de convergence ;\ntoute suite de Cauchy pour cette norme converge dans l’espace.\n\nLa completude est cruciale. Sans elle, on pourrait approcher une fonction de plus en plus finement sans que la limite reste dans l’espace. Avec \\(L^2\\), on dispose au contraire d’un cadre stable pour :\n\nles developpements en series orthogonales ;\nles problemes spectraux ;\nla formulation abstraite de la mecanique quantique.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Pourquoi \\(L^2\\) est un espace de Hilbert\nUn espace de Hilbert est un espace prehilbertien complet. Ici :\n\nle produit scalaire est bien defini ;\nla norme associee permet de parler de convergence ;\ntoute suite de Cauchy pour cette norme converge dans l’espace.\n\nLa completude est cruciale. Sans elle, on pourrait approcher une fonction de plus en plus finement sans que la limite reste dans l’espace. Avec \\(L^2\\), on dispose au contraire d’un cadre stable pour :\n\nles developpements en series orthogonales ;\nles problemes spectraux ;\nla formulation abstraite de la mecanique quantique."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#exemples-simples-dans-l2-ou-non",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#exemples-simples-dans-l2-ou-non",
     "title": "Espace L2",
     "section": "Exemples simples : dans \\(L^2\\) ou non ?",
-    "text": "Exemples simples : dans \\(L^2\\) ou non ?\n\n\n\n\n\n\n\n\nFonction\nDans \\(L^2(\\mathbb{R})\\) ?\nIdee rapide\n\n\n\n\n\\(e^{-x^2}\\)\nOui\nla decroissance gaussienne suffit largement\n\n\n\\(\\mathbf{1}_{[0,1]}(x)\\)\nOui\nl’integrale du carre vaut \\(1\\)\n\n\n\\(\\dfrac{1}{1+x^2}\\)\nOui\nle carre decroit comme \\(x^{-4}\\)\n\n\n\\(\\dfrac{1}{1+|x|}\\)\nOui\nle carre decroit comme \\(x^{-2}\\)\n\n\n\\(1\\)\nNon\nl’integrale sur \\(\\mathbb{R}\\) diverge\n\n\n\\(\\dfrac{1}{\\sqrt{|x|}}\\) pres de \\(0\\)\nNon\nle carre se comporte comme \\(1/|x|\\)\n\n\n\\(e^{ikx}\\)\nNon\nmodule constant, donc energie totale infinie sur \\(\\mathbb{R}\\)",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Exemples simples : dans \\(L^2\\) ou non ?\n\n\n\n\n\n\n\n\nFonction\nDans \\(L^2(\\mathbb{R})\\) ?\nIdee rapide\n\n\n\n\n\\(e^{-x^2}\\)\nOui\nla decroissance gaussienne suffit largement\n\n\n\\(\\mathbf{1}_{[0,1]}(x)\\)\nOui\nl’integrale du carre vaut \\(1\\)\n\n\n\\(\\dfrac{1}{1+x^2}\\)\nOui\nle carre decroit comme \\(x^{-4}\\)\n\n\n\\(\\dfrac{1}{1+|x|}\\)\nOui\nle carre decroit comme \\(x^{-2}\\)\n\n\n\\(1\\)\nNon\nl’integrale sur \\(\\mathbb{R}\\) diverge\n\n\n\\(\\dfrac{1}{\\sqrt{|x|}}\\) pres de \\(0\\)\nNon\nle carre se comporte comme \\(1/|x|\\)\n\n\n\\(e^{ikx}\\)\nNon\nmodule constant, donc energie totale infinie sur \\(\\mathbb{R}\\)"
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#une-petite-carte-mentale",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#une-petite-carte-mentale",
     "title": "Espace L2",
     "section": "Une petite carte mentale",
-    "text": "Une petite carte mentale\n\n\n\n\n\nflowchart TD\n  measure[\"Mesure de Lebesgue\"] --&gt; integral[\"Integrale quadratique\"]\n  integral --&gt; norm[\"Norme L2\"]\n  norm --&gt; scalar[\"Produit scalaire\"]\n  scalar --&gt; geometry[\"Orthogonalite\"]\n  geometry --&gt; hilbert[\"Espace de Hilbert\"]\n  hilbert --&gt; quantum[\"Mecanique quantique\"]\n  hilbert --&gt; fourier[\"Transformee de Fourier\"]",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Une petite carte mentale\n\n\n\n\n\nflowchart TD\n  measure[\"Mesure de Lebesgue\"] --&gt; integral[\"Integrale quadratique\"]\n  integral --&gt; norm[\"Norme L2\"]\n  norm --&gt; scalar[\"Produit scalaire\"]\n  scalar --&gt; geometry[\"Orthogonalite\"]\n  geometry --&gt; hilbert[\"Espace de Hilbert\"]\n  hilbert --&gt; quantum[\"Mecanique quantique\"]\n  hilbert --&gt; fourier[\"Transformee de Fourier\"]"
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#pourquoi-cest-naturel-en-mecanique-quantique",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#pourquoi-cest-naturel-en-mecanique-quantique",
     "title": "Espace L2",
     "section": "Pourquoi c’est naturel en mecanique quantique",
-    "text": "Pourquoi c’est naturel en mecanique quantique\nDans l’interpretation standard, un etat pur represente par une fonction d’onde \\(\\psi(x)\\) doit etre normalisable :\n\\[\n\\int_{\\mathbb{R}} |\\psi(x)|^2 \\, dx = 1.\n\\]\nCela place naturellement \\(\\psi\\) dans \\(L^2(\\mathbb{R})\\). La quantite \\(|\\psi(x)|^2\\) est alors interpretee comme une densite de probabilite.\nLe point cle est moins “une fonction jolie” que “un etat de norme finie”. L’espace de Hilbert fournit ensuite :\n\nles observables comme operateurs ;\nles amplitudes de transition comme produits scalaires ;\nles decompositions spectrales ;\nl’evolution unitaire.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Pourquoi c’est naturel en mecanique quantique\nDans l’interpretation standard, un etat pur represente par une fonction d’onde \\(\\psi(x)\\) doit etre normalisable :\n\\[\n\\int_{\\mathbb{R}} |\\psi(x)|^2 \\, dx = 1.\n\\]\nCela place naturellement \\(\\psi\\) dans \\(L^2(\\mathbb{R})\\). La quantite \\(|\\psi(x)|^2\\) est alors interpretee comme une densite de probabilite.\nLe point cle est moins “une fonction jolie” que “un etat de norme finie”. L’espace de Hilbert fournit ensuite :\n\nles observables comme operateurs ;\nles amplitudes de transition comme produits scalaires ;\nles decompositions spectrales ;\nl’evolution unitaire."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#le-pont-avec-la-transformee-de-fourier",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#le-pont-avec-la-transformee-de-fourier",
     "title": "Espace L2",
     "section": "Le pont avec la transformee de Fourier",
-    "text": "Le pont avec la transformee de Fourier\nLa transformee de Fourier relie representation en position et representation en frequence ou impulsion. Pour une fonction reguliere, on ecrit schematiquement\n\\[\n\\widehat{f}(k) = \\frac{1}{\\sqrt{2\\pi}} \\int_{\\mathbb{R}} f(x) e^{-ikx} \\, dx.\n\\]\nDans le cadre \\(L^2\\), cette operation s’etend proprement et devient une transformation unitaire :\n\\[\n\\|f\\|_{L^2} = \\|\\widehat{f}\\|_{L^2}.\n\\]\nCette preservation de la norme n’est pas un detail technique. Elle dit que l’on change de point de vue sans perdre l’information geometrique essentielle.\n\n\n\n\n\n\nAstuce\n\n\n\nIntuition utile : \\(L^2\\) est l’espace ou les representations position et impulsion peuvent cohabiter dans une meme geometrie. Le passage de l’une a l’autre se fait par Fourier, sans casser la notion de norme.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Le pont avec la transformee de Fourier\nLa transformee de Fourier relie representation en position et representation en frequence ou impulsion. Pour une fonction reguliere, on ecrit schematiquement\n\\[\n\\widehat{f}(k) = \\frac{1}{\\sqrt{2\\pi}} \\int_{\\mathbb{R}} f(x) e^{-ikx} \\, dx.\n\\]\nDans le cadre \\(L^2\\), cette operation s’etend proprement et devient une transformation unitaire :\n\\[\n\\|f\\|_{L^2} = \\|\\widehat{f}\\|_{L^2}.\n\\]\nCette preservation de la norme n’est pas un detail technique. Elle dit que l’on change de point de vue sans perdre l’information geometrique essentielle.\n\n\n\n\n\n\nAstuce\n\n\n\nIntuition utile : \\(L^2\\) est l’espace ou les representations position et impulsion peuvent cohabiter dans une meme geometrie. Le passage de l’une a l’autre se fait par Fourier, sans casser la notion de norme."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#ce-quil-faut-garder-en-tete",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#ce-quil-faut-garder-en-tete",
     "title": "Espace L2",
     "section": "Ce qu’il faut garder en tete",
-    "text": "Ce qu’il faut garder en tete\n\n\\(L^2\\) ne retient pas la valeur precise en chaque point, mais la structure globale au sens quadratique.\nOn y identifie les fonctions egales presque partout.\nOn y gagne une vraie geometrie vectorielle.\nCette geometrie est compatible avec la transformee de Fourier.\nC’est exactement le decor naturel de la mecanique quantique non relativiste a une particule.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Ce qu’il faut garder en tete\n\n\\(L^2\\) ne retient pas la valeur precise en chaque point, mais la structure globale au sens quadratique.\nOn y identifie les fonctions egales presque partout.\nOn y gagne une vraie geometrie vectorielle.\nCette geometrie est compatible avec la transformee de Fourier.\nC’est exactement le decor naturel de la mecanique quantique non relativiste a une particule."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#aller-plus-loin",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html#aller-plus-loin",
     "title": "Espace L2",
     "section": "Aller plus loin",
-    "text": "Aller plus loin\n\nRetour aux Carnets ENS\nRetour au Semestre 1\nLire ensuite Bases impropres x et p.\nSi un notebook est ajoute plus tard : ouvrir le mini-lab associe via http://&lt;host&gt;:8888/lab/tree/carnets-ens/semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2_lab.ipynb",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Espace L2"
-    ]
+    "text": "Aller plus loin\n\nRetour aux Carnets ENS\nRetour au Semestre 1\nLire ensuite Bases impropres x et p.\nSi un notebook est ajoute plus tard : ouvrir le mini-lab associe via http://&lt;host&gt;:8888/lab/tree/carnets-ens/semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2_lab.ipynb"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Carnets ENS",
     "section": "",
-    "text": "Les Carnets ENS servent de couche narrative entre le cours, le calcul et le laboratoire numerique. Ils ne cherchent pas a remplacer les notebooks Jupyter : ils donnent le recit, les definitions, les exemples et les liens qui rendent les objets plus habitables.\n← Retour au portail",
-    "crumbs": [
-      "Accueil",
-      "Carnets ENS"
-    ]
+    "text": "Les Carnets ENS servent de couche narrative entre le cours, le calcul et le laboratoire numerique. Ils ne cherchent pas a remplacer les notebooks Jupyter : ils donnent le recit, les definitions, les exemples et les liens qui rendent les objets plus habitables.\n← Retour au portail"
   },
   {
     "objectID": "index.html#parcours",
     "href": "index.html#parcours",
     "title": "Carnets ENS",
     "section": "Parcours",
-    "text": "Parcours\n\n\nSemestre 1\nPremiers carnets pour construire les objets mathematiques et quantiques du debut d’annee.\n\nLicence - Mathématiques pour physiciens\nLicence - Mécanique quantique I\n\n\n\nSemestre 2\nEspace reserve pour les prochains carnets. La navigation existe deja, sans forcer de contenu avant le moment utile.",
-    "crumbs": [
-      "Accueil",
-      "Carnets ENS"
-    ]
+    "text": "Parcours\n\n\nSemestre 1\nPremiers carnets pour construire les objets mathematiques et quantiques du debut d’annee.\n\nLicence - Mathématiques pour physiciens\nLicence - Mécanique quantique I\n\n\n\nSemestre 2\nEspace reserve pour les prochains carnets. La navigation existe deja, sans forcer de contenu avant le moment utile."
   },
   {
     "objectID": "index.html#esprit",
     "href": "index.html#esprit",
     "title": "Carnets ENS",
     "section": "Esprit",
-    "text": "Esprit\nUn carnet peut rester proche d’un cours officiel tout en gardant une certaine liberte de ton :\n\nrappeler pourquoi un objet apparait ;\nnommer les pieges classiques ;\nrelier plusieurs chapitres sans forcer une taxonomie trop rigide ;\nouvrir, quand c’est utile, vers un mini-lab Jupyter.\n\nPour le prototype actuel, le Semestre 1 contient deux premiers carnets :\n\nLicence - Mathématiques pour physiciens / Espace L2\nLicence - Mécanique quantique I / Bases impropres x et p",
-    "crumbs": [
-      "Accueil",
-      "Carnets ENS"
-    ]
+    "text": "Esprit\nUn carnet peut rester proche d’un cours officiel tout en gardant une certaine liberte de ton :\n\nrappeler pourquoi un objet apparait ;\nnommer les pieges classiques ;\nrelier plusieurs chapitres sans forcer une taxonomie trop rigide ;\nouvrir, quand c’est utile, vers un mini-lab Jupyter.\n\nPour le prototype actuel, le Semestre 1 contient deux premiers carnets :\n\nLicence - Mathématiques pour physiciens / Espace L2\nLicence - Mécanique quantique I / Bases impropres x et p"
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html",
     "title": "Licence - Mathématiques pour physiciens",
     "section": "",
-    "text": "← Retour au Semestre 1\nCe cours sert de colonne vertebrale mathematique pour les objets que l’on retrouve ensuite en mecanique quantique, en physique statistique et dans l’analyse des milieux continus.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Vue du cours"
-    ]
+    "text": "← Retour au Semestre 1\nCe cours sert de colonne vertebrale mathematique pour les objets que l’on retrouve ensuite en mecanique quantique, en physique statistique et dans l’analyse des milieux continus."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#carnets-disponibles",
     "title": "Licence - Mathématiques pour physiciens",
     "section": "Carnets disponibles",
-    "text": "Carnets disponibles\n\n\nEspace L2\nPourquoi les fonctions a carre integrable forment un espace de Hilbert, et pourquoi cette geometrie est naturelle pour les etats quantiques.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Vue du cours"
-    ]
+    "text": "Carnets disponibles\n\n\nEspace L2\nPourquoi les fonctions a carre integrable forment un espace de Hilbert, et pourquoi cette geometrie est naturelle pour les etats quantiques."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#role-dans-le-parcours",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#role-dans-le-parcours",
     "title": "Licence - Mathématiques pour physiciens",
     "section": "Role dans le parcours",
-    "text": "Role dans le parcours\nLes notions de norme, produit scalaire, completude, Fourier et convergence ne sont pas seulement techniques. Elles donnent un langage commun aux calculs de physique du semestre.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mathématiques pour physiciens",
-      "Vue du cours"
-    ]
+    "text": "Role dans le parcours\nLes notions de norme, produit scalaire, completude, Fourier et convergence ne sont pas seulement techniques. Elles donnent un langage commun aux calculs de physique du semestre."
   },
   {
     "objectID": "semestre-1/index.html",
     "href": "semestre-1/index.html",
     "title": "Semestre 1",
     "section": "",
-    "text": "← Retour aux Carnets ENS\nLe premier semestre rassemble ici des carnets de travail relies aux cours, mais ecrits comme des parcours de lecture.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Vue d'ensemble"
-    ]
+    "text": "← Retour aux Carnets ENS\nLe premier semestre rassemble ici des carnets de travail relies aux cours, mais ecrits comme des parcours de lecture."
   },
   {
     "objectID": "semestre-1/index.html#parcours-actifs",
     "href": "semestre-1/index.html#parcours-actifs",
     "title": "Semestre 1",
     "section": "Parcours actifs",
-    "text": "Parcours actifs\n\n\nLicence - Mathématiques pour physiciens\n\nEspace L2\n\n\n\nLicence - Mécanique quantique I\n\nBases impropres x et p",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Vue d'ensemble"
-    ]
+    "text": "Parcours actifs\n\n\nLicence - Mathématiques pour physiciens\n\nEspace L2\n\n\n\nLicence - Mécanique quantique I\n\nBases impropres x et p"
   },
   {
     "objectID": "semestre-1/index.html#a-venir",
     "href": "semestre-1/index.html#a-venir",
     "title": "Semestre 1",
     "section": "A venir",
-    "text": "A venir\nLes autres cours du semestre pourront etre ajoutes ici sans changer la structure :\n\nLicence - Mécanique analytique\nLicence - Physique statistique\nLicence - Mécanique des milieux continus\nDENS - Introduction",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Vue d'ensemble"
-    ]
+    "text": "A venir\nLes autres cours du semestre pourront etre ajoutes ici sans changer la structure :\n\nLicence - Mécanique analytique\nLicence - Physique statistique\nLicence - Mécanique des milieux continus\nDENS - Introduction"
   },
   {
     "objectID": "semestre-1/index.html#methode",
     "href": "semestre-1/index.html#methode",
     "title": "Semestre 1",
     "section": "Methode",
-    "text": "Methode\nLe classement suit le cours qui semble le plus naturel pour introduire une notion. Cela n’empeche pas les renvois transversaux : un carnet peut pointer vers un autre des qu’un concept revient ailleurs avec une autre lumiere.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Vue d'ensemble"
-    ]
+    "text": "Methode\nLe classement suit le cours qui semble le plus naturel pour introduire une notion. Cela n’empeche pas les renvois transversaux : un carnet peut pointer vers un autre des qu’un concept revient ailleurs avec une autre lumiere."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html",
     "title": "Bases impropres x et p",
     "section": "",
-    "text": "← Retour au cours",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "← Retour au cours"
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#pourquoi-lvert-x-rangle-et-lvert-p-rangle-posent-question",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#pourquoi-lvert-x-rangle-et-lvert-p-rangle-posent-question",
     "title": "Bases impropres x et p",
     "section": "Pourquoi \\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) posent question",
-    "text": "Pourquoi \\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) posent question\nDans un espace de Hilbert ordinaire, une base est composee de vecteurs de norme finie. Or les “etats de position exacte” et les “etats d’impulsion exacte” ne sont pas normalisables au sens \\(L^2\\).\nEn effet :\n\nune particule parfaitement localisee en un point correspondrait intuitivement a une distribution de Dirac ;\nune onde plane \\(e^{ipx/\\hbar}\\) a module constant et n’est pas dans \\(L^2(\\mathbb{R})\\).\n\nAutrement dit, ces objets sont utiles, mais ils vivent un peu au bord de l’espace de Hilbert.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Pourquoi \\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) posent question\nDans un espace de Hilbert ordinaire, une base est composee de vecteurs de norme finie. Or les “etats de position exacte” et les “etats d’impulsion exacte” ne sont pas normalisables au sens \\(L^2\\).\nEn effet :\n\nune particule parfaitement localisee en un point correspondrait intuitivement a une distribution de Dirac ;\nune onde plane \\(e^{ipx/\\hbar}\\) a module constant et n’est pas dans \\(L^2(\\mathbb{R})\\).\n\nAutrement dit, ces objets sont utiles, mais ils vivent un peu au bord de l’espace de Hilbert."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#ce-quon-appelle-une-base-impropre",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#ce-quon-appelle-une-base-impropre",
     "title": "Bases impropres x et p",
     "section": "Ce qu’on appelle une base impropre",
-    "text": "Ce qu’on appelle une base impropre\nOn parle de base impropre parce que les vecteurs \\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) satisfont formellement les relations d’une base continue :\n\\[\n\\langle x \\mid x' \\rangle = \\delta(x-x'),\n\\]\n\\[\n\\langle p \\mid p' \\rangle = \\delta(p-p'),\n\\]\net\n\\[\n\\int_{\\mathbb{R}} \\lvert x \\rangle \\langle x \\rvert \\, dx = I,\n\\qquad\n\\int_{\\mathbb{R}} \\lvert p \\rangle \\langle p \\rvert \\, dp = I.\n\\]\nCes ecritures sont tres puissantes, mais elles sont a comprendre dans un sens distributionnel, pas comme de simples sommes sur une base orthonormee finie ou denombrable.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Ce qu’on appelle une base impropre\nOn parle de base impropre parce que les vecteurs \\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) satisfont formellement les relations d’une base continue :\n\\[\n\\langle x \\mid x' \\rangle = \\delta(x-x'),\n\\]\n\\[\n\\langle p \\mid p' \\rangle = \\delta(p-p'),\n\\]\net\n\\[\n\\int_{\\mathbb{R}} \\lvert x \\rangle \\langle x \\rvert \\, dx = I,\n\\qquad\n\\int_{\\mathbb{R}} \\lvert p \\rangle \\langle p \\rvert \\, dp = I.\n\\]\nCes ecritures sont tres puissantes, mais elles sont a comprendre dans un sens distributionnel, pas comme de simples sommes sur une base orthonormee finie ou denombrable."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#le-role-central-de-la-distribution-de-dirac",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#le-role-central-de-la-distribution-de-dirac",
     "title": "Bases impropres x et p",
     "section": "Le role central de la distribution de Dirac",
-    "text": "Le role central de la distribution de Dirac\nLa distribution de Dirac \\(\\delta\\) n’est pas une fonction ordinaire. Elle est definie par la propriete\n\\[\n\\int_{\\mathbb{R}} \\delta(x-a) \\varphi(x)\\,dx = \\varphi(a)\n\\]\npour toute fonction test raisonnable \\(\\varphi\\).\nDire que\n\\[\n\\langle x \\mid x' \\rangle = \\delta(x-x')\n\\]\nrevient donc a dire que les etiquettes continues \\(x\\) jouent le role d’une orthogonalite ideale, mais au sens des distributions.\n\n\n\n\n\n\nNote\n\n\n\nPiege classique : penser que \\(\\delta(x-a)\\) est une fonction tres pointue. Ce n’est pas une fonction de \\(L^2\\) qui serait juste “tres concentree”. C’est un objet plus general.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Le role central de la distribution de Dirac\nLa distribution de Dirac \\(\\delta\\) n’est pas une fonction ordinaire. Elle est definie par la propriete\n\\[\n\\int_{\\mathbb{R}} \\delta(x-a) \\varphi(x)\\,dx = \\varphi(a)\n\\]\npour toute fonction test raisonnable \\(\\varphi\\).\nDire que\n\\[\n\\langle x \\mid x' \\rangle = \\delta(x-x')\n\\]\nrevient donc a dire que les etiquettes continues \\(x\\) jouent le role d’une orthogonalite ideale, mais au sens des distributions.\n\n\n\n\n\n\nNote\n\n\n\nPiege classique : penser que \\(\\delta(x-a)\\) est une fonction tres pointue. Ce n’est pas une fonction de \\(L^2\\) qui serait juste “tres concentree”. C’est un objet plus general."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#comment-comprendre-langle-x-mid-psi-rangle-psix",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#comment-comprendre-langle-x-mid-psi-rangle-psix",
     "title": "Bases impropres x et p",
     "section": "Comment comprendre \\(\\langle x \\mid \\psi \\rangle = \\psi(x)\\)",
-    "text": "Comment comprendre \\(\\langle x \\mid \\psi \\rangle = \\psi(x)\\)\nSi \\(\\psi\\) est un etat de \\(L^2(\\mathbb{R})\\), alors sa representation de position est\n\\[\n\\psi(x) = \\langle x \\mid \\psi \\rangle.\n\\]\nCette formule ne dit pas qu’il existe un vrai vecteur de base ordinaire appele \\(\\lvert x \\rangle\\) dans \\(L^2\\). Elle dit plutot :\n\na chaque etat abstrait \\(\\lvert \\psi \\rangle\\) on peut associer une amplitude de position ;\nl’objet \\(\\lvert x \\rangle\\) sert de sonde ideale pour extraire cette amplitude.\n\nLe langage bra-ket condense donc une operation d’evaluation qui, rigoureusement, demande plus de soin que dans un espace euclidien usuel.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Comment comprendre \\(\\langle x \\mid \\psi \\rangle = \\psi(x)\\)\nSi \\(\\psi\\) est un etat de \\(L^2(\\mathbb{R})\\), alors sa representation de position est\n\\[\n\\psi(x) = \\langle x \\mid \\psi \\rangle.\n\\]\nCette formule ne dit pas qu’il existe un vrai vecteur de base ordinaire appele \\(\\lvert x \\rangle\\) dans \\(L^2\\). Elle dit plutot :\n\na chaque etat abstrait \\(\\lvert \\psi \\rangle\\) on peut associer une amplitude de position ;\nl’objet \\(\\lvert x \\rangle\\) sert de sonde ideale pour extraire cette amplitude.\n\nLe langage bra-ket condense donc une operation d’evaluation qui, rigoureusement, demande plus de soin que dans un espace euclidien usuel."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#comment-comprendre-langle-p-mid-psi-rangle",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#comment-comprendre-langle-p-mid-psi-rangle",
     "title": "Bases impropres x et p",
     "section": "Comment comprendre \\(\\langle p \\mid \\psi \\rangle\\)",
-    "text": "Comment comprendre \\(\\langle p \\mid \\psi \\rangle\\)\nDe meme, la representation impulsion est\n\\[\n\\widetilde{\\psi}(p) = \\langle p \\mid \\psi \\rangle.\n\\]\nElle est reliee a la representation position par une transformee de Fourier, avec une convention usuelle :\n\\[\n\\widetilde{\\psi}(p)\n= \\frac{1}{\\sqrt{2\\pi\\hbar}}\n\\int_{\\mathbb{R}} e^{-ipx/\\hbar} \\psi(x)\\,dx.\n\\]\nReciproquement,\n\\[\n\\psi(x)\n= \\frac{1}{\\sqrt{2\\pi\\hbar}}\n\\int_{\\mathbb{R}} e^{ipx/\\hbar} \\widetilde{\\psi}(p)\\,dp.\n\\]\nOn peut alors lire \\(\\lvert p \\rangle\\) comme les ondes planes generalisees qui diagonaliseront l’operateur impulsion.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Comment comprendre \\(\\langle p \\mid \\psi \\rangle\\)\nDe meme, la representation impulsion est\n\\[\n\\widetilde{\\psi}(p) = \\langle p \\mid \\psi \\rangle.\n\\]\nElle est reliee a la representation position par une transformee de Fourier, avec une convention usuelle :\n\\[\n\\widetilde{\\psi}(p)\n= \\frac{1}{\\sqrt{2\\pi\\hbar}}\n\\int_{\\mathbb{R}} e^{-ipx/\\hbar} \\psi(x)\\,dx.\n\\]\nReciproquement,\n\\[\n\\psi(x)\n= \\frac{1}{\\sqrt{2\\pi\\hbar}}\n\\int_{\\mathbb{R}} e^{ipx/\\hbar} \\widetilde{\\psi}(p)\\,dp.\n\\]\nOn peut alors lire \\(\\lvert p \\rangle\\) comme les ondes planes generalisees qui diagonaliseront l’operateur impulsion."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#representation-position-et-representation-impulsion",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#representation-position-et-representation-impulsion",
     "title": "Bases impropres x et p",
     "section": "Representation position et representation impulsion",
-    "text": "Representation position et representation impulsion\nLe meme etat abstrait \\(\\lvert \\psi \\rangle\\) peut donc etre decrit de deux manieres :\n\npar la fonction \\(\\psi(x)\\) dans l’espace des positions ;\npar la fonction \\(\\widetilde{\\psi}(p)\\) dans l’espace des impulsions.\n\nCe ne sont pas deux etats differents. Ce sont deux coordonnees du meme etat dans deux representations differentes.\n\n\n\n\n\nflowchart LR\n  abstract[\"Etat abstrait\"]\n  xrep[\"Representation position\"]\n  prep[\"Representation impulsion\"]\n  fourier[\"Transformee de Fourier\"]\n  xamp[\"Amplitudes de position\"]\n  dynamics[\"Impulsion et dynamique\"]\n\n  abstract --&gt; xrep\n  abstract --&gt; prep\n  xrep --&gt; fourier\n  fourier --&gt; prep\n  prep --&gt; fourier\n  xrep --&gt; xamp\n  prep --&gt; dynamics\n\n\n\n\n\n\nDans le texte mathematique, les relations exactes restent :\n\\[\n\\psi(x)=\\langle x \\mid \\psi\\rangle,\n\\qquad\n\\widetilde{\\psi}(p)=\\langle p \\mid \\psi\\rangle.\n\\]",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Representation position et representation impulsion\nLe meme etat abstrait \\(\\lvert \\psi \\rangle\\) peut donc etre decrit de deux manieres :\n\npar la fonction \\(\\psi(x)\\) dans l’espace des positions ;\npar la fonction \\(\\widetilde{\\psi}(p)\\) dans l’espace des impulsions.\n\nCe ne sont pas deux etats differents. Ce sont deux coordonnees du meme etat dans deux representations differentes.\n\n\n\n\n\nflowchart LR\n  abstract[\"Etat abstrait\"]\n  xrep[\"Representation position\"]\n  prep[\"Representation impulsion\"]\n  fourier[\"Transformee de Fourier\"]\n  xamp[\"Amplitudes de position\"]\n  dynamics[\"Impulsion et dynamique\"]\n\n  abstract --&gt; xrep\n  abstract --&gt; prep\n  xrep --&gt; fourier\n  fourier --&gt; prep\n  prep --&gt; fourier\n  xrep --&gt; xamp\n  prep --&gt; dynamics\n\n\n\n\n\n\nDans le texte mathematique, les relations exactes restent :\n\\[\n\\psi(x)=\\langle x \\mid \\psi\\rangle,\n\\qquad\n\\widetilde{\\psi}(p)=\\langle p \\mid \\psi\\rangle.\n\\]"
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#pourquoi-ce-formalisme-est-physiquement-utile",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#pourquoi-ce-formalisme-est-physiquement-utile",
     "title": "Bases impropres x et p",
     "section": "Pourquoi ce formalisme est physiquement utile",
-    "text": "Pourquoi ce formalisme est physiquement utile\nLe formalisme des bases impropres permet d’ecrire naturellement :\n\ndes amplitudes de probabilite ;\ndes resolutions de l’identite ;\ndes changements de representation ;\ndes kernels d’operateurs ;\ndes propagateurs.\n\nPar exemple, un operateur \\(A\\) peut etre vu en representation position via son noyau\n\\[\nK_A(x,x') = \\langle x \\mid A \\mid x' \\rangle.\n\\]\nCette ecriture devient rapidement indispensable des qu’on veut passer de l’algebre abstraite au calcul concret.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Pourquoi ce formalisme est physiquement utile\nLe formalisme des bases impropres permet d’ecrire naturellement :\n\ndes amplitudes de probabilite ;\ndes resolutions de l’identite ;\ndes changements de representation ;\ndes kernels d’operateurs ;\ndes propagateurs.\n\nPar exemple, un operateur \\(A\\) peut etre vu en representation position via son noyau\n\\[\nK_A(x,x') = \\langle x \\mid A \\mid x' \\rangle.\n\\]\nCette ecriture devient rapidement indispensable des qu’on veut passer de l’algebre abstraite au calcul concret."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#le-lien-avec-le-theoreme-spectral",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#le-lien-avec-le-theoreme-spectral",
     "title": "Bases impropres x et p",
     "section": "Le lien avec le theoreme spectral",
-    "text": "Le lien avec le theoreme spectral\nL’idee profonde derriere tout cela est que les observables auto-adjointes admettent une decomposition spectrale.\nDans le cas d’un spectre discret, on obtient une vraie somme sur des vecteurs propres normalisables. Dans le cas d’un spectre continu, comme pour la position ou l’impulsion sur \\(\\mathbb{R}\\), on obtient une version continue de cette decomposition.\nLe langage des bases impropres est donc une facon tres efficace de parler d’un spectre continu sans deplier tout l’appareil technique des mesures spectrales a chaque ligne.\n\n\n\n\n\n\nAstuce\n\n\n\nBonne intuition : \\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) ne sont pas des habitants ordinaires de \\(L^2\\), mais des objets generalises qui permettent de diagonaliser des observables a spectre continu.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Le lien avec le theoreme spectral\nL’idee profonde derriere tout cela est que les observables auto-adjointes admettent une decomposition spectrale.\nDans le cas d’un spectre discret, on obtient une vraie somme sur des vecteurs propres normalisables. Dans le cas d’un spectre continu, comme pour la position ou l’impulsion sur \\(\\mathbb{R}\\), on obtient une version continue de cette decomposition.\nLe langage des bases impropres est donc une facon tres efficace de parler d’un spectre continu sans deplier tout l’appareil technique des mesures spectrales a chaque ligne.\n\n\n\n\n\n\nAstuce\n\n\n\nBonne intuition : \\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) ne sont pas des habitants ordinaires de \\(L^2\\), mais des objets generalises qui permettent de diagonaliser des observables a spectre continu."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#ce-quil-faut-retenir",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#ce-quil-faut-retenir",
     "title": "Bases impropres x et p",
     "section": "Ce qu’il faut retenir",
-    "text": "Ce qu’il faut retenir\n\n\\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) ne sont pas des vecteurs ordinaires normalisables de \\(L^2\\).\nLeur orthogonalite fait intervenir la distribution de Dirac.\nLes amplitudes \\(\\langle x \\mid \\psi \\rangle\\) et \\(\\langle p \\mid \\psi \\rangle\\) donnent deux representations du meme etat.\nLe passage de l’une a l’autre se fait par la transformee de Fourier.\nCe formalisme est extraordinairement pratique, a condition de se souvenir qu’il est distributionnel.",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Ce qu’il faut retenir\n\n\\(\\lvert x \\rangle\\) et \\(\\lvert p \\rangle\\) ne sont pas des vecteurs ordinaires normalisables de \\(L^2\\).\nLeur orthogonalite fait intervenir la distribution de Dirac.\nLes amplitudes \\(\\langle x \\mid \\psi \\rangle\\) et \\(\\langle p \\mid \\psi \\rangle\\) donnent deux representations du meme etat.\nLe passage de l’une a l’autre se fait par la transformee de Fourier.\nCe formalisme est extraordinairement pratique, a condition de se souvenir qu’il est distributionnel."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#ponts-utiles",
     "href": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html#ponts-utiles",
     "title": "Bases impropres x et p",
     "section": "Ponts utiles",
-    "text": "Ponts utiles\n\nRetour aux Carnets ENS\nRetour au Semestre 1\nRevenir a Espace L2 pour le decor hilbertien.\nSi un notebook est ajoute plus tard : ouvrir le mini-lab associe via http://&lt;host&gt;:8888/lab/tree/carnets-ens/semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p_lab.ipynb",
-    "crumbs": [
-      "Accueil",
-      "Semestre 1",
-      "Licence - Mécanique quantique I",
-      "Bases impropres x et p"
-    ]
+    "text": "Ponts utiles\n\nRetour aux Carnets ENS\nRetour au Semestre 1\nRevenir a Espace L2 pour le decor hilbertien.\nSi un notebook est ajoute plus tard : ouvrir le mini-lab associe via http://&lt;host&gt;:8888/lab/tree/carnets-ens/semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p_lab.ipynb"
   }
 ]

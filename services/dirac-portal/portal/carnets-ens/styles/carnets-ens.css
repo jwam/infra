@@ -14,8 +14,7 @@ body {
   color: var(--ens-ink);
 }
 
-.navbar,
-.sidebar-navigation {
+.navbar {
   backdrop-filter: blur(10px);
 }
 
@@ -74,6 +73,54 @@ body {
   color: var(--ens-accent-dark);
 }
 
+.carnets-progressive-nav {
+  gap: 0.25rem;
+}
+
+.carnets-nav-details {
+  position: relative;
+}
+
+.carnets-nav-summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.carnets-nav-summary::-webkit-details-marker {
+  display: none;
+}
+
+.carnets-nav-summary::after {
+  content: "›";
+  display: inline-block;
+  margin-left: 0.45rem;
+  transition: transform 0.15s ease;
+}
+
+.carnets-nav-details[open] > .carnets-nav-summary::after {
+  transform: rotate(90deg);
+}
+
+.carnets-nav-panel {
+  margin-left: 0.65rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(22, 32, 29, 0.16);
+}
+
+.carnets-nav-link {
+  display: block;
+  padding: 0.42rem 0.65rem;
+  border-radius: 0.5rem;
+  color: var(--ens-accent-dark);
+  text-decoration: none;
+}
+
+.carnets-nav-link:hover {
+  background: rgba(31, 111, 74, 0.08);
+  color: var(--ens-accent-dark);
+}
+
 .callout {
   border-radius: 0.75rem;
 }
@@ -106,6 +153,29 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
 }
 
+@media (min-width: 992px) {
+  .carnets-menu-root > .carnets-nav-details > .carnets-nav-panel {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 1050;
+    width: min(32rem, 80vw);
+    max-height: 72vh;
+    overflow: auto;
+    margin-left: 0;
+    padding: 0.75rem;
+    border: 1px solid rgba(22, 32, 29, 0.14);
+    border-radius: 0.85rem;
+    background: rgba(255, 252, 245, 0.98);
+    box-shadow: 0 18px 48px rgba(18, 59, 45, 0.16);
+  }
+
+  .carnets-menu-root > .carnets-nav-details > .carnets-nav-panel .carnets-nav-panel {
+    margin-top: 0.15rem;
+    margin-bottom: 0.25rem;
+  }
+}
+
 @media (max-width: 700px) {
   body {
     font-size: 1rem;
@@ -127,9 +197,22 @@ h1, h2, h3 {
     justify-content: center;
   }
 
-  .sidebar nav[role="doc-toc"] ul > li > a,
-  .sidebar nav[role="doc-toc"] ul > li > ul > li > a {
-    padding-top: 0.35rem;
-    padding-bottom: 0.35rem;
+  .navbar-collapse {
+    padding-top: 0.7rem;
+  }
+
+  .carnets-progressive-nav {
+    gap: 0.1rem;
+  }
+
+  .carnets-nav-summary,
+  .carnets-nav-link {
+    min-height: 2.55rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .carnets-menu-root > .carnets-nav-details > .carnets-nav-panel {
+    margin-top: 0.2rem;
   }
 }
