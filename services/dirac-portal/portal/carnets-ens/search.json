@@ -1,120 +1,295 @@
 [
   {
+    "objectID": "semestre-2/Licence_Mecanique_quantique_II/index.html",
+    "href": "semestre-2/Licence_Mecanique_quantique_II/index.html",
+    "title": "Mécanique quantique II",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours prolonge la mecanique quantique I vers les systemes tridimensionnels, le moment cinetique et les problemes a potentiel central."
+  },
+  {
+    "objectID": "semestre-2/Licence_Mecanique_quantique_II/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Mecanique_quantique_II/index.html#repere-officiel",
+    "title": "Mécanique quantique II",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3 + DENS\nECTS : 6\nSaison : Printemps - Eté\nLangue : français et anglais\nEnseignant : Adel Bilal\nPage ENS : Introduction to quantum mechanics II"
+  },
+  {
+    "objectID": "semestre-2/Licence_Mecanique_quantique_II/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Mecanique_quantique_II/index.html#ce-quon-vient-y-chercher",
+    "title": "Mécanique quantique II",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nCompleter les outils de mecanique quantique de base.\nComprendre le moment cinetique et les symetries de rotation.\nEtudier les systemes a trois dimensions et les potentiels centraux."
+  },
+  {
+    "objectID": "semestre-2/Licence_Mecanique_quantique_II/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Mecanique_quantique_II/index.html#carnets-disponibles",
+    "title": "Mécanique quantique II",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Projet_de_physique_experimentale/index.html",
+    "href": "semestre-2/Licence_Projet_de_physique_experimentale/index.html",
+    "title": "Projet de physique expérimentale",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe module met les etudiants en situation de projet experimental : concevoir, realiser, exploiter et presenter une experience en vraie grandeur."
+  },
+  {
+    "objectID": "semestre-2/Licence_Projet_de_physique_experimentale/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Projet_de_physique_experimentale/index.html#repere-officiel",
+    "title": "Projet de physique expérimentale",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 3\nSaison : Printemps - Eté\nLangue : français\nEnseignant : Tarik Yefsah\nPage ENS : Projet de physique expérimentale"
+  },
+  {
+    "objectID": "semestre-2/Licence_Projet_de_physique_experimentale/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Projet_de_physique_experimentale/index.html#ce-quon-vient-y-chercher",
+    "title": "Projet de physique expérimentale",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nTravailler en binome sur un montage experimental.\nPrendre des decisions de mesure et d’analyse.\nRediger un rapport qui articule protocole, resultats et interpretation."
+  },
+  {
+    "objectID": "semestre-2/Licence_Projet_de_physique_experimentale/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Projet_de_physique_experimentale/index.html#carnets-disponibles",
+    "title": "Projet de physique expérimentale",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Immersion_en_laboratoire/index.html",
+    "href": "semestre-2/Licence_Immersion_en_laboratoire/index.html",
+    "title": "Immersion en laboratoire",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCette unite poursuit la logique d’immersion : participer regulierement a l’activite d’une equipe de recherche, avec un encadrement scientifique et une restitution."
+  },
+  {
+    "objectID": "semestre-2/Licence_Immersion_en_laboratoire/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Immersion_en_laboratoire/index.html#repere-officiel",
+    "title": "Immersion en laboratoire",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Printemps - Eté\nLangue : français\nEnseignant : Pierre-François Cohadon\nPage ENS : Immersion en laboratoire"
+  },
+  {
+    "objectID": "semestre-2/Licence_Immersion_en_laboratoire/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Immersion_en_laboratoire/index.html#ce-quon-vient-y-chercher",
+    "title": "Immersion en laboratoire",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nDecouvrir la recherche comme pratique quotidienne.\nSuivre une question ouverte dans une equipe.\nApprendre a rendre compte d’une experience de recherche par ecrit ou oralement."
+  },
+  {
+    "objectID": "semestre-2/Licence_Immersion_en_laboratoire/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Immersion_en_laboratoire/index.html#carnets-disponibles",
+    "title": "Immersion en laboratoire",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Seminaire_de_la_FIP/index.html",
+    "href": "semestre-2/Licence_Seminaire_de_la_FIP/index.html",
+    "title": "Séminaire de la FIP",
+    "section": "",
+    "text": "← Retour au Semestre 2\nLe seminaire de la FIP donne une ouverture reguliere vers la recherche actuelle, en alternance avec le colloque du departement de physique."
+  },
+  {
+    "objectID": "semestre-2/Licence_Seminaire_de_la_FIP/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Seminaire_de_la_FIP/index.html#repere-officiel",
+    "title": "Séminaire de la FIP",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 3\nSaison : Printemps - Eté\nLangue : français\nEnseignants : Kris Van Houcke, Christina Psaroudaki\nPage ENS : Séminaire de la FIP"
+  },
+  {
+    "objectID": "semestre-2/Licence_Seminaire_de_la_FIP/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Seminaire_de_la_FIP/index.html#ce-quon-vient-y-chercher",
+    "title": "Séminaire de la FIP",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nDecouvrir des questions de recherche recentes.\nEntendre des chercheurs presenter des problemes encore vivants.\nConstruire progressivement une culture de la physique contemporaine."
+  },
+  {
+    "objectID": "semestre-2/Licence_Seminaire_de_la_FIP/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Seminaire_de_la_FIP/index.html#carnets-disponibles",
+    "title": "Séminaire de la FIP",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
     "objectID": "semestre-2/index.html",
     "href": "semestre-2/index.html",
     "title": "Semestre 2",
     "section": "",
-    "text": "← Retour aux Carnets ENS\nCette section est reservee pour les futurs carnets du second semestre.\nPour le moment, elle reste volontairement legere : on garde la place dans la navigation sans inventer de contenu trop tot.\n\nLes dossiers de cours seront ajoutes au fil de l’annee, avec la meme convention de nommage : Licence_... ou DENS_... pour les chemins, et des libelles lisibles dans l’interface."
+    "text": "← Retour aux Carnets ENS\nLe second semestre reprend les cours Printemps - Eté du departement de physique de l’ENS-PSL. Les pages ci-dessous sont des points d’entree : elles donnent les reperes officiels et quelques indications de lecture, sans creer de carnets conceptuels vides.\nVoir la liste officielle ENS-PSL"
+  },
+  {
+    "objectID": "semestre-2/index.html#cours",
+    "href": "semestre-2/index.html#cours",
+    "title": "Semestre 2",
+    "section": "Cours",
+    "text": "Cours\n\n\nGrande dimension\n12 ECTS · Filiere Physique/maths · Outils probabilistes et statistiques de grande dimension.\n\n\nHydrodynamique\n9 ECTS · Fluides, instabilites, lois de conservation et phenomenes collectifs.\n\n\nImmersion en laboratoire\n6 ECTS · Experience reguliere dans une equipe de recherche.\n\n\nIntroduction à l’astrophysique\n6 ECTS · Observation, etoiles, milieu interstellaire, formation stellaire et cosmologie.\n\n\nMécanique quantique II\n6 ECTS · Suite du cours de mecanique quantique, notamment systemes 3D et moment cinetique.\n\n\nOptique\n6 ECTS · Optique moderne, lasers, spectroscopie, interferometrie et applications.\n\n\nPhysique des particules\n6 ECTS · Introduction au Modele Standard et aux interactions fondamentales.\n\n\nPhysique du solide\n9 ECTS · Electrons, cristaux, magnetisme, equilibre et hors-equilibre.\n\n\nPhysique du vivant\n6 ECTS · Systemes biologiques vus comme objets physiques complexes et actifs.\n\n\nProjet de physique expérimentale\n3 ECTS · Projets experimentaux en binome, mesures et rapports.\n\n\nRelativité et électromagnétisme\n9 ECTS · Approfondissement de l’electromagnetisme classique et de sa formulation relativiste.\n\n\nSéminaire de la FIP\n3 ECTS · Seminaire de culture scientifique et ouverture vers la recherche."
+  },
+  {
+    "objectID": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html",
+    "href": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html",
+    "title": "Relativité et électromagnétisme",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours approfondit l’electromagnetisme classique et sa formulation relativiste. Il fournit un langage unifie pour champs, sources, invariance de Lorentz et propagation."
+  },
+  {
+    "objectID": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html#repere-officiel",
+    "title": "Relativité et électromagnétisme",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 9\nSaison : Printemps - Eté\nLangue : français\nEnseignant : Jean-François Allemand\nPage ENS : Relativité et électromagnétisme"
+  },
+  {
+    "objectID": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html#ce-quon-vient-y-chercher",
+    "title": "Relativité et électromagnétisme",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nRevoir les equations de Maxwell dans un cadre plus structure.\nComprendre l’unification de l’electromagnetisme et de la relativite restreinte.\nClarifier champs, potentiels, jauges et invariants."
+  },
+  {
+    "objectID": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html#carnets-disponibles",
+    "title": "Relativité et électromagnétisme",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Hydrodynamique/index.html",
+    "href": "semestre-2/Licence_Hydrodynamique/index.html",
+    "title": "Hydrodynamique",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours prolonge naturellement la mecanique des milieux continus vers la physique des fluides : champs de vitesse, pression, conservation, instabilites et turbulence."
+  },
+  {
+    "objectID": "semestre-2/Licence_Hydrodynamique/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Hydrodynamique/index.html#repere-officiel",
+    "title": "Hydrodynamique",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 9\nSaison : Printemps - Eté\nLangue : français\nEnseignant : François Pétrélis\nPage ENS : Hydrodynamique"
+  },
+  {
+    "objectID": "semestre-2/Licence_Hydrodynamique/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Hydrodynamique/index.html#ce-quon-vient-y-chercher",
+    "title": "Hydrodynamique",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nMettre en equations un fluide a partir de lois locales.\nComprendre les roles respectifs de viscosite, inertie et conditions aux limites.\nIdentifier comment apparaissent instabilites, structures et regimes turbulents."
+  },
+  {
+    "objectID": "semestre-2/Licence_Hydrodynamique/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Hydrodynamique/index.html#carnets-disponibles",
+    "title": "Hydrodynamique",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/index.html",
     "href": "semestre-1/Licence_Mecanique_quantique_I/index.html",
-    "title": "Licence - Mécanique quantique I",
+    "title": "Mécanique quantique I",
     "section": "",
     "text": "← Retour au Semestre 1\nCe cours introduit le langage des etats, des observables et des representations. Les carnets associes insistent sur les intuitions et les points de vigilance du formalisme."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/index.html#repere-officiel",
     "href": "semestre-1/Licence_Mecanique_quantique_I/index.html#repere-officiel",
-    "title": "Licence - Mécanique quantique I",
+    "title": "Mécanique quantique I",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 9\nSaison : Automne - Hiver\nLangue : français et anglais\nEnseignant : Adel Bilal\nPage ENS : Introduction to quantum mechanics I\n\nLe cours part de systemes a deux etats, puis passe aux systemes composes, a l’intrication, aux inegalites de Bell et aux protocoles quantiques. La seconde moitie introduit les espaces de Hilbert de dimension infinie, les operateurs auto-adjoints, le theoreme spectral, Fourier, les bases impropres de position et d’impulsion, puis les potentiels unidimensionnels et l’oscillateur harmonique."
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 9\nSaison : Automne - Hiver\nLangue : français et anglais\nEnseignant : Adel Bilal\nPage ENS : Introduction to quantum mechanics I\n\nLe cours part de systemes a deux etats, puis passe aux systemes composes, a l’intrication, aux inegalites de Bell et aux protocoles quantiques. La seconde moitie introduit les espaces de Hilbert de dimension infinie, les operateurs auto-adjoints, le theoreme spectral, Fourier, les bases impropres de position et d’impulsion, puis les potentiels unidimensionnels et l’oscillateur harmonique."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Mecanique_quantique_I/index.html#carnets-disponibles",
-    "title": "Licence - Mécanique quantique I",
+    "title": "Mécanique quantique I",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\n\n\nBases impropres x et p\nComment utiliser les bases de position et d’impulsion sans les confondre avec des bases ordinaires de vecteurs normalisables."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/index.html#role-dans-le-parcours",
     "href": "semestre-1/Licence_Mecanique_quantique_I/index.html#role-dans-le-parcours",
-    "title": "Licence - Mécanique quantique I",
+    "title": "Mécanique quantique I",
     "section": "Role dans le parcours",
     "text": "Role dans le parcours\nLa mécanique quantique I transforme les objets de l’analyse fonctionnelle en outils physiques : amplitudes, mesures, operateurs, spectres et changements de representation."
   },
   {
     "objectID": "semestre-1/Licence_Python_pour_scientifiques_I/index.html",
     "href": "semestre-1/Licence_Python_pour_scientifiques_I/index.html",
-    "title": "Licence - Python pour scientifiques I",
+    "title": "Python pour scientifiques I",
     "section": "",
     "text": "← Retour au Semestre 1\nCe cours donne les bases pratiques pour utiliser Python comme outil scientifique : donnees, calcul, visualisation, ajustement et analyse spectrale. Il reste naturellement lie aux notebooks Jupyter, mais les Carnets peuvent servir a expliquer les idees avant le code."
   },
   {
     "objectID": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#repere-officiel",
     "href": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#repere-officiel",
-    "title": "Licence - Python pour scientifiques I",
+    "title": "Python pour scientifiques I",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 3\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Pierre Cladé\nPage ENS : Python pour scientifiques I"
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 3\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Pierre Cladé\nPage ENS : Python pour scientifiques I"
   },
   {
     "objectID": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#ce-quon-vient-y-chercher",
     "href": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#ce-quon-vient-y-chercher",
-    "title": "Licence - Python pour scientifiques I",
+    "title": "Python pour scientifiques I",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nBases du langage Python et manipulation de fichiers.\nCalcul numerique avec numpy.\nVisualisation avec matplotlib.\nAjustement de donnees, incertitudes, transformee de Fourier et equations differentielles."
   },
   {
     "objectID": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#carnets-disponibles",
-    "title": "Licence - Python pour scientifiques I",
+    "title": "Python pour scientifiques I",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Les mini-labs Jupyter resteront probablement le format principal pour les exercices de code."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html",
     "href": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html",
-    "title": "Licence - Mécanique des milieux continus",
+    "title": "Mécanique des milieux continus",
     "section": "",
     "text": "← Retour au Semestre 1\nCe cours introduit la description continue de la matiere : champs, deformations, contraintes, ondes et instabilites. Il fait le lien entre mecanique, hydrodynamique, elasticite et phenomenes collectifs."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html#repere-officiel",
     "href": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html#repere-officiel",
-    "title": "Licence - Mécanique des milieux continus",
+    "title": "Mécanique des milieux continus",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Christophe Gissinger\nPage ENS : Mécanique des milieux continus"
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Christophe Gissinger\nPage ENS : Mécanique des milieux continus"
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html#ce-quon-vient-y-chercher",
     "href": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html#ce-quon-vient-y-chercher",
-    "title": "Licence - Mécanique des milieux continus",
+    "title": "Mécanique des milieux continus",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nManipuler des champs plutot que des particules isolees.\nComprendre le role des tenseurs en physique.\nRelier lois locales, symetries, conservation et conditions aux limites.\nIdentifier comment apparaissent ondes, instabilites et phenomenes collectifs."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html#carnets-disponibles",
-    "title": "Licence - Mécanique des milieux continus",
+    "title": "Mécanique des milieux continus",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Des candidats naturels seraient Tenseur_des_contraintes.qmd, Equation_d_Euler.qmd ou Ondes_et_instabilites.qmd."
   },
   {
     "objectID": "semestre-1/Licence_Immersion_en_laboratoire/index.html",
     "href": "semestre-1/Licence_Immersion_en_laboratoire/index.html",
-    "title": "Licence - Immersion en laboratoire",
+    "title": "Immersion en laboratoire",
     "section": "",
     "text": "← Retour au Semestre 1\nCette unite permet une premiere immersion dans un laboratoire, des la premiere annee, pour les etudiantes et etudiants qui souhaitent decouvrir la recherche de l’interieur. Elle est moins un cours magistral qu’une experience de contact avec une equipe, une question ouverte et une pratique concrete."
   },
   {
     "objectID": "semestre-1/Licence_Immersion_en_laboratoire/index.html#repere-officiel",
     "href": "semestre-1/Licence_Immersion_en_laboratoire/index.html#repere-officiel",
-    "title": "Licence - Immersion en laboratoire",
+    "title": "Immersion en laboratoire",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Pierre-François Cohadon\nPage ENS : Immersion en laboratoire"
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Pierre-François Cohadon\nPage ENS : Immersion en laboratoire"
   },
   {
     "objectID": "semestre-1/Licence_Immersion_en_laboratoire/index.html#ce-quon-vient-y-chercher",
     "href": "semestre-1/Licence_Immersion_en_laboratoire/index.html#ce-quon-vient-y-chercher",
-    "title": "Licence - Immersion en laboratoire",
+    "title": "Immersion en laboratoire",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nComprendre comment une question de recherche se formule concretement.\nObserver le quotidien d’une equipe experimentale ou theorique.\nProduire un rapport ecrit ou une courte soutenance.\nIdentifier des sujets qui pourraient nourrir de futurs carnets."
   },
   {
     "objectID": "semestre-1/Licence_Immersion_en_laboratoire/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Immersion_en_laboratoire/index.html#carnets-disponibles",
-    "title": "Licence - Immersion en laboratoire",
+    "title": "Immersion en laboratoire",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   },
@@ -130,7 +305,7 @@
     "href": "semestre-1/index.html#cours",
     "title": "Semestre 1",
     "section": "Cours",
-    "text": "Cours\n\n\nLicence - Mathématiques pour physiciens\n9 ECTS · Analyse, mesure, probabilites, analyse complexe et analyse fonctionnelle.\n\nEspace L2\n\n\n\nLicence - Mécanique quantique I\n9 ECTS · Etats, observables, spin, intrication, espace de Hilbert et equation de Schrodinger.\n\nBases impropres x et p\n\n\n\nLicence - Éléments de mécanique analytique\n6 ECTS · Principe de moindre action, formulations lagrangienne et hamiltonienne.\n\n\nLicence - Mécanique des milieux continus\n6 ECTS · Tenseurs, ondes, instabilites et description continue de la matiere.\n\n\nLicence - Physique statistique des systèmes en équilibre\n9 ECTS · Ensembles statistiques, thermodynamique, interactions et transitions de phase.\n\n\nLicence - Physique expérimentale I et II\n6 ECTS · Culture experimentale, instrumentation et confrontation modele-mesure.\n\n\nLicence - Python pour scientifiques I\n3 ECTS · Donnees, calcul numerique, ajustement, incertitudes et analyse spectrale.\n\n\nLicence - Immersion en laboratoire\n6 ECTS · Premiere experience de recherche en laboratoire.\n\n\nLicence - International Physicist Tournament\n6 ECTS · Preparation collective de problemes ouverts de physique."
+    "text": "Cours\n\n\nMathématiques pour physiciens\n9 ECTS · Analyse, mesure, probabilites, analyse complexe et analyse fonctionnelle.\n\nEspace L2\n\n\n\nMécanique quantique I\n9 ECTS · Etats, observables, spin, intrication, espace de Hilbert et equation de Schrodinger.\n\nBases impropres x et p\n\n\n\nÉléments de mécanique analytique\n6 ECTS · Principe de moindre action, formulations lagrangienne et hamiltonienne.\n\n\nMécanique des milieux continus\n6 ECTS · Tenseurs, ondes, instabilites et description continue de la matiere.\n\n\nPhysique statistique des systèmes en équilibre\n9 ECTS · Ensembles statistiques, thermodynamique, interactions et transitions de phase.\n\n\nPhysique expérimentale I et II\n6 ECTS · Culture experimentale, instrumentation et confrontation modele-mesure.\n\n\nPython pour scientifiques I\n3 ECTS · Donnees, calcul numerique, ajustement, incertitudes et analyse spectrale.\n\n\nImmersion en laboratoire\n6 ECTS · Premiere experience de recherche en laboratoire.\n\n\nInternational Physicist Tournament\n6 ECTS · Preparation collective de problemes ouverts de physique."
   },
   {
     "objectID": "semestre-1/index.html#methode",
@@ -142,28 +317,28 @@
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html",
-    "title": "Licence - Mathématiques pour physiciens",
+    "title": "Mathématiques pour physiciens",
     "section": "",
     "text": "← Retour au Semestre 1\nCe cours sert de colonne vertebrale mathematique pour les objets que l’on retrouve ensuite en mecanique quantique, en physique statistique et dans l’analyse des milieux continus."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#repere-officiel",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#repere-officiel",
-    "title": "Licence - Mathématiques pour physiciens",
+    "title": "Mathématiques pour physiciens",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 9\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Amir-Kian Kashani-Poor\nPage ENS : Mathématiques pour physiciens\n\nL’objectif officiel est double : installer des techniques mathematiques utiles a tout physicien, et donner assez de recul pour permettre des approfondissements autonomes. Le programme annonce notamment analyse dans \\(\\mathbb{R}^n\\), theorie de la mesure, probabilites, analyse complexe et analyse fonctionnelle."
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 9\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Amir-Kian Kashani-Poor\nPage ENS : Mathématiques pour physiciens\n\nL’objectif officiel est double : installer des techniques mathematiques utiles a tout physicien, et donner assez de recul pour permettre des approfondissements autonomes. Le programme annonce notamment analyse dans \\(\\mathbb{R}^n\\), theorie de la mesure, probabilites, analyse complexe et analyse fonctionnelle."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#carnets-disponibles",
-    "title": "Licence - Mathématiques pour physiciens",
+    "title": "Mathématiques pour physiciens",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\n\n\nEspace L2\nPourquoi les fonctions a carre integrable forment un espace de Hilbert, et pourquoi cette geometrie est naturelle pour les etats quantiques."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#role-dans-le-parcours",
     "href": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html#role-dans-le-parcours",
-    "title": "Licence - Mathématiques pour physiciens",
+    "title": "Mathématiques pour physiciens",
     "section": "Role dans le parcours",
     "text": "Role dans le parcours\nLes notions de norme, produit scalaire, completude, Fourier et convergence ne sont pas seulement techniques. Elles donnent un langage commun aux calculs de physique du semestre."
   },
@@ -179,14 +354,14 @@
     "href": "index.html#parcours",
     "title": "Carnets ENS",
     "section": "Parcours",
-    "text": "Parcours\n\n\nSemestre 1\nPremiers carnets pour construire les objets mathematiques et quantiques du debut d’annee.\n\nLicence - Mathématiques pour physiciens\nLicence - Mécanique quantique I\n\n\n\nSemestre 2\nEspace reserve pour les prochains carnets. La navigation existe deja, sans forcer de contenu avant le moment utile."
+    "text": "Parcours\n\n\nSemestre 1\nPremiers carnets pour construire les objets mathematiques et quantiques du debut d’annee.\n\nMathématiques pour physiciens\nMécanique quantique I\n\n\n\nSemestre 2\nCours de printemps-ete : hydrodynamique, mecanique quantique II, optique, solide, vivant, particules, relativite et projets experimentaux."
   },
   {
     "objectID": "index.html#esprit",
     "href": "index.html#esprit",
     "title": "Carnets ENS",
     "section": "Esprit",
-    "text": "Esprit\nUn carnet peut rester proche d’un cours officiel tout en gardant une certaine liberte de ton :\n\nrappeler pourquoi un objet apparait ;\nnommer les pieges classiques ;\nrelier plusieurs chapitres sans forcer une taxonomie trop rigide ;\nouvrir, quand c’est utile, vers un mini-lab Jupyter.\n\nPour le prototype actuel, le Semestre 1 contient deux premiers carnets :\n\nLicence - Mathématiques pour physiciens / Espace L2\nLicence - Mécanique quantique I / Bases impropres x et p"
+    "text": "Esprit\nUn carnet peut rester proche d’un cours officiel tout en gardant une certaine liberte de ton :\n\nrappeler pourquoi un objet apparait ;\nnommer les pieges classiques ;\nrelier plusieurs chapitres sans forcer une taxonomie trop rigide ;\nouvrir, quand c’est utile, vers un mini-lab Jupyter.\n\nPour le prototype actuel, le Semestre 1 contient deux premiers carnets :\n\nMathématiques pour physiciens / Espace L2\nMécanique quantique I / Bases impropres x et p"
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html",
@@ -275,112 +450,112 @@
   {
     "objectID": "semestre-1/Licence_International_Physicist_Tournament/index.html",
     "href": "semestre-1/Licence_International_Physicist_Tournament/index.html",
-    "title": "Licence - International Physicist Tournament",
+    "title": "International Physicist Tournament",
     "section": "",
     "text": "← Retour au Semestre 1\nCette unite est liee a la preparation du French Physicists’ Tournament et, plus largement, au travail collectif sur des problemes ouverts de physique. Elle est interessante pedagogiquement parce qu’elle oblige a formuler une strategie, construire des modeles, tester des idees et defendre une solution."
   },
   {
     "objectID": "semestre-1/Licence_International_Physicist_Tournament/index.html#repere-officiel",
     "href": "semestre-1/Licence_International_Physicist_Tournament/index.html#repere-officiel",
-    "title": "Licence - International Physicist Tournament",
+    "title": "International Physicist Tournament",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Frédéric Chevy\nPage ENS : International Physicist Tournament\nLien externe : International Physicists’ Tournament"
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Frédéric Chevy\nPage ENS : International Physicist Tournament\nLien externe : International Physicists’ Tournament"
   },
   {
     "objectID": "semestre-1/Licence_International_Physicist_Tournament/index.html#ce-quon-vient-y-chercher",
     "href": "semestre-1/Licence_International_Physicist_Tournament/index.html#ce-quon-vient-y-chercher",
-    "title": "Licence - International Physicist Tournament",
+    "title": "International Physicist Tournament",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nApprendre a traiter un probleme non totalement balise.\nArticuler modelisation, experience, simulation et argumentation.\nConstruire une presentation scientifique robuste.\nTravailler en equipe sur une question ouverte."
   },
   {
     "objectID": "semestre-1/Licence_International_Physicist_Tournament/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_International_Physicist_Tournament/index.html#carnets-disponibles",
-    "title": "Licence - International Physicist Tournament",
+    "title": "International Physicist Tournament",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   },
   {
     "objectID": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html",
     "href": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html",
-    "title": "Licence - Éléments de mécanique analytique",
+    "title": "Éléments de mécanique analytique",
     "section": "",
     "text": "← Retour au Semestre 1\nCe cours installe le langage variationnel de la mecanique : action, lagrangien, hamiltonien, espace des phases. Il est central pour comprendre ensuite les ponts avec la thermodynamique, la mecanique quantique et la physique statistique."
   },
   {
     "objectID": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html#repere-officiel",
     "href": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html#repere-officiel",
-    "title": "Licence - Éléments de mécanique analytique",
+    "title": "Éléments de mécanique analytique",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Guilhem Semerjian\nPage ENS : Éléments de mécanique analytique"
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Guilhem Semerjian\nPage ENS : Éléments de mécanique analytique"
   },
   {
     "objectID": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html#ce-quon-vient-y-chercher",
     "href": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html#ce-quon-vient-y-chercher",
-    "title": "Licence - Éléments de mécanique analytique",
+    "title": "Éléments de mécanique analytique",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nComprendre le principe de moindre action comme principe organisateur.\nPasser du formalisme newtonien au formalisme lagrangien.\nVoir pourquoi la transformee de Legendre relie naturellement mecanique et thermodynamique.\nIntroduire hamiltonien, crochets de Poisson, espace des phases et theoreme de Liouville."
   },
   {
     "objectID": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html#carnets-disponibles",
-    "title": "Licence - Éléments de mécanique analytique",
+    "title": "Éléments de mécanique analytique",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Un bon premier candidat serait Transformee_de_Legendre.qmd."
   },
   {
     "objectID": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html",
     "href": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html",
-    "title": "Licence - Physique expérimentale I et II",
+    "title": "Physique expérimentale I et II",
     "section": "",
     "text": "← Retour au Semestre 1\nCe cours donne une place centrale a l’experience : montage, mesure, incertitudes, instrumentation et interpretation. Il complete les cours theoriques en rappelant que les objets physiques sont aussi des signaux, des appareils et des protocoles."
   },
   {
     "objectID": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#repere-officiel",
     "href": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#repere-officiel",
-    "title": "Licence - Physique expérimentale I et II",
+    "title": "Physique expérimentale I et II",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Jakob Reichel\nPage ENS : Physique expérimentale I et II"
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Jakob Reichel\nPage ENS : Physique expérimentale I et II"
   },
   {
     "objectID": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#ce-quon-vient-y-chercher",
     "href": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#ce-quon-vient-y-chercher",
-    "title": "Licence - Physique expérimentale I et II",
+    "title": "Physique expérimentale I et II",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nApprendre a transformer une question physique en protocole mesurable.\nQuantifier les incertitudes et distinguer bruit, biais et resolution.\nRelier modelisation et donnees experimentales.\nGarder un lien concret avec les laboratoires du departement."
   },
   {
     "objectID": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#carnets-disponibles",
-    "title": "Licence - Physique expérimentale I et II",
+    "title": "Physique expérimentale I et II",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Des carnets utiles pourraient porter sur les incertitudes, les ajustements ou l’analyse de signaux."
   },
   {
     "objectID": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html",
     "href": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html",
-    "title": "Licence - Physique statistique des systèmes en équilibre",
+    "title": "Physique statistique des systèmes en équilibre",
     "section": "",
     "text": "← Retour au Semestre 1\nCe cours explique comment les lois microscopiques produisent des grandeurs macroscopiques. C’est le lieu naturel pour comprendre entropie, temperature, ensembles statistiques, transitions de phase et statistiques quantiques."
   },
   {
     "objectID": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html#repere-officiel",
     "href": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html#repere-officiel",
-    "title": "Licence - Physique statistique des systèmes en équilibre",
+    "title": "Physique statistique des systèmes en équilibre",
     "section": "Repere officiel",
-    "text": "Repere officiel\n\nECTS : 9\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Frédéric Chevy\nPage ENS : Physique statistique des systèmes en équilibre\nNotes de cours : Lecture notes Stat Phys L3"
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 9\nSaison : Automne - Hiver\nLangue : français\nEnseignant : Frédéric Chevy\nPage ENS : Physique statistique des systèmes en équilibre\nNotes de cours : Lecture notes Stat Phys L3"
   },
   {
     "objectID": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html#ce-quon-vient-y-chercher",
     "href": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html#ce-quon-vient-y-chercher",
-    "title": "Licence - Physique statistique des systèmes en équilibre",
+    "title": "Physique statistique des systèmes en équilibre",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nPasser du microcanonique au canonique puis au grand canonique.\nVoir comment la thermodynamique emerge du comptage statistique.\nComprendre les systemes ideaux, les interactions et les transitions de phase.\nRelier statistiques classiques et statistiques quantiques."
   },
   {
     "objectID": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html#carnets-disponibles",
     "href": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html#carnets-disponibles",
-    "title": "Licence - Physique statistique des systèmes en équilibre",
+    "title": "Physique statistique des systèmes en équilibre",
     "section": "Carnets disponibles",
     "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Un premier candidat naturel serait Fonction_de_partition.qmd."
   },
@@ -460,5 +635,173 @@
     "title": "Bases impropres x et p",
     "section": "Ponts utiles",
     "text": "Ponts utiles\n\nRetour aux Carnets ENS\nRetour au Semestre 1\nRevenir a Espace L2 pour le decor hilbertien.\nSi un notebook est ajoute plus tard : ouvrir le mini-lab associe via http://&lt;host&gt;:8888/lab/tree/carnets-ens/semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p_lab.ipynb"
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_des_particules/index.html",
+    "href": "semestre-2/Licence_Physique_des_particules/index.html",
+    "title": "Physique des particules",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours introduit le Modele Standard, les particules fondamentales et leurs interactions. Il constitue une porte d’entree vers la physique des hautes energies."
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_des_particules/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Physique_des_particules/index.html#repere-officiel",
+    "title": "Physique des particules",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3 + DENS\nECTS : 6\nSaison : Printemps - Eté\nLangue : anglais\nEnseignante : Kalliopi Petraki\nPage ENS : Physique des particules"
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_des_particules/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Physique_des_particules/index.html#ce-quon-vient-y-chercher",
+    "title": "Physique des particules",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nIdentifier les particules fondamentales et les interactions du Modele Standard.\nComprendre le role des symetries et des lois de conservation.\nSe familiariser avec le vocabulaire des collisions, sections efficaces et phenomenologie."
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_des_particules/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Physique_des_particules/index.html#carnets-disponibles",
+    "title": "Physique des particules",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html",
+    "href": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html",
+    "title": "Introduction à l’astrophysique",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours donne une vue d’ensemble de l’astrophysique contemporaine, depuis l’observation jusqu’aux etoiles, au milieu interstellaire et a la cosmologie."
+  },
+  {
+    "objectID": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html#repere-officiel",
+    "title": "Introduction à l’astrophysique",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Printemps - Eté\nLangue : français\nEnseignants : François Levrier, Andrea Bracco\nPage ENS : Introduction à l’astrophysique"
+  },
+  {
+    "objectID": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html#ce-quon-vient-y-chercher",
+    "title": "Introduction à l’astrophysique",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nComprendre les instruments et grandeurs de l’observation astronomique.\nRelier rayonnement, transfert radiatif et information astrophysique.\nParcourir etoiles, objets compacts, milieu interstellaire, formation stellaire et cosmologie."
+  },
+  {
+    "objectID": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html#carnets-disponibles",
+    "title": "Introduction à l’astrophysique",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Optique/index.html",
+    "href": "semestre-2/Licence_Optique/index.html",
+    "title": "Optique",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours propose un panorama de l’optique moderne, de ses fondements lies a l’electromagnetisme et a la physique quantique jusqu’a ses applications."
+  },
+  {
+    "objectID": "semestre-2/Licence_Optique/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Optique/index.html#repere-officiel",
+    "title": "Optique",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Printemps - Eté\nLangue : français\nEnseignant : Gabriel Hétet\nPage ENS : Optique"
+  },
+  {
+    "objectID": "semestre-2/Licence_Optique/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Optique/index.html#ce-quon-vient-y-chercher",
+    "title": "Optique",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nRelier propagation, interference, coherence et diffraction.\nComprendre lasers, spectroscopie et fibres optiques.\nVoir comment l’optique intervient en physique fondamentale, astrophysique, biophysique et optoelectronique."
+  },
+  {
+    "objectID": "semestre-2/Licence_Optique/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Optique/index.html#carnets-disponibles",
+    "title": "Optique",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_du_vivant/index.html",
+    "href": "semestre-2/Licence_Physique_du_vivant/index.html",
+    "title": "Physique du vivant",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours regarde les systemes biologiques comme des objets physiques complexes, bruites, actifs et hors-equilibre. Il montre comment les lois physiques s’expriment dans la matiere vivante et comment le vivant pousse a formuler de nouveaux concepts."
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_du_vivant/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Physique_du_vivant/index.html#repere-officiel",
+    "title": "Physique du vivant",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 6\nSaison : Printemps - Eté\nEnseignants : Aleksandra Walczak, Thierry Mora, Jean-François Allemand, Daniel Amor\nPage ENS : Physique du vivant"
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_du_vivant/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Physique_du_vivant/index.html#ce-quon-vient-y-chercher",
+    "title": "Physique du vivant",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nComprendre comment fluctuation, bruit, information et non-equilibre apparaissent dans les systemes biologiques.\nVoir des exemples ou la physique aide a formuler les questions du vivant.\nRelier modelisation, donnees biologiques et intuition statistique."
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_du_vivant/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Physique_du_vivant/index.html#carnets-disponibles",
+    "title": "Physique du vivant",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Grande_dimension/index.html",
+    "href": "semestre-2/Licence_Grande_dimension/index.html",
+    "title": "Grande dimension",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours specifique a la filiere Physique/maths sert de passerelle vers les phenomenes de grande dimension : concentration, hasard, complexite et comportements collectifs."
+  },
+  {
+    "objectID": "semestre-2/Licence_Grande_dimension/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Grande_dimension/index.html#repere-officiel",
+    "title": "Grande dimension",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3, filiere Physique/maths\nECTS : 12\nSaison : Printemps - Eté\nLangue : français\nEnseignant : Giulio Biroli\nPage ENS : Grande dimension"
+  },
+  {
+    "objectID": "semestre-2/Licence_Grande_dimension/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Grande_dimension/index.html#ce-quon-vient-y-chercher",
+    "title": "Grande dimension",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nComprendre pourquoi la grande dimension change l’intuition geometrique.\nRelier probabilites, statistiques et physique des systemes complexes.\nSe preparer a des outils utiles en physique statistique, information et donnees."
+  },
+  {
+    "objectID": "semestre-2/Licence_Grande_dimension/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Grande_dimension/index.html#carnets-disponibles",
+    "title": "Grande dimension",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_du_solide/index.html",
+    "href": "semestre-2/Licence_Physique_du_solide/index.html",
+    "title": "Physique du solide",
+    "section": "",
+    "text": "← Retour au Semestre 2\nCe cours introduit la physique de la matiere cristalline, des proprietes electroniques aux modeles de magnetisme. Il articule des aspects d’equilibre et de hors-equilibre."
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_du_solide/index.html#repere-officiel",
+    "href": "semestre-2/Licence_Physique_du_solide/index.html#repere-officiel",
+    "title": "Physique du solide",
+    "section": "Repere officiel",
+    "text": "Repere officiel\n\nParcours : L3\nECTS : 9\nSaison : Printemps - Eté\nLangue : français\nEnseignant : Jesper Jacobsen\nPage ENS : Physique du solide"
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_du_solide/index.html#ce-quon-vient-y-chercher",
+    "href": "semestre-2/Licence_Physique_du_solide/index.html#ce-quon-vient-y-chercher",
+    "title": "Physique du solide",
+    "section": "Ce qu’on vient y chercher",
+    "text": "Ce qu’on vient y chercher\n\nComprendre reseaux cristallins, bandes et proprietes electroniques.\nRelier structure microscopique et reponse macroscopique.\nIntroduire des modeles de magnetisme et des exemples de recherche actuelle."
+  },
+  {
+    "objectID": "semestre-2/Licence_Physique_du_solide/index.html#carnets-disponibles",
+    "href": "semestre-2/Licence_Physique_du_solide/index.html#carnets-disponibles",
+    "title": "Physique du solide",
+    "section": "Carnets disponibles",
+    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   }
 ]
