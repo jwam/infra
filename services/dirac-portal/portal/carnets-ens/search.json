@@ -21,13 +21,6 @@
     "text": "Ce qu’on vient y chercher\n\nCompleter les outils de mecanique quantique de base.\nComprendre le moment cinetique et les symetries de rotation.\nEtudier les systemes a trois dimensions et les potentiels centraux."
   },
   {
-    "objectID": "semestre-2/Licence_Mecanique_quantique_II/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Mecanique_quantique_II/index.html#carnets-disponibles",
-    "title": "Mécanique quantique II",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
-  },
-  {
     "objectID": "semestre-2/Licence_Projet_de_physique_experimentale/index.html",
     "href": "semestre-2/Licence_Projet_de_physique_experimentale/index.html",
     "title": "Projet de physique expérimentale",
@@ -47,13 +40,6 @@
     "title": "Projet de physique expérimentale",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nTravailler en binome sur un montage experimental.\nPrendre des decisions de mesure et d’analyse.\nRediger un rapport qui articule protocole, resultats et interpretation."
-  },
-  {
-    "objectID": "semestre-2/Licence_Projet_de_physique_experimentale/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Projet_de_physique_experimentale/index.html#carnets-disponibles",
-    "title": "Projet de physique expérimentale",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   },
   {
     "objectID": "semestre-2/Licence_Immersion_en_laboratoire/index.html",
@@ -77,13 +63,6 @@
     "text": "Ce qu’on vient y chercher\n\nDecouvrir la recherche comme pratique quotidienne.\nSuivre une question ouverte dans une equipe.\nApprendre a rendre compte d’une experience de recherche par ecrit ou oralement."
   },
   {
-    "objectID": "semestre-2/Licence_Immersion_en_laboratoire/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Immersion_en_laboratoire/index.html#carnets-disponibles",
-    "title": "Immersion en laboratoire",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
-  },
-  {
     "objectID": "semestre-2/Licence_Seminaire_de_la_FIP/index.html",
     "href": "semestre-2/Licence_Seminaire_de_la_FIP/index.html",
     "title": "Séminaire de la FIP",
@@ -105,18 +84,11 @@
     "text": "Ce qu’on vient y chercher\n\nDecouvrir des questions de recherche recentes.\nEntendre des chercheurs presenter des problemes encore vivants.\nConstruire progressivement une culture de la physique contemporaine."
   },
   {
-    "objectID": "semestre-2/Licence_Seminaire_de_la_FIP/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Seminaire_de_la_FIP/index.html#carnets-disponibles",
-    "title": "Séminaire de la FIP",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
-  },
-  {
     "objectID": "semestre-2/index.html",
     "href": "semestre-2/index.html",
     "title": "Semestre 2",
     "section": "",
-    "text": "← Retour aux Carnets ENS\nLe second semestre reprend les cours Printemps - Eté du departement de physique de l’ENS-PSL. Les pages ci-dessous sont des points d’entree : elles donnent les reperes officiels et quelques indications de lecture, sans creer de carnets conceptuels vides.\nVoir la liste officielle ENS-PSL"
+    "text": "← Retour aux Carnets ENS\nLe second semestre reprend les cours Printemps - Eté du departement de physique de l’ENS-PSL. Chaque cours dispose d’une page d’accueil courte : objectif, contexte, enseignant(s), liens officiels et carnets associes.\nVoir la liste officielle ENS-PSL"
   },
   {
     "objectID": "semestre-2/index.html#cours",
@@ -147,13 +119,6 @@
     "text": "Ce qu’on vient y chercher\n\nRevoir les equations de Maxwell dans un cadre plus structure.\nComprendre l’unification de l’electromagnetisme et de la relativite restreinte.\nClarifier champs, potentiels, jauges et invariants."
   },
   {
-    "objectID": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Relativite_et_electromagnetisme/index.html#carnets-disponibles",
-    "title": "Relativité et électromagnétisme",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
-  },
-  {
     "objectID": "semestre-2/Licence_Hydrodynamique/index.html",
     "href": "semestre-2/Licence_Hydrodynamique/index.html",
     "title": "Hydrodynamique",
@@ -173,13 +138,6 @@
     "title": "Hydrodynamique",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nMettre en equations un fluide a partir de lois locales.\nComprendre les roles respectifs de viscosite, inertie et conditions aux limites.\nIdentifier comment apparaissent instabilites, structures et regimes turbulents."
-  },
-  {
-    "objectID": "semestre-2/Licence_Hydrodynamique/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Hydrodynamique/index.html#carnets-disponibles",
-    "title": "Hydrodynamique",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/index.html",
@@ -228,14 +186,7 @@
     "href": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#ce-quon-vient-y-chercher",
     "title": "Python pour scientifiques I",
     "section": "Ce qu’on vient y chercher",
-    "text": "Ce qu’on vient y chercher\n\nBases du langage Python et manipulation de fichiers.\nCalcul numerique avec numpy.\nVisualisation avec matplotlib.\nAjustement de donnees, incertitudes, transformee de Fourier et equations differentielles."
-  },
-  {
-    "objectID": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#carnets-disponibles",
-    "href": "semestre-1/Licence_Python_pour_scientifiques_I/index.html#carnets-disponibles",
-    "title": "Python pour scientifiques I",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Les mini-labs Jupyter resteront probablement le format principal pour les exercices de code."
+    "text": "Ce qu’on vient y chercher\n\nBases du langage Python et manipulation de fichiers.\nCalcul numerique avec numpy.\nVisualisation avec matplotlib.\nAjustement de donnees, incertitudes, transformee de Fourier et equations differentielles. Les mini-labs Jupyter resteront probablement le format principal pour les exercices de code."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html",
@@ -259,13 +210,6 @@
     "text": "Ce qu’on vient y chercher\n\nManipuler des champs plutot que des particules isolees.\nComprendre le role des tenseurs en physique.\nRelier lois locales, symetries, conservation et conditions aux limites.\nIdentifier comment apparaissent ondes, instabilites et phenomenes collectifs."
   },
   {
-    "objectID": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html#carnets-disponibles",
-    "href": "semestre-1/Licence_Mecanique_des_milieux_continus/index.html#carnets-disponibles",
-    "title": "Mécanique des milieux continus",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Des candidats naturels seraient Tenseur_des_contraintes.qmd, Equation_d_Euler.qmd ou Ondes_et_instabilites.qmd."
-  },
-  {
     "objectID": "semestre-1/Licence_Immersion_en_laboratoire/index.html",
     "href": "semestre-1/Licence_Immersion_en_laboratoire/index.html",
     "title": "Immersion en laboratoire",
@@ -284,21 +228,14 @@
     "href": "semestre-1/Licence_Immersion_en_laboratoire/index.html#ce-quon-vient-y-chercher",
     "title": "Immersion en laboratoire",
     "section": "Ce qu’on vient y chercher",
-    "text": "Ce qu’on vient y chercher\n\nComprendre comment une question de recherche se formule concretement.\nObserver le quotidien d’une equipe experimentale ou theorique.\nProduire un rapport ecrit ou une courte soutenance.\nIdentifier des sujets qui pourraient nourrir de futurs carnets."
-  },
-  {
-    "objectID": "semestre-1/Licence_Immersion_en_laboratoire/index.html#carnets-disponibles",
-    "href": "semestre-1/Licence_Immersion_en_laboratoire/index.html#carnets-disponibles",
-    "title": "Immersion en laboratoire",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
+    "text": "Ce qu’on vient y chercher\n\nComprendre comment une question de recherche se formule concretement.\nObserver le quotidien d’une equipe experimentale ou theorique.\nProduire un rapport ecrit ou une courte soutenance.\nIdentifier des questions de recherche qui peuvent ensuite nourrir une lecture personnelle."
   },
   {
     "objectID": "semestre-1/index.html",
     "href": "semestre-1/index.html",
     "title": "Semestre 1",
     "section": "",
-    "text": "← Retour aux Carnets ENS\nLe premier semestre rassemble ici les cours L3 Automne - Hiver du departement de physique de l’ENS-PSL. Chaque cours dispose d’une page d’accueil courte : objectif, contexte, enseignant(s), liens utiles, et carnets disponibles quand ils existent.\nVoir la liste officielle ENS-PSL"
+    "text": "← Retour aux Carnets ENS\nLe premier semestre rassemble ici les cours L3 Automne - Hiver du departement de physique de l’ENS-PSL. Chaque cours dispose d’une page d’accueil courte : objectif, contexte, enseignant(s), liens officiels et carnets associes.\nVoir la liste officielle ENS-PSL"
   },
   {
     "objectID": "semestre-1/index.html#cours",
@@ -312,7 +249,7 @@
     "href": "semestre-1/index.html#methode",
     "title": "Semestre 1",
     "section": "Methode",
-    "text": "Methode\nLes pages de cours ne sont pas des carnets obligatoires. Elles servent de points d’entree : on y garde les informations officielles utiles, puis on ajoute des carnets narratifs seulement quand un contenu pedagogique reel existe."
+    "text": "Methode\nLes pages de cours donnent les reperes stables. Les carnets narratifs viennent ensuite approfondir les notions qui meritent un traitement autonome."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/index.html",
@@ -361,7 +298,7 @@
     "href": "index.html#esprit",
     "title": "Carnets ENS",
     "section": "Esprit",
-    "text": "Esprit\nUn carnet peut rester proche d’un cours officiel tout en gardant une certaine liberte de ton :\n\nrappeler pourquoi un objet apparait ;\nnommer les pieges classiques ;\nrelier plusieurs chapitres sans forcer une taxonomie trop rigide ;\nouvrir, quand c’est utile, vers un mini-lab Jupyter.\n\nPour le prototype actuel, le Semestre 1 contient deux premiers carnets :\n\nMathématiques pour physiciens / Espace L2\nMécanique quantique I / Bases impropres x et p"
+    "text": "Esprit\nUn carnet peut rester proche d’un cours officiel tout en gardant une certaine liberte de ton :\n\nrappeler pourquoi un objet apparait ;\nnommer les pieges classiques ;\nrelier plusieurs chapitres sans forcer une taxonomie trop rigide ;\nouvrir, quand c’est utile, vers un mini-lab Jupyter."
   },
   {
     "objectID": "semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html",
@@ -469,13 +406,6 @@
     "text": "Ce qu’on vient y chercher\n\nApprendre a traiter un probleme non totalement balise.\nArticuler modelisation, experience, simulation et argumentation.\nConstruire une presentation scientifique robuste.\nTravailler en equipe sur une question ouverte."
   },
   {
-    "objectID": "semestre-1/Licence_International_Physicist_Tournament/index.html#carnets-disponibles",
-    "href": "semestre-1/Licence_International_Physicist_Tournament/index.html#carnets-disponibles",
-    "title": "International Physicist Tournament",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
-  },
-  {
     "objectID": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html",
     "href": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html",
     "title": "Éléments de mécanique analytique",
@@ -497,13 +427,6 @@
     "text": "Ce qu’on vient y chercher\n\nComprendre le principe de moindre action comme principe organisateur.\nPasser du formalisme newtonien au formalisme lagrangien.\nVoir pourquoi la transformee de Legendre relie naturellement mecanique et thermodynamique.\nIntroduire hamiltonien, crochets de Poisson, espace des phases et theoreme de Liouville."
   },
   {
-    "objectID": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html#carnets-disponibles",
-    "href": "semestre-1/Licence_Elements_de_mecanique_analytique/index.html#carnets-disponibles",
-    "title": "Éléments de mécanique analytique",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Un bon premier candidat serait Transformee_de_Legendre.qmd."
-  },
-  {
     "objectID": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html",
     "href": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html",
     "title": "Physique expérimentale I et II",
@@ -522,14 +445,7 @@
     "href": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#ce-quon-vient-y-chercher",
     "title": "Physique expérimentale I et II",
     "section": "Ce qu’on vient y chercher",
-    "text": "Ce qu’on vient y chercher\n\nApprendre a transformer une question physique en protocole mesurable.\nQuantifier les incertitudes et distinguer bruit, biais et resolution.\nRelier modelisation et donnees experimentales.\nGarder un lien concret avec les laboratoires du departement."
-  },
-  {
-    "objectID": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#carnets-disponibles",
-    "href": "semestre-1/Licence_Physique_experimentale_I_et_II/index.html#carnets-disponibles",
-    "title": "Physique expérimentale I et II",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Des carnets utiles pourraient porter sur les incertitudes, les ajustements ou l’analyse de signaux."
+    "text": "Ce qu’on vient y chercher\n\nApprendre a transformer une question physique en protocole mesurable.\nQuantifier les incertitudes et distinguer bruit, biais et resolution.\nRelier modelisation et donnees experimentales.\nGarder un lien concret avec les laboratoires du departement. Des carnets utiles pourraient porter sur les incertitudes, les ajustements ou l’analyse de signaux."
   },
   {
     "objectID": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html",
@@ -551,13 +467,6 @@
     "title": "Physique statistique des systèmes en équilibre",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nPasser du microcanonique au canonique puis au grand canonique.\nVoir comment la thermodynamique emerge du comptage statistique.\nComprendre les systemes ideaux, les interactions et les transitions de phase.\nRelier statistiques classiques et statistiques quantiques."
-  },
-  {
-    "objectID": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html#carnets-disponibles",
-    "href": "semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html#carnets-disponibles",
-    "title": "Physique statistique des systèmes en équilibre",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant. Un premier candidat naturel serait Fonction_de_partition.qmd."
   },
   {
     "objectID": "semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html",
@@ -658,13 +567,6 @@
     "text": "Ce qu’on vient y chercher\n\nIdentifier les particules fondamentales et les interactions du Modele Standard.\nComprendre le role des symetries et des lois de conservation.\nSe familiariser avec le vocabulaire des collisions, sections efficaces et phenomenologie."
   },
   {
-    "objectID": "semestre-2/Licence_Physique_des_particules/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Physique_des_particules/index.html#carnets-disponibles",
-    "title": "Physique des particules",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
-  },
-  {
     "objectID": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html",
     "href": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html",
     "title": "Introduction à l’astrophysique",
@@ -684,13 +586,6 @@
     "title": "Introduction à l’astrophysique",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nComprendre les instruments et grandeurs de l’observation astronomique.\nRelier rayonnement, transfert radiatif et information astrophysique.\nParcourir etoiles, objets compacts, milieu interstellaire, formation stellaire et cosmologie."
-  },
-  {
-    "objectID": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Introduction_a_l_astrophysique/index.html#carnets-disponibles",
-    "title": "Introduction à l’astrophysique",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   },
   {
     "objectID": "semestre-2/Licence_Optique/index.html",
@@ -714,13 +609,6 @@
     "text": "Ce qu’on vient y chercher\n\nRelier propagation, interference, coherence et diffraction.\nComprendre lasers, spectroscopie et fibres optiques.\nVoir comment l’optique intervient en physique fondamentale, astrophysique, biophysique et optoelectronique."
   },
   {
-    "objectID": "semestre-2/Licence_Optique/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Optique/index.html#carnets-disponibles",
-    "title": "Optique",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
-  },
-  {
     "objectID": "semestre-2/Licence_Physique_du_vivant/index.html",
     "href": "semestre-2/Licence_Physique_du_vivant/index.html",
     "title": "Physique du vivant",
@@ -740,13 +628,6 @@
     "title": "Physique du vivant",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nComprendre comment fluctuation, bruit, information et non-equilibre apparaissent dans les systemes biologiques.\nVoir des exemples ou la physique aide a formuler les questions du vivant.\nRelier modelisation, donnees biologiques et intuition statistique."
-  },
-  {
-    "objectID": "semestre-2/Licence_Physique_du_vivant/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Physique_du_vivant/index.html#carnets-disponibles",
-    "title": "Physique du vivant",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   },
   {
     "objectID": "semestre-2/Licence_Grande_dimension/index.html",
@@ -770,13 +651,6 @@
     "text": "Ce qu’on vient y chercher\n\nComprendre pourquoi la grande dimension change l’intuition geometrique.\nRelier probabilites, statistiques et physique des systemes complexes.\nSe preparer a des outils utiles en physique statistique, information et donnees."
   },
   {
-    "objectID": "semestre-2/Licence_Grande_dimension/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Grande_dimension/index.html#carnets-disponibles",
-    "title": "Grande dimension",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
-  },
-  {
     "objectID": "semestre-2/Licence_Physique_du_solide/index.html",
     "href": "semestre-2/Licence_Physique_du_solide/index.html",
     "title": "Physique du solide",
@@ -796,12 +670,5 @@
     "title": "Physique du solide",
     "section": "Ce qu’on vient y chercher",
     "text": "Ce qu’on vient y chercher\n\nComprendre reseaux cristallins, bandes et proprietes electroniques.\nRelier structure microscopique et reponse macroscopique.\nIntroduire des modeles de magnetisme et des exemples de recherche actuelle."
-  },
-  {
-    "objectID": "semestre-2/Licence_Physique_du_solide/index.html#carnets-disponibles",
-    "href": "semestre-2/Licence_Physique_du_solide/index.html#carnets-disponibles",
-    "title": "Physique du solide",
-    "section": "Carnets disponibles",
-    "text": "Carnets disponibles\nAucun carnet specifique pour l’instant."
   }
 ]
