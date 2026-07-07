@@ -4,18 +4,80 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dirac Portal</title>
-    <link rel="stylesheet" href="style.css?v=20260705f">
-    <script src="app.js?v=20260705f" defer></script>
+    <link rel="stylesheet" href="style.css?v=20260707a">
+    <script src="app.js?v=20260707a" defer></script>
   </head>
   <body>
+    <header class="portal-topbar" aria-label="Navigation principale">
+      <nav class="portal-nav">
+        <a class="portal-brand" href="/">Dirac Portail</a>
+        <div class="portal-menu">
+          <details class="portal-nav-details">
+            <summary class="portal-nav-summary">Portail</summary>
+            <div class="portal-nav-panel">
+              <a class="portal-nav-link" href="/">Accueil</a>
+              <a class="portal-nav-link" href="#search">Recherche</a>
+              <details class="portal-nav-details">
+                <summary class="portal-nav-summary">Services</summary>
+                <div class="portal-nav-panel">
+                  <a class="portal-nav-link" href="/carnets-ens/">Carnets ENS</a>
+                  <a class="portal-nav-link" id="filebrowser-nav-link" href="#">File Browser</a>
+                  <a class="portal-nav-link" id="jupyter-nav-link" href="#">JupyterLab</a>
+                </div>
+              </details>
+              <details class="portal-nav-details">
+                <summary class="portal-nav-summary">Culture</summary>
+                <div class="portal-nav-panel">
+                  <a class="portal-nav-link" href="#nobel">Nobel de physique</a>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="portal-nav-details">
+            <summary class="portal-nav-summary">Carnets ENS</summary>
+            <div class="portal-nav-panel">
+              <a class="portal-nav-link" href="/carnets-ens/">Accueil des carnets</a>
+              <details class="portal-nav-details">
+                <summary class="portal-nav-summary">Semestre 1</summary>
+                <div class="portal-nav-panel">
+                  <a class="portal-nav-link" href="/carnets-ens/semestre-1/">Vue du semestre</a>
+                  <details class="portal-nav-details">
+                    <summary class="portal-nav-summary">Licence - Mathématiques pour physiciens</summary>
+                    <div class="portal-nav-panel">
+                      <a class="portal-nav-link" href="/carnets-ens/semestre-1/Licence_Mathematiques_pour_physiciens/">Vue du cours</a>
+                      <a class="portal-nav-link" href="/carnets-ens/semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html">Espace L2</a>
+                    </div>
+                  </details>
+                  <details class="portal-nav-details">
+                    <summary class="portal-nav-summary">Licence - Mécanique quantique I</summary>
+                    <div class="portal-nav-panel">
+                      <a class="portal-nav-link" href="/carnets-ens/semestre-1/Licence_Mecanique_quantique_I/">Vue du cours</a>
+                      <a class="portal-nav-link" href="/carnets-ens/semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html">Bases impropres x et p</a>
+                    </div>
+                  </details>
+                </div>
+              </details>
+              <details class="portal-nav-details">
+                <summary class="portal-nav-summary">Semestre 2</summary>
+                <div class="portal-nav-panel">
+                  <a class="portal-nav-link" href="/carnets-ens/semestre-2/">En préparation</a>
+                </div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </header>
+
     <main class="shell">
-      <section class="hero">
+      <section class="hero" id="home">
         <p class="eyebrow">Dirac</p>
         <h1>Portail</h1>
         <p class="lead">Cours, documents et notebooks depuis un point d'entree unique.</p>
       </section>
 
-      <section class="search-panel" aria-label="Recherche de fichiers">
+      <section class="search-panel" id="search" aria-label="Recherche de fichiers">
         <div>
           <p class="eyebrow">Recherche</p>
           <h2>Trouver un fichier</h2>
@@ -38,7 +100,7 @@
         <div id="results" class="results"></div>
       </section>
 
-      <section class="grid" aria-label="Services">
+      <section class="grid" id="services" aria-label="Services">
         <a class="card primary" href="/carnets-ens/">
           <span class="kicker">Carnets</span>
           <strong>Carnets ENS</strong>
@@ -58,7 +120,7 @@
         </a>
       </section>
 
-      <section class="fact-panel" aria-label="Fait historique">
+      <section class="fact-panel" id="nobel" aria-label="Fait historique">
         <p class="eyebrow">Nobel de physique</p>
         <h2 id="fact-title">Explorer par annee</h2>
         <p id="fact-body"></p>
