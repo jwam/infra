@@ -15,8 +15,8 @@ L’audit initial a relevé une page d’accueil générique qui ne présentait 
 | No | Fichier | Titre et sous-titre | Position ; précédent / suivant | Ressources | Rendu |
 |---:|---|---|---|---|---|
 | 01 | 01-un-photon-deux-sorties.qmd | **Polarisation d’un photon** — Préparer, mesurer et prévoir | 1/16 ; Accueil / 02 | 3 SVG : montage-photon-pbs, sequence-selection, evolution-lame-phase | OK |
-| 02 | 02-spin-un-demi.qmd | **Le spin 1/2** — De Stern–Gerlach aux observables | 2/16 ; 01 / 03 | 3 SVG + 1 JPEG : stern-gerlach-setup, sg-sequence-zxz, bloch-sphere, stern-gerlach-silver-deposits-1922 | OK |
-| 03 | 03-ammoniac-deux-etats.qmd | **L’ammoniac, système à deux états** — Énergie, effet tunnel et oscillations | 3/16 ; 02 / 04 | 5 SVG : ammonia-inversion, double-well-levels, driven-two-level, ramsey-sequence, ammonia-maser | OK |
+| 02 | 02-spin-un-demi.qmd | **Le spin 1/2** — Mesurer le spin dans plusieurs directions | 2/16 ; 01 / 03 | 3 SVG + 1 JPEG : stern-gerlach-setup, sg-three-sequences, bloch-sphere, stern-gerlach-silver-deposits-1922 | OK |
+| 03 | 03-ammoniac-deux-etats.qmd | **L’ammoniac, système à deux états** — Du spectre aux oscillations | 3/16 ; 02 / 04 | 6 SVG : ammonia-inversion, ammonia-microwave-experiment, double-well-levels, ammonia-free-oscillation, ramsey-sequence, ammonia-maser | OK |
 | 04 | 04-synthese-dimension-finie.qmd | **Mesures et évolution en dimension finie** — Observables, probabilités et dynamique unitaire | 4/16 ; 03 / 05 | 1 SVG : larmor-precession | OK |
 | 05 | 05-produit-tensoriel-systemes-composes.qmd | **Produit tensoriel et systèmes composés** — Pourquoi les dimensions se multiplient-elles ? | 5/16 ; 04 / 06 | 5 SVG : two-photon-analyzers, tensor-grid, local-operators, interaction-phase, cnot-bell | OK |
 | 06 | 06-intrication-etats-reduits.qmd | **Intrication et états réduits** — Quand l’état du tout ne se décompose pas en états des parties | 6/16 ; 05 / 07 | 5 SVG : density-matrix-coherence, selective-nonselective, two-sources-correlations, partial-trace-map, schmidt-decomposition | OK |

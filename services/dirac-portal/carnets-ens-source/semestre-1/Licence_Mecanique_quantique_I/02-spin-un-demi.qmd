@@ -1,6 +1,6 @@
 ---
 title: "Le spin 1/2"
-subtitle: "De Stern–Gerlach aux observables"
+subtitle: "Mesurer le spin dans plusieurs directions"
 author: "Carnets ENS"
 lang: fr
 format:
@@ -30,27 +30,38 @@ execute:
 :::
 ::::
 
-Un four émet des atomes d’argent. Après la traversée d’un aimant, chaque atome atteint un écran. La mécanique classique laisse attendre une bande continue d’impacts ; on observe deux traces séparées.
+Un four émet des atomes d’argent. Un aimant les dévie avant qu’ils n’atteignent une plaque. Si leurs moments magnétiques pouvaient pointer dans toutes les directions, on attendrait une bande continue. L’expérience donne pourtant deux traces séparées.
 
-Cette expérience va donner un contenu physique nouveau au langage du carnet 01. Les deux sorties d’un analyseur de polarisation étaient surtout des étiquettes, $H$ et $V$. Stern–Gerlach est un appareil calibré : chaque trace correspond à une valeur de la composante du moment cinétique. C’est dans ce contexte qu’une **observable** devient nécessaire.
+Nous allons d’abord comprendre ce que ces traces signifient, puis sélectionner l’une d’elles et recommencer l’expérience avec un aimant orienté autrement. Ces quelques manipulations feront apparaître deux idées : une mesure associe des **valeurs physiques** à des états, et préparer un état certain dans une direction ne le rend pas certain dans une autre.
 
-Nous commencerons par les impacts et les comptages. Nous placerons ensuite plusieurs analyseurs à la suite. Les vecteurs, les matrices de Pauli et la sphère de Bloch seront introduits seulement pour reproduire les résultats de ces expériences.
+Les vecteurs et les produits scalaires du carnet 01 suffiront pour calculer les probabilités. Un nouvel objet sera cependant nécessaire pour réunir, dans une même écriture, les valeurs possibles d’une grandeur physique et les états qui les rendent certaines : l’**observable**.
 
-# 1. Deux traces sur l’écran
+# 1. Un faisceau, un aimant, deux traces
 
 ## 1.1 Le dispositif
 
-Un four produit un faisceau d’atomes d’argent. Deux fentes le collimatent, puis le faisceau traverse un champ magnétique inhomogène avant d’atteindre un écran.
+Deux fentes transforment la vapeur issue du four en un faisceau étroit. Celui-ci traverse ensuite un champ magnétique inhomogène, puis atteint une plaque collectrice.
 
-![](assets/stern-gerlach-setup.svg){fig-alt="Schéma de l’expérience de Stern–Gerlach. De gauche à droite : un four contenant de l’argent, deux fentes de collimation, un aimant aux pôles dissymétriques produisant un champ magnétique inhomogène, puis une plaque collectrice sur laquelle apparaissent deux dépôts." fig-cap="Le dispositif de Stern–Gerlach. Les fentes fabriquent un faisceau étroit. Entre les pôles dissymétriques de l’aimant, le gradient du champ dévie les atomes vers le haut ou vers le bas. Une plaque collectrice enregistre leur position d’arrivée." width="100%"}
+![](assets/stern-gerlach-setup.svg){fig-alt="Schéma de l’expérience de Stern–Gerlach. De gauche à droite : un four contenant de l’argent, deux fentes de collimation, un aimant aux pôles dissymétriques produisant un champ magnétique inhomogène, puis une plaque collectrice sur laquelle apparaissent deux dépôts." fig-cap="Le dispositif de Stern–Gerlach. Le gradient du champ transforme deux valeurs du moment magnétique en deux déviations spatiales." width="100%"}
 
-Un atome neutre peut porter un moment magnétique $\boldsymbol\mu$. Son énergie dans un champ $\mathbf B$ vaut
+Un atome neutre peut porter un moment magnétique $\boldsymbol\mu$. Dans la région utile de l’aimant, le champ est principalement dirigé selon $z$ et son intensité varie avec la hauteur. La force verticale est alors approximativement
 
 $$
-E_{\mathrm{int}}=-\boldsymbol\mu\cdot\mathbf B,
+\boxed{
+F_z\simeq \mu_z\frac{\partial B_z}{\partial z}.
+}
 $$
 
-et la force correspondante est
+À vitesse et trajectoire initiales comparables, la hauteur atteinte sur la plaque renseigne donc sur la composante $\mu_z$.
+
+::: {.callout-note collapse="true" title="Du champ magnétique à la force"}
+L’énergie d’un moment magnétique dans un champ vaut
+
+$$
+E_{\mathrm{int}}=-\boldsymbol\mu\cdot\mathbf B.
+$$
+
+Une énergie qui varie dans l’espace produit une force :
 
 $$
 \mathbf F
@@ -60,151 +71,165 @@ $$
 \boldsymbol\nabla(\boldsymbol\mu\cdot\mathbf B).
 $$
 
-Si le champ est principalement dirigé selon $z$ et varie surtout dans cette direction,
+Si $\mathbf B\simeq B_z(z)\,\mathbf e_z$, on retrouve
 
 $$
-F_z\simeq\mu_z\frac{\partial B_z}{\partial z}.
+F_z\simeq \mu_z\frac{\partial B_z}{\partial z}.
 $$
 
-La déviation mesure donc la composante $\mu_z$.
-
-::: {.callout-note title="Pourquoi un gradient ?"}
-Un champ uniforme peut faire précesser un moment magnétique, mais il ne sépare pas le faisceau : $\partial B_z/\partial z=0$. Le gradient transforme des valeurs différentes de $\mu_z$ en trajectoires spatialement distinctes.
+Un champ uniforme peut faire tourner la direction du moment magnétique, mais il ne sépare pas le faisceau : il faut un **gradient** pour que des valeurs différentes de $\mu_z$ conduisent à des trajectoires différentes.
 :::
 
-## 1.2 La prévision classique
+## 1.2 Ce que ferait un petit aimant classique
 
-Imaginons que chaque atome porte un petit moment magnétique de norme fixée $\mu$, orienté dans une direction quelconque. Classiquement,
+Imaginons que chaque atome porte un moment magnétique classique de norme fixée $\mu$, orienté au hasard. Si $\theta$ est l’angle entre ce moment et l’axe $z$,
 
 $$
 \mu_z=\mu\cos\theta.
 $$
 
-Lorsque l’angle $\theta$ varie, $\mu_z$ parcourt continûment l’intervalle $[-\mu,+\mu]$. L’écran devrait donc recevoir des atomes à toutes les hauteurs comprises entre deux déviations extrêmes.
+Lorsque $\theta$ varie, $\mu_z$ prend toutes les valeurs comprises entre $-\mu$ et $+\mu$. Les atomes devraient donc remplir une bande continue entre deux déviations extrêmes.
 
-## 1.3 Le résultat
+## 1.3 Ce que montre la plaque
 
-L’écran ne montre pas une bande continue, mais deux traces.
+L’expérience ne produit pas une bande continue, mais deux traces.
 
-![](assets/stern-gerlach-silver-deposits-1922.jpg){fig-alt="Deux microphotographies historiques des dépôts d’argent. Sans champ magnétique, à gauche, le faisceau forme une trace unique. Avec le champ inhomogène, à droite, la trace se sépare en deux branches." fig-cap="Les dépôts d’argent observés par Gerlach et Stern en 1922 : sans champ magnétique à gauche ; avec le champ inhomogène à droite. Le dédoublement est particulièrement visible au centre de la trace." width="76%"}
+![](assets/stern-gerlach-silver-deposits-1922.jpg){fig-alt="Deux microphotographies historiques des dépôts d’argent. Sans champ magnétique, à gauche, le faisceau forme une trace unique. Avec le champ inhomogène, à droite, la trace se sépare en deux branches." fig-cap="Les dépôts d’argent observés en 1922 : sans champ à gauche, avec le champ inhomogène à droite. Le dédoublement se lit nettement au centre de la trace." width="76%"}
 
-La photographie réelle ne ressemble pas à deux points parfaitement nets. Le faisceau possède une largeur, les atomes n’ont pas tous exactement la même vitesse et le champ n’est pas uniforme sur toute la zone traversée : les deux dépôts sont donc étirés et se rapprochent à leurs extrémités. Le fait décisif se lit au centre : au lieu de remplir continûment l’espace entre deux déviations extrêmes, le dépôt se sépare en deux branches.
+La plaque historique accumule les atomes pendant toute la durée de l’expérience. Elle montre donc des **dépôts**, et non des impacts isolés. Leur forme dépend de la largeur du faisceau, de la vitesse des atomes et de la géométrie du champ. Le fait décisif est ailleurs : les atomes ne remplissent pas l’espace entre les deux branches.
 
-*Source de la photographie : W. Gerlach et O. Stern, « Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld », 1922 ([article original](https://doi.org/10.1007/BF01326983) ; [reproduction commentée par la Lindau Nobel Laureate Meetings](https://mediatheque.lindau-nobel.org/laureates/stern/research-profile)).*
+Dans une version moderne idéalisée, un détecteur enregistrerait les atomes un par un. Pour $2000$ atomes non préparés, une série pourrait donner :
 
-Pour un faisceau non préparé, une série de $2000$ atomes pourrait donner :
-
-| trace | impacts | fréquence |
+| zone d’arrivée | impacts | fréquence |
 |---|---:|---:|
-| haute | $1008$ | $0{,}504$ |
-| basse | $992$ | $0{,}496$ |
+| trace haute | $1008$ | $0{,}504$ |
+| trace basse | $992$ | $0{,}496$ |
 
-Les nombres fluctuent d’une série à l’autre. En revanche, chaque atome laisse un impact dans l’une des deux zones ; aucune série plus longue ne remplit l’espace entre elles.
+Chaque atome produit un résultat entier dans l’une des deux zones. Les nombres changent légèrement si l’on recommence, tandis que les fréquences se rapprochent de $1/2$ lorsque la série s’allonge.
 
-## 1.4 Calibrer les deux traces
+## 1.4 Ce que mesurent les deux traces
 
-La position de l’impact renseigne d’abord sur $\mu_z$. Pour l’atome d’argent dans son état fondamental, le moment magnétique pertinent est proportionnel au spin de l’électron externe :
+Pour l’atome d’argent dans son état fondamental, le moment magnétique responsable de la séparation est proportionnel au spin de l’électron externe :
 
 $$
 \boldsymbol\mu=\gamma\mathbf S,
 $$
 
-où $\gamma$ est le rapport gyromagnétique. La calibration de l’aimant et la valeur de $\gamma$ permettent d’associer aux deux traces
+où $\gamma$ est le rapport gyromagnétique. La direction de la déviation renseigne donc sur $\mu_z$, puis sur $S_z$. Les deux branches correspondent aux deux valeurs
 
 $$
+\boxed{
 S_z=+\frac{\hbar}{2}
 \qquad\text{ou}\qquad
 S_z=-\frac{\hbar}{2}.
+}
 $$
 
-Nous les noterons $+z$ et $-z$.
+Nous les appellerons les sorties $+z$ et $-z$.
 
-::: {.callout-important title="Ce que mesure réellement l’appareil"}
-L’écran fournit une position. Le champ calibré traduit cette position en une composante $\mu_z$, puis la relation $\boldsymbol\mu=\gamma\mathbf S$ la traduit en une valeur de $S_z$.
-
-Les symboles $+z$ et $-z$ désignent donc à la fois deux chemins et, après calibration, les deux valeurs $\pm\hbar/2$ de la grandeur mesurée.
+::: {.callout-important title="Ce que l’appareil mesure réellement"}
+La plaque mesure une **position**. La dynamique dans l’aimant relie cette position à une valeur de $\mu_z$, puis la relation $\boldsymbol\mu=\gamma\mathbf S$ la relie à une valeur de $S_z$. L’appareil rend ainsi visible une composante du spin au moyen d’une trajectoire spatiale.
 :::
 
-Le mot **spin** désigne ici un moment cinétique intrinsèque. Il ne faut pas imaginer une petite sphère matérielle en rotation : cette image classique ne reproduit ni les deux valeurs observées ni les expériences qui suivent.
+Le mot *spin* évoque une rotation, mais il ne faut pas imaginer l’électron comme une petite bille chargée tournant sur elle-même. Le spin est un moment cinétique intrinsèque. Ce sont ses résultats de mesure et les relations entre différentes directions que nous allons décrire.
 
-# 2. Enchaîner les analyseurs
+# 2. Filtrer puis recommencer
 
 ## 2.1 Une sortie sélectionnée devient une préparation
 
-Remplaçons l’écran par une fente qui laisse passer seulement la trace $+z$. Le premier aimant sépare le faisceau ; la fente prépare le sous-ensemble transmis.
-
-Nous noterons cette préparation
+Plaçons une ouverture derrière la sortie $+z$ et bloquons la sortie $-z$. Les atomes transmis ont tous donné le résultat $+\hbar/2$ lors de l’analyse selon $z$. Nous dirons que le filtre prépare l’état
 
 $$
 |+z\rangle.
 $$
 
-De même, sélectionner l’autre sortie prépare $|-z\rangle$.
+De même, sélectionner l’autre branche prépare $|-z\rangle$.
 
-## 2.2 Deux analyses selon $z$
+Le premier appareil ne sert donc plus seulement à lire un résultat : suivi d’un filtre, il fournit un faisceau dont l’état est connu. Nous pouvons envoyer ce faisceau dans un second analyseur.
 
-Envoyons $|+z\rangle$ dans un second analyseur orienté selon $z$.
+## 2.2 Trois expériences à comparer
 
-| résultat du second analyseur | impacts sur $1000$ atomes | fréquence idéale |
-|---|---:|---:|
-| $+z$ | $1000$ | $1$ |
-| $-z$ | $0$ | $0$ |
+Les schémas suivants commencent tous avec des atomes préparés dans $|+z\rangle$. Les pourcentages concernent les atomes qui **entrent dans le dernier analyseur représenté**.
 
-Une répétition immédiate de la même mesure idéale donne le même résultat. Opérationnellement, $|+z\rangle$ est l’état qui rend la valeur $+\hbar/2$ certaine ; $|-z\rangle$ rend la valeur $-\hbar/2$ certaine.
+![](assets/sg-three-sequences.svg){fig-alt="Trois séquences de Stern–Gerlach. A : un état plus z analysé selon z sort toujours par plus z. B : le même état analysé selon x se partage à parts égales. C : après avoir sélectionné plus x, une nouvelle analyse selon z se partage à nouveau à parts égales." fig-cap="Trois expériences suffisent à faire apparaître la différence entre répéter une mesure et changer de direction d’analyse." width="100%"}
 
-## 2.3 Tourner le second analyseur vers $x$
+### A — recommencer selon $z$
 
-Conservons la préparation $|+z\rangle$, mais orientons le second analyseur selon un axe perpendiculaire $x$.
+Envoyons $1000$ atomes préparés dans $|+z\rangle$ vers un second analyseur orienté selon $z$ :
 
-| résultat | impacts sur $1000$ atomes | fréquence |
-|---|---:|---:|
-| $+x$ | $503$ | $0{,}503$ |
-| $-x$ | $497$ | $0{,}497$ |
+| entrée du second analyseur | sortie $+z$ | sortie $-z$ |
+|---:|---:|---:|
+| $1000$ | $1000$ | $0$ |
 
-Les fréquences se stabilisent autour de
+La préparation $|+z\rangle$ rend le résultat $+\hbar/2$ certain pour une nouvelle mesure selon $z$.
+
+### B — tourner l’analyseur vers $x$
+
+Tournons maintenant le second analyseur de $90^\circ$. Son axe est $x$, perpendiculaire à $z$. Une série typique donne :
+
+| entrée de l’analyseur $x$ | sortie $+x$ | sortie $-x$ |
+|---:|---:|---:|
+| $1000$ | $503$ | $497$ |
+
+La certitude selon $z$ ne devient pas une autre valeur certaine selon $x$. Elle devient une distribution équilibrée :
 
 $$
-P(+x\mid+z)=P(-x\mid+z)=\frac12.
+P(+x\mid +z)=P(-x\mid +z)=\frac12.
 $$
 
-L’état qui donne une valeur certaine selon $z$ ne donne donc aucune certitude selon $x$.
+### C — sélectionner $+x$, puis revenir à $z$
 
-## 2.4 La séquence $z\rightarrow x\rightarrow z$
+Après l’analyse selon $x$, ne gardons que la branche $+x$. Elle prépare l’état $|+x\rangle$. Plaçons ensuite un analyseur selon $z$. Parmi $1000$ atomes ayant effectivement atteint ce dernier analyseur, on peut compter :
 
-Plaçons trois analyseurs à la suite :
+| entrée du dernier analyseur $z$ | sortie $+z$ | sortie $-z$ |
+|---:|---:|---:|
+| $1000$ | $501$ | $499$ |
 
-1. le premier prépare $|+z\rangle$ ;
-2. le deuxième mesure selon $x$ et sa sortie $+x$ est sélectionnée ;
-3. le troisième mesure de nouveau selon $z$.
+Il a fallu émettre environ deux fois plus d’atomes en amont, puisque le filtre $+x$ bloque approximativement la moitié du faisceau. Le dénominateur $1000$ désigne ici les atomes **transmis par ce filtre**, non ceux émis par la source.
 
-![](assets/sg-sequence-zxz.svg){fig-alt="Un analyseur z sélectionne plus z, un analyseur x sélectionne plus x, puis un dernier analyseur z produit deux sorties." fig-cap="La sélection $+x$ fait disparaître la certitude initiale selon $z$." width=100%}
+## 2.3 Ce que disent les trois expériences
 
-Au dernier analyseur, on retrouve deux populations presque égales :
+L’expérience A montre qu’une mesure répétée immédiatement dans la même direction retrouve le même résultat. L’expérience B montre qu’un état certain selon $z$ n’est pas certain selon $x$. L’expérience C va plus loin : sélectionner $+x$ produit une nouvelle préparation certaine selon $x$, mais cette préparation a perdu la certitude antérieure selon $z$.
 
-| résultat final | impacts sur $1000$ atomes | fréquence |
-|---|---:|---:|
-| $+z$ | $501$ | $0{,}501$ |
-| $-z$ | $499$ | $0{,}499$ |
+::: {.callout-important title="Une mesure intermédiaire change la préparation"}
+Sans l’étape $x$, la dernière analyse selon $z$ donnerait $+z$ avec certitude. Après la sélection $+x$, elle donne $+z$ et $-z$ à parts égales. Le filtre intermédiaire ne révèle donc pas une valeur de $x$ que l’atome aurait simplement transportée avec sa valeur certaine de $z$ : il prépare un nouvel état.
+:::
 
-Sans l’analyse intermédiaire selon $x$, le résultat final $+z$ était certain. La mesure selon $x$ n’a donc pas simplement lu une seconde étiquette cachée : après la sélection $+x$, elle a fourni une nouvelle préparation.
+# 3. Une grandeur physique dans l’espace des états
 
-# 3. La grandeur mesurée
+## 3.1 Le produit scalaire ne porte pas les valeurs mesurées
 
-## 3.1 Définition d’une observable
+Le carnet 01 nous a appris à prévoir une branche. Si $|\psi\rangle$ est préparé et si $|+z\rangle$ représente une sortie possible, alors
 
-Une **observable** représente une grandeur physique mesurée par un appareil calibré. Elle doit contenir :
+$$
+P(+z\mid\psi)=|\langle +z|\psi\rangle|^2.
+$$
 
-- les valeurs numériques que l’appareil peut fournir ;
-- les états dans lesquels chacune de ces valeurs est certaine.
+Cette formule répond parfaitement à la question : « avec quelle probabilité l’atome sortira-t-il par la branche $+z$ ? » Elle ne dit toutefois pas quelle **valeur physique** cette branche porte.
 
-Pour l’analyseur orienté selon $z$, ces données sont
+Dans Stern–Gerlach, les deux branches ne sont pas seulement nommées $+z$ et $-z$ : elles correspondent aux valeurs $+\hbar/2$ et $-\hbar/2$ de la grandeur $S_z$. Une autre grandeur peut avoir les mêmes états certains tout en leur attribuant d’autres valeurs. C’est déjà le cas de $\mu_z=\gamma S_z$ : les probabilités des deux traces sont identiques, mais les valeurs magnétiques sont multipliées par $\gamma$. Les seuls produits scalaires avec $|+z\rangle$ et $|-z\rangle$ ne conservent pas cette information.
 
-| état certain | valeur mesurée |
-|---|---:|
-| $|+z\rangle$ | $+\hbar/2$ |
-| $|-z\rangle$ | $-\hbar/2$ |
+Nous cherchons donc un objet qui réunisse :
 
-Nous représentons la grandeur par un opérateur $S_z$ défini par
+- la grandeur considérée, ici la composante $S_z$ du spin ;
+- ses valeurs possibles, $+\hbar/2$ et $-\hbar/2$ ;
+- les états qui rendent chacune de ces valeurs certaine.
+
+## 3.2 Construire l’observable à partir des états certains
+
+Les expériences ont fourni les deux associations
+
+$$
+|+z\rangle
+\longleftrightarrow
++\frac{\hbar}{2},
+\qquad
+|-z\rangle
+\longleftrightarrow
+-\frac{\hbar}{2}.
+$$
+
+Un opérateur linéaire peut enregistrer ces associations par son action sur les deux états :
 
 $$
 \boxed{
@@ -214,17 +239,81 @@ S_z|-z\rangle=-\frac{\hbar}{2}|-z\rangle.
 }
 $$
 
-Les deux valeurs sont les **valeurs propres** de $S_z$ ; les deux états certains sont ses **états propres**.
+Dans chacune de ces égalités, l’opérateur laisse la direction de l’état inchangée et fait apparaître la valeur certaine comme facteur multiplicatif. On dit que $|+z\rangle$ et $|-z\rangle$ sont des **vecteurs propres** de $S_z$, associés aux **valeurs propres** $+\hbar/2$ et $-\hbar/2$.
 
-Introduisons les projecteurs
+Ces deux vecteurs forment une base. L’action de $S_z$ sur eux détermine donc son action sur tout état. Pour
 
 $$
-P_{+z}=|+z\rangle\langle+z|,
+|\psi\rangle=\alpha|+z\rangle+\beta|-z\rangle,
+$$
+
+la linéarité impose
+
+$$
+\boxed{
+S_z|\psi\rangle
+=
++\frac{\hbar}{2}\alpha|+z\rangle
+-\frac{\hbar}{2}\beta|-z\rangle.
+}
+$$
+
+Cette expression rassemble les deux valeurs et les deux composantes de l’état. Elle ne prétend pas que $S_z|\psi\rangle$ soit le résultat d’une mesure : si les deux coefficients sont non nuls, une mesure réelle donnera **l’une** des deux valeurs propres.
+
+::: {.callout-important title="Observable : définition physique et algébrique"}
+Une **observable** représente une grandeur physique susceptible d’être mesurée. En dimension finie, elle est décrite par un opérateur linéaire hermitien $A$.
+
+- Ses valeurs propres réelles sont les résultats possibles de la mesure.
+- Ses directions propres sont les états dans lesquels ces résultats sont certains.
+- Son action sur une base d’états propres détermine son action sur tous les états.
+
+La grandeur $S_z$, l’opérateur $S_z$ qui la représente et l’appareil de Stern–Gerlach qui réalise sa mesure sont reliés, mais ne sont pas le même objet : l’un appartient à la physique étudiée, l’autre au modèle mathématique, le troisième au laboratoire.
+:::
+
+Pourquoi demander que l’opérateur soit **hermitien** ? Une grandeur mesurée fournit des valeurs réelles, et deux résultats distincts doivent pouvoir être associés à des états orthogonaux. La condition
+
+$$
+A^\dagger=A
+$$
+
+garantit précisément, en dimension finie, des valeurs propres réelles et une base orthonormée de vecteurs propres. Le théorème général sera repris au carnet 04 ; ici, les opérateurs seront construits directement à partir des expériences.
+
+::: {.callout-warning title="$S_z|\psi\rangle$ n’est pas un résultat de mesure"}
+L’expression $S_z|\psi\rangle$ est un vecteur calculé par l’opérateur. Un appareil de Stern–Gerlach n’affiche jamais ce vecteur : il produit $+\hbar/2$ ou $-\hbar/2$. Après sélection d’une branche, l’état préparé est respectivement $|+z\rangle$ ou $|-z\rangle$.
+:::
+
+## 3.3 Les probabilités restent des produits scalaires
+
+L’observable n’efface pas la règle de Born. Pour
+
+$$
+|\psi\rangle=\alpha|+z\rangle+\beta|-z\rangle,
 \qquad
-P_{-z}=|-z\rangle\langle-z|.
+|\alpha|^2+|\beta|^2=1,
 $$
 
-Ils isolent les deux composantes d’un état. L’observable s’écrit alors
+une mesure de $S_z$ donne
+
+$$
+\boxed{
+P\left(+\frac{\hbar}{2}\middle|\psi\right)=|\alpha|^2,
+\qquad
+P\left(-\frac{\hbar}{2}\middle|\psi\right)=|\beta|^2.
+}
+$$
+
+Le produit scalaire calcule donc les probabilités des branches ; l’observable précise quelles valeurs physiques ces branches portent et les rassemble dans un même objet.
+
+::: {.callout-note collapse="true" title="La même observable écrite avec les projecteurs"}
+Les projecteurs sur les deux états certains sont
+
+$$
+P_{+z}=|+z\rangle\langle +z|,
+\qquad
+P_{-z}=|-z\rangle\langle -z|.
+$$
+
+Ils extraient les deux composantes de l’état. L’opérateur peut alors s’écrire
 
 $$
 \boxed{
@@ -235,78 +324,62 @@ S_z
 }
 $$
 
-Cette expression est simplement la fiche de calibration de l’appareil écrite sous forme algébrique : une valeur multipliée par le projecteur correspondant, puis la somme sur les deux résultats.
-
-## 3.2 Probabilités des deux résultats
-
-Écrivons un état général
+Vérifions cette formule sur les deux états de base. Comme
 
 $$
-|\psi\rangle
-=
-\alpha|+z\rangle+\beta|-z\rangle,
+P_{+z}|+z\rangle=|+z\rangle,
 \qquad
-|\alpha|^2+|\beta|^2=1.
+P_{-z}|+z\rangle=0,
 $$
 
-La règle de Born du carnet 01 donne
+elle donne bien
 
 $$
-P(+z\mid\psi)=|\langle+z|\psi\rangle|^2=|\alpha|^2,
-$$
-
-$$
-P(-z\mid\psi)=|\langle-z|\psi\rangle|^2=|\beta|^2.
-$$
-
-Les projecteurs isolent précisément les amplitudes qui figurent dans ces deux probabilités :
-
-$$
-P_{+z}|\psi\rangle=\alpha|+z\rangle,
-\qquad
-P_{-z}|\psi\rangle=\beta|-z\rangle.
-$$
-
-En remplaçant $P_{+z}$ par sa définition, on retrouve directement le module carré du produit scalaire :
-
-$$
-\begin{aligned}
-\langle\psi|P_{+z}|\psi\rangle
-&=\langle\psi|+z\rangle\langle+z|\psi\rangle\\
-&=\bigl(\langle+z|\psi\rangle\bigr)^*\langle+z|\psi\rangle\\
-&=|\langle+z|\psi\rangle|^2
-=|\alpha|^2.
-\end{aligned}
+S_z|+z\rangle=+\frac{\hbar}{2}|+z\rangle.
 $$
 
 De même,
 
 $$
-\langle\psi|P_{-z}|\psi\rangle
-=|\langle-z|\psi\rangle|^2
-=|\beta|^2.
+P_{+z}|-z\rangle=0,
+\qquad
+P_{-z}|-z\rangle=|-z\rangle,
 $$
 
-L’écriture $\langle\psi|P_{\pm z}|\psi\rangle$ n’ajoute donc aucune règle à celle du carnet 01. Elle exprime la même probabilité en désignant la sortie par l’opération qui sélectionne sa composante. L’observable $S_z$ rassemble ensuite les deux sorties, les valeurs $\pm\hbar/2$ qui leur sont attribuées et leurs projecteurs.
+d’où
 
-## 3.3 La matrice dans une base
+$$
+S_z|-z\rangle=-\frac{\hbar}{2}|-z\rangle.
+$$
 
-Choisissons la base $(|+z\rangle,|-z\rangle)$ :
+Plus généralement, si une observable $A$ possède des valeurs distinctes $a$ et si $P_a$ projette sur les états donnant $a$ avec certitude, sa forme spectrale est
+
+$$
+A=\sum_a aP_a.
+$$
+
+Cette formule compacte sera justifiée dans toute sa généralité au carnet 04.
+:::
+
+# 4. Trois directions dans une même base
+
+## 4.1 La matrice de $S_z$
+
+Choisissons la base ordonnée $(|+z\rangle,|-z\rangle)$ et représentons ses vecteurs par les colonnes
 
 $$
 |+z\rangle
-\leftrightarrow
+=
 \begin{pmatrix}1\\0\end{pmatrix},
 \qquad
 |-z\rangle
-\leftrightarrow
+=
 \begin{pmatrix}0\\1\end{pmatrix}.
 $$
 
-Les deux équations propres fixent les colonnes de la matrice :
+Les colonnes de la matrice d’un opérateur sont les coordonnées des images des vecteurs de base. Les deux relations propres de la section précédente donnent immédiatement
 
 $$
-\boxed{
 S_z
 =
 \frac{\hbar}{2}
@@ -314,105 +387,75 @@ S_z
 1&0\\
 0&-1
 \end{pmatrix}.
-}
 $$
 
-Nous noterons
+On note
 
 $$
 \sigma_z=
-\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\begin{pmatrix}
+1&0\\
+0&-1
+\end{pmatrix},
 \qquad
 S_z=\frac{\hbar}{2}\sigma_z.
 $$
 
-L’opérateur $S_z$ représente la grandeur indépendamment de toute base. La matrice est son tableau de coefficients dans les coordonnées choisies.
+L’opérateur $S_z$ est l’objet abstrait qui agit sur les états. La matrice ci-dessus est son écriture dans la base $z$ ; dans une autre base, ses coefficients changeraient, mais pas la grandeur qu’il représente.
 
-## 3.4 La moyenne d’une série
+## 4.2 Construire $S_x$ à partir des comptages
 
-Sur $N$ mesures, notons $N_+$ et $N_-$ les deux nombres d’impacts. La moyenne empirique des valeurs enregistrées est
-
-$$
-\overline{S_z}_N
-=
-\frac{1}{N}
-\left(
-N_+\frac{\hbar}{2}
--N_-\frac{\hbar}{2}
-\right).
-$$
-
-Lorsque les fréquences se stabilisent,
+L’expérience B donne
 
 $$
-\overline{S_z}_N
-\longrightarrow
-\frac{\hbar}{2}|\alpha|^2
--\frac{\hbar}{2}|\beta|^2.
+P(+x\mid +z)=P(-x\mid +z)=\frac12.
 $$
 
-En conservant la distinction établie dans le carnet 01, $\langle\psi|S_z|\psi\rangle$ se lit $f_\psi(S_z|\psi\rangle)$ : $S_z$ agit sur le vecteur préparé, puis la forme linéaire associée à $\psi$ évalue le vecteur obtenu.
-
-Or, grâce à la forme spectrale de $S_z$,
-
-$$
-\langle\psi|S_z|\psi\rangle
-=
-\frac{\hbar}{2}
-\langle\psi|P_{+z}|\psi\rangle
--
-\frac{\hbar}{2}
-\langle\psi|P_{-z}|\psi\rangle.
-$$
-
-Ainsi,
+Une expérience identique, en échangeant les rôles de $x$ et $z$, montre qu’un état $|+x\rangle$ analysé selon $z$ se partage aussi à parts égales. Ses deux composantes dans la base $z$ ont donc le même module. L’origine des angles autour de $z$ peut être choisie de manière que leurs phases soient égales : ce choix définit l’axe transverse $x$. On écrit alors
 
 $$
 \boxed{
-\langle S_z\rangle_\psi
+|+x\rangle
 =
-\langle\psi|S_z|\psi\rangle
-=
-\frac{\hbar}{2}\bigl(|\alpha|^2-|\beta|^2\bigr).
+\frac{|+z\rangle+|-z\rangle}{\sqrt2}.
 }
 $$
 
-Cette espérance est une moyenne de nombreuses mesures. Elle n’est généralement pas un résultat individuel : chaque atome donne toujours $+\hbar/2$ ou $-\hbar/2$.
-
-::: {.callout-warning title="$S_z|\psi\rangle$ n’est pas le résultat d’une mesure"}
-Si $|\psi\rangle$ n’est pas un état propre, le vecteur $S_z|\psi\rangle$ n’est ni une valeur affichée par l’appareil, ni l’état produit après la mesure.
-
-Les résultats possibles sont les valeurs propres. Si $+\hbar/2$ est obtenu, l’état sélectionné est proportionnel à $P_{+z}|\psi\rangle$ ; si $-\hbar/2$ est obtenu, il est proportionnel à $P_{-z}|\psi\rangle$.
-:::
-
-# 4. Plusieurs orientations dans les mêmes coordonnées
-
-## 4.1 L’analyseur selon $x$
-
-Les comptages imposent que $|+z\rangle$ ait des probabilités égales dans la base $x$. Une convention de phase simple est
+L’état de l’autre sortie doit être normalisé et orthogonal à $|+x\rangle$. Cela fixe le signe relatif :
 
 $$
-|+x\rangle
-=
-\frac{|+z\rangle+|-z\rangle}{\sqrt2},
-$$
-
-$$
+\boxed{
 |-x\rangle
 =
 \frac{|+z\rangle-|-z\rangle}{\sqrt2}.
+}
 $$
 
-L’appareil orienté selon $x$ mesure la grandeur
+L’observable $S_x$ est définie par les valeurs certaines de l’analyseur $x$ :
 
 $$
-S_x
-=
-+\frac{\hbar}{2}|+x\rangle\langle+x|
--\frac{\hbar}{2}|-x\rangle\langle-x|.
+S_x|+x\rangle=+\frac{\hbar}{2}|+x\rangle,
+\qquad
+S_x|-x\rangle=-\frac{\hbar}{2}|-x\rangle.
 $$
 
-Dans la base $z$, on trouve
+Pour trouver sa matrice dans la base $z$, exprimons les vecteurs de base en fonction de $|\pm x\rangle$ :
+
+$$
+|+z\rangle=\frac{|+x\rangle+|-x\rangle}{\sqrt2},
+\qquad
+|-z\rangle=\frac{|+x\rangle-|-x\rangle}{\sqrt2}.
+$$
+
+L’action de $S_x$ devient
+
+$$
+S_x|+z\rangle=\frac{\hbar}{2}|-z\rangle,
+\qquad
+S_x|-z\rangle=\frac{\hbar}{2}|+z\rangle.
+$$
+
+Les coordonnées de ces deux images forment les colonnes de la matrice :
 
 $$
 \boxed{
@@ -428,25 +471,36 @@ S_x
 }
 $$
 
-La matrice n’est plus diagonale : les états certains de l’appareil $x$ sont des superpositions des états certains de l’appareil $z$.
+## 4.3 La phase qui distingue l’axe $y$
 
-## 4.2 Ce que la matrice apporte
-
-On pourrait diagonaliser chaque appareil dans sa propre base. Mais les expériences enchaînent des appareils orientés différemment tout en conservant le même état incident. Pour calculer sans changer constamment de coordonnées, nous représentons $|\psi\rangle$, $S_z$ et $S_x$ dans une même base.
-
-La matrice permet alors de :
-
-- trouver les états certains d’un nouvel appareil en résolvant une équation aux valeurs propres ;
-- calculer les moyennes de plusieurs grandeurs avec les mêmes coordonnées de $|\psi\rangle$ ;
-- comparer l’ordre de deux mesures par les produits de matrices.
-
-Ce besoin n’apparaissait pas nettement avec le seul analyseur $H/V$ du carnet 01. Il devient concret dès que plusieurs grandeurs directionnelles agissent sur le même espace d’états.
-
-## 4.3 La direction $y$ et la phase relative
-
-Une troisième orientation fait intervenir la phase $i$ :
+L’axe $y$ est perpendiculaire à $z$. Comme pour $x$, l’état $|+y\rangle$ doit donc avoir deux composantes de même module dans la base $z$. La phase relative n’est pas encore connue :
 
 $$
+|+y\rangle
+=
+\frac{|+z\rangle+e^{i\delta}|-z\rangle}{\sqrt2}.
+$$
+
+Mais $y$ est également perpendiculaire à $x$. Un état certain selon $y$ doit donc donner les deux sorties $x$ avec la même probabilité. Or
+
+$$
+\langle +x|+y\rangle
+=
+\frac{1+e^{i\delta}}{2},
+$$
+
+donc
+
+$$
+\left|\langle +x|+y\rangle\right|^2
+=
+\frac{1+\cos\delta}{2}.
+$$
+
+Imposer cette probabilité égale à $1/2$ donne $\cos\delta=0$, donc $e^{i\delta}=\pm i$. Le choix du sens positif de l’axe $y$ fixe la convention
+
+$$
+\boxed{
 |+y\rangle
 =
 \frac{|+z\rangle+i|-z\rangle}{\sqrt2},
@@ -454,12 +508,40 @@ $$
 |-y\rangle
 =
 \frac{|+z\rangle-i|-z\rangle}{\sqrt2}.
+}
 $$
 
-On obtient
+Le nombre $i$ n’est donc pas un ornement ajouté au formalisme : il distingue une troisième direction physique, perpendiculaire aux deux premières, tout en conservant les bonnes probabilités.
+
+En définissant $S_y|\pm y\rangle=\pm(\hbar/2)|\pm y\rangle$, on obtient
+
+$$
+S_y|+z\rangle=i\frac{\hbar}{2}|-z\rangle,
+\qquad
+S_y|-z\rangle=-i\frac{\hbar}{2}|+z\rangle,
+$$
+
+puis
 
 $$
 \boxed{
+S_y
+=
+\frac{\hbar}{2}
+\begin{pmatrix}
+0&-i\\
+i&0
+\end{pmatrix}
+=
+\frac{\hbar}{2}\sigma_y.
+}
+$$
+
+## 4.4 Les matrices de Pauli
+
+Les trois matrices
+
+$$
 \sigma_x=
 \begin{pmatrix}0&1\\1&0\end{pmatrix},
 \qquad
@@ -467,94 +549,116 @@ $$
 \begin{pmatrix}0&-i\\i&0\end{pmatrix},
 \qquad
 \sigma_z=
-\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+$$
+
+sont les **matrices de Pauli**. Elles constituent le formalisme algébrique naturel du spin $1/2$ et, plus largement, des observables sur $\mathbb C^2$.
+
+Avec l’identité $I$, elles forment une base réelle de toutes les matrices hermitiennes $2\times2$. Toute observable sur $\mathbb C^2$ s’écrit donc de manière unique
+
+$$
+\boxed{
+A=a_0I+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z,
+\qquad
+a_0,a_x,a_y,a_z\in\mathbb R.
 }
 $$
 
-Les trois composantes du spin sont
+Pour les composantes du spin, la partie proportionnelle à l’identité est absente et
 
 $$
-S_i=\frac{\hbar}{2}\sigma_i.
+S_x=\frac{\hbar}{2}\sigma_x,
+\qquad
+S_y=\frac{\hbar}{2}\sigma_y,
+\qquad
+S_z=\frac{\hbar}{2}\sigma_z.
 $$
 
-Une mesure selon $y$ distingue donc des états que les seules statistiques selon $z$ ne suffisent pas à distinguer. Elle rend accessible une partie de la phase relative entre les deux composantes.
+Ce langage ne sert donc pas seulement à trois mesures particulières : il fournit les briques de **toute** observable d’un système à deux états.
 
-## 4.4 L’ordre des mesures
-
-Les matrices vérifient
-
-$$
-\sigma_z\sigma_x\neq\sigma_x\sigma_z.
-$$
-
-Leur commutateur vaut
+::: {.callout-note collapse="true" title="L’algèbre de Pauli"}
+Les produits des matrices de Pauli obéissent à des règles simples :
 
 $$
-[S_z,S_x]
-=
-S_zS_x-S_xS_z
-=
-i\hbar S_y.
+\sigma_x^2=\sigma_y^2=\sigma_z^2=I,
 $$
 
-La non-commutation ne remplace pas l’expérience $z\rightarrow x\rightarrow z$ : elle en condense le résultat. Les bases propres de $S_z$ et $S_x$ diffèrent ; sélectionner une valeur certaine de l’une change les probabilités de l’autre.
+$$
+\sigma_x\sigma_y=i\sigma_z,
+\qquad
+\sigma_y\sigma_z=i\sigma_x,
+\qquad
+\sigma_z\sigma_x=i\sigma_y.
+$$
 
-# 5. Orienter l’analyseur dans une direction quelconque
+Inverser l’ordre change le signe. Avec les coefficients complexes, $I$ et les trois matrices de Pauli engendrent ainsi toute l’algèbre $M_2(\mathbb C)$.
 
-## 5.1 La composante selon $\mathbf n$
+Les matrices hermitiennes qui représentent les observables forment un espace vectoriel réel, mais leur produit ordinaire n’est pas toujours hermitien : les **observables elles-mêmes ne sont donc pas fermées par multiplication**. C’est l’ensemble plus vaste des matrices complexes qui forme l’algèbre.
 
-Une direction unitaire est repérée par
+Les commutateurs des composantes du spin valent
+
+$$
+\boxed{
+[S_x,S_y]=i\hbar S_z,
+\qquad
+[S_y,S_z]=i\hbar S_x,
+\qquad
+[S_z,S_x]=i\hbar S_y.
+}
+$$
+:::
+
+## 4.5 Ce que l’ordre des analyseurs signifie
+
+Les expériences $z\to x$ et $x\to z$ ne consistent pas à multiplier deux nombres mesurés. À chaque étape, une branche est obtenue et, si elle est sélectionnée, elle devient la préparation de l’étape suivante. Les probabilités se calculent donc avec les états successifs ou avec leurs projecteurs.
+
+Le calcul avec les matrices de Pauli donne par exemple
+
+$$
+[S_z,S_x]=i\hbar S_y\neq0.
+$$
+
+Cette non-commutation résume algébriquement le fait observé : il n’existe pas de base d’états qui rende simultanément certaines les deux composantes. Préparer $+x$ après $+z$ remplace la certitude selon $z$ par une certitude selon $x$.
+
+# 5. La loi angulaire du spin 1/2
+
+## 5.1 Tourner progressivement l’analyseur
+
+Préparons $|+z\rangle$ et orientons le dernier analyseur selon un axe $\mathbf n$ faisant un angle $\theta$ avec $z$. Pour $2000$ atomes entrant dans cet analyseur, des comptages typiques seraient :
+
+| angle $\theta$ | sortie $+\mathbf n$ | sortie $-\mathbf n$ | fréquences attendues |
+|---:|---:|---:|---:|
+| $0^\circ$ | $2000$ | $0$ | $1$ ; $0$ |
+| $60^\circ$ | $1491$ | $509$ | $3/4$ ; $1/4$ |
+| $90^\circ$ | $1007$ | $993$ | $1/2$ ; $1/2$ |
+| $120^\circ$ | $489$ | $1511$ | $1/4$ ; $3/4$ |
+| $180^\circ$ | $0$ | $2000$ | $0$ ; $1$ |
+
+Pour toutes les orientations intermédiaires, les fréquences suivent
+
+$$
+\boxed{
+P(+\mathbf n\mid +z)=\cos^2\frac{\theta}{2},
+\qquad
+P(-\mathbf n\mid +z)=\sin^2\frac{\theta}{2}.
+}
+$$
+
+Le demi-angle est caractéristique du spin $1/2$. Une rotation de $90^\circ$ donne bien $\cos^2(45^\circ)=1/2$ ; une rotation de $180^\circ$ échange les deux résultats certains.
+
+## 5.2 Les états certains selon $\mathbf n$
+
+Repérons l’axe de l’analyseur par les angles sphériques $\theta$ et $\varphi$ :
 
 $$
 \mathbf n
 =
-(\sin\theta\cos\varphi,
-\sin\theta\sin\varphi,
-\cos\theta).
+(\sin\theta\cos\varphi,\,
+ \sin\theta\sin\varphi,\,
+ \cos\theta).
 $$
 
-La composante du spin mesurée par un analyseur orienté selon $\mathbf n$ est
-
-$$
-\boxed{
-S_{\mathbf n}
-=
-\mathbf n\cdot\mathbf S
-=
-\frac{\hbar}{2}\mathbf n\cdot\boldsymbol\sigma.
-}
-$$
-
-Dans la base $z$,
-
-$$
-\mathbf n\cdot\boldsymbol\sigma
-=
-\begin{pmatrix}
-\cos\theta&e^{-i\varphi}\sin\theta\\
-e^{i\varphi}\sin\theta&-\cos\theta
-\end{pmatrix}.
-$$
-
-Comme
-
-$$
-(\mathbf n\cdot\boldsymbol\sigma)^2=I,
-$$
-
-ses valeurs propres sont $+1$ et $-1$. Quelle que soit l’orientation,
-
-$$
-\operatorname{Sp}(S_{\mathbf n})
-=
-\left\{-\frac{\hbar}{2},+\frac{\hbar}{2}\right\}.
-$$
-
-Tourner l’appareil change les états qui rendent les résultats certains, mais pas les deux valeurs possibles.
-
-## 5.2 Les états certains
-
-La diagonalisation donne
+Les états qui donnent les deux résultats certains selon cet axe sont
 
 $$
 \boxed{
@@ -565,112 +669,209 @@ $$
 }
 $$
 
-et
-
 $$
+\boxed{
 |-\mathbf n\rangle
 =
 -e^{-i\varphi}\sin\frac{\theta}{2}|+z\rangle
 +\cos\frac{\theta}{2}|-z\rangle.
-$$
-
-L’angle spatial $\theta$ devient un demi-angle dans les amplitudes. Pour un faisceau préparé dans $|+z\rangle$,
-
-$$
-\boxed{
-P(+\mathbf n\mid+z)
-=
-\cos^2\frac{\theta}{2},
-\qquad
-P(-\mathbf n\mid+z)
-=
-\sin^2\frac{\theta}{2}.
 }
 $$
 
-À $\theta=60^\circ$, le modèle prévoit $3/4$ et $1/4$. Sur $2000$ atomes, on pourrait observer :
-
-| résultat | impacts | fréquence | probabilité |
-|---|---:|---:|---:|
-| $+\mathbf n$ | $1491$ | $0{,}7455$ | $0{,}75$ |
-| $-\mathbf n$ | $509$ | $0{,}2545$ | $0{,}25$ |
-
-Le prochain impact reste imprévisible ; la répartition d’une longue série est précisément déterminée.
-
-# 6. La sphère de Bloch
-
-## 6.1 Les coordonnées sphériques de l’état
-
-Un état normalisé de dimension deux s’écrit, à une phase globale près,
+Ils sont normalisés et orthogonaux. Pour un atome préparé dans $|+z\rangle$,
 
 $$
-\boxed{
-|\psi\rangle
+\langle +\mathbf n|+z\rangle=\cos\frac{\theta}{2},
+$$
+
+et la règle de Born redonne immédiatement la loi angulaire.
+
+::: {.callout-tip collapse="true" title="Une rotation de $360^\circ$ change le signe du ket"}
+Faisons subir à l’état une rotation continue autour d’un axe transversal. Sa direction $\mathbf n$ parcourt un grand cercle. Dans la formule précédente, lorsque l’angle de rotation passe de $0$ à $2\pi$, le ket obtenu par continuité devient
+
+$$
+|+\mathbf n(2\pi)\rangle=-|+\mathbf n(0)\rangle.
+$$
+
+Le signe global ne change aucune probabilité : les deux kets appartiennent au même rayon et représentent le même état physique. En revanche, si cette composante est recombinée avec une autre qui n’a pas suivi la même rotation, leur signe **relatif** peut être révélé par une interférence. Le demi-angle porte donc une information réelle sur la manière dont les états de spin se transforment.
+:::
+
+# 6. La sphère des états
+
+## 6.1 Un état pur comme un point
+
+À une phase globale près, tout état pur normalisé d’un spin $1/2$ peut s’écrire
+
+$$
+|\psi_{\mathbf r}\rangle
 =
-\cos\frac{\theta}{2}|+z\rangle
-+e^{i\varphi}\sin\frac{\theta}{2}|-z\rangle.
-}
+\cos\frac{\theta_{\mathbf r}}{2}|+z\rangle
++e^{i\varphi_{\mathbf r}}
+\sin\frac{\theta_{\mathbf r}}{2}|-z\rangle.
 $$
 
-Les deux paramètres physiques $\theta$ et $\varphi$ sont exactement les coordonnées sphériques d’un point :
+Associons-lui le vecteur unitaire
 
 $$
 \boxed{
 \mathbf r
 =
-(\sin\theta\cos\varphi,
-\sin\theta\sin\varphi,
-\cos\theta).
+(\sin\theta_{\mathbf r}\cos\varphi_{\mathbf r},\,
+ \sin\theta_{\mathbf r}\sin\varphi_{\mathbf r},\,
+ \cos\theta_{\mathbf r}).
 }
 $$
 
-![](assets/bloch-sphere.svg){fig-alt="Une sphère munie des axes x, y et z porte un vecteur r repéré par les angles theta et phi." fig-cap="Chaque point de la sphère représente un état pur du spin, à une phase globale près." width=72%}
+Ce vecteur pointe vers un point de la **sphère de Bloch**.
 
-Les pôles sont $|+z\rangle$ et $|-z\rangle$ ; les directions $\pm x$ et $\pm y$ sont sur l’équateur.
+![](assets/bloch-sphere.svg){fig-alt="Sphère de Bloch avec les axes x, y et z, les états plus et moins z aux pôles, les états plus x et plus y sur l’équateur, et un état quelconque repéré par les angles theta et phi." fig-cap="La sphère de Bloch représente les états purs d’un système à deux niveaux. Le point $\mathbf r$ indique aussi la direction d’analyse pour laquelle cet état donne le résultat positif avec certitude." width="72%"}
 
-## 6.2 Lire les statistiques
+Ainsi, $|\psi_{\mathbf r}\rangle$ est précisément l’état $|+\mathbf r\rangle$ : un analyseur aligné avec $\mathbf r$ donne le résultat $+\hbar/2$ avec certitude.
 
-Pour l’état repéré par $\mathbf r$ et un analyseur orienté selon $\mathbf n$,
+La sphère de Bloch ne représente pas l’orientation d’une petite toupie cachée dans l’atome. Elle représente géométriquement l’ensemble des préparations pures possibles et permet de lire leurs probabilités relatives.
+
+## 6.2 Comparer l’état et l’analyseur
+
+Soit $\mathbf n$ la direction de l’analyseur et $\chi$ l’angle géométrique entre $\mathbf r$ et $\mathbf n$. Les probabilités sont
 
 $$
 \boxed{
 P(+\mathbf n\mid\mathbf r)
 =
-\frac{1+\mathbf r\cdot\mathbf n}{2},
-\qquad
-P(-\mathbf n\mid\mathbf r)
+\frac{1+\mathbf r\cdot\mathbf n}{2}
 =
-\frac{1-\mathbf r\cdot\mathbf n}{2}.
+\cos^2\frac{\chi}{2},
 }
 $$
 
-La moyenne vaut
-
 $$
-\langle S_{\mathbf n}\rangle
+\boxed{
+P(-\mathbf n\mid\mathbf r)
 =
-\frac{\hbar}{2}\mathbf r\cdot\mathbf n.
+\frac{1-\mathbf r\cdot\mathbf n}{2}
+=
+\sin^2\frac{\chi}{2}.
+}
 $$
 
-La sphère réunit ainsi toutes les statistiques directionnelles dans une géométrie simple.
+La géométrie contient donc toute la loi de probabilité : directions identiques, résultat positif certain ; directions opposées, résultat négatif certain ; directions perpendiculaires, partage $1/2$–$1/2$.
 
-::: {.callout-important title="Une mesure dans une base ne détermine pas l’état"}
-Mesurer seulement selon $z$ fournit $P(+z)$ et $P(-z)$. Comme leur somme vaut un, cela ne donne qu’un nombre indépendant : $r_z=\cos\theta$.
+Les projecteurs et l’observable associés à l’axe $\mathbf n$ ont les formes compactes
 
-L’azimut $\varphi$ reste inconnu. Tous les points d’un même cercle horizontal donnent les mêmes statistiques selon $z$, mais pas selon $x$ ou $y$. Pour reconstruire l’état, il faut donc plusieurs orientations de mesure.
+$$
+P_{\pm\mathbf n}
+=
+\frac12\left(I\pm\mathbf n\cdot\boldsymbol{\sigma}\right),
+$$
+
+$$
+\boxed{
+S_{\mathbf n}
+=
+\frac{\hbar}{2}\,\mathbf n\cdot\boldsymbol{\sigma}
+=
+\frac{\hbar}{2}
+(n_x\sigma_x+n_y\sigma_y+n_z\sigma_z).
+}
+$$
+
+On vérifie aussitôt que
+
+$$
+S_{\mathbf n}
+=
++\frac{\hbar}{2}P_{+\mathbf n}
+-\frac{\hbar}{2}P_{-\mathbf n}.
+$$
+
+::: {.callout-note title="Une mesure dans une direction ne détermine pas l’état"}
+L’espace des états est de dimension complexe $2$, mais mesurer selon un seul axe ne fournit que les deux probabilités $p_+$ et $p_-$, dont la somme vaut $1$. Il ne reste donc qu’un nombre indépendant :
+
+$$
+p_+-p_-=\mathbf r\cdot\mathbf n.
+$$
+
+Cette mesure détermine seulement la projection de $\mathbf r$ sur $\mathbf n$. Tous les points situés sur un même cercle autour de cet axe donnent les mêmes statistiques. Pour retrouver l’état pur complet, il faut aussi sonder d’autres directions, par exemple $x$, $y$ et $z$.
 :::
 
-Le vecteur de Bloch n’est pas un petit axe matériel caché. Il rassemble les prédictions : quelle que soit la direction choisie, chaque mesure individuelle donne encore seulement $\pm\hbar/2$.
+# 7. Ce que résume une longue série
 
-# 7. Dispersion des résultats
+## 7.1 Des comptages à la valeur moyenne
 
-Puisque les deux résultats de $S_{\mathbf n}$ sont $\pm\hbar/2$,
+Mesurons $S_{\mathbf n}$ sur $N$ atomes préparés de la même manière. Notons $N_+$ et $N_-$ les nombres de résultats $+\hbar/2$ et $-\hbar/2$, avec
 
 $$
+N_++N_-=N.
+$$
+
+La moyenne empirique des valeurs enregistrées est
+
+$$
+\boxed{
+\overline{S}_{\mathbf n,N}
+=
+\frac1N
+\left(
+N_+\frac{\hbar}{2}
+-N_-\frac{\hbar}{2}
+\right)
+=
+\frac{\hbar}{2}\frac{N_+-N_-}{N}.
+}
+$$
+
+Lorsque les fréquences se stabilisent vers $p_+$ et $p_-$,
+
+$$
+\overline{S}_{\mathbf n,N}
+\longrightarrow
+\frac{\hbar}{2}(p_+-p_-).
+$$
+
+Or la forme spectrale de $S_{\mathbf n}$ donne
+
+$$
+\begin{aligned}
+\langle\psi|S_{\mathbf n}|\psi\rangle
+&=
++\frac{\hbar}{2}
+\langle\psi|P_{+\mathbf n}|\psi\rangle
+-\frac{\hbar}{2}
+\langle\psi|P_{-\mathbf n}|\psi\rangle\\
+&=
+\frac{\hbar}{2}(p_+-p_-).
+\end{aligned}
+$$
+
+On appelle cette limite la **valeur moyenne** ou **valeur d’attente** :
+
+$$
+\boxed{
+\langle S_{\mathbf n}\rangle_\psi
+=
+\langle\psi|S_{\mathbf n}|\psi\rangle
+=
+\frac{\hbar}{2}\,\mathbf r\cdot\mathbf n.
+}
+$$
+
+Cette écriture ne remplace pas les deux résultats possibles. Elle condense le déséquilibre d’une longue série de mesures identiques.
+
+::: {.callout-warning title="Une moyenne nulle n’est pas un spin nul"}
+Si $p_+=p_-=1/2$, alors $\langle S_{\mathbf n}\rangle=0$. Pourtant aucun atome ne donne le résultat $0$ : chaque impact correspond encore à $+\hbar/2$ ou $-\hbar/2$. La moyenne nulle signifie que les deux résultats s’équilibrent dans l’ensemble des répétitions.
+:::
+
+## 7.2 Mesurer la dispersion des résultats
+
+La moyenne ne décrit pas à elle seule la distribution. Comme les deux valeurs possibles ont le même carré,
+
+$$
+S_{\mathbf n}^2=\frac{\hbar^2}{4}I,
+\qquad
 \langle S_{\mathbf n}^2\rangle=\frac{\hbar^2}{4}.
 $$
 
-La variance de la série est donc
+La variance vaut donc
 
 $$
 \boxed{
@@ -684,203 +885,185 @@ $$
 }
 $$
 
-Dans l’état $|+z\rangle$,
-
-$$
-\Delta S_z=0,
-\qquad
-\Delta S_x=\Delta S_y=\frac{\hbar}{2}.
-$$
-
-La première distribution est concentrée sur une seule valeur. Les deux autres sont partagées également entre les deux valeurs. Cette dispersion n’est pas une imprécision de l’aimant : elle est la distribution prédite pour cet état.
+Elle est nulle lorsque l’état est certain selon $\mathbf n$ et maximale lorsque l’état et l’analyseur sont perpendiculaires. Cette dispersion ne désigne pas une imprécision de lecture de l’appareil : elle décrit la variété des résultats obtenus sur des systèmes préparés de manière identique.
 
 # 8. Exercices
 
-## Exercice 1 — Lire une calibration
+## Exercice 1 — de la trajectoire au spin
 
-Un analyseur orienté selon $z$ possède deux zones d’impact associées aux valeurs $\pm\hbar/2$.
+Un atome traverse un appareil de Stern–Gerlach orienté selon $z$.
 
-1. Écrire les deux projecteurs.
-2. Construire $S_z$ à partir de la table de calibration.
-3. Donner sa matrice dans la base $(|+z\rangle,|-z\rangle)$.
+1. Pourquoi un champ uniforme ne suffit-il pas à séparer le faisceau ?
+2. Quelle grandeur la position sur la plaque renseigne-t-elle directement ?
+3. Quelle relation permet ensuite d’en déduire une valeur de $S_z$ ?
+4. Pourquoi deux traces contredisent-elles le modèle d’un moment classique orienté au hasard ?
 
 ::: {.callout-note collapse="true" title="Correction"}
-On a
+La force séparatrice dépend du gradient $\partial B_z/\partial z$ ; dans un champ uniforme, cette contribution est nulle. La trajectoire renseigne directement sur $\mu_z$. La relation $\boldsymbol\mu=\gamma\mathbf S$ permet alors de remonter à $S_z$. Un moment classique d’orientation quelconque donnerait toutes les valeurs intermédiaires de $\mu_z$ et donc une bande continue, non deux branches.
+:::
+
+## Exercice 2 — compter dans une séquence $z\to x\to z$
+
+On prépare $4000$ atomes dans $|+z\rangle$. Un analyseur selon $x$ partage le faisceau, puis on ne conserve que la sortie $+x$. Les atomes transmis entrent dans un dernier analyseur selon $z$.
+
+1. Combien d’atomes attend-on environ après le filtre $+x$ ?
+2. Combien attend-on dans chacune des deux sorties finales ?
+3. Quel dénominateur faut-il utiliser pour calculer les fréquences conditionnelles de la dernière mesure ?
+
+::: {.callout-note collapse="true" title="Correction"}
+La première analyse selon $x$ transmet environ la moitié du faisceau, soit $2000$ atomes. L’état transmis est $|+x\rangle$ ; l’analyse selon $z$ donne donc environ $1000$ atomes dans chaque sortie. Pour les fréquences de cette dernière mesure, le dénominateur est le nombre d’atomes qui entrent dans le dernier analyseur, environ $2000$, et non les $4000$ atomes émis en amont.
+:::
+
+## Exercice 3 — construire une observable
+
+Une grandeur $Q$ possède deux états certains orthonormés $|u\rangle$ et $|v\rangle$, associés aux valeurs $q_u$ et $q_v$.
+
+1. Écrire l’action de $Q$ sur $|u\rangle$ et $|v\rangle$.
+2. En déduire son action sur $|\psi\rangle=\alpha|u\rangle+\beta|v\rangle$.
+3. Donner sa matrice dans la base $(|u\rangle,|v\rangle)$.
+4. Retrouver sa forme en projecteurs.
+
+::: {.callout-note collapse="true" title="Correction"}
+Par définition des états certains,
 
 $$
-P_{+z}=|+z\rangle\langle+z|,
+Q|u\rangle=q_u|u\rangle,
 \qquad
-P_{-z}=|-z\rangle\langle-z|,
+Q|v\rangle=q_v|v\rangle.
+$$
+
+La linéarité donne
+
+$$
+Q|\psi\rangle
+=
+q_u\alpha|u\rangle+q_v\beta|v\rangle.
+$$
+
+Dans la base indiquée,
+
+$$
+[Q]=
+\begin{pmatrix}
+q_u&0\\
+0&q_v
+\end{pmatrix}.
+$$
+
+Enfin,
+
+$$
+Q=q_u|u\rangle\langle u|+q_v|v\rangle\langle v|.
+$$
+:::
+
+## Exercice 4 — retrouver la phase de $|+y\rangle$
+
+On pose
+
+$$
+|\chi\rangle
+=
+\frac{|+z\rangle+e^{i\delta}|-z\rangle}{\sqrt2}.
+$$
+
+1. Vérifier que les mesures selon $z$ donnent deux résultats équiprobables.
+2. Calculer $P(+x\mid\chi)$.
+3. Quelles valeurs de $\delta$ rendent aussi les résultats selon $x$ équiprobables ?
+4. Identifier les deux directions correspondantes.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les deux composantes dans la base $z$ ont le module $1/\sqrt2$, donc $P(\pm z)=1/2$. Comme $|+x\rangle=(|+z\rangle+|-z\rangle)/\sqrt2$,
+
+$$
+P(+x\mid\chi)
+=
+\left|\frac{1+e^{i\delta}}{2}\right|^2
+=
+\frac{1+\cos\delta}{2}.
+$$
+
+Cette probabilité vaut $1/2$ lorsque $\cos\delta=0$, donc pour $\delta=\pi/2$ ou $3\pi/2$ modulo $2\pi$. Les états obtenus sont $|+y\rangle$ et $|-y\rangle$, à une phase globale près.
+:::
+
+## Exercice 5 — lire la sphère de Bloch
+
+Un état pur possède le vecteur de Bloch
+
+$$
+\mathbf r=left(\frac{\sqrt3}{2},0,\frac12\right).
+$$
+
+1. Vérifier que $\mathbf r$ est unitaire.
+2. Calculer les probabilités d’une mesure selon $z$.
+3. Calculer les probabilités d’une mesure selon $x$.
+4. Quel axe rendrait le résultat positif certain ?
+
+::: {.callout-note collapse="true" title="Correction"}
+On a $\|\mathbf r\|^2=3/4+1/4=1$. La formule géométrique donne
+
+$$
+P(+z)=\frac{1+r_z}{2}=\frac34,
+\qquad
+P(-z)=\frac14,
 $$
 
 et
 
 $$
-S_z
+P(+x)=\frac{1+r_x}{2}
 =
-\frac{\hbar}{2}P_{+z}
--\frac{\hbar}{2}P_{-z}
-=
-\frac{\hbar}{2}
-\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\frac12+\frac{\sqrt3}{4},
+\qquad
+P(-x)=\frac12-\frac{\sqrt3}{4}.
 $$
+
+Un analyseur orienté selon $\mathbf r$ donne le résultat positif avec certitude.
 :::
 
-## Exercice 2 — Comptages et moyenne
+## Exercice 6 — moyenne nulle, résultats non nuls
 
-Dans l’état
+Des atomes sont préparés dans $|+x\rangle$ et leur spin est mesuré selon $z$.
 
-$$
-|\psi\rangle
-=
-\frac{\sqrt3}{2}|+z\rangle
-+\frac{i}{2}|-z\rangle,
-$$
-
-calculer les deux probabilités, les comptages attendus approximativement sur $2000$ atomes et $\langle S_z\rangle$.
+1. Donner les deux probabilités.
+2. Calculer $\langle S_z\rangle$.
+3. Calculer $(\Delta S_z)^2$.
+4. Interpréter ces deux nombres sans attribuer le spin $0$ à un atome.
 
 ::: {.callout-note collapse="true" title="Correction"}
-
-$$
-P(+z)=\frac34,
-\qquad
-P(-z)=\frac14.
-$$
-
-On attend environ $1500$ et $500$ impacts, avec des fluctuations. La moyenne est
+Les directions $x$ et $z$ sont perpendiculaires, donc $p_+=p_-=1/2$. Par conséquent,
 
 $$
 \langle S_z\rangle
 =
-\frac{\hbar}{2}
-\left(\frac34-\frac14\right)
-=
-\frac{\hbar}{4}.
+\frac12\frac{\hbar}{2}
++\frac12\left(-\frac{\hbar}{2}\right)
+=0.
 $$
+
+Comme $S_z^2=(\hbar^2/4)I$,
+
+$$
+(\Delta S_z)^2=\frac{\hbar^2}{4}.
+$$
+
+La moyenne nulle décrit l’équilibre des deux populations, tandis que la variance maximale décrit leur séparation entre deux valeurs opposées. Chaque atome fournit néanmoins $+\hbar/2$ ou $-\hbar/2$, jamais $0$.
 :::
 
-## Exercice 3 — Construire $S_x$
+# 9. À retenir
 
-À partir de
+1. Un appareil de Stern–Gerlach transforme la composante du moment magnétique selon son axe en deux trajectoires. Pour un spin $1/2$, les valeurs mesurées sont $\pm\hbar/2$.
+2. Sélectionner une sortie prépare un état. Répéter la même analyse conserve la certitude ; analyser selon un axe perpendiculaire produit deux résultats équiprobables.
+3. Une observable est un opérateur hermitien : ses valeurs propres sont les résultats possibles et ses états propres rendent ces résultats certains. La règle de Born fournit séparément leurs probabilités.
+4. Les matrices de Pauli donnent le langage algébrique naturel des observables sur $\mathbb C^2$. Leurs commutateurs traduisent l’incompatibilité des différentes composantes du spin.
+5. La loi angulaire dépend du demi-angle : $P(+\mathbf n\mid+z)=\cos^2(\theta/2)$.
+6. La sphère de Bloch représente tous les états purs du spin $1/2$ et donne directement $P(+\mathbf n\mid\mathbf r)=(1+\mathbf r\cdot\mathbf n)/2$.
+7. La valeur d’attente résume la moyenne d’une longue série ; elle n’est généralement ni le résultat d’un atome particulier ni l’état obtenu après la mesure.
 
-$$
-|\pm x\rangle
-=
-\frac{|+z\rangle\pm|-z\rangle}{\sqrt2},
-$$
-
-retrouver la matrice de $S_x$ dans la base $z$.
-
-::: {.callout-note collapse="true" title="Correction"}
-Les deux projecteurs valent
-
-$$
-P_{+x}
-=
-\frac12
-\begin{pmatrix}1&1\\1&1\end{pmatrix},
-\qquad
-P_{-x}
-=
-\frac12
-\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
-$$
-
-Donc
-
-$$
-S_x
-=
-\frac{\hbar}{2}(P_{+x}-P_{-x})
-=
-\frac{\hbar}{2}
-\begin{pmatrix}0&1\\1&0\end{pmatrix}.
-$$
-:::
-
-## Exercice 4 — Un axe incliné
-
-Un faisceau est préparé dans $|+z\rangle$. L’analyseur fait un angle de $120^\circ$ avec $z$.
-
-1. Calculer les probabilités des deux résultats.
-2. Donner les comptages typiques sur $3000$ atomes.
-
-::: {.callout-note collapse="true" title="Correction"}
-
-$$
-P(+\mathbf n)=\cos^2 60^\circ=\frac14,
-\qquad
-P(-\mathbf n)=\frac34.
-$$
-
-On attend environ $750$ et $2250$ impacts.
-:::
-
-## Exercice 5 — Ce que laisse inconnu la mesure $z$
-
-Deux états ont le même angle polaire $\theta$ mais des azimuts $\varphi_1\neq\varphi_2$.
-
-1. Montrer qu’ils donnent les mêmes probabilités selon $z$.
-2. Expliquer pourquoi une mesure selon $x$ peut les distinguer.
-
-::: {.callout-note collapse="true" title="Correction"}
-Dans les deux cas,
-
-$$
-P(+z)=\cos^2\frac{\theta}{2},
-\qquad
-P(-z)=\sin^2\frac{\theta}{2},
-$$
-
-indépendamment de $\varphi$. En revanche,
-
-$$
-P(+x)
-=
-\frac{1+\sin\theta\cos\varphi}{2},
-$$
-
-qui dépend de l’azimut.
-:::
-
-# 9. Ce qu’il faut retenir
-
-Stern–Gerlach transforme une composante du moment magnétique en deux trajectoires. Après calibration, les deux résultats de la composante $S_{\mathbf n}$ sont
-
-$$
-\pm\frac{\hbar}{2}.
-$$
-
-Une observable rassemble les valeurs mesurables et les états qui les rendent certaines. Pour l’axe $z$,
-
-$$
-S_z
-=
-+\frac{\hbar}{2}P_{+z}
--\frac{\hbar}{2}P_{-z}.
-$$
-
-Le produit scalaire fournit les probabilités ; l’opérateur représente l’appareil calibré. Dans une base choisie, l’opérateur devient une matrice. Plusieurs orientations peuvent alors être comparées dans les mêmes coordonnées :
-
-$$
-S_i=\frac{\hbar}{2}\sigma_i.
-$$
-
-Pour un état de vecteur de Bloch $\mathbf r$,
-
-$$
-P(+\mathbf n)=\frac{1+\mathbf r\cdot\mathbf n}{2},
-\qquad
-\langle S_{\mathbf n}\rangle
-=
-\frac{\hbar}{2}\mathbf r\cdot\mathbf n.
-$$
-
-Les analyseurs décrivent ce qui peut arriver lors d’une mesure. Une autre question reste ouverte : comment l’état change-t-il lorsqu’on laisse simplement le système évoluer ? La molécule d’ammoniac donnera une réponse expérimentale dans le [carnet suivant](03-ammoniac-deux-etats.qmd).
+Le carnet suivant conservera le même espace à deux dimensions, mais changera de question physique. Dans la molécule d’ammoniac, les deux états seront reliés par l’effet tunnel et évolueront au cours du temps. L’observable énergie deviendra alors le Hamiltonien, qui associe des valeurs d’énergie à des états certains et gouverne leur évolution.
 
 # Références
 
-- W. Gerlach et O. Stern, « Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld », *Zeitschrift für Physik* **9** (1922).
-- R. P. Feynman, R. B. Leighton et M. Sands, *The Feynman Lectures on Physics*, volume III.
-- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.
-- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*.
+- W. Gerlach et O. Stern, « Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld », *Zeitschrift für Physik* **9**, 349–352 (1922), [DOI 10.1007/BF01326983](https://doi.org/10.1007/BF01326983).
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*, 3e éd., Cambridge University Press, chap. 1.
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I, chap. IV.

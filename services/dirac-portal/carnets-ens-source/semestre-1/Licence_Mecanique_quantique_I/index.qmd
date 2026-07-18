@@ -30,10 +30,10 @@ La grammaire quantique se construit ici dans $\mathbb C^2$. La polarisation fait
    *Préparer, mesurer et prévoir*
 
 2. [**Le spin $1/2$**](02-spin-un-demi.qmd)\
-   *De Stern–Gerlach aux observables*
+   *Mesurer le spin dans plusieurs directions*
 
 3. [**L’ammoniac, système à deux états**](03-ammoniac-deux-etats.qmd)\
-   *Énergie, effet tunnel et oscillations*
+   *Du spectre aux oscillations*
 
 4. [**Mesures et évolution en dimension finie**](04-synthese-dimension-finie.qmd)\
    *Observables, probabilités et dynamique unitaire*

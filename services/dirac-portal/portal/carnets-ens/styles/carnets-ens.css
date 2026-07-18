@@ -137,14 +137,22 @@ body {
 }
 
 .carnet-sequence {
+  position: sticky;
+  top: 3.65rem;
+  z-index: 1020;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 0.4rem;
   align-items: center;
   margin: 0.15rem 0 1.1rem;
-  padding: 0.28rem 0;
+  padding: 0.28rem 0.42rem;
   border-top: 1px solid rgba(22, 32, 29, 0.1);
   border-bottom: 1px solid rgba(22, 32, 29, 0.1);
+  border-radius: 0.52rem;
+  background: rgba(250, 247, 238, 0.94);
+  box-shadow: 0 5px 16px rgba(18, 59, 45, 0.09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   font-size: 0.84rem;
 }
 
@@ -203,6 +211,70 @@ body {
 
 .carnet-label-short {
   display: none;
+}
+
+.quantum-chain {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto
+    minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.3rem;
+  align-items: stretch;
+  margin: 1.35rem 0 1.65rem;
+}
+
+.quantum-chain-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 7rem;
+  padding: 0.78rem 0.55rem 0.62rem;
+  border: 1px solid rgba(31, 111, 74, 0.22);
+  border-radius: 0.72rem;
+  background: rgba(255, 252, 245, 0.86);
+  box-shadow: 0 8px 22px rgba(18, 59, 45, 0.055);
+  text-align: center;
+}
+
+.quantum-chain-step p {
+  margin: 0.13rem 0;
+  line-height: 1.25;
+}
+
+.quantum-chain > p {
+  display: grid;
+  margin: 0;
+  place-items: center;
+}
+
+.quantum-chain-step strong {
+  color: var(--ens-accent-dark);
+}
+
+.quantum-chain-number {
+  position: absolute;
+  top: -0.62rem;
+  left: 50%;
+  display: inline-grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--ens-accent-dark);
+  color: #fffdf7;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  place-items: center;
+  transform: translateX(-50%);
+}
+
+.quantum-chain-arrow {
+  align-self: center;
+  color: var(--ens-gold);
+  font-size: 1.3rem;
+  font-weight: 800;
 }
 
 .carnet-sequence-footer {
@@ -433,6 +505,11 @@ a {
 
 h1, h2, h3 {
   letter-spacing: -0.02em;
+  scroll-margin-top: 7.8rem;
+}
+
+#quarto-document-content section[id] {
+  scroll-margin-top: 7.8rem;
 }
 
 @media (min-width: 992px) {
@@ -455,6 +532,26 @@ h1, h2, h3 {
   .carnets-menu-root > .carnets-nav-details > .carnets-nav-panel .carnets-nav-panel {
     margin-top: 0.15rem;
     margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .quantum-chain {
+    grid-template-columns: 1fr;
+    gap: 0.28rem;
+    max-width: 22rem;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .quantum-chain-step {
+    min-height: 0;
+    padding: 0.72rem 0.65rem 0.55rem;
+  }
+
+  .quantum-chain-arrow {
+    line-height: 0.8;
+    transform: rotate(90deg);
   }
 }
 
@@ -497,8 +594,10 @@ h1, h2, h3 {
   .carnet-sequence {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 0.18rem;
+    top: 3.45rem;
     margin-bottom: 0.9rem;
     padding: 0.2rem 0;
+    border-radius: 0.42rem;
     font-size: 0.78rem;
   }
 
@@ -575,6 +674,10 @@ h1, h2, h3 {
   .carnet-sequence-footer,
   .parcours-selector {
     display: none;
+  }
+
+  .quantum-chain {
+    break-inside: avoid;
   }
 
   section.parcours-section[hidden] {

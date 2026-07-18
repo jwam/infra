@@ -1,14 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
-  <rect width="100%" height="100%" fill="white"/>
-  <defs><style>.txt{font-family:Arial,Helvetica,sans-serif;fill:#222}.label{font-size:23px;font-weight:600}.small{font-size:18px}.axis{stroke:#333;stroke-width:2}.curve{fill:none;stroke:#4c78a8;stroke-width:5}.level{stroke:#d62728;stroke-width:4}.dash{stroke:#777;stroke-width:3;stroke-dasharray:10 8}.wf{fill:none;stroke:#2ca02c;stroke-width:3}</style></defs>
-  <line x1="70" y1="410" x2="930" y2="410" class="axis"/><line x1="90" y1="435" x2="90" y2="55" class="axis"/>
-  <text x="940" y="417" class="txt small">q</text><text x="48" y="65" class="txt small">E</text>
-  <path d="M110 110 C230 390 330 390 450 150 C500 65 500 65 550 150 C670 390 770 390 890 110" class="curve"/>
-  <line x1="185" y1="300" x2="815" y2="300" class="dash"/>
-  <text x="825" y="307" class="txt small">E₀ (sans couplage)</text>
-  <line x1="235" y1="323" x2="765" y2="323" class="level"/><text x="780" y="331" class="txt small">E₊ = E₀ + J</text>
-  <line x1="235" y1="277" x2="765" y2="277" class="level"/><text x="780" y="270" class="txt small">E₋ = E₀ − J</text>
-  <path d="M145 315 C205 245 275 245 335 315" class="wf"/><path d="M665 315 C725 245 795 245 855 315" class="wf"/>
-  <text x="245" y="370" text-anchor="middle" class="txt label">|L></text><text x="755" y="370" text-anchor="middle" class="txt label">|R></text>
-  <text x="500" y="35" text-anchor="middle" class="txt label">Le couplage lève la dégénérescence</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="640" viewBox="0 0 1260 640" role="img" aria-labelledby="title desc">
+  <title id="title">Du double puits au doublet d’énergie</title>
+  <desc id="desc">À gauche, les configurations L et R occupent les deux minima d’un potentiel symétrique. À droite, le couplage tunnel produit un état symétrique de basse énergie et un état antisymétrique de haute énergie, séparés de hbar omega zéro.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#315f7d"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .head{font-size:31px;font-weight:750}
+    .label{font-size:25px;font-weight:680}
+    .small{font-size:21px;fill:#596b76}
+    .panel{fill:#fff;stroke:#b7c1c8;stroke-width:2.5}
+    .axis{stroke:#596b76;stroke-width:2.5}
+    .potential{fill:none;stroke:#315f7d;stroke-width:6;stroke-linecap:round}
+    .level{stroke:#b87920;stroke-width:6;stroke-linecap:round}
+    .mid{stroke:#8fa0aa;stroke-width:3;stroke-dasharray:10 8}
+    .guide{stroke:#c4cdd2;stroke-width:2;stroke-dasharray:7 7}
+  </style>
+
+  <rect width="1260" height="640" fill="#fbfaf7"/>
+  <text x="630" y="47" text-anchor="middle" class="head">Le tunnel transforme deux configurations équivalentes en deux énergies</text>
+
+  <rect x="34" y="76" width="580" height="520" rx="22" class="panel"/>
+  <rect x="646" y="76" width="580" height="520" rx="22" class="panel"/>
+
+  <!-- Double well -->
+  <text x="324" y="120" text-anchor="middle" class="label">Deux minima séparés par une barrière</text>
+  <line x1="95" y1="518" x2="558" y2="518" class="axis" marker-end="url(#arrow)"/>
+  <line x1="112" y1="548" x2="112" y2="166" class="axis" marker-end="url(#arrow)"/>
+  <text x="568" y="526" class="small">coordonnée d’inversion q</text>
+  <text x="83" y="158" class="small">énergie</text>
+  <path d="M128 183 C194 393 230 465 291 389 C315 359 327 218 354 198 C381 218 393 359 417 389 C478 465 514 393 558 183" class="potential"/>
+  <line x1="165" y1="425" x2="505" y2="425" class="mid"/>
+  <text x="514" y="432" class="small">E₀</text>
+  <circle cx="244" cy="423" r="12" fill="#315f7d"/>
+  <circle cx="456" cy="423" r="12" fill="#315f7d"/>
+  <text x="244" y="474" text-anchor="middle" class="label">|L⟩</text>
+  <text x="456" y="474" text-anchor="middle" class="label">|R⟩</text>
+  <text x="354" y="178" text-anchor="middle" class="small">barrière</text>
+
+  <!-- Split levels -->
+  <text x="936" y="120" text-anchor="middle" class="label">Deux états d’énergie</text>
+  <line x1="714" y1="522" x2="714" y2="164" class="axis" marker-end="url(#arrow)"/>
+  <text x="679" y="158" class="small">énergie</text>
+  <line x1="770" y1="344" x2="1128" y2="344" class="mid"/>
+  <text x="1142" y="352" class="small">E₀</text>
+  <line x1="770" y1="426" x2="1074" y2="426" class="level"/>
+  <line x1="770" y1="260" x2="1074" y2="260" class="level"/>
+  <text x="1091" y="434" class="label">E<tspan baseline-shift="sub" font-size="18">g</tspan> = E₀ − J</text>
+  <text x="1091" y="268" class="label">E<tspan baseline-shift="sub" font-size="18">e</tspan> = E₀ + J</text>
+  <text x="922" y="466" text-anchor="middle" class="small">|g⟩ = (|L⟩ + |R⟩)/√2</text>
+  <text x="922" y="222" text-anchor="middle" class="small">|e⟩ = (|L⟩ − |R⟩)/√2</text>
+  <line x1="758" y1="412" x2="758" y2="274" stroke="#315f7d" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="745" y="344" text-anchor="end" class="label" fill="#315f7d">2J = ℏω₀</text>
+  <text x="936" y="548" text-anchor="middle" class="small">symétrique : plus bas</text>
+  <text x="936" y="184" text-anchor="middle" class="small">antisymétrique : plus haut</text>
 </svg>

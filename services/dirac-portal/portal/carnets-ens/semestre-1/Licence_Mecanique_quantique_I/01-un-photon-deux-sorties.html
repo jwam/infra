@@ -968,54 +968,49 @@ P(u\mid\psi)
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>À première vue, l’expression</p>
+<p>Dans l’expression</p>
 <p><span class="math display">\[
 \langle\psi|P_u|\psi\rangle
 \]</span></p>
-<p>peut sembler incorrecte : la même lettre <span class="math inline">\(\psi\)</span> apparaît à gauche et à droite de <span class="math inline">\(P_u\)</span>, comme si l’on multipliait trois objets identiques. Écrire simplement « <span class="math inline">\(\psi P_u\psi\)</span> » serait effectivement trompeur. Les chevrons de Dirac indiquent au contraire trois objets de types différents :</p>
+<p>la même lettre <span class="math inline">\(\psi\)</span> apparaît deux fois, mais les chevrons lui donnent deux rôles différents :</p>
 <p><span class="math display">\[
 \underbrace{\langle\psi|}_{\text{forme linéaire}}
 \;\underbrace{P_u}_{\text{opérateur}}\;
 \underbrace{|\psi\rangle}_{\text{vecteur}}.
 \]</span></p>
-<p>La formule se lit de droite à gauche.</p>
+<p>La formule se lit de droite à gauche :</p>
 <ol type="1">
 <li><span class="math inline">\(|\psi\rangle\)</span> est le vecteur préparé.</li>
 <li><span class="math inline">\(P_u\)</span> agit sur ce vecteur et produit un nouveau vecteur <span class="math inline">\(P_u|\psi\rangle\)</span>.</li>
-<li><span class="math inline">\(\langle\psi|\)</span> agit sur ce dernier vecteur et produit un nombre.</li>
+<li><span class="math inline">\(\langle\psi|\)</span> évalue ce dernier vecteur et produit un nombre.</li>
 </ol>
-<p>Les parenthèses invisibles sont donc</p>
+<p>Autrement dit, les parenthèses sous-entendues sont</p>
 <p><span class="math display">\[
 \langle\psi|\bigl(P_u|\psi\rangle\bigr).
 \]</span></p>
-<p>Regardons maintenant ce que vaut ce nombre. Puisque</p>
-<p><span class="math display">\[
-P_u=|u\rangle\langle u|,
-\]</span></p>
-<p>le projecteur extrait d’abord la composante de <span class="math inline">\(|\psi\rangle\)</span> selon <span class="math inline">\(|u\rangle\)</span> :</p>
-<p><span class="math display">\[
-P_u|\psi\rangle
-=
-\langle u|\psi\rangle\,|u\rangle.
-\]</span></p>
-<p>Le bra de gauche évalue ensuite ce vecteur :</p>
-<p><span class="math display">\[
-\begin{aligned}
-\langle\psi|P_u|\psi\rangle
-&amp;=\langle u|\psi\rangle\,\langle\psi|u\rangle\\
-&amp;=\langle u|\psi\rangle\,
-\overline{\langle u|\psi\rangle}\\
-&amp;=|\langle u|\psi\rangle|^2.
-\end{aligned}
-\]</span></p>
-<p>On retrouve exactement la probabilité donnée par la règle de Born. Le projecteur n’a pas introduit une nouvelle formule : il a rendu explicite l’opération qui sélectionne la branche <span class="math inline">\(u\)</span>.</p>
-<p>Pourquoi employer la même lettre <span class="math inline">\(\psi\)</span> des deux côtés ? L’espace dual <span class="math inline">\(\mathcal H^*\)</span>, formé des formes linéaires, existe indépendamment de <span class="math inline">\(\mathcal H\)</span>. Une fois le produit hermitien fixé, il associe au vecteur <span class="math inline">\(|\psi\rangle\in\mathcal H\)</span> une forme linéaire <span class="math inline">\(f_\psi\in\mathcal H^*\)</span> définie par</p>
+<p><strong>Le vecteur et la forme linéaire associée.</strong></p>
+<p>À l’espace vectoriel <span class="math inline">\(\mathcal H\)</span> est associé son espace dual <span class="math inline">\(\mathcal H^*\)</span>, dont les éléments sont les formes linéaires sur <span class="math inline">\(\mathcal H\)</span>. Le produit hermitien établit une correspondance entre les deux espaces : au vecteur <span class="math inline">\(|\psi\rangle\)</span> il associe la forme linéaire <span class="math inline">\(f_\psi\)</span> définie par</p>
 <p><span class="math display">\[
 f_\psi(|\varphi\rangle)
 =
 \langle\psi|\varphi\rangle.
 \]</span></p>
-<p>Le vecteur <span class="math inline">\(|\psi\rangle\)</span> et la forme <span class="math inline">\(f_\psi\)</span>, obtenue en passant par l’espace conjugué, portent alors la même information sans être le même objet. Dirac note simplement <span class="math inline">\(f_\psi\)</span> par <span class="math inline">\(\langle\psi|\)</span>. L’écriture complètement typée de notre formule est donc</p>
+<p>Cette correspondance possède une lecture géométrique simple. Supposons <span class="math inline">\(|\psi\rangle\)</span> normalisé. Tout vecteur <span class="math inline">\(|\varphi\rangle\)</span> se décompose de manière unique en une composante parallèle à <span class="math inline">\(|\psi\rangle\)</span> et une composante orthogonale :</p>
+<p><span class="math display">\[
+|\varphi\rangle
+=
+\alpha|\psi\rangle+|\varphi_\perp\rangle,
+\qquad
+\langle\psi|\varphi_\perp\rangle=0.
+\]</span></p>
+<p>La forme <span class="math inline">\(f_\psi\)</span> lit alors directement la composante selon <span class="math inline">\(\psi\)</span> :</p>
+<p><span class="math display">\[
+f_\psi(|\varphi\rangle)
+=
+\alpha.
+\]</span></p>
+<p>Elle annule tous les vecteurs orthogonaux à <span class="math inline">\(\psi\)</span> ; son noyau est donc <span class="math inline">\(\psi^\perp\)</span>. Géométriquement, <span class="math inline">\(|\psi\rangle\)</span> indique une direction, tandis que <span class="math inline">\(f_\psi\)</span> extrait la composante complexe portée par cette direction. Une fois le produit hermitien fixé, ces deux objets portent la même information sans appartenir au même espace.</p>
+<p>La notation de Dirac écrit <span class="math inline">\(\langle\psi|\)</span> pour la forme <span class="math inline">\(f_\psi\)</span>. L’expression initiale peut donc être réécrite en faisant apparaître explicitement les deux rôles :</p>
 <p><span class="math display">\[
 \boxed{
 \langle\psi|P_u|\psi\rangle
@@ -1023,21 +1018,30 @@ f_\psi(|\varphi\rangle)
 f_\psi\bigl(P_u|\psi\rangle\bigr).
 }
 \]</span></p>
-<p>La même grammaire vaut pour tout opérateur <span class="math inline">\(A\)</span> :</p>
+<p>Calculons maintenant cette évaluation. Le projecteur</p>
 <p><span class="math display">\[
-\langle\psi|A|\psi\rangle
-=
-f_\psi\bigl(A|\psi\rangle\bigr).
+P_u=|u\rangle\langle u|
 \]</span></p>
-<p>Si <span class="math inline">\(A\)</span> est une observable de décomposition spectrale <span class="math inline">\(A=\sum_a aP_a\)</span>, cette évaluation devient</p>
+<p>extrait la composante de <span class="math inline">\(|\psi\rangle\)</span> selon <span class="math inline">\(|u\rangle\)</span> :</p>
 <p><span class="math display">\[
-\langle\psi|A|\psi\rangle
+P_u|\psi\rangle
 =
-\sum_a a\,\langle\psi|P_a|\psi\rangle
-=
-\sum_a a\,P(a\mid\psi).
+\langle u|\psi\rangle\,|u\rangle.
 \]</span></p>
-<p>Elle donne alors la moyenne statistique des valeurs possibles de <span class="math inline">\(A\)</span> ; aucune mesure individuelle ne fournit nécessairement cette moyenne.</p>
+<p>La forme <span class="math inline">\(f_\psi\)</span> évalue ensuite ce vecteur :</p>
+<p><span class="math display">\[
+\begin{aligned}
+f_\psi\bigl(P_u|\psi\rangle\bigr)
+&amp;=\langle u|\psi\rangle\,f_\psi(|u\rangle)\\
+&amp;=\langle u|\psi\rangle\,\langle\psi|u\rangle\\
+&amp;=\langle u|\psi\rangle\,
+\overline{\langle u|\psi\rangle}\\
+&amp;=|\langle u|\psi\rangle|^2
+=
+P(u\mid\psi).
+\end{aligned}
+\]</span></p>
+<p>L’expression <span class="math inline">\(\langle\psi|P_u|\psi\rangle\)</span> est donc exactement la probabilité de la branche sélectionnée par <span class="math inline">\(P_u\)</span>, écrite comme l’évaluation du vecteur projeté par la forme linéaire associée à <span class="math inline">\(\psi\)</span>.</p>
 </div>
 </div>
 </div>

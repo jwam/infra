@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="790" viewBox="0 0 1400 790" role="img" aria-labelledby="title desc">
+  <title id="title">Expérience micro-onde sur un système à deux niveaux</title>
+  <desc id="desc">Une source d’ammoniac est suivie d’une préparation dans l’état fondamental, d’une zone micro-onde contrôlée, puis d’une analyse d’énergie et de deux détecteurs. Un balayage de fréquence révèle une résonance et un balayage de durée à résonance révèle des oscillations.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#315f7d"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#26333c" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .head{font-size:32px;font-weight:750}
+    .label{font-size:26px;font-weight:690}
+    .small{font-size:22px;fill:#596b76}
+    .tiny{font-size:19px;fill:#596b76}
+    .stage{fill:#fff;stroke:#72828c;stroke-width:3}
+    .field{fill:#f6f2e9;stroke:#a17a3b;stroke-width:3}
+    .det{fill:#315f7d;stroke:#24485e;stroke-width:2}
+    .beam{stroke:#315f7d;stroke-width:7;stroke-linecap:round;fill:none;marker-end:url(#arrow)}
+    .wave{stroke:#b87920;stroke-width:5;fill:none}
+    .card{fill:#fff;stroke:#b7c1c8;stroke-width:2.5}
+    .axis{stroke:#596b76;stroke-width:2.5}
+    .curve1{stroke:#315f7d;stroke-width:6;fill:none;stroke-linecap:round}
+    .curve2{stroke:#b87920;stroke-width:6;fill:none;stroke-linecap:round}
+    .guide{stroke:#b7c1c8;stroke-width:2;stroke-dasharray:8 7}
+  </style>
+
+  <rect width="1400" height="790" fill="#fbfaf7"/>
+  <text x="700" y="48" text-anchor="middle" class="head">Le même dispositif, deux façons de l’interroger</text>
+
+  <!-- apparatus -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="105" width="190" height="128" rx="18" class="stage"/>
+    <rect x="342" y="105" width="220" height="128" rx="18" class="stage"/>
+    <rect x="660" y="87" width="280" height="164" rx="18" class="field"/>
+    <rect x="1038" y="105" width="210" height="128" rx="18" class="stage"/>
+  </g>
+  <text x="150" y="153" text-anchor="middle" class="label">Source</text>
+  <text x="150" y="193" text-anchor="middle" class="small">faisceau de NH₃</text>
+  <text x="452" y="153" text-anchor="middle" class="label">Préparation</text>
+  <text x="452" y="193" text-anchor="middle" class="small">état |g⟩</text>
+  <text x="800" y="127" text-anchor="middle" class="label">Zone micro-onde</text>
+  <path d="M700 177 C720 142 740 212 760 177 C780 142 800 212 820 177 C840 142 860 212 880 177" class="wave"/>
+  <text x="800" y="225" text-anchor="middle" class="small">pulsation ω · durée τ · amplitude</text>
+  <text x="1143" y="153" text-anchor="middle" class="label">Analyse d’énergie</text>
+  <text x="1143" y="193" text-anchor="middle" class="small">séparer g et e</text>
+  <path d="M245 169 H324" class="beam"/>
+  <path d="M562 169 H642" class="beam"/>
+  <path d="M940 169 H1020" class="beam"/>
+  <path d="M1248 145 C1290 145 1302 112 1334 112" class="beam"/>
+  <path d="M1248 193 C1290 193 1302 240 1334 240" class="beam"/>
+  <circle cx="1360" cy="112" r="20" class="det"/>
+  <circle cx="1360" cy="240" r="20" class="det"/>
+  <text x="1320" y="92" text-anchor="end" class="label">e</text>
+  <text x="1320" y="274" text-anchor="end" class="label">g</text>
+
+  <!-- scan cards -->
+  <rect x="55" y="318" width="620" height="420" rx="22" class="card"/>
+  <rect x="725" y="318" width="620" height="420" rx="22" class="card"/>
+  <text x="365" y="367" text-anchor="middle" class="label">1 · Fixer τ, balayer la fréquence ω</text>
+  <text x="1035" y="367" text-anchor="middle" class="label">2 · Fixer ω = ω₀, balayer la durée τ</text>
+
+  <!-- resonance plot -->
+  <line x1="125" y1="665" x2="610" y2="665" class="axis" marker-end="url(#arrow)"/>
+  <line x1="145" y1="690" x2="145" y2="417" class="axis" marker-end="url(#arrow)"/>
+  <text x="620" y="674" class="small">ω</text>
+  <text x="118" y="410" class="small">P<tspan baseline-shift="sub" font-size="16">e</tspan></text>
+  <path d="M160 650 C240 650 270 630 310 560 C340 500 350 430 365 420 C380 430 390 500 420 560 C460 630 490 650 595 650" class="curve1"/>
+  <line x1="365" y1="410" x2="365" y2="665" class="guide"/>
+  <text x="365" y="699" text-anchor="middle" class="label">ω₀</text>
+  <text x="365" y="465" text-anchor="middle" class="small">résonance</text>
+
+  <!-- Rabi plot -->
+  <line x1="795" y1="665" x2="1280" y2="665" class="axis" marker-end="url(#arrow)"/>
+  <line x1="815" y1="690" x2="815" y2="417" class="axis" marker-end="url(#arrow)"/>
+  <text x="1290" y="674" class="small">τ</text>
+  <text x="788" y="410" class="small">P<tspan baseline-shift="sub" font-size="16">e</tspan></text>
+  <path d="M830 650 C870 650 875 430 930 430 C985 430 990 650 1045 650 C1100 650 1105 430 1160 430 C1215 430 1220 650 1265 650" class="curve2"/>
+  <line x1="930" y1="420" x2="930" y2="665" class="guide"/>
+  <text x="930" y="699" text-anchor="middle" class="label">impulsion π</text>
+  <text x="1045" y="622" text-anchor="middle" class="small">oscillations de Rabi</text>
+</svg>
