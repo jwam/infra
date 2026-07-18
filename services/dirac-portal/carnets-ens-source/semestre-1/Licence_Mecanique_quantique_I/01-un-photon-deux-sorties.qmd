@@ -674,13 +674,13 @@ P(u\mid\psi)
 $$
 
 ::: {.callout-note collapse="true" title="Lire la formule avec le projecteur"}
-À première vue, l’expression
+Dans l’expression
 
 $$
 \langle\psi|P_u|\psi\rangle
 $$
 
-peut sembler incorrecte : la même lettre $\psi$ apparaît à gauche et à droite de $P_u$, comme si l’on multipliait trois objets identiques. Écrire simplement « $\psi P_u\psi$ » serait effectivement trompeur. Les chevrons de Dirac indiquent au contraire trois objets de types différents :
+la même lettre $\psi$ apparaît deux fois, mais les chevrons lui donnent deux rôles différents :
 
 $$
 \underbrace{\langle\psi|}_{\text{forme linéaire}}
@@ -688,47 +688,21 @@ $$
 \underbrace{|\psi\rangle}_{\text{vecteur}}.
 $$
 
-La formule se lit de droite à gauche.
+La formule se lit de droite à gauche :
 
 1. $|\psi\rangle$ est le vecteur préparé.
 2. $P_u$ agit sur ce vecteur et produit un nouveau vecteur $P_u|\psi\rangle$.
-3. $\langle\psi|$ agit sur ce dernier vecteur et produit un nombre.
+3. $\langle\psi|$ évalue ce dernier vecteur et produit un nombre.
 
-Les parenthèses invisibles sont donc
+Autrement dit, les parenthèses sous-entendues sont
 
 $$
 \langle\psi|\bigl(P_u|\psi\rangle\bigr).
 $$
 
-Regardons maintenant ce que vaut ce nombre. Puisque
+**Le vecteur et la forme linéaire associée.**
 
-$$
-P_u=|u\rangle\langle u|,
-$$
-
-le projecteur extrait d’abord la composante de $|\psi\rangle$ selon $|u\rangle$ :
-
-$$
-P_u|\psi\rangle
-=
-\langle u|\psi\rangle\,|u\rangle.
-$$
-
-Le bra de gauche évalue ensuite ce vecteur :
-
-$$
-\begin{aligned}
-\langle\psi|P_u|\psi\rangle
-&=\langle u|\psi\rangle\,\langle\psi|u\rangle\\
-&=\langle u|\psi\rangle\,
-\overline{\langle u|\psi\rangle}\\
-&=|\langle u|\psi\rangle|^2.
-\end{aligned}
-$$
-
-On retrouve exactement la probabilité donnée par la règle de Born. Le projecteur n’a pas introduit une nouvelle formule : il a rendu explicite l’opération qui sélectionne la branche $u$.
-
-Pourquoi employer la même lettre $\psi$ des deux côtés ? L’espace dual $\mathcal H^*$, formé des formes linéaires, existe indépendamment de $\mathcal H$. Une fois le produit hermitien fixé, il associe au vecteur $|\psi\rangle\in\mathcal H$ une forme linéaire $f_\psi\in\mathcal H^*$ définie par
+À l’espace vectoriel $\mathcal H$ est associé son espace dual $\mathcal H^*$, dont les éléments sont les formes linéaires sur $\mathcal H$. Le produit hermitien établit une correspondance entre les deux espaces : au vecteur $|\psi\rangle$ il associe la forme linéaire $f_\psi$ définie par
 
 $$
 f_\psi(|\varphi\rangle)
@@ -736,7 +710,27 @@ f_\psi(|\varphi\rangle)
 \langle\psi|\varphi\rangle.
 $$
 
-Le vecteur $|\psi\rangle$ et la forme $f_\psi$, obtenue en passant par l’espace conjugué, portent alors la même information sans être le même objet. Dirac note simplement $f_\psi$ par $\langle\psi|$. L’écriture complètement typée de notre formule est donc
+Cette correspondance possède une lecture géométrique simple. Supposons $|\psi\rangle$ normalisé. Tout vecteur $|\varphi\rangle$ se décompose de manière unique en une composante parallèle à $|\psi\rangle$ et une composante orthogonale :
+
+$$
+|\varphi\rangle
+=
+\alpha|\psi\rangle+|\varphi_\perp\rangle,
+\qquad
+\langle\psi|\varphi_\perp\rangle=0.
+$$
+
+La forme $f_\psi$ lit alors directement la composante selon $\psi$ :
+
+$$
+f_\psi(|\varphi\rangle)
+=
+\alpha.
+$$
+
+Elle annule tous les vecteurs orthogonaux à $\psi$ ; son noyau est donc $\psi^\perp$. Géométriquement, $|\psi\rangle$ indique une direction, tandis que $f_\psi$ extrait la composante complexe portée par cette direction. Une fois le produit hermitien fixé, ces deux objets portent la même information sans appartenir au même espace.
+
+La notation de Dirac écrit $\langle\psi|$ pour la forme $f_\psi$. L’expression initiale peut donc être réécrite en faisant apparaître explicitement les deux rôles :
 
 $$
 \boxed{
@@ -746,25 +740,36 @@ f_\psi\bigl(P_u|\psi\rangle\bigr).
 }
 $$
 
-La même grammaire vaut pour tout opérateur $A$ :
+Calculons maintenant cette évaluation. Le projecteur
 
 $$
-\langle\psi|A|\psi\rangle
+P_u=|u\rangle\langle u|
+$$
+
+extrait la composante de $|\psi\rangle$ selon $|u\rangle$ :
+
+$$
+P_u|\psi\rangle
 =
-f_\psi\bigl(A|\psi\rangle\bigr).
+\langle u|\psi\rangle\,|u\rangle.
 $$
 
-Si $A$ est une observable de décomposition spectrale $A=\sum_a aP_a$, cette évaluation devient
+La forme $f_\psi$ évalue ensuite ce vecteur :
 
 $$
-\langle\psi|A|\psi\rangle
+\begin{aligned}
+f_\psi\bigl(P_u|\psi\rangle\bigr)
+&=\langle u|\psi\rangle\,f_\psi(|u\rangle)\\
+&=\langle u|\psi\rangle\,\langle\psi|u\rangle\\
+&=\langle u|\psi\rangle\,
+\overline{\langle u|\psi\rangle}\\
+&=|\langle u|\psi\rangle|^2
 =
-\sum_a a\,\langle\psi|P_a|\psi\rangle
-=
-\sum_a a\,P(a\mid\psi).
+P(u\mid\psi).
+\end{aligned}
 $$
 
-Elle donne alors la moyenne statistique des valeurs possibles de $A$ ; aucune mesure individuelle ne fournit nécessairement cette moyenne.
+L’expression $\langle\psi|P_u|\psi\rangle$ est donc exactement la probabilité de la branche sélectionnée par $P_u$, écrite comme l’évaluation du vecteur projeté par la forme linéaire associée à $\psi$.
 :::
 
 La première met en évidence l’amplitude de la sortie $u$. La seconde désigne cette sortie par l’opérateur qui en extrait la composante. Pour une mesure $H/V$, les deux projecteurs vérifient

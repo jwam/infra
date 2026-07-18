@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="980" viewBox="0 0 1200 980" role="img" aria-labelledby="title desc">
+  <title id="title">Trois séquences de Stern–Gerlach</title>
+  <desc id="desc">Comparaison de trois expériences : répéter une analyse selon z, tourner l’analyseur vers x, puis sélectionner plus x avant de revenir à z.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#315f7d"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#85949e"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#26333c" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .panel{fill:#fff;stroke:#b7c1c8;stroke-width:2.5}
+    .tag{fill:#315f7d}
+    .tagtext{font-size:31px;font-weight:750;fill:#fff}
+    .head{font-size:31px;font-weight:750}
+    .lab{font-size:27px;font-weight:650}
+    .small{font-size:23px;fill:#566873}
+    .state{fill:#eef5f8;stroke:#315f7d;stroke-width:3}
+    .analyzer{fill:#f6f2e9;stroke:#6e6049;stroke-width:3}
+    .selector{fill:#edf7ee;stroke:#3b7a50;stroke-width:3}
+    .det{fill:#315f7d;stroke:#24485e;stroke-width:2}
+    .beam{fill:none;stroke:#315f7d;stroke-width:7;stroke-linecap:round;marker-end:url(#arrow)}
+    .blocked{fill:none;stroke:#85949e;stroke-width:5;stroke-linecap:round;stroke-dasharray:11 9;marker-end:url(#arrow-muted)}
+    .pct{font-size:28px;font-weight:750;fill:#315f7d}
+    .zero{font-size:27px;font-weight:650;fill:#768690}
+  </style>
+
+  <rect width="1200" height="980" fill="#fbfaf7"/>
+
+  <!-- A : z puis z -->
+  <g transform="translate(30 30)">
+    <rect width="1140" height="280" rx="22" class="panel"/>
+    <rect x="0" y="0" width="74" height="280" rx="22" class="tag"/>
+    <path d="M52 0 H74 V280 H52" fill="#315f7d"/>
+    <text x="37" y="151" text-anchor="middle" class="tagtext">A</text>
+    <text x="105" y="51" class="head">Répéter la même analyse</text>
+
+    <rect x="105" y="97" width="180" height="82" rx="40" class="state"/>
+    <text x="195" y="132" text-anchor="middle" class="small">état préparé</text>
+    <text x="195" y="165" text-anchor="middle" class="lab">|+z⟩</text>
+    <path d="M285 138 H403" class="beam"/>
+
+    <g filter="url(#shadow)">
+      <rect x="421" y="83" width="210" height="110" rx="14" class="analyzer"/>
+    </g>
+    <text x="526" y="128" text-anchor="middle" class="lab">analyseur z</text>
+    <text x="526" y="164" text-anchor="middle" class="small">deux sorties</text>
+
+    <path d="M631 120 C714 120 745 92 815 92" class="beam"/>
+    <path d="M631 156 C714 156 745 211 815 211" class="blocked"/>
+    <circle cx="846" cy="92" r="20" class="det"/>
+    <circle cx="846" cy="211" r="20" fill="#fff" stroke="#85949e" stroke-width="4"/>
+    <text x="887" y="101" class="lab">+z</text>
+    <text x="970" y="101" class="pct">100 %</text>
+    <text x="887" y="220" class="lab">−z</text>
+    <text x="970" y="220" class="zero">0 %</text>
+  </g>
+
+  <!-- B : z puis x -->
+  <g transform="translate(30 350)">
+    <rect width="1140" height="280" rx="22" class="panel"/>
+    <rect x="0" y="0" width="74" height="280" rx="22" class="tag"/>
+    <path d="M52 0 H74 V280 H52" fill="#315f7d"/>
+    <text x="37" y="151" text-anchor="middle" class="tagtext">B</text>
+    <text x="105" y="51" class="head">Tourner l’analyseur de 90°</text>
+
+    <rect x="105" y="97" width="180" height="82" rx="40" class="state"/>
+    <text x="195" y="132" text-anchor="middle" class="small">état préparé</text>
+    <text x="195" y="165" text-anchor="middle" class="lab">|+z⟩</text>
+    <path d="M285 138 H403" class="beam"/>
+
+    <g filter="url(#shadow)">
+      <rect x="421" y="83" width="210" height="110" rx="14" class="analyzer"/>
+    </g>
+    <text x="526" y="128" text-anchor="middle" class="lab">analyseur x</text>
+    <text x="526" y="164" text-anchor="middle" class="small">perpendiculaire à z</text>
+
+    <path d="M631 120 C714 120 745 92 815 92" class="beam"/>
+    <path d="M631 156 C714 156 745 211 815 211" class="beam"/>
+    <circle cx="846" cy="92" r="20" class="det"/>
+    <circle cx="846" cy="211" r="20" class="det"/>
+    <text x="887" y="101" class="lab">+x</text>
+    <text x="970" y="101" class="pct">≈ 50 %</text>
+    <text x="887" y="220" class="lab">−x</text>
+    <text x="970" y="220" class="pct">≈ 50 %</text>
+  </g>
+
+  <!-- C : z, sélection +x, puis z -->
+  <g transform="translate(30 670)">
+    <rect width="1140" height="280" rx="22" class="panel"/>
+    <rect x="0" y="0" width="74" height="280" rx="22" class="tag"/>
+    <path d="M52 0 H74 V280 H52" fill="#315f7d"/>
+    <text x="37" y="151" text-anchor="middle" class="tagtext">C</text>
+    <text x="105" y="51" class="head">Sélectionner +x, puis revenir à z</text>
+
+    <rect x="105" y="102" width="150" height="72" rx="36" class="state"/>
+    <text x="180" y="148" text-anchor="middle" class="lab">|+z⟩</text>
+    <path d="M255 138 H310" class="beam"/>
+
+    <g filter="url(#shadow)">
+      <rect x="328" y="91" width="156" height="94" rx="14" class="analyzer"/>
+    </g>
+    <text x="406" y="131" text-anchor="middle" class="lab">analyseur x</text>
+    <text x="406" y="165" text-anchor="middle" class="small">50 % / 50 %</text>
+
+    <path d="M484 119 C520 119 532 102 566 102" class="beam"/>
+    <rect x="584" y="66" width="126" height="72" rx="12" class="selector"/>
+    <text x="647" y="111" text-anchor="middle" class="lab">garde +x</text>
+    <path d="M484 159 C525 159 540 221 590 221" class="blocked"/>
+    <text x="607" y="230" class="small">−x bloqué</text>
+
+    <path d="M710 102 H756" class="beam"/>
+    <g filter="url(#shadow)">
+      <rect x="774" y="55" width="158" height="94" rx="14" class="analyzer"/>
+    </g>
+    <text x="853" y="95" text-anchor="middle" class="lab">analyseur z</text>
+    <text x="853" y="129" text-anchor="middle" class="small">nouvelle analyse</text>
+
+    <path d="M932 81 C970 81 980 70 1018 70" class="beam"/>
+    <path d="M932 123 C970 123 980 178 1018 178" class="beam"/>
+    <circle cx="1043" cy="70" r="18" class="det"/>
+    <circle cx="1043" cy="178" r="18" class="det"/>
+    <text x="1074" y="79" class="lab">+z</text>
+    <text x="1074" y="112" class="pct">≈ 50 %</text>
+    <text x="1074" y="187" class="lab">−z</text>
+    <text x="1074" y="220" class="pct">≈ 50 %</text>
+  </g>
+</svg>

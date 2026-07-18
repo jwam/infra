@@ -1,25 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
-  <rect width="100%" height="100%" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Les deux configurations de la molécule d’ammoniac</title>
+  <desc id="desc">L’atome d’azote peut se trouver de l’un ou de l’autre côté du plan des trois hydrogènes. Les configurations sont notées L et R.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#333"/></marker>
-    <style>
-      .txt{font-family:Arial,Helvetica,sans-serif;fill:#222}.label{font-size:24px;font-weight:600}.small{font-size:18px}.bond{stroke:#555;stroke-width:5}.plane{fill:#d9d9d9;stroke:#777;stroke-width:2;opacity:.65}.n{fill:#4c78a8;stroke:#1f3f5b;stroke-width:2}.h{fill:#efefef;stroke:#555;stroke-width:2}.arr{stroke:#333;stroke-width:3;fill:none;marker-end:url(#arrow)}
-    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#315f7d"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#26333c" flood-opacity="0.14"/>
+    </filter>
   </defs>
-  <text x="250" y="35" text-anchor="middle" class="txt label">Configuration |L></text>
-  <text x="750" y="35" text-anchor="middle" class="txt label">Configuration |R></text>
-  <polygon points="100,285 250,350 400,285 250,235" class="plane"/>
-  <polygon points="600,285 750,350 900,285 750,235" class="plane"/>
-  <line x1="250" y1="170" x2="135" y2="290" class="bond"/><line x1="250" y1="170" x2="250" y2="325" class="bond"/><line x1="250" y1="170" x2="365" y2="290" class="bond"/>
-  <line x1="750" y1="365" x2="635" y2="285" class="bond"/><line x1="750" y1="365" x2="750" y2="255" class="bond"/><line x1="750" y1="365" x2="865" y2="285" class="bond"/>
-  <circle cx="250" cy="155" r="34" class="n"/><text x="250" y="163" text-anchor="middle" class="txt label" fill="white">N</text>
-  <circle cx="750" cy="380" r="34" class="n"/><text x="750" y="388" text-anchor="middle" class="txt label" fill="white">N</text>
-  <circle cx="125" cy="300" r="25" class="h"/><circle cx="250" cy="340" r="25" class="h"/><circle cx="375" cy="300" r="25" class="h"/>
-  <circle cx="625" cy="300" r="25" class="h"/><circle cx="750" cy="240" r="25" class="h"/><circle cx="875" cy="300" r="25" class="h"/>
-  <text x="125" y="307" text-anchor="middle" class="txt small">H</text><text x="250" y="347" text-anchor="middle" class="txt small">H</text><text x="375" y="307" text-anchor="middle" class="txt small">H</text>
-  <text x="625" y="307" text-anchor="middle" class="txt small">H</text><text x="750" y="247" text-anchor="middle" class="txt small">H</text><text x="875" y="307" text-anchor="middle" class="txt small">H</text>
-  <path d="M430 205 C500 140 500 140 570 205" class="arr"/><path d="M570 245 C500 310 500 310 430 245" class="arr"/>
-  <text x="500" y="125" text-anchor="middle" class="txt small">inversion par effet tunnel</text>
-  <line x1="95" y1="285" x2="405" y2="285" stroke="#888" stroke-width="2" stroke-dasharray="8 8"/>
-  <line x1="595" y1="285" x2="905" y2="285" stroke="#888" stroke-width="2" stroke-dasharray="8 8"/>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .head{font-size:32px;font-weight:750}
+    .label{font-size:28px;font-weight:700}
+    .small{font-size:23px;fill:#596b76}
+    .card{fill:#fff;stroke:#b7c1c8;stroke-width:2.5}
+    .plane{fill:#dfe8ec;stroke:#8fa0aa;stroke-width:2.5;opacity:.86}
+    .bond{stroke:#596b76;stroke-width:7;stroke-linecap:round}
+    .nitrogen{fill:#315f7d;stroke:#24485e;stroke-width:3}
+    .hydrogen{fill:#f6f2e9;stroke:#746b5e;stroke-width:3}
+    .guide{stroke:#8fa0aa;stroke-width:2.5;stroke-dasharray:9 8}
+  </style>
+
+  <rect width="1200" height="520" fill="#fbfaf7"/>
+  <text x="600" y="48" text-anchor="middle" class="head">Une même molécule, deux configurations équivalentes</text>
+
+  <g transform="translate(45 78)" filter="url(#shadow)">
+    <rect width="455" height="380" rx="22" class="card"/>
+  </g>
+  <g transform="translate(700 78)" filter="url(#shadow)">
+    <rect width="455" height="380" rx="22" class="card"/>
+  </g>
+
+  <!-- Configuration L -->
+  <text x="272" y="126" text-anchor="middle" class="label">Configuration |L⟩</text>
+  <polygon points="115,340 272,395 429,340 272,286" class="plane"/>
+  <line x1="272" y1="205" x2="133" y2="340" class="bond"/>
+  <line x1="272" y1="205" x2="272" y2="375" class="bond"/>
+  <line x1="272" y1="205" x2="411" y2="340" class="bond"/>
+  <circle cx="272" cy="188" r="40" class="nitrogen"/>
+  <text x="272" y="198" text-anchor="middle" class="label" fill="#fff">N</text>
+  <circle cx="126" cy="346" r="29" class="hydrogen"/>
+  <circle cx="272" cy="384" r="29" class="hydrogen"/>
+  <circle cx="418" cy="346" r="29" class="hydrogen"/>
+  <text x="126" y="355" text-anchor="middle" class="small">H</text>
+  <text x="272" y="393" text-anchor="middle" class="small">H</text>
+  <text x="418" y="355" text-anchor="middle" class="small">H</text>
+  <line x1="102" y1="340" x2="442" y2="340" class="guide"/>
+  <text x="272" y="445" text-anchor="middle" class="small">azote au-dessus du plan des hydrogènes</text>
+
+  <!-- Configuration R -->
+  <text x="928" y="126" text-anchor="middle" class="label">Configuration |R⟩</text>
+  <polygon points="771,250 928,304 1085,250 928,196" class="plane"/>
+  <line x1="928" y1="386" x2="789" y2="250" class="bond"/>
+  <line x1="928" y1="386" x2="928" y2="216" class="bond"/>
+  <line x1="928" y1="386" x2="1067" y2="250" class="bond"/>
+  <circle cx="928" cy="402" r="40" class="nitrogen"/>
+  <text x="928" y="412" text-anchor="middle" class="label" fill="#fff">N</text>
+  <circle cx="782" cy="244" r="29" class="hydrogen"/>
+  <circle cx="928" cy="206" r="29" class="hydrogen"/>
+  <circle cx="1074" cy="244" r="29" class="hydrogen"/>
+  <text x="782" y="253" text-anchor="middle" class="small">H</text>
+  <text x="928" y="215" text-anchor="middle" class="small">H</text>
+  <text x="1074" y="253" text-anchor="middle" class="small">H</text>
+  <line x1="758" y1="250" x2="1098" y2="250" class="guide"/>
+  <text x="928" y="445" text-anchor="middle" class="small">azote au-dessous du plan des hydrogènes</text>
+
+  <!-- Tunnel -->
+  <path d="M520 230 C565 190 635 190 680 230" fill="none" stroke="#315f7d" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M680 300 C635 340 565 340 520 300" fill="none" stroke="#315f7d" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="600" y="265" text-anchor="middle" class="label" fill="#315f7d">tunnel</text>
 </svg>

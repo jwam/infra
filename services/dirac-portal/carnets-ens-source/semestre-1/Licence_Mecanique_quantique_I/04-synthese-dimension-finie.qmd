@@ -1,6 +1,6 @@
 ---
 title: "Mesures et évolution en dimension finie"
-subtitle: "Observables, probabilités et dynamique unitaire"
+subtitle: "La grammaire commune des trois expériences"
 author: "Carnets ENS"
 lang: fr
 format:
@@ -30,71 +30,167 @@ execute:
 :::
 ::::
 
-Trois expériences ont fait apparaître les éléments de la mécanique quantique en dimension deux.
+Un photon polarisé, un atome d’argent et une molécule d’ammoniac sont des objets physiques très différents. Pourtant, les trois expériences précédentes ont conduit aux mêmes opérations : préparer un état, le transformer, choisir une grandeur à mesurer, puis compter ses résultats.
 
-| système | dispositif | résultats | objet rencontré |
-|---|---|---|---|
-| photon polarisé | analyseur à deux sorties | $H/V$, $D/A$ | amplitudes, projecteurs, phase |
-| spin $1/2$ | Stern–Gerlach calibré | $\pm\hbar/2$ | observables $S_{\mathbf n}$ |
-| ammoniac | spectromètre micro-onde | $E_g,E_e$ | Hamiltonien et évolution |
+| système | préparation | transformation | mesure | résultats |
+|---|---|---|---|---|
+| photon | polarisation choisie | lame de phase | analyseur | $H/V$, $D/A$ |
+| spin $1/2$ | branche filtrée | champ magnétique | Stern–Gerlach | $\pm\hbar/2$ |
+| ammoniac | niveau ou localisation choisis | évolution libre, impulsion | analyse d’énergie | $E_g,E_e$ |
 
-Les calculs se ressemblent parce que ces expériences partagent une même structure. Ce carnet la formule pour tout espace de Hilbert de dimension finie. Il précisera notamment ce que représentent respectivement une observable, un projecteur, une matrice et une transformation unitaire.
+Ce carnet réunit cette grammaire pour un espace de Hilbert de dimension finie quelconque. Une même chaîne permettra ensuite de lire un protocole entier, depuis la préparation jusqu’aux fréquences observées.
 
-# 1. La mesure calibrée
+# 1. Trois expériences, une même chaîne
 
-## 1.1 Valeurs et états certains
+## 1.1 Les étapes d’un protocole
 
-Considérons un appareil qui peut afficher les valeurs réelles distinctes
+:::: {.quantum-chain aria-label="Chaîne d’un protocole quantique : préparer, transformer, mesurer, obtenir un résultat et conditionner l’état"}
+::: {.quantum-chain-step}
+<span class="quantum-chain-number">1</span>
 
-$$
-a_1,a_2,\ldots,a_r.
-$$
+**Préparer**
 
-À chaque valeur $a_k$ correspond un sous-espace $E_k$ d’états qui donnent cette valeur avec certitude. Nous supposons que ces sous-espaces sont orthogonaux et épuisent l’espace des états :
+$|\psi\rangle$
+:::
 
-$$
-\mathcal H=E_1\oplus E_2\oplus\cdots\oplus E_r.
-$$
+<span class="quantum-chain-arrow" aria-hidden="true">→</span>
 
-Notons $P_k$ le projecteur orthogonal sur $E_k$. Ils vérifient
+::: {.quantum-chain-step}
+<span class="quantum-chain-number">2</span>
+
+**Transformer**
+
+$|\phi\rangle=U|\psi\rangle$
+:::
+
+<span class="quantum-chain-arrow" aria-hidden="true">→</span>
+
+::: {.quantum-chain-step}
+<span class="quantum-chain-number">3</span>
+
+**Mesurer**
+
+$\{a_k,P_k\}$
+:::
+
+<span class="quantum-chain-arrow" aria-hidden="true">→</span>
+
+::: {.quantum-chain-step}
+<span class="quantum-chain-number">4</span>
+
+**Obtenir** $a_k$
+
+$p_k=\langle\phi|P_k|\phi\rangle$
+:::
+
+<span class="quantum-chain-arrow" aria-hidden="true">→</span>
+
+::: {.quantum-chain-step}
+<span class="quantum-chain-number">5</span>
+
+**Conditionner**
+
+$P_k|\phi\rangle/\sqrt{p_k}$
+:::
+::::
+
+Toutes les étapes ne figurent pas nécessairement dans un montage. On peut mesurer immédiatement après la préparation, ou enchaîner plusieurs transformations avant de mesurer. En revanche, une mesure idéale comporte toujours deux aspects distincts : elle produit un résultat aléatoire, puis ce résultat détermine l’état à utiliser pour prévoir la suite.
+
+## 1.2 Les quatre objets qui interviennent
+
+| objet | ce qu’il représente | ce qu’il fait dans le calcul |
+|---|---|---|
+| état $|\psi\rangle$ | une préparation physique | porte les amplitudes des résultats possibles |
+| transformation unitaire $U$ | une action sans résultat enregistré | remplace $|\psi\rangle$ par $U|\psi\rangle$ |
+| observable $A$ | la grandeur choisie et ses valeurs possibles | réunit les valeurs $a_k$ et leurs sous-espaces certains |
+| projecteur $P_k$ | l’alternative associée au résultat $a_k$ | donne sa probabilité et l’état conditionné |
+
+Ces objets ne sont pas interchangeables. En particulier, $A|\psi\rangle$ n’est généralement ni une valeur affichée par l’appareil, ni l’état obtenu après la mesure. L’appareil affiche l’une des valeurs propres $a_k$ ; si cette valeur est sélectionnée, le projecteur $P_k$ fournit l’état suivant.
+
+::: {.callout-note title="L’opérateur et sa matrice"}
+Un opérateur est une application qui agit sur les états. Sa **matrice** est le tableau de ses coefficients dans une base choisie. Si l’on change de base, le tableau change, mais l’action physique de l’opérateur, ses valeurs propres et les probabilités ne changent pas.
+:::
+
+# 2. Une mesure en dimension finie
+
+## 2.1 Valeurs possibles et états certains
+
+Commençons par ce que montre l’appareil. Une mesure de $S_z$ peut donner $+\hbar/2$ ou $-\hbar/2$ ; une mesure d’énergie de l’ammoniac peut donner $E_g$ ou $E_e$.
+
+Pour chaque résultat possible $a_k$, rassemblons tous les états qui rendent ce résultat certain. Ils forment un sous-espace $E_k$. Le projecteur orthogonal $P_k$ extrait la composante d’un état située dans ce sous-espace.
+
+Les différentes alternatives d’une mesure idéale sont exclusives et couvrent toutes les possibilités. Leurs projecteurs vérifient donc
 
 $$
 P_jP_k=\delta_{jk}P_k,
 \qquad
-\sum_{k=1}^rP_k=I.
+\sum_k P_k=I.
 $$
 
-La donnée complète de la mesure est donc la collection
+La mesure est entièrement spécifiée par les paires
 
 $$
 (a_1,P_1),\ldots,(a_r,P_r).
 $$
 
-Elle est condensée dans l’opérateur
+L’observable est l’opérateur qui réunit ces informations :
 
 $$
 \boxed{
-A=\sum_{k=1}^r a_kP_k.
+A=\sum_{k=1}^{r}a_kP_k.
 }
 $$
 
-Cet opérateur est l’**observable** associée à la grandeur mesurée.
-
-Pour tout vecteur $|\phi\rangle\in E_k$,
+Si $|\phi\rangle$ appartient à $E_k$, alors $P_k|\phi\rangle=|\phi\rangle$ et tous les autres projecteurs l’annulent. Par conséquent,
 
 $$
 A|\phi\rangle=a_k|\phi\rangle.
 $$
 
-Les valeurs affichables sont donc les valeurs propres de $A$ et les sous-espaces d’états certains sont ses sous-espaces propres.
+Les résultats possibles sont donc les valeurs propres de $A$ ; les états qui les rendent certains sont ses vecteurs propres, ou plus généralement ses sous-espaces propres.
 
-## 1.2 Le produit scalaire et l’observable
+## 2.2 Du produit scalaire à la règle des projecteurs
 
-Le produit scalaire reste la source des probabilités. Pour un état normalisé $|\psi\rangle$, la probabilité d’obtenir $a_k$ est
+Supposons d’abord que le résultat $a_k$ soit associé à une seule direction, engendrée par l’état normalisé $|a_k\rangle$. Son projecteur vaut
+
+$$
+P_k=|a_k\rangle\langle a_k|.
+$$
+
+Appliqué à l’état préparé, il en extrait la composante selon cette direction :
+
+$$
+P_k|\psi\rangle
+=
+\langle a_k|\psi\rangle\,|a_k\rangle.
+$$
+
+La norme au carré de cette composante est
+
+$$
+\begin{aligned}
+\|P_k|\psi\rangle\|^2
+&=
+\bigl|\langle a_k|\psi\rangle\bigr|^2
+\underbrace{\langle a_k|a_k\rangle}_{1} \\
+&=
+\bigl|\langle a_k|\psi\rangle\bigr|^2.
+\end{aligned}
+$$
+
+On retrouve exactement la règle du produit scalaire utilisée pour la polarisation et le spin. Comme $P_k^\dagger=P_k$ et $P_k^2=P_k$,
+
+$$
+\|P_k|\psi\rangle\|^2
+=
+\langle\psi|P_k|\psi\rangle.
+$$
+
+La forme générale de la règle de Born est donc
 
 $$
 \boxed{
-P(a_k\mid\psi)
+p_k=P(a_k\mid\psi)
 =
 \langle\psi|P_k|\psi\rangle
 =
@@ -102,295 +198,11 @@ P(a_k\mid\psi)
 }
 $$
 
-Si $E_k$ est une droite engendrée par un état normalisé $|a_k\rangle$,
+Cette écriture reste valable lorsque le résultat correspond non plus à une droite, mais à un sous-espace de plusieurs dimensions : on prend alors la longueur totale de la projection dans ce sous-espace.
 
-$$
-P_k=|a_k\rangle\langle a_k|
-$$
+## 2.3 L’état laissé par le résultat
 
-et la formule devient
-
-$$
-P(a_k\mid\psi)=|\langle a_k|\psi\rangle|^2.
-$$
-
-Il n’y a donc pas concurrence entre le produit scalaire et l’observable :
-
-- le produit scalaire compare l’état préparé à un résultat possible ;
-- l’observable indique quels résultats appartiennent au même appareil, quelles valeurs ils portent et quels sous-espaces les rendent certains.
-
-La correspondance
-
-$$
-\{(a_k,P_k)\}_{k=1}^r
-\quad\longleftrightarrow\quad
-A=\sum_k a_kP_k
-$$
-
-ne perd aucune information lorsque les valeurs $a_k$ sont distinctes.
-
-## 1.3 Pourquoi l’opérateur est hermitien
-
-Les valeurs $a_k$ sont réelles et les projecteurs orthogonaux satisfont $P_k^\dagger=P_k$. Ainsi,
-
-$$
-A^\dagger
-=
-\sum_k a_kP_k^\dagger
-=
-A.
-$$
-
-En dimension finie, on dit indifféremment que $A$ est **auto-adjoint** ou que sa matrice est **hermitienne**.
-
-La réciproque est le théorème spectral.
-
-::: {.callout-important title="Théorème spectral en dimension finie"}
-Toute matrice hermitienne possède des valeurs propres réelles et une base orthonormée de vecteurs propres. Elle admet une décomposition unique par valeurs propres distinctes,
-
-$$
-A=\sum_k a_kP_k.
-$$
-
-Une matrice hermitienne possède donc exactement la structure nécessaire pour représenter une mesure projective à valeurs réelles.
-:::
-
-## 1.4 L’opérateur et sa matrice
-
-L’opérateur $A$ agit sur les états sans dépendre d’un choix de coordonnées. Une matrice apparaît seulement après le choix d’une base $(|e_1\rangle,\ldots,|e_n\rangle)$ :
-
-$$
-[A]_{ij}=\langle e_i|A|e_j\rangle.
-$$
-
-La $j$-ième colonne contient les coordonnées de $A|e_j\rangle$. Si les colonnes d’une matrice unitaire $W$ sont les nouveaux vecteurs de base exprimés dans l’ancienne base, alors
-
-$$
-[A]_{\mathrm{nouvelle}}
-=
-W^\dagger[A]_{\mathrm{ancienne}}W.
-$$
-
-Les coefficients changent ; les valeurs propres et les probabilités physiques ne changent pas.
-
-Deux exemples déjà rencontrés l’illustrent :
-
-$$
-[S_z]_{z}
-=
-\frac{\hbar}{2}
-\begin{pmatrix}1&0\\0&-1\end{pmatrix},
-$$
-
-tandis que le Hamiltonien de l’ammoniac est
-
-$$
-[H]_{e/g}
-=
-\begin{pmatrix}E_e&0\\0&E_g\end{pmatrix}
-$$
-
-dans sa base d’énergie, mais
-
-$$
-[H]_{L/R}
-=
-\begin{pmatrix}E_0&-J\\-J&E_0\end{pmatrix}
-$$
-
-dans la base localisée.
-
-## 1.5 La polarisation comme cas particulier
-
-L’analyseur $H/V$ du carnet 01 définit sans ambiguïté les deux projecteurs
-
-$$
-P_H=|H\rangle\langle H|,
-\qquad
-P_V=|V\rangle\langle V|.
-$$
-
-Mais les étiquettes $H$ et $V$ ne déterminent pas à elles seules une grandeur numérique unique. Selon ce que l’on souhaite enregistrer, on peut construire par exemple
-
-$$
-N_H=P_H
-$$
-
-pour coder $H$ par $1$ et $V$ par $0$, ou
-
-$$
-Z_{HV}=P_H-P_V
-$$
-
-pour coder les deux sorties par $+1$ et $-1$. La moyenne de $Z_{HV}$ mesure alors le déséquilibre de polarisation, relié à un paramètre de Stokes.
-
-Le même appareil projectif peut ainsi alimenter plusieurs traitements numériques. C’est pourquoi la polarisation seule motivait mal l’unicité d’une observable, tandis que Stern–Gerlach possédait d’emblée une calibration physique en unités de moment cinétique.
-
-## 1.6 Toutes les observables de dimension deux
-
-Les quatre matrices
-
-$$
-I,\qquad\sigma_x,\qquad\sigma_y,\qquad\sigma_z
-$$
-
-forment une base réelle de l’espace des matrices hermitiennes $2\times2$. Toute observable sur $\mathbb C^2$ s’écrit donc de manière unique
-
-$$
-\boxed{
-A=a_0I+\mathbf a\cdot\boldsymbol\sigma,
-\qquad
-a_0\in\mathbb R,
-\quad
-\mathbf a\in\mathbb R^3.
-}
-$$
-
-Si $\mathbf a\neq0$, ses deux valeurs propres sont
-
-$$
-a_\pm=a_0\pm\|\mathbf a\|,
-$$
-
-et les projecteurs correspondants sont
-
-$$
-P_\pm
-=
-\frac12
-\left(
-I\pm\widehat{\mathbf a}\cdot\boldsymbol\sigma
-\right),
-\qquad
-\widehat{\mathbf a}=\frac{\mathbf a}{\|\mathbf a\|}.
-$$
-
-Cette seule forme contient les exemples précédents : $S_{\mathbf n}=(\hbar/2)\mathbf n\cdot\boldsymbol\sigma$, tandis que le Hamiltonien de l’ammoniac vaut $E_0I-J\sigma_x$ dans la base $L/R$.
-
-# 2. Distribution, moyenne et dispersion
-
-## 2.1 Des probabilités aux comptages
-
-Pour
-
-$$
-A=\sum_k a_kP_k,
-$$
-
-la règle de Born fournit toute la distribution :
-
-$$
-p_k=P(a_k\mid\psi)=\langle\psi|P_k|\psi\rangle.
-$$
-
-Après $N$ préparations identiques, si la valeur $a_k$ apparaît $N_k$ fois,
-
-$$
-f_k=\frac{N_k}{N}
-$$
-
-est sa fréquence empirique. Les $f_k$ fluctuent d’une série à l’autre et se rapprochent des $p_k$ lorsque $N$ devient grand.
-
-Pour un spin préparé dans un état tel que
-
-$$
-P(+z)=0{,}7,
-\qquad
-P(-z)=0{,}3,
-$$
-
-une série de $1000$ atomes pourrait donner $703$ et $297$ impacts. Une autre série ne donnerait pas exactement les mêmes nombres.
-
-## 2.2 L’espérance
-
-La moyenne empirique des valeurs affichées est
-
-$$
-\overline A_N=\sum_k a_k\frac{N_k}{N}.
-$$
-
-Lorsque les fréquences se stabilisent,
-
-$$
-\overline A_N
-\longrightarrow
-\sum_k a_kp_k.
-$$
-
-En remplaçant $p_k$ par la règle de Born,
-
-$$
-\sum_k a_kp_k
-=
-\sum_k a_k\langle\psi|P_k|\psi\rangle
-=
-\left\langle\psi\left|
-\sum_k a_kP_k
-\right|\psi\right\rangle.
-$$
-
-La somme entre parenthèses est précisément $A$. On obtient donc
-
-$$
-\boxed{
-\langle A\rangle_\psi
-=
-\sum_k a_kP(a_k\mid\psi)
-=
-\langle\psi|A|\psi\rangle.
-}
-$$
-
-La formule matricielle n’est pas une règle supplémentaire tombée du ciel : elle est la moyenne statistique ordinaire, écrite à l’aide de la décomposition spectrale.
-
-L’espérance n’est pas nécessairement une valeur possible. Si $S_z$ donne $\pm\hbar/2$ avec probabilités égales,
-
-$$
-\langle S_z\rangle=0,
-$$
-
-mais aucun atome ne produit le résultat zéro.
-
-## 2.3 La variance
-
-La dispersion de la distribution est
-
-$$
-(\Delta A)^2
-=
-\sum_k(a_k-\langle A\rangle)^2p_k.
-$$
-
-Le même calcul spectral donne
-
-$$
-\boxed{
-(\Delta A)^2
-=
-\langle A^2\rangle-\langle A\rangle^2.
-}
-$$
-
-En effet,
-
-$$
-A^2
-=
-\left(\sum_j a_jP_j\right)
-\left(\sum_k a_kP_k\right)
-=
-\sum_k a_k^2P_k,
-$$
-
-car $P_jP_k=\delta_{jk}P_k$.
-
-La variance est nulle exactement lorsque l’état appartient à un sous-espace propre de $A$. Une valeur certaine correspond donc à une distribution sans dispersion.
-
-# 3. L’état après une mesure
-
-## 3.1 Conditionner sur le résultat obtenu
-
-La règle de Born décrit la répartition d’un ensemble d’essais. Si un essai particulier donne $a_k$, l’état à employer pour prévoir la suite est
+Si le résultat $a_k$ est effectivement obtenu, $P_k|\psi\rangle$ conserve précisément la composante compatible avec ce résultat. Sa norme vaut $\sqrt{p_k}$ ; il faut donc la diviser par ce nombre pour retrouver un état normalisé :
 
 $$
 \boxed{
@@ -398,45 +210,43 @@ $$
 \longmapsto
 |\psi_k\rangle
 =
-\frac{P_k|\psi\rangle}
-{\sqrt{\langle\psi|P_k|\psi\rangle}}.
+\frac{P_k|\psi\rangle}{\sqrt{p_k}}.
 }
 $$
 
-Le projecteur conserve la composante compatible avec le résultat ; le dénominateur la normalise. Comme $P_k^2=P_k$,
+Une seconde mesure identique redonne immédiatement le même résultat, car
 
 $$
 P_k|\psi_k\rangle=|\psi_k\rangle.
 $$
 
-Une répétition immédiate de la même mesure idéale redonne donc $a_k$ avec certitude.
+La première mesure a transformé une possibilité en nouvelle préparation certaine pour l’appareil qui vient de répondre.
 
-## 3.2 Une valeur peut correspondre à plusieurs états
+## 2.4 Un résultat peut laisser plusieurs directions possibles
 
-Dans $\mathbb C^3$, considérons
-
-$$
-A
-=
-0\bigl(|1\rangle\langle1|+|2\rangle\langle2|\bigr)
-+1|3\rangle\langle3|.
-$$
-
-La valeur $0$ correspond au plan
+Imaginons un système de dimension trois, de base orthonormée
 
 $$
-E_0=\operatorname{Vect}(|1\rangle,|2\rangle)
+|1\rangle,\quad |2\rangle,\quad |3\rangle.
 $$
 
-et au projecteur
+L’appareil ne cherche pas à distinguer ces trois directions. Il répond seulement à la question : « l’état est-il dans la direction $|3\rangle$ ? » Ses deux voyants affichent
 
 $$
+1\quad\text{pour « oui »},
+\qquad
+0\quad\text{pour « non »}.
+$$
+
+Les deux projecteurs sont
+
+$$
+P_1=|3\rangle\langle3|,
+\qquad
 P_0=|1\rangle\langle1|+|2\rangle\langle2|.
 $$
 
-On dit que la valeur propre $0$ est **dégénérée**.
-
-Pour
+Le résultat $0$ correspond à tout le plan engendré par $|1\rangle$ et $|2\rangle$. Pour
 
 $$
 |\psi\rangle
@@ -444,356 +254,505 @@ $$
 \frac{|1\rangle+|2\rangle+|3\rangle}{\sqrt3},
 $$
 
-on trouve
+les probabilités sont
 
 $$
-P(0)=\frac23,
+P(0)=\langle\psi|P_0|\psi\rangle=\frac23,
 \qquad
 P(1)=\frac13.
 $$
 
-Si le résultat est $0$,
+Si le voyant $0$ s’allume, l’état conditionné est
 
 $$
 |\psi_0\rangle
 =
+\frac{P_0|\psi\rangle}{\sqrt{2/3}}
+=
 \frac{|1\rangle+|2\rangle}{\sqrt2}.
 $$
 
-La mesure a établi que l’état appartient au plan $E_0$ ; elle n’a pas distingué $|1\rangle$ de $|2\rangle$. La superposition à l’intérieur du sous-espace propre est conservée par cette projection idéale.
+L’appareil a exclu la direction $|3\rangle$, mais il n’a pas cherché à distinguer $|1\rangle$ et $|2\rangle$. La cohérence entre ces deux composantes subsiste. On dit que la valeur propre $0$ est **dégénérée**.
 
-## 3.3 Quatre objets à ne pas confondre
-
-| objet | rôle physique | action typique |
-|---|---|---|
-| état $|\psi\rangle$ | préparation et prédictions | fournit des amplitudes |
-| observable $A$ | grandeur mesurée | associe valeurs et sous-espaces propres |
-| projecteur $P_k$ | résultat sélectionné | extrait et conditionne une composante |
-| unitaire $U$ | transformation sans résultat enregistré | transforme déterministement l’état |
-
-En particulier,
+::: {.callout-note collapse="true" title="Pourquoi les observables sont hermitiennes"}
+Les valeurs $a_k$ sont réelles et les projecteurs orthogonaux vérifient $P_k^\dagger=P_k$. Ainsi,
 
 $$
-A|\psi\rangle
+A^\dagger
+=
+\sum_k a_kP_k^\dagger
+=A.
 $$
 
-n’est généralement ni une valeur mesurée, ni l’état après la mesure. Les résultats sont les valeurs propres $a_k$ ; les états conditionnés sont construits avec les projecteurs $P_k$.
+L’observable est donc hermitienne, ou auto-adjointe en dimension finie.
 
-## 3.4 Mesures compatibles
-
-Deux observables $A$ et $B$ sont compatibles lorsqu’elles peuvent être diagonalisées dans une même base orthonormée. En dimension finie, cela équivaut à
+Le théorème spectral affirme la réciproque : toute matrice hermitienne possède des valeurs propres réelles et une décomposition
 
 $$
-\boxed{[A,B]=AB-BA=0.}
+A=\sum_k a_kP_k
 $$
 
-Si $[A,B]\neq0$, l’ordre des projections peut changer les statistiques. L’expérience $z\rightarrow x\rightarrow z$ du carnet 02 en donne l’exemple :
+par projecteurs orthogonaux. Les matrices hermitiennes ont donc exactement la structure requise pour représenter les mesures projectives à valeurs réelles.
+
+Dans une base $(|e_1\rangle,\ldots,|e_n\rangle)$, les coefficients sont
 
 $$
-[S_z,S_x]=i\hbar S_y\neq0.
+[A]_{ij}=\langle e_i|A|e_j\rangle.
 $$
 
-Une mesure intermédiaire de $S_x$ transforme un état certain pour $S_z$ en un état qui donne les deux valeurs de $S_z$ à parts égales.
+Si les colonnes de $W$ sont les nouveaux vecteurs de base exprimés dans l’ancienne base,
 
-::: {.callout-warning title="Incompatibilité et précision expérimentale"}
-Deux appareils peuvent être individuellement très précis tout en mesurant des observables incompatibles. La non-commutation ne décrit pas un défaut de fabrication ; elle exprime que les sous-espaces de réponses certaines ne coïncident pas.
+$$
+[A]_{\mathrm{nouvelle}}
+=W^\dagger[A]_{\mathrm{ancienne}}W.
+$$
 :::
 
-## 3.5 La relation d’incertitude
-
-Posons
+::: {.callout-tip collapse="true" title="Toutes les observables sur $\mathbb C^2$"}
+Les matrices
 
 $$
-|f_A\rangle=(A-\langle A\rangle I)|\psi\rangle,
+I,\qquad\sigma_x,\qquad\sigma_y,\qquad\sigma_z
+$$
+
+forment une base réelle de l’espace des matrices hermitiennes $2\times2$. Toute observable sur $\mathbb C^2$ s’écrit donc
+
+$$
+A=a_0I+\mathbf a\cdot\boldsymbol\sigma,
 \qquad
-|f_B\rangle=(B-\langle B\rangle I)|\psi\rangle.
+a_0\in\mathbb R,
+\quad
+\mathbf a\in\mathbb R^3.
 $$
 
-Leurs normes sont $\Delta A$ et $\Delta B$. Cauchy–Schwarz donne
+Si $\mathbf a\neq0$, ses valeurs propres et ses projecteurs sont
 
 $$
-\Delta A\,\Delta B
-\geq
-|\langle f_A|f_B\rangle|.
+a_\pm=a_0\pm\|\mathbf a\|,
 $$
 
-En ne conservant que la partie imaginaire du produit scalaire,
+$$
+P_\pm
+=
+\frac12\left(I\pm\widehat{\mathbf a}\cdot\boldsymbol\sigma\right).
+$$
+
+Cette algèbre contient notamment
+
+$$
+S_{\mathbf n}=\frac{\hbar}{2}\mathbf n\cdot\boldsymbol\sigma
+$$
+
+et, dans la base localisée de l’ammoniac,
+
+$$
+H=E_0I-J\sigma_x.
+$$
+:::
+
+::: {.callout-note collapse="true" title="Les sorties $H/V$ et leur codage numérique"}
+L’analyseur $H/V$ définit d’abord les alternatives physiques
+
+$$
+P_H=|H\rangle\langle H|,
+\qquad
+P_V=|V\rangle\langle V|.
+$$
+
+On peut ensuite attribuer différents nombres aux deux sorties. Par exemple,
+
+$$
+N_H=P_H
+$$
+
+code $H$ par $1$ et $V$ par $0$, tandis que
+
+$$
+Z_{HV}=P_H-P_V
+$$
+
+les code par $+1$ et $-1$. Les projecteurs — donc les alternatives physiques et leurs probabilités — sont les mêmes ; seule la fonction numérique appliquée aux résultats change.
+:::
+
+# 3. Ce que disent de nombreuses répétitions
+
+## 3.1 La distribution avant ses résumés
+
+Préparons $N$ fois le même état et mesurons toujours la même observable
+
+$$
+A=\sum_k a_kP_k.
+$$
+
+Si le résultat $a_k$ apparaît $N_k$ fois, sa fréquence empirique est
+
+$$
+f_k=\frac{N_k}{N}.
+$$
+
+Les nombres $N_k$ fluctuent d’une série à l’autre. Lorsque $N$ devient grand, les fréquences se stabilisent autour des probabilités
+
+$$
+p_k=\langle\psi|P_k|\psi\rangle.
+$$
+
+La liste complète des $p_k$ est la **distribution** de la mesure. Elle constitue la prédiction la plus riche : elle indique la fréquence attendue de chaque résultat possible.
+
+## 3.2 Deux nombres qui résument la distribution
+
+La moyenne empirique des valeurs enregistrées vaut
+
+$$
+\overline A_N=\sum_k a_k\frac{N_k}{N}.
+$$
+
+Quand les fréquences se rapprochent des probabilités,
+
+$$
+\overline A_N
+\longrightarrow
+\sum_k a_kp_k.
+$$
+
+En utilisant la décomposition de $A$,
+
+$$
+\begin{aligned}
+\sum_k a_kp_k
+&=\sum_k a_k\langle\psi|P_k|\psi\rangle \\
+&=\left\langle\psi\left|\sum_k a_kP_k\right|\psi\right\rangle \\
+&=\langle\psi|A|\psi\rangle.
+\end{aligned}
+$$
+
+Ainsi,
 
 $$
 \boxed{
-\Delta A\,\Delta B
-\geq
-\frac12\left|\langle[A,B]\rangle\right|.
+\langle A\rangle_\psi
+=
+\sum_k a_kp_k
+=
+\langle\psi|A|\psi\rangle.
 }
 $$
 
-Pour le spin,
+L’espérance est donc la limite d’une moyenne de nombreuses valeurs réellement enregistrées. Elle n’est généralement pas un résultat individuel. Si $S_z$ donne $+\hbar/2$ et $-\hbar/2$ à parts égales, son espérance vaut zéro, mais aucun atome ne sort avec un spin nul.
+
+La variance résume l’étalement de la même distribution :
 
 $$
-\Delta S_x\,\Delta S_y
-\geq
-\frac{\hbar}{2}|\langle S_z\rangle|.
+\boxed{
+(\Delta A)^2
+=
+\sum_k(a_k-\langle A\rangle)^2p_k
+=
+\langle A^2\rangle-\langle A\rangle^2.
+}
 $$
 
-Dans l’état $|+z\rangle$, les deux mesures $x$ et $y$ sont équiprobables et
+Elle est nulle exactement lorsque l’état appartient à un sous-espace propre de $A$ : dans ce cas, un seul résultat possède une probabilité non nulle.
+
+::: {.callout-important title="Distribution, espérance, résultat"}
+La distribution $\{p_k\}$ prédit tous les comptages possibles. L’espérance et la variance en sont deux résumés. Le résultat d’un essai reste toujours l’une des valeurs propres $a_k$.
+:::
+
+# 4. Transformer sans mesurer
+
+## 4.1 Une autre opération physique
+
+Une lame de phase ne sépare pas le faisceau lumineux. Un champ magnétique uniforme peut faire tourner un spin sans produire deux traces. Une impulsion micro-onde peut transférer progressivement une molécule entre deux niveaux avant toute détection.
+
+Dans les trois cas, aucun résultat n’est enregistré pendant l’opération : tous les états sont transformés suivant une même règle linéaire
 
 $$
-\Delta S_x=\Delta S_y=\frac{\hbar}{2}.
+|\psi\rangle\longmapsto U|\psi\rangle.
 $$
 
-La relation porte sur les dispersions de deux distributions préparées dans le même état. Elle ne décrit pas simplement une perturbation mécanique produite par le premier appareil.
+Pour que le nouvel état reste normalisé quelle que soit la préparation, il faut
 
-# 4. Transformations réversibles
+$$
+\langle U\psi|U\psi\rangle
+=
+\langle\psi|\psi\rangle.
+$$
 
-## 4.1 Une opération sans résultat enregistré
+Cette condition s’écrit
 
-Une lame de phase agit sur la polarisation selon
+$$
+\boxed{U^\dagger U=UU^\dagger=I.}
+$$
+
+Un tel opérateur est **unitaire**. Il conserve les produits scalaires, donc les normes, l’orthogonalité et les probabilités de transition. Il est réversible :
+
+$$
+U^{-1}=U^\dagger.
+$$
+
+| opération | résultat enregistré pendant l’action ? | description |
+|---|---:|---|
+| lame de phase | non | unitaire $U_\delta$ |
+| rotation cohérente d’un spin | non | unitaire $U_{\mathbf n}(\alpha)$ |
+| impulsion de Rabi idéale | non | unitaire dépendant de la durée |
+| analyseur ou Stern–Gerlach avec détection | oui | projecteurs $P_k$ et résultat $a_k$ |
+
+## 4.2 Une lame rend la phase visible plus tard
+
+Dans la base $H/V$, une lame de phase idéale agit selon
 
 $$
 U_\delta|H\rangle=|H\rangle,
 \qquad
-U_\delta|V\rangle=e^{i\delta}|V\rangle.
+U_\delta|V\rangle=e^{i\delta}|V\rangle,
 $$
 
-Elle ne sépare pas le faisceau et n’enregistre aucune valeur. Sa matrice est
+soit
 
 $$
 U_\delta
 =
-\begin{pmatrix}1&0\\0&e^{i\delta}\end{pmatrix}.
+\begin{pmatrix}
+1&0\\
+0&e^{i\delta}
+\end{pmatrix}.
 $$
 
-Elle vérifie
+Pour une polarisation diagonale,
 
 $$
-U_\delta^\dagger U_\delta=I.
-$$
-
-Un opérateur $U$ qui satisfait
-
-$$
-U^\dagger U=UU^\dagger=I
-$$
-
-est **unitaire**. Il conserve les produits scalaires :
-
-$$
-\langle U\phi|U\psi\rangle
+U_\delta|D\rangle
 =
-\langle\phi|\psi\rangle.
+\frac{|H\rangle+e^{i\delta}|V\rangle}{\sqrt2}.
 $$
 
-Les normes, l’orthogonalité et les probabilités de transition sont donc préservées. L’opération est réversible, avec $U^{-1}=U^\dagger$.
+Une mesure $H/V$ reste équilibrée, car les modules des deux amplitudes n’ont pas changé. En revanche,
 
-## 4.2 Les rotations du spin
+$$
+P(D)
+=
+\bigl|\langle D|U_\delta|D\rangle\bigr|^2
+=
+\cos^2\frac{\delta}{2}.
+$$
 
+La lame n’a produit aucun résultat ; elle a modifié une phase relative que l’analyseur $D/A$ convertit ensuite en fréquences de détection.
+
+::: {.callout-note collapse="true" title="Rotations du spin et $SU(2)$"}
 Une rotation d’angle $\alpha$ autour de l’axe $\mathbf n$ est représentée par
 
 $$
 U_{\mathbf n}(\alpha)
 =
-\exp\left(
--\frac{i\alpha}{\hbar}S_{\mathbf n}
-\right)
+\exp\left(-\frac{i\alpha}{\hbar}S_{\mathbf n}\right)
 =
-\exp\left(
--i\frac{\alpha}{2}\mathbf n\cdot\boldsymbol\sigma
-\right).
+\exp\left(-i\frac{\alpha}{2}\mathbf n\cdot\boldsymbol\sigma\right).
 $$
 
 Comme $(\mathbf n\cdot\boldsymbol\sigma)^2=I$,
 
 $$
-\boxed{
 U_{\mathbf n}(\alpha)
 =
 \cos\frac{\alpha}{2}I
 -i\sin\frac{\alpha}{2}\mathbf n\cdot\boldsymbol\sigma.
-}
 $$
 
-Sur la sphère de Bloch, cet opérateur fait tourner le vecteur d’état d’un angle $\alpha$ autour de $\mathbf n$.
-
-Pour un tour complet,
+Ces opérateurs appartiennent à $SU(2)$. Les opérateurs $U$ et $-U$ produisent la même rotation du vecteur de Bloch. Ainsi,
 
 $$
 U_{\mathbf n}(2\pi)=-I.
 $$
 
-Le ket change de signe, mais le rayon reste le même. Le signe devient observable seulement s’il est comparé à une branche cohérente qui n’a pas subi la rotation ; il constitue alors une phase relative.
-
-::: {.callout-note title="$SU(2)$ et les rotations de l’espace"}
-Les rotations ordinaires forment le groupe $SO(3)$, tandis que les opérateurs qui agissent sur les états de spin $1/2$ appartiennent à $SU(2)$. Les deux opérateurs $U$ et $-U$ produisent la même rotation du vecteur de Bloch. C’est pourquoi un tour de $2\pi$ rend le même point de la sphère tout en changeant le signe du ket.
+Le ket change de signe après un tour, mais le rayon reste le même. Ce signe ne devient observable que s’il constitue une phase relative par rapport à une autre branche cohérente.
 :::
 
-# 5. Évolution temporelle
+# 5. Faire évoluer un système fermé
 
-## 5.1 Le générateur d’une évolution continue
+## 5.1 L’énergie gouverne les phases
 
-Notons $U(t)$ l’évolution d’un système fermé pendant la durée $t$. Si les conditions restent constantes,
+Dans le carnet 03, la spectroscopie a d’abord présenté le Hamiltonien $H$ comme l’observable énergie :
 
 $$
-U(0)=I,
+H|E_k\rangle=E_k|E_k\rangle.
+$$
+
+L’équation de Schrödinger lui donne un second rôle. Pour un système fermé,
+
+$$
+\boxed{
+i\hbar\frac{d}{dt}|\psi(t)\rangle
+=H(t)|\psi(t)\rangle.
+}
+$$
+
+Lorsque $H$ ne dépend pas du temps,
+
+$$
+\boxed{
+|\psi(t)\rangle
+=U(t)|\psi(0)\rangle,
 \qquad
-U(t+s)=U(t)U(s).
+U(t)=e^{-iHt/\hbar}.
+}
 $$
 
-Pour un temps infinitésimal $dt$, une évolution différentiable s’écrit
+Dans la base d’énergie,
 
 $$
-U(dt)=I+K\,dt+o(dt).
+H=\sum_k E_kP_k,
 $$
 
-L’unitarité impose
+donc
+
+$$
+U(t)=\sum_k e^{-iE_kt/\hbar}P_k.
+$$
+
+Chaque composante d’énergie conserve son module et acquiert une phase. Pour deux niveaux $E_1$ et $E_2$, leur phase relative évolue à la pulsation
+
+$$
+\omega_{21}=\frac{E_2-E_1}{\hbar}.
+$$
+
+Une mesure dans la base d’énergie ne voit pas cette phase. Une mesure dans une autre base mélange les composantes et la transforme en oscillation des probabilités, comme dans l’ammoniac.
+
+## 5.2 L’origine des énergies ne change pas la physique
+
+Remplaçons toutes les énergies par $E_k+c$. Le Hamiltonien devient
+
+$$
+H'=H+cI
+$$
+
+et l’état évolué vaut
+
+$$
+e^{-iH't/\hbar}|\psi(0)\rangle
+=
+e^{-ict/\hbar}e^{-iHt/\hbar}|\psi(0)\rangle.
+$$
+
+Le facteur supplémentaire est une phase globale. Il disparaît de toutes les probabilités. Seules les différences d’énergie déterminent les phases relatives observables.
+
+::: {.callout-note collapse="true" title="Pourquoi le générateur est hermitien"}
+Supposons qu’une évolution continue et unitaire possède, pendant un temps très court $dt$, la forme
+
+$$
+U(dt)=I+K\,dt+O(dt^2).
+$$
+
+L’unitarité donne
 
 $$
 U(dt)^\dagger U(dt)
 =
-I+(K^\dagger+K)dt+o(dt)
-=
-I.
+I+(K^\dagger+K)dt+O(dt^2)
+=I.
 $$
 
-Il faut donc
+Le terme du premier ordre doit s’annuler :
 
 $$
 K^\dagger=-K.
 $$
 
-On peut écrire
+On peut donc écrire $K=-iG$ avec $G^\dagger=G$. L’algèbre montre que le générateur d’une évolution unitaire continue est hermitien. Le postulat dynamique identifie ensuite ce générateur à l’énergie divisée par $\hbar$ :
 
 $$
-K=-iG,
-\qquad
-G^\dagger=G,
+G=\frac{H}{\hbar}.
 $$
 
-où $G$ a la dimension d’une pulsation. L’unitarité montre ainsi que toute évolution continue possède un générateur hermitien.
+Cette dernière identification est une loi physique ; elle ne découle pas de l’unitarité seule.
+:::
 
-La loi dynamique de la mécanique quantique identifie ce générateur à l’observable énergie divisée par $\hbar$ :
+# 6. Un calcul complet : la précession de Larmor
 
-$$
-\boxed{G=\frac{H}{\hbar}.}
-$$
+## 6.1 Le protocole
 
-Cette identification est un postulat physique supplémentaire ; elle ne résulte pas de l’algèbre seule.
-
-## 5.2 L’équation de Schrödinger
-
-Pour un temps court,
+Un Stern–Gerlach selon $x$ prépare des spins dans l’état $|+x\rangle$. Les atomes traversent ensuite pendant une durée $t$ une région où règne un champ magnétique uniforme
 
 $$
-U(dt)
+\mathbf B=B\mathbf e_z.
+$$
+
+Enfin, un second Stern–Gerlach selon $x$ sépare les résultats $+\hbar/2$ et $-\hbar/2$. Pour chaque durée $t$, on compte les impacts dans les deux sorties.
+
+La chaîne est donc
+
+$$
+|+x\rangle
+\longrightarrow
+U(t)|+x\rangle
+\longrightarrow
+\text{mesure de }S_x
+\longrightarrow
+\pm\frac{\hbar}{2}.
+$$
+
+## 6.2 Le Hamiltonien et l’état évolué
+
+Le moment magnétique est proportionnel au spin. Son énergie dans le champ conduit au Hamiltonien
+
+$$
+H=-\boldsymbol\mu\cdot\mathbf B
+=-\gamma BS_z.
+$$
+
+Posons $\Omega=-\gamma B$. Comme
+
+$$
+S_z=\frac{\hbar}{2}\sigma_z,
+$$
+
+on obtient
+
+$$
+H=\Omega S_z
 =
-I-\frac{i}{\hbar}H\,dt+o(dt).
+\frac{\hbar\Omega}{2}\sigma_z.
 $$
 
-Puisque
+L’état initial se décompose dans la base d’énergie :
 
 $$
-|\psi(t+dt)\rangle=U(dt)|\psi(t)\rangle,
-$$
-
-on obtient, à la limite,
-
-$$
-\boxed{
-i\hbar\frac{d}{dt}|\psi(t)\rangle
-=
-H|\psi(t)\rangle.
-}
-$$
-
-Si $H$ ne dépend pas du temps,
-
-$$
-\boxed{
-U(t)=e^{-iHt/\hbar}.
-}
-$$
-
-Dans une base d’énergie,
-
-$$
-H=\sum_kE_kP_k
-$$
-
-et donc
-
-$$
-U(t)=\sum_ke^{-iE_kt/\hbar}P_k.
-$$
-
-Chaque composante d’énergie acquiert sa propre phase. Les différences d’énergie deviennent des vitesses de phase relative, comme dans l’oscillation de l’ammoniac.
-
-## 5.3 Commutateurs et conservation
-
-Pour une observable $A$ sans dépendance temporelle explicite,
-
-$$
-\frac{d}{dt}\langle A\rangle
-=
-\frac{i}{\hbar}\langle[H,A]\rangle.
-$$
-
-Si
-
-$$
-[H,A]=0,
-$$
-
-la moyenne de $A$ est constante. En dimension finie, les projecteurs spectraux de $A$ commutent alors avec $H$ : toute la distribution des résultats de $A$ est conservée.
-
-En particulier, $[H,H]=0$ ; l’énergie d’un système fermé dont le Hamiltonien ne dépend pas explicitement du temps est conservée.
-
-Le changement
-
-$$
-H\longmapsto H+cI
-$$
-
-multiplie l’état par la phase globale $e^{-ict/\hbar}$ et ne modifie aucune probabilité. Seules les différences d’énergie ont un effet observable sur l’évolution.
-
-# 6. La précession d’un spin
-
-Plaçons un spin $1/2$ dans un champ uniforme $\mathbf B=B\mathbf e_z$. Le Hamiltonien magnétique est
-
-$$
-H=-\boldsymbol\mu\cdot\mathbf B=-\gamma BS_z.
-$$
-
-Posons $\Omega=-\gamma B$. Alors
-
-$$
-H=\Omega S_z=\frac{\hbar\Omega}{2}\sigma_z.
-$$
-
-Préparons
-
-$$
-|\psi(0)\rangle=|+x\rangle
+|+x\rangle
 =
 \frac{|+z\rangle+|-z\rangle}{\sqrt2}.
 $$
 
-Les deux composantes sont des états d’énergie et acquièrent des phases opposées :
+Les deux composantes acquièrent des phases opposées :
 
 $$
+\boxed{
 |\psi(t)\rangle
 =
 \frac{
 e^{-i\Omega t/2}|+z\rangle
 +e^{i\Omega t/2}|-z\rangle
 }{\sqrt2}.
+}
 $$
 
-Une mesure selon $z$ reste équiprobable :
+## 6.3 La mesure convertit la phase en comptages
+
+La sortie $+x$ correspond au projecteur
 
 $$
-P(+z)=P(-z)=\frac12.
+P_{+x}=|+x\rangle\langle+x|.
 $$
 
-Une mesure selon $x$ révèle en revanche la phase accumulée :
+Calculons d’abord l’amplitude :
+
+$$
+\begin{aligned}
+\langle+x|\psi(t)\rangle
+&=
+\frac12\left(e^{-i\Omega t/2}+e^{i\Omega t/2}\right) \\
+&=\cos\frac{\Omega t}{2}.
+\end{aligned}
+$$
+
+La règle de Born donne alors
 
 $$
 \boxed{
@@ -803,232 +762,393 @@ P(-x,t)=\sin^2\frac{\Omega t}{2}.
 }
 $$
 
-| délai | $P(+x)$ | $P(-x)$ |
-|---|---:|---:|
-| $0$ | $1$ | $0$ |
-| $\pi/(2|\Omega|)$ | $1/2$ | $1/2$ |
-| $\pi/|\Omega|$ | $0$ | $1$ |
-| $2\pi/|\Omega|$ | $1$ | $0$ |
+Pour des séries de $1000$ atomes, on attend des comptages proches de ceux-ci :
 
-![](assets/larmor-precession.svg){fig-alt="Le vecteur de Bloch décrit un cône autour de l’axe du champ magnétique." fig-cap="Le Hamiltonien transforme la différence d’énergie entre $|+z\rangle$ et $|-z\rangle$ en une précession du vecteur de Bloch." width=72%}
+| durée | $P(+x)$ | impacts $+x$ attendus | impacts $-x$ attendus |
+|---|---:|---:|---:|
+| $0$ | $1$ | $1000$ | $0$ |
+| $\pi/(2|\Omega|)$ | $1/2$ | $500$ | $500$ |
+| $\pi/|\Omega|$ | $0$ | $0$ | $1000$ |
+| $2\pi/|\Omega|$ | $1$ | $1000$ | $0$ |
 
-Ce calcul mobilise toute la chaîne : $H$ fixe les énergies, $U(t)$ fait évoluer l’état, les projecteurs de $S_x$ définissent les résultats et la règle de Born fournit les comptages.
+Les comptages réels fluctuent autour de ces nombres. En répétant le balayage de $t$, les deux fréquences dessinent des oscillations complémentaires.
 
-# 7. Les postulats en dimension finie
+![](assets/larmor-precession.svg){fig-alt="Le vecteur de Bloch part de l’axe x et tourne autour de l’axe z imposé par le champ magnétique." fig-cap="La différence d’énergie entre $|+z\rangle$ et $|-z\rangle$ produit une phase relative ; la mesure selon $x$ la transforme en oscillation des comptages." width="72%"}
 
-## 7.1 État
+Une mesure selon $z$ donnerait au contraire $1/2$ et $1/2$ à tout instant : elle lit séparément les modules des deux composantes d’énergie et reste insensible à leur phase relative. Le choix de l’observable détermine donc quelle information de l’état devient visible.
 
-À un système quantique est associé un espace de Hilbert complexe $\mathcal H$. Un état pur est représenté par un **rayon** :
+# 7. Deux rôles du commutateur
+
+## 7.1 Comparer deux mesures
+
+Deux observables $A$ et $B$ sont **compatibles** lorsqu’elles possèdent une base orthonormée commune de vecteurs propres. En dimension finie, cette propriété équivaut à
 
 $$
-\mathcal R_\psi
+\boxed{[A,B]=AB-BA=0.}
+$$
+
+Leurs projecteurs spectraux commutent alors : appliquer l’un puis l’autre ne dépend pas de l’ordre.
+
+Pour le spin,
+
+$$
+[S_z,S_x]=i\hbar S_y\neq0.
+$$
+
+L’expérience $z\to x\to z$ du carnet 02 en donnait la traduction directe. La mesure intermédiaire de $S_x$ sélectionne une direction qui contient à parts égales les deux composantes $+z$ et $-z$ ; la certitude initiale selon $z$ est donc perdue.
+
+La non-commutation n’exprime pas un manque de précision des appareils. Elle signifie que les états certains des deux questions ne coïncident pas.
+
+## 7.2 Reconnaître une grandeur conservée
+
+Pour une observable $A$ qui ne dépend pas explicitement du temps, l’équation de Schrödinger donne
+
+$$
+\boxed{
+\frac{d}{dt}\langle A\rangle
 =
-\{\lambda|\psi\rangle\,;\ \lambda\in\mathbb C,\ \lambda\neq0\}.
-$$
-
-Tous les multiples complexes non nuls indiquent la même direction physique. Pour calculer les probabilités, on choisit un représentant normalisé,
-
-$$
-\langle\psi|\psi\rangle=1.
-$$
-
-Parmi les représentants normalisés du même rayon, il ne reste que les phases globales :
-
-$$
-|\psi\rangle\sim e^{i\phi}|\psi\rangle.
-$$
-
-## 7.2 Observable et résultats
-
-Une grandeur mesurable est représentée par un opérateur auto-adjoint
-
-$$
-A=\sum_k a_kP_k.
-$$
-
-Les résultats possibles sont les valeurs propres réelles $a_k$. Le projecteur $P_k$ porte sur le sous-espace des états qui donnent $a_k$ avec certitude.
-
-## 7.3 Probabilités
-
-Dans l’état normalisé $|\psi\rangle$,
-
-$$
-\boxed{
-P(a_k\mid\psi)=\langle\psi|P_k|\psi\rangle.
+\frac{i}{\hbar}\langle[H,A]\rangle.
 }
 $$
 
-## 7.4 État conditionné
+Si $[H,A]=0$, l’espérance est constante. En dimension finie, les projecteurs spectraux de $A$ commutent également avec $H$ : toute la distribution des résultats de $A$ est alors conservée.
 
-Si une mesure projective idéale donne effectivement $a_k$,
-
-$$
-\boxed{
-|\psi\rangle
-\longmapsto
-\frac{P_k|\psi\rangle}
-{\sqrt{\langle\psi|P_k|\psi\rangle}}.
-}
-$$
-
-## 7.5 Évolution d’un système fermé
-
-Entre deux mesures, l’évolution est unitaire. Elle est gouvernée par le Hamiltonien :
+Dans l’expérience de Larmor,
 
 $$
-\boxed{
-i\hbar\frac{d}{dt}|\psi(t)\rangle
+[H,S_z]=0,
+\qquad
+[H,S_x]\neq0.
+$$
+
+Les probabilités de $S_z$ restent donc égales à $1/2$, tandis que celles de $S_x$ oscillent. Le même calcul algébrique explique exactement les deux observations.
+
+::: {.callout-note collapse="true" title="La relation d’incertitude"}
+Définissons les opérateurs centrés
+
+$$
+A'=A-\langle A\rangle I,
+\qquad
+B'=B-\langle B\rangle I.
+$$
+
+Leurs actions sur l’état ont pour normes $\Delta A$ et $\Delta B$. L’inégalité de Cauchy–Schwarz donne
+
+$$
+\Delta A\,\Delta B
+\geq
+\bigl|\langle\psi|A'B'|\psi\rangle\bigr|.
+$$
+
+Le module d’un nombre complexe est au moins égal au module de sa partie imaginaire. Or
+
+$$
+\operatorname{Im}\langle\psi|A'B'|\psi\rangle
 =
-H(t)|\psi(t)\rangle.
+\frac{1}{2i}\langle\psi|[A,B]|\psi\rangle.
+$$
+
+On obtient ainsi
+
+$$
+\boxed{
+\Delta A\,\Delta B
+\geq
+\frac12\bigl|\langle[A,B]\rangle\bigr|.
 }
 $$
 
-Lorsque $H$ est indépendant du temps,
-
-$$
-|\psi(t)\rangle=e^{-iHt/\hbar}|\psi(0)\rangle.
-$$
-
-# 8. Exercices
-
-## Exercice 1 — Construire une observable
-
-Un appareil possède trois résultats calibrés $-2$, $0$ et $5$, associés à trois états orthonormés $|u\rangle$, $|v\rangle$ et $|w\rangle$.
-
-1. Écrire l’observable.
-2. Donner sa matrice dans cette base.
-3. Calculer la distribution dans l’état $(|u\rangle+i|v\rangle+2|w\rangle)/\sqrt6$.
-
-::: {.callout-note collapse="true" title="Correction"}
-
-$$
-A=-2|u\rangle\langle u|+0|v\rangle\langle v|+5|w\rangle\langle w|,
-$$
-
-$$
-[A]_{u/v/w}=\operatorname{diag}(-2,0,5).
-$$
-
-Les probabilités sont $1/6$, $1/6$ et $4/6$.
+Cette relation compare les dispersions de deux distributions obtenues sur des ensembles préparés dans le même état. Elle ne signifie pas seulement qu’un premier appareil bouscule mécaniquement le système avant le second.
 :::
 
-## Exercice 2 — Deux codages de la polarisation
+# 8. Les postulats réunis
 
-Pour l’analyseur $H/V$, comparer
+Les expériences ont maintenant donné un sens physique à chaque élément du formalisme. En dimension finie, on peut les réunir en cinq règles.
+
+| règle | formulation | expérience qui l’a rendue visible |
+|---|---|---|
+| **état** | un état pur est un rayon de l’espace de Hilbert $\mathcal H$ | plusieurs kets qui ne diffèrent que par une phase globale donnent les mêmes probabilités |
+| **mesure** | une grandeur est décrite par $A=\sum_k a_kP_k$ | Stern–Gerlach associe $\pm\hbar/2$ aux directions propres du spin |
+| **probabilité** | $P(a_k\mid\psi)=\langle\psi|P_k|\psi\rangle$ | les fréquences de polarisation et de spin suivent les carrés des amplitudes |
+| **conditionnement** | après $a_k$, l’état devient $P_k|\psi\rangle/\sqrt{p_k}$ | une branche filtrée devient la préparation de l’analyseur suivant |
+| **évolution fermée** | $i\hbar\,d|\psi\rangle/dt=H|\psi\rangle$ | l’ammoniac et le spin convertissent des différences d’énergie en phases relatives |
+
+## 8.1 Pourquoi l’état est un rayon
+
+Le ket sert à représenter une direction dans l’espace des états. Tous les multiples complexes non nuls
 
 $$
-A=P_H,
+\lambda|\psi\rangle,
 \qquad
-B=P_H-P_V.
+\lambda\in\mathbb C,
+\quad
+\lambda\neq0,
 $$
 
-Calculer leurs valeurs possibles et leurs espérances dans $|D\rangle=(|H\rangle+|V\rangle)/\sqrt2$.
+définissent le même rayon. Pour calculer, on choisit un représentant normalisé. Si $|\psi\rangle$ et $\lambda|\psi\rangle$ sont tous deux normalisés, alors $|\lambda|=1$ :
+
+$$
+\lambda=e^{i\phi}.
+$$
+
+Les représentants normalisés d’un même état diffèrent donc seulement par une phase globale. Cette phase disparaît de la règle de Born :
+
+$$
+\langle e^{i\phi}\psi|P_k|e^{i\phi}\psi\rangle
+=
+\langle\psi|P_k|\psi\rangle.
+$$
+
+Une phase **relative** entre deux composantes reste en revanche physique, car elle peut être convertie en probabilités par un changement de base.
+
+# 9. Exercices
+
+## Exercice 1 — Identifier les objets d’un protocole
+
+Des spins sont préparés dans $|+x\rangle$, traversent un champ uniforme pendant une durée $t$, puis sont analysés selon $z$.
+
+1. Identifier l’état préparé, la transformation, l’observable et les projecteurs de résultat.
+2. Dire à quelle étape un résultat aléatoire apparaît.
+3. Écrire la probabilité de la sortie $+z$ sans effectuer le calcul matriciel.
 
 ::: {.callout-note collapse="true" title="Correction"}
-$A$ donne $1$ ou $0$ et $\langle A\rangle_D=1/2$. $B$ donne $+1$ ou $-1$ et $\langle B\rangle_D=0$. Les projecteurs de mesure sont les mêmes ; seules les valeurs attribuées aux sorties changent.
+L’état est $|+x\rangle$. Le champ produit un unitaire $U(t)$. L’observable finale est $S_z$ et ses projecteurs sont
+
+$$
+P_{\pm z}=|\pm z\rangle\langle\pm z|.
+$$
+
+Le résultat apparaît seulement dans l’analyseur final. La probabilité cherchée est
+
+$$
+P(+z,t)
+=
+\langle+x|U(t)^\dagger P_{+z}U(t)|+x\rangle.
+$$
 :::
 
-## Exercice 3 — Une valeur dégénérée
+## Exercice 2 — Une mesure qui ne distingue pas tout
 
-Dans $\mathbb C^3$,
+Dans $\mathbb C^3$, un appareil répond « dans la direction $|3\rangle$ » ou « dans le plan engendré par $|1\rangle,|2\rangle$ ». Il attribue les valeurs $2$ et $-1$ à ces réponses.
 
-$$
-A=5|1\rangle\langle1|+5|2\rangle\langle2|-2|3\rangle\langle3|.
-$$
-
-Pour
-
-$$
-|\psi\rangle
-=
-\frac{|1\rangle+i|2\rangle+2|3\rangle}{\sqrt6},
-$$
-
-calculer les probabilités et l’état conditionné si le résultat $5$ est obtenu.
+1. Écrire les deux projecteurs.
+2. Construire l’observable.
+3. Pour $|\psi\rangle=(|1\rangle+i|2\rangle+2|3\rangle)/\sqrt6$, calculer les probabilités.
+4. Donner l’état conditionné si le résultat $-1$ est obtenu.
 
 ::: {.callout-note collapse="true" title="Correction"}
 
 $$
-P_5=|1\rangle\langle1|+|2\rangle\langle2|,
+P_2=|3\rangle\langle3|,
 \qquad
-P_{-2}=|3\rangle\langle3|.
+P_{-1}=|1\rangle\langle1|+|2\rangle\langle2|,
 $$
 
-Les probabilités sont $1/3$ et $2/3$. Après le résultat $5$,
+$$
+A=2P_2-P_{-1}.
+$$
+
+Les probabilités sont
 
 $$
-|\psi_5\rangle
+P(2)=\frac46=\frac23,
+\qquad
+P(-1)=\frac26=\frac13.
+$$
+
+Après le résultat $-1$,
+
+$$
+|\psi_{-1}\rangle
 =
 \frac{|1\rangle+i|2\rangle}{\sqrt2}.
 $$
 :::
 
-## Exercice 4 — Vérifier une transformation
+## Exercice 3 — Des comptages à leurs résumés
 
-Soit
+Une observable donne $-1$ avec probabilité $1/4$ et $2$ avec probabilité $3/4$.
 
-$$
-U_\delta=\begin{pmatrix}1&0\\0&e^{i\delta}\end{pmatrix}.
-$$
-
-1. Vérifier que $U_\delta$ est unitaire.
-2. Calculer son action sur $|D\rangle$.
-3. Déterminer les probabilités d’une mesure $D/A$ pour $\delta=\pi/2$.
+1. Quels comptages moyens attend-on sur $800$ essais ?
+2. Calculer l’espérance.
+3. Calculer la variance.
+4. L’un des essais peut-il donner la valeur de l’espérance ?
 
 ::: {.callout-note collapse="true" title="Correction"}
-$U_\delta^\dagger U_\delta=I$ et
+On attend environ $200$ résultats $-1$ et $600$ résultats $2$. L’espérance vaut
 
 $$
-U_\delta|D\rangle
+\langle A\rangle
 =
+-\frac14+2\frac34
+=
+\frac54.
+$$
+
+De plus,
+
+$$
+\langle A^2\rangle
+=
+\frac14+4\frac34
+=
+\frac{13}{4},
+$$
+
+d’où
+
+$$
+(\Delta A)^2
+=
+\frac{13}{4}-\frac{25}{16}
+=
+\frac{27}{16}.
+$$
+
+Un essai donne seulement $-1$ ou $2$, jamais $5/4$.
+:::
+
+## Exercice 4 — Transformer puis mesurer
+
+Une lame de phase
+
+$$
+U_\delta
+=
+\begin{pmatrix}
+1&0\\
+0&e^{i\delta}
+\end{pmatrix}
+$$
+
+agit sur $|D\rangle=(|H\rangle+|V\rangle)/\sqrt2$.
+
+1. Vérifier que $U_\delta$ est unitaire.
+2. Calculer les probabilités d’une mesure $H/V$.
+3. Calculer celles d’une mesure $D/A$.
+4. Expliquer pourquoi la lame n’est pas elle-même une mesure.
+
+::: {.callout-note collapse="true" title="Correction"}
+On vérifie $U_\delta^\dagger U_\delta=I$. L’état devient
+
+$$
 \frac{|H\rangle+e^{i\delta}|V\rangle}{\sqrt2}.
 $$
 
-Pour $\delta=\pi/2$, les deux probabilités $D/A$ valent $1/2$.
+La mesure $H/V$ reste équilibrée : $P(H)=P(V)=1/2$. Dans la base $D/A$,
+
+$$
+P(D)=\cos^2\frac{\delta}{2},
+\qquad
+P(A)=\sin^2\frac{\delta}{2}.
+$$
+
+La lame transforme chaque état sans séparer les sorties ni enregistrer de résultat ; son action est unitaire.
 :::
 
-## Exercice 5 — Conservation
+## Exercice 5 — Une chaîne de rotation complète
 
-Soit
+Un spin est préparé dans $|+z\rangle$, subit une rotation d’angle $\alpha$ autour de $y$, puis est mesuré selon $z$.
 
-$$
-H=\frac{\hbar\Omega}{2}\sigma_z.
-$$
-
-1. Montrer que $\langle S_z\rangle$ est conservée.
-2. Calculer $P(+x,t)$ pour l’état initial $|+x\rangle$.
+1. Écrire $U_y(\alpha)$.
+2. Calculer l’état avant la mesure.
+3. Déterminer les deux probabilités.
+4. Donner les comptages moyens pour $1000$ spins et $\alpha=\pi/2$.
 
 ::: {.callout-note collapse="true" title="Correction"}
-Comme $S_z=(\hbar/2)\sigma_z$, $[H,S_z]=0$. La distribution de $S_z$ est donc constante. Le calcul de phase donne
 
 $$
-P(+x,t)=\cos^2\frac{\Omega t}{2}.
+U_y(\alpha)
+=
+\cos\frac{\alpha}{2}I
+-i\sin\frac{\alpha}{2}\sigma_y.
 $$
+
+Comme $\sigma_y|+z\rangle=i|-z\rangle$,
+
+$$
+U_y(\alpha)|+z\rangle
+=
+\cos\frac{\alpha}{2}|+z\rangle
++\sin\frac{\alpha}{2}|-z\rangle.
+$$
+
+Ainsi,
+
+$$
+P(+z)=\cos^2\frac{\alpha}{2},
+\qquad
+P(-z)=\sin^2\frac{\alpha}{2}.
+$$
+
+Pour $\alpha=\pi/2$, on attend environ $500$ impacts dans chaque sortie.
 :::
 
-# 9. Ce qu’il faut retenir
+## Exercice 6 — Compatibilité et conservation
 
-Une mesure projective calibrée est décrite par des valeurs réelles et des projecteurs orthogonaux :
-
-$$
-A=\sum_k a_kP_k.
-$$
-
-La règle de Born donne la distribution, puis la décomposition spectrale transforme la moyenne ordinaire en
+On considère
 
 $$
-\langle A\rangle=\langle\psi|A|\psi\rangle.
+H=\frac{\hbar\Omega}{2}\sigma_z,
+\qquad
+A=\sigma_z,
+\qquad
+B=\sigma_x.
 $$
 
-L’observable $A$, ses projecteurs $P_k$ et une transformation unitaire $U$ ont des rôles différents. Une mesure conditionne l’état sur un résultat ; une opération unitaire le transforme sans enregistrer de résultat.
+1. Calculer $[H,A]$ et $[H,B]$.
+2. Quelle distribution est conservée pendant l’évolution ?
+3. Quelle distribution peut osciller ?
+4. Les mesures de $A$ et $B$ sont-elles compatibles ?
 
-Le Hamiltonien est l’observable énergie et le générateur de l’évolution :
+::: {.callout-note collapse="true" title="Correction"}
 
 $$
-i\hbar\frac{d}{dt}|\psi(t)\rangle=H|\psi(t)\rangle.
+[H,A]=0,
 $$
 
-Les trois premiers carnets ont établi cette structure pour un seul système de dimension deux. Le [carnet suivant](05-produit-tensoriel-systemes-composes.qmd) devra représenter deux systèmes simultanément ; leur espace commun sera construit par le produit tensoriel.
+tandis que
+
+$$
+[H,B]
+=
+\frac{\hbar\Omega}{2}[\sigma_z,\sigma_x]
+=
+i\hbar\Omega\sigma_y.
+$$
+
+La distribution de $A$ est conservée ; celle de $B$ peut évoluer. Enfin,
+
+$$
+[A,B]=2i\sigma_y\neq0,
+$$
+
+donc les deux mesures ne sont pas compatibles.
+:::
+
+# 10. À retenir
+
+1. Un protocole quantique sépare la préparation $|\psi\rangle$, les transformations unitaires $U$ et la mesure $\{a_k,P_k\}$.
+2. L’observable $A=\sum_k a_kP_k$ réunit les valeurs possibles et les sous-espaces qui les rendent certaines.
+3. Le projecteur donne à la fois la probabilité $p_k=\langle\psi|P_k|\psi\rangle$ et, si $a_k$ est obtenu, l’état conditionné $P_k|\psi\rangle/\sqrt{p_k}$.
+4. La distribution prédit les fréquences de tous les résultats. L’espérance et la variance ne sont que deux résumés de cette distribution.
+5. Une transformation unitaire modifie l’état sans enregistrer de résultat. Le Hamiltonien engendre l’évolution unitaire d’un système fermé.
+6. Une différence d’énergie produit une phase relative ; une mesure dans une autre base peut convertir cette phase en oscillation des comptages.
+7. Le commutateur teste la compatibilité de deux observables et indique quelles grandeurs sont conservées par une dynamique donnée.
+
+# 11. Deux systèmes à la fois
+
+Jusqu’ici, chaque protocole suivait **un seul système** dans un espace de Hilbert : un photon, un spin ou une molécule. Même lorsque plusieurs résultats étaient possibles, un essai ne produisait qu’une réponse pour ce système.
+
+Supposons maintenant qu’une source émette simultanément deux photons, $A$ et $B$, chacun rencontré par son propre analyseur. Un essai donne une paire de résultats :
+
+$$
+HH,\qquad HV,\qquad VH,\qquad VV.
+$$
+
+Il faut conserver quatre amplitudes, distinguer ce qui agit sur $A$ de ce qui agit sur $B$, puis décrire des corrélations que l’on ne peut pas reconstruire en attribuant indépendamment un ket à chaque photon. L’espace des possibilités conjointes ne sera donc ni $\mathcal H_A$ ni $\mathcal H_B$, ni leur simple réunion.
+
+C’est le point de départ du **mouvement II**. Le [carnet suivant, Deux systèmes quantiques](05-produit-tensoriel-systemes-composes.qmd), construira l’espace commun $\mathcal H_A\otimes\mathcal H_B$. Cette construction ouvrira ensuite la voie à l’intrication, au test de Bell et à l’information quantique.
 
 # Références
 
