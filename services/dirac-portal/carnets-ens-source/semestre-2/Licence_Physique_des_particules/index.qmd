@@ -1,0 +1,24 @@
+---
+title: "Physique des particules"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce cours introduit le Modele Standard, les particules fondamentales et leurs interactions.
+Il constitue une porte d'entree vers la physique des hautes energies.
+
+## Repere officiel
+
+- **Parcours** : L3 + DENS
+- **ECTS** : 6
+- **Saison** : Printemps - Eté
+- **Langue** : anglais
+- **Enseignante** : [Kalliopi Petraki](https://www.phys.ens.psl.eu/fr/annuaire/304/kalliopi-petraki){target="_blank" rel="noopener"}
+- **Page ENS** : [Physique des particules](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/physique-des-particules-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Identifier les particules fondamentales et les interactions du Modele Standard.
+- Comprendre le role des symetries et des lois de conservation.
+- Se familiariser avec le vocabulaire des collisions, sections efficaces et phenomenologie.
+

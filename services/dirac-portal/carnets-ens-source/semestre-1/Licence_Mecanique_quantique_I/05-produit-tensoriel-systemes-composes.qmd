@@ -1,0 +1,1204 @@
+---
+title: "Deux systèmes quantiques"
+subtitle: "Des résultats conjoints au produit tensoriel"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 04 · Mesures et évolution en dimension finie](04-synthese-dimension-finie.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[06 · Intrication et états réduits →](06-intrication-etats-reduits.qmd)
+:::
+::::
+
+# Deux photons, deux analyseurs
+
+Jusqu’ici, chaque expérience portait sur un seul système quantique. Une mesure donnait un résultat parmi deux : $H$ ou $V$, spin vers le haut ou vers le bas, niveau $g$ ou niveau $e$.
+
+Une source prépare à chaque essai deux photons distingués par leur trajet : l’un suit la voie $A$, l’autre la voie $B$. Chaque photon rencontre son propre analyseur, muni de deux sorties $H$ et $V$, et l’acquisition associe les deux détections appartenant à la même paire.
+
+![](assets/two-photon-analyzers.svg){fig-alt="Deux photons A et B suivent deux trajets distincts. Chacun traverse un analyseur de polarisation possédant deux sorties H et V. L’acquisition associe les deux résultats d’un même essai." fig-cap="Un essai fournit désormais une paire ordonnée de résultats. Le premier symbole désignera toujours le photon $A$, le second le photon $B$." width=96%}
+
+Les quatre résultats possibles sont
+
+$$
+HH,\qquad HV,\qquad VH,\qquad VV.
+$$
+
+Préparons indépendamment les deux photons dans la polarisation diagonale
+
+$$
+|D\rangle
+=
+\frac{|H\rangle+|V\rangle}{\sqrt2}.
+$$
+
+Sur une série de $2000$ paires, on pourrait compter :
+
+| résultat | $HH$ | $HV$ | $VH$ | $VV$ |
+|---|---:|---:|---:|---:|
+| nombre de paires | 486 | 510 | 496 | 508 |
+| fréquence | $0{,}243$ | $0{,}255$ | $0{,}248$ | $0{,}254$ |
+
+Chaque résultat conjoint apparaît avec une fréquence proche de $1/4$. Les fréquences locales s’obtiennent en regroupant les paires. Pour le photon $A$,
+
+$$
+f_A(H)
+=
+f(HH)+f(HV)
+=
+\frac{486+510}{2000}
+=0{,}498.
+$$
+
+Pour le photon $B$,
+
+$$
+f_B(H)
+=
+f(HH)+f(VH)
+=
+\frac{486+496}{2000}
+=0{,}491.
+$$
+
+Ces nombres décrivent les résultats dans la base $H/V$. Ils ne suffisent pas à prévoir ce qui se passera si l’un des analyseurs est tourné : comme dans le premier carnet, il faut conserver des amplitudes et leurs phases.
+
+La nouveauté n’est donc pas seulement qu’il existe quatre probabilités. Il faut représenter quatre amplitudes tout en sachant quel indice appartient à $A$ et quel indice appartient à $B$.
+
+# 1. Construire l’espace des résultats conjoints
+
+## 1.1 Deux espaces distincts
+
+Le photon $A$ possède l’espace
+
+$$
+\mathcal H_A
+=
+\operatorname{Vect}
+\bigl(
+|H\rangle_A,|V\rangle_A
+\bigr),
+$$
+
+et le photon $B$ possède
+
+$$
+\mathcal H_B
+=
+\operatorname{Vect}
+\bigl(
+|H\rangle_B,|V\rangle_B
+\bigr).
+$$
+
+Pour décrire leur présence simultanée, nous associons un vecteur à chaque paire de vecteurs de base :
+
+$$
+|H\rangle_A\otimes|H\rangle_B,
+\quad
+|H\rangle_A\otimes|V\rangle_B,
+$$
+
+$$
+|V\rangle_A\otimes|H\rangle_B,
+\quad
+|V\rangle_A\otimes|V\rangle_B.
+$$
+
+Le nouvel espace est le **produit tensoriel**
+
+$$
+\boxed{
+\mathcal H_{AB}
+=
+\mathcal H_A\otimes\mathcal H_B.
+}
+$$
+
+Nous écrirons souvent
+
+$$
+|H\rangle_A\otimes|V\rangle_B
+=|HV\rangle.
+$$
+
+L’ordre est essentiel : $|HV\rangle$ signifie que $A$ donne $H$ et que $B$ donne $V$.
+
+## 1.2 Pourquoi les dimensions se multiplient
+
+Si $\mathcal H_A$ possède $m$ vecteurs de base et $\mathcal H_B$ en possède $n$, toutes les paires d’indices fournissent $mn$ vecteurs :
+
+$$
+\boxed{
+\dim(\mathcal H_A\otimes\mathcal H_B)
+=
+\dim\mathcal H_A\,
+\dim\mathcal H_B.
+}
+$$
+
+Pour deux polarisations,
+
+$$
+2\times2=4.
+$$
+
+Dans l’ordre
+
+$$
+\boxed{
+(|HH\rangle,|HV\rangle,|VH\rangle,|VV\rangle),
+}
+$$
+
+nous obtenons une base orthonormée de l’espace conjoint.
+
+![](assets/tensor-grid.svg){fig-alt="Une grille à deux lignes et deux colonnes. Les lignes portent les résultats de A, les colonnes ceux de B, et chaque case correspond à une paire de résultats." fig-cap="La base du produit tensoriel est indexée par toutes les paires possibles. Les deux indices restent visibles dans chaque vecteur conjoint." width=72%}
+
+::: {.callout-note title="Présence simultanée, pas alternative"}
+Une somme directe $\mathcal H_A\oplus\mathcal H_B$ décrit deux secteurs placés côte à côte. Le produit tensoriel décrit deux degrés de liberté présents ensemble : chaque résultat de $A$ doit être associé à chaque résultat de $B$.
+:::
+
+## 1.3 Produit scalaire
+
+Sur deux vecteurs produits, le produit scalaire est défini par
+
+$$
+\boxed{
+\langle a\otimes b|a'\otimes b'\rangle
+=
+\langle a|a'\rangle
+\langle b|b'\rangle.
+}
+$$
+
+Il s’étend ensuite par linéarité à tout l’espace. Si les bases individuelles sont orthonormées,
+
+$$
+\langle ij|k\ell\rangle
+=
+\delta_{ik}\delta_{j\ell}.
+$$
+
+# 2. Deux états indépendants donnent un état produit
+
+Supposons que
+
+$$
+|\psi\rangle_A
+=
+\alpha|H\rangle_A+\beta|V\rangle_A,
+$$
+
+$$
+|\phi\rangle_B
+=
+\gamma|H\rangle_B+\delta|V\rangle_B.
+$$
+
+L’état conjoint doit rester linéaire lorsque l’on modifie l’état de $A$ ou celui de $B$. Cette exigence donne les relations
+
+$$
+(\alpha|H\rangle+\beta|V\rangle)\otimes|\phi\rangle
+=
+\alpha|H\rangle\otimes|\phi\rangle
++
+\beta|V\rangle\otimes|\phi\rangle,
+$$
+
+et de même dans le second facteur. En développant,
+
+$$
+\boxed{
+\begin{aligned}
+|\psi\rangle_A\otimes|\phi\rangle_B
+={}&
+\alpha\gamma|HH\rangle
++\alpha\delta|HV\rangle\\
+&+\beta\gamma|VH\rangle
++\beta\delta|VV\rangle.
+\end{aligned}
+}
+$$
+
+Un vecteur de cette forme est appelé **état produit**.
+
+Pour les deux photons préparés dans $|D\rangle$,
+
+$$
+|D\rangle_A\otimes|D\rangle_B
+=
+\frac12
+\left(
+|HH\rangle+|HV\rangle+|VH\rangle+|VV\rangle
+\right).
+$$
+
+La règle de Born prévoit donc
+
+$$
+P(HH)=P(HV)=P(VH)=P(VV)=\frac14,
+$$
+
+en accord avec les comptages précédents.
+
+Plus généralement, un état produit donne, pour toute paire de mesures locales, des probabilités qui se factorisent :
+
+$$
+\boxed{
+P(i,j)=P_A(i)P_B(j).
+}
+$$
+
+Les résultats de $A$ et de $B$ sont alors statistiquement indépendants pour ces mesures locales.
+
+::: {.callout-tip title="La bilinéarité explique les produits d’amplitudes"}
+L’amplitude $\alpha\gamma$ de $HH$ n’est pas une convention ajoutée après coup. Elle découle du fait que les superpositions doivent rester linéaires séparément pour $A$ et pour $B$. Le produit tensoriel est précisément la construction qui transforme cette dépendance bilinéaire en un vecteur d’un nouvel espace.
+:::
+
+## 2.1 Écriture en colonnes
+
+Dans les bases choisies,
+
+$$
+|\psi\rangle_A
+\leftrightarrow
+\begin{pmatrix}\alpha\\\beta\end{pmatrix},
+\qquad
+|\phi\rangle_B
+\leftrightarrow
+\begin{pmatrix}\gamma\\\delta\end{pmatrix}.
+$$
+
+Leur état produit s’écrit
+
+$$
+\boxed{
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\otimes
+\begin{pmatrix}\gamma\\\delta\end{pmatrix}
+=
+\begin{pmatrix}
+\alpha\gamma\\
+\alpha\delta\\
+\beta\gamma\\
+\beta\delta
+\end{pmatrix}.
+}
+$$
+
+Cette opération sur les colonnes est le **produit de Kronecker**. Elle est la représentation matricielle du produit tensoriel après choix des bases et de leur ordre.
+
+# 3. L’état général de deux systèmes
+
+Le produit tensoriel contient toutes les combinaisons linéaires des quatre vecteurs de base :
+
+$$
+\boxed{
+|\Psi\rangle
+=
+c_{HH}|HH\rangle
++c_{HV}|HV\rangle
++c_{VH}|VH\rangle
++c_{VV}|VV\rangle.
+}
+$$
+
+La normalisation impose
+
+$$
+|c_{HH}|^2+|c_{HV}|^2+|c_{VH}|^2+|c_{VV}|^2=1.
+$$
+
+Dans la base ordonnée $(HH,HV,VH,VV)$,
+
+$$
+|\Psi\rangle
+\leftrightarrow
+\begin{pmatrix}
+c_{HH}\\c_{HV}\\c_{VH}\\c_{VV}
+\end{pmatrix}.
+$$
+
+La probabilité d’un résultat conjoint est
+
+$$
+\boxed{
+P(i,j)=|c_{ij}|^2.
+}
+$$
+
+Les probabilités locales sont obtenues en sommant sur le résultat que l’on ne regarde pas :
+
+$$
+\boxed{
+P_A(H)
+=
+|c_{HH}|^2+|c_{HV}|^2,
+}
+$$
+
+$$
+\boxed{
+P_B(H)
+=
+|c_{HH}|^2+|c_{VH}|^2.
+}
+$$
+
+Ces sommes sont les **marginales** de la distribution conjointe.
+
+::: {.callout-important title="Quatre amplitudes ne signifient pas deux états séparés"}
+Pour un état produit, les quatre coefficients proviennent de deux paires d’amplitudes. Mais un vecteur général de $\mathbb C^4$ n’est pas nécessairement de cette forme. Le produit tensoriel est plus grand que l’ensemble des seuls états produits.
+:::
+
+# 4. Mesurer le tout ou une seule partie
+
+## 4.1 Un résultat conjoint
+
+Le résultat $HV$ est représenté par le projecteur
+
+$$
+P_{HV}
+=
+|HV\rangle\langle HV|
+=
+(|H\rangle\langle H|)_A
+\otimes
+(|V\rangle\langle V|)_B.
+$$
+
+La règle de Born donne
+
+$$
+\langle\Psi|P_{HV}|\Psi\rangle
+=
+|c_{HV}|^2.
+$$
+
+## 4.2 Mesurer seulement $A$
+
+Demander « $A$ donne-t-il $H$ ? » sans imposer le résultat de $B$ correspond au projecteur
+
+$$
+\boxed{
+P_H^{(A)}
+=
+|H\rangle\langle H|_A\otimes I_B.
+}
+$$
+
+Comme
+
+$$
+I_B
+=
+|H\rangle\langle H|_B
++|V\rangle\langle V|_B,
+$$
+
+nous retrouvons
+
+$$
+P_H^{(A)}
+=
+P_{HH}+P_{HV}.
+$$
+
+Le facteur identité signifie simplement : « tous les résultats de $B$ sont acceptés ».
+
+## 4.3 Si le résultat est connu
+
+Si la mesure de $A$ donne $H$, le vecteur projeté est
+
+$$
+(P_H^{(A)})|\Psi\rangle
+=
+c_{HH}|HH\rangle+c_{HV}|HV\rangle.
+$$
+
+Après normalisation,
+
+$$
+\boxed{
+|\Psi_{A=H}\rangle
+=
+\frac{
+c_{HH}|HH\rangle+c_{HV}|HV\rangle
+}{
+\sqrt{|c_{HH}|^2+|c_{HV}|^2}
+}.
+}
+$$
+
+Cette description est conditionnelle au résultat effectivement obtenu. Le carnet suivant distinguera soigneusement ce cas de celui où le résultat de $A$ n’est pas connu.
+
+# 5. Agir sur un seul système
+
+Si $M_A$ agit sur $\mathcal H_A$, son action sur le système composé est
+
+$$
+\boxed{
+M_A\otimes I_B.
+}
+$$
+
+Sur un vecteur produit,
+
+$$
+(M_A\otimes I_B)
+(|a\rangle_A\otimes|b\rangle_B)
+=
+M_A|a\rangle_A\otimes|b\rangle_B.
+$$
+
+Le second facteur ne change pas. De même, une opération sur $B$ s’écrit
+
+$$
+I_A\otimes M_B.
+$$
+
+![](assets/local-operators.svg){fig-alt="Les quatre états de base sont rangés sur une grille. X tensoriel I échange les lignes, tandis que I tensoriel X échange les colonnes." fig-cap="Un opérateur local ne modifie qu’un seul indice de la base produit. Le facteur identité conserve l’autre système." width=88%}
+
+Par exemple,
+
+$$
+(X\otimes I)|HH\rangle=|VH\rangle,
+$$
+
+alors que
+
+$$
+(I\otimes X)|HH\rangle=|HV\rangle.
+$$
+
+Les opérations portant sur deux facteurs distincts commutent :
+
+$$
+\boxed{
+[M_A\otimes I,I\otimes M_B]=0.
+}
+$$
+
+Deux rotations locales sont décrites par
+
+$$
+U_A\otimes U_B.
+$$
+
+Elles transforment un état produit en un autre état produit :
+
+$$
+(U_A\otimes U_B)
+(|\psi\rangle_A\otimes|\phi\rangle_B)
+=
+U_A|\psi\rangle_A
+\otimes
+U_B|\phi\rangle_B.
+
+# 6. Deux systèmes qui n’interagissent pas
+
+Soient $H_A$ et $H_B$ les Hamiltoniens des deux systèmes. En l’absence d’interaction, l’Hamiltonien total est
+
+$$
+\boxed{
+H_0
+=
+H_A\otimes I_B
++
+I_A\otimes H_B.
+}
+$$
+
+Cette somme exprime une propriété simple : les énergies s’additionnent. Si
+
+$$
+H_A|a_i\rangle=E_i^{(A)}|a_i\rangle,
+\qquad
+H_B|b_j\rangle=E_j^{(B)}|b_j\rangle,
+$$
+
+alors
+
+$$
+H_0|a_ib_j\rangle
+=
+\left(
+E_i^{(A)}+E_j^{(B)}
+\right)|a_ib_j\rangle.
+$$
+
+Les deux termes de $H_0$ commutent. L’évolution se factorise donc :
+
+$$
+\boxed{
+U_0(t)
+=
+U_A(t)\otimes U_B(t).
+}
+$$
+
+Si l’état initial est produit, il le reste :
+
+$$
+|\Psi(t)\rangle
+=
+U_A(t)|\psi(0)\rangle_A
+\otimes
+U_B(t)|\phi(0)\rangle_B.
+$$
+
+Des évolutions locales peuvent modifier toutes les amplitudes visibles dans une base, mais elles ne créent pas de lien irréductible entre les deux facteurs.
+
+# 7. Une interaction relie les deux systèmes
+
+Lorsque les systèmes s’influencent, il faut ajouter un terme qui agit réellement sur la paire :
+
+$$
+\boxed{
+H
+=
+H_A\otimes I
++
+I\otimes H_B
++
+H_{\mathrm{int}}.
+}
+$$
+
+Considérons une interaction qui échange une excitation :
+
+$$
+H_{\mathrm{ex}}
+=
+\hbar g
+\left(
+|01\rangle\langle10|
++
+|10\rangle\langle01|
+\right).
+$$
+
+Nous employons ici les étiquettes
+
+$$
+|0\rangle\equiv|H\rangle,
+\qquad
+|1\rangle\equiv|V\rangle.
+$$
+
+Dans le sous-espace engendré par $|10\rangle$ et $|01\rangle$, le Hamiltonien est simplement
+
+$$
+H_{\mathrm{ex}}
+=
+\hbar g
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}.
+$$
+
+Le calcul est donc le même que pour les oscillations à deux états du carnet précédent. À partir de $|10\rangle$,
+
+$$
+\boxed{
+|\Psi(t)\rangle
+=
+\cos(gt)|10\rangle
+-i\sin(gt)|01\rangle.
+}
+$$
+
+À l’instant
+
+$$
+t=\frac{\pi}{4g},
+$$
+
+l’état vaut
+
+$$
+|\Psi\rangle
+=
+\frac{|10\rangle-i|01\rangle}{\sqrt2}.
+$$
+
+Il ne décrit plus une excitation attribuable à un système déterminé : les deux possibilités appartiennent au même état cohérent.
+
+::: {.callout-tip title="Le formalisme nouveau réutilise l’ancien"}
+L’échange se déroule dans le sous-espace à deux dimensions engendré par $|10\rangle$ et $|01\rangle$. Les oscillations de Rabi du carnet 03 réapparaissent donc à l’intérieur d’un espace composé de dimension quatre.
+:::
+
+# 8. Une opération contrôlée
+
+Une autre manière de coupler les systèmes consiste à faire dépendre l’action sur $B$ de l’état de $A$.
+
+La porte CNOT laisse $B$ inchangé si $A=0$ et échange $0$ et $1$ si $A=1$ :
+
+$$
+|00\rangle\mapsto|00\rangle,
+\qquad
+|01\rangle\mapsto|01\rangle,
+$$
+
+$$
+|10\rangle\mapsto|11\rangle,
+\qquad
+|11\rangle\mapsto|10\rangle.
+$$
+
+Son opérateur est
+
+$$
+\boxed{
+U_{\mathrm{CNOT}}
+=
+|0\rangle\langle0|\otimes I
++
+|1\rangle\langle1|\otimes X.
+}
+$$
+
+Partons de $|00\rangle$. Une porte de Hadamard, étiquetée $H$ sur le circuit, transforme $|0\rangle$ en
+
+$$
+|+\rangle
+=
+\frac{|0\rangle+|1\rangle}{\sqrt2}.
+$$
+
+Appliquée au premier système, elle prépare
+
+$$
+(H\otimes I)|00\rangle
+=
+\frac{|00\rangle+|10\rangle}{\sqrt2}.
+$$
+
+La CNOT agit ensuite différemment sur les deux composantes :
+
+$$
+\boxed{
+U_{\mathrm{CNOT}}
+\frac{|00\rangle+|10\rangle}{\sqrt2}
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2}
+\equiv|\Phi^+\rangle.
+}
+$$
+
+![](assets/cnot-bell.svg){fig-alt="Deux lignes de circuit commencent dans l’état zéro. Une porte de Hadamard agit sur le premier système, puis une porte contrôlée relie les deux lignes. La sortie est l’état Phi plus." fig-cap="Une opération locale crée d’abord une superposition. L’opération contrôlée transforme ensuite cette superposition en un état conjoint qui ne se factorise plus." width=88%}
+
+# 9. Tous les états conjoints ne sont pas des produits
+
+## 9.1 Un test simple pour deux qubits
+
+Pour un état général
+
+$$
+|\Psi\rangle
+=
+c_{00}|00\rangle
++c_{01}|01\rangle
++c_{10}|10\rangle
++c_{11}|11\rangle,
+$$
+
+rangeons les coefficients dans la matrice
+
+$$
+C
+=
+\begin{pmatrix}
+c_{00}&c_{01}\\
+c_{10}&c_{11}
+\end{pmatrix}.
+$$
+
+Si l’état est produit,
+
+$$
+|\Psi\rangle
+=
+(\alpha|0\rangle+\beta|1\rangle)
+\otimes
+(\gamma|0\rangle+\delta|1\rangle),
+$$
+
+alors
+
+$$
+C
+=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\begin{pmatrix}\gamma&\delta\end{pmatrix}.
+$$
+
+La matrice est de rang $1$, donc
+
+$$
+\boxed{
+c_{00}c_{11}-c_{01}c_{10}=0.
+}
+$$
+
+Réciproquement, pour une matrice $2\times2$ non nulle, un déterminant nul permet une telle factorisation.
+
+## 9.2 Deux pièges utiles
+
+L’état
+
+$$
+|+\rangle_A|+\rangle_B
+=
+\frac12
+\left(
+|00\rangle+|01\rangle+|10\rangle+|11\rangle
+\right)
+$$
+
+contient quatre termes, mais il est manifestement produit. Le nombre de termes dépend de la base et ne constitue pas un critère.
+
+À l’inverse, pour
+
+$$
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2},
+$$
+
+nous avons
+
+$$
+C_{\Phi^+}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1&0\\
+0&1
+\end{pmatrix},
+$$
+
+et
+
+$$
+\det C_{\Phi^+}=\frac12\neq0.
+$$
+
+Aucun ket de $A$ et aucun ket de $B$ ne peuvent donc être multipliés pour donner $|\Phi^+\rangle$.
+
+::: {.callout-important title="Le point nouveau"}
+Le produit tensoriel est engendré par des vecteurs produits, mais tous ses vecteurs ne sont pas eux-mêmes des produits. Les états purs non factorisables sont appelés **intriqués**. Le prochain carnet étudiera leurs conséquences expérimentales.
+:::
+
+# 10. Plus de deux systèmes
+
+Pour trois systèmes,
+
+$$
+\mathcal H_{ABC}
+=
+\mathcal H_A\otimes
+\mathcal H_B\otimes
+\mathcal H_C.
+$$
+
+Pour $N$ qubits,
+
+$$
+\boxed{
+\mathcal H_N
+=
+(\mathbb C^2)^{\otimes N},
+\qquad
+\dim\mathcal H_N=2^N.
+}
+$$
+
+Un état général s’écrit
+
+$$
+|\Psi\rangle
+=
+\sum_{x\in\{0,1\}^N}
+c_x|x\rangle,
+\qquad
+\sum_x|c_x|^2=1.
+$$
+
+La croissance de $2^N$ rend la description classique d’un état générique rapidement difficile. Elle ne signifie cependant pas qu’une mesure fournit simultanément les $2^N$ amplitudes : chaque mesure donne un résultat, et il faut répéter l’expérience pour reconstruire des probabilités.
+
+# 11. Exercices
+
+## Exercice 1 — Développer un état produit
+
+On prépare
+
+$$
+|u\rangle_A
+=
+\frac{|0\rangle_A+i|1\rangle_A}{\sqrt2},
+\qquad
+|v\rangle_B
+=
+\frac{2|0\rangle_B-|1\rangle_B}{\sqrt5}.
+$$
+
+1. Développer $|u\rangle_A\otimes|v\rangle_B$ dans la base $(00,01,10,11)$.
+2. Donner sa colonne.
+3. Vérifier sa normalisation.
+
+::: {.callout-note collapse="true" title="Correction"}
+La bilinéarité donne
+
+$$
+|u\rangle\otimes|v\rangle
+=
+\frac1{\sqrt{10}}
+\left(
+2|00\rangle-|01\rangle
++2i|10\rangle-i|11\rangle
+\right).
+$$
+
+Sa colonne est
+
+$$
+\frac1{\sqrt{10}}
+\begin{pmatrix}
+2\\-1\\2i\\-i
+\end{pmatrix},
+$$
+
+et sa norme au carré vaut
+
+$$
+\frac{4+1+4+1}{10}=1.
+$$
+:::
+
+## Exercice 2 — Lire des probabilités conjointes
+
+Soit
+
+$$
+|\Psi\rangle
+=
+\frac1{\sqrt{10}}
+\left(
+|00\rangle+2|01\rangle+2|10\rangle+|11\rangle
+\right).
+$$
+
+1. Calculer les quatre probabilités conjointes.
+2. Calculer $P_A(0)$ et $P_B(1)$.
+3. Donner l’état conditionnel si la mesure de $A$ produit $0$.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les probabilités sont
+
+$$
+P(00)=\frac1{10},
+\quad
+P(01)=\frac4{10},
+\quad
+P(10)=\frac4{10},
+\quad
+P(11)=\frac1{10}.
+$$
+
+Ainsi,
+
+$$
+P_A(0)=P(00)+P(01)=\frac12,
+$$
+
+$$
+P_B(1)=P(01)+P(11)=\frac12.
+$$
+
+Après le résultat $A=0$, l’état normalisé est
+
+$$
+\frac{|00\rangle+2|01\rangle}{\sqrt5}
+=
+|0\rangle_A
+\otimes
+\frac{|0\rangle_B+2|1\rangle_B}{\sqrt5}.
+$$
+:::
+
+## Exercice 3 — Opérateurs locaux
+
+1. Écrire les matrices de $X\otimes I$ et $I\otimes X$ dans la base $(00,01,10,11)$.
+2. Vérifier qu’elles commutent.
+3. Déterminer leur action sur $|01\rangle$.
+
+::: {.callout-note collapse="true" title="Correction"}
+Nous obtenons
+
+$$
+X\otimes I
+=
+\begin{pmatrix}
+0&0&1&0\\
+0&0&0&1\\
+1&0&0&0\\
+0&1&0&0
+\end{pmatrix},
+$$
+
+$$
+I\otimes X
+=
+\begin{pmatrix}
+0&1&0&0\\
+1&0&0&0\\
+0&0&0&1\\
+0&0&1&0
+\end{pmatrix}.
+$$
+
+Comme elles agissent sur des facteurs différents,
+
+$$
+[X\otimes I,I\otimes X]=0.
+$$
+
+Enfin,
+
+$$
+(X\otimes I)|01\rangle=|11\rangle,
+\qquad
+(I\otimes X)|01\rangle=|00\rangle.
+$$
+:::
+
+## Exercice 4 — Énergies de deux systèmes indépendants
+
+On considère
+
+$$
+H_A
+=
+\begin{pmatrix}0&0\\0&\varepsilon_A\end{pmatrix},
+\qquad
+H_B
+=
+\begin{pmatrix}0&0\\0&\varepsilon_B\end{pmatrix}.
+$$
+
+Construire
+
+$$
+H_0=H_A\otimes I+I\otimes H_B
+$$
+
+et donner ses quatre valeurs propres.
+
+::: {.callout-note collapse="true" title="Correction"}
+Dans la base produit,
+
+$$
+H_0
+=
+\begin{pmatrix}
+0&0&0&0\\
+0&\varepsilon_B&0&0\\
+0&0&\varepsilon_A&0\\
+0&0&0&\varepsilon_A+\varepsilon_B
+\end{pmatrix}.
+$$
+
+Les énergies associées à $|00\rangle,|01\rangle,|10\rangle,|11\rangle$ sont donc
+
+$$
+0,\quad
+\varepsilon_B,\quad
+\varepsilon_A,\quad
+\varepsilon_A+\varepsilon_B.
+$$
+:::
+
+## Exercice 5 — Produit ou non ?
+
+Déterminer lesquels des états suivants se factorisent et donner la factorisation lorsqu’elle existe :
+
+$$
+|\Psi_1\rangle
+=
+\frac12
+\left(
+|00\rangle+|01\rangle-|10\rangle-|11\rangle
+\right),
+$$
+
+$$
+|\Psi_2\rangle
+=
+\frac1{\sqrt3}
+\left(
+|00\rangle+|01\rangle+|10\rangle
+\right),
+$$
+
+$$
+|\Psi_3\rangle
+=
+\frac{|01\rangle-i|11\rangle}{\sqrt2}.
+$$
+
+::: {.callout-note collapse="true" title="Correction"}
+Les matrices de coefficients ont pour déterminants
+
+$$
+\det C_1=0,
+\qquad
+\det C_2=-\frac13,
+\qquad
+\det C_3=0.
+$$
+
+Les factorisations sont
+
+$$
+|\Psi_1\rangle
+=
+\frac{|0\rangle-|1\rangle}{\sqrt2}
+\otimes
+\frac{|0\rangle+|1\rangle}{\sqrt2},
+$$
+
+et
+
+$$
+|\Psi_3\rangle
+=
+\frac{|0\rangle-i|1\rangle}{\sqrt2}
+\otimes|1\rangle.
+$$
+
+L’état $|\Psi_2\rangle$ n’est pas un produit.
+:::
+
+## Exercice 6 — Préparer une paire de Bell
+
+Appliquer CNOT à
+
+$$
+(\alpha|0\rangle+\beta|1\rangle)\otimes|0\rangle.
+$$
+
+Pour quelles valeurs de $\alpha$ et $\beta$ l’état final reste-t-il produit ?
+
+::: {.callout-note collapse="true" title="Correction"}
+Par linéarité,
+
+$$
+U_{\mathrm{CNOT}}
+\left[
+(\alpha|0\rangle+\beta|1\rangle)\otimes|0\rangle
+\right]
+=
+\alpha|00\rangle+\beta|11\rangle.
+$$
+
+Sa matrice de coefficients est
+
+$$
+\begin{pmatrix}
+\alpha&0\\
+0&\beta
+\end{pmatrix}.
+$$
+
+L’état est produit si et seulement si
+
+$$
+\alpha\beta=0.
+$$
+
+Pour $\alpha=\beta=1/\sqrt2$, on obtient $|\Phi^+\rangle$.
+:::
+
+# 12. Ce qu’il faut retenir
+
+Deux systèmes décrits par $\mathcal H_A$ et $\mathcal H_B$ possèdent l’espace conjoint
+
+$$
+\boxed{
+\mathcal H_{AB}
+=
+\mathcal H_A\otimes\mathcal H_B.
+}
+$$
+
+Ses dimensions se multiplient, et ses vecteurs de base sont indexés par les paires de résultats.
+
+Un état produit s’écrit
+
+$$
+|\psi\rangle_A\otimes|\phi\rangle_B.
+$$
+
+Un opérateur local s’écrit
+
+$$
+M_A\otimes I_B
+\qquad\text{ou}\qquad
+I_A\otimes M_B.
+$$
+
+Sans interaction,
+
+$$
+H_0
+=
+H_A\otimes I+I\otimes H_B,
+$$
+
+et un état produit reste produit. Une interaction ou une opération contrôlée peut au contraire produire un vecteur non factorisable.
+
+# 13. La question laissée ouverte
+
+La paire
+
+$$
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2}
+$$
+
+possède un ket parfaitement connu dans $\mathcal H_A\otimes\mathcal H_B$, mais aucun ket propre à $A$ et aucun ket propre à $B$.
+
+Que peut alors prédire le laboratoire de $A$ s’il n’a accès qu’à son système ? Pourquoi ses résultats sont-ils aléatoires alors que l’état global est pur ? Le prochain carnet fera apparaître la matrice densité et la trace partielle à partir de ces questions expérimentales.
+
+# Références
+
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*.
+- M. A. Nielsen et I. L. Chuang, *Quantum Computation and Quantum Information*, chapitres 1 et 2.
+- J. Preskill, *Lecture Notes for Physics 229: Quantum Information and Computation*.
+- Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.
+$$

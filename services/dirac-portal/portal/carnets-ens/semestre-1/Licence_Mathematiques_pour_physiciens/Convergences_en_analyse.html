@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Pourquoi la notation f_n → f ne suffit pas, et comment choisir une notion de convergence adaptée à l’opération physique que l’on veut préserver.">
+
+<title>Passer à la limite – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="mermaid-theme" content="neutral">
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#le-problème-vient-avant-la-définition" id="toc-le-problème-vient-avant-la-définition" class="nav-link active" data-scroll-target="#le-problème-vient-avant-la-définition">Le problème vient avant la définition</a></li>
+  <li><a href="#premier-obstacle-une-limite-peut-perdre-la-continuité" id="toc-premier-obstacle-une-limite-peut-perdre-la-continuité" class="nav-link" data-scroll-target="#premier-obstacle-une-limite-peut-perdre-la-continuité">Premier obstacle : une limite peut perdre la continuité</a>
+  <ul class="collapse">
+  <li><a href="#le-changement-de-point-de-vue" id="toc-le-changement-de-point-de-vue" class="nav-link" data-scroll-target="#le-changement-de-point-de-vue">Le changement de point de vue</a></li>
+  </ul></li>
+  <li><a href="#plusieurs-convergences-pour-plusieurs-questions" id="toc-plusieurs-convergences-pour-plusieurs-questions" class="nav-link" data-scroll-target="#plusieurs-convergences-pour-plusieurs-questions">Plusieurs convergences pour plusieurs questions</a>
+  <ul class="collapse">
+  <li><a href="#convergence-simple-observer-chaque-point-séparément" id="toc-convergence-simple-observer-chaque-point-séparément" class="nav-link" data-scroll-target="#convergence-simple-observer-chaque-point-séparément">Convergence simple : observer chaque point séparément</a></li>
+  <li><a href="#convergence-uniforme-contrôler-la-pire-erreur" id="toc-convergence-uniforme-contrôler-la-pire-erreur" class="nav-link" data-scroll-target="#convergence-uniforme-contrôler-la-pire-erreur">Convergence uniforme : contrôler la pire erreur</a></li>
+  <li><a href="#convergence-dans-lp-contrôler-une-erreur-moyenne" id="toc-convergence-dans-lp-contrôler-une-erreur-moyenne" class="nav-link" data-scroll-target="#convergence-dans-lp-contrôler-une-erreur-moyenne">Convergence dans <span class="math inline">\(L^p\)</span> : contrôler une erreur moyenne</a></li>
+  <li><a href="#convergence-presque-partout-tolérer-les-ensembles-invisibles-à-lintégrale" id="toc-convergence-presque-partout-tolérer-les-ensembles-invisibles-à-lintégrale" class="nav-link" data-scroll-target="#convergence-presque-partout-tolérer-les-ensembles-invisibles-à-lintégrale">Convergence presque partout : tolérer les ensembles invisibles à l’intégrale</a></li>
+  <li><a href="#convergence-faible-tester-sans-exiger-la-proximité-en-norme" id="toc-convergence-faible-tester-sans-exiger-la-proximité-en-norme" class="nav-link" data-scroll-target="#convergence-faible-tester-sans-exiger-la-proximité-en-norme">Convergence faible : tester sans exiger la proximité en norme</a></li>
+  </ul></li>
+  <li><a href="#une-carte-des-implications-et-de-leurs-absences" id="toc-une-carte-des-implications-et-de-leurs-absences" class="nav-link" data-scroll-target="#une-carte-des-implications-et-de-leurs-absences">Une carte des implications — et de leurs absences</a></li>
+  <li><a href="#deuxième-obstacle-une-masse-peut-se-concentrer" id="toc-deuxième-obstacle-une-masse-peut-se-concentrer" class="nav-link" data-scroll-target="#deuxième-obstacle-une-masse-peut-se-concentrer">Deuxième obstacle : une masse peut se concentrer</a>
+  <ul class="collapse">
+  <li><a href="#où-est-passée-la-masse" id="toc-où-est-passée-la-masse" class="nav-link" data-scroll-target="#où-est-passée-la-masse">Où est passée la masse ?</a></li>
+  </ul></li>
+  <li><a href="#les-théorèmes-de-convergence-sont-des-permis-de-calcul" id="toc-les-théorèmes-de-convergence-sont-des-permis-de-calcul" class="nav-link" data-scroll-target="#les-théorèmes-de-convergence-sont-des-permis-de-calcul">Les théorèmes de convergence sont des permis de calcul</a>
+  <ul class="collapse">
+  <li><a href="#convergence-monotone-aucune-annulation-cachée" id="toc-convergence-monotone-aucune-annulation-cachée" class="nav-link" data-scroll-target="#convergence-monotone-aucune-annulation-cachée">Convergence monotone : aucune annulation cachée</a></li>
+  <li><a href="#lemme-de-fatou-une-inégalité-quand-légalité-est-trop-ambitieuse" id="toc-lemme-de-fatou-une-inégalité-quand-légalité-est-trop-ambitieuse" class="nav-link" data-scroll-target="#lemme-de-fatou-une-inégalité-quand-légalité-est-trop-ambitieuse">Lemme de Fatou : une inégalité quand l’égalité est trop ambitieuse</a></li>
+  <li><a href="#convergence-dominée-empêcher-concentration-et-fuite" id="toc-convergence-dominée-empêcher-concentration-et-fuite" class="nav-link" data-scroll-target="#convergence-dominée-empêcher-concentration-et-fuite">Convergence dominée : empêcher concentration et fuite</a></li>
+  <li><a href="#intégrer-une-limite-uniforme" id="toc-intégrer-une-limite-uniforme" class="nav-link" data-scroll-target="#intégrer-une-limite-uniforme">Intégrer une limite uniforme</a></li>
+  <li><a href="#dériver-une-limite-une-exigence-plus-forte" id="toc-dériver-une-limite-une-exigence-plus-forte" class="nav-link" data-scroll-target="#dériver-une-limite-une-exigence-plus-forte">Dériver une limite : une exigence plus forte</a></li>
+  </ul></li>
+  <li><a href="#une-troisième-image-une-quantité-peut-devenir-invisible-à-tout-test-fixé" id="toc-une-troisième-image-une-quantité-peut-devenir-invisible-à-tout-test-fixé" class="nav-link" data-scroll-target="#une-troisième-image-une-quantité-peut-devenir-invisible-à-tout-test-fixé">Une troisième image : une quantité peut devenir invisible à tout test fixé</a></li>
+  <li><a href="#pourquoi-ces-distinctions-sont-apparues-historiquement" id="toc-pourquoi-ces-distinctions-sont-apparues-historiquement" class="nav-link" data-scroll-target="#pourquoi-ces-distinctions-sont-apparues-historiquement">Pourquoi ces distinctions sont apparues historiquement</a>
+  <ul class="collapse">
+  <li><a href="#cauchy-faire-de-la-limite-un-objet-mathématique" id="toc-cauchy-faire-de-la-limite-un-objet-mathématique" class="nav-link" data-scroll-target="#cauchy-faire-de-la-limite-un-objet-mathématique">Cauchy : faire de la limite un objet mathématique</a></li>
+  <li><a href="#le-xixe-siècle-contrôler-une-approximation-partout-à-la-fois" id="toc-le-xixe-siècle-contrôler-une-approximation-partout-à-la-fois" class="nav-link" data-scroll-target="#le-xixe-siècle-contrôler-une-approximation-partout-à-la-fois">Le XIXe siècle : contrôler une approximation partout à la fois</a></li>
+  <li><a href="#lebesgue-construire-une-intégrale-compatible-avec-les-limites" id="toc-lebesgue-construire-une-intégrale-compatible-avec-les-limites" class="nav-link" data-scroll-target="#lebesgue-construire-une-intégrale-compatible-avec-les-limites">Lebesgue : construire une intégrale compatible avec les limites</a></li>
+  <li><a href="#hilbert-et-banach-converger-dans-un-espace-de-fonctions" id="toc-hilbert-et-banach-converger-dans-un-espace-de-fonctions" class="nav-link" data-scroll-target="#hilbert-et-banach-converger-dans-un-espace-de-fonctions">Hilbert et Banach : converger dans un espace de fonctions</a></li>
+  </ul></li>
+  <li><a href="#pièges-fréquents" id="toc-pièges-fréquents" class="nav-link" data-scroll-target="#pièges-fréquents">Pièges fréquents</a></li>
+  <li><a href="#mini-lab-voir-une-couche-limite-et-une-concentration" id="toc-mini-lab-voir-une-couche-limite-et-une-concentration" class="nav-link" data-scroll-target="#mini-lab-voir-une-couche-limite-et-une-concentration">Mini-lab : voir une couche limite et une concentration</a></li>
+  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">Ce qu’il faut retenir</a></li>
+  <li><a href="#vers-les-autres-fiches" id="toc-vers-les-autres-fiches" class="nav-link" data-scroll-target="#vers-les-autres-fiches">Vers les autres fiches</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Passer à la limite</h1>
+<p class="subtitle lead">Convergences, concentrations et permissions de calcul</p>
+</div>
+
+<div>
+  <div class="description">
+    Pourquoi la notation f_n → f ne suffit pas, et comment choisir une notion de convergence adaptée à l’opération physique que l’on veut préserver.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/index.html" class="nav-return">← Retour au cours</a></p>
+<div class="hero-block">
+<p>Une approximation peut reproduire très fidèlement une quantité totale, tout en donnant une mauvaise valeur maximale ou des variations locales entièrement fausses.</p>
+<p>La vraie question n’est donc pas simplement</p>
+<p><span class="math display">\[
+f_n \longrightarrow f\,?
+\]</span></p>
+<p>mais plutôt :</p>
+<blockquote class="blockquote">
+<p><strong>Quelle opération voulons-nous effectuer sur la limite, et quelle notion de convergence rend cette opération légitime ?</strong></p>
+</blockquote>
+</div>
+<section id="le-problème-vient-avant-la-définition" class="level1">
+<h1>Le problème vient avant la définition</h1>
+<p>Une grandeur physique n’est jamais connue avec une précision infinie. La température le long d’une tige est relevée par un nombre fini de capteurs. Une densité est reconstruite à partir de cellules de mesure. Une trajectoire numérique est calculée avec un pas de temps non nul.</p>
+<p>Lorsque l’on augmente le nombre de capteurs, que l’on raffine le maillage ou que l’on diminue le pas de temps, on obtient une suite d’approximations</p>
+<p><span class="math display">\[
+f_1,f_2,\ldots,f_n,\ldots
+\]</span></p>
+<p>que l’on espère voir se rapprocher d’un objet limite <span class="math inline">\(f\)</span>.</p>
+<p>Mais « se rapprocher » n’a pas un sens unique.</p>
+<p>Imaginons par exemple que <span class="math inline">\(u_n(x)\)</span> soit une approximation de la température d’une tige sur l’intervalle <span class="math inline">\([0,L]\)</span>. Selon le problème étudié, nous pouvons vouloir :</p>
+<ul>
+<li>connaître la température en un point fixé <span class="math inline">\(x_0\)</span> ;</li>
+<li>garantir que l’erreur est petite partout sur la tige ;</li>
+<li>calculer l’énergie thermique totale ;</li>
+<li>repérer le point le plus chaud ;</li>
+<li>estimer le flux de chaleur, qui dépend des variations spatiales de la température.</li>
+</ul>
+<p>Une même suite peut être excellente pour l’une de ces opérations et insuffisante pour une autre. Une erreur très grande, mais confinée dans une région minuscule, peut ne presque rien changer à l’énergie totale tout en faussant complètement la température maximale. Inversement, de petites oscillations très rapides peuvent être invisibles sur le profil lui-même et devenir importantes lorsqu’on dérive.</p>
+<p>Le passage à la limite n’est donc pas une opération isolée. Il faut toujours demander ce que l’on compte faire <strong>après</strong> avoir pris cette limite.</p>
+<p>C’est ici que commence l’analyse moderne : <strong>on ne choisit pas une notion de convergence dans l’absolu ; on la choisit en fonction des opérations que l’on veut rendre continues.</strong></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Le fil directeur de cette fiche">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Le fil directeur de cette fiche
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nous allons partir de deux échecs très simples :</p>
+<ol type="1">
+<li>une suite de fonctions continues peut converger vers une fonction discontinue ;</li>
+<li>une suite peut tendre vers zéro en presque tout point tout en conservant une intégrale égale à <span class="math inline">\(1\)</span>.</li>
+</ol>
+<p>Ces deux échecs forcent l’apparition de plusieurs notions de convergence, puis des théorèmes qui autorisent — ou interdisent — le passage à la limite.</p>
+</div>
+</div>
+</section>
+<section id="premier-obstacle-une-limite-peut-perdre-la-continuité" class="level1">
+<h1>Premier obstacle : une limite peut perdre la continuité</h1>
+<p>Considérons sur l’intervalle <span class="math inline">\([0,1]\)</span> la suite</p>
+<p><span class="math display">\[
+f_n(x)=x^n.
+\]</span></p>
+<p>Pour chaque <span class="math inline">\(x&lt;1\)</span>, on a <span class="math inline">\(x^n\to0\)</span>. En revanche,</p>
+<p><span class="math display">\[
+f_n(1)=1
+\]</span></p>
+<p>pour tout <span class="math inline">\(n\)</span>. La limite point par point est donc</p>
+<p><span class="math display">\[
+f(x)=
+\begin{cases}
+0,&amp;0\leq x&lt;1,\\
+1,&amp;x=1.
+\end{cases}
+\]</span></p>
+<p>Toutes les fonctions <span class="math inline">\(f_n\)</span> sont continues, mais leur limite ne l’est pas.</p>
+<p>La surprise ne vient pas d’un calcul compliqué. Elle vient de l’ordre des quantificateurs.</p>
+<p>Pour chaque point fixé <span class="math inline">\(x&lt;1\)</span> et chaque précision <span class="math inline">\(\varepsilon&gt;0\)</span>, il existe bien un rang <span class="math inline">\(N\)</span> à partir duquel</p>
+<p><span class="math display">\[
+|x^n|&lt;\varepsilon.
+\]</span></p>
+<p>Mais ce rang dépend de <span class="math inline">\(x\)</span>. Plus <span class="math inline">\(x\)</span> est proche de <span class="math inline">\(1\)</span>, plus il faut attendre longtemps. Il n’existe pas de rang unique qui rende l’erreur petite partout à la fois.</p>
+<p>On peut le voir explicitement. Résoudre</p>
+<p><span class="math display">\[
+x^n&lt;\varepsilon
+\]</span></p>
+<p>donne</p>
+<p><span class="math display">\[
+n&gt;
+\frac{\log \varepsilon}{\log x}.
+\]</span></p>
+<p>Lorsque <span class="math inline">\(x\to1^-\)</span>, le dénominateur <span class="math inline">\(\log x\)</span> tend vers <span class="math inline">\(0\)</span> et le rang nécessaire diverge. Une mince région proche de <span class="math inline">\(x=1\)</span> résiste toujours à l’approximation.</p>
+<p>Cette région est un prototype de <strong>couche limite</strong>. En mécanique des fluides, en théorie des perturbations singulières ou dans les transitions de phase, une quantité peut sembler converger partout tout en conservant une structure très fine dans une zone dont l’épaisseur tend vers zéro.</p>
+<section id="le-changement-de-point-de-vue" class="level2">
+<h2 class="anchored" data-anchor-id="le-changement-de-point-de-vue">Le changement de point de vue</h2>
+<p>La convergence point par point demande :</p>
+<blockquote class="blockquote">
+<p>Pour chaque point, l’approximation finit-elle par être bonne ?</p>
+</blockquote>
+<p>La convergence uniforme demande une chose plus forte :</p>
+<blockquote class="blockquote">
+<p>Existe-t-il un même rang à partir duquel l’approximation est bonne simultanément en tout point ?</p>
+</blockquote>
+<p>C’est cette seconde propriété qui empêche une couche d’erreur de se déplacer ou de se resserrer sans jamais disparaître globalement.</p>
+</section>
+</section>
+<section id="plusieurs-convergences-pour-plusieurs-questions" class="level1">
+<h1>Plusieurs convergences pour plusieurs questions</h1>
+<p>Nous pouvons maintenant donner les définitions. Elles ne sont pas des raffinements gratuits : chacune encode une manière différente de tester une approximation.</p>
+<section id="convergence-simple-observer-chaque-point-séparément" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-simple-observer-chaque-point-séparément">Convergence simple : observer chaque point séparément</h2>
+<p>Une suite de fonctions <span class="math inline">\((f_n)\)</span> converge <strong>simplement</strong> vers <span class="math inline">\(f\)</span> sur un ensemble <span class="math inline">\(X\)</span> si</p>
+<p><span class="math display">\[
+\forall x\in X,
+\qquad
+f_n(x)\longrightarrow f(x).
+\]</span></p>
+<p>En déroulant les quantificateurs :</p>
+<p><span class="math display">\[
+\forall x\in X,
+\quad
+\forall\varepsilon&gt;0,
+\quad
+\exists N=N(x,\varepsilon),
+\quad
+n\geq N
+\Longrightarrow
+|f_n(x)-f(x)|&lt;\varepsilon.
+\]</span></p>
+<p>Le rang <span class="math inline">\(N\)</span> peut dépendre du point observé.</p>
+<p>Cette convergence convient lorsque l’on veut seulement connaître la limite d’une observable locale à position fixée. Elle est souvent trop faible pour échanger une limite avec une intégrale, une dérivée ou un maximum.</p>
+</section>
+<section id="convergence-uniforme-contrôler-la-pire-erreur" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-uniforme-contrôler-la-pire-erreur">Convergence uniforme : contrôler la pire erreur</h2>
+<p>La suite <span class="math inline">\((f_n)\)</span> converge <strong>uniformément</strong> vers <span class="math inline">\(f\)</span> sur <span class="math inline">\(X\)</span> si</p>
+<p><span class="math display">\[
+\sup_{x\in X}|f_n(x)-f(x)|
+\longrightarrow 0.
+\]</span></p>
+<p>Autrement dit,</p>
+<p><span class="math display">\[
+\forall\varepsilon&gt;0,
+\quad
+\exists N=N(\varepsilon),
+\quad
+\forall x\in X,
+\quad
+n\geq N
+\Longrightarrow
+|f_n(x)-f(x)|&lt;\varepsilon.
+\]</span></p>
+<p>Le rang ne dépend plus de <span class="math inline">\(x\)</span>.</p>
+<p>C’est exactement la convergence associée à la norme</p>
+<p><span class="math display">\[
+\|f\|_\infty
+=
+\sup_{x\in X}|f(x)|.
+\]</span></p>
+<p>Pour la suite <span class="math inline">\(f_n(x)=x^n\)</span>, la convergence vers la limite discontinue n’est pas uniforme. En effet, pour <span class="math inline">\(x&lt;1\)</span> très proche de <span class="math inline">\(1\)</span>, <span class="math inline">\(x^n\)</span> reste arbitrairement proche de <span class="math inline">\(1\)</span>, tandis que <span class="math inline">\(f(x)=0\)</span>. Ainsi</p>
+<p><span class="math display">\[
+\sup_{x\in[0,1]}|f_n(x)-f(x)|=1.
+\]</span></p>
+<p>La pire erreur ne diminue jamais.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Ce que la convergence uniforme achète">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Ce que la convergence uniforme achète
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sur un compact, une limite uniforme de fonctions continues est continue. Plus généralement, la convergence uniforme rend continue l’opération « prendre la limite » pour la norme <span class="math inline">\(\|\cdot\|_\infty\)</span>.</p>
+<p>Elle permet également de passer à la limite sous une intégrale sur un intervalle borné :</p>
+<p><span class="math display">\[
+\left|
+\int_a^b f_n-
+\int_a^b f
+\right|
+\leq
+(b-a)\|f_n-f\|_\infty.
+\]</span></p>
+</div>
+</div>
+</section>
+<section id="convergence-dans-lp-contrôler-une-erreur-moyenne" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-dans-lp-contrôler-une-erreur-moyenne">Convergence dans <span class="math inline">\(L^p\)</span> : contrôler une erreur moyenne</h2>
+<p>En physique, la pire erreur n’est pas toujours la quantité pertinente. Une erreur importante sur une région minuscule peut avoir un effet négligeable sur une énergie totale ou sur une probabilité intégrée.</p>
+<p>Pour <span class="math inline">\(1\leq p&lt;\infty\)</span>, on dit que</p>
+<p><span class="math display">\[
+f_n\longrightarrow f
+\quad\text{dans }L^p
+\]</span></p>
+<p>si</p>
+<p><span class="math display">\[
+\|f_n-f\|_p
+=
+\left(
+\int_X |f_n-f|^p\,d\mu
+\right)^{1/p}
+\longrightarrow0.
+\]</span></p>
+<p>La norme <span class="math inline">\(L^p\)</span> mesure une erreur globale. Le paramètre <span class="math inline">\(p\)</span> règle la sensibilité aux grandes amplitudes : plus <span class="math inline">\(p\)</span> est grand, plus les écarts importants sont pénalisés.</p>
+<p>Reprenons <span class="math inline">\(f_n(x)=x^n\)</span> sur <span class="math inline">\([0,1]\)</span>. Dans les espaces <span class="math inline">\(L^p\)</span>, la valeur au point <span class="math inline">\(x=1\)</span> ne compte pas, car un point isolé est de mesure nulle. On peut donc comparer <span class="math inline">\(f_n\)</span> au représentant nul :</p>
+<p><span class="math display">\[
+\|f_n\|_p^p
+=
+\int_0^1x^{np}\,dx
+=
+\frac{1}{np+1}.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\|f_n\|_p
+=
+(np+1)^{-1/p}
+\longrightarrow0.
+\]</span></p>
+<p>La même suite ne converge pas uniformément vers zéro, mais elle converge vers zéro dans tout <span class="math inline">\(L^p\)</span> fini.</p>
+<p>Ce n’est pas une contradiction. Les deux normes répondent à deux questions différentes :</p>
+<ul>
+<li><span class="math inline">\(\|f_n\|_\infty\)</span> demande si une grande erreur subsiste quelque part ;</li>
+<li><span class="math inline">\(\|f_n\|_p\)</span> demande si l’erreur totale, pondérée par le volume où elle vit, devient petite.</li>
+</ul>
+</section>
+<section id="convergence-presque-partout-tolérer-les-ensembles-invisibles-à-lintégrale" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-presque-partout-tolérer-les-ensembles-invisibles-à-lintégrale">Convergence presque partout : tolérer les ensembles invisibles à l’intégrale</h2>
+<p>On dit que <span class="math inline">\(f_n\to f\)</span> <strong>presque partout</strong> si la convergence simple a lieu en dehors d’un ensemble de mesure nulle.</p>
+<p>Cette notion apparaît naturellement dès que deux fonctions qui ne diffèrent que sur un ensemble de mesure nulle sont considérées comme le même élément de <span class="math inline">\(L^p\)</span>.</p>
+<p>Elle est plus adaptée à l’intégration que la convergence point par point stricte, mais elle ne contrôle toujours pas la quantité totale transportée par la suite. Le second exemple montrera pourquoi.</p>
+</section>
+<section id="convergence-faible-tester-sans-exiger-la-proximité-en-norme" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-faible-tester-sans-exiger-la-proximité-en-norme">Convergence faible : tester sans exiger la proximité en norme</h2>
+<p>Dans un espace de Hilbert <span class="math inline">\(H\)</span>, on dit que <span class="math inline">\(f_n\)</span> converge <strong>faiblement</strong> vers <span class="math inline">\(f\)</span>, et l’on écrit</p>
+<p><span class="math display">\[
+f_n\rightharpoonup f,
+\]</span></p>
+<p>si</p>
+<p><span class="math display">\[
+\langle g,f_n\rangle
+\longrightarrow
+\langle g,f\rangle
+\qquad
+\text{pour tout }g\in H.
+\]</span></p>
+<p>On ne demande pas que <span class="math inline">\(f_n\)</span> soit proche de <span class="math inline">\(f\)</span> en norme. On demande que toute mesure linéaire continue donne asymptotiquement le même résultat.</p>
+<p>Un exemple fondamental est fourni par la base orthonormée <span class="math inline">\((e_n)\)</span> de <span class="math inline">\(\ell^2\)</span>. On a</p>
+<p><span class="math display">\[
+\|e_n\|=1,
+\]</span></p>
+<p>donc <span class="math inline">\(e_n\)</span> ne converge pas fortement vers zéro. Pourtant, pour tout <span class="math inline">\(g=(g_k)\in\ell^2\)</span>,</p>
+<p><span class="math display">\[
+\langle g,e_n\rangle
+=
+\overline{g_n}
+\longrightarrow0.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+e_n\rightharpoonup0.
+\]</span></p>
+<p>La norme n’a pas disparu ; elle s’est déplacée vers des coordonnées de plus en plus lointaines. Cette idée d’« échappement » sera centrale en analyse fonctionnelle, en équations aux dérivées partielles et en mécanique quantique.</p>
+</section>
+</section>
+<section id="une-carte-des-implications-et-de-leurs-absences" class="level1">
+<h1>Une carte des implications — et de leurs absences</h1>
+<p>Sur un espace de mesure de volume fini, on peut retenir le schéma suivant :</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+  U[Convergence uniforme] --&gt; P[Convergence presque partout]
+  U --&gt; LP[Convergence dans Lp]
+  LP --&gt; W[Convergence faible dans Lp]
+  LP --&gt; SUB[Une sous-suite converge presque partout]
+  P -. avec domination .-&gt; LP
+  P -. sans contrôle supplémentaire .-&gt; FAIL[Pas de convergence des intégrales]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Ce diagramme doit être lu avec ses hypothèses :</p>
+<ul>
+<li>la convergence uniforme implique la convergence <span class="math inline">\(L^p\)</span> si la mesure de l’espace est finie ;</li>
+<li>la convergence forte dans <span class="math inline">\(L^p\)</span> implique la convergence faible ;</li>
+<li>la convergence <span class="math inline">\(L^p\)</span> permet d’extraire une sous-suite convergeant presque partout ;</li>
+<li>la convergence presque partout n’implique pas à elle seule la convergence <span class="math inline">\(L^p\)</span> ;</li>
+<li>la convergence faible ne donne pas la convergence des normes.</li>
+</ul>
+<p>Il n’existe donc pas une hiérarchie totale allant d’une « mauvaise » à une « bonne » convergence. Il existe un réseau de notions adaptées à des opérations distinctes.</p>
+</section>
+<section id="deuxième-obstacle-une-masse-peut-se-concentrer" class="level1">
+<h1>Deuxième obstacle : une masse peut se concentrer</h1>
+<p>Considérons maintenant, sur <span class="math inline">\([0,1]\)</span>,</p>
+<p><span class="math display">\[
+\rho_n(x)
+=
+n\,\mathbf 1_{[0,1/n]}(x),
+\]</span></p>
+<p>où <span class="math inline">\(\mathbf 1_A\)</span> désigne la fonction indicatrice de l’ensemble <span class="math inline">\(A\)</span>.</p>
+<p>Pour tout <span class="math inline">\(x&gt;0\)</span> fixé, il existe un rang à partir duquel <span class="math inline">\(x&gt;1/n\)</span>, donc</p>
+<p><span class="math display">\[
+\rho_n(x)=0.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\rho_n(x)\longrightarrow0
+\]</span></p>
+<p>pour presque tout <span class="math inline">\(x\in[0,1]\)</span>.</p>
+<p>Mais l’intégrale vaut toujours</p>
+<p><span class="math display">\[
+\int_0^1\rho_n(x)\,dx
+=
+n\times\frac1n
+=1.
+\]</span></p>
+<p>Nous obtenons donc</p>
+<p><span class="math display">\[
+\int_0^1\lim_{n\to\infty}\rho_n(x)\,dx
+=0,
+\]</span></p>
+<p>alors que</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}
+\int_0^1\rho_n(x)\,dx
+=1.
+\]</span></p>
+<p>La limite et l’intégrale ne commutent pas.</p>
+<section id="où-est-passée-la-masse" class="level2">
+<h2 class="anchored" data-anchor-id="où-est-passée-la-masse">Où est passée la masse ?</h2>
+<p>Elle n’a pas disparu. Elle s’est concentrée dans un intervalle dont la largeur tend vers zéro tandis que la hauteur tend vers l’infini.</p>
+<p>Pour voir ce que la suite devient réellement, il faut cesser de l’observer point par point et la tester contre une fonction régulière <span class="math inline">\(\varphi\)</span> :</p>
+<p><span class="math display">\[
+\int_0^1\rho_n(x)\varphi(x)\,dx
+=
+n\int_0^{1/n}\varphi(x)\,dx.
+\]</span></p>
+<p>En posant <span class="math inline">\(x=y/n\)</span>, on trouve</p>
+<p><span class="math display">\[
+n\int_0^{1/n}\varphi(x)\,dx
+=
+\int_0^1\varphi\left(\frac yn\right)dy.
+\]</span></p>
+<p>Si <span class="math inline">\(\varphi\)</span> est continue en <span class="math inline">\(0\)</span>, alors</p>
+<p><span class="math display">\[
+\varphi\left(\frac yn\right)
+\longrightarrow
+\varphi(0)
+\]</span></p>
+<p>uniformément pour <span class="math inline">\(y\in[0,1]\)</span>. Par conséquent,</p>
+<p><span class="math display">\[
+\int_0^1\rho_n(x)\varphi(x)\,dx
+\longrightarrow
+\varphi(0).
+\]</span></p>
+<p>La suite ne converge donc pas vers zéro dans le sens pertinent pour les intégrales. Elle converge vers l’objet qui associe à toute fonction test sa valeur en zéro :</p>
+<p><span class="math display">\[
+\varphi\longmapsto\varphi(0).
+\]</span></p>
+<p>Cet objet est la distribution de Dirac <span class="math inline">\(\delta_0\)</span>.</p>
+<p>La concentration fournit ainsi un pont naturel vers les distributions : une limite peut sortir de l’espace des fonctions ordinaires tout en continuant à exister lorsqu’on l’observe par son action sur des fonctions tests.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Leçon physique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Leçon physique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une quantité peut disparaître en chaque point fixe sans disparaître globalement.</p>
+<p>C’est ce qui se produit pour une charge ponctuelle, une impulsion mécanique très brève, une couche de matière de plus en plus mince ou une densité de probabilité qui se concentre autour d’une valeur classique.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="les-théorèmes-de-convergence-sont-des-permis-de-calcul" class="level1">
+<h1>Les théorèmes de convergence sont des permis de calcul</h1>
+<p>Une grande partie de l’analyse consiste à reconnaître l’hypothèse qui autorise une opération. Les théorèmes ne sont pas seulement des résultats à mémoriser ; ils disent <strong>quel mécanisme pathologique a été exclu</strong>.</p>
+<section id="convergence-monotone-aucune-annulation-cachée" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-monotone-aucune-annulation-cachée">Convergence monotone : aucune annulation cachée</h2>
+<p>Si</p>
+<p><span class="math display">\[
+0\leq f_1\leq f_2\leq\cdots
+\]</span></p>
+<p>et si <span class="math inline">\(f_n(x)\to f(x)\)</span> presque partout, alors</p>
+<p><span class="math display">\[
+\int f_n\,d\mu
+\longrightarrow
+\int f\,d\mu,
+\]</span></p>
+<p>éventuellement avec une valeur infinie.</p>
+<p>La monotonie empêche la masse de se créer et de se détruire par compensation entre parties positives et négatives. On construit l’objet limite par accumulation.</p>
+</section>
+<section id="lemme-de-fatou-une-inégalité-quand-légalité-est-trop-ambitieuse" class="level2">
+<h2 class="anchored" data-anchor-id="lemme-de-fatou-une-inégalité-quand-légalité-est-trop-ambitieuse">Lemme de Fatou : une inégalité quand l’égalité est trop ambitieuse</h2>
+<p>Pour une suite de fonctions mesurables positives,</p>
+<p><span class="math display">\[
+\int \liminf_{n\to\infty}f_n\,d\mu
+\leq
+\liminf_{n\to\infty}
+\int f_n\,d\mu.
+\]</span></p>
+<p>Fatou dit qu’une quantité positive peut se perdre à la limite, par exemple en s’échappant vers l’infini, mais qu’elle ne peut pas apparaître gratuitement.</p>
+<p>Cette semi-continuité est souvent exactement ce dont on a besoin dans un problème variationnel : une suite minimisante peut ne converger que faiblement, mais l’énergie de la limite ne dépasse pas la limite inférieure des énergies.</p>
+</section>
+<section id="convergence-dominée-empêcher-concentration-et-fuite" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-dominée-empêcher-concentration-et-fuite">Convergence dominée : empêcher concentration et fuite</h2>
+<p>Supposons que</p>
+<p><span class="math display">\[
+f_n(x)\longrightarrow f(x)
+\]</span></p>
+<p>presque partout et qu’il existe une fonction intégrable <span class="math inline">\(g\)</span> telle que</p>
+<p><span class="math display">\[
+|f_n(x)|\leq g(x)
+\]</span></p>
+<p>pour tout <span class="math inline">\(n\)</span> et presque tout <span class="math inline">\(x\)</span>. Alors</p>
+<p><span class="math display">\[
+\int f_n\,d\mu
+\longrightarrow
+\int f\,d\mu.
+\]</span></p>
+<p>La fonction dominante doit être la même pour toute la suite. C’est ce point qui exclut l’exemple de concentration précédent : aucune fonction <span class="math inline">\(g\in L^1([0,1])\)</span> ne peut dominer simultanément toutes les pointes <span class="math inline">\(\rho_n\)</span>.</p>
+<p>La convergence dominée formalise une intuition très physique : la forme locale peut changer avec <span class="math inline">\(n\)</span>, mais il faut disposer d’une enveloppe intégrable qui empêche une amplitude infinie ou une queue lointaine d’emporter une quantité finie.</p>
+</section>
+<section id="intégrer-une-limite-uniforme" class="level2">
+<h2 class="anchored" data-anchor-id="intégrer-une-limite-uniforme">Intégrer une limite uniforme</h2>
+<p>Si <span class="math inline">\(f_n\to f\)</span> uniformément sur un intervalle borné <span class="math inline">\([a,b]\)</span>, alors</p>
+<p><span class="math display">\[
+\int_a^b f_n(x)\,dx
+\longrightarrow
+\int_a^b f(x)\,dx.
+\]</span></p>
+<p>La preuve tient en une ligne :</p>
+<p><span class="math display">\[
+\left|
+\int_a^b(f_n-f)
+\right|
+\leq
+\int_a^b|f_n-f|
+\leq
+(b-a)\|f_n-f\|_\infty.
+\]</span></p>
+<p>Ici, la norme choisie rend l’intégration continue.</p>
+</section>
+<section id="dériver-une-limite-une-exigence-plus-forte" class="level2">
+<h2 class="anchored" data-anchor-id="dériver-une-limite-une-exigence-plus-forte">Dériver une limite : une exigence plus forte</h2>
+<p>Même une convergence uniforme de <span class="math inline">\(f_n\)</span> vers <span class="math inline">\(f\)</span> ne suffit pas pour garantir</p>
+<p><span class="math display">\[
+f_n'\longrightarrow f'.
+\]</span></p>
+<p>La dérivation amplifie les variations rapides. Par exemple,</p>
+<p><span class="math display">\[
+f_n(x)=\frac{\sin(nx)}{n}
+\]</span></p>
+<p>converge uniformément vers zéro, car</p>
+<p><span class="math display">\[
+\|f_n\|_\infty\leq\frac1n.
+\]</span></p>
+<p>Mais</p>
+<p><span class="math display">\[
+f_n'(x)=\cos(nx)
+\]</span></p>
+<p>ne converge pas point par point pour la plupart des valeurs de <span class="math inline">\(x\)</span>.</p>
+<p>Un théorème utile affirme que si les dérivées <span class="math inline">\(f_n'\)</span> convergent uniformément sur un intervalle et si <span class="math inline">\((f_n(x_0))\)</span> converge en un point <span class="math inline">\(x_0\)</span>, alors les fonctions <span class="math inline">\(f_n\)</span> convergent uniformément vers une fonction <span class="math inline">\(f\)</span> dérivable et</p>
+<p><span class="math display">\[
+f'=\lim_{n\to\infty}f_n'.
+\]</span></p>
+<p>La morale est importante : <strong>pour préserver une dérivée, il faut contrôler les dérivées</strong>, pas seulement les fonctions.</p>
+</section>
+</section>
+<section id="une-troisième-image-une-quantité-peut-devenir-invisible-à-tout-test-fixé" class="level1">
+<h1>Une troisième image : une quantité peut devenir invisible à tout test fixé</h1>
+<p>La concentration n’est pas le seul comportement que la convergence forte peut manquer. Une quantité peut aussi se déplacer vers des degrés de liberté de plus en plus lointains.</p>
+<p>Imaginons une suite infinie de canaux de mesure et notons <span class="math inline">\(e_n\)</span> l’état dans lequel toute l’intensité se trouve dans le <span class="math inline">\(n\)</span>-ième canal :</p>
+<p><span class="math display">\[
+e_n=(0,\ldots,0,1,0,\ldots).
+\]</span></p>
+<p>Dans l’espace <span class="math inline">\(\ell^2\)</span>, chaque état possède la même norme :</p>
+<p><span class="math display">\[
+\|e_n\|_{\ell^2}=1.
+\]</span></p>
+<p>La quantité totale ne diminue donc jamais. Pourtant, si l’on observe un canal fixé <span class="math inline">\(k\)</span>, on finit toujours par mesurer zéro, puisque l’intensité se trouve dans un canal d’indice de plus en plus grand.</p>
+<p>Plus généralement, une sonde linéaire est représentée par une suite</p>
+<p><span class="math display">\[
+g=(g_1,g_2,\ldots)\in\ell^2.
+\]</span></p>
+<p>Son résultat sur l’état <span class="math inline">\(e_n\)</span> vaut</p>
+<p><span class="math display">\[
+\langle g,e_n\rangle=\overline{g_n}.
+\]</span></p>
+<p>Or toute suite de carré sommable vérifie <span class="math inline">\(g_n\to0\)</span>. Ainsi,</p>
+<p><span class="math display">\[
+\langle g,e_n\rangle\longrightarrow0
+\qquad
+\text{pour toute sonde fixée }g\in\ell^2,
+\]</span></p>
+<p>et donc</p>
+<p><span class="math display">\[
+e_n\rightharpoonup0.
+\]</span></p>
+<p>La suite devient invisible à chaque test fixé, bien que sa norme reste égale à <span class="math inline">\(1\)</span>. L’information n’a pas été détruite : elle s’est déplacée hors de la portée de tout nombre fini de coordonnées observées.</p>
+<p>Cette image prépare la convergence faible en analyse fonctionnelle. Elle apparaîtra lorsqu’une suite d’états conserve une énergie bornée, sans pour autant converger fortement vers un profil déterminé.</p>
+</section>
+<section id="pourquoi-ces-distinctions-sont-apparues-historiquement" class="level1">
+<h1>Pourquoi ces distinctions sont apparues historiquement</h1>
+<section id="cauchy-faire-de-la-limite-un-objet-mathématique" class="level2">
+<h2 class="anchored" data-anchor-id="cauchy-faire-de-la-limite-un-objet-mathématique">Cauchy : faire de la limite un objet mathématique</h2>
+<p>Au début du XIXe siècle, le calcul infinitésimal permet déjà de résoudre de nombreux problèmes de mécanique et de géométrie. Mais les raisonnements reposent encore souvent sur des quantités « infiniment petites » manipulées de manière intuitive.</p>
+<p>Dans son <em>Cours d’analyse</em> de 1821, Augustin-Louis Cauchy place les notions de limite, de continuité et de convergence au centre de l’analyse. L’objectif est décisif : remplacer l’idée vague d’une approximation qui « finit par devenir exacte » par des conditions que l’on peut vérifier.</p>
+<p>Cette clarification laisse toutefois ouverte une question nouvelle. Lorsqu’une suite entière de fonctions converge, les propriétés de chaque fonction sont-elles automatiquement conservées par la limite ?</p>
+<p>L’exemple</p>
+<p><span class="math display">\[
+f_n(x)=x^n
+\]</span></p>
+<p>montre que non. Chaque <span class="math inline">\(f_n\)</span> est continue, mais la limite simple ne l’est pas. Il ne suffit donc pas de contrôler séparément chaque point.</p>
+</section>
+<section id="le-xixe-siècle-contrôler-une-approximation-partout-à-la-fois" class="level2">
+<h2 class="anchored" data-anchor-id="le-xixe-siècle-contrôler-une-approximation-partout-à-la-fois">Le XIXe siècle : contrôler une approximation partout à la fois</h2>
+<p>Les analystes comprennent progressivement que l’ordre des quantificateurs est essentiel.</p>
+<p>La convergence simple autorise le rang à partir duquel l’approximation devient bonne à dépendre du point observé. La convergence uniforme exige au contraire un même rang pour tout le domaine.</p>
+<p>Cette distinction n’est pas une subtilité de vocabulaire. Elle explique pourquoi certaines démonstrations fonctionnent et d’autres non. Pour préserver la continuité, contrôler une intégrale par la pire erreur ou échanger certaines limites, il faut empêcher qu’une zone de mauvaise approximation se déplace ou se resserre indéfiniment.</p>
+<p>La convergence uniforme donne ainsi un premier modèle général : choisir une notion de proximité qui rende continue l’opération que l’on souhaite effectuer.</p>
+</section>
+<section id="lebesgue-construire-une-intégrale-compatible-avec-les-limites" class="level2">
+<h2 class="anchored" data-anchor-id="lebesgue-construire-une-intégrale-compatible-avec-les-limites">Lebesgue : construire une intégrale compatible avec les limites</h2>
+<p>L’intégrale de Riemann est bien adaptée aux fonctions régulières sur des intervalles. Elle devient moins souple lorsque l’on étudie des suites dont les limites possèdent des discontinuités nombreuses, ou lorsque des phénomènes se concentrent sur des ensembles de plus en plus petits.</p>
+<p>Dans sa thèse de 1902, Henri Lebesgue réorganise la théorie de l’intégration autour de la mesure des ensembles. Ce changement rend naturelles deux idées essentielles :</p>
+<ul>
+<li>deux fonctions qui ne diffèrent que sur un ensemble négligeable doivent avoir la même intégrale ;</li>
+<li>la convergence point par point doit être accompagnée d’un contrôle empêchant la masse de se concentrer ou de s’échapper.</li>
+</ul>
+<p>Les théorèmes de convergence monotone, de Fatou et de convergence dominée répondent précisément à cette exigence. Ils ne disent pas seulement que l’on peut échanger une limite et une intégrale : ils identifient le mécanisme qui rend cet échange sûr.</p>
+</section>
+<section id="hilbert-et-banach-converger-dans-un-espace-de-fonctions" class="level2">
+<h2 class="anchored" data-anchor-id="hilbert-et-banach-converger-dans-un-espace-de-fonctions">Hilbert et Banach : converger dans un espace de fonctions</h2>
+<p>Au tournant du XXe siècle, les fonctions cessent progressivement d’être considérées seulement une à une. Elles deviennent les points d’espaces géométriques de dimension infinie.</p>
+<p>Dans un espace muni d’une norme, converger signifie que la distance à la limite tend vers zéro. Dans un espace muni d’un produit scalaire, on peut aussi demander seulement que toutes les projections observables convergent : c’est la convergence faible.</p>
+<p>Cette évolution, développée notamment dans les travaux de Hilbert puis systématisée par l’analyse fonctionnelle de Banach, répond aux besoins des équations intégrales, des équations aux dérivées partielles et, bientôt, de la mécanique quantique.</p>
+<p>La convergence devient alors une propriété de l’espace choisi. Changer d’espace ou de norme, c’est changer les défauts que l’on accepte et les opérations que l’on peut contrôler.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Repères historiques">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Repères historiques
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>A.-L. Cauchy, <em>Cours d’analyse de l’École royale polytechnique</em> (1821).</li>
+<li>H. Lebesgue, <em>Intégrale, longueur, aire</em> (thèse, 1902).</li>
+<li>D. Hilbert, travaux sur les équations intégrales et les espaces quadratiques au début du XXe siècle.</li>
+<li>S. Banach, <em>Théorie des opérations linéaires</em> (1932).</li>
+</ul>
+<p>Ces repères montrent une progression conceptuelle : formaliser la limite, distinguer les modes de convergence, rendre l’intégration stable, puis penser les fonctions comme les points d’un espace.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="pièges-fréquents" class="level1">
+<h1>Pièges fréquents</h1>
+<div class="callout callout-style-default callout-warning callout-titled" title="1. Écrire $f_n\to f$ sans préciser le sens">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Écrire <span class="math inline">\(f_n\to f\)</span> sans préciser le sens
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La notation est incomplète dès que plusieurs topologies sont possibles. Il faut préciser : simplement, uniformément, dans <span class="math inline">\(L^p\)</span>, presque partout, faiblement, au sens des distributions, etc.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="2. Croire que la convergence presque partout suffit pour intégrer la limite">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Croire que la convergence presque partout suffit pour intégrer la limite
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La suite <span class="math inline">\(n\mathbf 1_{[0,1/n]}\)</span> converge presque partout vers zéro, mais son intégrale reste égale à <span class="math inline">\(1\)</span>. Il faut une hypothèse supplémentaire : monotonie, domination, uniformité d’intégrabilité, ou autre mécanisme de contrôle.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="3. Utiliser une domination qui dépend de $n$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Utiliser une domination qui dépend de <span class="math inline">\(n\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dire <span class="math inline">\(|f_n|\leq g_n\)</span> ne permet pas d’appliquer le théorème de convergence dominée. Il faut une seule fonction <span class="math inline">\(g\in L^1\)</span> qui domine toute la suite.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="4. Confondre convergence faible et perte de norme">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Confondre convergence faible et perte de norme
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La convergence faible <span class="math inline">\(f_n\rightharpoonup0\)</span> ne signifie pas que <span class="math inline">\(\|f_n\|\to0\)</span>. Les vecteurs peuvent conserver leur norme tout en devenant invisibles à chaque test fixé.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="5. Dériver une série parce qu’elle converge bien">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Dériver une série parce qu’elle converge bien
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La dérivation accentue les variations à petite échelle. Une convergence uniforme des fonctions ne contrôle pas leurs dérivées. Il faut étudier séparément la série dérivée ou travailler dans un espace dont la norme contrôle les dérivées, comme un espace de Sobolev, que nous construirons plus tard.</p>
+</div>
+</div>
+</section>
+<section id="mini-lab-voir-une-couche-limite-et-une-concentration" class="level1">
+<h1>Mini-lab : voir une couche limite et une concentration</h1>
+<p>Ce mini-lab est facultatif. Il ne remplace pas les calculs précédents ; il permet seulement de rendre visibles deux mécanismes que les graphes ordinaires peuvent masquer.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="dv">2000</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">100</span>]:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>].plot(x, x<span class="op">**</span>n, label<span class="op">=</span><span class="ss">f"n=</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="vs">x</span><span class="dv">^</span><span class="vs">n</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"Couche limite"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">30</span>]:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    rho <span class="op">=</span> np.where(x <span class="op">&lt;=</span> <span class="fl">1.0</span> <span class="op">/</span> n, n, <span class="fl">0.0</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">1</span>].plot(x, rho, label<span class="op">=</span><span class="ss">f"n=</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\r</span><span class="vs">ho_n</span><span class="kw">(</span><span class="vs">x</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Concentration de masse"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Deux observations doivent accompagner le dessin :</p>
+<ol type="1">
+<li>pour <span class="math inline">\(x^n\)</span>, la hauteur reste bornée mais la zone de variation se resserre près de <span class="math inline">\(1\)</span> ;</li>
+<li>pour <span class="math inline">\(\rho_n\)</span>, l’aire reste égale à <span class="math inline">\(1\)</span> alors que la largeur tend vers zéro et la hauteur vers l’infini.</li>
+</ol>
+<p>Le second graphe devient vite trompeur, car l’échelle verticale change. L’intégrale est ici un meilleur invariant visuel que la hauteur du pic.</p>
+</section>
+<section id="ce-quil-faut-retenir" class="level1">
+<h1>Ce qu’il faut retenir</h1>
+<p>La notation</p>
+<p><span class="math display">\[
+f_n\longrightarrow f
+\]</span></p>
+<p>n’a de sens complet qu’après avoir précisé <strong>comment les fonctions sont comparées</strong>.</p>
+<ul>
+<li>La convergence simple contrôle chaque point séparément.</li>
+<li>La convergence uniforme contrôle la pire erreur et préserve la continuité.</li>
+<li>La convergence dans <span class="math inline">\(L^p\)</span> contrôle une erreur intégrée.</li>
+<li>La convergence presque partout ignore les ensembles de mesure nulle.</li>
+<li>La convergence faible décrit ce que voit toute observable linéaire continue.</li>
+<li>La convergence au sens des distributions permet de conserver des limites concentrées ou singulières.</li>
+</ul>
+<p>Le choix dépend de l’opération que l’on veut effectuer. Une intégrale, une dérivée, une norme, un maximum et une mesure expérimentale ne sont pas sensibles aux mêmes défauts.</p>
+<blockquote class="blockquote">
+<p><strong>Un théorème de convergence est une règle de passage : il précise quelles hypothèses empêchent une quantité de se concentrer, de s’échapper ou d’osciller de manière invisible.</strong></p>
+</blockquote>
+</section>
+<section id="vers-les-autres-fiches" class="level1">
+<h1>Vers les autres fiches</h1>
+<p>Cette fiche constitue un nœud central du cours. Elle mène naturellement vers :</p>
+<ul>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html">Mesurer avant d’intégrer</a>, pour comprendre pourquoi « presque partout » et <span class="math inline">\(L^p\)</span> nécessitent une théorie de la taille des ensembles ;</li>
+<li><strong>Les espaces <span class="math inline">\(L^p\)</span></strong>, pour transformer les notions de convergence intégrée en géométries complètes ;</li>
+<li><strong>Les distributions</strong>, pour donner un sens précis à la limite <span class="math inline">\(\rho_n\to\delta_0\)</span> ;</li>
+<li><strong>Fourier et les modes</strong>, où convergence, oscillation et dérivation terme à terme deviennent centrales ;</li>
+<li><strong>Opérateurs et domaines</strong>, où la continuité d’une opération dépend du choix de l’espace et de la norme ;</li>
+<li><strong>Dérivées faibles et Sobolev</strong>, où l’on choisit une convergence capable de survivre à la dérivation.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Question à emporter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Question à emporter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lorsqu’un calcul physique fait apparaître une limite, ne demandez pas d’abord « est-ce que cela converge ? ». Demandez :</p>
+<blockquote class="blockquote">
+<p><strong>Quelle quantité veux-je conserver pendant le passage à la limite ?</strong></p>
+</blockquote>
+<p>La bonne notion de convergence est souvent déjà contenue dans la réponse.</p>
+</div>
+</div>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li><a href="https://www.phys.ens.psl.eu/fr/cours/mathematiques-pour-physiciens">Page officielle du cours « Mathématiques pour physiciens » — ENS-PSL</a></li>
+<li>Augustin-Louis Cauchy, <em>Cours d’analyse de l’École royale polytechnique</em>, 1821.</li>
+<li>Henri Lebesgue, <em>Intégrale, longueur, aire</em>, 1902.</li>
+<li>Stefan Banach, <em>Théorie des opérations linéaires</em>, 1932.</li>
+<li>Walter Rudin, <em>Real and Complex Analysis</em>, pour une présentation moderne des convergences et de l’intégration.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

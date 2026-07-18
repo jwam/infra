@@ -1,0 +1,60 @@
+---
+title: "Équations d'Euler-Lagrange"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Les equations d'Euler-Lagrange sont la traduction locale du principe variationnel. Elles donnent les equations du mouvement a partir du lagrangien.
+:::
+
+## Formule
+
+Pour des coordonnees generalisees $q_i$, les equations sont
+
+$$
+\frac{d}{dt}\frac{\partial L}{\partial \dot q_i}
+-
+\frac{\partial L}{\partial q_i}
+=0.
+$$
+
+Elles remplacent avantageusement les projections de forces lorsque les coordonnees sont adaptees aux contraintes.
+
+## Exemple minimal
+
+Pour
+
+$$
+L=\frac12 m\dot x^2 - V(x),
+$$
+
+on obtient
+
+$$
+\frac{d}{dt}(m\dot x)+V'(x)=0,
+$$
+
+donc
+
+$$
+m\ddot x=-V'(x).
+$$
+
+La loi de Newton reapparait comme cas particulier.
+
+## Piege classique
+
+Les coordonnees $q_i$ ne sont pas forcement des positions cartesiennes. Elles peuvent etre des angles, des distances contraintes, ou des variables collectives.
+
+## A retenir
+
+- Euler-Lagrange vient de $\delta S=0$.
+- Les contraintes holonomes sont souvent absorbees par les coordonnees.
+- Le formalisme est invariant sous changement de coordonnees generalisees.
+
+## Liens utiles
+
+- [Principe de moindre action](Principe_de_moindre_action.qmd)
+- [Coordonnees generalisees et contraintes](Coordonnees_generalisees_contraintes.qmd)

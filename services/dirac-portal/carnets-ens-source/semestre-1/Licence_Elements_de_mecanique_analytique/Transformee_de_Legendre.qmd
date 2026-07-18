@@ -1,0 +1,57 @@
+---
+title: "Transformée de Legendre"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+La transformee de Legendre est le mecanisme qui remplace une variable par sa variable conjuguee. Elle relie lagrangien et hamiltonien, mais aussi energie, entropie et potentiels thermodynamiques.
+:::
+
+## Idee en une dimension
+
+Pour une fonction convexe $f(v)$, on definit la variable conjuguee
+
+$$
+p=\frac{df}{dv}.
+$$
+
+La transformee de Legendre est
+
+$$
+g(p)=pv-f(v),
+$$
+
+avec $v$ exprime en fonction de $p$.
+
+## En mecanique
+
+Le moment conjugue a $q_i$ est
+
+$$
+p_i=\frac{\partial L}{\partial \dot q_i}.
+$$
+
+Le hamiltonien est
+
+$$
+H(q,p,t)=\sum_i p_i\dot q_i - L(q,\dot q,t).
+$$
+
+La vitesse $\dot q$ doit alors etre reecrite en fonction de $(q,p)$.
+
+## Pourquoi c'est troublant
+
+On ne fait pas seulement un changement de notation. On change la variable naturelle : la vitesse devient moment conjugue. Le systeme passe de l'espace tangent a l'espace des phases.
+
+## A retenir
+
+- Legendre remplace une variable par une variable conjuguee.
+- La convexite garantit que le remplacement est bien defini.
+- Le hamiltonien est la transformee de Legendre du lagrangien par rapport aux vitesses.
+
+## Liens utiles
+
+- [Formalisme hamiltonien](Formalisme_hamiltonien.qmd)
+- [Espace des phases](Espace_des_phases.qmd)

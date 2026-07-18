@@ -1,0 +1,653 @@
+---
+title: 'Résidus et intégrales complexes'
+subtitle: 'Extraire l’information d’une singularité'
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+
+> **Idée directrice.** Une singularité isolée peut être infiniment compliquée, mais son effet sur une intégrale de contour est concentré dans un seul coefficient : celui de $(z-z_0)^{-1}$.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Nous voudrions calculer des intégrales réelles, des transformées de Fourier et des fonctions de Green en déformant le chemin d’intégration dans le plan complexe. Le danger est de franchir des singularités ou de négliger la contribution des grands arcs.
+
+Le théorème des résidus rend la déformation légitime en comptabilisant précisément les singularités encerclées.
+:::
+
+# Pourquoi les singularités comptent-elles ?
+
+Pour une fonction holomorphe dans un domaine simplement connexe,
+
+$$
+\oint_\gamma f(z)dz=0.
+$$
+
+Mais pour
+
+$$
+f(z)=\frac1z,
+$$
+
+sur le cercle $z=Re^{it}$,
+
+$$
+dz=iRe^{it}dt,
+$$
+
+et
+
+$$
+\oint_{|z|=R}\frac{dz}{z}
+=
+\int_0^{2\pi}i\,dt
+=2\pi i.
+$$
+
+La singularité en $0$ laisse une empreinte globale dans l’intégrale.
+
+# Séries de Laurent
+
+Autour d’un point $z_0$, une fonction holomorphe sur une couronne peut s’écrire
+
+$$
+\boxed{
+f(z)
+=
+\sum_{n=-\infty}^{+\infty}
+a_n(z-z_0)^n.
+}
+$$
+
+La partie
+
+$$
+\sum_{n=0}^\infty a_n(z-z_0)^n
+$$
+
+est la partie régulière. La partie
+
+$$
+\sum_{n=1}^\infty a_{-n}(z-z_0)^{-n}
+$$
+
+est la partie principale.
+
+## Pourquoi seul $a_{-1}$ survit dans l’intégrale
+
+Sur un cercle autour de $z_0$,
+
+$$
+\oint(z-z_0)^n dz=0
+$$
+
+pour tout $n\neq-1$, tandis que
+
+$$
+\oint\frac{dz}{z-z_0}=2\pi i.
+$$
+
+Donc
+
+$$
+\oint f(z)dz=2\pi i\,a_{-1}.
+$$
+
+# Résidu
+
+Le résidu de $f$ en $z_0$ est
+
+$$
+\boxed{
+\operatorname{Res}(f,z_0)=a_{-1}.
+}
+$$
+
+C’est le coefficient de $(z-z_0)^{-1}$ dans le développement de Laurent.
+
+## Pôle simple
+
+Si
+
+$$
+f(z)=\frac{g(z)}{h(z)},
+$$
+
+avec
+
+$$
+h(z_0)=0,
+\qquad h'(z_0)\neq0,
+$$
+
+alors
+
+$$
+\boxed{
+\operatorname{Res}(f,z_0)
+=
+\frac{g(z_0)}{h'(z_0)}.
+}
+$$
+
+## Pôle d’ordre $m$
+
+Si $z_0$ est un pôle d’ordre $m$,
+
+$$
+\boxed{
+\operatorname{Res}(f,z_0)
+=
+\frac1{(m-1)!}
+\lim_{z\to z_0}
+\frac{d^{m-1}}{dz^{m-1}}
+\left[(z-z_0)^mf(z)\right].
+}
+$$
+
+# Classification des singularités isolées
+
+## Singularité amovible
+
+Si tous les coefficients négatifs sont nuls, la singularité est amovible.
+
+Exemple :
+
+$$
+\frac{\sin z}{z}
+$$
+
+se prolonge en posant sa valeur égale à $1$ en $0$.
+
+## Pôle
+
+Si la partie principale contient un nombre fini de termes, la singularité est un pôle.
+
+Exemple :
+
+$$
+\frac1{(z-z_0)^m}.
+$$
+
+## Singularité essentielle
+
+Si la partie principale contient une infinité de termes, la singularité est essentielle.
+
+Exemple :
+
+$$
+e^{1/z}
+=
+\sum_{n=0}^\infty\frac1{n!z^n}.
+$$
+
+# Théorème des résidus
+
+Soit $f$ méromorphe dans un domaine et $\gamma$ un contour fermé n’entourant aucun pôle sur sa trace. Alors
+
+$$
+\boxed{
+\oint_\gamma f(z)dz
+=
+2\pi i
+\sum_{z_k\text{ à l’intérieur}}
+\operatorname{Ind}(\gamma,z_k)
+\operatorname{Res}(f,z_k).
+}
+$$
+
+Pour un contour simple orienté positivement,
+
+$$
+\operatorname{Ind}(\gamma,z_k)=1.
+$$
+
+Le théorème transforme une intégrale globale en somme d’informations locales.
+
+# Méthode générale pour une intégrale réelle
+
+Pour calculer
+
+$$
+\int_{-\infty}^{\infty}f(x)dx,
+$$
+
+on suit généralement les étapes :
+
+1. prolonger $f$ en une fonction complexe ;
+2. choisir un contour ;
+3. identifier les singularités encerclées ;
+4. estimer la contribution des arcs ;
+5. appliquer le théorème des résidus ;
+6. prendre la limite du contour.
+
+::: {.callout-warning title="Le contour ne fait pas tout"}
+Un calcul par résidus n’est correct que si la contribution des morceaux ajoutés est contrôlée. Une intuition géométrique ne remplace pas une estimation.
+:::
+
+# Exemple fondamental : $\int dx/(x^2+a^2)$
+
+Pour $a>0$, considérons
+
+$$
+I=\int_{-\infty}^{\infty}\frac{dx}{x^2+a^2}.
+$$
+
+La fonction complexe
+
+$$
+f(z)=\frac1{z^2+a^2}
+=
+\frac1{(z-ia)(z+ia)}
+$$
+
+possède deux pôles simples : $ia$ et $-ia$.
+
+Fermons le contour dans le demi-plan supérieur. Seul $ia$ est inclus.
+
+Le résidu vaut
+
+$$
+\operatorname{Res}(f,ia)
+=
+\frac1{2ia}.
+$$
+
+Donc
+
+$$
+\oint f(z)dz
+=2\pi i\frac1{2ia}
+=\frac\pi a.
+$$
+
+Sur le grand demi-cercle $|z|=R$,
+
+$$
+|f(z)|\leq\frac1{R^2-a^2}
+$$
+
+pour $R>a$, tandis que la longueur de l’arc vaut $\pi R$. La contribution est donc $O(1/R)$ et tend vers zéro.
+
+Ainsi,
+
+$$
+\boxed{
+\int_{-\infty}^{\infty}\frac{dx}{x^2+a^2}
+=
+\frac\pi a.
+}
+$$
+
+# Fourier d’une fonction rationnelle
+
+Calculons pour $a>0$
+
+$$
+I(k)=\int_{-\infty}^{\infty}
+\frac{e^{ikx}}{x^2+a^2}dx.
+$$
+
+## Choix du demi-plan
+
+Pour $z=x+iy$,
+
+$$
+|e^{ikz}|=e^{-ky}.
+$$
+
+- si $k>0$, il faut fermer dans le demi-plan supérieur ;
+- si $k<0$, il faut fermer dans le demi-plan inférieur.
+
+## Cas $k>0$
+
+Le pôle inclus est $z=ia$. Le résidu vaut
+
+$$
+\operatorname{Res}\left(
+\frac{e^{ikz}}{z^2+a^2},ia
+\right)
+=
+\frac{e^{-ak}}{2ia}.
+$$
+
+Donc
+
+$$
+I(k)=\frac\pi a e^{-ak}.
+$$
+
+## Cas $k<0$
+
+Le contour inférieur est orienté dans le sens négatif. Le résultat devient
+
+$$
+I(k)=\frac\pi a e^{ak}.
+$$
+
+En réunissant les deux cas,
+
+$$
+\boxed{
+\int_{-\infty}^{\infty}
+\frac{e^{ikx}}{x^2+a^2}dx
+=
+\frac\pi a e^{-a|k|}.
+}
+$$
+
+En prenant la partie réelle,
+
+$$
+\boxed{
+\int_{-\infty}^{\infty}
+\frac{\cos(kx)}{x^2+a^2}dx
+=
+\frac\pi a e^{-a|k|}.
+}
+$$
+
+# Lemme de Jordan : idée
+
+Lorsque l’intégrande contient
+
+$$
+e^{ikz},
+$$
+
+le choix du demi-plan est dicté par le signe de $k$. Le lemme de Jordan fournit des conditions permettant de montrer que l’intégrale sur le grand arc tend vers zéro.
+
+L’idée est que l’exponentielle décroît dans le demi-plan adapté et domine la longueur croissante du contour.
+
+# Valeur principale de Cauchy
+
+Certaines intégrales possèdent une singularité sur l’axe réel. On définit alors parfois la valeur principale
+
+$$
+\operatorname{pv}\int_{-\infty}^{\infty}f(x)dx
+=
+\lim_{R\to\infty}
+\lim_{\varepsilon\to0^+}
+\left[
+\int_{-R}^{x_0-\varepsilon}f(x)dx
++
+\int_{x_0+\varepsilon}^{R}f(x)dx
+\right].
+$$
+
+La valeur principale n’est pas une intégrale de Lebesgue ordinaire. C’est une prescription symétrique, naturellement reliée aux distributions tempérées.
+
+## Exemple
+
+Par symétrie,
+
+$$
+\operatorname{pv}\int_{-\infty}^{\infty}\frac{dx}{x}=0.
+$$
+
+Mais l’intégrale ordinaire n’existe pas.
+
+# Prescriptions $i0$ et formule de Sokhotski-Plemelj
+
+Dans le sens des distributions,
+
+$$
+\boxed{
+\frac1{x\pm i0}
+=
+\operatorname{pv}\frac1x
+\mp i\pi\delta(x).
+}
+$$
+
+Cette identité signifie que, pour toute fonction test $\varphi$,
+
+$$
+\lim_{\varepsilon\to0^+}
+\int\frac{\varphi(x)}{x\pm i\varepsilon}dx
+=
+\left\langle\operatorname{pv}\frac1x,\varphi\right\rangle
+\mp i\pi\varphi(0).
+$$
+
+::: {.callout-warning title="Égalité distributionnelle"}
+Les symboles $1/(x\pm i0)$ ne désignent pas des valeurs ponctuelles ordinaires sur l’axe réel. Ils codent une limite de distributions.
+:::
+
+# Heaviside par contour
+
+Considérons formellement
+
+$$
+I(t)=\frac1{2\pi i}
+\int_{-\infty}^{\infty}
+\frac{e^{i\omega t}}{\omega-i0}d\omega.
+$$
+
+Le signe de $t$ détermine le demi-plan où l’exponentielle décroît.
+
+- pour $t>0$, on ferme dans le demi-plan supérieur et le contour capture le pôle ;
+- pour $t<0$, on ferme dans le demi-plan inférieur et aucun pôle n’est capturé.
+
+On obtient, avec la prescription cohérente,
+
+$$
+I(t)=H(t)
+$$
+
+au sens distributionnel, la valeur en $t=0$ dépendant de la convention.
+
+Cette construction relie analyticité, causalité et choix du contour.
+
+# Fonctions de Green
+
+## Exemple algébrique
+
+Considérons l’opérateur
+
+$$
+L=-\frac{d^2}{dx^2}+m^2.
+$$
+
+Une fonction de Green $G$ vérifie
+
+$$
+LG=\delta.
+$$
+
+Après transformée de Fourier symétrique,
+
+$$
+(k^2+m^2)\widehat G(k)
+=
+\frac1{\sqrt{2\pi}}.
+$$
+
+Donc
+
+$$
+\widehat G(k)
+=
+\frac1{\sqrt{2\pi}}
+\frac1{k^2+m^2}.
+$$
+
+L’inversion, calculée par résidus, donne
+
+$$
+\boxed{
+G(x)=\frac1{2m}e^{-m|x|}.
+}
+$$
+
+La singularité spectrale détermine la décroissance spatiale.
+
+## Choix causal
+
+Pour les opérateurs d’évolution, les pôles doivent être déplacés selon une prescription qui sélectionne une solution retardée, avancée ou ordonnée dans le temps.
+
+Le contour n’est alors pas une simple technique : il encode une condition physique.
+
+# Comptage des zéros : principe de l’argument
+
+Pour une fonction méromorphe $f$ sans zéro ni pôle sur $\gamma$,
+
+$$
+\frac1{2\pi i}
+\oint_\gamma\frac{f'(z)}{f(z)}dz
+=N-P,
+$$
+
+où $N$ et $P$ sont les nombres de zéros et de pôles, comptés avec multiplicité.
+
+Le logarithme dérivé transforme zéros et pôles en résidus entiers.
+
+# Choisir un contour
+
+Quelques familles classiques :
+
+- demi-cercle pour les intégrales de Fourier ;
+- contour en secteur pour les puissances et exponentielles ;
+- contour en trou de serrure pour les logarithmes et puissances multivaluées ;
+- rectangle pour les fonctions périodiques ;
+- petits demi-cercles pour les pôles sur l’axe réel.
+
+Le bon contour est celui qui combine :
+
+1. les singularités utiles ;
+2. une décroissance contrôlée ;
+3. une relation simple avec l’intégrale recherchée.
+
+# Branches et coupures
+
+Les fonctions
+
+$$
+\log z,
+\qquad z^\alpha,
+\qquad\sqrt z
+$$
+
+sont multivaluées sur $\mathbb C\setminus\{0\}$. Pour les rendre univoques, on choisit une branche et une coupure.
+
+Par exemple, la branche principale du logarithme est
+
+$$
+\operatorname{Log}z
+=
+\ln|z|+i\operatorname{Arg}z,
+$$
+
+avec
+
+$$
+-\pi<\operatorname{Arg}z<\pi.
+$$
+
+La coupure est alors l’axe réel négatif.
+
+Le contour doit respecter cette géométrie analytique.
+
+# Mini-lab : pôles et décroissance de la transformée
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+k = np.linspace(-8, 8, 1000)
+
+fig, ax = plt.subplots(figsize=(7, 4))
+for a in [0.5, 1.0, 2.0]:
+    spectrum = np.pi/a * np.exp(-a*np.abs(k))
+    ax.plot(k, spectrum, label=f"a={a}")
+
+ax.set_xlabel("k")
+ax.set_ylabel("transformée")
+ax.set_title(r"$1/(x^2+a^2)$ : les pôles à $\pm ia$ contrôlent la décroissance")
+ax.legend()
+plt.show()
+```
+
+# Synthèse
+
+::: {.callout-important title="À retenir"}
+- Une série de Laurent sépare partie régulière et partie principale.
+- Le résidu est le coefficient de $(z-z_0)^{-1}$.
+- Le théorème des résidus transforme une intégrale de contour en somme locale.
+- Le choix du contour dépend de la décroissance et des singularités.
+- Les valeurs principales et prescriptions $i0$ sont des objets distributionnels.
+- Les pôles des transformées contrôlent décroissance, oscillations et causalité.
+- Les fonctions de Green sont souvent obtenues par inversion de Fourier puis calcul de résidus.
+:::
+
+# Vers le carnet suivant
+
+[Lire le carnet suivant : Opérateurs et domaines](Operateurs_domaines.qmd).
+
+Les fonctions de Green et les résolvantes suggèrent une question plus profonde : que signifie inverser un opérateur comme
+
+$$
+-\partial_x^2+m^2
+$$
+
+ou considérer son spectre ?
+
+Pour les opérateurs différentiels, la formule seule ne suffit pas. Il faut préciser leur domaine, leurs conditions aux bords et leur adjoint. C’est le sujet du prochain carnet.
+
+# Exercices guidés
+
+## Exercice 1 — Résidus simples
+
+Calculer les résidus de
+
+$$
+\frac{z^2+1}{z(z-1)(z+2)}.
+$$
+
+## Exercice 2 — Pôle double
+
+Calculer
+
+$$
+\operatorname{Res}\left(\frac{e^z}{z^2},0\right).
+$$
+
+## Exercice 3 — Intégrale réelle
+
+Évaluer
+
+$$
+\int_{-\infty}^{\infty}\frac{dx}{(x^2+1)^2}.
+$$
+
+## Exercice 4 — Transformée
+
+Calculer
+
+$$
+\int_{-\infty}^{\infty}\frac{e^{ikx}}{(x^2+a^2)^2}dx.
+$$
+
+## Exercice 5 — Fonction de Green
+
+Vérifier distributionnellement que
+
+$$
+G(x)=\frac1{2m}e^{-m|x|}
+$$
+
+satisfait
+
+$$
+\left(-\frac{d^2}{dx^2}+m^2\right)G=\delta.
+$$

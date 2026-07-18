@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Branche de téléportation et identité courbée</title>
+  <desc id="desc">À gauche, un état entre dans un effet de Bell relié à un état de Bell. À droite, après contraction, il ressort sur un fil droit avec un facteur un demi.</desc>
+  <rect width="1000" height="420" fill="white"/>
+  <style>text{font-family:Arial,sans-serif;fill:#111}.label{font-size:24px}.small{font-size:20px}.wire{fill:none;stroke:#222;stroke-width:5}.bell{fill:#e8e8e8;stroke:#222;stroke-width:3}</style>
+  <text x="35" y="45" class="label">Une branche de la téléportation</text>
+  <line x1="80" y1="140" x2="300" y2="140" class="wire"/>
+  <text x="80" y="115" class="small">|ψ⟩</text>
+  <path d="M300 140 C380 140 380 260 460 260" class="wire"/>
+  <path d="M300 260 C380 260 380 140 460 140" class="wire"/>
+  <path d="M300 260 C250 260 250 335 300 335 C350 335 350 260 300 260" class="wire"/>
+  <text x="230" y="375" class="small">paire de Bell</text>
+  <text x="325" y="205" class="small">effet de Bell</text>
+  <line x1="460" y1="140" x2="560" y2="140" class="wire"/>
+  <text x="600" y="155" class="label">=</text>
+  <line x1="690" y1="140" x2="920" y2="140" class="wire"/>
+  <text x="720" y="115" class="small">(1/2)|ψ⟩</text>
+  <text x="35" y="405" class="small">Après sélection de ce résultat, la renormalisation redonne |ψ⟩. Les trois autres branches exigent une correction de Pauli.</text>
+</svg>

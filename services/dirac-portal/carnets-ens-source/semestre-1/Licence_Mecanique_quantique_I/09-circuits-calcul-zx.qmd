@@ -1,0 +1,1007 @@
+---
+title: "Simplifier un circuit quantique"
+subtitle: "Une introduction concrète au calcul ZX"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 08 · Non-clonage et téléportation](08-non-clonage-teleportation.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[Annexe · Hilbert de dimension 2 →](annexe-hilbert-dimension-2.qmd)
+:::
+::::
+
+# Pourquoi changer de calcul ?
+
+Un circuit de $n$ qubits agit sur un espace de dimension $2^n$. Sa matrice possède donc $2^n$ lignes et $2^n$ colonnes. Dès $20$ qubits, cela représente
+
+$$
+(2^{20})^2=2^{40}>10^{12}
+$$
+
+coefficients. Or une égalité entre deux circuits peut parfois provenir d’une modification très locale : deux portes commutent, deux phases s’additionnent ou deux opérations se compensent. Développer toute la matrice masque alors la raison simple de l’égalité.
+
+Le **calcul ZX** remplace certaines portes par des nœuds colorés. Des règles locales permettent ensuite de fusionner ou de transformer ces nœuds sans changer l’application linéaire représentée.
+
+Nous traiterons deux calculs de bout en bout :
+
+1. comparer deux circuits formés de portes CNOT ;
+2. déterminer l’état produit par un circuit de préparation GHZ.
+
+Dans chaque cas, un calcul sur les kets donnera d’abord le résultat. Le diagramme ZX montrera ensuite d’où vient la simplification.
+
+# 1. Suivre l’état dans un circuit
+
+## 1.1 Une ligne, un qubit qui évolue
+
+Chaque ligne horizontale correspond à un qubit, et le temps s’écoule de gauche à droite. Si ce qubit est préparé dans l’état $|\psi\rangle$, puis traverse $U$ et $V$, on lit successivement
+
+$$
+|\psi\rangle
+\longmapsto
+U|\psi\rangle
+\longmapsto
+VU|\psi\rangle.
+$$
+
+L’état immédiatement après $U$ est $U|\psi\rangle$ ; après $V$, il est $V(U|\psi\rangle)$. L’opérateur total est donc $VU$. La porte rencontrée en premier apparaît à droite dans le produit, car elle agit la première sur le ket.
+
+## 1.2 Plusieurs lignes décrivent un seul état conjoint
+
+Avec deux lignes, on ne dispose pas forcément de deux états séparés. On dispose d’un **état conjoint**
+
+$$
+\mathbb C^2\otimes\mathbb C^2.
+$$
+
+Si $A$ agit sur le premier qubit et $B$ sur le second, leur action sur un vecteur de base est
+
+$$
+(A\otimes B)|a,b\rangle
+=A|a\rangle\otimes B|b\rangle.
+$$
+
+La linéarité étend cette relation à tout état $|\Psi\rangle$, y compris à un état intriqué :
+
+$$
+|\Psi\rangle
+\longmapsto
+(A\otimes B)|\Psi\rangle.
+$$
+
+![](assets/09-lire-circuit.svg){fig-alt="Deux exemples verticaux. Le premier suit un qubit dans l’état psi à travers U puis V et annote les états U psi puis VU psi. Le second montre deux qubits soumis en parallèle à A et B et l’opérateur A tensoriel B." fig-cap="Un circuit se lit en suivant l’état : la succession des portes devient un produit d’opérateurs ; les opérations parallèles deviennent un produit tensoriel." width=92%}
+
+## 1.3 Quand deux circuits sont-ils équivalents ?
+
+Deux circuits sont équivalents s’ils donnent la même sortie pour **toute** entrée. Pour des applications linéaires sur trois qubits, il suffit de vérifier leur action sur les huit vecteurs
+
+$$
+|a,b,c\rangle,
+\qquad
+a,b,c\in\{0,1\}.
+$$
+
+En effet, tout état est une combinaison linéaire de ces vecteurs. Si deux applications coïncident sur une base, leur linéarité impose qu’elles coïncident partout.
+
+La vérification qui suit se fera donc sur les vecteurs de la base calculatoire.
+
+# 2. Deux CNOT avec le même contrôle
+
+Une CNOT conserve son bit de contrôle et ajoute sa valeur au bit cible, modulo deux. Sur trois qubits, nous noterons
+
+$$
+\begin{aligned}
+C_{1\to2}|a,b,c\rangle&=|a,b\oplus a,c\rangle,\\
+C_{1\to3}|a,b,c\rangle&=|a,b,c\oplus a\rangle.
+\end{aligned}
+$$
+
+Le symbole $\oplus$ désigne l’addition modulo deux : $0\oplus a=a$ et $1\oplus a$ est le bit opposé à $a$.
+
+Comparons les deux circuits suivants :
+
+- circuit A : $C_{1\to2}$, puis $C_{1\to3}$ ;
+- circuit B : $C_{1\to3}$, puis $C_{1\to2}$.
+
+![](assets/09-deux-cnot.svg){fig-alt="Deux circuits à trois qubits. Dans le premier, le qubit un contrôle d’abord le qubit deux puis le qubit trois. Dans le second, l’ordre des deux CNOT est inversé." fig-cap="Question de départ : inverser l’ordre de deux CNOT qui possèdent le même contrôle change-t-il la transformation ?" width=92%}
+
+Dans le circuit A, la porte de droite dans le produit d’opérateurs agit la première :
+
+$$
+\begin{aligned}
+|a,b,c\rangle
+&\xrightarrow{C_{1\to2}}
+|a,b\oplus a,c\rangle\\
+&\xrightarrow{C_{1\to3}}
+|a,b\oplus a,c\oplus a\rangle.
+\end{aligned}
+$$
+
+Pour le circuit B,
+
+$$
+\begin{aligned}
+|a,b,c\rangle
+&\xrightarrow{C_{1\to3}}
+|a,b,c\oplus a\rangle\\
+&\xrightarrow{C_{1\to2}}
+|a,b\oplus a,c\oplus a\rangle.
+\end{aligned}
+$$
+
+Les deux ordres donnent le même ket pour chacun des huit choix de $(a,b,c)$. Ils définissent donc la même application linéaire :
+
+$$
+\boxed{
+C_{1\to3}C_{1\to2}
+=
+C_{1\to2}C_{1\to3}.
+}
+$$
+
+Le bit $a$ est envoyé vers deux cibles différentes ; aucune des deux portes ne modifie ce contrôle. La décomposition ZX de la CNOT va rendre cette structure visible.
+
+# 3. Ouvrir la porte CNOT
+
+Une CNOT effectue deux opérations conceptuellement distinctes :
+
+1. elle conserve la valeur du contrôle ;
+2. elle ajoute cette valeur à la cible modulo deux.
+
+Les deux couleurs de ZX vont représenter ces deux opérations.
+
+## 3.1 Le nœud vert copie les étiquettes $0$ et $1$
+
+Définissons l’application
+
+$$
+\delta_Z:\mathbb C^2
+\longrightarrow
+\mathbb C^2\otimes\mathbb C^2
+$$
+
+par
+
+$$
+\delta_Z|0\rangle=|00\rangle,
+\qquad
+\delta_Z|1\rangle=|11\rangle.
+$$
+
+Nous la dessinons comme un nœud vert ayant une entrée et deux sorties. Sur les deux vecteurs de la base calculatoire $\{|0\rangle,|1\rangle\}$, l’étiquette reçue en entrée apparaît sur chacune des sorties.
+
+Sur une superposition, la linéarité impose
+
+$$
+\delta_Z
+(\alpha|0\rangle+\beta|1\rangle)
+=
+\alpha|00\rangle+\beta|11\rangle.
+$$
+
+Ce résultat est généralement intriqué. En effet,
+
+$$
+(\alpha|0\rangle+\beta|1\rangle)^{\otimes2}
+=\alpha^2|00\rangle
++\alpha\beta|01\rangle
++\alpha\beta|10\rangle
++\beta^2|11\rangle,
+$$
+
+ce qui n’est pas la sortie de $\delta_Z$. Le nœud vert copie donc les **étiquettes d’une base**, et non un état quantique arbitraire. Il ne contredit pas le théorème de non-clonage du carnet 08.
+
+## 3.2 Le nœud rouge calcule une parité
+
+L’adjoint de $\delta_Z$ agit de deux qubits vers un seul. Il conserve les configurations dont les deux bits sont égaux :
+
+$$
+\delta_Z^\dagger|00\rangle=|0\rangle,
+\qquad
+\delta_Z^\dagger|11\rangle=|1\rangle,
+$$
+
+et
+
+$$
+\delta_Z^\dagger|01\rangle
+=
+\delta_Z^\dagger|10\rangle
+=0.
+$$
+
+Pour obtenir une addition modulo deux, plaçons un Hadamard sur chacune des deux entrées, appliquons ce filtre d’égalité, puis plaçons un dernier Hadamard sur la sortie. La composition est
+
+$$
+\mu_X
+=
+H\circ\delta_Z^\dagger\circ(H\otimes H).
+$$
+
+Cette application sera dessinée comme un nœud rouge à deux entrées et une sortie.
+
+Calculons son action sur un vecteur de base $|a,b\rangle$, avec $a,b\in\{0,1\}$. La formule
+
+$$
+H|a\rangle
+=\frac{|0\rangle+(-1)^a|1\rangle}{\sqrt2}
+$$
+
+donne, pour les deux entrées,
+
+$$
+\begin{aligned}
+(H\otimes H)|a,b\rangle
+=\frac12\bigl(&|00\rangle
++(-1)^b|01\rangle\\
+&+(-1)^a|10\rangle
++(-1)^{a+b}|11\rangle\bigr).
+\end{aligned}
+$$
+
+Le filtre $\delta_Z^\dagger$ élimine les termes $|01\rangle$ et $|10\rangle$ :
+
+$$
+\delta_Z^\dagger(H\otimes H)|a,b\rangle
+=\frac12
+\left(|0\rangle+(-1)^{a+b}|1\rangle\right).
+$$
+
+Posons $p=a\oplus b$. Les entiers $a+b$ et $p$ ont la même parité, donc $(-1)^{a+b}=(-1)^p$. L’expression précédente vaut alors
+
+$$
+\frac12
+\left(|0\rangle+(-1)^p|1\rangle\right)
+=\frac1{\sqrt2}H|p\rangle.
+$$
+
+Le Hadamard final donne donc
+
+$$
+\boxed{
+\mu_X|a,b\rangle
+=\frac1{\sqrt2}|a\oplus b\rangle.
+}
+$$
+
+Le bit de sortie est bien la parité $a\oplus b$. Le facteur commun $1/\sqrt2$ vient des Hadamard normalisés ; il faudra le conserver lorsque ce nœud sera inséré dans un réseau.
+
+![](assets/09-spiders-elementaires.svg){fig-alt="En haut, un nœud vert à une entrée et deux sorties avec les règles zéro vers zéro zéro et un vers un un. En bas, un nœud rouge à deux entrées et une sortie avec la table de parité zéro zéro vers zéro, zéro un et un zéro vers un, un un vers zéro, chaque fois avec le facteur un sur racine de deux." fig-cap="Les deux briques élémentaires : le vert recopie les étiquettes de la base Z ; le rouge additionne deux étiquettes modulo deux, avec le facteur fixé par la convention ZX." width=92%}
+
+## 3.3 Leur connexion est une CNOT
+
+Prenons un contrôle $|a\rangle$ et une cible $|b\rangle$. La copie verte agit sur le premier qubit, tandis que l’identité $I_2$ laisse la cible inchangée :
+
+$$
+(\delta_Z\otimes I_2)|a,b\rangle
+=|a,a,b\rangle.
+$$
+
+Les trois facteurs sont maintenant ordonnés ainsi : la première copie de $a$, la seconde copie de $a$, puis $b$. Appliquons $\mu_X$ aux deux derniers :
+
+$$
+(I_2\otimes\mu_X)|a,a,b\rangle
+=\frac1{\sqrt2}|a,a\oplus b\rangle.
+$$
+
+Le premier bit ressort inchangé et le second devient $a\oplus b$, exactement comme pour une CNOT. La seule différence est le facteur $1/\sqrt2$. Par conséquent,
+
+$$
+\boxed{
+C_{1\to2}
+=
+\sqrt2\,
+(I_2\otimes\mu_X)
+\circ
+(\delta_Z\otimes I_2).
+}
+$$
+
+Le symbole usuel de la CNOT cache ainsi une copie verte du contrôle reliée à une addition rouge sur la cible.
+
+Un nœud coloré est appelé un **spider** ; chacun de ses fils est une **patte**.
+
+::: {.callout-warning title="Un spider n’est pas nécessairement une porte physique"}
+Le nœud rouge transforme deux qubits en un seul : il n’est donc pas unitaire lorsqu’il est pris isolément. C’est la composition complète, avec le nœud vert et le facteur $\sqrt2$, qui représente la porte unitaire CNOT.
+:::
+
+::: {.callout-note title="Égalité ou proportionnalité ?"}
+Le signe $=$ conservera tous les facteurs. Le signe $|\psi\rangle\propto|\phi\rangle$ indiquera seulement que les deux vecteurs représentent le même état pur après normalisation. Une probabilité exige toujours de revenir à un vecteur correctement normalisé.
+:::
+
+# 4. Fusionner deux spiders de même couleur
+
+Appliquons deux copies vertes successives à un bit $a$. On peut recopier d’abord la première sortie,
+
+$$
+(\delta_Z\otimes I_2)\,\delta_Z|a\rangle
+=|a,a,a\rangle,
+$$
+
+ou recopier la seconde,
+
+$$
+(I_2\otimes\delta_Z)\,\delta_Z|a\rangle
+=|a,a,a\rangle.
+$$
+
+Dans les deux dessins, les deux spiders reliés ne font qu’imposer une même étiquette $a$ sur les trois sorties. On les remplace donc par un unique spider vert à une entrée et trois sorties. Plus généralement :
+
+::: {.callout-important title="Règle de fusion"}
+Deux spiders de même couleur reliés par un fil fusionnent en un seul spider. Toutes les pattes extérieures sont conservées.
+:::
+
+La règle vaut aussi pour les spiders rouges, car ils expriment la même condition d’égalité dans la base $X$.
+
+Un spider sans phase ayant une entrée et une sortie vaut
+
+$$
+|0\rangle\langle0|
++|1\rangle\langle1|
+=I_2.
+$$
+
+Il agit comme l’identité et peut être remplacé par un fil continu.
+
+Dans chacun des deux circuits, remplaçons chaque CNOT par sa copie verte et sa parité rouge :
+
+- sur le premier qubit, un spider vert recopie le contrôle ;
+- sur la cible concernée, un spider rouge calcule la parité ;
+- chaque CNOT apporte un facteur $\sqrt2$.
+
+Dans le circuit A, le contrôle traverse le spider vert de $C_{1\to2}$, puis celui de $C_{1\to3}$. Ces deux spiders sont directement reliés et fusionnent. Le spider obtenu possède une entrée et trois sorties : une poursuit le premier qubit, une rejoint la cible $2$, et une rejoint la cible $3$.
+
+Dans le circuit B, les deux spiders verts apparaissent dans l’ordre inverse. Leur fusion produit pourtant le même spider à trois sorties, relié aux mêmes deux spiders rouges.
+
+Après cette fusion, les deux traductions possèdent exactement :
+
+- un même nœud vert sur le premier qubit ;
+- une connexion vers le nœud rouge du deuxième qubit ;
+- une connexion vers le nœud rouge du troisième qubit ;
+- le même facteur global $(\sqrt2)^2=2$.
+
+L’ordre initial des deux CNOT a disparu. Les deux circuits se réduisent au même diagramme.
+
+![](assets/09-fusion-cnot.svg){fig-alt="Deux chemins verticaux partent des circuits ayant deux CNOT dans des ordres opposés. Chaque circuit est traduit en deux couples de spiders rouges et verts. Les deux spiders verts du contrôle fusionnent. Les deux chemins aboutissent au même diagramme, un spider vert relié à deux spiders rouges." fig-cap="La première preuve ZX : traduire les deux CNOT, fusionner les nœuds verts voisins, puis constater que les deux circuits donnent le même réseau." width=94%}
+
+Les deux diagrammes réduits possèdent les mêmes entrées, les mêmes sorties, les mêmes connexions et le même facteur. Ils représentent donc exactement la même application :
+
+$$
+C_{1\to3}C_{1\to2}
+=
+C_{1\to2}C_{1\to3}.
+$$
+
+La commutation vient ainsi d’un fait précis : les deux CNOT partagent la même opération de copie sur le contrôle, et cette copie peut être fusionnée en un seul nœud.
+
+# 5. Spiders à plusieurs entrées et sorties
+
+## 5.1 Action d’un spider vert sur la base calculatoire
+
+Notons $Z_\alpha^{m,n}$ un spider vert possédant $m$ entrées, $n$ sorties et une phase $\alpha$. Pour $m\geq1$, son action sur un vecteur de base $|x_1,\ldots,x_m\rangle$ est
+
+$$
+Z_\alpha^{m,n}|x_1,\ldots,x_m\rangle
+=
+\begin{cases}
+|0\rangle^{\otimes n},
+&\text{si }x_1=\cdots=x_m=0,\\[2mm]
+e^{i\alpha}|1\rangle^{\otimes n},
+&\text{si }x_1=\cdots=x_m=1,\\[2mm]
+0,
+&\text{sinon.}
+\end{cases}
+$$
+
+Ainsi, toutes les entrées doivent porter la même étiquette. Cette étiquette est reproduite sur chaque sortie ; la branche composée de $1$ reçoit en plus la phase $e^{i\alpha}$.
+
+Par exemple,
+
+$$
+Z_0^{2,2}|00\rangle=|00\rangle,
+\qquad
+Z_0^{2,2}|11\rangle=|11\rangle,
+\qquad
+Z_0^{2,2}|01\rangle=0.
+$$
+
+## 5.2 Écriture comme application linéaire
+
+La définition précédente s’écrit
+
+$$
+\boxed{
+Z_\alpha^{m,n}
+=
+|0\rangle^{\otimes n}
+\langle0|^{\otimes m}
++e^{i\alpha}
+|1\rangle^{\otimes n}
+\langle1|^{\otimes m}.
+}
+$$
+
+Le premier terme sélectionne l’entrée $|0\cdots0\rangle$ et produit $|0\cdots0\rangle$. Le second sélectionne $|1\cdots1\rangle$, produit $|1\cdots1\rangle$ et multiplie son amplitude par $e^{i\alpha}$. Tous les autres vecteurs de base sont orthogonaux aux deux bras et sont donc annulés.
+
+La convention $|0\rangle^{\otimes0}=|1\rangle^{\otimes0}=1$ couvre aussi les cas sans entrée ou sans sortie :
+
+- si $m=0$, le spider prépare l’état non normalisé $|0\rangle^{\otimes n}+e^{i\alpha}|1\rangle^{\otimes n}$ ;
+- si $n=0$, il produit un nombre complexe, c’est-à-dire une amplitude.
+
+Quelques cas déjà rencontrés deviennent :
+
+::: {.table-responsive}
+| spider vert | application |
+|---|---|
+| $Z_\alpha^{1,1}$ | $|0\rangle\langle0|+e^{i\alpha}|1\rangle\langle1|$, une porte de phase |
+| $Z_0^{1,2}$ | $\delta_Z$, la copie de la base calculatoire |
+| $Z_0^{2,1}$ | $\delta_Z^\dagger$, le filtre d’égalité |
+| $Z_0^{0,2}$ | $|00\rangle+|11\rangle$, une paire de Bell non normalisée |
+| $Z_0^{0,3}$ | $|000\rangle+|111\rangle$, un état GHZ non normalisé |
+:::
+
+Le nombre de pattes change, mais la règle reste toujours la même : seules les configurations entièrement composées de $0$ ou entièrement composées de $1$ subsistent.
+
+## 5.3 Le spider rouge
+
+Le spider rouge applique la même règle dans la base $X$, formée des vecteurs
+
+$$
+|+\rangle
+=\frac{|0\rangle+|1\rangle}{\sqrt2},
+\qquad
+|-\rangle
+=\frac{|0\rangle-|1\rangle}{\sqrt2}.
+$$
+
+En effet, $H|0\rangle=|+\rangle$ et $H|1\rangle=|-\rangle$. On convertit donc les entrées de la base $X$ vers la base calculatoire, on applique le spider vert, puis on reconvertit les sorties :
+
+$$
+\boxed{
+X_\alpha^{m,n}
+=
+H^{\otimes n}
+Z_\alpha^{m,n}
+H^{\otimes m}.
+}
+$$
+
+Par exemple,
+
+$$
+X_0^{1,2}|+\rangle=|++\rangle,
+\qquad
+X_0^{1,2}|-\rangle=|--\rangle.
+$$
+
+Son adjoint $X_0^{2,1}=\mu_X$ est le nœud rouge déjà calculé. Dans la base calculatoire, il donne la parité avec le facteur $1/\sqrt2$.
+
+## 5.4 Les phases s’ajoutent lors d’une fusion
+
+Considérons d’abord deux spiders verts $1\to1$ successifs. Sur $|0\rangle$, chacun agit comme l’identité. Sur $|1\rangle$, le premier multiplie l’amplitude par $e^{i\alpha}$, puis le second par $e^{i\beta}$ :
+
+$$
+e^{i\alpha}
+\quad\text{et}\quad
+e^{i\beta}.
+$$
+
+Le produit vaut $e^{i(\alpha+\beta)}$. Les deux nœuds équivalent donc à un seul spider de phase
+
+$$
+\alpha+\beta
+\pmod{2\pi}.
+$$
+
+Pour davantage de pattes, la connexion impose toujours une étiquette commune à tous les fils extérieurs et les mêmes deux facteurs de phase se multiplient. La règle de fusion devient donc : **même couleur, un seul spider, phases additionnées**. La démonstration est identique pour les spiders rouges.
+
+# 6. Le Hadamard change la couleur
+
+La définition
+
+$$
+X_\alpha^{m,n}
+=H^{\otimes n}Z_\alpha^{m,n}H^{\otimes m}
+$$
+
+se lit directement sur un diagramme : un Hadamard est placé sur chacune des $m$ entrées et chacune des $n$ sorties du spider vert. L’ensemble est égal au spider rouge de même phase. L’opération inverse est identique puisque
+
+$$
+H^2=I_2.
+$$
+
+Il faut donc un Hadamard sur **chaque** patte. Un seul Hadamard sur l’un des fils ne suffit pas à changer la couleur.
+
+## Application : inverser contrôle et cible
+
+Partons d’une CNOT dont le premier qubit est le contrôle. Plaçons un Hadamard avant et après la porte sur chacun des deux qubits. Comme les opérateurs de droite agissent en premier, le circuit complet est
+
+$$
+(H\otimes H)
+C_{1\to2}
+(H\otimes H).
+$$
+
+Ouvrons maintenant la CNOT en conservant son facteur $\sqrt2$. Le spider vert possède trois pattes : l’entrée et la sortie du contrôle, plus la connexion interne. Le spider rouge possède lui aussi trois pattes : l’entrée et la sortie de la cible, plus cette même connexion.
+
+Les quatre Hadamard extérieurs couvrent déjà les deux pattes externes de chaque spider. Il manque un Hadamard sur la patte interne de chacun. On insère donc deux Hadamard successifs sur le fil interne ; leur produit vaut l’identité et ne modifie pas le circuit.
+
+Les étapes sont alors :
+
+1. les trois Hadamard adjacents au spider vert le transforment en spider rouge ;
+2. les trois Hadamard adjacents au spider rouge le transforment en spider vert ;
+3. tous les Hadamard ont été absorbés et le facteur $\sqrt2$ est inchangé ;
+4. le spider vert se trouve maintenant sur le second qubit : celui-ci est devenu le contrôle.
+
+![](assets/09-changement-couleur.svg){fig-alt="Suite verticale de cinq étapes. Une CNOT entourée de quatre Hadamard est traduite en spiders. Une paire de Hadamard est ajoutée sur leur connexion interne. Tous les Hadamard changent les couleurs. Le réseau final est reconnu comme une CNOT dont le contrôle et la cible sont inversés." fig-cap="L’identité H² = I₂ permet de placer un Hadamard sur chaque patte ; le changement de couleur inverse alors contrôle et cible." width=92%}
+
+Le diagramme final est donc la CNOT de contrôle $2$ et de cible $1$ :
+
+$$
+\boxed{
+(H\otimes H)
+C_{1\to2}
+(H\otimes H)
+=
+C_{2\to1}.
+}
+$$
+
+Le mécanisme est le changement de base : Hadamard échange les bases $Z$ et $X$, donc échange la copie verte et la parité rouge qui composent la CNOT.
+
+::: {.callout-note title="Vérification sur les opérateurs"}
+La CNOT de contrôle $1$ s’écrit
+
+$$
+C_{1\to2}
+=|0\rangle\langle0|\otimes I_2
++|1\rangle\langle1|\otimes X.
+$$
+
+Or
+
+$$
+H|0\rangle\langle0|H=\frac{I_2+X}{2},
+\qquad
+H|1\rangle\langle1|H=\frac{I_2-X}{2},
+\qquad
+HXH=Z.
+$$
+
+Après conjugaison par $H\otimes H$, on obtient
+
+$$
+I_2\otimes|0\rangle\langle0|
++X\otimes|1\rangle\langle1|,
+$$
+
+qui applique $X$ au premier qubit lorsque le second vaut $1$ : c’est bien $C_{2\to1}$.
+:::
+
+# 7. Calculer l’état préparé par un circuit
+
+Considérons trois qubits initialement dans $|000\rangle$. Le premier subit $H$, puis contrôle successivement $C_{1\to2}$ et $C_{1\to3}$.
+
+Le calcul sur les kets donne
+
+$$
+|000\rangle
+\xrightarrow{H_1}
+\frac{|000\rangle+|100\rangle}{\sqrt2}
+\xrightarrow{C_{1\to2}}
+\frac{|000\rangle+|110\rangle}{\sqrt2}
+\xrightarrow{C_{1\to3}}
+\frac{|000\rangle+|111\rangle}{\sqrt2}.
+$$
+
+Le circuit prépare donc l’état GHZ
+
+$$
+|\mathrm{GHZ}_3\rangle
+=
+\frac{|000\rangle+|111\rangle}{\sqrt2}.
+$$
+
+Passons au diagramme ZX. Après le Hadamard, les trois qubits sont préparés dans $|+\rangle$, $|0\rangle$ et $|0\rangle$. Ces états s’écrivent
+
+$$
+|+\rangle
+=\frac1{\sqrt2}Z_0^{0,1},
+\qquad
+|0\rangle
+=\frac1{\sqrt2}X_0^{0,1}.
+$$
+
+La réduction s’effectue en quatre étapes.
+
+1. **Ouvrir les CNOT.** Chacune devient un spider vert $Z_0^{1,2}$ relié à un spider rouge $X_0^{2,1}$, avec un facteur $\sqrt2$.
+2. **Fusionner les cibles.** Sur chaque cible, le spider de préparation $X_0^{0,1}$ touche le spider rouge $X_0^{2,1}$ de la CNOT. Leur fusion donne $X_0^{1,1}=I_2$ : le nœud rouge disparaît et il reste un fil.
+3. **Fusionner le contrôle.** Le spider de préparation $Z_0^{0,1}$ et les deux spiders verts des CNOT sont maintenant connectés. Leur fusion donne un unique spider sans entrée et à trois sorties :
+
+$$
+Z_0^{0,3}
+=|000\rangle+|111\rangle.
+$$
+
+4. **Regrouper les facteurs.** Les trois préparations apportent chacune $1/\sqrt2$, et les deux CNOT apportent chacune $\sqrt2$. Le facteur total est
+
+$$
+\left(\frac1{\sqrt2}\right)^3
+(\sqrt2)^2
+=\frac1{\sqrt2}.
+$$
+
+Le diagramme réduit représente donc
+
+$$
+\frac1{\sqrt2}Z_0^{0,3}
+=\frac{|000\rangle+|111\rangle}{\sqrt2}
+=|\mathrm{GHZ}_3\rangle.
+$$
+
+![](assets/09-ghz-zx.svg){fig-alt="Suite verticale. Le circuit part de trois zéros, applique un Hadamard puis deux CNOT. Les trois états initiaux et les deux CNOT sont traduits en spiders rouges et verts avec leurs facteurs. Les spiders de même couleur fusionnent. Le diagramme final est un spider vert à trois sorties multiplié par un sur racine de deux, donc l’état GHZ." fig-cap="Le calcul ZX du circuit GHZ : traduire les préparations et les CNOT, fusionner les couleurs identiques, puis multiplier les facteurs de normalisation." width=92%}
+
+Le spider final exprime directement la corrélation caractéristique de GHZ : les trois bits sont tous $0$ ou tous $1$, sans autre configuration possible.
+
+# 8. Une branche de la téléportation
+
+Prenons un qubit $A$ dans l’état inconnu
+
+$$
+|\psi\rangle_A
+=\alpha|0\rangle_A+\beta|1\rangle_A
+$$
+
+et une paire de Bell partagée entre $B$ et $C$ :
+
+$$
+|\Phi^+\rangle_{BC}
+=\frac{|00\rangle_{BC}+|11\rangle_{BC}}{\sqrt2}.
+$$
+
+Supposons qu’Alice projette les qubits $A,B$ sur $|\Phi^+\rangle_{AB}$. Avant cette projection, l’état des trois qubits est
+
+$$
+\begin{aligned}
+|\psi\rangle_A|\Phi^+\rangle_{BC}
+=\frac1{\sqrt2}\bigl(&
+\alpha|000\rangle
++\alpha|011\rangle\\
+&+\beta|100\rangle
++\beta|111\rangle
+\bigr).
+\end{aligned}
+$$
+
+Le bra
+
+$$
+\langle\Phi^+|_{AB}
+=\frac{\langle00|_{AB}+\langle11|_{AB}}{\sqrt2}
+$$
+
+annule les termes dont les deux premiers bits sont $01$ ou $10$. Il conserve $|000\rangle$ et $|111\rangle$, avec un nouveau facteur $1/\sqrt2$. L’état non normalisé restant sur $C$ est donc
+
+$$
+(\langle\Phi^+|_{AB}\otimes I_C)
+\bigl(|\psi\rangle_A\otimes|\Phi^+\rangle_{BC}\bigr)
+=\frac12
+\left(\alpha|0\rangle_C+\beta|1\rangle_C\right)
+=\frac12|\psi\rangle_C.
+$$
+
+La norme au carré de ce vecteur vaut $1/4$ lorsque $|\psi\rangle$ est normalisé. C’est la probabilité de cette branche. Après conditionnement sur ce résultat, Bob possède exactement l’état $|\psi\rangle$.
+
+La même réduction tient en une fusion ZX. La paire de Bell et le bras correspondant s’écrivent
+
+$$
+|\Phi^+\rangle
+=\frac1{\sqrt2}Z_0^{0,2},
+\qquad
+\langle\Phi^+|
+=\frac1{\sqrt2}Z_0^{2,0}.
+$$
+
+Les deux spiders partagent le fil $B$. Leur fusion laisse une entrée, celle de $A$, et une sortie, celle de $C$. Le nœud restant est
+
+$$
+Z_0^{1,1}
+=|0\rangle\langle0|+|1\rangle\langle1|
+=I_2.
+$$
+
+Les deux normalisations de Bell fournissent le facteur $1/2$, d’où la même application de $A$ vers $C$ :
+
+$$
+(\langle\Phi^+|_{AB}\otimes I_C)
+(I_A\otimes|\Phi^+\rangle_{BC})
+=\frac12 I_2.
+$$
+
+Les trois autres résultats de la mesure de Bell laissent une porte de Pauli entre l’entrée et la sortie. Les deux bits transmis par Alice indiquent à Bob quelle correction appliquer, comme dans le carnet 08.
+
+# 9. Exercices
+
+## Exercice 1 — Lire l’ordre des portes
+
+Le premier qubit traverse $U$, puis $V$. Simultanément, le second qubit traverse $W$.
+
+1. Quel opérateur agit sur le premier qubit ?
+2. Quel opérateur agit sur l’état conjoint ?
+3. L’écriture reste-t-elle valable si les deux qubits sont intriqués ?
+
+::: {.callout-note collapse="true" title="Correction"}
+Le premier qubit subit $VU$. L’opérateur conjoint est
+
+$$
+(VU)\otimes W.
+$$
+
+Cette expression agit sur tout vecteur de $\mathbb C^2\otimes\mathbb C^2$, produit ou intriqué. Elle ne suppose donc aucune séparabilité de l’état.
+:::
+
+## Exercice 2 — Vérifier le nœud rouge
+
+À partir de
+
+$$
+\mu_X
+=H\circ\delta_Z^\dagger\circ(H\otimes H),
+$$
+
+calculer son action sur les quatre vecteurs de la base calculatoire.
+
+::: {.callout-note collapse="true" title="Correction"}
+Le calcul donne
+
+$$
+\mu_X|00\rangle
+=\frac1{\sqrt2}|0\rangle,
+\qquad
+\mu_X|01\rangle
+=\frac1{\sqrt2}|1\rangle,
+$$
+
+$$
+\mu_X|10\rangle
+=\frac1{\sqrt2}|1\rangle,
+\qquad
+\mu_X|11\rangle
+=\frac1{\sqrt2}|0\rangle.
+$$
+
+La sortie porte donc le bit $a\oplus b$, avec le même facteur $1/\sqrt2$ dans les quatre cas.
+:::
+
+## Exercice 3 — Deux CNOT avec la même cible
+
+Notons $C_{1\to3}$ la CNOT de contrôle $1$ et de cible $3$, et $C_{2\to3}$ celle de contrôle $2$ et de cible $3$.
+
+1. Calculer $C_{2\to3}C_{1\to3}|a,b,c\rangle$.
+2. Montrer que $C_{1\to3}$ et $C_{2\to3}$ commutent.
+3. Expliquer pourquoi la preuve ZX fusionne cette fois les spiders rouges de la cible.
+
+::: {.callout-note collapse="true" title="Correction"}
+Dans le premier ordre, $C_{1\to3}$ agit d’abord :
+
+$$
+\begin{aligned}
+|a,b,c\rangle
+&\xrightarrow{C_{1\to3}}
+|a,b,c\oplus a\rangle\\
+&\xrightarrow{C_{2\to3}}
+|a,b,c\oplus a\oplus b\rangle.
+\end{aligned}
+$$
+
+Dans l’autre ordre,
+
+$$
+\begin{aligned}
+|a,b,c\rangle
+&\xrightarrow{C_{2\to3}}
+|a,b,c\oplus b\rangle\\
+&\xrightarrow{C_{1\to3}}
+|a,b,c\oplus b\oplus a\rangle.
+\end{aligned}
+$$
+
+L’addition modulo deux est commutative, donc les sorties sont égales et
+
+$$
+C_{2\to3}C_{1\to3}
+=
+C_{1\to3}C_{2\to3}.
+$$
+
+Dans la traduction ZX, les deux CNOT partagent maintenant l’opération de parité située sur le troisième fil. Les deux spiders rouges successifs fusionnent et les deux ordres donnent le même réseau.
+:::
+
+## Exercice 4 — Fusion de deux phases
+
+En posant
+
+$$
+P(\alpha)
+=Z_\alpha^{1,1}
+=
+|0\rangle\langle0|
++e^{i\alpha}|1\rangle\langle1|,
+$$
+
+montrer directement que
+
+$$
+P(\beta)P(\alpha)
+=P(\alpha+\beta).
+$$
+
+Interpréter cette égalité comme une fusion de spiders.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les projecteurs croisés s’annulent, car $\langle0|1\rangle=\langle1|0\rangle=0$. Il reste
+
+$$
+\begin{aligned}
+P(\beta)P(\alpha)
+&=|0\rangle\langle0|
++e^{i\beta}e^{i\alpha}|1\rangle\langle1|\\
+&=|0\rangle\langle0|
++e^{i(\alpha+\beta)}|1\rangle\langle1|\\
+&=P(\alpha+\beta).
+\end{aligned}
+$$
+
+Les deux portes de phase sont deux spiders verts $1\to1$ successifs. Leur fusion additionne les phases.
+:::
+
+## Exercice 5 — Un état GHZ à quatre qubits
+
+On prépare $|0000\rangle$, on applique $H$ au premier qubit, puis les trois portes
+
+$$
+C_{1\to2},\qquad C_{1\to3},\qquad C_{1\to4}.
+$$
+
+Déterminer l’état final par un calcul sur les kets, puis décrire la simplification ZX.
+
+::: {.callout-note collapse="true" title="Correction"}
+Après le Hadamard,
+
+$$
+\frac{|0000\rangle+|1000\rangle}{\sqrt2}.
+$$
+
+Les trois CNOT agissent successivement ainsi :
+
+$$
+\begin{aligned}
+\frac{|0000\rangle+|1000\rangle}{\sqrt2}
+&\xrightarrow{C_{1\to2}}
+\frac{|0000\rangle+|1100\rangle}{\sqrt2}\\
+&\xrightarrow{C_{1\to3}}
+\frac{|0000\rangle+|1110\rangle}{\sqrt2}\\
+&\xrightarrow{C_{1\to4}}
+\frac{|0000\rangle+|1111\rangle}{\sqrt2}.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+|\mathrm{GHZ}_4\rangle
+=
+\frac{|0000\rangle+|1111\rangle}{\sqrt2}.
+}
+$$
+
+En ZX, chaque préparation $|0\rangle=(1/\sqrt2)X_0^{0,1}$ fusionne avec le spider rouge de sa CNOT et produit l’identité $X_0^{1,1}$. La préparation $|+\rangle=(1/\sqrt2)Z_0^{0,1}$ fusionne avec les trois spiders verts du contrôle. Il reste $Z_0^{0,4}$, avec le facteur
+
+$$
+\left(\frac1{\sqrt2}\right)^4(\sqrt2)^3
+=\frac1{\sqrt2}.
+$$
+:::
+
+## Exercice 6 — La branche $\Phi^-$
+
+On a
+
+$$
+\langle\Phi^-|
+=\frac1{\sqrt2}
+(\langle00|-\langle11|)
+=\frac1{\sqrt2}Z_\pi^{2,0}.
+$$
+
+Simplifier
+
+$$
+(\langle\Phi^-|_{AB}\otimes I_C)
+(I_A\otimes|\Phi^+\rangle_{BC})
+$$
+
+et donner la probabilité de cette branche ainsi que la correction de Bob.
+
+::: {.callout-note collapse="true" title="Correction"}
+La fusion des deux spiders verts additionne les phases $0$ et $\pi$. Le spider $1\to1$ restant est
+
+$$
+Z_\pi^{1,1}
+=
+|0\rangle\langle0|
+-|1\rangle\langle1|
+=Z.
+$$
+
+Les deux facteurs $1/\sqrt2$ donnent
+
+$$
+(\langle\Phi^-|_{AB}\otimes I_C)
+(I_A\otimes|\Phi^+\rangle_{BC})
+=\frac12 Z.
+$$
+
+Pour une entrée normalisée,
+
+$$
+\left\|\frac12Z|\psi\rangle\right\|^2
+=\frac14\langle\psi|Z^\dagger Z|\psi\rangle
+=\frac14.
+$$
+
+Après conditionnement, Bob reçoit $Z|\psi\rangle$. Comme $Z^2=I_2$, il applique $Z$ pour retrouver $|\psi\rangle$.
+:::
+
+# 10. Les cinq règles obtenues
+
+Un circuit suit l’évolution d’un état : les portes successives se composent et les portes parallèles agissent par produit tensoriel. Deux circuits sont équivalents lorsqu’ils possèdent la même action sur toute entrée ; par linéarité, une vérification sur une base suffit.
+
+Le calcul ZX décompose certaines opérations en deux structures complémentaires :
+
+- les spiders verts imposent l’égalité des étiquettes dans la base $Z$ ;
+- les spiders rouges font de même dans la base $X$ et réalisent notamment la parité dans la base calculatoire ;
+- leur connexion reconstruit la CNOT ;
+- deux spiders de même couleur fusionnent ;
+- un Hadamard sur chaque patte échange les couleurs.
+
+Ces règles ont permis de rendre visible la commutation de deux CNOT, d’inverser contrôle et cible par changement de base et de réduire un circuit de préparation GHZ à un unique spider.
+
+ZX n’ajoute pas une nouvelle dynamique à la mécanique quantique. Il fournit une écriture factorisée de la même algèbre linéaire, conçue pour effectuer certaines simplifications avant que les matrices deviennent gigantesques.
+
+# 11. Avant de quitter la dimension finie
+
+Les neuf premiers carnets ont utilisé des vecteurs, des produits scalaires, des bases, des observables et des unitaires dans des espaces finis. Le cas le plus simple, $\mathbb C^2$, contient déjà l’essentiel de cette structure.
+
+L’[annexe sur l’espace de Hilbert de dimension 2](annexe-hilbert-dimension-2.qmd) rassemble ces objets dans un même dictionnaire et les relie à la sphère de Bloch, aux mesures et aux systèmes physiques à deux états.
+
+Le [carnet 10](10-hilbert-dimension-infinie.qmd) montrera ensuite ce qui subsiste et ce qui doit être reconstruit lorsque les amplitudes deviennent une fonction $x\mapsto\psi(x)$.
+
+# Références
+
+- A. Kissinger et J. van de Wetering, *Picturing Quantum Software: An Introduction to the ZX-Calculus and Quantum Compilation*, 2024, chapitres 2 et 3.
+- B. Coecke et A. Kissinger, *Picturing Quantum Processes: A First Course in Quantum Theory and Diagrammatic Reasoning*, Cambridge University Press (2017).
+- J. van de Wetering, « ZX-calculus for the working quantum computer scientist », arXiv:2012.13966.
+- B. Coecke, « Basic ZX-calculus for students and professionals », arXiv:2303.03163.
+- M. A. Nielsen et I. L. Chuang, *Quantum Computation and Quantum Information*, chapitres 1 et 2.
+- Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.

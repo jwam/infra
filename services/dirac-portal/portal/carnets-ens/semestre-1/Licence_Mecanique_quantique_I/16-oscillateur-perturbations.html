@@ -1,0 +1,4300 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Oscillateur harmonique et théorie des perturbations – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#entrée-dans-le-carnet" id="toc-entrée-dans-le-carnet" class="nav-link active" data-scroll-target="#entrée-dans-le-carnet">Entrée dans le carnet</a></li>
+  <li><a href="#pourquoi-loscillateur-harmonique-est-il-universel" id="toc-pourquoi-loscillateur-harmonique-est-il-universel" class="nav-link" data-scroll-target="#pourquoi-loscillateur-harmonique-est-il-universel">1. Pourquoi l’oscillateur harmonique est-il universel ?</a>
+  <ul class="collapse">
+  <li><a href="#partir-dun-minimum-stable" id="toc-partir-dun-minimum-stable" class="nav-link" data-scroll-target="#partir-dun-minimum-stable">1.1 Partir d’un minimum stable</a></li>
+  <li><a href="#le-hamiltonien-quantique" id="toc-le-hamiltonien-quantique" class="nav-link" data-scroll-target="#le-hamiltonien-quantique">1.2 Le Hamiltonien quantique</a></li>
+  <li><a href="#les-échelles-naturelles" id="toc-les-échelles-naturelles" class="nav-link" data-scroll-target="#les-échelles-naturelles">1.3 Les échelles naturelles</a></li>
+  </ul></li>
+  <li><a href="#les-opérateurs-dannihilation-et-de-création" id="toc-les-opérateurs-dannihilation-et-de-création" class="nav-link" data-scroll-target="#les-opérateurs-dannihilation-et-de-création">2. Les opérateurs d’annihilation et de création</a>
+  <ul class="collapse">
+  <li><a href="#définition" id="toc-définition" class="nav-link" data-scroll-target="#définition">2.1 Définition</a></li>
+  <li><a href="#calcul-complet-du-commutateur" id="toc-calcul-complet-du-commutateur" class="nav-link" data-scroll-target="#calcul-complet-du-commutateur">2.2 Calcul complet du commutateur</a></li>
+  <li><a href="#retrouver-x-et-p" id="toc-retrouver-x-et-p" class="nav-link" data-scroll-target="#retrouver-x-et-p">2.3 Retrouver <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span></a></li>
+  </ul></li>
+  <li><a href="#factoriser-le-hamiltonien" id="toc-factoriser-le-hamiltonien" class="nav-link" data-scroll-target="#factoriser-le-hamiltonien">3. Factoriser le Hamiltonien</a>
+  <ul class="collapse">
+  <li><a href="#calcul-de-adagger-a" id="toc-calcul-de-adagger-a" class="nav-link" data-scroll-target="#calcul-de-adagger-a">3.1 Calcul de <span class="math inline">\(a^\dagger a\)</span></a></li>
+  <li><a href="#lopérateur-nombre" id="toc-lopérateur-nombre" class="nav-link" data-scroll-target="#lopérateur-nombre">3.2 L’opérateur nombre</a></li>
+  </ul></li>
+  <li><a href="#construire-le-spectre-par-lalgèbre" id="toc-construire-le-spectre-par-lalgèbre" class="nav-link" data-scroll-target="#construire-le-spectre-par-lalgèbre">4. Construire le spectre par l’algèbre</a>
+  <ul class="collapse">
+  <li><a href="#les-commutateurs-avec-n" id="toc-les-commutateurs-avec-n" class="nav-link" data-scroll-target="#les-commutateurs-avec-n">4.1 Les commutateurs avec <span class="math inline">\(N\)</span></a></li>
+  <li><a href="#pourquoi-a-descend-et-adagger-monte" id="toc-pourquoi-a-descend-et-adagger-monte" class="nav-link" data-scroll-target="#pourquoi-a-descend-et-adagger-monte">4.2 Pourquoi <span class="math inline">\(a\)</span> descend et <span class="math inline">\(a^\dagger\)</span> monte</a></li>
+  <li><a href="#calcul-des-coefficients" id="toc-calcul-des-coefficients" class="nav-link" data-scroll-target="#calcul-des-coefficients">4.3 Calcul des coefficients</a></li>
+  <li><a href="#pourquoi-la-descente-doit-sarrêter" id="toc-pourquoi-la-descente-doit-sarrêter" class="nav-link" data-scroll-target="#pourquoi-la-descente-doit-sarrêter">4.4 Pourquoi la descente doit s’arrêter</a></li>
+  </ul></li>
+  <li><a href="#létat-fondamental-en-représentation-position" id="toc-létat-fondamental-en-représentation-position" class="nav-link" data-scroll-target="#létat-fondamental-en-représentation-position">5. L’état fondamental en représentation position</a>
+  <ul class="collapse">
+  <li><a href="#traduire-a0rangle0" id="toc-traduire-a0rangle0" class="nav-link" data-scroll-target="#traduire-a0rangle0">5.1 Traduire <span class="math inline">\(a|0\rangle=0\)</span></a></li>
+  <li><a href="#normalisation-complète" id="toc-normalisation-complète" class="nav-link" data-scroll-target="#normalisation-complète">5.2 Normalisation complète</a></li>
+  </ul></li>
+  <li><a href="#fonctions-propres-et-polynômes-de-hermite" id="toc-fonctions-propres-et-polynômes-de-hermite" class="nav-link" data-scroll-target="#fonctions-propres-et-polynômes-de-hermite">6. Fonctions propres et polynômes de Hermite</a>
+  <ul class="collapse">
+  <li><a href="#construire-les-premiers-états" id="toc-construire-les-premiers-états" class="nav-link" data-scroll-target="#construire-les-premiers-états">6.1 Construire les premiers états</a></li>
+  <li><a href="#formule-générale" id="toc-formule-générale" class="nav-link" data-scroll-target="#formule-générale">6.2 Formule générale</a></li>
+  <li><a href="#base-hilbertienne" id="toc-base-hilbertienne" class="nav-link" data-scroll-target="#base-hilbertienne">6.3 Base hilbertienne</a></li>
+  </ul></li>
+  <li><a href="#valeurs-moyennes-et-fluctuations" id="toc-valeurs-moyennes-et-fluctuations" class="nav-link" data-scroll-target="#valeurs-moyennes-et-fluctuations">7. Valeurs moyennes et fluctuations</a>
+  <ul class="collapse">
+  <li><a href="#éléments-de-matrice-de-x-et-p" id="toc-éléments-de-matrice-de-x-et-p" class="nav-link" data-scroll-target="#éléments-de-matrice-de-x-et-p">7.1 Éléments de matrice de <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span></a></li>
+  <li><a href="#moyennes-dans-un-état-propre-dénergie" id="toc-moyennes-dans-un-état-propre-dénergie" class="nav-link" data-scroll-target="#moyennes-dans-un-état-propre-dénergie">7.2 Moyennes dans un état propre d’énergie</a></li>
+  <li><a href="#partage-de-lénergie" id="toc-partage-de-lénergie" class="nav-link" data-scroll-target="#partage-de-lénergie">7.3 Partage de l’énergie</a></li>
+  </ul></li>
+  <li><a href="#états-cohérents-une-gaussienne-en-mouvement" id="toc-états-cohérents-une-gaussienne-en-mouvement" class="nav-link" data-scroll-target="#états-cohérents-une-gaussienne-en-mouvement">8. États cohérents : une gaussienne en mouvement</a>
+  <ul class="collapse">
+  <li><a href="#définition-et-développement-dans-la-base-dénergie" id="toc-définition-et-développement-dans-la-base-dénergie" class="nav-link" data-scroll-target="#définition-et-développement-dans-la-base-dénergie">8.1 Définition et développement dans la base d’énergie</a></li>
+  <li><a href="#distribution-du-nombre-dexcitations" id="toc-distribution-du-nombre-dexcitations" class="nav-link" data-scroll-target="#distribution-du-nombre-dexcitations">8.2 Distribution du nombre d’excitations</a></li>
+  <li><a href="#valeurs-moyennes-de-position-et-dimpulsion" id="toc-valeurs-moyennes-de-position-et-dimpulsion" class="nav-link" data-scroll-target="#valeurs-moyennes-de-position-et-dimpulsion">8.3 Valeurs moyennes de position et d’impulsion</a></li>
+  <li><a href="#évolution-temporelle" id="toc-évolution-temporelle" class="nav-link" data-scroll-target="#évolution-temporelle">8.4 Évolution temporelle</a></li>
+  </ul></li>
+  <li><a href="#niveau-ii-pourquoi-une-théorie-des-perturbations" id="toc-niveau-ii-pourquoi-une-théorie-des-perturbations" class="nav-link" data-scroll-target="#niveau-ii-pourquoi-une-théorie-des-perturbations">9. Niveau II — Pourquoi une théorie des perturbations ?</a>
+  <ul class="collapse">
+  <li><a href="#le-modèle-exactement-soluble-est-une-origine-pas-une-fin" id="toc-le-modèle-exactement-soluble-est-une-origine-pas-une-fin" class="nav-link" data-scroll-target="#le-modèle-exactement-soluble-est-une-origine-pas-une-fin">9.1 Le modèle exactement soluble est une origine, pas une fin</a></li>
+  <li><a href="#le-paramètre-de-contrôle" id="toc-le-paramètre-de-contrôle" class="nav-link" data-scroll-target="#le-paramètre-de-contrôle">9.2 Le paramètre de contrôle</a></li>
+  </ul></li>
+  <li><a href="#perturbations-stationnaires-non-dégénérées" id="toc-perturbations-stationnaires-non-dégénérées" class="nav-link" data-scroll-target="#perturbations-stationnaires-non-dégénérées">10. Perturbations stationnaires non dégénérées</a>
+  <ul class="collapse">
+  <li><a href="#hypothèses" id="toc-hypothèses" class="nav-link" data-scroll-target="#hypothèses">10.1 Hypothèses</a></li>
+  <li><a href="#développer-léquation-propre" id="toc-développer-léquation-propre" class="nav-link" data-scroll-target="#développer-léquation-propre">10.2 Développer l’équation propre</a>
+  <ul class="collapse">
+  <li><a href="#ordre-zéro" id="toc-ordre-zéro" class="nav-link" data-scroll-target="#ordre-zéro">Ordre zéro</a></li>
+  <li><a href="#premier-ordre" id="toc-premier-ordre" class="nav-link" data-scroll-target="#premier-ordre">Premier ordre</a></li>
+  </ul></li>
+  <li><a href="#correction-dénergie-au-premier-ordre" id="toc-correction-dénergie-au-premier-ordre" class="nav-link" data-scroll-target="#correction-dénergie-au-premier-ordre">10.3 Correction d’énergie au premier ordre</a></li>
+  <li><a href="#correction-de-létat-au-premier-ordre" id="toc-correction-de-létat-au-premier-ordre" class="nav-link" data-scroll-target="#correction-de-létat-au-premier-ordre">10.4 Correction de l’état au premier ordre</a></li>
+  <li><a href="#correction-dénergie-au-second-ordre" id="toc-correction-dénergie-au-second-ordre" class="nav-link" data-scroll-target="#correction-dénergie-au-second-ordre">10.5 Correction d’énergie au second ordre</a></li>
+  </ul></li>
+  <li><a href="#exemple-complet-loscillateur-quartique" id="toc-exemple-complet-loscillateur-quartique" class="nav-link" data-scroll-target="#exemple-complet-loscillateur-quartique">11. Exemple complet : l’oscillateur quartique</a>
+  <ul class="collapse">
+  <li><a href="#premier-ordre-pour-un-niveau-quelconque" id="toc-premier-ordre-pour-un-niveau-quelconque" class="nav-link" data-scroll-target="#premier-ordre-pour-un-niveau-quelconque">11.1 Premier ordre pour un niveau quelconque</a></li>
+  <li><a href="#second-ordre-pour-létat-fondamental" id="toc-second-ordre-pour-létat-fondamental" class="nav-link" data-scroll-target="#second-ordre-pour-létat-fondamental">11.2 Second ordre pour l’état fondamental</a></li>
+  <li><a href="#mini-lab-diagonalisation-dans-la-base-harmonique" id="toc-mini-lab-diagonalisation-dans-la-base-harmonique" class="nav-link" data-scroll-target="#mini-lab-diagonalisation-dans-la-base-harmonique">11.3 Mini-lab — diagonalisation dans la base harmonique</a></li>
+  </ul></li>
+  <li><a href="#un-exemple-exactement-contrôlable-une-force-constante" id="toc-un-exemple-exactement-contrôlable-une-force-constante" class="nav-link" data-scroll-target="#un-exemple-exactement-contrôlable-une-force-constante">12. Un exemple exactement contrôlable : une force constante</a>
+  <ul class="collapse">
+  <li><a href="#résultat-perturbatif" id="toc-résultat-perturbatif" class="nav-link" data-scroll-target="#résultat-perturbatif">12.1 Résultat perturbatif</a></li>
+  <li><a href="#solution-exacte-par-déplacement-du-minimum" id="toc-solution-exacte-par-déplacement-du-minimum" class="nav-link" data-scroll-target="#solution-exacte-par-déplacement-du-minimum">12.2 Solution exacte par déplacement du minimum</a></li>
+  </ul></li>
+  <li><a href="#perturbations-dégénérées" id="toc-perturbations-dégénérées" class="nav-link" data-scroll-target="#perturbations-dégénérées">13. Perturbations dégénérées</a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-la-formule-non-dégénérée-échoue" id="toc-pourquoi-la-formule-non-dégénérée-échoue" class="nav-link" data-scroll-target="#pourquoi-la-formule-non-dégénérée-échoue">13.1 Pourquoi la formule non dégénérée échoue</a></li>
+  <li><a href="#exemple-2times2" id="toc-exemple-2times2" class="nav-link" data-scroll-target="#exemple-2times2">13.2 Exemple <span class="math inline">\(2\times2\)</span></a></li>
+  </ul></li>
+  <li><a href="#niveau-iii-perturbations-dépendantes-du-temps" id="toc-niveau-iii-perturbations-dépendantes-du-temps" class="nav-link" data-scroll-target="#niveau-iii-perturbations-dépendantes-du-temps">14. Niveau III — Perturbations dépendantes du temps</a>
+  <ul class="collapse">
+  <li><a href="#la-représentation-dinteraction" id="toc-la-représentation-dinteraction" class="nav-link" data-scroll-target="#la-représentation-dinteraction">14.1 La représentation d’interaction</a></li>
+  <li><a href="#développement-de-dyson-au-premier-ordre" id="toc-développement-de-dyson-au-premier-ordre" class="nav-link" data-scroll-target="#développement-de-dyson-au-premier-ordre">14.2 Développement de Dyson au premier ordre</a></li>
+  </ul></li>
+  <li><a href="#exemple-oscillateur-soumis-à-une-force-sinusoïdale" id="toc-exemple-oscillateur-soumis-à-une-force-sinusoïdale" class="nav-link" data-scroll-target="#exemple-oscillateur-soumis-à-une-force-sinusoïdale">15. Exemple : oscillateur soumis à une force sinusoïdale</a>
+  <ul class="collapse">
+  <li><a href="#règles-de-sélection" id="toc-règles-de-sélection" class="nav-link" data-scroll-target="#règles-de-sélection">15.1 Règles de sélection</a></li>
+  <li><a href="#amplitude-de-transition-0to1" id="toc-amplitude-de-transition-0to1" class="nav-link" data-scroll-target="#amplitude-de-transition-0to1">15.2 Amplitude de transition <span class="math inline">\(0\to1\)</span></a></li>
+  <li><a href="#mini-lab-largeur-temporelle-de-la-résonance" id="toc-mini-lab-largeur-temporelle-de-la-résonance" class="nav-link" data-scroll-target="#mini-lab-largeur-temporelle-de-la-résonance">15.3 Mini-lab — largeur temporelle de la résonance</a></li>
+  </ul></li>
+  <li><a href="#de-la-transition-individuelle-à-la-règle-dor-de-fermi" id="toc-de-la-transition-individuelle-à-la-règle-dor-de-fermi" class="nav-link" data-scroll-target="#de-la-transition-individuelle-à-la-règle-dor-de-fermi">16. De la transition individuelle à la règle d’or de Fermi</a>
+  <ul class="collapse">
+  <li><a href="#perturbation-constante-appliquée-pendant-un-temps-fini" id="toc-perturbation-constante-appliquée-pendant-un-temps-fini" class="nav-link" data-scroll-target="#perturbation-constante-appliquée-pendant-un-temps-fini">16.1 Perturbation constante appliquée pendant un temps fini</a></li>
+  <li><a href="#passage-à-un-continuum" id="toc-passage-à-un-continuum" class="nav-link" data-scroll-target="#passage-à-un-continuum">16.2 Passage à un continuum</a></li>
+  </ul></li>
+  <li><a href="#quand-la-perturbation-cesse-t-elle-dêtre-fiable" id="toc-quand-la-perturbation-cesse-t-elle-dêtre-fiable" class="nav-link" data-scroll-target="#quand-la-perturbation-cesse-t-elle-dêtre-fiable">17. Quand la perturbation cesse-t-elle d’être fiable ?</a>
+  <ul class="collapse">
+  <li><a href="#petits-dénominateurs" id="toc-petits-dénominateurs" class="nav-link" data-scroll-target="#petits-dénominateurs">17.1 Petits dénominateurs</a></li>
+  <li><a href="#croissance-séculaire" id="toc-croissance-séculaire" class="nav-link" data-scroll-target="#croissance-séculaire">17.2 Croissance séculaire</a></li>
+  <li><a href="#états-très-excités" id="toc-états-très-excités" class="nav-link" data-scroll-target="#états-très-excités">17.3 États très excités</a></li>
+  <li><a href="#série-asymptotique" id="toc-série-asymptotique" class="nav-link" data-scroll-target="#série-asymptotique">17.4 Série asymptotique</a></li>
+  </ul></li>
+  <li><a href="#mini-lab-fonctions-propres-et-orthonormalité" id="toc-mini-lab-fonctions-propres-et-orthonormalité" class="nav-link" data-scroll-target="#mini-lab-fonctions-propres-et-orthonormalité">18. Mini-lab — fonctions propres et orthonormalité</a></li>
+  <li><a href="#exercices-corrigés" id="toc-exercices-corrigés" class="nav-link" data-scroll-target="#exercices-corrigés">19. Exercices corrigés</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-vérifier-la-factorisation" id="toc-exercice-1-vérifier-la-factorisation" class="nav-link" data-scroll-target="#exercice-1-vérifier-la-factorisation">Exercice 1 — Vérifier la factorisation</a>
+  <ul class="collapse">
+  <li><a href="#correction" id="toc-correction" class="nav-link" data-scroll-target="#correction">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-2-normaliser-létat-fondamental" id="toc-exercice-2-normaliser-létat-fondamental" class="nav-link" data-scroll-target="#exercice-2-normaliser-létat-fondamental">Exercice 2 — Normaliser l’état fondamental</a>
+  <ul class="collapse">
+  <li><a href="#correction-1" id="toc-correction-1" class="nav-link" data-scroll-target="#correction-1">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-3-éléments-de-matrice-et-règle-de-sélection" id="toc-exercice-3-éléments-de-matrice-et-règle-de-sélection" class="nav-link" data-scroll-target="#exercice-3-éléments-de-matrice-et-règle-de-sélection">Exercice 3 — Éléments de matrice et règle de sélection</a>
+  <ul class="collapse">
+  <li><a href="#correction-2" id="toc-correction-2" class="nav-link" data-scroll-target="#correction-2">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-4-statistiques-dun-état-cohérent" id="toc-exercice-4-statistiques-dun-état-cohérent" class="nav-link" data-scroll-target="#exercice-4-statistiques-dun-état-cohérent">Exercice 4 — Statistiques d’un état cohérent</a>
+  <ul class="collapse">
+  <li><a href="#correction-3" id="toc-correction-3" class="nav-link" data-scroll-target="#correction-3">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-5-perturbation-quartique-au-premier-ordre" id="toc-exercice-5-perturbation-quartique-au-premier-ordre" class="nav-link" data-scroll-target="#exercice-5-perturbation-quartique-au-premier-ordre">Exercice 5 — Perturbation quartique au premier ordre</a>
+  <ul class="collapse">
+  <li><a href="#correction-4" id="toc-correction-4" class="nav-link" data-scroll-target="#correction-4">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-6-force-constante-et-déplacement-du-minimum" id="toc-exercice-6-force-constante-et-déplacement-du-minimum" class="nav-link" data-scroll-target="#exercice-6-force-constante-et-déplacement-du-minimum">Exercice 6 — Force constante et déplacement du minimum</a>
+  <ul class="collapse">
+  <li><a href="#correction-5" id="toc-correction-5" class="nav-link" data-scroll-target="#correction-5">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-7-perturbation-dégénérée-à-deux-états" id="toc-exercice-7-perturbation-dégénérée-à-deux-états" class="nav-link" data-scroll-target="#exercice-7-perturbation-dégénérée-à-deux-états">Exercice 7 — Perturbation dégénérée à deux états</a>
+  <ul class="collapse">
+  <li><a href="#correction-6" id="toc-correction-6" class="nav-link" data-scroll-target="#correction-6">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-8-impulsion-rectangulaire-et-transition" id="toc-exercice-8-impulsion-rectangulaire-et-transition" class="nav-link" data-scroll-target="#exercice-8-impulsion-rectangulaire-et-transition">Exercice 8 — Impulsion rectangulaire et transition</a>
+  <ul class="collapse">
+  <li><a href="#correction-7" id="toc-correction-7" class="nav-link" data-scroll-target="#correction-7">Correction</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#synthèse-du-carnet" id="toc-synthèse-du-carnet" class="nav-link" data-scroll-target="#synthèse-du-carnet">20. Synthèse du carnet</a>
+  <ul class="collapse">
+  <li><a href="#le-modèle-exactement-soluble" id="toc-le-modèle-exactement-soluble" class="nav-link" data-scroll-target="#le-modèle-exactement-soluble">20.1 Le modèle exactement soluble</a></li>
+  <li><a href="#les-états" id="toc-les-états" class="nav-link" data-scroll-target="#les-états">20.2 Les états</a></li>
+  <li><a href="#les-approximations" id="toc-les-approximations" class="nav-link" data-scroll-target="#les-approximations">20.3 Les approximations</a></li>
+  </ul></li>
+  <li><a href="#fin-de-la-collection-et-ouverture-vers-mécanique-quantique-ii" id="toc-fin-de-la-collection-et-ouverture-vers-mécanique-quantique-ii" class="nav-link" data-scroll-target="#fin-de-la-collection-et-ouverture-vers-mécanique-quantique-ii">21. Fin de la collection et ouverture vers Mécanique quantique II</a></li>
+  <li><a href="#repères-terminologiques-françaisanglais" id="toc-repères-terminologiques-françaisanglais" class="nav-link" data-scroll-target="#repères-terminologiques-françaisanglais">Repères terminologiques français–anglais</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Oscillateur harmonique et théorie des perturbations</h1>
+<p class="subtitle lead">Du modèle exactement soluble aux systèmes réels</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html">← 15 · Équation de Schrödinger et potentiels unidimensionnels</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../index.html">Accueil des Carnets ENS</a></p>
+</div>
+</div>
+<section id="entrée-dans-le-carnet" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">Entrée dans le carnet</h1>
+<blockquote class="blockquote">
+<p><strong>Question directrice</strong></p>
+<p>Comment exploiter un modèle exactement soluble pour comprendre des systèmes qui ne le sont plus ?</p>
+</blockquote>
+<p>Le carnet 15 a traité des potentiels constants par morceaux. Dans chaque région, l’équation stationnaire se réduisait à une équation différentielle à coefficients constants. Les solutions étaient des exponentielles, puis les raccordements fixaient les amplitudes.</p>
+<p>Le potentiel harmonique</p>
+<p><span class="math display">\[
+V(x)=\frac12m\omega^2x^2
+\]</span></p>
+<p>ne se prête pas à cette méthode. Il varie continûment et ne possède aucune interface à laquelle raccorder des exponentielles. On pourrait résoudre directement l’équation différentielle et rencontrer les polynômes de Hermite. Une autre approche est plus instructive : réécrire le Hamiltonien à l’aide de deux opérateurs qui font monter ou descendre l’énergie d’un quantum.</p>
+<p>Cette factorisation donnera exactement :</p>
+<p><span class="math display">\[
+E_n=\hbar\omega\left(n+\frac12\right),
+\qquad n\in\mathbb N.
+\]</span></p>
+<p>Elle fera aussi apparaître des états cohérents dont le centre suit le mouvement classique tout en conservant des fluctuations quantiques minimales.</p>
+<p>Mais un potentiel réel n’est presque jamais exactement quadratique. Près d’un minimum, il contient en général des termes supplémentaires :</p>
+<p><span class="math display">\[
+V(x)
+=
+V(x_\ast)
++\frac12V''(x_\ast)(x-x_\ast)^2
++\frac1{3!}V^{(3)}(x_\ast)(x-x_\ast)^3
++\frac1{4!}V^{(4)}(x_\ast)(x-x_\ast)^4
++\cdots.
+\]</span></p>
+<p>L’oscillateur harmonique devient alors le problème de référence <span class="math inline">\(H_0\)</span>, et les termes restants forment une perturbation <span class="math inline">\(\lambda W\)</span>.</p>
+<p>Le fil du carnet sera :</p>
+<p><span class="math display">\[
+\boxed{
+\text{minimum stable}
+\longrightarrow
+\text{oscillateur harmonique}
+\longrightarrow
+\text{factorisation}
+\longrightarrow
+\text{spectre exact}
+\longrightarrow
+\text{états cohérents}
+\longrightarrow
+\text{perturbations contrôlées}.
+}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/16-approximation-harmonique.png" class="img-fluid figure-img" style="width:88.0%" alt="Courbe d'un potentiel anharmonique et parabole tangente au voisinage de son minimum."></p>
+<figcaption>Un potentiel lisse est bien approché par une parabole au voisinage d’un minimum stable.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Cadre mathématique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Cadre mathématique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’espace des états est</p>
+<p><span class="math display">\[
+\mathcal H=L^2(\mathbb R).
+\]</span></p>
+<p>Les opérateurs <span class="math inline">\(X\)</span>, <span class="math inline">\(P\)</span>, <span class="math inline">\(a\)</span> et <span class="math inline">\(a^\dagger\)</span> sont non bornés. Les calculs algébriques seront d’abord effectués sur l’espace de Schwartz <span class="math inline">\(\mathcal S(\mathbb R)\)</span>, qui est dense dans <span class="math inline">\(L^2(\mathbb R)\)</span> et stable par multiplication par <span class="math inline">\(x\)</span> et par dérivation.</p>
+<p>Le Hamiltonien harmonique possède une réalisation auto-adjointe dont les fonctions de Hermite forment une base orthonormée complète. Les formules algébriques obtenues sur <span class="math inline">\(\mathcal S(\mathbb R)\)</span> s’étendent ensuite à leurs domaines appropriés.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Trois niveaux clairement séparés">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Trois niveaux clairement séparés
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ce dernier carnet contient trois apprentissages qui ne doivent pas être absorbés en une seule fois.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Niveau</th>
+<th>Sections</th>
+<th>Contrat d’apprentissage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I — Modèle exactement soluble</td>
+<td>1 à 8</td>
+<td>Construire le spectre par <span class="math inline">\(a\)</span> et <span class="math inline">\(a^\dagger\)</span>, retrouver les fonctions de Hermite et comprendre les états cohérents.</td>
+</tr>
+<tr class="even">
+<td>II — Perturbations stationnaires</td>
+<td>9 à 13</td>
+<td>Corriger énergies et états, contrôler l’approximation et traiter un sous-espace dégénéré.</td>
+</tr>
+<tr class="odd">
+<td>III — Transitions</td>
+<td>14 à 17</td>
+<td>Passer en représentation d’interaction, calculer une amplitude de transition et comprendre l’apparition de la règle d’or.</td>
+</tr>
+</tbody>
+</table>
+<p>Le niveau I constitue une première lecture autonome. Le niveau II peut être travaillé après consolidation du spectre harmonique. Le niveau III est une ouverture naturelle vers la dynamique et Mécanique quantique II.</p>
+</div>
+</div>
+<div class="parcours-selector" data-parcours-selector="" data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+<p>Ici, les trois boutons matérialisent aussi les <strong>trois niveaux</strong> du carnet : le parcours physique couvre l’oscillateur harmonique ; le parcours mathématique ajoute les perturbations stationnaires ; le cours complet ajoute les perturbations dépendantes du temps et la règle d’or.</p>
+</section>
+<section id="pourquoi-loscillateur-harmonique-est-il-universel" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">1. Pourquoi l’oscillateur harmonique est-il universel ?</h1>
+<section id="partir-dun-minimum-stable" class="level2">
+<h2 class="anchored" data-anchor-id="partir-dun-minimum-stable">1.1 Partir d’un minimum stable</h2>
+<p>Considérons une particule classique soumise à un potentiel lisse <span class="math inline">\(V\)</span>. Un point <span class="math inline">\(x_\ast\)</span> est un équilibre si</p>
+<p><span class="math display">\[
+V'(x_\ast)=0.
+\]</span></p>
+<p>Il est stable si</p>
+<p><span class="math display">\[
+V''(x_\ast)&gt;0.
+\]</span></p>
+<p>Écrivons</p>
+<p><span class="math display">\[
+q=x-x_\ast.
+\]</span></p>
+<p>Le développement de Taylor donne</p>
+<p><span class="math display">\[
+V(x_\ast+q)
+=
+V(x_\ast)
++V'(x_\ast)q
++\frac12V''(x_\ast)q^2
++O(q^3).
+\]</span></p>
+<p>Comme <span class="math inline">\(V'(x_\ast)=0\)</span>,</p>
+<p><span class="math display">\[
+V(x_\ast+q)
+=
+V(x_\ast)
++\frac12V''(x_\ast)q^2
++O(q^3).
+\]</span></p>
+<p>En posant</p>
+<p><span class="math display">\[
+m\omega^2=V''(x_\ast),
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+V(x_\ast+q)
+\simeq
+V(x_\ast)+\frac12m\omega^2q^2.
+\]</span></p>
+<p>La constante <span class="math inline">\(V(x_\ast)\)</span> décale toutes les énergies sans changer la dynamique. Au premier ordre non trivial autour du minimum, le système est donc un oscillateur harmonique.</p>
+<p>Cette approximation intervient dans de nombreux contextes : vibrations moléculaires, modes d’un solide, pièges atomiques, oscillations d’un champ quantifié, petites vibrations d’une structure ou d’un circuit électrique.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Ce que signifie l'universalité">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Ce que signifie l’universalité
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’oscillateur harmonique n’affirme pas que tous les potentiels sont paraboliques. Il affirme que la partie quadratique domine suffisamment près d’un minimum non dégénéré.</p>
+<p>Les termes cubiques, quartiques et suivants mesurent précisément l’écart au modèle harmonique.</p>
+</div>
+</div>
+</section>
+<section id="le-hamiltonien-quantique" class="level2">
+<h2 class="anchored" data-anchor-id="le-hamiltonien-quantique">1.2 Le Hamiltonien quantique</h2>
+<p>Après translation de l’origine au minimum, le Hamiltonien est</p>
+<p><span class="math display">\[
+H
+=
+\frac{P^2}{2m}
++\frac12m\omega^2X^2.
+\]</span></p>
+<p>Dans la représentation position,</p>
+<p><span class="math display">\[
+(H\psi)(x)
+=
+-\frac{\hbar^2}{2m}\psi''(x)
++\frac12m\omega^2x^2\psi(x).
+\]</span></p>
+<p>L’équation stationnaire est</p>
+<p><span class="math display">\[
+-\frac{\hbar^2}{2m}\psi''(x)
++\frac12m\omega^2x^2\psi(x)
+=E\psi(x).
+\]</span></p>
+<p>Avant de la résoudre, cherchons les échelles naturelles du problème.</p>
+</section>
+<section id="les-échelles-naturelles" class="level2">
+<h2 class="anchored" data-anchor-id="les-échelles-naturelles">1.3 Les échelles naturelles</h2>
+<p>Construisons une longueur à partir de <span class="math inline">\(m\)</span>, <span class="math inline">\(\omega\)</span> et <span class="math inline">\(\hbar\)</span>. Comme</p>
+<p><span class="math display">\[
+[\hbar]=ML^2T^{-1},
+\qquad
+[m\omega]=MT^{-1},
+\]</span></p>
+<p>le quotient <span class="math inline">\(\hbar/(m\omega)\)</span> a la dimension d’une longueur au carré. On pose</p>
+<p><span class="math display">\[
+\boxed{x_0=\sqrt{\frac{\hbar}{m\omega}}.}
+\]</span></p>
+<p>L’échelle d’impulsion correspondante est</p>
+<p><span class="math display">\[
+\boxed{p_0=\sqrt{m\hbar\omega}.}
+\]</span></p>
+<p>Elles satisfont</p>
+<p><span class="math display">\[
+x_0p_0=\hbar.
+\]</span></p>
+<p>Introduisons les variables sans dimension</p>
+<p><span class="math display">\[
+Q=\frac{X}{x_0},
+\qquad
+\Pi=\frac{P}{p_0}.
+\]</span></p>
+<p>Comme <span class="math inline">\([X,P]=i\hbar I\)</span>,</p>
+<p><span class="math display">\[
+[Q,\Pi]
+=
+\frac1{x_0p_0}[X,P]
+=iI.
+\]</span></p>
+<p>Le Hamiltonien devient</p>
+<p><span class="math display">\[
+H
+=
+\frac{p_0^2}{2m}\Pi^2
++\frac12m\omega^2x_0^2Q^2.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\frac{p_0^2}{2m}
+=\frac{\hbar\omega}{2},
+\qquad
+\frac12m\omega^2x_0^2
+=\frac{\hbar\omega}{2}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+H
+=
+\frac{\hbar\omega}{2}
+\left(\Pi^2+Q^2\right).
+}
+\]</span></p>
+<p>Toute la dépendance en <span class="math inline">\(m\)</span> et <span class="math inline">\(\omega\)</span> a été isolée dans l’échelle d’énergie <span class="math inline">\(\hbar\omega\)</span>.</p>
+<blockquote class="blockquote">
+<p><strong>Question intermédiaire</strong></p>
+<p>Peut-on transformer la somme de deux carrés non commutatifs en un produit, comme on factoriserait <span class="math inline">\(q^2+p^2\)</span> à l’aide de <span class="math inline">\(q\pm ip\)</span> ?</p>
+</blockquote>
+</section>
+</section>
+<section id="les-opérateurs-dannihilation-et-de-création" class="level1">
+<h1>2. Les opérateurs d’annihilation et de création</h1>
+<section id="définition" class="level2">
+<h2 class="anchored" data-anchor-id="définition">2.1 Définition</h2>
+<p>La forme <span class="math inline">\(Q^2+\Pi^2\)</span> suggère d’introduire</p>
+<p><span class="math display">\[
+\boxed{
+a=\frac1{\sqrt2}(Q+i\Pi),
+\qquad
+a^\dagger=\frac1{\sqrt2}(Q-i\Pi).
+}
+\]</span></p>
+<p>En revenant à <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span>,</p>
+<p><span class="math display">\[
+a
+=
+\sqrt{\frac{m\omega}{2\hbar}}X
++\frac{i}{\sqrt{2m\hbar\omega}}P,
+\]</span></p>
+<p><span class="math display">\[
+a^\dagger
+=
+\sqrt{\frac{m\omega}{2\hbar}}X
+-\frac{i}{\sqrt{2m\hbar\omega}}P.
+\]</span></p>
+<p>Le symbole <span class="math inline">\(\dagger\)</span> est justifié parce que <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span> sont auto-adjoints sur leurs domaines et que le coefficient de <span class="math inline">\(P\)</span> est conjugué.</p>
+</section>
+<section id="calcul-complet-du-commutateur" class="level2">
+<h2 class="anchored" data-anchor-id="calcul-complet-du-commutateur">2.2 Calcul complet du commutateur</h2>
+<p>Posons</p>
+<p><span class="math display">\[
+a=\frac1{\sqrt2}(Q+i\Pi),
+\qquad
+a^\dagger=\frac1{\sqrt2}(Q-i\Pi).
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+[a,a^\dagger]
+=
+\frac12[Q+i\Pi,Q-i\Pi].
+\]</span></p>
+<p>Développons par bilinéarité :</p>
+<p><span class="math display">\[
+[a,a^\dagger]
+=
+\frac12
+\left(
+[Q,Q]
+-i[Q,\Pi]
++i[\Pi,Q]
++[\Pi,\Pi]
+\right).
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+[Q,Q]=[\Pi,\Pi]=0,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+[Q,\Pi]=iI,
+\qquad
+[\Pi,Q]=-iI,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+[a,a^\dagger]
+=
+\frac12
+\left(
+-i(iI)+i(-iI)
+\right)
+=
+\frac12(I+I).
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{[a,a^\dagger]=I.}
+\]</span></p>
+<p>Cette relation est l’algèbre fondamentale de l’oscillateur harmonique.</p>
+</section>
+<section id="retrouver-x-et-p" class="level2">
+<h2 class="anchored" data-anchor-id="retrouver-x-et-p">2.3 Retrouver <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span></h2>
+<p>En additionnant les deux définitions,</p>
+<p><span class="math display">\[
+a+a^\dagger
+=\sqrt2Q.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+X
+=\sqrt{\frac{\hbar}{2m\omega}}
+(a+a^\dagger).
+}
+\]</span></p>
+<p>En les soustrayant,</p>
+<p><span class="math display">\[
+a-a^\dagger
+=i\sqrt2\Pi.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+P
+=-i\sqrt{\frac{m\hbar\omega}{2}}
+(a-a^\dagger)
+=
+i\sqrt{\frac{m\hbar\omega}{2}}
+(a^\dagger-a).
+}
+\]</span></p>
+<p>Les opérateurs <span class="math inline">\(a\)</span> et <span class="math inline">\(a^\dagger\)</span> ne remplacent pas <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span> par de nouvelles observables. Ils constituent une combinaison non auto-adjointe adaptée à la structure du Hamiltonien.</p>
+</section>
+</section>
+<section id="factoriser-le-hamiltonien" class="level1">
+<h1>3. Factoriser le Hamiltonien</h1>
+<section id="calcul-de-adagger-a" class="level2">
+<h2 class="anchored" data-anchor-id="calcul-de-adagger-a">3.1 Calcul de <span class="math inline">\(a^\dagger a\)</span></h2>
+<p>Calculons</p>
+<p><span class="math display">\[
+a^\dagger a
+=
+\frac12(Q-i\Pi)(Q+i\Pi).
+\]</span></p>
+<p>En développant,</p>
+<p><span class="math display">\[
+a^\dagger a
+=
+\frac12
+\left(
+Q^2+iQ\Pi-i\Pi Q+\Pi^2
+\right).
+\]</span></p>
+<p>Les termes croisés donnent</p>
+<p><span class="math display">\[
+iQ\Pi-i\Pi Q
+=i[Q,\Pi]
+=i(iI)
+=-I.
+\]</span></p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+a^\dagger a
+=
+\frac12(Q^2+\Pi^2-I).
+\]</span></p>
+<p>D’où</p>
+<p><span class="math display">\[
+Q^2+\Pi^2
+=2a^\dagger a+I.
+\]</span></p>
+<p>Le Hamiltonien devient</p>
+<p><span class="math display">\[
+H
+=
+\frac{\hbar\omega}{2}
+(2a^\dagger a+I).
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+H
+=\hbar\omega
+\left(a^\dagger a+\frac12I\right).
+}
+\]</span></p>
+</section>
+<section id="lopérateur-nombre" class="level2">
+<h2 class="anchored" data-anchor-id="lopérateur-nombre">3.2 L’opérateur nombre</h2>
+<p>On définit</p>
+<p><span class="math display">\[
+\boxed{N=a^\dagger a.}
+\]</span></p>
+<p>Pour tout vecteur <span class="math inline">\(|\psi\rangle\)</span> appartenant au domaine nécessaire,</p>
+<p><span class="math display">\[
+\langle\psi|N|\psi\rangle
+=
+\langle\psi|a^\dagger a|\psi\rangle
+=
+\langle a\psi|a\psi\rangle
+=
+\|a\psi\|^2
+\geq0.
+\]</span></p>
+<p>L’opérateur <span class="math inline">\(N\)</span> est donc positif. Le Hamiltonien vérifie</p>
+<p><span class="math display">\[
+H=\hbar\omega\left(N+\frac12I\right),
+\]</span></p>
+<p>ce qui implique immédiatement la borne inférieure</p>
+<p><span class="math display">\[
+H\geq\frac12\hbar\omega I.
+\]</span></p>
+<p>L’énergie ne peut donc pas descendre jusqu’à zéro.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Énergie de point zéro">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Énergie de point zéro
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’énergie minimale <span class="math inline">\(\hbar\omega/2\)</span> n’est pas ajoutée artificiellement. Elle provient du terme de commutateur nécessaire pour réordonner <span class="math inline">\(Q\)</span> et <span class="math inline">\(\Pi\)</span>.</p>
+<p>Si <span class="math inline">\(Q\)</span> et <span class="math inline">\(\Pi\)</span> commutaient, ce terme disparaîtrait. L’énergie de point zéro est donc directement liée à <span class="math inline">\([X,P]=i\hbar I\)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="construire-le-spectre-par-lalgèbre" class="level1">
+<h1>4. Construire le spectre par l’algèbre</h1>
+<section id="les-commutateurs-avec-n" class="level2">
+<h2 class="anchored" data-anchor-id="les-commutateurs-avec-n">4.1 Les commutateurs avec <span class="math inline">\(N\)</span></h2>
+<p>Calculons</p>
+<p><span class="math display">\[
+[N,a]
+=[a^\dagger a,a].
+\]</span></p>
+<p>En utilisant</p>
+<p><span class="math display">\[
+[AB,C]=A[B,C]+[A,C]B,
+\]</span></p>
+<p>on trouve</p>
+<p><span class="math display">\[
+[N,a]
+=
+a^\dagger[a,a]+[a^\dagger,a]a.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+[a,a]=0,
+\qquad
+[a^\dagger,a]=-I.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{[N,a]=-a.}
+\]</span></p>
+<p>De même,</p>
+<p><span class="math display">\[
+[N,a^\dagger]
+=
+a^\dagger[a,a^\dagger]+[a^\dagger,a^\dagger]a
+=a^\dagger.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{[N,a^\dagger]=a^\dagger.}
+\]</span></p>
+</section>
+<section id="pourquoi-a-descend-et-adagger-monte" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-a-descend-et-adagger-monte">4.2 Pourquoi <span class="math inline">\(a\)</span> descend et <span class="math inline">\(a^\dagger\)</span> monte</h2>
+<p>Supposons que <span class="math inline">\(|n\rangle\)</span> soit un vecteur propre normalisé de <span class="math inline">\(N\)</span> :</p>
+<p><span class="math display">\[
+N|n\rangle=n|n\rangle.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+Na|n\rangle
+=
+(aN+[N,a])|n\rangle.
+\]</span></p>
+<p>Comme <span class="math inline">\([N,a]=-a\)</span>,</p>
+<p><span class="math display">\[
+Na|n\rangle
+=
+aN|n\rangle-a|n\rangle
+=(n-1)a|n\rangle.
+\]</span></p>
+<p>Si <span class="math inline">\(a|n\rangle\neq0\)</span>, ce vecteur est donc propre de <span class="math inline">\(N\)</span> avec valeur propre <span class="math inline">\(n-1\)</span>.</p>
+<p>De même,</p>
+<p><span class="math display">\[
+Na^\dagger|n\rangle
+=
+(a^\dagger N+[N,a^\dagger])|n\rangle
+=(n+1)a^\dagger|n\rangle.
+\]</span></p>
+<p>Ainsi :</p>
+<p><span class="math display">\[
+a: n\mapsto n-1,
+\qquad
+a^\dagger:n\mapsto n+1.
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/16-tour-etats.png" class="img-fluid figure-img" style="width:72.0%" alt="Niveaux d'énergie régulièrement espacés avec flèches montantes a-dague et descendantes a."></p>
+<figcaption>Les opérateurs <span class="math inline">\(a\)</span> et <span class="math inline">\(a^\dagger\)</span> relient des niveaux séparés par exactement <span class="math inline">\(\hbar\omega\)</span>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="calcul-des-coefficients" class="level2">
+<h2 class="anchored" data-anchor-id="calcul-des-coefficients">4.3 Calcul des coefficients</h2>
+<p>Écrivons</p>
+<p><span class="math display">\[
+a|n\rangle=c_n|n-1\rangle.
+\]</span></p>
+<p>La norme au carré du membre de gauche vaut</p>
+<p><span class="math display">\[
+\|a|n\rangle\|^2
+=
+\langle n|a^\dagger a|n\rangle
+=
+\langle n|N|n\rangle
+=n.
+\]</span></p>
+<p>Comme <span class="math inline">\(|n-1\rangle\)</span> est normalisé,</p>
+<p><span class="math display">\[
+|c_n|^2=n.
+\]</span></p>
+<p>On choisit la phase de <span class="math inline">\(|n-1\rangle\)</span> de façon à prendre <span class="math inline">\(c_n=\sqrt n\)</span>. Donc</p>
+<p><span class="math display">\[
+\boxed{a|n\rangle=\sqrt n\,|n-1\rangle.}
+\]</span></p>
+<p>Pour l’opérateur de création,</p>
+<p><span class="math display">\[
+\|a^\dagger|n\rangle\|^2
+=
+\langle n|aa^\dagger|n\rangle.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+aa^\dagger
+=a^\dagger a+I
+=N+I.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\|a^\dagger|n\rangle\|^2
+=n+1.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle.}
+\]</span></p>
+</section>
+<section id="pourquoi-la-descente-doit-sarrêter" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-la-descente-doit-sarrêter">4.4 Pourquoi la descente doit s’arrêter</h2>
+<p>Puisque <span class="math inline">\(N\)</span> est positif, ses valeurs propres ne peuvent pas être négatives. Si l’on appliquait indéfiniment <span class="math inline">\(a\)</span> à un vecteur propre, on produirait les valeurs</p>
+<p><span class="math display">\[
+n,
+\quad n-1,
+\quad n-2,
+\quad\ldots
+\]</span></p>
+<p>La descente doit donc atteindre un état non nul <span class="math inline">\(|0\rangle\)</span> tel que</p>
+<p><span class="math display">\[
+\boxed{a|0\rangle=0.}
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+N|0\rangle=a^\dagger a|0\rangle=0.
+\]</span></p>
+<p>À partir de cet état,</p>
+<p><span class="math display">\[
+|n\rangle
+=\frac{(a^\dagger)^n}{\sqrt{n!}}|0\rangle.
+\]</span></p>
+<p>Les valeurs propres de <span class="math inline">\(N\)</span> sont donc les entiers naturels :</p>
+<p><span class="math display">\[
+\boxed{n=0,1,2,\ldots.}
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+H=\hbar\omega\left(N+\frac12I\right),
+\]</span></p>
+<p>le spectre est</p>
+<p><span class="math display">\[
+\boxed{
+E_n
+=\hbar\omega\left(n+\frac12\right),
+\qquad n\in\mathbb N.
+}
+\]</span></p>
+<p>La quantification n’a pas été imposée comme une condition extérieure. Elle résulte de trois faits :</p>
+<ol type="1">
+<li><span class="math inline">\(N=a^\dagger a\)</span> est positif ;</li>
+<li><span class="math inline">\(a\)</span> et <span class="math inline">\(a^\dagger\)</span> changent sa valeur propre d’une unité ;</li>
+<li>la descente doit s’arrêter.</li>
+</ol>
+</section>
+</section>
+<section id="létat-fondamental-en-représentation-position" class="level1">
+<h1>5. L’état fondamental en représentation position</h1>
+<section id="traduire-a0rangle0" class="level2">
+<h2 class="anchored" data-anchor-id="traduire-a0rangle0">5.1 Traduire <span class="math inline">\(a|0\rangle=0\)</span></h2>
+<p>Dans la représentation position,</p>
+<p><span class="math display">\[
+X\mapsto x,
+\qquad
+P\mapsto-i\hbar\frac d{dx}.
+\]</span></p>
+<p>L’opérateur <span class="math inline">\(a\)</span> agit donc comme</p>
+<p><span class="math display">\[
+a
+=
+\sqrt{\frac{m\omega}{2\hbar}}x
++\frac{i}{\sqrt{2m\hbar\omega}}
+\left(-i\hbar\frac d{dx}\right).
+\]</span></p>
+<p>Comme <span class="math inline">\(i(-i)=1\)</span>,</p>
+<p><span class="math display">\[
+a
+=
+\sqrt{\frac{m\omega}{2\hbar}}x
++\sqrt{\frac{\hbar}{2m\omega}}\frac d{dx}.
+\]</span></p>
+<p>La condition <span class="math inline">\(a\psi_0=0\)</span> devient</p>
+<p><span class="math display">\[
+\sqrt{\frac{m\omega}{2\hbar}}x\psi_0(x)
++\sqrt{\frac{\hbar}{2m\omega}}\psi_0'(x)
+=0.
+\]</span></p>
+<p>Multiplions par <span class="math inline">\(\sqrt{2m\omega/\hbar}\)</span> :</p>
+<p><span class="math display">\[
+\frac{m\omega}{\hbar}x\psi_0(x)
++\psi_0'(x)
+=0.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\frac{\psi_0'(x)}{\psi_0(x)}
+=-\frac{m\omega}{\hbar}x.
+\]</span></p>
+<p>En intégrant,</p>
+<p><span class="math display">\[
+\ln\psi_0(x)
+=-\frac{m\omega}{2\hbar}x^2+C.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\psi_0(x)
+=A\exp\left(-\frac{m\omega x^2}{2\hbar}\right).
+\]</span></p>
+<p>Avec</p>
+<p><span class="math display">\[
+x_0=\sqrt{\frac{\hbar}{m\omega}},
+\]</span></p>
+<p>cela s’écrit</p>
+<p><span class="math display">\[
+\psi_0(x)=A e^{-x^2/(2x_0^2)}.
+\]</span></p>
+</section>
+<section id="normalisation-complète" class="level2">
+<h2 class="anchored" data-anchor-id="normalisation-complète">5.2 Normalisation complète</h2>
+<p>La condition de normalisation impose</p>
+<p><span class="math display">\[
+1
+=\int_{-\infty}^{+\infty}|\psi_0(x)|^2dx
+=|A|^2\int_{-\infty}^{+\infty}e^{-x^2/x_0^2}dx.
+\]</span></p>
+<p>Avec le changement de variable <span class="math inline">\(u=x/x_0\)</span>, <span class="math inline">\(dx=x_0du\)</span>,</p>
+<p><span class="math display">\[
+1
+=|A|^2x_0\int_{-\infty}^{+\infty}e^{-u^2}du.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\int_{-\infty}^{+\infty}e^{-u^2}du=\sqrt\pi.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+|A|^2x_0\sqrt\pi=1,
+\]</span></p>
+<p>et l’on peut choisir <span class="math inline">\(A\)</span> réel positif :</p>
+<p><span class="math display">\[
+\boxed{
+\psi_0(x)
+=\frac1{\pi^{1/4}\sqrt{x_0}}
+\exp\left(-\frac{x^2}{2x_0^2}\right).
+}
+\]</span></p>
+<p>La densité <span class="math inline">\(|\psi_0|^2\)</span> est une gaussienne de variance</p>
+<p><span class="math display">\[
+(\Delta X)^2=\frac{x_0^2}{2}
+=\frac{\hbar}{2m\omega}.
+\]</span></p>
+<p>L’état fondamental n’est donc pas une particule immobile en <span class="math inline">\(x=0\)</span>. Il possède une dispersion irréductible en position et en impulsion.</p>
+</section>
+</section>
+<section id="fonctions-propres-et-polynômes-de-hermite" class="level1">
+<h1>6. Fonctions propres et polynômes de Hermite</h1>
+<section id="construire-les-premiers-états" class="level2">
+<h2 class="anchored" data-anchor-id="construire-les-premiers-états">6.1 Construire les premiers états</h2>
+<p>La première fonction excitée est</p>
+<p><span class="math display">\[
+\psi_1(x)
+=\langle x|1\rangle
+=\langle x|a^\dagger|0\rangle.
+\]</span></p>
+<p>Dans la représentation position,</p>
+<p><span class="math display">\[
+a^\dagger
+=
+\sqrt{\frac{m\omega}{2\hbar}}x
+-\sqrt{\frac{\hbar}{2m\omega}}\frac d{dx}.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\psi_0'(x)
+=-\frac{x}{x_0^2}\psi_0(x),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\sqrt{\frac{m\omega}{2\hbar}}
+=\frac1{\sqrt2x_0},
+\qquad
+\sqrt{\frac{\hbar}{2m\omega}}
+=\frac{x_0}{\sqrt2},
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\psi_1(x)
+=
+\left(
+\frac{x}{\sqrt2x_0}
++\frac{x}{\sqrt2x_0}
+\right)\psi_0(x).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\psi_1(x)
+=\sqrt2\frac{x}{x_0}\psi_0(x).
+}
+\]</span></p>
+<p>Elle est impaire et possède un nœud en <span class="math inline">\(x=0\)</span>.</p>
+<p>Pour le deuxième état,</p>
+<p><span class="math display">\[
+|2\rangle=\frac1{\sqrt2}(a^\dagger)^2|0\rangle.
+\]</span></p>
+<p>Un calcul direct donne</p>
+<p><span class="math display">\[
+\boxed{
+\psi_2(x)
+=\frac1{\sqrt2}
+\left(2\frac{x^2}{x_0^2}-1\right)
+\psi_0(x).
+}
+\]</span></p>
+<p>Elle est paire et possède deux nœuds.</p>
+</section>
+<section id="formule-générale" class="level2">
+<h2 class="anchored" data-anchor-id="formule-générale">6.2 Formule générale</h2>
+<p>En posant</p>
+<p><span class="math display">\[
+\xi=\frac{x}{x_0},
+\]</span></p>
+<p>les fonctions propres normalisées sont</p>
+<p><span class="math display">\[
+\boxed{
+\psi_n(x)
+=
+\frac1{\pi^{1/4}\sqrt{2^n n!\,x_0}}
+H_n(\xi)e^{-\xi^2/2},
+}
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+H_n(\xi)
+=(-1)^ne^{\xi^2}
+\frac{d^n}{d\xi^n}e^{-\xi^2}.
+\]</span></p>
+<p>Les premiers polynômes sont</p>
+<p><span class="math display">\[
+H_0(\xi)=1,
+\]</span></p>
+<p><span class="math display">\[
+H_1(\xi)=2\xi,
+\]</span></p>
+<p><span class="math display">\[
+H_2(\xi)=4\xi^2-2,
+\]</span></p>
+<p><span class="math display">\[
+H_3(\xi)=8\xi^3-12\xi.
+\]</span></p>
+<p>Ils vérifient</p>
+<p><span class="math display">\[
+H_n(-\xi)=(-1)^nH_n(\xi).
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+\psi_n(-x)=(-1)^n\psi_n(x).
+}
+\]</span></p>
+<p>L’état <span class="math inline">\(n\)</span> possède exactement <span class="math inline">\(n\)</span> nœuds sur la droite.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/16-fonctions-hermite.png" class="img-fluid figure-img" style="width:90.0%" alt="Parabole du potentiel harmonique et cinq fonctions propres décalées sur leurs niveaux d'énergie."></p>
+<figcaption>Les fonctions propres sont des gaussiennes multipliées par des polynômes de Hermite. Leur parité alterne et le nombre de nœuds vaut <span class="math inline">\(n\)</span>.</figcaption>
+</figure>
+</div>
+</section>
+<section id="base-hilbertienne" class="level2">
+<h2 class="anchored" data-anchor-id="base-hilbertienne">6.3 Base hilbertienne</h2>
+<p>Les fonctions <span class="math inline">\((\psi_n)_{n\geq0}\)</span> forment une base orthonormée de <span class="math inline">\(L^2(\mathbb R)\)</span> :</p>
+<p><span class="math display">\[
+\langle m|n\rangle=\delta_{mn},
+\]</span></p>
+<p>et tout état <span class="math inline">\(|\psi\rangle\in L^2(\mathbb R)\)</span> possède un développement</p>
+<p><span class="math display">\[
+|\psi\rangle
+=\sum_{n=0}^{\infty}c_n|n\rangle,
+\qquad
+\sum_{n=0}^{\infty}|c_n|^2=1.
+\]</span></p>
+<p>Son évolution sous le Hamiltonien harmonique est</p>
+<p><span class="math display">\[
+|\psi(t)\rangle
+=\sum_{n=0}^{\infty}
+c_ne^{-i\omega(n+1/2)t}|n\rangle.
+\]</span></p>
+<p>Les phases relatives évoluent par multiples entiers de <span class="math inline">\(\omega t\)</span>. Toute superposition revient donc à elle-même, à une phase globale près, après la période classique</p>
+<p><span class="math display">\[
+T=\frac{2\pi}{\omega}.
+\]</span></p>
+</section>
+</section>
+<section id="valeurs-moyennes-et-fluctuations" class="level1">
+<h1>7. Valeurs moyennes et fluctuations</h1>
+<section id="éléments-de-matrice-de-x-et-p" class="level2">
+<h2 class="anchored" data-anchor-id="éléments-de-matrice-de-x-et-p">7.1 Éléments de matrice de <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span></h2>
+<p>Comme</p>
+<p><span class="math display">\[
+X
+=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger),
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\langle m|X|n\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}
+\left(
+\sqrt n\,\delta_{m,n-1}
++\sqrt{n+1}\,\delta_{m,n+1}
+\right).
+\]</span></p>
+<p>Donc <span class="math inline">\(X\)</span> ne relie que des états dont les nombres quantiques diffèrent d’une unité.</p>
+<p>De même,</p>
+<p><span class="math display">\[
+P
+=i\sqrt{\frac{m\hbar\omega}{2}}(a^\dagger-a),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle m|P|n\rangle
+=i\sqrt{\frac{m\hbar\omega}{2}}
+\left(
+\sqrt{n+1}\,\delta_{m,n+1}
+-\sqrt n\,\delta_{m,n-1}
+\right).
+\]</span></p>
+<p>Ces relations deviendront des règles de sélection dans les transitions provoquées par une force proportionnelle à <span class="math inline">\(X\)</span>.</p>
+</section>
+<section id="moyennes-dans-un-état-propre-dénergie" class="level2">
+<h2 class="anchored" data-anchor-id="moyennes-dans-un-état-propre-dénergie">7.2 Moyennes dans un état propre d’énergie</h2>
+<p>Dans <span class="math inline">\(|n\rangle\)</span>,</p>
+<p><span class="math display">\[
+\langle X\rangle_n
+=\sqrt{\frac{\hbar}{2m\omega}}
+\langle n|a+a^\dagger|n\rangle
+=0,
+\]</span></p>
+<p>car <span class="math inline">\(a|n\rangle\)</span> et <span class="math inline">\(a^\dagger|n\rangle\)</span> sont orthogonaux à <span class="math inline">\(|n\rangle\)</span>.</p>
+<p>De même,</p>
+<p><span class="math display">\[
+\langle P\rangle_n=0.
+\]</span></p>
+<p>Pour <span class="math inline">\(X^2\)</span>,</p>
+<p><span class="math display">\[
+X^2
+=\frac{\hbar}{2m\omega}
+(a+a^\dagger)^2.
+\]</span></p>
+<p>Développons :</p>
+<p><span class="math display">\[
+(a+a^\dagger)^2
+=a^2+(a^\dagger)^2+aa^\dagger+a^\dagger a.
+\]</span></p>
+<p>Les deux premiers termes changent <span class="math inline">\(n\)</span> de deux unités et ont donc une moyenne nulle dans <span class="math inline">\(|n\rangle\)</span>. Les deux autres donnent</p>
+<p><span class="math display">\[
+\langle n|aa^\dagger|n\rangle=n+1,
+\]</span></p>
+<p><span class="math display">\[
+\langle n|a^\dagger a|n\rangle=n.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+\langle X^2\rangle_n
+=\frac{\hbar}{m\omega}
+\left(n+\frac12\right).
+}
+\]</span></p>
+<p>Puisque <span class="math inline">\(\langle X\rangle_n=0\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+(\Delta X)_n^2
+=\frac{\hbar}{m\omega}
+\left(n+\frac12\right).
+}
+\]</span></p>
+<p>Un calcul analogue donne</p>
+<p><span class="math display">\[
+\boxed{
+(\Delta P)_n^2
+=m\hbar\omega
+\left(n+\frac12\right).
+}
+\]</span></p>
+<p>Le produit vaut</p>
+<p><span class="math display">\[
+\Delta X_n\Delta P_n
+=\hbar\left(n+\frac12\right).
+\]</span></p>
+<p>Seul l’état fondamental sature l’inégalité de Heisenberg :</p>
+<p><span class="math display">\[
+\Delta X_0\Delta P_0=\frac\hbar2.
+\]</span></p>
+</section>
+<section id="partage-de-lénergie" class="level2">
+<h2 class="anchored" data-anchor-id="partage-de-lénergie">7.3 Partage de l’énergie</h2>
+<p>L’énergie potentielle moyenne est</p>
+<p><span class="math display">\[
+\left\langle\frac12m\omega^2X^2\right\rangle_n
+=
+\frac12m\omega^2
+\frac{\hbar}{m\omega}
+\left(n+\frac12\right).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\left\langle\frac12m\omega^2X^2\right\rangle_n
+=
+\frac12\hbar\omega
+\left(n+\frac12\right).
+\]</span></p>
+<p>De même,</p>
+<p><span class="math display">\[
+\left\langle\frac{P^2}{2m}\right\rangle_n
+=
+\frac12\hbar\omega
+\left(n+\frac12\right).
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+\langle T\rangle_n
+=\langle V\rangle_n
+=\frac{E_n}{2}.
+}
+\]</span></p>
+<p>C’est le théorème du viriel pour un potentiel quadratique.</p>
+</section>
+</section>
+<section id="états-cohérents-une-gaussienne-en-mouvement" class="level1">
+<h1>8. États cohérents : une gaussienne en mouvement</h1>
+<section id="définition-et-développement-dans-la-base-dénergie" class="level2">
+<h2 class="anchored" data-anchor-id="définition-et-développement-dans-la-base-dénergie">8.1 Définition et développement dans la base d’énergie</h2>
+<p>Un état cohérent <span class="math inline">\(|\alpha\rangle\)</span> est défini par</p>
+<p><span class="math display">\[
+\boxed{a|\alpha\rangle=\alpha|\alpha\rangle,}
+\]</span></p>
+<p>où <span class="math inline">\(\alpha\in\mathbb C\)</span>.</p>
+<p>Développons</p>
+<p><span class="math display">\[
+|\alpha\rangle
+=\sum_{n=0}^{\infty}c_n|n\rangle.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+a|\alpha\rangle
+=\sum_{n=1}^{\infty}c_n\sqrt n\,|n-1\rangle.
+\]</span></p>
+<p>En posant <span class="math inline">\(m=n-1\)</span>,</p>
+<p><span class="math display">\[
+a|\alpha\rangle
+=\sum_{m=0}^{\infty}c_{m+1}\sqrt{m+1}\,|m\rangle.
+\]</span></p>
+<p>La condition <span class="math inline">\(a|\alpha\rangle=\alpha|\alpha\rangle\)</span> impose</p>
+<p><span class="math display">\[
+c_{m+1}\sqrt{m+1}=\alpha c_m.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+c_{m+1}=\frac{\alpha}{\sqrt{m+1}}c_m.
+\]</span></p>
+<p>Par récurrence,</p>
+<p><span class="math display">\[
+c_n=\frac{\alpha^n}{\sqrt{n!}}c_0.
+\]</span></p>
+<p>La normalisation donne</p>
+<p><span class="math display">\[
+1
+=\sum_{n=0}^{\infty}|c_n|^2
+=|c_0|^2\sum_{n=0}^{\infty}\frac{|\alpha|^{2n}}{n!}
+=|c_0|^2e^{|\alpha|^2}.
+\]</span></p>
+<p>On choisit</p>
+<p><span class="math display">\[
+c_0=e^{-|\alpha|^2/2}.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+|\alpha\rangle
+=e^{-|\alpha|^2/2}
+\sum_{n=0}^{\infty}
+\frac{\alpha^n}{\sqrt{n!}}|n\rangle.
+}
+\]</span></p>
+</section>
+<section id="distribution-du-nombre-dexcitations" class="level2">
+<h2 class="anchored" data-anchor-id="distribution-du-nombre-dexcitations">8.2 Distribution du nombre d’excitations</h2>
+<p>La probabilité de mesurer <span class="math inline">\(N=n\)</span> est</p>
+<p><span class="math display">\[
+P_\alpha(n)
+=|\langle n|\alpha\rangle|^2.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+P_\alpha(n)
+=e^{-|\alpha|^2}
+\frac{|\alpha|^{2n}}{n!}.
+}
+\]</span></p>
+<p>C’est une loi de Poisson de moyenne</p>
+<p><span class="math display">\[
+\langle N\rangle=|\alpha|^2
+\]</span></p>
+<p>et de variance</p>
+<p><span class="math display">\[
+(\Delta N)^2=|\alpha|^2.
+\]</span></p>
+<p>L’incertitude relative vaut</p>
+<p><span class="math display">\[
+\frac{\Delta N}{\langle N\rangle}
+=\frac1{|\alpha|}.
+\]</span></p>
+<p>Elle devient petite lorsque <span class="math inline">\(|\alpha|\)</span> est grand.</p>
+</section>
+<section id="valeurs-moyennes-de-position-et-dimpulsion" class="level2">
+<h2 class="anchored" data-anchor-id="valeurs-moyennes-de-position-et-dimpulsion">8.3 Valeurs moyennes de position et d’impulsion</h2>
+<p>Comme <span class="math inline">\(a|\alpha\rangle=\alpha|\alpha\rangle\)</span>,</p>
+<p><span class="math display">\[
+\langle a\rangle_\alpha=\alpha,
+\qquad
+\langle a^\dagger\rangle_\alpha=\overline\alpha.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\langle X\rangle_\alpha
+=\sqrt{\frac{\hbar}{2m\omega}}
+(\alpha+\overline\alpha)
+=\sqrt{\frac{2\hbar}{m\omega}}\operatorname{Re}\alpha.
+}
+\]</span></p>
+<p>Et</p>
+<p><span class="math display">\[
+\boxed{
+\langle P\rangle_\alpha
+=i\sqrt{\frac{m\hbar\omega}{2}}
+(\overline\alpha-\alpha)
+=\sqrt{2m\hbar\omega}\operatorname{Im}\alpha.
+}
+\]</span></p>
+<p>Les fluctuations restent celles de l’état fondamental :</p>
+<p><span class="math display">\[
+(\Delta X)^2_\alpha=\frac{\hbar}{2m\omega},
+\]</span></p>
+<p><span class="math display">\[
+(\Delta P)^2_\alpha=\frac{m\hbar\omega}{2}.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+\Delta X_\alpha\Delta P_\alpha=\frac\hbar2.
+}
+\]</span></p>
+</section>
+<section id="évolution-temporelle" class="level2">
+<h2 class="anchored" data-anchor-id="évolution-temporelle">8.4 Évolution temporelle</h2>
+<p>Sous le Hamiltonien harmonique,</p>
+<p><span class="math display">\[
+e^{-iHt/\hbar}|n\rangle
+=e^{-i\omega(n+1/2)t}|n\rangle.
+\]</span></p>
+<p>Appliquons cela au développement de <span class="math inline">\(|\alpha\rangle\)</span> :</p>
+<p><span class="math display">\[
+|\alpha;t\rangle
+=e^{-|\alpha|^2/2}
+\sum_{n=0}^{\infty}
+\frac{\alpha^n}{\sqrt{n!}}
+e^{-i\omega(n+1/2)t}|n\rangle.
+\]</span></p>
+<p>Factorisons la phase globale <span class="math inline">\(e^{-i\omega t/2}\)</span> :</p>
+<p><span class="math display">\[
+|\alpha;t\rangle
+=e^{-i\omega t/2}
+e^{-|\alpha|^2/2}
+\sum_{n=0}^{\infty}
+\frac{(\alpha e^{-i\omega t})^n}{\sqrt{n!}}|n\rangle.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+|\alpha;t\rangle
+=e^{-i\omega t/2}
+|\alpha e^{-i\omega t}\rangle.
+}
+\]</span></p>
+<p>La phase globale est sans effet sur les probabilités. Le paramètre complexe tourne donc uniformément :</p>
+<p><span class="math display">\[
+\alpha(t)=\alpha(0)e^{-i\omega t}.
+\]</span></p>
+<p>Il en résulte</p>
+<p><span class="math display">\[
+\langle X\rangle_t
+=\sqrt{\frac{2\hbar}{m\omega}}
+|\alpha|\cos(\omega t-\varphi),
+\]</span></p>
+<p><span class="math display">\[
+\langle P\rangle_t
+=-\sqrt{2m\hbar\omega}
+|\alpha|\sin(\omega t-\varphi),
+\]</span></p>
+<p>si <span class="math inline">\(\alpha=|\alpha|e^{i\varphi}\)</span>.</p>
+<p>Le centre de la gaussienne suit exactement l’orbite classique, tandis que sa largeur reste constante.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/16-etat-coherent.png" class="img-fluid figure-img" style="width:94.0%" alt="À gauche, distribution de Poisson des niveaux d'un état cohérent ; à droite, orbite circulaire de ses valeurs moyennes en espace des phases."></p>
+<figcaption>Un état cohérent possède une distribution de Poisson en énergie et son centre décrit une orbite classique dans l’espace des phases.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="État cohérent ne signifie pas état d'énergie déterminée">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>État cohérent ne signifie pas état d’énergie déterminée
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un état cohérent est une superposition de tous les états <span class="math inline">\(|n\rangle\)</span>. Une mesure d’énergie produit donc plusieurs valeurs possibles, distribuées selon une loi de Poisson.</p>
+<p>Son caractère quasi classique concerne surtout l’évolution de <span class="math inline">\(\langle X\rangle\)</span>, <span class="math inline">\(\langle P\rangle\)</span> et la petitesse relative des fluctuations lorsque <span class="math inline">\(|\alpha|\)</span> est grand.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Fin du niveau I — l'oscillateur harmonique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Fin du niveau I — l’oscillateur harmonique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Vous pouvez marquer ici un véritable arrêt. Le modèle exactement soluble est acquis si vous savez :</p>
+<ul>
+<li>expliquer pourquoi tout minimum stable conduit d’abord à un potentiel quadratique ;</li>
+<li>construire <span class="math inline">\(E_n=\hbar\omega(n+1/2)\)</span> sans résoudre toute l’équation différentielle ;</li>
+<li>relier <span class="math inline">\(a\)</span>, <span class="math inline">\(a^\dagger\)</span>, <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span> ;</li>
+<li>interpréter un état cohérent comme une superposition d’énergies dont le centre suit le mouvement classique.</li>
+</ul>
+<p>La suite change de question : il ne s’agit plus de résoudre exactement <span class="math inline">\(H_0\)</span>, mais d’extraire une information contrôlée sur <span class="math inline">\(H_0+\lambda W\)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="niveau-ii-pourquoi-une-théorie-des-perturbations" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">9. Niveau II — Pourquoi une théorie des perturbations ?</h1>
+<section id="le-modèle-exactement-soluble-est-une-origine-pas-une-fin" class="level2">
+<h2 class="anchored" data-anchor-id="le-modèle-exactement-soluble-est-une-origine-pas-une-fin">9.1 Le modèle exactement soluble est une origine, pas une fin</h2>
+<p>Un potentiel proche d’un minimum s’écrit souvent</p>
+<p><span class="math display">\[
+V(x)
+=\frac12m\omega^2x^2
++\lambda_3x^3
++\lambda_4x^4
++\cdots.
+\]</span></p>
+<p>L’oscillateur harmonique fournit alors une base connue, mais le Hamiltonien complet</p>
+<p><span class="math display">\[
+H
+=H_0+\lambda W
+\]</span></p>
+<p>n’est généralement plus diagonalisable exactement.</p>
+<p>L’idée perturbative consiste à chercher les énergies et les états sous forme de séries :</p>
+<p><span class="math display">\[
+E_n(\lambda)
+=E_n^{(0)}
++\lambda E_n^{(1)}
++\lambda^2E_n^{(2)}
++\cdots,
+\]</span></p>
+<p><span class="math display">\[
+|n(\lambda)\rangle
+=|n^{(0)}\rangle
++\lambda|n^{(1)}\rangle
++\lambda^2|n^{(2)}\rangle
++\cdots.
+\]</span></p>
+<p>La théorie ne consiste pas simplement à « négliger les petits termes ». Elle organise leur effet ordre par ordre.</p>
+</section>
+<section id="le-paramètre-de-contrôle" class="level2">
+<h2 class="anchored" data-anchor-id="le-paramètre-de-contrôle">9.2 Le paramètre de contrôle</h2>
+<p>Le symbole <span class="math inline">\(\lambda\)</span> est sans dimension dans l’écriture abstraite. Si le couplage physique possède une dimension, il faut le comparer à une combinaison d’échelles de <span class="math inline">\(H_0\)</span>.</p>
+<p>Pour</p>
+<p><span class="math display">\[
+H
+=\frac{P^2}{2m}
++\frac12m\omega^2X^2
++gX^4,
+\]</span></p>
+<p>l’énergie quartique typique dans l’état fondamental est de l’ordre de</p>
+<p><span class="math display">\[
+g x_0^4
+=g\left(\frac{\hbar}{m\omega}\right)^2.
+\]</span></p>
+<p>Le rapport naturel à l’espacement harmonique <span class="math inline">\(\hbar\omega\)</span> est</p>
+<p><span class="math display">\[
+\boxed{
+\varepsilon
+=\frac{g\hbar}{m^2\omega^3}.
+}
+\]</span></p>
+<p>La perturbation est faible lorsque <span class="math inline">\(|\varepsilon|\ll1\)</span>, au moins pour les niveaux bas. Pour de grands <span class="math inline">\(n\)</span>, l’extension spatiale augmente et le terme quartique peut cesser d’être petit.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Une approximation dépend aussi de l'état">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Une approximation dépend aussi de l’état
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un couplage peut être faible pour les premiers niveaux et ne plus l’être pour des états très excités. Le bon critère compare les éléments de matrice de <span class="math inline">\(W\)</span> aux écarts d’énergie pertinents.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="perturbations-stationnaires-non-dégénérées" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">10. Perturbations stationnaires non dégénérées</h1>
+<section id="hypothèses" class="level2">
+<h2 class="anchored" data-anchor-id="hypothèses">10.1 Hypothèses</h2>
+<p>Supposons que</p>
+<p><span class="math display">\[
+H_0|n^{(0)}\rangle
+=E_n^{(0)}|n^{(0)}\rangle,
+\]</span></p>
+<p>et que la valeur propre <span class="math inline">\(E_n^{(0)}\)</span> soit isolée et non dégénérée.</p>
+<p>On choisit la normalisation intermédiaire</p>
+<p><span class="math display">\[
+\langle n^{(0)}|n(\lambda)\rangle=1.
+\]</span></p>
+<p>Cela implique</p>
+<p><span class="math display">\[
+\langle n^{(0)}|n^{(1)}\rangle=0,
+\]</span></p>
+<p><span class="math display">\[
+\langle n^{(0)}|n^{(2)}\rangle=0,
+\]</span></p>
+<p>et ainsi de suite. Ce choix fixe la composante de chaque correction parallèle à l’état non perturbé.</p>
+</section>
+<section id="développer-léquation-propre" class="level2">
+<h2 class="anchored" data-anchor-id="développer-léquation-propre">10.2 Développer l’équation propre</h2>
+<p>L’équation exacte est</p>
+<p><span class="math display">\[
+(H_0+\lambda W)|n(\lambda)\rangle
+=E_n(\lambda)|n(\lambda)\rangle.
+\]</span></p>
+<p>Substituons les séries :</p>
+<p><span class="math display">\[
+(H_0+\lambda W)
+\left(
+|n^{(0)}\rangle
++\lambda|n^{(1)}\rangle
++\lambda^2|n^{(2)}\rangle+
+\cdots
+\right)
+\]</span></p>
+<p><span class="math display">\[
+=
+\left(
+E_n^{(0)}
++\lambda E_n^{(1)}
++\lambda^2E_n^{(2)}+
+\cdots
+\right)
+\left(
+|n^{(0)}\rangle
++\lambda|n^{(1)}\rangle
++\lambda^2|n^{(2)}\rangle+
+\cdots
+\right).
+\]</span></p>
+<p>Nous identifions les puissances de <span class="math inline">\(\lambda\)</span>.</p>
+<section id="ordre-zéro" class="level3">
+<h3 class="anchored" data-anchor-id="ordre-zéro">Ordre zéro</h3>
+<p><span class="math display">\[
+H_0|n^{(0)}\rangle
+=E_n^{(0)}|n^{(0)}\rangle.
+\]</span></p>
+<p>C’est le problème connu.</p>
+</section>
+<section id="premier-ordre" class="level3">
+<h3 class="anchored" data-anchor-id="premier-ordre">Premier ordre</h3>
+<p><span class="math display">\[
+H_0|n^{(1)}\rangle
++W|n^{(0)}\rangle
+=
+E_n^{(0)}|n^{(1)}\rangle
++E_n^{(1)}|n^{(0)}\rangle.
+\]</span></p>
+<p>Réorganisons :</p>
+<p><span class="math display">\[
+(H_0-E_n^{(0)})|n^{(1)}\rangle
+=
+(E_n^{(1)}-W)|n^{(0)}\rangle.
+\]</span></p>
+</section>
+</section>
+<section id="correction-dénergie-au-premier-ordre" class="level2">
+<h2 class="anchored" data-anchor-id="correction-dénergie-au-premier-ordre">10.3 Correction d’énergie au premier ordre</h2>
+<p>Multiplions à gauche par <span class="math inline">\(\langle n^{(0)}|\)</span> :</p>
+<p><span class="math display">\[
+\langle n^{(0)}|
+(H_0-E_n^{(0)})
+|n^{(1)}\rangle
+=
+E_n^{(1)}
+-\langle n^{(0)}|W|n^{(0)}\rangle.
+\]</span></p>
+<p>Comme <span class="math inline">\(\langle n^{(0)}|H_0=E_n^{(0)}\langle n^{(0)}|\)</span>, le membre de gauche est nul. Donc</p>
+<p><span class="math display">\[
+\boxed{
+E_n^{(1)}
+=\langle n^{(0)}|W|n^{(0)}\rangle.
+}
+\]</span></p>
+<p>La première correction d’énergie est la moyenne de la perturbation dans l’état non perturbé.</p>
+</section>
+<section id="correction-de-létat-au-premier-ordre" class="level2">
+<h2 class="anchored" data-anchor-id="correction-de-létat-au-premier-ordre">10.4 Correction de l’état au premier ordre</h2>
+<p>Développons</p>
+<p><span class="math display">\[
+|n^{(1)}\rangle
+=\sum_{m\neq n}c_m^{(1)}|m^{(0)}\rangle.
+\]</span></p>
+<p>La composante <span class="math inline">\(m=n\)</span> est absente à cause de la normalisation intermédiaire.</p>
+<p>Projetons l’équation du premier ordre sur <span class="math inline">\(\langle m^{(0)}|\)</span> avec <span class="math inline">\(m\neq n\)</span> :</p>
+<p><span class="math display">\[
+\langle m^{(0)}|(H_0-E_n^{(0)})|n^{(1)}\rangle
+=-\langle m^{(0)}|W|n^{(0)}\rangle.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\langle m^{(0)}|H_0
+=E_m^{(0)}\langle m^{(0)}|,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+(E_m^{(0)}-E_n^{(0)})c_m^{(1)}
+=-W_{mn},
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+W_{mn}=\langle m^{(0)}|W|n^{(0)}\rangle.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+c_m^{(1)}
+=\frac{W_{mn}}{E_n^{(0)}-E_m^{(0)}}.
+}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+|n^{(1)}\rangle
+=\sum_{m\neq n}
+\frac{\langle m^{(0)}|W|n^{(0)}\rangle}
+{E_n^{(0)}-E_m^{(0)}}
+|m^{(0)}\rangle.
+}
+\]</span></p>
+<p>Cette formule montre clairement le critère de petitesse : les éléments de matrice de <span class="math inline">\(\lambda W\)</span> doivent rester petits devant les écarts d’énergie correspondants.</p>
+</section>
+<section id="correction-dénergie-au-second-ordre" class="level2">
+<h2 class="anchored" data-anchor-id="correction-dénergie-au-second-ordre">10.5 Correction d’énergie au second ordre</h2>
+<p>À l’ordre <span class="math inline">\(\lambda^2\)</span>,</p>
+<p><span class="math display">\[
+H_0|n^{(2)}\rangle
++W|n^{(1)}\rangle
+=
+E_n^{(0)}|n^{(2)}\rangle
++E_n^{(1)}|n^{(1)}\rangle
++E_n^{(2)}|n^{(0)}\rangle.
+\]</span></p>
+<p>Multiplions à gauche par <span class="math inline">\(\langle n^{(0)}|\)</span>. Les termes contenant</p>
+<p><span class="math display">\[
+\langle n^{(0)}|(H_0-E_n^{(0)})|n^{(2)}\rangle
+\]</span></p>
+<p>s’annulent. La normalisation intermédiaire donne</p>
+<p><span class="math display">\[
+\langle n^{(0)}|n^{(1)}\rangle=0.
+\]</span></p>
+<p>Il reste</p>
+<p><span class="math display">\[
+E_n^{(2)}
+=\langle n^{(0)}|W|n^{(1)}\rangle.
+\]</span></p>
+<p>En insérant la correction d’état,</p>
+<p><span class="math display">\[
+E_n^{(2)}
+=\sum_{m\neq n}
+\frac{
+\langle n^{(0)}|W|m^{(0)}\rangle
+\langle m^{(0)}|W|n^{(0)}\rangle
+}
+{E_n^{(0)}-E_m^{(0)}}.
+\]</span></p>
+<p>Si <span class="math inline">\(W\)</span> est auto-adjoint,</p>
+<p><span class="math display">\[
+\langle n|W|m\rangle
+=\overline{\langle m|W|n\rangle}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+E_n^{(2)}
+=\sum_{m\neq n}
+\frac{|W_{mn}|^2}
+{E_n^{(0)}-E_m^{(0)}}.
+}
+\]</span></p>
+<p>Pour l’état fondamental, tous les dénominateurs sont négatifs :</p>
+<p><span class="math display">\[
+E_0^{(0)}-E_m^{(0)}&lt;0
+\qquad(m&gt;0).
+\]</span></p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+\boxed{E_0^{(2)}\leq0.}
+\]</span></p>
+<p>Ce signe est cohérent avec le principe variationnel : le mélange avec les états excités peut abaisser l’estimation de l’énergie fondamentale.</p>
+</section>
+</section>
+<section id="exemple-complet-loscillateur-quartique" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">11. Exemple complet : l’oscillateur quartique</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+H
+=H_0+gX^4,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+H_0
+=\frac{P^2}{2m}+\frac12m\omega^2X^2.
+\]</span></p>
+<p>Nous prenons <span class="math inline">\(W=X^4\)</span> et le paramètre perturbatif <span class="math inline">\(g\)</span>.</p>
+<section id="premier-ordre-pour-un-niveau-quelconque" class="level2">
+<h2 class="anchored" data-anchor-id="premier-ordre-pour-un-niveau-quelconque">11.1 Premier ordre pour un niveau quelconque</h2>
+<p>Écrivons</p>
+<p><span class="math display">\[
+X=x_{\mathrm{zp}}(a+a^\dagger),
+\qquad
+x_{\mathrm{zp}}
+=\sqrt{\frac{\hbar}{2m\omega}}.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+X^4=x_{\mathrm{zp}}^4(a+a^\dagger)^4.
+\]</span></p>
+<p>Pour calculer la moyenne, commençons par</p>
+<p><span class="math display">\[
+(a+a^\dagger)^2|n\rangle.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+(a+a^\dagger)^2
+=a^2+(a^\dagger)^2+aa^\dagger+a^\dagger a,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+(a+a^\dagger)^2|n\rangle
+=
+\sqrt{n(n-1)}|n-2\rangle
++(2n+1)|n\rangle
++\sqrt{(n+1)(n+2)}|n+2\rangle.
+\]</span></p>
+<p>La moyenne de la quatrième puissance est la norme au carré de ce vecteur :</p>
+<p><span class="math display">\[
+\langle n|(a+a^\dagger)^4|n\rangle
+=
+\|(a+a^\dagger)^2|n\rangle\|^2.
+\]</span></p>
+<p>Les trois vecteurs sont orthogonaux. Donc</p>
+<p><span class="math display">\[
+\langle n|(a+a^\dagger)^4|n\rangle
+=
+n(n-1)+(2n+1)^2+(n+1)(n+2).
+\]</span></p>
+<p>Développons :</p>
+<p><span class="math display">\[
+n(n-1)=n^2-n,
+\]</span></p>
+<p><span class="math display">\[
+(2n+1)^2=4n^2+4n+1,
+\]</span></p>
+<p><span class="math display">\[
+(n+1)(n+2)=n^2+3n+2.
+\]</span></p>
+<p>La somme vaut</p>
+<p><span class="math display">\[
+6n^2+6n+3.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\langle n|X^4|n\rangle
+=x_{\mathrm{zp}}^4(6n^2+6n+3).
+\]</span></p>
+<p>La correction d’énergie au premier ordre est donc</p>
+<p><span class="math display">\[
+\boxed{
+\Delta E_n^{(1)}
+=g\left(\frac{\hbar}{2m\omega}\right)^2
+(6n^2+6n+3).
+}
+\]</span></p>
+<p>Ou encore</p>
+<p><span class="math display">\[
+\boxed{
+\Delta E_n^{(1)}
+=\frac{3g\hbar^2}{4m^2\omega^2}
+(2n^2+2n+1).
+}
+\]</span></p>
+<p>Pour <span class="math inline">\(g&gt;0\)</span>, tous les niveaux montent. L’espacement n’est plus constant : les niveaux élevés sont davantage déplacés.</p>
+</section>
+<section id="second-ordre-pour-létat-fondamental" class="level2">
+<h2 class="anchored" data-anchor-id="second-ordre-pour-létat-fondamental">11.2 Second ordre pour l’état fondamental</h2>
+<p>Calculons l’action de <span class="math inline">\((a+a^\dagger)^4\)</span> sur <span class="math inline">\(|0\rangle\)</span>.</p>
+<p>Nous avons</p>
+<p><span class="math display">\[
+(a+a^\dagger)^2|0\rangle
+=|0\rangle+\sqrt2|2\rangle.
+\]</span></p>
+<p>Puis</p>
+<p><span class="math display">\[
+(a+a^\dagger)^2|2\rangle
+=\sqrt2|0\rangle+5|2\rangle+2\sqrt3|4\rangle.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+(a+a^\dagger)^4|0\rangle
+=(a+a^\dagger)^2
+\left(|0\rangle+\sqrt2|2\rangle\right).
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+(a+a^\dagger)^4|0\rangle
+=|0\rangle+\sqrt2|2\rangle
++\sqrt2
+\left(
+\sqrt2|0\rangle+5|2\rangle+2\sqrt3|4\rangle
+\right).
+\]</span></p>
+<p>Après regroupement,</p>
+<p><span class="math display">\[
+\boxed{
+(a+a^\dagger)^4|0\rangle
+=3|0\rangle+6\sqrt2|2\rangle+2\sqrt6|4\rangle.
+}
+\]</span></p>
+<p>Les seuls éléments de matrice hors diagonale non nuls sont donc</p>
+<p><span class="math display">\[
+\langle2|X^4|0\rangle
+=6\sqrt2\,x_{\mathrm{zp}}^4,
+\]</span></p>
+<p><span class="math display">\[
+\langle4|X^4|0\rangle
+=2\sqrt6\,x_{\mathrm{zp}}^4.
+\]</span></p>
+<p>La correction du second ordre est</p>
+<p><span class="math display">\[
+E_0^{(2)}
+=g^2
+\left[
+\frac{72x_{\mathrm{zp}}^8}{E_0^{(0)}-E_2^{(0)}}
++
+\frac{24x_{\mathrm{zp}}^8}{E_0^{(0)}-E_4^{(0)}}
+\right].
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+E_0^{(0)}-E_2^{(0)}=-2\hbar\omega,
+\]</span></p>
+<p><span class="math display">\[
+E_0^{(0)}-E_4^{(0)}=-4\hbar\omega,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+E_0^{(2)}
+=-g^2x_{\mathrm{zp}}^8
+\left(
+\frac{72}{2\hbar\omega}
++
+\frac{24}{4\hbar\omega}
+\right).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+E_0^{(2)}
+=-\frac{42g^2x_{\mathrm{zp}}^8}{\hbar\omega}.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+x_{\mathrm{zp}}^8
+=\left(\frac{\hbar}{2m\omega}\right)^4.
+\]</span></p>
+<p>Finalement,</p>
+<p><span class="math display">\[
+\boxed{
+E_0
+=\frac12\hbar\omega
++\frac{3g\hbar^2}{4m^2\omega^2}
+-\frac{21g^2\hbar^3}{8m^4\omega^5}
++O(g^3).
+}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/16-anharmonique-perturbation.png" class="img-fluid figure-img" style="width:88.0%" alt="Énergie fondamentale de l'oscillateur quartique comparée à l'approximation perturbative d'ordre un et d'ordre deux."></p>
+<figcaption>Pour un faible couplage quartique, les premiers ordres suivent bien l’énergie obtenue par diagonalisation numérique. Lorsque le couplage augmente, les courbes finissent par s’écarter.</figcaption>
+</figure>
+</div>
+</section>
+<section id="mini-lab-diagonalisation-dans-la-base-harmonique" class="level2">
+<h2 class="anchored" data-anchor-id="mini-lab-diagonalisation-dans-la-base-harmonique">11.3 Mini-lab — diagonalisation dans la base harmonique</h2>
+<p>Le calcul suivant tronque la base <span class="math inline">\((|n\rangle)\)</span> à une dimension finie, construit la matrice de <span class="math inline">\(X^4\)</span> et compare l’énergie exacte numérique aux deux premiers ordres perturbatifs.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.linalg <span class="im">import</span> eigh</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">60</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.arange(N)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.diag(np.sqrt(np.arange(<span class="dv">1</span>, N)), <span class="dv">1</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>ad <span class="op">=</span> a.T</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> (a <span class="op">+</span> ad) <span class="op">/</span> np.sqrt(<span class="dv">2</span>)       <span class="co"># unités hbar = m = omega = 1</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>H0 <span class="op">=</span> np.diag(n <span class="op">+</span> <span class="fl">0.5</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>X4 <span class="op">=</span> X <span class="op">@</span> X <span class="op">@</span> X <span class="op">@</span> X</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>g_values <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="fl">0.12</span>, <span class="dv">70</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>E_exact <span class="op">=</span> []</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g <span class="kw">in</span> g_values:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    E_exact.append(eigh(H0 <span class="op">+</span> g <span class="op">*</span> X4, eigvals_only<span class="op">=</span><span class="va">True</span>)[<span class="dv">0</span>])</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>E_exact <span class="op">=</span> np.array(E_exact)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>E_order1 <span class="op">=</span> <span class="fl">0.5</span> <span class="op">+</span> <span class="fl">0.75</span> <span class="op">*</span> g_values</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>E_order2 <span class="op">=</span> E_order1 <span class="op">-</span> (<span class="dv">21</span> <span class="op">/</span> <span class="dv">8</span>) <span class="op">*</span> g_values<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>plt.plot(g_values, E_exact, label<span class="op">=</span><span class="st">"diagonalisation numérique"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>plt.plot(g_values, E_order1, <span class="st">"--"</span>, label<span class="op">=</span><span class="st">"ordre 1"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>plt.plot(g_values, E_order2, <span class="st">":"</span>, label<span class="op">=</span><span class="st">"ordre 2"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"couplage g"</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"énergie fondamentale"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Écart maximal ordre 2 pour g &lt;= 0.03 :"</span>,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>      np.<span class="bu">max</span>(np.<span class="bu">abs</span>(E_exact[g_values <span class="op">&lt;=</span> <span class="fl">0.03</span>] <span class="op">-</span> E_order2[g_values <span class="op">&lt;=</span> <span class="fl">0.03</span>])))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La diagonalisation tronquée n’est pas une preuve, mais elle permet de vérifier les coefficients et d’observer le domaine dans lequel la série est utile.</p>
+</section>
+</section>
+<section id="un-exemple-exactement-contrôlable-une-force-constante" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">12. Un exemple exactement contrôlable : une force constante</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+H
+=H_0-FX,
+\]</span></p>
+<p>où <span class="math inline">\(F\)</span> est une constante.</p>
+<section id="résultat-perturbatif" class="level2">
+<h2 class="anchored" data-anchor-id="résultat-perturbatif">12.1 Résultat perturbatif</h2>
+<p>La perturbation est</p>
+<p><span class="math display">\[
+W=-FX.
+\]</span></p>
+<p>Pour l’état fondamental,</p>
+<p><span class="math display">\[
+E_0^{(1)}
+=\langle0|-FX|0\rangle=0,
+\]</span></p>
+<p>car <span class="math inline">\(X\)</span> est impair et <span class="math inline">\(|\psi_0(x)|^2\)</span> est pair.</p>
+<p>Au second ordre,</p>
+<p><span class="math display">\[
+E_0^{(2)}
+=\sum_{m\neq0}
+\frac{|\langle m|-FX|0\rangle|^2}
+{E_0^{(0)}-E_m^{(0)}}.
+\]</span></p>
+<p>Comme <span class="math inline">\(X\)</span> ne relie que les niveaux qui diffèrent d’une unité, seul <span class="math inline">\(m=1\)</span> contribue :</p>
+<p><span class="math display">\[
+\langle1|X|0\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+E_0^{(2)}
+=\frac{F^2\hbar/(2m\omega)}{-\hbar\omega}.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+E_0^{(2)}=-\frac{F^2}{2m\omega^2}.
+}
+\]</span></p>
+</section>
+<section id="solution-exacte-par-déplacement-du-minimum" class="level2">
+<h2 class="anchored" data-anchor-id="solution-exacte-par-déplacement-du-minimum">12.2 Solution exacte par déplacement du minimum</h2>
+<p>Complétons le carré :</p>
+<p><span class="math display">\[
+\frac12m\omega^2X^2-FX
+=
+\frac12m\omega^2
+\left(X-\frac{F}{m\omega^2}\right)^2
+-\frac{F^2}{2m\omega^2}.
+\]</span></p>
+<p>Le Hamiltonien est donc celui d’un oscillateur de même fréquence, simplement déplacé, auquel s’ajoute la constante</p>
+<p><span class="math display">\[
+-\frac{F^2}{2m\omega^2}.
+\]</span></p>
+<p>Toutes les énergies exactes sont</p>
+<p><span class="math display">\[
+\boxed{
+E_n
+=\hbar\omega\left(n+\frac12\right)
+-\frac{F^2}{2m\omega^2}.
+}
+\]</span></p>
+<p>La théorie perturbative donne ici exactement le résultat dès le second ordre : les ordres supérieurs sont nuls.</p>
+<p>Cet exemple montre que la théorie des perturbations n’est pas seulement une technique formelle. Elle peut être vérifiée contre une solution exacte obtenue par un changement de variable.</p>
+</section>
+</section>
+<section id="perturbations-dégénérées" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">13. Perturbations dégénérées</h1>
+<section id="pourquoi-la-formule-non-dégénérée-échoue" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-la-formule-non-dégénérée-échoue">13.1 Pourquoi la formule non dégénérée échoue</h2>
+<p>La correction d’état contient</p>
+<p><span class="math display">\[
+\frac{W_{mn}}{E_n^{(0)}-E_m^{(0)}}.
+\]</span></p>
+<p>Si</p>
+<p><span class="math display">\[
+E_m^{(0)}=E_n^{(0)},
+\]</span></p>
+<p>le dénominateur s’annule. Ce n’est pas une divergence physique. Cela signifie que la base choisie dans le sous-espace dégénéré n’est pas adaptée à la perturbation.</p>
+<p>Supposons que l’énergie <span class="math inline">\(E^{(0)}\)</span> possède un sous-espace propre <span class="math inline">\(\mathcal D\)</span> de dimension <span class="math inline">\(r\)</span>, engendré par</p>
+<p><span class="math display">\[
+|1\rangle,\ldots,|r\rangle.
+\]</span></p>
+<p>Au premier ordre, il faut diagonaliser la restriction de <span class="math inline">\(W\)</span> à <span class="math inline">\(\mathcal D\)</span> :</p>
+<p><span class="math display">\[
+W_{\mathcal D}=P_{\mathcal D}WP_{\mathcal D}.
+\]</span></p>
+<p>Les valeurs propres de cette matrice sont les corrections d’énergie du premier ordre. Ses vecteurs propres indiquent les bonnes combinaisons linéaires des états dégénérés.</p>
+</section>
+<section id="exemple-2times2" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-2times2">13.2 Exemple <span class="math inline">\(2\times2\)</span></h2>
+<p>Dans une base <span class="math inline">\((|1\rangle,|2\rangle)\)</span> du sous-espace dégénéré, supposons</p>
+<p><span class="math display">\[
+W_{\mathcal D}
+=
+\begin{pmatrix}
+\delta &amp; v\\
+\overline v &amp; -\delta
+\end{pmatrix}.
+\]</span></p>
+<p>Les corrections <span class="math inline">\(w\)</span> satisfont</p>
+<p><span class="math display">\[
+\det(W_{\mathcal D}-wI)=0.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\det
+\begin{pmatrix}
+\delta-w &amp; v\\
+\overline v &amp; -\delta-w
+\end{pmatrix}
+=0.
+\]</span></p>
+<p>Le déterminant vaut</p>
+<p><span class="math display">\[
+(\delta-w)(-\delta-w)-|v|^2
+=w^2-\delta^2-|v|^2.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+\boxed{
+w_\pm=\pm\sqrt{\delta^2+|v|^2}.}
+\]</span></p>
+<p>Les deux énergies deviennent</p>
+<p><span class="math display">\[
+\boxed{
+E_\pm
+=E^{(0)}
++\lambda w_\pm
++O(\lambda^2).
+}
+\]</span></p>
+<p>La perturbation lève donc en général la dégénérescence.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/16-levee-degenerescence.png" class="img-fluid figure-img" style="width:86.0%" alt="Deux niveaux initialement dégénérés se séparent lorsque le paramètre perturbatif s'éloigne de zéro."></p>
+<figcaption>Dans un sous-espace dégénéré, les bonnes combinaisons sont les vecteurs propres de la perturbation restreinte.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Pourquoi inclure la dégénérescence dans un cours unidimensionnel ?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pourquoi inclure la dégénérescence dans un cours unidimensionnel ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les états liés d’un Hamiltonien de Schrödinger régulier en dimension un sont non dégénérés. La méthode dégénérée prépare cependant les systèmes à plusieurs degrés de liberté, le spin, l’oscillateur isotrope en dimension supérieure et l’atome d’hydrogène.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Fin du niveau II — perturbations stationnaires">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Fin du niveau II — perturbations stationnaires
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le second niveau est acquis si vous savez identifier le petit paramètre, calculer une correction d’énergie au premier ordre, lire les petits dénominateurs et diagonaliser la perturbation dans un sous-espace dégénéré.</p>
+<p>Le troisième niveau introduit une rupture nette : le Hamiltonien dépend du temps et la question devient celle des <strong>transitions</strong> entre états propres de <span class="math inline">\(H_0\)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="niveau-iii-perturbations-dépendantes-du-temps" class="level1 parcours-section" data-parcours="complet">
+<h1 class="parcours-section" data-parcours="complet">14. Niveau III — Perturbations dépendantes du temps</h1>
+<p>Une perturbation stationnaire modifie les niveaux et les états propres. Une perturbation dépendant du temps peut transférer le système d’un niveau à un autre.</p>
+<p>Considérons</p>
+<p><span class="math display">\[
+H(t)=H_0+V(t).
+\]</span></p>
+<section id="la-représentation-dinteraction" class="level2">
+<h2 class="anchored" data-anchor-id="la-représentation-dinteraction">14.1 La représentation d’interaction</h2>
+<p>Dans la représentation de Schrödinger,</p>
+<p><span class="math display">\[
+i\hbar\frac d{dt}|\psi_S(t)\rangle
+=(H_0+V(t))|\psi_S(t)\rangle.
+\]</span></p>
+<p>Définissons</p>
+<p><span class="math display">\[
+|\psi_I(t)\rangle
+=e^{iH_0t/\hbar}|\psi_S(t)\rangle.
+\]</span></p>
+<p>Dérivons :</p>
+<p><span class="math display">\[
+\frac d{dt}|\psi_I(t)\rangle
+=
+\frac{iH_0}{\hbar}e^{iH_0t/\hbar}|\psi_S(t)\rangle
++e^{iH_0t/\hbar}\frac d{dt}|\psi_S(t)\rangle.
+\]</span></p>
+<p>L’équation de Schrödinger donne</p>
+<p><span class="math display">\[
+\frac d{dt}|\psi_S(t)\rangle
+=-\frac i\hbar(H_0+V(t))|\psi_S(t)\rangle.
+\]</span></p>
+<p>Les deux termes contenant <span class="math inline">\(H_0\)</span> s’annulent. Il reste</p>
+<p><span class="math display">\[
+i\hbar\frac d{dt}|\psi_I(t)\rangle
+=V_I(t)|\psi_I(t)\rangle,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+\boxed{
+V_I(t)
+=e^{iH_0t/\hbar}V(t)e^{-iH_0t/\hbar}.
+}
+\]</span></p>
+<p>La dynamique libre a été absorbée dans le changement de représentation. Seule la perturbation reste dans l’équation d’évolution.</p>
+</section>
+<section id="développement-de-dyson-au-premier-ordre" class="level2">
+<h2 class="anchored" data-anchor-id="développement-de-dyson-au-premier-ordre">14.2 Développement de Dyson au premier ordre</h2>
+<p>L’équation intégrale est</p>
+<p><span class="math display">\[
+|\psi_I(t)\rangle
+=|\psi_I(0)\rangle
+-\frac i\hbar
+\int_0^tV_I(t')|\psi_I(t')\rangle dt'.
+\]</span></p>
+<p>Au premier ordre, on remplace l’état sous l’intégrale par l’état initial :</p>
+<p><span class="math display">\[
+\boxed{
+|\psi_I(t)\rangle
+\simeq
+|\psi_I(0)\rangle
+-\frac i\hbar
+\int_0^tV_I(t')|\psi_I(0)\rangle dt'.
+}
+\]</span></p>
+<p>Supposons que l’état initial soit <span class="math inline">\(|i\rangle\)</span>, état propre de <span class="math inline">\(H_0\)</span> d’énergie <span class="math inline">\(E_i\)</span>. L’amplitude de trouver <span class="math inline">\(|f\rangle\)</span> vaut</p>
+<p><span class="math display">\[
+c_f^{(1)}(t)
+=-\frac i\hbar
+\int_0^t
+\langle f|V_I(t')|i\rangle dt'.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\langle f|V_I(t)|i\rangle
+=e^{i(E_f-E_i)t/\hbar}
+\langle f|V(t)|i\rangle,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\boxed{
+c_f^{(1)}(t)
+=-\frac i\hbar
+\int_0^t
+e^{i\omega_{fi}t'}
+V_{fi}(t')dt',
+}
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+\omega_{fi}=\frac{E_f-E_i}{\hbar}.
+\]</span></p>
+<p>Cette formule est une transformée de Fourier temporelle de la perturbation, évaluée à la fréquence de Bohr <span class="math inline">\(\omega_{fi}\)</span>.</p>
+</section>
+</section>
+<section id="exemple-oscillateur-soumis-à-une-force-sinusoïdale" class="level1 parcours-section" data-parcours="complet">
+<h1 class="parcours-section" data-parcours="complet">15. Exemple : oscillateur soumis à une force sinusoïdale</h1>
+<p>Prenons</p>
+<p><span class="math display">\[
+V(t)=-F_0X\cos(\Omega t).
+\]</span></p>
+<section id="règles-de-sélection" class="level2">
+<h2 class="anchored" data-anchor-id="règles-de-sélection">15.1 Règles de sélection</h2>
+<p>Comme</p>
+<p><span class="math display">\[
+X
+=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger),
+\]</span></p>
+<p>les seuls éléments de matrice non nuls sont</p>
+<p><span class="math display">\[
+\langle n+1|X|n\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}\sqrt{n+1},
+\]</span></p>
+<p><span class="math display">\[
+\langle n-1|X|n\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}\sqrt n.
+\]</span></p>
+<p>Une perturbation linéaire en <span class="math inline">\(X\)</span> impose donc</p>
+<p><span class="math display">\[
+\boxed{\Delta n=\pm1.}
+\]</span></p>
+<p>Partons de l’état fondamental. Au premier ordre, seul <span class="math inline">\(|1\rangle\)</span> est accessible.</p>
+</section>
+<section id="amplitude-de-transition-0to1" class="level2">
+<h2 class="anchored" data-anchor-id="amplitude-de-transition-0to1">15.2 Amplitude de transition <span class="math inline">\(0\to1\)</span></h2>
+<p>Posons</p>
+<p><span class="math display">\[
+x_{\mathrm{zp}}
+=\sqrt{\frac{\hbar}{2m\omega}}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+V_{10}(t)
+=-F_0x_{\mathrm{zp}}\cos(\Omega t).
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\omega_{10}=\omega,
+\]</span></p>
+<p>l’amplitude vaut</p>
+<p><span class="math display">\[
+c_1^{(1)}(t)
+=\frac{iF_0x_{\mathrm{zp}}}{\hbar}
+\int_0^t e^{i\omega t'}\cos(\Omega t')dt'.
+\]</span></p>
+<p>Utilisons</p>
+<p><span class="math display">\[
+\cos(\Omega t')
+=\frac12
+\left(e^{i\Omega t'}+e^{-i\Omega t'}\right).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+c_1^{(1)}(t)
+=\frac{iF_0x_{\mathrm{zp}}}{2\hbar}
+\left[
+\int_0^t e^{i(\omega+\Omega)t'}dt'
++
+\int_0^t e^{i(\omega-\Omega)t'}dt'
+\right].
+\]</span></p>
+<p>Après intégration,</p>
+<p><span class="math display">\[
+\boxed{
+c_1^{(1)}(t)
+=\frac{F_0x_{\mathrm{zp}}}{2\hbar}
+\left[
+\frac{e^{i(\omega+\Omega)t}-1}{\omega+\Omega}
++
+\frac{e^{i(\omega-\Omega)t}-1}{\omega-\Omega}
+\right].
+}
+\]</span></p>
+<p>Le premier terme oscille rapidement. Près de la résonance <span class="math inline">\(\Omega\simeq\omega\)</span>, le second domine. En posant</p>
+<p><span class="math display">\[
+\Delta=\omega-\Omega,
+\]</span></p>
+<p>on obtient approximativement</p>
+<p><span class="math display">\[
+c_1^{(1)}(t)
+\simeq
+\frac{F_0x_{\mathrm{zp}}}{2\hbar}
+\frac{e^{i\Delta t}-1}{\Delta}.
+\]</span></p>
+<p>La probabilité est</p>
+<p><span class="math display">\[
+P_{0\to1}(t)
+\simeq
+\frac{F_0^2x_{\mathrm{zp}}^2}{4\hbar^2}
+\frac{|e^{i\Delta t}-1|^2}{\Delta^2}.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+|e^{i\Delta t}-1|^2
+=4\sin^2\left(\frac{\Delta t}{2}\right).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+P_{0\to1}(t)
+\simeq
+\frac{F_0^2x_{\mathrm{zp}}^2}{\hbar^2}
+\frac{\sin^2(\Delta t/2)}{\Delta^2}.
+}
+\]</span></p>
+<p>À la résonance, la limite <span class="math inline">\(\Delta\to0\)</span> donne</p>
+<p><span class="math display">\[
+P_{0\to1}(t)
+\simeq
+\frac{F_0^2x_{\mathrm{zp}}^2}{4\hbar^2}t^2.
+\]</span></p>
+<p>La croissance en <span class="math inline">\(t^2\)</span> ne peut pas se poursuivre indéfiniment, car une probabilité ne dépasse pas un. Elle signale la rupture de l’approximation du premier ordre. Une résolution non perturbative du sous-espace résonant conduit aux oscillations de Rabi.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/16-resonance-temporelle.png" class="img-fluid figure-img" style="width:88.0%" alt="Courbes de résonance sinc carré pour trois durées croissantes, de plus en plus étroites autour de la fréquence propre."></p>
+<figcaption>La durée finie de l’excitation donne une largeur de résonance. Une excitation plus longue produit un pic plus étroit.</figcaption>
+</figure>
+</div>
+</section>
+<section id="mini-lab-largeur-temporelle-de-la-résonance" class="level2">
+<h2 class="anchored" data-anchor-id="mini-lab-largeur-temporelle-de-la-résonance">15.3 Mini-lab — largeur temporelle de la résonance</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>omega <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>Omega <span class="op">=</span> np.linspace(<span class="fl">0.6</span>, <span class="fl">1.4</span>, <span class="dv">1200</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>]:</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    Delta <span class="op">=</span> omega <span class="op">-</span> Omega</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    profile <span class="op">=</span> np.where(</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        np.<span class="bu">abs</span>(Delta) <span class="op">&lt;</span> <span class="fl">1e-12</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        (t <span class="op">/</span> <span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        np.sin(Delta <span class="op">*</span> t <span class="op">/</span> <span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> Delta<span class="op">**</span><span class="dv">2</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    profile <span class="op">/=</span> profile.<span class="bu">max</span>()</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    plt.plot(Omega, profile, label<span class="op">=</span><span class="ss">f"t = </span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>plt.axvline(omega, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"fréquence de l'excitation"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"probabilité normalisée"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La largeur du pic est de l’ordre de <span class="math inline">\(1/t\)</span>. Mesurer une fréquence avec une grande précision demande donc une interaction longue.</p>
+</section>
+</section>
+<section id="de-la-transition-individuelle-à-la-règle-dor-de-fermi" class="level1 parcours-section" data-parcours="complet">
+<h1 class="parcours-section" data-parcours="complet">16. De la transition individuelle à la règle d’or de Fermi</h1>
+<section id="perturbation-constante-appliquée-pendant-un-temps-fini" class="level2">
+<h2 class="anchored" data-anchor-id="perturbation-constante-appliquée-pendant-un-temps-fini">16.1 Perturbation constante appliquée pendant un temps fini</h2>
+<p>Supposons que <span class="math inline">\(V\)</span> soit constant entre <span class="math inline">\(0\)</span> et <span class="math inline">\(t\)</span>. Pour <span class="math inline">\(f\neq i\)</span>,</p>
+<p><span class="math display">\[
+c_f^{(1)}(t)
+=-\frac{i}{\hbar}V_{fi}
+\int_0^t e^{i\omega_{fi}t'}dt'.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+c_f^{(1)}(t)
+=-\frac{V_{fi}}{\hbar}
+\frac{e^{i\omega_{fi}t}-1}{\omega_{fi}}.
+\]</span></p>
+<p>La probabilité vaut</p>
+<p><span class="math display">\[
+P_{i\to f}(t)
+=
+\frac{|V_{fi}|^2}{\hbar^2}
+\frac{4\sin^2(\omega_{fi}t/2)}{\omega_{fi}^2}.
+\]</span></p>
+<p>En utilisant</p>
+<p><span class="math display">\[
+\omega_{fi}=\frac{E_f-E_i}{\hbar},
+\]</span></p>
+<p>on peut écrire</p>
+<p><span class="math display">\[
+\boxed{
+P_{i\to f}(t)
+=4|V_{fi}|^2
+\frac{\sin^2[(E_f-E_i)t/(2\hbar)]}
+{(E_f-E_i)^2}.
+}
+\]</span></p>
+<p>Pour un état final isolé, cette expression oscille et ne définit pas en général un taux constant.</p>
+</section>
+<section id="passage-à-un-continuum" class="level2">
+<h2 class="anchored" data-anchor-id="passage-à-un-continuum">16.2 Passage à un continuum</h2>
+<p>Supposons maintenant que les états finaux forment un continuum de densité <span class="math inline">\(\rho(E)\)</span>. On somme les probabilités sur les états d’énergie voisine de <span class="math inline">\(E_i\)</span>.</p>
+<p>Lorsque <span class="math inline">\(t\)</span> est grand, le noyau</p>
+<p><span class="math display">\[
+\frac{4\sin^2[(E-E_i)t/(2\hbar)]}{(E-E_i)^2}
+\]</span></p>
+<p>se concentre autour de <span class="math inline">\(E=E_i\)</span>. Au sens des distributions,</p>
+<p><span class="math display">\[
+\frac1t
+\frac{4\sin^2[(E-E_i)t/(2\hbar)]}{(E-E_i)^2}
+\longrightarrow
+\frac{2\pi}{\hbar}\delta(E-E_i).
+\]</span></p>
+<p>On obtient alors le taux de transition</p>
+<p><span class="math display">\[
+\boxed{
+\Gamma_{i\to f}
+=\frac{2\pi}{\hbar}
+|V_{fi}|^2\rho(E_f),
+\qquad E_f=E_i.
+}
+\]</span></p>
+<p>C’est la règle d’or de Fermi.</p>
+<p>Pour une perturbation sinusoïdale de fréquence <span class="math inline">\(\Omega\)</span>, les deux exponentielles de <span class="math inline">\(\cos\Omega t\)</span> déplacent la condition d’énergie :</p>
+<p><span class="math display">\[
+E_f=E_i+\hbar\Omega
+\]</span></p>
+<p>pour l’absorption, et</p>
+<p><span class="math display">\[
+E_f=E_i-\hbar\Omega
+\]</span></p>
+<p>pour l’émission stimulée.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Domaine de validité de la règle d'or">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Domaine de validité de la règle d’or
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La règle d’or suppose notamment :</p>
+<ul>
+<li>un couplage faible ;</li>
+<li>un continuum suffisamment dense ;</li>
+<li>un temps assez long pour résoudre l’énergie, mais pas assez long pour vider fortement l’état initial ;</li>
+<li>des éléments de matrice et une densité d’états variant lentement sur la largeur du pic.</li>
+</ul>
+<p>Elle ne décrit pas une transition cohérente entre deux niveaux isolés à résonance, qui demande une dynamique de type Rabi.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="quand-la-perturbation-cesse-t-elle-dêtre-fiable" class="level1 parcours-section" data-parcours="complet">
+<h1 class="parcours-section" data-parcours="complet">17. Quand la perturbation cesse-t-elle d’être fiable ?</h1>
+<p>Plusieurs symptômes indiquent une rupture de l’approximation.</p>
+<section id="petits-dénominateurs" class="level2">
+<h2 class="anchored" data-anchor-id="petits-dénominateurs">17.1 Petits dénominateurs</h2>
+<p>Dans</p>
+<p><span class="math display">\[
+|n^{(1)}\rangle
+=\sum_{m\neq n}
+\frac{W_{mn}}{E_n^{(0)}-E_m^{(0)}}|m^{(0)}\rangle,
+\]</span></p>
+<p>un écart d’énergie très petit amplifie le mélange. Il faut alors traiter ensemble les niveaux quasi dégénérés.</p>
+</section>
+<section id="croissance-séculaire" class="level2">
+<h2 class="anchored" data-anchor-id="croissance-séculaire">17.2 Croissance séculaire</h2>
+<p>Une amplitude perturbative proportionnelle à <span class="math inline">\(t\)</span> produit une probabilité proportionnelle à <span class="math inline">\(t^2\)</span>. Même avec un couplage faible, l’approximation finit par échouer à temps long.</p>
+</section>
+<section id="états-très-excités" class="level2">
+<h2 class="anchored" data-anchor-id="états-très-excités">17.3 États très excités</h2>
+<p>Dans l’oscillateur quartique,</p>
+<p><span class="math display">\[
+\Delta E_n^{(1)}
+\propto g n^2,
+\]</span></p>
+<p>alors que</p>
+<p><span class="math display">\[
+E_n^{(0)}\propto n.
+\]</span></p>
+<p>Le rapport de la correction à l’énergie non perturbée croît donc avec <span class="math inline">\(n\)</span>. Une perturbation faible pour le fondamental peut être forte pour de grands nombres quantiques.</p>
+</section>
+<section id="série-asymptotique" class="level2">
+<h2 class="anchored" data-anchor-id="série-asymptotique">17.4 Série asymptotique</h2>
+<p>Une série perturbative n’est pas nécessairement convergente. Elle peut être asymptotique : ajouter les premiers termes améliore l’approximation, puis les ordres très élevés la dégradent.</p>
+<p>L’usage correct consiste donc à :</p>
+<ol type="1">
+<li>identifier un paramètre sans dimension ;</li>
+<li>vérifier les écarts d’énergie ;</li>
+<li>comparer des ordres successifs ;</li>
+<li>contrôler le résultat par une méthode indépendante lorsque cela est possible ;</li>
+<li>annoncer le domaine de validité.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Fin du niveau III — ouverture vers la dynamique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Fin du niveau III — ouverture vers la dynamique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La représentation d’interaction et le développement de Dyson fournissent le langage des transitions. La règle d’or de Fermi apparaît lorsque le temps d’observation est long et que les états finaux forment un continuum. Les limites de validité recensées à la section 17 indiquent quand une autre approximation doit remplacer le développement perturbatif naïf.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="mini-lab-fonctions-propres-et-orthonormalité" class="level1 parcours-section" data-parcours="physique">
+<h1 class="parcours-section" data-parcours="physique">18. Mini-lab — fonctions propres et orthonormalité</h1>
+<p>Le code suivant construit les premières fonctions de Hermite en unités <span class="math inline">\(\hbar=m=\omega=1\)</span> et vérifie numériquement leur orthonormalité.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.special <span class="im">import</span> eval_hermite, factorial</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">7</span>, <span class="dv">7</span>, <span class="dv">5000</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>dx <span class="op">=</span> x[<span class="dv">1</span>] <span class="op">-</span> x[<span class="dv">0</span>]</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>states <span class="op">=</span> []</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    psi_n <span class="op">=</span> (</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        np.pi<span class="op">**</span>(<span class="op">-</span><span class="fl">0.25</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> np.sqrt(<span class="dv">2</span><span class="op">**</span>n <span class="op">*</span> factorial(n))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">*</span> eval_hermite(n, x)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="op">*</span> np.exp(<span class="op">-</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    states.append(psi_n)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>S <span class="op">=</span> np.array([</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    [np.trapezoid(np.conj(psi_m) <span class="op">*</span> psi_n, x)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>     <span class="cf">for</span> psi_n <span class="kw">in</span> states]</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> psi_m <span class="kw">in</span> states</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Matrice de recouvrement numérique :"</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.<span class="bu">round</span>(S, <span class="dv">6</span>))</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n, psi_n <span class="kw">in</span> <span class="bu">enumerate</span>(states):</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, psi_n <span class="op">+</span> <span class="fl">1.4</span><span class="op">*</span>n, label<span class="op">=</span><span class="ss">f"n=</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"fonctions propres décalées"</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>plt.legend(ncol<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="exercices-corrigés" class="level1">
+<h1>19. Exercices corrigés</h1>
+<section id="exercice-1-vérifier-la-factorisation" class="level2 parcours-section" data-parcours="physique mathematique">
+<h2 class="parcours-section anchored" data-parcours="physique mathematique" data-anchor-id="exercice-1-vérifier-la-factorisation">Exercice 1 — Vérifier la factorisation</h2>
+<p>À partir de</p>
+<p><span class="math display">\[
+a
+=\sqrt{\frac{m\omega}{2\hbar}}X
++\frac{i}{\sqrt{2m\hbar\omega}}P,
+\]</span></p>
+<p><span class="math display">\[
+a^\dagger
+=\sqrt{\frac{m\omega}{2\hbar}}X
+-\frac{i}{\sqrt{2m\hbar\omega}}P,
+\]</span></p>
+<p>montrer directement que</p>
+<p><span class="math display">\[
+[a,a^\dagger]=I
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+H=\hbar\omega\left(a^\dagger a+\frac12I\right).
+\]</span></p>
+<section id="correction" class="level3">
+<h3 class="anchored" data-anchor-id="correction">Correction</h3>
+<p>Posons</p>
+<p><span class="math display">\[
+\alpha=\sqrt{\frac{m\omega}{2\hbar}},
+\qquad
+\beta=\frac1{\sqrt{2m\hbar\omega}}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+a=\alpha X+i\beta P,
+\qquad
+a^\dagger=\alpha X-i\beta P.
+\]</span></p>
+<p>Le commutateur vaut</p>
+<p><span class="math display">\[
+[a,a^\dagger]
+=-i\alpha\beta[X,P]
++i\alpha\beta[P,X].
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+[X,P]=i\hbar I,
+\qquad
+[P,X]=-i\hbar I,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+[a,a^\dagger]
+=\alpha\beta\hbar I
++\alpha\beta\hbar I
+=2\alpha\beta\hbar I.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+2\alpha\beta\hbar
+=2\hbar
+\sqrt{\frac{m\omega}{2\hbar}}
+\frac1{\sqrt{2m\hbar\omega}}
+=1.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+[a,a^\dagger]=I.
+\]</span></p>
+<p>Ensuite,</p>
+<p><span class="math display">\[
+a^\dagger a
+=(\alpha X-i\beta P)(\alpha X+i\beta P).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+a^\dagger a
+=\alpha^2X^2+\beta^2P^2+i\alpha\beta(XP-PX).
+\]</span></p>
+<p>Comme <span class="math inline">\(XP-PX=i\hbar I\)</span>,</p>
+<p><span class="math display">\[
+a^\dagger a
+=\alpha^2X^2+\beta^2P^2-\alpha\beta\hbar I.
+\]</span></p>
+<p>En remplaçant les coefficients,</p>
+<p><span class="math display">\[
+a^\dagger a
+=\frac{m\omega}{2\hbar}X^2
++\frac1{2m\hbar\omega}P^2
+-\frac12I.
+\]</span></p>
+<p>En multipliant par <span class="math inline">\(\hbar\omega\)</span>,</p>
+<p><span class="math display">\[
+\hbar\omega\left(a^\dagger a+\frac12I\right)
+=\frac12m\omega^2X^2+\frac{P^2}{2m}=H.
+\]</span></p>
+</section>
+</section>
+<section id="exercice-2-normaliser-létat-fondamental" class="level2 parcours-section" data-parcours="physique mathematique">
+<h2 class="parcours-section anchored" data-parcours="physique mathematique" data-anchor-id="exercice-2-normaliser-létat-fondamental">Exercice 2 — Normaliser l’état fondamental</h2>
+<p>Résoudre <span class="math inline">\(a\psi_0=0\)</span>, normaliser la solution et calculer <span class="math inline">\(\Delta X\)</span>.</p>
+<section id="correction-1" class="level3">
+<h3 class="anchored" data-anchor-id="correction-1">Correction</h3>
+<p>L’équation <span class="math inline">\(a\psi_0=0\)</span> devient</p>
+<p><span class="math display">\[
+\psi_0'(x)
+=-\frac{m\omega}{\hbar}x\psi_0(x).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\psi_0(x)=Ae^{-m\omega x^2/(2\hbar)}.
+\]</span></p>
+<p>La normalisation impose</p>
+<p><span class="math display">\[
+1
+=|A|^2
+\int_{-\infty}^{+\infty}
+e^{-m\omega x^2/\hbar}dx.
+\]</span></p>
+<p>Avec</p>
+<p><span class="math display">\[
+\int_{-\infty}^{+\infty}e^{-ax^2}dx=\sqrt{\frac\pi a},
+\]</span></p>
+<p>et <span class="math inline">\(a=m\omega/\hbar\)</span>,</p>
+<p><span class="math display">\[
+|A|^2\sqrt{\frac{\pi\hbar}{m\omega}}=1.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+A=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}.
+\]</span></p>
+<p>La densité est</p>
+<p><span class="math display">\[
+|\psi_0(x)|^2
+=\sqrt{\frac{m\omega}{\pi\hbar}}
+e^{-m\omega x^2/\hbar}.
+\]</span></p>
+<p>Elle est paire, donc <span class="math inline">\(\langle X\rangle=0\)</span>. L’intégrale gaussienne donne</p>
+<p><span class="math display">\[
+\langle X^2\rangle
+=\frac{\hbar}{2m\omega}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{\Delta X=\sqrt{\frac{\hbar}{2m\omega}}.}
+\]</span></p>
+</section>
+</section>
+<section id="exercice-3-éléments-de-matrice-et-règle-de-sélection" class="level2 parcours-section" data-parcours="physique mathematique">
+<h2 class="parcours-section anchored" data-parcours="physique mathematique" data-anchor-id="exercice-3-éléments-de-matrice-et-règle-de-sélection">Exercice 3 — Éléments de matrice et règle de sélection</h2>
+<p>Calculer <span class="math inline">\(\langle m|X|n\rangle\)</span> et <span class="math inline">\(\langle m|X^2|n\rangle\)</span>. Quelles valeurs de <span class="math inline">\(m-n\)</span> sont possibles ?</p>
+<section id="correction-2" class="level3">
+<h3 class="anchored" data-anchor-id="correction-2">Correction</h3>
+<p>On a</p>
+<p><span class="math display">\[
+X=x_{\mathrm{zp}}(a+a^\dagger),
+\qquad
+x_{\mathrm{zp}}=\sqrt{\frac{\hbar}{2m\omega}}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\langle m|X|n\rangle
+=x_{\mathrm{zp}}
+\left(
+\sqrt n\,\delta_{m,n-1}
++\sqrt{n+1}\,\delta_{m,n+1}
+\right).
+\]</span></p>
+<p>Ainsi <span class="math inline">\(X\)</span> impose</p>
+<p><span class="math display">\[
+\Delta n=\pm1.
+\]</span></p>
+<p>Pour <span class="math inline">\(X^2\)</span>,</p>
+<p><span class="math display">\[
+X^2=x_{\mathrm{zp}}^2
+\left(a^2+(a^\dagger)^2+aa^\dagger+a^\dagger a\right).
+\]</span></p>
+<p>Les éléments sont</p>
+<p><span class="math display">\[
+\boxed{
+\begin{aligned}
+\langle m|X^2|n\rangle
+=x_{\mathrm{zp}}^2\big[&amp;
+\sqrt{n(n-1)}\,\delta_{m,n-2}
++(2n+1)\delta_{mn}\\
+&amp;+\sqrt{(n+1)(n+2)}\,\delta_{m,n+2}
+\big].
+\end{aligned}
+}
+\]</span></p>
+<p>Les possibilités sont donc</p>
+<p><span class="math display">\[
+\Delta n=0,\pm2.
+\]</span></p>
+</section>
+</section>
+<section id="exercice-4-statistiques-dun-état-cohérent" class="level2 parcours-section" data-parcours="physique mathematique">
+<h2 class="parcours-section anchored" data-parcours="physique mathematique" data-anchor-id="exercice-4-statistiques-dun-état-cohérent">Exercice 4 — Statistiques d’un état cohérent</h2>
+<p>Pour <span class="math inline">\(|\alpha\rangle\)</span>, montrer que</p>
+<p><span class="math display">\[
+\langle N\rangle=|\alpha|^2,
+\]</span></p>
+<p><span class="math display">\[
+\langle N^2\rangle=|\alpha|^4+|\alpha|^2,
+\]</span></p>
+<p>et donc</p>
+<p><span class="math display">\[
+(\Delta N)^2=|\alpha|^2.
+\]</span></p>
+<section id="correction-3" class="level3">
+<h3 class="anchored" data-anchor-id="correction-3">Correction</h3>
+<p>Comme <span class="math inline">\(a|\alpha\rangle=\alpha|\alpha\rangle\)</span>,</p>
+<p><span class="math display">\[
+\langle N\rangle
+=\langle\alpha|a^\dagger a|\alpha\rangle
+=\overline\alpha\alpha
+=|\alpha|^2.
+\]</span></p>
+<p>Pour <span class="math inline">\(N^2\)</span>,</p>
+<p><span class="math display">\[
+N^2=a^\dagger aa^\dagger a.
+\]</span></p>
+<p>Utilisons</p>
+<p><span class="math display">\[
+aa^\dagger=a^\dagger a+I.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+N^2
+=a^\dagger(a^\dagger a+I)a
+=(a^\dagger)^2a^2+a^\dagger a.
+\]</span></p>
+<p>Dans un état cohérent,</p>
+<p><span class="math display">\[
+\langle(a^\dagger)^2a^2\rangle
+=\overline\alpha^2\alpha^2
+=|\alpha|^4.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\langle N^2\rangle
+=|\alpha|^4+|\alpha|^2.
+\]</span></p>
+<p>La variance est</p>
+<p><span class="math display">\[
+(\Delta N)^2
+=\langle N^2\rangle-\langle N\rangle^2
+=|\alpha|^2.
+\]</span></p>
+</section>
+</section>
+<section id="exercice-5-perturbation-quartique-au-premier-ordre" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-5-perturbation-quartique-au-premier-ordre">Exercice 5 — Perturbation quartique au premier ordre</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+H=H_0+gX^4,
+\]</span></p>
+<p>calculer la correction du premier ordre pour <span class="math inline">\(n=0\)</span>, <span class="math inline">\(n=1\)</span> et <span class="math inline">\(n=2\)</span>.</p>
+<section id="correction-4" class="level3">
+<h3 class="anchored" data-anchor-id="correction-4">Correction</h3>
+<p>La formule générale est</p>
+<p><span class="math display">\[
+\Delta E_n^{(1)}
+=g\left(\frac{\hbar}{2m\omega}\right)^2
+(6n^2+6n+3).
+\]</span></p>
+<p>Pour <span class="math inline">\(n=0\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\Delta E_0^{(1)}
+=3g\left(\frac{\hbar}{2m\omega}\right)^2.
+}
+\]</span></p>
+<p>Pour <span class="math inline">\(n=1\)</span>,</p>
+<p><span class="math display">\[
+6+6+3=15,
+\]</span></p>
+<p>alors</p>
+<p><span class="math display">\[
+\boxed{
+\Delta E_1^{(1)}
+=15g\left(\frac{\hbar}{2m\omega}\right)^2.
+}
+\]</span></p>
+<p>Pour <span class="math inline">\(n=2\)</span>,</p>
+<p><span class="math display">\[
+6\times4+12+3=39,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{
+\Delta E_2^{(1)}
+=39g\left(\frac{\hbar}{2m\omega}\right)^2.
+}
+\]</span></p>
+<p>Les écarts entre niveaux augmentent avec <span class="math inline">\(n\)</span> : l’anharmonicité détruit l’espacement constant.</p>
+</section>
+</section>
+<section id="exercice-6-force-constante-et-déplacement-du-minimum" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-6-force-constante-et-déplacement-du-minimum">Exercice 6 — Force constante et déplacement du minimum</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+H=H_0-FX,
+\]</span></p>
+<p>calculer la correction du premier et du second ordre de l’état <span class="math inline">\(|n\rangle\)</span>, puis comparer avec la solution exacte.</p>
+<section id="correction-5" class="level3">
+<h3 class="anchored" data-anchor-id="correction-5">Correction</h3>
+<p>Au premier ordre,</p>
+<p><span class="math display">\[
+E_n^{(1)}=-F\langle n|X|n\rangle=0.
+\]</span></p>
+<p>Au second ordre, seuls <span class="math inline">\(m=n\pm1\)</span> contribuent :</p>
+<p><span class="math display">\[
+E_n^{(2)}
+=F^2x_{\mathrm{zp}}^2
+\left[
+\frac{n}{E_n^{(0)}-E_{n-1}^{(0)}}
++
+\frac{n+1}{E_n^{(0)}-E_{n+1}^{(0)}}
+\right].
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+E_n^{(0)}-E_{n-1}^{(0)}=\hbar\omega,
+\]</span></p>
+<p><span class="math display">\[
+E_n^{(0)}-E_{n+1}^{(0)}=-\hbar\omega.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+E_n^{(2)}
+=F^2x_{\mathrm{zp}}^2
+\frac{n-(n+1)}{\hbar\omega}.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+E_n^{(2)}
+=-\frac{F^2x_{\mathrm{zp}}^2}{\hbar\omega}
+=-\frac{F^2}{2m\omega^2}.
+\]</span></p>
+<p>Cette correction est indépendante de <span class="math inline">\(n\)</span>.</p>
+<p>La complétion du carré donne exactement</p>
+<p><span class="math display">\[
+H
+=\frac{P^2}{2m}
++\frac12m\omega^2
+\left(X-\frac{F}{m\omega^2}\right)^2
+-\frac{F^2}{2m\omega^2}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+E_n
+=\hbar\omega\left(n+\frac12\right)
+-\frac{F^2}{2m\omega^2},
+\]</span></p>
+<p>ce qui coïncide avec la perturbation jusqu’au second ordre, sans termes supérieurs.</p>
+</section>
+</section>
+<section id="exercice-7-perturbation-dégénérée-à-deux-états" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-7-perturbation-dégénérée-à-deux-états">Exercice 7 — Perturbation dégénérée à deux états</h2>
+<p>Un niveau doublement dégénéré <span class="math inline">\(E^{(0)}\)</span> subit la perturbation</p>
+<p><span class="math display">\[
+W_{\mathcal D}
+=\begin{pmatrix}
+0 &amp; ve^{-i\theta}\\
+ve^{i\theta} &amp; 0
+\end{pmatrix},
+\qquad v&gt;0.
+\]</span></p>
+<p>Trouver les corrections d’énergie et les combinaisons propres.</p>
+<section id="correction-6" class="level3">
+<h3 class="anchored" data-anchor-id="correction-6">Correction</h3>
+<p>Le polynôme caractéristique est</p>
+<p><span class="math display">\[
+\det(W_{\mathcal D}-wI)
+=\det
+\begin{pmatrix}
+-w &amp; ve^{-i\theta}\\
+ve^{i\theta} &amp; -w
+\end{pmatrix}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+w^2-v^2=0.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+w_+=v,
+\qquad
+w_-=-v.
+\]</span></p>
+<p>Pour <span class="math inline">\(w_+=v\)</span>, les coefficients <span class="math inline">\((c_1,c_2)\)</span> satisfont</p>
+<p><span class="math display">\[
+-vc_1+ve^{-i\theta}c_2=0,
+\]</span></p>
+<p>soit</p>
+<p><span class="math display">\[
+c_2=e^{i\theta}c_1.
+\]</span></p>
+<p>Après normalisation,</p>
+<p><span class="math display">\[
+|+\rangle
+=\frac1{\sqrt2}
+\left(|1\rangle+e^{i\theta}|2\rangle\right).
+\]</span></p>
+<p>Pour <span class="math inline">\(w_-=-v\)</span>,</p>
+<p><span class="math display">\[
+|-\rangle
+=\frac1{\sqrt2}
+\left(|1\rangle-e^{i\theta}|2\rangle\right).
+\]</span></p>
+<p>Les énergies sont</p>
+<p><span class="math display">\[
+\boxed{
+E_\pm=E^{(0)}\pm\lambda v+O(\lambda^2).
+}
+\]</span></p>
+</section>
+</section>
+<section id="exercice-8-impulsion-rectangulaire-et-transition" class="level2 parcours-section" data-parcours="complet">
+<h2 class="parcours-section anchored" data-parcours="complet" data-anchor-id="exercice-8-impulsion-rectangulaire-et-transition">Exercice 8 — Impulsion rectangulaire et transition</h2>
+<p>Un système initialement dans <span class="math inline">\(|i\rangle\)</span> subit pendant <span class="math inline">\(0&lt;t&lt;T\)</span> une perturbation constante <span class="math inline">\(V\)</span>. Calculer au premier ordre la probabilité de transition vers <span class="math inline">\(|f\rangle\)</span>, puis étudier la limite <span class="math inline">\(E_f\to E_i\)</span>.</p>
+<section id="correction-7" class="level3">
+<h3 class="anchored" data-anchor-id="correction-7">Correction</h3>
+<p>L’amplitude est</p>
+<p><span class="math display">\[
+c_f^{(1)}(T)
+=-\frac i\hbar V_{fi}
+\int_0^T e^{i\omega_{fi}t}dt.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+c_f^{(1)}(T)
+=-\frac{V_{fi}}{\hbar}
+\frac{e^{i\omega_{fi}T}-1}{\omega_{fi}}.
+\]</span></p>
+<p>La probabilité vaut</p>
+<p><span class="math display">\[
+P_{i\to f}(T)
+=\frac{|V_{fi}|^2}{\hbar^2}
+\frac{4\sin^2(\omega_{fi}T/2)}{\omega_{fi}^2}.
+\]</span></p>
+<p>En termes d’énergie,</p>
+<p><span class="math display">\[
+\boxed{
+P_{i\to f}(T)
+=4|V_{fi}|^2
+\frac{\sin^2[(E_f-E_i)T/(2\hbar)]}
+{(E_f-E_i)^2}.
+}
+\]</span></p>
+<p>Lorsque <span class="math inline">\(E_f\to E_i\)</span>, on utilise</p>
+<p><span class="math display">\[
+\frac{\sin y}{y}\to1.
+\]</span></p>
+<p>Avec</p>
+<p><span class="math display">\[
+y=\frac{(E_f-E_i)T}{2\hbar},
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+P_{i\to f}(T)
+\longrightarrow
+\frac{|V_{fi}|^2T^2}{\hbar^2}.
+\]</span></p>
+<p>Cette croissance quadratique indique qu’à résonance exacte, le premier ordre n’est valable que tant que</p>
+<p><span class="math display">\[
+\frac{|V_{fi}|T}{\hbar}\ll1.
+\]</span></p>
+</section>
+</section>
+</section>
+<section id="synthèse-du-carnet" class="level1">
+<h1>20. Synthèse du carnet</h1>
+<section id="le-modèle-exactement-soluble" class="level2">
+<h2 class="anchored" data-anchor-id="le-modèle-exactement-soluble">20.1 Le modèle exactement soluble</h2>
+<p>L’oscillateur harmonique est le développement quadratique universel d’un potentiel près d’un minimum stable :</p>
+<p><span class="math display">\[
+H
+=\frac{P^2}{2m}+\frac12m\omega^2X^2.
+\]</span></p>
+<p>Les opérateurs</p>
+<p><span class="math display">\[
+a
+=\sqrt{\frac{m\omega}{2\hbar}}X
++\frac{i}{\sqrt{2m\hbar\omega}}P,
+\]</span></p>
+<p><span class="math display">\[
+a^\dagger
+=\sqrt{\frac{m\omega}{2\hbar}}X
+-\frac{i}{\sqrt{2m\hbar\omega}}P
+\]</span></p>
+<p>vérifient</p>
+<p><span class="math display">\[
+[a,a^\dagger]=I
+\]</span></p>
+<p>et factorisent le Hamiltonien :</p>
+<p><span class="math display">\[
+H=\hbar\omega\left(a^\dagger a+\frac12I\right).
+\]</span></p>
+<p>La positivité de <span class="math inline">\(a^\dagger a\)</span> et l’existence d’un état minimal conduisent à</p>
+<p><span class="math display">\[
+E_n=\hbar\omega\left(n+\frac12\right).
+\]</span></p>
+</section>
+<section id="les-états" class="level2">
+<h2 class="anchored" data-anchor-id="les-états">20.2 Les états</h2>
+<p>L’état fondamental est une gaussienne :</p>
+<p><span class="math display">\[
+\psi_0(x)
+=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+e^{-m\omega x^2/(2\hbar)}.
+\]</span></p>
+<p>Les états excités sont</p>
+<p><span class="math display">\[
+\psi_n(x)
+=\frac1{\pi^{1/4}\sqrt{2^nn!x_0}}
+H_n(x/x_0)e^{-x^2/(2x_0^2)}.
+\]</span></p>
+<p>Les états cohérents satisfont</p>
+<p><span class="math display">\[
+a|\alpha\rangle=\alpha|\alpha\rangle
+\]</span></p>
+<p>et évoluent selon</p>
+<p><span class="math display">\[
+|\alpha;t\rangle
+\sim|\alpha e^{-i\omega t}\rangle.
+\]</span></p>
+<p>Leur centre suit le mouvement classique, tandis que leurs fluctuations restent minimales.</p>
+</section>
+<section id="les-approximations" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="les-approximations">20.3 Les approximations</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+H=H_0+\lambda W,
+\]</span></p>
+<p>la théorie stationnaire non dégénérée donne</p>
+<p><span class="math display">\[
+E_n^{(1)}=\langle n|W|n\rangle,
+\]</span></p>
+<p><span class="math display">\[
+|n^{(1)}\rangle
+=\sum_{m\neq n}
+\frac{W_{mn}}{E_n^{(0)}-E_m^{(0)}}|m\rangle,
+\]</span></p>
+<p><span class="math display">\[
+E_n^{(2)}
+=\sum_{m\neq n}
+\frac{|W_{mn}|^2}{E_n^{(0)}-E_m^{(0)}}.
+\]</span></p>
+<p>En présence d’une dégénérescence, il faut d’abord diagonaliser <span class="math inline">\(W\)</span> dans le sous-espace dégénéré.</p>
+<p>Pour une perturbation dépendant du temps,</p>
+<p><span class="math display">\[
+c_f^{(1)}(t)
+=-\frac i\hbar
+\int_0^t e^{i\omega_{fi}t'}V_{fi}(t')dt'.
+\]</span></p>
+<p>La résonance apparaît lorsque le spectre temporel de la perturbation contient la fréquence de Bohr. Dans un continuum, la limite de temps long conduit à la règle d’or :</p>
+<p><span class="math display">\[
+\Gamma
+=\frac{2\pi}{\hbar}|V_{fi}|^2\rho(E_f).
+\]</span></p>
+</section>
+</section>
+<section id="fin-de-la-collection-et-ouverture-vers-mécanique-quantique-ii" class="level1">
+<h1>21. Fin de la collection et ouverture vers Mécanique quantique II</h1>
+<p>Ce carnet clôt le parcours de <strong>Mécanique quantique I</strong>.</p>
+<p>La collection a suivi le mouvement :</p>
+<p><span class="math display">\[
+\boxed{
+\text{amplitudes}
+\to
+\text{états et mesures}
+\to
+\text{spin}
+\to
+\text{systèmes composés}
+\to
+\text{intrication}
+\to
+\text{dimension infinie}
+\to
+\text{spectre continu}
+\to
+\text{Schrödinger}
+\to
+\text{méthodes exactes et approchées}.
+}
+\]</span></p>
+<p>Le prochain cours pourra désormais introduire sans recommencer les fondations :</p>
+<ul>
+<li>les rotations en trois dimensions ;</li>
+<li>le moment cinétique orbital ;</li>
+<li>l’addition des moments cinétiques ;</li>
+<li>les harmoniques sphériques ;</li>
+<li>les potentiels centraux ;</li>
+<li>l’atome d’hydrogène ;</li>
+<li>le spin dans les systèmes tridimensionnels ;</li>
+<li>les particules identiques et leurs statistiques.</li>
+</ul>
+<p>L’oscillateur harmonique et les perturbations resteront présents dans toute cette suite. Les vibrations autour d’un équilibre, les champs quantifiés, les corrections fines des niveaux et les transitions induites réutilisent les mêmes structures.</p>
+<p>Le dernier déplacement conceptuel de la collection est donc le suivant :</p>
+<blockquote class="blockquote">
+<p>Résoudre un problème quantique ne signifie pas toujours obtenir une formule exacte. Cela peut signifier choisir un modèle soluble, identifier un paramètre de contrôle, calculer des corrections et savoir où l’approximation cesse d’être fiable.</p>
+</blockquote>
+</section>
+<section id="repères-terminologiques-françaisanglais" class="level1">
+<h1>Repères terminologiques français–anglais</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>oscillateur harmonique</td>
+<td>harmonic oscillator</td>
+</tr>
+<tr class="even">
+<td>fréquence angulaire / pulsation</td>
+<td>angular frequency</td>
+</tr>
+<tr class="odd">
+<td>opérateur d’annihilation</td>
+<td>annihilation operator</td>
+</tr>
+<tr class="even">
+<td>opérateur de création</td>
+<td>creation operator</td>
+</tr>
+<tr class="odd">
+<td>opérateur nombre</td>
+<td>number operator</td>
+</tr>
+<tr class="even">
+<td>énergie de point zéro</td>
+<td>zero-point energy</td>
+</tr>
+<tr class="odd">
+<td>état fondamental</td>
+<td>ground state</td>
+</tr>
+<tr class="even">
+<td>état excité</td>
+<td>excited state</td>
+</tr>
+<tr class="odd">
+<td>opérateur d’échelle</td>
+<td>ladder operator</td>
+</tr>
+<tr class="even">
+<td>polynôme de Hermite</td>
+<td>Hermite polynomial</td>
+</tr>
+<tr class="odd">
+<td>état cohérent</td>
+<td>coherent state</td>
+</tr>
+<tr class="even">
+<td>quadrature</td>
+<td>quadrature</td>
+</tr>
+<tr class="odd">
+<td>perturbation stationnaire</td>
+<td>time-independent perturbation</td>
+</tr>
+<tr class="even">
+<td>correction du premier ordre</td>
+<td>first-order correction</td>
+</tr>
+<tr class="odd">
+<td>correction du second ordre</td>
+<td>second-order correction</td>
+</tr>
+<tr class="even">
+<td>perturbation dégénérée</td>
+<td>degenerate perturbation</td>
+</tr>
+<tr class="odd">
+<td>levée de dégénérescence</td>
+<td>lifting of degeneracy</td>
+</tr>
+<tr class="even">
+<td>représentation d’interaction</td>
+<td>interaction picture</td>
+</tr>
+<tr class="odd">
+<td>fréquence de Bohr</td>
+<td>Bohr frequency</td>
+</tr>
+<tr class="even">
+<td>règle de sélection</td>
+<td>selection rule</td>
+</tr>
+<tr class="odd">
+<td>approximation de l’onde tournante</td>
+<td>rotating-wave approximation</td>
+</tr>
+<tr class="even">
+<td>règle d’or de Fermi</td>
+<td>Fermi’s golden rule</td>
+</tr>
+<tr class="odd">
+<td>densité d’états</td>
+<td>density of states</td>
+</tr>
+<tr class="even">
+<td>terme séculaire</td>
+<td>secular term</td>
+</tr>
+<tr class="odd">
+<td>série asymptotique</td>
+<td>asymptotic series</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I, chapitres sur l’oscillateur harmonique et les méthodes d’approximation.</li>
+<li>D. J. Griffiths et D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, chapitres 2, 6 et 11.</li>
+<li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>, chapitres sur l’oscillateur et les perturbations.</li>
+<li>R. Shankar, <em>Principles of Quantum Mechanics</em>, chapitres 7, 17 et 18.</li>
+<li>B. C. Hall, <em>Quantum Theory for Mathematicians</em>, sections sur l’oscillateur harmonique et les états cohérents.</li>
+<li>A. Messiah, <em>Mécanique quantique</em>, tome II, chapitres sur les approximations.</li>
+<li>E. Merzbacher, <em>Quantum Mechanics</em>, sections sur les perturbations stationnaires et dépendantes du temps.</li>
+<li>F. Schwabl, <em>Quantum Mechanics</em>, chapitres sur les méthodes algébriques et les transitions.</li>
+<li>M. Reed et B. Simon, <em>Methods of Modern Mathematical Physics, vol.&nbsp;II: Fourier Analysis, Self-Adjointness</em>, pour le cadre opératoriel.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

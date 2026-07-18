@@ -1,0 +1,2580 @@
+---
+title: 'Bases impropres |x⟩ et |p⟩'
+subtitle: "Donner un sens précis aux écritures du spectre continu"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 13 · Position, impulsion et transformée de Fourier](13-position-impulsion-fourier.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[15 · Équation de Schrödinger et potentiels unidimensionnels →](15-schrodinger-potentiels-1d.qmd)
+:::
+::::
+
+# Entrée dans le carnet {.parcours-section data-parcours="commun"}
+
+> **Question directrice**
+>
+> Que signifient réellement les écritures $|x\rangle$, $|p\rangle$, $\langle x|x'\rangle=\delta(x-x')$ et $\int |x\rangle\langle x|\,dx=I$ lorsque les « vecteurs » concernés n'appartiennent pas à l'espace de Hilbert ?
+
+Les carnets précédents ont volontairement retardé l'usage des bases impropres.
+
+Le carnet 10 a construit l'espace
+
+$$
+\mathcal H=L^2(\mathbb R),
+$$
+
+et a montré qu'un élément de $L^2$ est une classe de fonctions définies presque partout. Le carnet 11 a précisé les domaines de $X$ et de $P$. Le carnet 12 a donné la formulation rigoureuse du spectre continu à l'aide des mesures spectrales. Enfin, le carnet 13 a construit la transformée de Fourier sans supposer que $|x\rangle$ et $|p\rangle$ soient des vecteurs ordinaires.
+
+Nous pouvons maintenant revenir aux notations de Dirac les plus courantes :
+
+$$
+\psi(x)=\langle x|\psi\rangle,
+\qquad
+\widetilde\psi(p)=\langle p|\psi\rangle,
+$$
+
+$$
+X|x\rangle=x|x\rangle,
+\qquad
+P|p\rangle=p|p\rangle,
+$$
+
+$$
+\langle x|x'\rangle=\delta(x-x'),
+\qquad
+\int_{\mathbb R}|x\rangle\langle x|\,dx=I.
+$$
+
+Ces formules sont extrêmement efficaces. Elles deviennent toutefois trompeuses si on les lit comme des identités ordinaires dans $L^2(\mathbb R)$.
+
+La progression sera :
+
+$$
+\boxed{
+\text{équation propre impossible dans }L^2
+\longrightarrow
+\text{évaluation ponctuelle impossible sur }L^2
+\longrightarrow
+\mathcal S(\mathbb R)
+\longrightarrow
+\text{distributions tempérées}
+\longrightarrow
+\text{triplet de Gelfand}
+\longrightarrow
+|x\rangle,|p\rangle
+\longrightarrow
+\text{résolutions faibles}.
+}
+$$
+
+::: {.callout-important title="Ce que le carnet ne fera pas"}
+Les probabilités de position et d'impulsion ont déjà été définies rigoureusement par les mesures spectrales :
+
+$$
+\mathbb P_\psi(X\in\Delta)
+=
+\langle\psi|E_X(\Delta)|\psi\rangle.
+$$
+
+Les bases impropres ne fondent donc pas la règle de Born. Elles fournissent un langage de calcul adapté aux représentations continues.
+:::
+
+```{=html}
+<div class="parcours-selector" data-parcours-selector data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+```
+
+Le **parcours physique** donne un usage sûr des symboles $|x\rangle$ et $|p\rangle$. Le **parcours mathématique** construit les espaces tests, distributions et limites faibles qui les justifient. Le **cours complet** rassemble noyaux, régularisations et exercices.
+
+## Conventions
+
+Nous utilisons la convention physique :
+
+$$
+\langle\phi|\psi\rangle
+$$
+
+est antilinéaire en $\phi$ et linéaire en $\psi$.
+
+Nous noterons
+
+$$
+\Phi=\mathcal S(\mathbb R),
+\qquad
+\mathcal H=L^2(\mathbb R).
+$$
+
+Le symbole $\Phi'$ désignera le dual **linéaire continu** de $\Phi$. Pour garder une distinction typée entre bras et kets, nous utiliserons aussi le dual linéaire continu $(\overline\Phi)'$ de l'espace vectoriel conjugué $\overline\Phi$.
+
+Cette convention sera détaillée avant toute utilisation des kets généralisés.
+
+![Le triplet de Gelfand place les kets tests dans l'espace de Hilbert, puis plonge les kets ordinaires dans un antidual plus large. Le dual linéaire compagnon accueille les bras généralisés.](assets/14-triplet-gelfand.png){fig-alt="Trois espaces emboîtés : espace de Schwartz, espace L2 et antidual des fonctions tests pour les kets généralisés ; une note indique le dual linéaire des bras généralisés." width="92%"}
+
+# 1. Pourquoi l'équation propre de position échoue dans $L^2$
+
+## 1.1 L'équation formelle
+
+Dans la représentation position,
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Cherchons un vecteur propre de valeur propre $x_0$ :
+
+$$
+X\psi=x_0\psi.
+$$
+
+Cette égalité signifie presque partout
+
+$$
+x\psi(x)=x_0\psi(x),
+$$
+
+donc
+
+$$
+(x-x_0)\psi(x)=0.
+$$
+
+Pour presque tout $x\neq x_0$, on doit avoir
+
+$$
+\psi(x)=0.
+$$
+
+La fonction ne peut donc être non nulle qu'au point $x_0$. Mais un point possède une mesure de Lebesgue nulle. Toute fonction de $L^2$ supportée sur un seul point représente le vecteur nul :
+
+$$
+\|\psi\|_2^2
+=
+\int_{\mathbb R}|\psi(x)|^2dx
+=0.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+X\psi=x_0\psi
+\text{ n'a aucun vecteur propre non nul dans }L^2(\mathbb R).
+}
+$$
+
+Pourtant,
+
+$$
+x_0\in\sigma(X)
+$$
+
+pour tout $x_0\in\mathbb R$. Le spectre de $X$ est continu.
+
+## 1.2 Le symbole $|x_0\rangle$ ne peut donc pas être un ket ordinaire
+
+L'écriture
+
+$$
+X|x_0\rangle=x_0|x_0\rangle
+$$
+
+ne peut pas désigner une équation propre à l'intérieur de $L^2(\mathbb R)$.
+
+Elle exprime autre chose : $|x_0\rangle$ est un **vecteur généralisé**, conçu pour extraire la coordonnée de position d'un état suffisamment régulier.
+
+Il faudra donc agrandir le cadre sans modifier l'espace des états physiques normalisables.
+
+> **Question intermédiaire**
+>
+> Peut-on simplement utiliser le théorème de Riesz et chercher un vecteur de $L^2$ qui représenterait l'évaluation en $x_0$ ? La section suivante montre pourquoi c'est impossible.
+
+# 2. Pourquoi l'évaluation ponctuelle n'existe pas sur $L^2$
+
+La notation
+
+$$
+\langle x_0|\psi\rangle=\psi(x_0)
+$$
+
+semble naturelle. Elle rencontre deux difficultés distinctes.
+
+## 2.1 Un élément de $L^2$ n'a pas de valeur intrinsèque en un point
+
+Considérons
+
+$$
+f(x)=0
+$$
+
+et
+
+$$
+g(x)=
+\begin{cases}
+1,&x=x_0,\\
+0,&x\neq x_0.
+\end{cases}
+$$
+
+Les deux fonctions sont égales presque partout et représentent donc le même vecteur de $L^2$. Pourtant,
+
+$$
+f(x_0)=0,
+\qquad
+g(x_0)=1.
+$$
+
+L'application
+
+$$
+[\psi]\longmapsto\psi(x_0)
+$$
+
+n'est donc même pas bien définie sur les classes d'équivalence de $L^2$.
+
+## 2.2 Même sur des représentants réguliers, l'évaluation n'est pas continue pour la norme $L^2$
+
+Posons
+
+$$
+\varphi_n(x)=e^{-n^2(x-x_0)^2}.
+$$
+
+Chaque $\varphi_n$ est lisse et
+
+$$
+\varphi_n(x_0)=1.
+$$
+
+Calculons sa norme :
+
+$$
+\begin{aligned}
+\|\varphi_n\|_2^2
+&=
+\int_{\mathbb R}e^{-2n^2(x-x_0)^2}dx.
+\end{aligned}
+$$
+
+Avec
+
+$$
+u=\sqrt2n(x-x_0),
+\qquad
+dx=\frac{du}{\sqrt2n},
+$$
+
+on obtient
+
+$$
+\|\varphi_n\|_2^2
+=
+\frac1{\sqrt2n}
+\int_{\mathbb R}e^{-u^2}du
+=
+\frac{\sqrt\pi}{\sqrt2n}.
+$$
+
+Donc
+
+$$
+\|\varphi_n\|_2
+\longrightarrow0,
+$$
+
+alors que
+
+$$
+\varphi_n(x_0)=1
+$$
+
+pour tout $n$.
+
+S'il existait une constante $C$ telle que
+
+$$
+|\psi(x_0)|\leq C\|\psi\|_2,
+$$
+
+on aurait
+
+$$
+1\leq C\|\varphi_n\|_2\longrightarrow0,
+$$
+
+ce qui est impossible.
+
+Ainsi, l'évaluation ponctuelle n'est pas une forme linéaire continue sur $L^2$.
+
+![Une suite de fonctions peut conserver la valeur 1 au point central tout en ayant une norme L2 qui tend vers zéro. L'évaluation ponctuelle n'est donc pas contrôlée par la norme L2.](assets/14-evaluation-discontinue.png){fig-alt="Plusieurs pics gaussiens de plus en plus étroits, tous de hauteur un au centre, mais dont l'aire quadratique diminue." width="92%"}
+
+::: {.callout-warning title="La difficulté n'est pas un manque de notation"}
+On ne peut pas réparer l'évaluation ponctuelle sur $L^2$ en décrétant simplement que $\langle x|$ est un bra de Hilbert. Le théorème de représentation de Riesz ne fournit aucun vecteur $u\in L^2$ tel que
+
+$$
+\psi(x_0)=\langle u|\psi\rangle
+$$
+
+pour toute fonction régulière $\psi$.
+:::
+
+::: {.callout-note title="Entrée dans la voie rigoureuse"}
+Les sections 3 à 7 construisent le cadre fonctionnel qui accueille les bras et kets généralisés. Lors d'une première lecture physique, on peut admettre cette construction et rejoindre la section 8, où elle donne un sens à $\langle x|x'\rangle$.
+:::
+
+# 3. Choisir un espace de fonctions tests {.parcours-section data-parcours="mathematique"}
+
+Nous cherchons maintenant un espace $\Phi$ tel que :
+
+- chaque fonction possède des valeurs ponctuelles bien définies ;
+- la dérivation y soit toujours possible ;
+- la multiplication par $x$ y reste possible ;
+- la transformée de Fourier y soit stable ;
+- les intégrations par parties n'aient pas de terme à l'infini ;
+- $\Phi$ soit dense dans $L^2(\mathbb R)$.
+
+L'espace de Schwartz répond à ces exigences.
+
+> **Question intermédiaire**
+>
+> Pourquoi ne pas choisir seulement les fonctions continues ? Parce que nous voulons aussi dériver, multiplier par $x$ et appliquer Fourier sans quitter l'espace choisi.
+
+## 3.1 Définition de $\mathcal S(\mathbb R)$
+
+Une fonction $\varphi$ appartient à $\mathcal S(\mathbb R)$ si elle est de classe $C^\infty$ et si, pour tous entiers $m,n\geq0$,
+
+$$
+\boxed{
+p_{m,n}(\varphi)
+=
+\sup_{x\in\mathbb R}
+|x^m\varphi^{(n)}(x)|
+<\infty.
+}
+$$
+
+Autrement dit, $\varphi$ et toutes ses dérivées décroissent plus vite que toute puissance de $1/|x|$.
+
+### Exemples
+
+La gaussienne
+
+$$
+\varphi(x)=e^{-x^2}
+$$
+
+appartient à $\mathcal S(\mathbb R)$. Toutes ses dérivées sont un polynôme multiplié par $e^{-x^2}$.
+
+La fonction
+
+$$
+\varphi(x)=\frac1{1+x^2}
+$$
+
+n'appartient pas à $\mathcal S(\mathbb R)$, car
+
+$$
+x^3\varphi(x)
+=
+\frac{x^3}{1+x^2}
+$$
+
+n'est pas bornée.
+
+Une fonction $C^\infty$ à support compact appartient à $\mathcal S(\mathbb R)$.
+
+## 3.2 La topologie de Schwartz
+
+La convergence dans $\mathcal S$ est plus forte que la convergence dans $L^2$. Une suite $\varphi_k$ converge vers $\varphi$ dans $\mathcal S$ lorsque
+
+$$
+p_{m,n}(\varphi_k-\varphi)
+\longrightarrow0
+$$
+
+pour tous $m,n$.
+
+Cette topologie contrôle simultanément :
+
+- les valeurs des fonctions ;
+- leurs dérivées ;
+- leur décroissance à l'infini.
+
+En particulier,
+
+$$
+|\varphi(x_0)|\leq p_{0,0}(\varphi).
+$$
+
+L'évaluation ponctuelle devient donc continue sur $\mathcal S$.
+
+## 3.3 Stabilité sous les opérations quantiques élémentaires
+
+Si $\varphi\in\mathcal S$, alors
+
+$$
+x\varphi(x)\in\mathcal S,
+\qquad
+\varphi'(x)\in\mathcal S,
+\qquad
+\mathcal F_\hbar\varphi\in\mathcal S.
+$$
+
+Ainsi, la position, l'impulsion et Fourier agissent toutes naturellement sur le même espace test.
+
+# 4. Les distributions tempérées {.parcours-section data-parcours="mathematique"}
+
+## 4.1 Définition opérationnelle
+
+Une distribution tempérée est une application linéaire continue
+
+$$
+T:\mathcal S(\mathbb R)\longrightarrow\mathbb C.
+$$
+
+L'espace de ces fonctionnelles est noté
+
+$$
+\mathcal S'(\mathbb R).
+$$
+
+Une distribution n'est pas définie par ses « valeurs » en chaque point. Elle est définie par son action sur toutes les fonctions tests.
+
+## 4.2 Une fonction ordinaire définit une distribution
+
+Si $f$ est localement intégrable et croît au plus polynomialement, elle définit
+
+$$
+T_f(\varphi)
+=
+\int_{\mathbb R}f(x)\varphi(x)dx.
+$$
+
+Par exemple, la fonction constante $f(x)=1$, qui n'appartient pas à $L^2(\mathbb R)$, définit néanmoins une distribution tempérée :
+
+$$
+T_1(\varphi)=\int\varphi(x)dx.
+$$
+
+De même, l'onde plane
+
+$$
+f_p(x)=\frac1{\sqrt{2\pi\hbar}}e^{-ipx/\hbar}
+$$
+
+définit une distribution tempérée.
+
+## 4.3 La distribution de Dirac
+
+Pour $x_0\in\mathbb R$, définissons
+
+$$
+\boxed{
+\delta_{x_0}(\varphi)=\varphi(x_0).
+}
+$$
+
+Cette application est linéaire et continue sur $\mathcal S$.
+
+Elle n'est pas une fonction ordinaire. La notation
+
+$$
+\delta(x-x_0)
+$$
+
+est un noyau symbolique dont le sens est
+
+$$
+\boxed{
+\int_{\mathbb R}\delta(x-x_0)\varphi(x)dx
+=
+\varphi(x_0).
+}
+$$
+
+## 4.4 Dérivée d'une distribution
+
+La dérivée $T'$ d'une distribution est définie par
+
+$$
+\boxed{
+T'(\varphi)=-T(\varphi').
+}
+$$
+
+Le signe moins est celui de l'intégration par parties : si $T=T_f$ avec $f$ régulière,
+
+$$
+\int f'(x)\varphi(x)dx
+=
+-\int f(x)\varphi'(x)dx.
+$$
+
+Pour Dirac,
+
+$$
+\delta_{x_0}'(\varphi)
+=
+-\varphi'(x_0).
+$$
+
+Cette définition permettra plus loin de comprendre les noyaux distributionnels des opérateurs différentiels.
+
+# 5. Le triplet de Gelfand {.parcours-section data-parcours="mathematique"}
+
+Le triplet de Gelfand est le plus souvent écrit, du côté des kets,
+
+$$
+\boxed{
+\Phi=\mathcal S(\mathbb R)
+\subset
+\mathcal H=L^2(\mathbb R)
+\subset
+\Phi^\times.
+}
+$$
+
+Ici, $\Phi^\times$ désigne l'antidual continu de $\Phi$, c'est-à-dire l'espace des fonctionnelles continues antilinéaires en la fonction test. Il est canoniquement équivalent au dual linéaire de l'espace conjugué :
+
+$$
+\Phi^\times\simeq(\overline\Phi)'.
+$$
+
+La première inclusion est continue et dense. La seconde envoie un ket de Hilbert $|\psi\rangle$ sur la fonctionnelle $\overline\varphi\mapsto\langle\varphi|\psi\rangle$.
+
+Du côté des bras, le dual linéaire
+
+$$
+\Phi'=\mathcal S'(\mathbb R)
+$$
+
+accueille les distributions tempérées $\varphi\mapsto\langle F|\varphi\rangle$. Les deux côtés sont reliés par conjugaison, mais nous ne les confondrons pas silencieusement.
+
+## 5.1 Plongement d'un bra ordinaire dans $\Phi'$
+
+Pour $\psi\in L^2$, définissons
+
+$$
+B_\psi(\varphi)
+=
+\langle\psi|\varphi\rangle
+=
+\int_{\mathbb R}\overline{\psi(x)}\varphi(x)dx.
+$$
+
+Cette application est linéaire en $\varphi$. Par Cauchy--Schwarz,
+
+$$
+|B_\psi(\varphi)|
+\leq
+\|\psi\|_2\|\varphi\|_2.
+$$
+
+Comme l'inclusion $\mathcal S\hookrightarrow L^2$ est continue, $B_\psi$ est continue sur $\mathcal S$. Ainsi, un bra ordinaire définit un élément de $\Phi'$.
+
+## 5.2 Pourquoi le ket demande l'espace conjugué
+
+Le ket $|\psi\rangle$ doit produire
+
+$$
+\langle\varphi|\psi\rangle,
+$$
+
+qui est **antilinéaire** en $\varphi$. Ce n'est donc pas un élément du dual linéaire $\Phi'$ si on le considère directement comme fonction de $\varphi$.
+
+Introduisons l'espace vectoriel conjugué $\overline\Phi$. Un élément y est noté $\overline\varphi$, et la multiplication scalaire est définie de manière à ce que
+
+$$
+a\,\overline\varphi
+=
+\overline{\overline a\,\varphi}.
+$$
+
+Définissons alors
+
+$$
+J_\psi(\overline\varphi)
+=
+\langle\varphi|\psi\rangle.
+$$
+
+Vérifions la linéarité :
+
+$$
+\begin{aligned}
+J_\psi(a\,\overline\varphi)
+&=
+J_\psi(\overline{\overline a\varphi})
+\\
+&=
+\langle\overline a\varphi|\psi\rangle
+\\
+&=
+a\langle\varphi|\psi\rangle
+\\
+&=
+aJ_\psi(\overline\varphi).
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+J_\psi\in(\overline\Phi)'.
+$$
+
+::: {.callout-important title="Statut symétrique des bras et des kets"}
+Avec notre convention :
+
+$$
+\begin{aligned}
+\text{bra généralisé}&\in\Phi',\\
+\text{ket généralisé}&\in(\overline\Phi)'.
+\end{aligned}
+$$
+
+Le bra est ce qui agit linéairement sur les kets tests. Le ket agit linéairement sur les bras tests, représentés dans l'espace conjugué.
+
+De nombreux ouvrages regroupent ces deux constructions dans un « antidual » noté $\Phi^\times$. Les conventions diffèrent ; les actions explicites sont plus sûres que le symbole seul.
+:::
+
+# 6. Le bra généralisé de position {.parcours-section data-parcours="mathematique"}
+
+Pour $x_0\in\mathbb R$, définissons
+
+$$
+\boxed{
+\langle x_0|\varphi\rangle
+=
+\varphi(x_0),
+\qquad
+\varphi\in\Phi.
+}
+$$
+
+Il s'agit exactement de la distribution $\delta_{x_0}$ :
+
+$$
+\langle x_0|=\delta_{x_0}\in\Phi'.
+$$
+
+## 6.1 Vérification de l'équation propre à gauche
+
+L'opérateur $X$ préserve $\Phi$. Le bra généralisé agit donc sur $X\varphi$ :
+
+$$
+\begin{aligned}
+\langle x_0|X|\varphi\rangle
+&=
+(X\varphi)(x_0)
+\\
+&=
+x_0\varphi(x_0)
+\\
+&=
+x_0\langle x_0|\varphi\rangle.
+\end{aligned}
+$$
+
+Comme cette égalité vaut pour toute $\varphi\in\Phi$,
+
+$$
+\boxed{
+\langle x_0|X
+=
+x_0\langle x_0|
+}
+$$
+
+au sens dual.
+
+## 6.2 La coordonnée de position
+
+Pour un état test $|\psi\rangle$ avec $\psi\in\Phi$,
+
+$$
+\boxed{
+\psi(x_0)=\langle x_0|\psi\rangle.
+}
+$$
+
+Cette formule est maintenant typée :
+
+- $|\psi\rangle$ est un véritable vecteur de $\Phi\subset\mathcal H$ ;
+- $\langle x_0|$ est une fonctionnelle continue de $\Phi'$ ;
+- le résultat est un nombre complexe.
+
+Pour un vecteur arbitraire de $L^2$, l'évaluation n'est pas définie point par point. La représentation $\psi(x)$ n'est déterminée que presque partout. Les formules avec $\langle x|\psi\rangle$ doivent alors être comprises comme le choix d'un représentant ou comme une égalité presque partout issue de la représentation spectrale.
+
+# 7. Le ket généralisé de position {.parcours-section data-parcours="mathematique"}
+
+Définissons le ket $|x_0\rangle$ par son action sur un bra test :
+
+$$
+\boxed{
+\langle\varphi|x_0\rangle
+=
+\overline{\varphi(x_0)},
+\qquad
+\overline\varphi\in\overline\Phi.
+}
+$$
+
+Cette action est linéaire sur $\overline\Phi$. Ainsi,
+
+$$
+|x_0\rangle\in(\overline\Phi)'.
+$$
+
+## 7.1 Vérification de l'équation propre à droite
+
+Pour tout $\varphi\in\Phi$,
+
+$$
+\begin{aligned}
+\langle\varphi|X|x_0\rangle
+&=
+\langle X\varphi|x_0\rangle
+\\
+&=
+\overline{(X\varphi)(x_0)}
+\\
+&=
+x_0\overline{\varphi(x_0)}
+\\
+&=
+x_0\langle\varphi|x_0\rangle.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+X|x_0\rangle=x_0|x_0\rangle
+}
+$$
+
+au sens des kets généralisés.
+
+## 7.2 Pourquoi dire seulement « $|x_0\rangle$ est une distribution » est incomplet
+
+La distribution $\delta_{x_0}$ est, par convention, une forme linéaire sur $\Phi$ : elle représente naturellement le **bra** $\langle x_0|$.
+
+Le ket $|x_0\rangle$ est la version conjuguée qui agit sur $\overline\Phi$. Les deux objets sont reliés par conjugaison, mais ils n'ont pas exactement le même type.
+
+Dans les calculs réels, cette distinction est souvent invisible parce que la distribution de Dirac est réelle. Elle devient importante dès que les coefficients sont complexes, notamment pour les états généralisés d'impulsion.
+
+::: {.callout-tip title="Retour à la voie physique"}
+Les espaces sont maintenant typés. Les sections suivantes traduisent ce cadre dans les identités de Dirac effectivement utilisées en mécanique quantique.
+:::
+
+# 8. Que signifie $\langle x|x_0\rangle$ ?
+
+La représentation en position d'un ket ordinaire est
+
+$$
+\psi(x)=\langle x|\psi\rangle.
+$$
+
+Pour le ket généralisé $|x_0\rangle$, cette représentation n'est pas une fonction ordinaire de $x$. C'est une distribution.
+
+Définissons son action sur une fonction test $\eta\in\Phi$ par
+
+$$
+\left\langle
+\langle x|x_0\rangle,
+\eta
+\right\rangle
+:=
+\langle\overline\eta|x_0\rangle.
+$$
+
+D'après la définition du ket,
+
+$$
+\langle\overline\eta|x_0\rangle
+=
+\eta(x_0).
+$$
+
+Or la distribution de Dirac est caractérisée par
+
+$$
+\delta_{x_0}(\eta)=\eta(x_0).
+$$
+
+Par conséquent,
+
+$$
+\boxed{
+\langle x|x_0\rangle
+=
+\delta_{x_0}
+}
+$$
+
+comme distribution en la variable $x$.
+
+On écrit habituellement
+
+$$
+\boxed{
+\langle x|x'\rangle=\delta(x-x').
+}
+$$
+
+Cette égalité ne signifie pas que l'on calcule un produit scalaire ordinaire entre deux vecteurs de norme infinie. Elle identifie le noyau distributionnel de l'évaluation.
+
+# 9. Le bra et le ket généralisés d'impulsion {.parcours-section data-parcours="mathematique"}
+
+Le carnet 13 a montré que l'impulsion est diagonale dans la représentation de Fourier. Pour $p_0\in\mathbb R$, définissons le bra généralisé
+
+$$
+\boxed{
+\langle p_0|\varphi\rangle
+=
+\widetilde\varphi(p_0)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+ e^{-ip_0x/\hbar}\varphi(x)dx.
+}
+$$
+
+## 9.1 Continuité sur $\mathcal S$
+
+Nous avons
+
+$$
+|\langle p_0|\varphi\rangle|
+\leq
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}|\varphi(x)|dx.
+$$
+
+Or
+
+$$
+\begin{aligned}
+\int|\varphi(x)|dx
+&=
+\int\frac1{1+x^2}(1+x^2)|\varphi(x)|dx
+\\
+&\leq
+\left(\int\frac{dx}{1+x^2}\right)
+\sup_x(1+x^2)|\varphi(x)|
+\\
+&=
+\pi\sup_x(1+x^2)|\varphi(x)|.
+\end{aligned}
+$$
+
+Le bra $\langle p_0|$ est donc une distribution tempérée.
+
+## 9.2 Vérification de l'équation propre
+
+Pour $\varphi\in\mathcal S$,
+
+$$
+P\varphi=-i\hbar\varphi'.
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\langle p_0|P|\varphi\rangle
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ip_0x/\hbar}(-i\hbar\varphi'(x))dx.
+\end{aligned}
+$$
+
+Une intégration par parties donne
+
+$$
+\begin{aligned}
+\langle p_0|P|\varphi\rangle
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\left(
+-i\hbar[e^{-ip_0x/\hbar}\varphi(x)]_{-\infty}^{+\infty}
++i\hbar\int
+\frac{d}{dx}e^{-ip_0x/\hbar}\varphi(x)dx
+\right)
+\\
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\left(
+ i\hbar\int
+\left(-\frac{ip_0}{\hbar}\right)
+ e^{-ip_0x/\hbar}\varphi(x)dx
+\right)
+\\
+&=
+p_0\langle p_0|\varphi\rangle.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\langle p_0|P=p_0\langle p_0|
+}
+$$
+
+au sens dual.
+
+## 9.3 Le ket d'impulsion
+
+Le ket généralisé est défini par
+
+$$
+\boxed{
+\langle\varphi|p_0\rangle
+=
+\overline{\langle p_0|\varphi\rangle}
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+\overline{\varphi(x)}e^{ip_0x/\hbar}dx.
+}
+$$
+
+Il appartient à $(\overline\Phi)'$.
+
+Sa représentation en position est la fonction généralisée
+
+$$
+\boxed{
+\langle x|p_0\rangle
+=
+\frac1{\sqrt{2\pi\hbar}}e^{ip_0x/\hbar}.
+}
+$$
+
+Cette onde plane n'est pas dans $L^2$, mais elle définit une distribution tempérée.
+
+![Le bra de position évalue une fonction test en un point, tandis que le bra d'impulsion extrait une composante de Fourier. Les kets généralisés sont les objets conjugués correspondants.](assets/14-bras-kets-generalises.png){fig-alt="Schéma montrant une fonction test envoyée vers sa valeur au point x0 par le bra de position et vers sa transformée de Fourier au point p0 par le bra d'impulsion." width="94%"}
+
+# 10. Le noyau mixte $\langle x|p\rangle$
+
+Nous venons d'obtenir
+
+$$
+\langle x|p\rangle
+=
+\frac1{\sqrt{2\pi\hbar}}e^{ipx/\hbar}.
+$$
+
+Par conjugaison,
+
+$$
+\langle p|x\rangle
+=
+\frac1{\sqrt{2\pi\hbar}}e^{-ipx/\hbar}.
+$$
+
+Ces deux noyaux sont exactement ceux de la transformée de Fourier et de son inverse.
+
+Pour $\psi\in\mathcal S$,
+
+$$
+\begin{aligned}
+\langle p|\psi\rangle
+&=
+\int_{\mathbb R}
+\langle p|x\rangle
+\langle x|\psi\rangle dx
+\\
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x)dx
+\\
+&=
+\widetilde\psi(p).
+\end{aligned}
+$$
+
+La notation de Dirac condense donc la transformation intégrale déjà construite rigoureusement au carnet 13.
+
+## 10.1 Vérification dimensionnelle
+
+Comme
+
+$$
+\int |\psi(x)|^2dx=1,
+$$
+
+on a
+
+$$
+[\langle x|\psi\rangle]=L^{-1/2}.
+$$
+
+De même,
+
+$$
+[\langle p|\psi\rangle]=P^{-1/2}.
+$$
+
+Le noyau doit donc avoir la dimension
+
+$$
+[\langle x|p\rangle]
+=(LP)^{-1/2}
+=\hbar^{-1/2},
+$$
+
+ce que fournit bien le facteur $1/\sqrt{2\pi\hbar}$.
+
+# 11. Orthogonalité delta
+
+## 11.1 Position
+
+L'écriture
+
+$$
+\langle x|x'\rangle=\delta(x-x')
+$$
+
+exprime la propriété de reproduction
+
+$$
+\int_{\mathbb R}
+\langle x|x'\rangle f(x')dx'
+=
+f(x).
+$$
+
+Elle remplace l'orthogonalité discrète
+
+$$
+\langle n|m\rangle=\delta_{nm}.
+$$
+
+Mais $\delta(x-x')$ n'est pas un nombre qui vaudrait $0$ ou $+\infty$. C'est une distribution à deux variables.
+
+## 11.2 Impulsion
+
+À partir des ondes planes,
+
+$$
+\begin{aligned}
+\langle p|p'\rangle
+&=
+\int_{\mathbb R}
+\langle p|x\rangle
+\langle x|p'\rangle dx
+\\
+&=
+\frac1{2\pi\hbar}
+\int_{\mathbb R}
+ e^{i(p'-p)x/\hbar}dx.
+\end{aligned}
+$$
+
+Cette intégrale n'existe pas comme intégrale ordinaire. Au sens des distributions de Fourier,
+
+$$
+\frac1{2\pi\hbar}
+\int_{\mathbb R}e^{iqx/\hbar}dx
+=
+\delta(q).
+$$
+
+Avec $q=p'-p$,
+
+$$
+\boxed{
+\langle p|p'\rangle=\delta(p-p').
+}
+$$
+
+## 11.3 Une régularisation sur une fenêtre finie
+
+Sur l'intervalle $[-L/2,L/2]$, posons
+
+$$
+\delta_L(q)
+=
+\frac1{2\pi\hbar}
+\int_{-L/2}^{L/2}e^{iqx/\hbar}dx.
+$$
+
+Pour $q\neq0$,
+
+$$
+\begin{aligned}
+\delta_L(q)
+&=
+\frac1{2\pi\hbar}
+\left[
+\frac{\hbar}{iq}e^{iqx/\hbar}
+\right]_{-L/2}^{L/2}
+\\
+&=
+\frac1{2\pi iq}
+\left(
+e^{iqL/(2\hbar)}-e^{-iqL/(2\hbar)}
+\right)
+\\
+&=
+\frac1{\pi q}
+\sin\left(\frac{qL}{2\hbar}\right).
+\end{aligned}
+$$
+
+Sous la forme $\operatorname{sinc}(u)=\sin u/u$,
+
+$$
+\boxed{
+\delta_L(q)
+=
+\frac{L}{2\pi\hbar}
+\operatorname{sinc}
+\left(\frac{qL}{2\hbar}\right).
+}
+$$
+
+La hauteur centrale croît comme $L$, la largeur décroît comme $1/L$ et l'aire distributionnelle reste égale à $1$. On obtient $\delta(q)$ seulement dans la limite faible $L\to\infty$.
+
+![Les fonctions sinc issues d'une fenêtre spatiale finie deviennent plus hautes et plus étroites lorsque la longueur de la boîte augmente. Elles convergent vers Dirac au sens des distributions.](assets/14-delta-fenetre-finie.png){fig-alt="Trois courbes sinc centrées en zéro pour des fenêtres de tailles croissantes, avec pics plus hauts et plus étroits." width="92%"}
+
+# 12. Résolution faible de l'identité
+
+En dimension finie,
+
+$$
+I=\sum_n|n\rangle\langle n|
+$$
+
+signifie que
+
+$$
+|\psi\rangle
+=
+\sum_n|n\rangle\langle n|\psi\rangle.
+$$
+
+Pour la famille continue de position, on écrit
+
+$$
+\boxed{
+I=\int_{\mathbb R}|x\rangle\langle x|dx.
+}
+$$
+
+Mais l'intégrande n'est pas une famille d'opérateurs bornés de rang un sur $L^2$. L'égalité doit être lue par son action entre fonctions tests.
+
+## 12.1 Vérification en position
+
+Pour $\varphi,\psi\in\Phi$,
+
+$$
+\begin{aligned}
+\left\langle\varphi\middle|
+\int |x\rangle\langle x|dx
+\middle|\psi\right\rangle
+&=
+\int
+\langle\varphi|x\rangle
+\langle x|\psi\rangle dx
+\\
+&=
+\int
+\overline{\varphi(x)}\psi(x)dx
+\\
+&=
+\langle\varphi|\psi\rangle.
+\end{aligned}
+$$
+
+C'est le sens faible de la résolution de l'identité.
+
+## 12.2 Vérification en impulsion
+
+De même,
+
+$$
+\boxed{
+I=\int_{\mathbb R}|p\rangle\langle p|dp
+}
+$$
+
+signifie
+
+$$
+\begin{aligned}
+\langle\varphi|\psi\rangle
+&=
+\int
+\langle\varphi|p\rangle
+\langle p|\psi\rangle dp
+\\
+&=
+\int
+\overline{\widetilde\varphi(p)}
+\widetilde\psi(p)dp.
+\end{aligned}
+$$
+
+Cette égalité est exactement le théorème de Plancherel.
+
+![Une résolution continue de l'identité n'est pas une somme ordinaire de vecteurs de L2. Elle se vérifie en insérant l'expression entre deux fonctions tests et en retrouvant leur produit scalaire.](assets/14-resolution-faible.png){fig-alt="Diagramme montrant une identité continue placée entre un bra test et un ket test, donnant une intégrale d'amplitudes égale au produit scalaire." width="94%"}
+
+# 13. Décomposition continue d'un état
+
+On écrit formellement
+
+$$
+\boxed{
+|\psi\rangle
+=
+\int_{\mathbb R}\psi(x)|x\rangle dx.
+}
+$$
+
+Donnons à cette formule un sens précis.
+
+Pour $\psi\in\Phi$, définissons un ket généralisé $F_\psi$ par
+
+$$
+F_\psi(\overline\varphi)
+=
+\int_{\mathbb R}
+\psi(x)\langle\varphi|x\rangle dx.
+$$
+
+Or
+
+$$
+\langle\varphi|x\rangle
+=
+\overline{\varphi(x)}.
+$$
+
+Donc
+
+$$
+\begin{aligned}
+F_\psi(\overline\varphi)
+&=
+\int\psi(x)\overline{\varphi(x)}dx
+\\
+&=
+\langle\varphi|\psi\rangle.
+\end{aligned}
+$$
+
+Mais le plongement du ket ordinaire $|\psi\rangle$ dans $(\overline\Phi)'$ est précisément
+
+$$
+J_\psi(\overline\varphi)=\langle\varphi|\psi\rangle.
+$$
+
+Ainsi,
+
+$$
+F_\psi=J_\psi.
+$$
+
+L'écriture continue signifie donc :
+
+$$
+\boxed{
+\forall\varphi\in\Phi,
+\qquad
+\left\langle\varphi\middle|
+\int\psi(x)|x\rangle dx
+\right\rangle
+=
+\langle\varphi|\psi\rangle.
+}
+$$
+
+La même démonstration donne
+
+$$
+|\psi\rangle
+=
+\int\widetilde\psi(p)|p\rangle dp
+$$
+
+au sens faible.
+
+# 14. Lien avec la mesure spectrale
+
+La formulation rigoureuse d'une mesure de position reste
+
+$$
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x).
+$$
+
+On écrit souvent
+
+$$
+\boxed{
+E_X(\Delta)
+=
+\int_\Delta|x\rangle\langle x|dx.
+}
+$$
+
+Cette formule est correcte lorsqu'elle est comprise faiblement. En effet,
+
+$$
+\begin{aligned}
+\langle\varphi|E_X(\Delta)|\psi\rangle
+&=
+\int_\Delta
+\overline{\varphi(x)}\psi(x)dx
+\\
+&=
+\int_\Delta
+\langle\varphi|x\rangle
+\langle x|\psi\rangle dx.
+\end{aligned}
+$$
+
+## 14.1 Un point du spectre n'est pas un projecteur de rang un
+
+Pour un singleton $\{x_0\}$,
+
+$$
+E_X(\{x_0\})=0,
+$$
+
+car la multiplication par l'indicatrice d'un ensemble de mesure nulle donne l'opérateur nul sur $L^2$.
+
+Il serait donc faux d'écrire comme égalité d'opérateurs de Hilbert
+
+$$
+E_X(\{x_0\})=|x_0\rangle\langle x_0|.
+$$
+
+Le symbole $|x_0\rangle\langle x_0|$ n'est pas un projecteur borné sur $L^2$.
+
+La densité symbolique
+
+$$
+|x\rangle\langle x|dx
+$$
+
+n'acquiert un sens qu'après intégration sur un ensemble de largeur non nulle et lecture faible.
+
+## 14.2 Probabilité
+
+Pour un état normalisé $\psi$,
+
+$$
+\begin{aligned}
+\mathbb P_\psi(X\in\Delta)
+&=
+\langle\psi|E_X(\Delta)|\psi\rangle
+\\
+&=
+\int_\Delta
+\langle\psi|x\rangle
+\langle x|\psi\rangle dx
+\\
+&=
+\int_\Delta|\psi(x)|^2dx.
+\end{aligned}
+$$
+
+Le langage des bases impropres retrouve donc la formule de Born, mais il ne remplace pas la mesure spectrale qui lui donne son sens global.
+
+# 15. Approcher Dirac : trois limites différentes {.parcours-section data-parcours="mathematique"}
+
+La notation $|x_0\rangle$ peut donner l'impression qu'un état très localisé converge simplement vers une fonction delta. Il faut distinguer trois objets.
+
+## 15.1 Une approximation de Dirac normalisée dans $L^1$
+
+Posons
+
+$$
+\rho_\varepsilon(x)
+=
+\frac1{\sqrt{2\pi}\varepsilon}
+\exp\left[-\frac{(x-x_0)^2}{2\varepsilon^2}\right].
+$$
+
+Alors
+
+$$
+\int\rho_\varepsilon(x)dx=1,
+$$
+
+et pour toute $\varphi\in\mathcal S$,
+
+$$
+\int\rho_\varepsilon(x)\varphi(x)dx
+\longrightarrow
+\varphi(x_0).
+$$
+
+Ainsi,
+
+$$
+\rho_\varepsilon\longrightarrow\delta_{x_0}
+$$
+
+dans $\mathcal S'$.
+
+Mais
+
+$$
+\begin{aligned}
+\|\rho_\varepsilon\|_2^2
+&=
+\frac1{2\pi\varepsilon^2}
+\int e^{-(x-x_0)^2/\varepsilon^2}dx
+\\
+&=
+\frac1{2\sqrt\pi\varepsilon}
+\longrightarrow\infty.
+\end{aligned}
+$$
+
+Ce n'est pas une famille d'états quantiques normalisés.
+
+## 15.2 Une fonction d'onde normalisée dans $L^2$
+
+Considérons
+
+$$
+\psi_\varepsilon(x)
+=
+\frac1{(2\pi\varepsilon^2)^{1/4}}
+\exp\left[-\frac{(x-x_0)^2}{4\varepsilon^2}\right].
+$$
+
+Alors
+
+$$
+\|\psi_\varepsilon\|_2=1.
+$$
+
+Sa densité est
+
+$$
+|\psi_\varepsilon(x)|^2
+=
+\rho_\varepsilon(x).
+$$
+
+Donc
+
+$$
+|\psi_\varepsilon|^2
+\longrightarrow
+\delta_{x_0}
+$$
+
+distributionnellement.
+
+En revanche, la fonction d'onde elle-même ne converge pas vers Dirac. Pour une fonction test $\varphi$,
+
+$$
+\left|
+\int\psi_\varepsilon(x)\varphi(x)dx
+\right|
+$$
+
+est d'ordre $\sqrt\varepsilon$ et tend vers zéro. Ainsi,
+
+$$
+\psi_\varepsilon\longrightarrow0
+$$
+
+dans $\mathcal S'$.
+
+C'est la **densité de probabilité** qui converge vers Dirac, pas le ket normalisé lui-même.
+
+## 15.3 Un ket de cellule à résolution finie
+
+Pour une cellule
+
+$$
+I_\varepsilon
+=
+\left[x_0-\frac\varepsilon2,x_0+\frac\varepsilon2\right],
+$$
+
+la fonction
+
+$$
+\chi_\varepsilon(x)
+=
+\frac1{\sqrt\varepsilon}
+\mathbf1_{I_\varepsilon}(x)
+$$
+
+est un vrai vecteur normalisé de $L^2$.
+
+Pour une fonction régulière $\psi$,
+
+$$
+\begin{aligned}
+\langle\chi_\varepsilon|\psi\rangle
+&=
+\frac1{\sqrt\varepsilon}
+\int_{I_\varepsilon}\psi(x)dx
+\\
+&\simeq
+\psi(x_0)\sqrt\varepsilon.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\psi(x_0)
+\simeq
+\frac{\langle\chi_\varepsilon|\psi\rangle}{\sqrt\varepsilon}.
+}
+$$
+
+Formellement,
+
+$$
+|x_0\rangle
+\sim
+\frac{|\chi_\varepsilon\rangle}{\sqrt\varepsilon}
+$$
+
+lorsque $\varepsilon\to0$. Le facteur divergent explique pourquoi le ket impropre n'est pas normalisable.
+
+![Une fonction d'onde L2 normalisée se resserre mais converge faiblement vers zéro, tandis que sa densité de probabilité converge vers une distribution de Dirac.](assets/14-trois-limites-delta.png){fig-alt="Deux rangées de gaussiennes : fonctions d'onde normalisées qui se resserrent et densités correspondantes dont l'aire reste un et qui convergent vers Dirac." width="94%"}
+
+# 16. Normalisation en boîte et passage de Kronecker à Dirac {.parcours-section data-parcours="mathematique"}
+
+Les ondes planes deviennent de vrais vecteurs normalisés si l'on place temporairement la particule sur un anneau de longueur $L$.
+
+## 16.1 Modes discrets
+
+Avec la condition périodique
+
+$$
+\psi(x+L)=\psi(x),
+$$
+
+les impulsions permises sont
+
+$$
+\boxed{
+p_n=\frac{2\pi\hbar}{L}n,
+\qquad n\in\mathbb Z.
+}
+$$
+
+Les fonctions propres normalisées sont
+
+$$
+\boxed{
+\langle x|n\rangle
+=
+\frac1{\sqrt L}e^{ip_nx/\hbar}.
+}
+$$
+
+Vérifions l'orthogonalité :
+
+$$
+\begin{aligned}
+\langle n|m\rangle
+&=
+\frac1L\int_0^L
+ e^{i(p_m-p_n)x/\hbar}dx
+\\
+&=
+\frac1L\int_0^L
+ e^{2\pi i(m-n)x/L}dx
+\\
+&=
+\delta_{nm}.
+\end{aligned}
+$$
+
+## 16.2 Espacement des impulsions
+
+Deux valeurs successives sont séparées par
+
+$$
+\boxed{
+\Delta p
+=
+p_{n+1}-p_n
+=
+\frac{2\pi\hbar}{L}.
+}
+$$
+
+Le ket continu est normalisé par
+
+$$
+\langle x|p_n\rangle
+=
+\frac1{\sqrt{2\pi\hbar}}e^{ip_nx/\hbar}.
+$$
+
+Comme
+
+$$
+\sqrt{\Delta p}
+\frac1{\sqrt{2\pi\hbar}}
+=
+\frac1{\sqrt L},
+$$
+
+on obtient
+
+$$
+\boxed{
+|n\rangle
+=
+\sqrt{\Delta p}\,|p_n\rangle.
+}
+$$
+
+## 16.3 Limite continue
+
+La résolution discrète
+
+$$
+I=\sum_n|n\rangle\langle n|
+$$
+
+devient
+
+$$
+I
+=
+\sum_n\Delta p\,|p_n\rangle\langle p_n|
+\longrightarrow
+\int_{\mathbb R}|p\rangle\langle p|dp.
+$$
+
+De même,
+
+$$
+\delta_{nm}
+=
+\Delta p\,\langle p_n|p_m\rangle
+$$
+
+conduit à la correspondance
+
+$$
+\boxed{
+\delta(p_n-p_m)
+\sim
+\frac{\delta_{nm}}{\Delta p}.
+}
+$$
+
+Le delta de Dirac porte une dimension inverse de l'impulsion, contrairement au symbole de Kronecker qui est sans dimension.
+
+![Lorsque la longueur de la boîte augmente, l'espacement des impulsions diminue. La somme sur les modes devient une intégrale pondérée par la densité d'états.](assets/14-boite-continu.png){fig-alt="Axes d'impulsion montrant des niveaux espacés pour une petite boîte puis de plus en plus serrés pour une grande boîte, jusqu'à une ligne continue." width="94%"}
+
+# 17. Noyaux distributionnels d'opérateurs {.parcours-section data-parcours="mathematique"}
+
+Les bases impropres permettent d'écrire un opérateur sous la forme d'un noyau :
+
+$$
+(A\psi)(x)
+=
+\int_{\mathbb R}
+\langle x|A|x'\rangle
+\psi(x')dx'.
+$$
+
+Le noyau peut être une fonction ordinaire, mais il est souvent une distribution.
+
+## 17.1 Identité
+
+Comme
+
+$$
+(I\psi)(x)=\psi(x),
+$$
+
+le noyau de l'identité est
+
+$$
+\boxed{
+\langle x|I|x'\rangle
+=
+\delta(x-x').
+}
+$$
+
+## 17.2 Position
+
+Nous voulons
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Donc
+
+$$
+\begin{aligned}
+(X\psi)(x)
+&=
+\int x\delta(x-x')\psi(x')dx'.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\langle x|X|x'\rangle
+=
+x\delta(x-x').
+}
+$$
+
+Comme Dirac impose $x=x'$, on peut aussi écrire $x'\delta(x-x')$.
+
+## 17.3 Impulsion
+
+Cherchons $K_P(x,x')$ tel que
+
+$$
+\int K_P(x,x')\psi(x')dx'
+=
+-i\hbar\frac{d\psi}{dx}(x).
+$$
+
+Prenons
+
+$$
+K_P(x,x')
+=
+-i\hbar\frac{\partial}{\partial x}
+\delta(x-x').
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\int K_P(x,x')\psi(x')dx'
+&=
+-i\hbar\frac{\partial}{\partial x}
+\int\delta(x-x')\psi(x')dx'
+\\
+&=
+-i\hbar\frac{d\psi}{dx}(x).
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\langle x|P|x'\rangle
+=
+-i\hbar\partial_x\delta(x-x').
+}
+$$
+
+Comme
+
+$$
+\partial_x\delta(x-x')
+=
+-\partial_{x'}\delta(x-x'),
+$$
+
+on peut également écrire
+
+$$
+\langle x|P|x'\rangle
+=
+i\hbar\partial_{x'}\delta(x-x').
+$$
+
+## 17.4 Hamiltonien libre
+
+Pour
+
+$$
+H_0=\frac{P^2}{2m}
+=-\frac{\hbar^2}{2m}\partial_x^2,
+$$
+
+on obtient
+
+$$
+\boxed{
+\langle x|H_0|x'\rangle
+=
+-\frac{\hbar^2}{2m}
+\partial_x^2\delta(x-x').
+}
+$$
+
+Les distributions ne servent donc pas seulement à nommer des états propres généralisés. Elles décrivent aussi les noyaux d'opérateurs locaux.
+
+# 18. En quel sens parle-t-on de « base » impropre ?
+
+Une base hilbertienne ordinaire $(e_n)$ est une famille dénombrable de vecteurs de $\mathcal H$ telle que
+
+$$
+\psi=\sum_n\langle e_n|\psi\rangle e_n
+$$
+
+avec convergence dans la norme de Hilbert.
+
+La famille $(|x\rangle)_{x\in\mathbb R}$ diffère sur chaque point :
+
+- ses éléments ne sont pas dans $\mathcal H$ ;
+- elle est indexée continûment ;
+- son « orthogonalité » utilise Dirac, pas Kronecker ;
+- sa décomposition est comprise faiblement ;
+- elle est liée à une mesure spectrale.
+
+> **Question intermédiaire**
+>
+> Une famille non dénombrable d'objets qui ne sont pas dans $L^2$ peut-elle vraiment être une base hilbertienne ? Non : le mot « base » est ici analogique.
+
+Le mot **base** est donc analogique. Les expressions plus précises sont :
+
+- famille complète de vecteurs propres généralisés ;
+- représentation spectrale continue ;
+- base généralisée ;
+- base impropre.
+
+## 18.1 Le théorème de Gelfand--Maurin
+
+Sous des hypothèses techniques — notamment un triplet nucléaire approprié et une observable auto-adjointe — le théorème de Gelfand--Maurin permet de réaliser la décomposition spectrale à l'aide de fonctionnelles propres généralisées.
+
+Dans nos exemples :
+
+- $X$ possède les fonctionnelles d'évaluation $\langle x|$ ;
+- $P$ possède les fonctionnelles de Fourier $\langle p|$ ;
+- la mesure spectrale organise leur complétude.
+
+Nous n'avons pas besoin de démontrer ce théorème général pour vérifier directement les constructions de $X$ et de $P$ sur $\mathcal S(\mathbb R)$.
+
+::: {.callout-note title="La hiérarchie à retenir"}
+La structure fondamentale est :
+
+$$
+\text{opérateur auto-adjoint}
+\longrightarrow
+\text{mesure spectrale}
+\longrightarrow
+\text{représentation spectrale}.
+$$
+
+Une base impropre est une réalisation particulièrement commode de cette représentation, pas un remplacement du théorème spectral.
+:::
+
+# 19. Mini-labs Python
+
+## 19.1 Évaluation ponctuelle et norme $L^2$ {.parcours-section data-parcours="mathematique"}
+
+Le premier mini-lab montre que des pics de hauteur fixe peuvent avoir une norme $L^2$ arbitrairement petite.
+
+```python
+#| label: evaluation-discontinue
+#| fig-cap: "Pics de hauteur fixe dont la norme L2 tend vers zéro."
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2, 2, 4000)
+for n in [1, 2, 4, 8]:
+    phi = np.exp(-(n*x)**2)
+    norm = np.sqrt(np.trapezoid(np.abs(phi)**2, x))
+    plt.plot(x, phi, label=fr"$n={n}$, $\|\varphi_n\|_2\approx{norm:.3f}$")
+
+plt.xlabel("x")
+plt.ylabel(r"$\varphi_n(x)$")
+plt.title("L'évaluation au centre reste égale à 1")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+## 19.2 Fonction d'onde localisée et densité {.parcours-section data-parcours="physique"}
+
+Le second mini-lab compare la fonction d'onde $L^2$ normalisée et sa densité.
+
+```python
+#| label: onde-et-densite-localisees
+#| fig-cap: "Une fonction d'onde normalisée et sa densité lorsque la largeur diminue."
+
+x = np.linspace(-3, 3, 5000)
+
+for eps in [0.8, 0.4, 0.2]:
+    psi = (2*np.pi*eps**2)**(-0.25) * np.exp(-x**2/(4*eps**2))
+    rho = np.abs(psi)**2
+    print(
+        f"eps={eps:0.2f}  "
+        f"norme psi={np.trapezoid(np.abs(psi)**2, x):.6f}  "
+        f"intégrale psi={np.trapezoid(psi, x):.6f}  "
+        f"intégrale rho={np.trapezoid(rho, x):.6f}"
+    )
+
+fig, ax = plt.subplots()
+for eps in [0.8, 0.4, 0.2]:
+    psi = (2*np.pi*eps**2)**(-0.25) * np.exp(-x**2/(4*eps**2))
+    ax.plot(x, np.abs(psi)**2, label=fr"$\varepsilon={eps}$")
+ax.set_xlabel("x")
+ax.set_ylabel(r"$|\psi_\varepsilon(x)|^2$")
+ax.set_title("La densité se concentre en conservant une aire égale à 1")
+ax.legend()
+plt.tight_layout()
+plt.show()
+```
+
+## 19.3 Dirac comme limite faible d'une fenêtre finie {.parcours-section data-parcours="mathematique"}
+
+```python
+#| label: sinc-vers-dirac
+#| fig-cap: "Régularisations sinc de Dirac obtenues avec des fenêtres spatiales finies."
+
+hbar = 1.0
+q = np.linspace(-8, 8, 5000)
+
+for L in [4, 8, 16]:
+    # np.sinc(z) = sin(pi z)/(pi z)
+    delta_L = L/(2*np.pi*hbar) * np.sinc(q*L/(2*np.pi*hbar))
+    plt.plot(q, delta_L, label=fr"$L={L}$")
+
+plt.xlabel("q")
+plt.ylabel(r"$\delta_L(q)$")
+plt.title("Hauteur croissante, largeur décroissante")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+# 20. Exercices corrigés
+
+## Exercice 1 — L'évaluation n'est pas continue sur $L^2$ {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Pour
+
+$$
+\varphi_n(x)=e^{-n^2x^2},
+$$
+
+calculer $\varphi_n(0)$ et $\|\varphi_n\|_2$. En déduire que l'évaluation en $0$ n'est pas continue pour la norme $L^2$.
+
+### Correction
+
+On a immédiatement
+
+$$
+\varphi_n(0)=1.
+$$
+
+Ensuite,
+
+$$
+\begin{aligned}
+\|\varphi_n\|_2^2
+&=
+\int e^{-2n^2x^2}dx
+\\
+&=
+\frac1{\sqrt2n}
+\int e^{-u^2}du
+\\
+&=
+\frac{\sqrt\pi}{\sqrt2n}.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\|\varphi_n\|_2
+=
+\frac{\pi^{1/4}}{2^{1/4}\sqrt n}
+\longrightarrow0.
+$$
+
+Une forme linéaire continue $L$ sur $L^2$ vérifierait
+
+$$
+|L(\varphi)|\leq C\|\varphi\|_2.
+$$
+
+Pour l'évaluation, cela imposerait
+
+$$
+1=|\varphi_n(0)|
+\leq C\|\varphi_n\|_2
+\longrightarrow0,
+$$
+
+contradiction.
+
+## Exercice 2 — Dirac est un vecteur propre généralisé de $X$ {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Définir l'action duale de $X$ sur $T\in\mathcal S'$ par
+
+$$
+(X'T)(\varphi)=T(X\varphi).
+$$
+
+Montrer que
+
+$$
+X'\delta_{x_0}=x_0\delta_{x_0}.
+$$
+
+### Correction
+
+Pour toute $\varphi\in\mathcal S$,
+
+$$
+\begin{aligned}
+(X'\delta_{x_0})(\varphi)
+&=
+\delta_{x_0}(X\varphi)
+\\
+&=
+(X\varphi)(x_0)
+\\
+&=
+x_0\varphi(x_0)
+\\
+&=
+(x_0\delta_{x_0})(\varphi).
+\end{aligned}
+$$
+
+Deux distributions égales sur toutes les fonctions tests sont égales. Donc
+
+$$
+X'\delta_{x_0}=x_0\delta_{x_0}.
+$$
+
+## Exercice 3 — Onde plane comme vecteur propre généralisé de $P$ {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Posons
+
+$$
+T_p(\varphi)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\varphi(x)dx.
+$$
+
+Montrer que
+
+$$
+T_p(P\varphi)=pT_p(\varphi).
+$$
+
+### Correction
+
+Nous calculons
+
+$$
+T_p(P\varphi)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}(-i\hbar\varphi')dx.
+$$
+
+L'intégration par parties est permise car $\varphi\in\mathcal S$ :
+
+$$
+[e^{-ipx/\hbar}\varphi(x)]_{-\infty}^{+\infty}=0.
+$$
+
+Donc
+
+$$
+\begin{aligned}
+T_p(P\varphi)
+&=
+\frac{i\hbar}{\sqrt{2\pi\hbar}}
+\int
+\left(-\frac{ip}{\hbar}\right)
+ e^{-ipx/\hbar}\varphi(x)dx
+\\
+&=
+pT_p(\varphi).
+\end{aligned}
+$$
+
+## Exercice 4 — Résolution faible en position {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Vérifier pour
+
+$$
+\varphi(x)=e^{-x^2},
+\qquad
+\psi(x)=(1+ix)e^{-x^2},
+$$
+
+que
+
+$$
+\langle\varphi|\psi\rangle
+=
+\int\langle\varphi|x\rangle\langle x|\psi\rangle dx.
+$$
+
+Calculer le résultat.
+
+### Correction
+
+Nous avons
+
+$$
+\langle\varphi|x\rangle
+=
+\overline{\varphi(x)}=e^{-x^2},
+$$
+
+et
+
+$$
+\langle x|\psi\rangle
+=(1+ix)e^{-x^2}.
+$$
+
+Ainsi,
+
+$$
+\begin{aligned}
+\int\langle\varphi|x\rangle\langle x|\psi\rangle dx
+&=
+\int(1+ix)e^{-2x^2}dx
+\\
+&=
+\int e^{-2x^2}dx
++i\int xe^{-2x^2}dx.
+\end{aligned}
+$$
+
+La seconde intégrale est nulle par parité. La première vaut
+
+$$
+\sqrt{\frac\pi2}.
+$$
+
+Donc
+
+$$
+\boxed{
+\langle\varphi|\psi\rangle
+=
+\sqrt{\frac\pi2}.
+}
+$$
+
+## Exercice 5 — De la boîte au continuum {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Sur un anneau de longueur $L$, montrer que
+
+$$
+|n\rangle=\sqrt{\Delta p}\,|p_n\rangle,
+\qquad
+\Delta p=\frac{2\pi\hbar}{L}.
+$$
+
+En déduire la limite de la résolution de l'identité.
+
+### Correction
+
+Les représentations en position sont
+
+$$
+\langle x|n\rangle
+=
+\frac1{\sqrt L}e^{ip_nx/\hbar}
+$$
+
+et
+
+$$
+\langle x|p_n\rangle
+=
+\frac1{\sqrt{2\pi\hbar}}e^{ip_nx/\hbar}.
+$$
+
+Or
+
+$$
+\sqrt{\Delta p}
+\frac1{\sqrt{2\pi\hbar}}
+=
+\sqrt{\frac{2\pi\hbar}{L}}
+\frac1{\sqrt{2\pi\hbar}}
+=
+\frac1{\sqrt L}.
+$$
+
+Donc
+
+$$
+|n\rangle=\sqrt{\Delta p}|p_n\rangle.
+$$
+
+Alors
+
+$$
+\sum_n|n\rangle\langle n|
+=
+\sum_n\Delta p|p_n\rangle\langle p_n|.
+$$
+
+Lorsque $L\to\infty$, $\Delta p\to0$ et la somme de Riemann devient
+
+$$
+\boxed{
+I=\int|p\rangle\langle p|dp.
+}
+$$
+
+## Exercice 6 — Noyau de l'impulsion {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Vérifier que
+
+$$
+K_P(x,x')=-i\hbar\partial_x\delta(x-x')
+$$
+
+représente l'opérateur impulsion.
+
+### Correction
+
+Pour $\psi\in\mathcal S$,
+
+$$
+\begin{aligned}
+\int K_P(x,x')\psi(x')dx'
+&=
+-i\hbar
+\int\partial_x\delta(x-x')\psi(x')dx'
+\\
+&=
+-i\hbar\partial_x
+\int\delta(x-x')\psi(x')dx'
+\\
+&=
+-i\hbar\partial_x\psi(x).
+\end{aligned}
+$$
+
+On retrouve bien
+
+$$
+(P\psi)(x)=-i\hbar\psi'(x).
+$$
+
+## Exercice 7 — Localisation et limite distributionnelle {.parcours-section data-parcours="physique"}
+
+**Énoncé.** Pour
+
+$$
+\psi_\varepsilon(x)
+=
+(2\pi\varepsilon^2)^{-1/4}
+ e^{-x^2/(4\varepsilon^2)},
+$$
+
+montrer que $\|\psi_\varepsilon\|_2=1$, que $|\psi_\varepsilon|^2\to\delta_0$ dans $\mathcal S'$, mais que $\psi_\varepsilon\to0$ dans $\mathcal S'$.
+
+### Correction
+
+Le module carré est
+
+$$
+|\psi_\varepsilon(x)|^2
+=
+\frac1{\sqrt{2\pi}\varepsilon}
+ e^{-x^2/(2\varepsilon^2)}.
+$$
+
+Son intégrale vaut $1$, donc $\|\psi_\varepsilon\|_2=1$.
+
+Pour $\varphi\in\mathcal S$, avec $x=\varepsilon u$,
+
+$$
+\int|\psi_\varepsilon(x)|^2\varphi(x)dx
+=
+\int
+\frac{e^{-u^2/2}}{\sqrt{2\pi}}
+\varphi(\varepsilon u)du.
+$$
+
+Par convergence dominée,
+
+$$
+\longrightarrow
+\varphi(0).
+$$
+
+Donc $|\psi_\varepsilon|^2\to\delta_0$.
+
+Pour la fonction d'onde,
+
+$$
+\int\psi_\varepsilon(x)\varphi(x)dx
+=
+(2\pi)^{-1/4}\varepsilon^{1/2}
+\int e^{-u^2/4}\varphi(\varepsilon u)du.
+$$
+
+L'intégrale en $u$ reste bornée, tandis que le facteur $\varepsilon^{1/2}$ tend vers zéro. Donc
+
+$$
+\psi_\varepsilon\to0
+$$
+
+dans $\mathcal S'$.
+
+## Exercice 8 — Pourquoi $E_X(\{x_0\})=0$ {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Montrer que le projecteur spectral de $X$ associé au singleton $\{x_0\}$ est nul sur $L^2(\mathbb R)$. Expliquer pourquoi cela ne contredit pas $x_0\in\sigma(X)$.
+
+### Correction
+
+Par définition,
+
+$$
+(E_X(\{x_0\})\psi)(x)
+=
+\mathbf1_{\{x_0\}}(x)\psi(x).
+$$
+
+La fonction indicatrice du singleton est nulle presque partout. Donc
+
+$$
+E_X(\{x_0\})\psi=0
+$$
+
+dans $L^2$ pour tout $\psi$ :
+
+$$
+\boxed{E_X(\{x_0\})=0.}
+$$
+
+Cela signifie que $X$ ne possède pas de sous-espace propre de Hilbert associé à $x_0$. Le point $x_0$ appartient néanmoins au spectre continu : $X-x_0I$ n'a pas d'inverse borné défini partout, et il existe des états normalisés de plus en plus localisés autour de $x_0$ pour lesquels
+
+$$
+\|(X-x_0)\psi_\varepsilon\|
+\longrightarrow0.
+$$
+
+# 21. Synthèse
+
+Nous pouvons maintenant lire correctement les écritures du spectre continu.
+
+## 21.1 Les espaces
+
+Du côté des kets,
+
+$$
+\boxed{
+\mathcal S(\mathbb R)
+\subset
+L^2(\mathbb R)
+\subset
+\Phi^\times\simeq(\overline\Phi)'.
+}
+$$
+
+Du côté des bras, les distributions tempérées appartiennent au dual linéaire
+
+$$
+\Phi'=\mathcal S'(\mathbb R).
+$$
+
+L'espace de Schwartz fournit les fonctions tests, $L^2$ reste l'espace des états normalisables, et les deux duals accueillent les bras et kets généralisés nécessaires au spectre continu.
+
+## 21.2 Les bras et kets généralisés
+
+Avec notre convention de linéarité,
+
+$$
+\begin{aligned}
+\langle x|&\in\Phi',
+&\langle x|\varphi\rangle&=\varphi(x),
+\\
+|x\rangle&\in(\overline\Phi)',
+&\langle\varphi|x\rangle&=\overline{\varphi(x)},
+\\
+\langle p|\varphi\rangle
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\varphi(x)dx.
+\end{aligned}
+$$
+
+## 21.3 Les noyaux
+
+$$
+\boxed{
+\langle x|x'\rangle
+=
+\delta(x-x'),
+}
+$$
+
+$$
+\boxed{
+\langle x|p\rangle
+=
+\frac1{\sqrt{2\pi\hbar}}e^{ipx/\hbar},
+}
+$$
+
+$$
+\boxed{
+\langle p|p'\rangle
+=
+\delta(p-p').
+}
+$$
+
+Ces égalités sont distributionnelles.
+
+## 21.4 Les résolutions
+
+$$
+\boxed{
+I
+=
+\int|x\rangle\langle x|dx
+=
+\int|p\rangle\langle p|dp
+}
+$$
+
+signifie que les égalités deviennent vraies après insertion entre des vecteurs tests. Elles sont les écritures faibles des représentations spectrales de $X$ et de $P$.
+
+## 21.5 La règle de prudence
+
+Avant de manipuler un symbole continu, il faut demander :
+
+1. appartient-il à $L^2$, à $\Phi'$ ou à $(\overline\Phi)'$ ?
+2. l'égalité est-elle une égalité de fonctions, presque partout, de distributions ou une égalité faible d'opérateurs ?
+3. l'intégrale est-elle ordinaire, une intégrale de Fourier ou une résolution spectrale ?
+4. quelle quantité correspond à une probabilité expérimentale de résolution finie ?
+
+::: {.callout-important title="Les deux voies se rejoignent"}
+Quelle que soit la profondeur suivie, quatre règles doivent être acquises avant les potentiels unidimensionnels :
+
+1. $|x\rangle$ et $|p\rangle$ ne sont pas des vecteurs normalisables de $L^2$ ;
+2. les probabilités portent sur des ensembles de résultats ;
+3. les résolutions continues sont spectrales ou faibles, et non des sommes ordinaires ;
+4. Fourier relie les amplitudes de position et d'impulsion du même état.
+
+La [suite sur l'équation de Schrödinger](15-schrodinger-potentiels-1d.qmd) peut maintenant utiliser ces écritures sans rouvrir à chaque ligne toute leur construction fonctionnelle.
+:::
+
+# 22. Vers le carnet 15
+
+Les carnets 10 à 14 ont construit le cadre continu :
+
+$$
+L^2
+\longrightarrow
+\text{opérateurs auto-adjoints}
+\longrightarrow
+\text{mesures spectrales}
+\longrightarrow
+\text{Fourier}
+\longrightarrow
+\text{bases impropres}.
+$$
+
+Nous pouvons maintenant employer la représentation position sans ambiguïté pour étudier la dynamique d'une particule soumise à un potentiel :
+
+$$
+\boxed{
+i\hbar\frac{\partial\psi}{\partial t}
+=
+\left[
+-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}
++V(x)
+\right]\psi.
+}
+$$
+
+Le carnet 15 examinera :
+
+- la particule libre ;
+- le puits infini et le puits fini ;
+- la marche et la barrière de potentiel ;
+- les états liés et les états de diffusion ;
+- la réflexion, la transmission et l'effet tunnel ;
+- le courant de probabilité.
+
+Les fonctions propres de diffusion ne seront souvent pas normalisables dans $L^2$. Le langage construit ici permettra de les utiliser correctement comme états généralisés tout en formant des paquets d'ondes physiques.
+
+# Repères terminologiques français–anglais
+
+| Français | English |
+|---|---|
+| fonction test | test function |
+| espace de Schwartz | Schwartz space |
+| distribution tempérée | tempered distribution |
+| distribution de Dirac | Dirac distribution |
+| triplet de Gelfand | Gelfand triple / rigged Hilbert space |
+| dual linéaire | linear dual |
+| espace conjugué | conjugate vector space |
+| antidual | antidual |
+| bra généralisé | generalized bra |
+| ket généralisé | generalized ket |
+| vecteur propre généralisé | generalized eigenvector |
+| base impropre | improper / generalized basis |
+| résolution faible de l'identité | weak resolution of the identity |
+| noyau distributionnel | distributional kernel |
+| normalisation en boîte | box normalization |
+| densité d'états | density of states |
+| delta de Kronecker | Kronecker delta |
+| delta de Dirac | Dirac delta |
+
+# Sources et prolongements
+
+- I. M. Gelfand et N. Ya. Vilenkin, *Generalized Functions, vol. 4: Applications of Harmonic Analysis*, Academic Press.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, vol. I: Functional Analysis*, Academic Press.
+- B. C. Hall, *Quantum Theory for Mathematicians*, Springer.
+- A. Bohm et M. Gadella, *Dirac Kets, Gamow Vectors and Gelfand Triplets*, Springer.
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*.
+- R. de la Madrid, « The role of the rigged Hilbert space in quantum mechanics », *European Journal of Physics* 26, 287–312 (2005).
+- P. A. M. Dirac, *The Principles of Quantum Mechanics*, Oxford University Press.

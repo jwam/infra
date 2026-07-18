@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1480" viewBox="0 0 760 1480" role="img" aria-labelledby="title desc">
+  <title id="title">Fusion ZX de deux circuits de CNOT</title>
+  <desc id="desc">Le circuit A et le circuit B sont traduits séparément en spiders. Dans chaque cas les deux spiders verts du contrôle fusionnent et donnent le même réseau final.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+  <style>
+    .outer{fill:#fff;stroke:#b9c2c8;stroke-width:2}
+    .panel{fill:#f8fafb;stroke:#cbd2d7;stroke-width:2}
+    .wire{stroke:#222;stroke-width:4;fill:none}
+    .z{fill:#4caf68;stroke:#176b31;stroke-width:3.5}
+    .x{fill:#e4616b;stroke:#8d202b;stroke-width:3.5}
+    .title{font:700 28px system-ui,sans-serif;fill:#13242d}
+    .head{font:700 23px system-ui,sans-serif;fill:#173746}
+    .label{font:20px system-ui,sans-serif;fill:#25343b}
+    .node{font:700 17px system-ui,sans-serif;fill:#fff}
+    .small{font:18px system-ui,sans-serif;fill:#46545b}
+    .rule{font:700 20px system-ui,sans-serif;fill:#7a3d00}
+  </style>
+  <rect x="10" y="10" width="740" height="1460" rx="22" class="outer"/>
+  <text x="380" y="48" text-anchor="middle" class="title">Deux ordres, un même diagramme fusionné</text>
+
+  <rect x="35" y="75" width="690" height="665" rx="18" class="panel"/>
+  <text x="65" y="112" class="head">Chemin A : CNOT(1→2), puis CNOT(1→3)</text>
+  <text x="68" y="166" class="small">circuit</text>
+  <line x1="135" y1="155" x2="650" y2="155" class="wire"/>
+  <line x1="135" y1="215" x2="650" y2="215" class="wire"/>
+  <line x1="135" y1="275" x2="650" y2="275" class="wire"/>
+  <circle cx="300" cy="155" r="9" fill="#222"/>
+  <line x1="300" y1="164" x2="300" y2="215" class="wire"/>
+  <circle cx="300" cy="215" r="21" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="285" y1="215" x2="315" y2="215" class="wire"/>
+  <line x1="300" y1="200" x2="300" y2="230" class="wire"/>
+  <circle cx="500" cy="155" r="9" fill="#222"/>
+  <line x1="500" y1="164" x2="500" y2="275" class="wire"/>
+  <circle cx="500" cy="275" r="21" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="485" y1="275" x2="515" y2="275" class="wire"/>
+  <line x1="500" y1="260" x2="500" y2="290" class="wire"/>
+
+  <line x1="380" y1="310" x2="380" y2="350" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="340" class="small">traduire</text>
+
+  <text x="68" y="405" class="small">ZX</text>
+  <line x1="135" y1="395" x2="650" y2="395" class="wire"/>
+  <line x1="135" y1="455" x2="650" y2="455" class="wire"/>
+  <line x1="135" y1="515" x2="650" y2="515" class="wire"/>
+  <circle cx="300" cy="395" r="23" class="z"/>
+  <circle cx="500" cy="395" r="23" class="z"/>
+  <text x="300" y="401" text-anchor="middle" class="node">Z</text>
+  <text x="500" y="401" text-anchor="middle" class="node">Z</text>
+  <circle cx="300" cy="455" r="23" class="x"/>
+  <circle cx="500" cy="515" r="23" class="x"/>
+  <text x="300" y="461" text-anchor="middle" class="node">X</text>
+  <text x="500" y="521" text-anchor="middle" class="node">X</text>
+  <line x1="300" y1="418" x2="300" y2="432" class="wire"/>
+  <line x1="500" y1="418" x2="500" y2="492" class="wire"/>
+  <text x="630" y="365" text-anchor="end" class="small">facteur 2</text>
+
+  <line x1="380" y1="548" x2="380" y2="588" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="578" class="rule">fusion Z</text>
+
+  <text x="68" y="644" class="small">forme réduite</text>
+  <line x1="135" y1="635" x2="650" y2="635" class="wire"/>
+  <line x1="135" y1="675" x2="650" y2="675" class="wire"/>
+  <line x1="135" y1="715" x2="650" y2="715" class="wire"/>
+  <circle cx="340" cy="635" r="25" class="z"/>
+  <text x="340" y="642" text-anchor="middle" class="node">Z</text>
+  <circle cx="500" cy="675" r="23" class="x"/>
+  <circle cx="535" cy="715" r="23" class="x"/>
+  <text x="500" y="681" text-anchor="middle" class="node">X</text>
+  <text x="535" y="721" text-anchor="middle" class="node">X</text>
+  <path d="M362 645 C410 655 440 665 477 672" class="wire"/>
+  <path d="M360 652 C420 690 465 707 512 713" class="wire"/>
+
+  <rect x="35" y="755" width="690" height="665" rx="18" class="panel"/>
+  <text x="65" y="787" class="head">Chemin B : CNOT(1→3), puis CNOT(1→2)</text>
+  <text x="68" y="841" class="small">circuit</text>
+  <line x1="135" y1="830" x2="650" y2="830" class="wire"/>
+  <line x1="135" y1="890" x2="650" y2="890" class="wire"/>
+  <line x1="135" y1="950" x2="650" y2="950" class="wire"/>
+  <circle cx="300" cy="830" r="9" fill="#222"/>
+  <line x1="300" y1="839" x2="300" y2="950" class="wire"/>
+  <circle cx="300" cy="950" r="21" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="285" y1="950" x2="315" y2="950" class="wire"/>
+  <line x1="300" y1="935" x2="300" y2="965" class="wire"/>
+  <circle cx="500" cy="830" r="9" fill="#222"/>
+  <line x1="500" y1="839" x2="500" y2="890" class="wire"/>
+  <circle cx="500" cy="890" r="21" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="485" y1="890" x2="515" y2="890" class="wire"/>
+  <line x1="500" y1="875" x2="500" y2="905" class="wire"/>
+
+  <line x1="380" y1="985" x2="380" y2="1025" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="1015" class="small">traduire</text>
+
+  <text x="68" y="1080" class="small">ZX</text>
+  <line x1="135" y1="1070" x2="650" y2="1070" class="wire"/>
+  <line x1="135" y1="1130" x2="650" y2="1130" class="wire"/>
+  <line x1="135" y1="1190" x2="650" y2="1190" class="wire"/>
+  <circle cx="300" cy="1070" r="23" class="z"/>
+  <circle cx="500" cy="1070" r="23" class="z"/>
+  <text x="300" y="1076" text-anchor="middle" class="node">Z</text>
+  <text x="500" y="1076" text-anchor="middle" class="node">Z</text>
+  <circle cx="500" cy="1130" r="23" class="x"/>
+  <circle cx="300" cy="1190" r="23" class="x"/>
+  <text x="500" y="1136" text-anchor="middle" class="node">X</text>
+  <text x="300" y="1196" text-anchor="middle" class="node">X</text>
+  <line x1="500" y1="1093" x2="500" y2="1107" class="wire"/>
+  <line x1="300" y1="1093" x2="300" y2="1167" class="wire"/>
+  <text x="630" y="1040" text-anchor="end" class="small">facteur 2</text>
+
+  <line x1="380" y1="1223" x2="380" y2="1263" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="1253" class="rule">fusion Z</text>
+
+  <text x="68" y="1319" class="small">même forme</text>
+  <line x1="135" y1="1310" x2="650" y2="1310" class="wire"/>
+  <line x1="135" y1="1350" x2="650" y2="1350" class="wire"/>
+  <line x1="135" y1="1390" x2="650" y2="1390" class="wire"/>
+  <circle cx="340" cy="1310" r="25" class="z"/>
+  <text x="340" y="1317" text-anchor="middle" class="node">Z</text>
+  <circle cx="500" cy="1350" r="23" class="x"/>
+  <circle cx="535" cy="1390" r="23" class="x"/>
+  <text x="500" y="1356" text-anchor="middle" class="node">X</text>
+  <text x="535" y="1396" text-anchor="middle" class="node">X</text>
+  <path d="M362 1320 C410 1330 440 1340 477 1347" class="wire"/>
+  <path d="M360 1327 C420 1365 465 1382 512 1388" class="wire"/>
+
+  <text x="380" y="1444" text-anchor="middle" class="head">Les deux réductions coïncident exactement.</text>
+</svg>

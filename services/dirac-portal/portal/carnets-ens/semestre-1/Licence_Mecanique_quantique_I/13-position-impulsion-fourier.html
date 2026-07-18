@@ -1,0 +1,3639 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Position, impulsion et transformée de Fourier – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#entrée-dans-le-carnet" id="toc-entrée-dans-le-carnet" class="nav-link active" data-scroll-target="#entrée-dans-le-carnet">Entrée dans le carnet</a>
+  <ul class="collapse">
+  <li><a href="#conventions" id="toc-conventions" class="nav-link" data-scroll-target="#conventions">Conventions</a></li>
+  </ul></li>
+  <li><a href="#une-représentation-nest-pas-un-nouvel-état" id="toc-une-représentation-nest-pas-un-nouvel-état" class="nav-link" data-scroll-target="#une-représentation-nest-pas-un-nouvel-état">1. Une représentation n’est pas un nouvel état</a>
+  <ul class="collapse">
+  <li><a href="#le-modèle-fini-à-garder-en-tête" id="toc-le-modèle-fini-à-garder-en-tête" class="nav-link" data-scroll-target="#le-modèle-fini-à-garder-en-tête">1.1 Le modèle fini à garder en tête</a></li>
+  <li><a href="#ce-qui-doit-rester-invariant" id="toc-ce-qui-doit-rester-invariant" class="nav-link" data-scroll-target="#ce-qui-doit-rester-invariant">1.2 Ce qui doit rester invariant</a></li>
+  <li><a href="#notation-abstraite-sans-bases-impropres" id="toc-notation-abstraite-sans-bases-impropres" class="nav-link" data-scroll-target="#notation-abstraite-sans-bases-impropres">1.3 Notation abstraite sans bases impropres</a></li>
+  </ul></li>
+  <li><a href="#la-position-est-déjà-diagonale-dans-la-représentation-position" id="toc-la-position-est-déjà-diagonale-dans-la-représentation-position" class="nav-link" data-scroll-target="#la-position-est-déjà-diagonale-dans-la-représentation-position">2. La position est déjà diagonale dans la représentation position</a></li>
+  <li><a href="#pourquoi-limpulsion-est-une-dérivée" id="toc-pourquoi-limpulsion-est-une-dérivée" class="nav-link" data-scroll-target="#pourquoi-limpulsion-est-une-dérivée">3. Pourquoi l’impulsion est une dérivée</a>
+  <ul class="collapse">
+  <li><a href="#traduire-un-état" id="toc-traduire-un-état" class="nav-link" data-scroll-target="#traduire-un-état">3.1 Traduire un état</a></li>
+  <li><a href="#une-phase-spatiale-uniforme" id="toc-une-phase-spatiale-uniforme" class="nav-link" data-scroll-target="#une-phase-spatiale-uniforme">3.2 Une phase spatiale uniforme</a></li>
+  <li><a href="#domaine-de-limpulsion" id="toc-domaine-de-limpulsion" class="nav-link" data-scroll-target="#domaine-de-limpulsion">3.3 Domaine de l’impulsion</a></li>
+  </ul></li>
+  <li><a href="#chercher-une-représentation-qui-diagonalise-la-dérivée" id="toc-chercher-une-représentation-qui-diagonalise-la-dérivée" class="nav-link" data-scroll-target="#chercher-une-représentation-qui-diagonalise-la-dérivée">4. Chercher une représentation qui diagonalise la dérivée</a></li>
+  <li><a href="#définition-de-la-transformée-de-fourier-quantique" id="toc-définition-de-la-transformée-de-fourier-quantique" class="nav-link" data-scroll-target="#définition-de-la-transformée-de-fourier-quantique">5. Définition de la transformée de Fourier quantique</a>
+  <ul class="collapse">
+  <li><a href="#vérification-des-dimensions" id="toc-vérification-des-dimensions" class="nav-link" data-scroll-target="#vérification-des-dimensions">5.1 Vérification des dimensions</a></li>
+  <li><a href="#pourquoi-le-signe-moins" id="toc-pourquoi-le-signe-moins" class="nav-link" data-scroll-target="#pourquoi-le-signe-moins">5.2 Pourquoi le signe moins ?</a></li>
+  <li><a href="#fourier-comme-analyse-des-oscillations" id="toc-fourier-comme-analyse-des-oscillations" class="nav-link" data-scroll-target="#fourier-comme-analyse-des-oscillations">5.3 Fourier comme analyse des oscillations</a></li>
+  </ul></li>
+  <li><a href="#exemple-entièrement-calculé-transformée-dun-paquet-gaussien" id="toc-exemple-entièrement-calculé-transformée-dun-paquet-gaussien" class="nav-link" data-scroll-target="#exemple-entièrement-calculé-transformée-dun-paquet-gaussien">6. Exemple entièrement calculé : transformée d’un paquet gaussien</a>
+  <ul class="collapse">
+  <li><a href="#normalisation-en-position" id="toc-normalisation-en-position" class="nav-link" data-scroll-target="#normalisation-en-position">6.1 Normalisation en position</a></li>
+  <li><a href="#calcul-de-la-transformée" id="toc-calcul-de-la-transformée" class="nav-link" data-scroll-target="#calcul-de-la-transformée">6.2 Calcul de la transformée</a></li>
+  <li><a href="#lecture-du-résultat" id="toc-lecture-du-résultat" class="nav-link" data-scroll-target="#lecture-du-résultat">6.3 Lecture du résultat</a></li>
+  </ul></li>
+  <li><a href="#la-transformée-inverse-sans-invoquer-encore-les-kets-continus" id="toc-la-transformée-inverse-sans-invoquer-encore-les-kets-continus" class="nav-link" data-scroll-target="#la-transformée-inverse-sans-invoquer-encore-les-kets-continus">7. La transformée inverse sans invoquer encore les kets continus</a>
+  <ul class="collapse">
+  <li><a href="#le-calcul-formel-et-son-problème" id="toc-le-calcul-formel-et-son-problème" class="nav-link" data-scroll-target="#le-calcul-formel-et-son-problème">7.1 Le calcul formel et son problème</a></li>
+  <li><a href="#régularisation-gaussienne" id="toc-régularisation-gaussienne" class="nav-link" data-scroll-target="#régularisation-gaussienne">7.2 Régularisation gaussienne</a></li>
+  </ul></li>
+  <li><a href="#théorème-de-plancherel-fourier-est-unitaire" id="toc-théorème-de-plancherel-fourier-est-unitaire" class="nav-link" data-scroll-target="#théorème-de-plancherel-fourier-est-unitaire">8. Théorème de Plancherel : Fourier est unitaire</a>
+  <ul class="collapse">
+  <li><a href="#extension-de-mathcal-s-à-l2" id="toc-extension-de-mathcal-s-à-l2" class="nav-link" data-scroll-target="#extension-de-mathcal-s-à-l2">8.1 Extension de <span class="math inline">\(\mathcal S\)</span> à <span class="math inline">\(L^2\)</span></a></li>
+  </ul></li>
+  <li><a href="#limpulsion-devient-une-multiplication" id="toc-limpulsion-devient-une-multiplication" class="nav-link" data-scroll-target="#limpulsion-devient-une-multiplication">9. L’impulsion devient une multiplication</a>
+  <ul class="collapse">
+  <li><a href="#domaine-spectral-de-p" id="toc-domaine-spectral-de-p" class="nav-link" data-scroll-target="#domaine-spectral-de-p">9.1 Domaine spectral de <span class="math inline">\(P\)</span></a></li>
+  </ul></li>
+  <li><a href="#la-mesure-dimpulsion" id="toc-la-mesure-dimpulsion" class="nav-link" data-scroll-target="#la-mesure-dimpulsion">10. La mesure d’impulsion</a></li>
+  <li><a href="#la-position-devient-une-dérivée-en-représentation-impulsion" id="toc-la-position-devient-une-dérivée-en-représentation-impulsion" class="nav-link" data-scroll-target="#la-position-devient-une-dérivée-en-représentation-impulsion">11. La position devient une dérivée en représentation impulsion</a></li>
+  <li><a href="#le-commutateur-canonique-dans-les-deux-représentations" id="toc-le-commutateur-canonique-dans-les-deux-représentations" class="nav-link" data-scroll-target="#le-commutateur-canonique-dans-les-deux-représentations">12. Le commutateur canonique dans les deux représentations</a></li>
+  <li><a href="#linégalité-dincertitude-positionimpulsion" id="toc-linégalité-dincertitude-positionimpulsion" class="nav-link" data-scroll-target="#linégalité-dincertitude-positionimpulsion">13. L’inégalité d’incertitude position–impulsion</a>
+  <ul class="collapse">
+  <li><a href="#ce-que-linégalité-affirme" id="toc-ce-que-linégalité-affirme" class="nav-link" data-scroll-target="#ce-que-linégalité-affirme">13.1 Ce que l’inégalité affirme</a></li>
+  </ul></li>
+  <li><a href="#quels-états-saturent-linégalité" id="toc-quels-états-saturent-linégalité" class="nav-link" data-scroll-target="#quels-états-saturent-linégalité">14. Quels états saturent l’inégalité ?</a></li>
+  <li><a href="#translation-et-modulation-les-deux-règles-fondamentales" id="toc-translation-et-modulation-les-deux-règles-fondamentales" class="nav-link" data-scroll-target="#translation-et-modulation-les-deux-règles-fondamentales">15. Translation et modulation : les deux règles fondamentales</a>
+  <ul class="collapse">
+  <li><a href="#traduire-le-paquet-en-position" id="toc-traduire-le-paquet-en-position" class="nav-link" data-scroll-target="#traduire-le-paquet-en-position">15.1 Traduire le paquet en position</a></li>
+  <li><a href="#ajouter-une-phase-linéaire" id="toc-ajouter-une-phase-linéaire" class="nav-link" data-scroll-target="#ajouter-une-phase-linéaire">15.2 Ajouter une phase linéaire</a></li>
+  </ul></li>
+  <li><a href="#exemple-physique-une-fente-rectangulaire-et-le-profil-sinc" id="toc-exemple-physique-une-fente-rectangulaire-et-le-profil-sinc" class="nav-link" data-scroll-target="#exemple-physique-une-fente-rectangulaire-et-le-profil-sinc">16. Exemple physique : une fente rectangulaire et le profil sinc</a>
+  <ul class="collapse">
+  <li><a href="#normalisation" id="toc-normalisation" class="nav-link" data-scroll-target="#normalisation">16.1 Normalisation</a></li>
+  <li><a href="#transformée-de-fourier" id="toc-transformée-de-fourier" class="nav-link" data-scroll-target="#transformée-de-fourier">16.2 Transformée de Fourier</a></li>
+  <li><a href="#une-subtilité-de-domaine" id="toc-une-subtilité-de-domaine" class="nav-link" data-scroll-target="#une-subtilité-de-domaine">16.3 Une subtilité de domaine</a></li>
+  </ul></li>
+  <li><a href="#propagation-libre-fourier-transforme-une-équation-différentielle-en-phase" id="toc-propagation-libre-fourier-transforme-une-équation-différentielle-en-phase" class="nav-link" data-scroll-target="#propagation-libre-fourier-transforme-une-équation-différentielle-en-phase">17. Propagation libre : Fourier transforme une équation différentielle en phase</a>
+  <ul class="collapse">
+  <li><a href="#retour-en-position" id="toc-retour-en-position" class="nav-link" data-scroll-target="#retour-en-position">17.1 Retour en position</a></li>
+  <li><a href="#paquet-gaussien-libre" id="toc-paquet-gaussien-libre" class="nav-link" data-scroll-target="#paquet-gaussien-libre">17.2 Paquet gaussien libre</a></li>
+  </ul></li>
+  <li><a href="#perspective-historique-minimale" id="toc-perspective-historique-minimale" class="nav-link" data-scroll-target="#perspective-historique-minimale">18. Perspective historique minimale</a></li>
+  <li><a href="#mini-labs-numériques" id="toc-mini-labs-numériques" class="nav-link" data-scroll-target="#mini-labs-numériques">19. Mini-labs numériques</a>
+  <ul class="collapse">
+  <li><a href="#mini-lab-1-vérifier-la-transformée-dun-paquet-gaussien" id="toc-mini-lab-1-vérifier-la-transformée-dun-paquet-gaussien" class="nav-link" data-scroll-target="#mini-lab-1-vérifier-la-transformée-dun-paquet-gaussien">Mini-lab 1 — Vérifier la transformée d’un paquet gaussien</a></li>
+  <li><a href="#mini-lab-2-vérifier-léchange-dérivationmultiplication" id="toc-mini-lab-2-vérifier-léchange-dérivationmultiplication" class="nav-link" data-scroll-target="#mini-lab-2-vérifier-léchange-dérivationmultiplication">Mini-lab 2 — Vérifier l’échange dérivation–multiplication</a></li>
+  <li><a href="#mini-lab-3-propagation-libre-en-espace-des-impulsions" id="toc-mini-lab-3-propagation-libre-en-espace-des-impulsions" class="nav-link" data-scroll-target="#mini-lab-3-propagation-libre-en-espace-des-impulsions">Mini-lab 3 — Propagation libre en espace des impulsions</a></li>
+  </ul></li>
+  <li><a href="#pièges-fréquents" id="toc-pièges-fréquents" class="nav-link" data-scroll-target="#pièges-fréquents">20. Pièges fréquents</a>
+  <ul class="collapse">
+  <li><a href="#confondre-amplitude-et-densité" id="toc-confondre-amplitude-et-densité" class="nav-link" data-scroll-target="#confondre-amplitude-et-densité">20.1 Confondre amplitude et densité</a></li>
+  <li><a href="#croire-que-fourier-change-létat" id="toc-croire-que-fourier-change-létat" class="nav-link" data-scroll-target="#croire-que-fourier-change-létat">20.2 Croire que Fourier change l’état</a></li>
+  <li><a href="#traiter-une-onde-plane-comme-un-vecteur-normalisé" id="toc-traiter-une-onde-plane-comme-un-vecteur-normalisé" class="nav-link" data-scroll-target="#traiter-une-onde-plane-comme-un-vecteur-normalisé">20.3 Traiter une onde plane comme un vecteur normalisé</a></li>
+  <li><a href="#oublier-les-domaines" id="toc-oublier-les-domaines" class="nav-link" data-scroll-target="#oublier-les-domaines">20.4 Oublier les domaines</a></li>
+  <li><a href="#employer-la-fft-comme-si-elle-était-la-transformée-continue-exacte" id="toc-employer-la-fft-comme-si-elle-était-la-transformée-continue-exacte" class="nav-link" data-scroll-target="#employer-la-fft-comme-si-elle-était-la-transformée-continue-exacte">20.5 Employer la FFT comme si elle était la transformée continue exacte</a></li>
+  </ul></li>
+  <li><a href="#exercices-progressifs" id="toc-exercices-progressifs" class="nav-link" data-scroll-target="#exercices-progressifs">21. Exercices progressifs</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-transformée-dune-gaussienne-centrée" id="toc-exercice-1-transformée-dune-gaussienne-centrée" class="nav-link" data-scroll-target="#exercice-1-transformée-dune-gaussienne-centrée">Exercice 1 — Transformée d’une gaussienne centrée</a></li>
+  <li><a href="#exercice-2-effet-dune-translation" id="toc-exercice-2-effet-dune-translation" class="nav-link" data-scroll-target="#exercice-2-effet-dune-translation">Exercice 2 — Effet d’une translation</a></li>
+  <li><a href="#exercice-3-effet-dune-modulation" id="toc-exercice-3-effet-dune-modulation" class="nav-link" data-scroll-target="#exercice-3-effet-dune-modulation">Exercice 3 — Effet d’une modulation</a></li>
+  <li><a href="#exercice-4-largeur-dune-fente" id="toc-exercice-4-largeur-dune-fente" class="nav-link" data-scroll-target="#exercice-4-largeur-dune-fente">Exercice 4 — Largeur d’une fente</a></li>
+  <li><a href="#exercice-5-action-de-x-en-impulsion" id="toc-exercice-5-action-de-x-en-impulsion" class="nav-link" data-scroll-target="#exercice-5-action-de-x-en-impulsion">Exercice 5 — Action de <span class="math inline">\(X\)</span> en impulsion</a></li>
+  <li><a href="#exercice-6-commutateur-et-incertitude" id="toc-exercice-6-commutateur-et-incertitude" class="nav-link" data-scroll-target="#exercice-6-commutateur-et-incertitude">Exercice 6 — Commutateur et incertitude</a></li>
+  <li><a href="#exercice-7-énergie-cinétique-moyenne" id="toc-exercice-7-énergie-cinétique-moyenne" class="nav-link" data-scroll-target="#exercice-7-énergie-cinétique-moyenne">Exercice 7 — Énergie cinétique moyenne</a></li>
+  <li><a href="#exercice-8-propagation-libre-dun-moment-moyen" id="toc-exercice-8-propagation-libre-dun-moment-moyen" class="nav-link" data-scroll-target="#exercice-8-propagation-libre-dun-moment-moyen">Exercice 8 — Propagation libre d’un moment moyen</a></li>
+  </ul></li>
+  <li><a href="#corrigés-détaillés" id="toc-corrigés-détaillés" class="nav-link" data-scroll-target="#corrigés-détaillés">22. Corrigés détaillés</a>
+  <ul class="collapse">
+  <li><a href="#corrigé-1-gaussienne-centrée" id="toc-corrigé-1-gaussienne-centrée" class="nav-link" data-scroll-target="#corrigé-1-gaussienne-centrée">Corrigé 1 — Gaussienne centrée</a></li>
+  <li><a href="#corrigé-2-translation" id="toc-corrigé-2-translation" class="nav-link" data-scroll-target="#corrigé-2-translation">Corrigé 2 — Translation</a></li>
+  <li><a href="#corrigé-3-modulation" id="toc-corrigé-3-modulation" class="nav-link" data-scroll-target="#corrigé-3-modulation">Corrigé 3 — Modulation</a></li>
+  <li><a href="#corrigé-4-fente-rectangulaire" id="toc-corrigé-4-fente-rectangulaire" class="nav-link" data-scroll-target="#corrigé-4-fente-rectangulaire">Corrigé 4 — Fente rectangulaire</a></li>
+  <li><a href="#corrigé-5-x-en-représentation-impulsion" id="toc-corrigé-5-x-en-représentation-impulsion" class="nav-link" data-scroll-target="#corrigé-5-x-en-représentation-impulsion">Corrigé 5 — <span class="math inline">\(X\)</span> en représentation impulsion</a></li>
+  <li><a href="#corrigé-6-commutateur-et-incertitude" id="toc-corrigé-6-commutateur-et-incertitude" class="nav-link" data-scroll-target="#corrigé-6-commutateur-et-incertitude">Corrigé 6 — Commutateur et incertitude</a></li>
+  <li><a href="#corrigé-7-énergie-cinétique-moyenne" id="toc-corrigé-7-énergie-cinétique-moyenne" class="nav-link" data-scroll-target="#corrigé-7-énergie-cinétique-moyenne">Corrigé 7 — Énergie cinétique moyenne</a></li>
+  <li><a href="#corrigé-8-moments-sous-propagation-libre" id="toc-corrigé-8-moments-sous-propagation-libre" class="nav-link" data-scroll-target="#corrigé-8-moments-sous-propagation-libre">Corrigé 8 — Moments sous propagation libre</a></li>
+  </ul></li>
+  <li><a href="#ce-qui-est-acquis" id="toc-ce-qui-est-acquis" class="nav-link" data-scroll-target="#ce-qui-est-acquis">23. Ce qui est acquis</a></li>
+  <li><a href="#vers-le-carnet-14" id="toc-vers-le-carnet-14" class="nav-link" data-scroll-target="#vers-le-carnet-14">24. Vers le carnet 14</a></li>
+  <li><a href="#repères-terminologiques-françaisanglais" id="toc-repères-terminologiques-françaisanglais" class="nav-link" data-scroll-target="#repères-terminologiques-françaisanglais">Repères terminologiques français–anglais</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Position, impulsion et transformée de Fourier</h1>
+<p class="subtitle lead">Deux représentations d’un même état</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html">← 12 · Théorème spectral et mesures quantiques</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html">14 · Bases impropres |x⟩ et |p⟩ →</a></p>
+</div>
+</div>
+<section id="entrée-dans-le-carnet" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">Entrée dans le carnet</h1>
+<blockquote class="blockquote">
+<p><strong>Question directrice</strong></p>
+<p>Comment décrire le même état quantique de façon à rendre tantôt la position, tantôt l’impulsion, aussi simple qu’une multiplication ?</p>
+</blockquote>
+<p>Le carnet précédent a donné une formulation générale de la mesure d’une observable auto-adjointe. Pour la position sur la droite,</p>
+<p><span class="math display">\[
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\mathbb P_\psi(X\in\Delta)
+=
+\int_\Delta |\psi(x)|^2\,dx.
+\]</span></p>
+<p>La représentation position rend donc l’observable <span class="math inline">\(X\)</span> particulièrement simple :</p>
+<p><span class="math display">\[
+(X\psi)(x)=x\psi(x).
+\]</span></p>
+<p>Dans cette même représentation, l’impulsion agit par dérivation :</p>
+<p><span class="math display">\[
+(P\psi)(x)
+=
+-i\hbar\frac{d\psi}{dx}(x).
+\]</span></p>
+<p>Cette formule est locale et calculable, mais elle ne montre pas directement la distribution des résultats d’une mesure d’impulsion. Pour lire ces probabilités aussi simplement que celles de position, nous cherchons une autre représentation dans laquelle <span class="math inline">\(P\)</span> devient un opérateur de multiplication.</p>
+<p>La transformation recherchée sera la transformée de Fourier adaptée aux unités de la mécanique quantique :</p>
+<p><span class="math display">\[
+\boxed{
+\widetilde\psi(p)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}\psi(x)\,dx.
+}
+\]</span></p>
+<p>Elle ne transforme pas un état en un autre état physique. Elle donne d’autres coordonnées au <strong>même vecteur abstrait</strong>.</p>
+<p>La progression sera :</p>
+<p><span class="math display">\[
+\boxed{
+\text{même état abstrait}
+\longrightarrow
+\text{deux représentations}
+\longrightarrow
+\text{diagonaliser la dérivée}
+\longrightarrow
+\text{Fourier}
+\longrightarrow
+\text{Plancherel}
+\longrightarrow
+\text{mesure d'impulsion}
+\longrightarrow
+\text{incertitude}
+\longrightarrow
+\text{propagation libre}.
+}
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="Trois niveaux à ne pas confondre">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Trois niveaux à ne pas confondre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dans ce carnet, il faut distinguer :</p>
+<ol type="1">
+<li>le vecteur abstrait <span class="math inline">\(|\psi\rangle\in\mathcal H\)</span> ;</li>
+<li>sa représentation position <span class="math inline">\(\psi(x)\)</span> ;</li>
+<li>sa représentation impulsion <span class="math inline">\(\widetilde\psi(p)\)</span>.</li>
+</ol>
+<p>Les deux fonctions sont différentes, mais elles codent le même état. Elles sont reliées par une transformation unitaire.</p>
+</div>
+</div>
+<div class="parcours-selector" data-parcours-selector="" data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+<p>Le <strong>parcours physique</strong> suit les représentations position–impulsion, l’incertitude, la diffraction et la propagation. Le <strong>parcours mathématique</strong> ajoute inversion régularisée, Plancherel et domaines. Le <strong>cours complet</strong> inclut tous les mini-labs et corrigés.</p>
+<section id="conventions" class="level2">
+<h2 class="anchored" data-anchor-id="conventions">Conventions</h2>
+<p>L’espace de Hilbert abstrait est celui d’une particule sans spin sur la droite. Une représentation position l’identifie à</p>
+<p><span class="math display">\[
+L^2(\mathbb R,dx),
+\]</span></p>
+<p>et une représentation impulsion à</p>
+<p><span class="math display">\[
+L^2(\mathbb R,dp).
+\]</span></p>
+<p>Nous utilisons la convention</p>
+<p><span class="math display">\[
+\mathcal F_\hbar[\psi](p)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}e^{-ipx/\hbar}\psi(x)\,dx,
+\]</span></p>
+<p>avec inverse</p>
+<p><span class="math display">\[
+\mathcal F_\hbar^{-1}[\widetilde\psi](x)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}e^{ipx/\hbar}\widetilde\psi(p)\,dp.
+\]</span></p>
+<p>Le facteur <span class="math inline">\(\hbar\)</span> dans l’exponentielle garantit que <span class="math inline">\(px/\hbar\)</span> est sans dimension. Le facteur <span class="math inline">\(1/\sqrt{2\pi\hbar}\)</span> rend la transformation unitaire.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/13-deux-representations.png" class="img-fluid figure-img" style="width:95.0%" alt="Un ket abstrait se projette vers une fonction psi de x et une fonction psi tilde de p, reliées par la transformée de Fourier unitaire."></p>
+<figcaption>Le même vecteur abstrait peut être représenté par une fonction de la position ou par une fonction de l’impulsion. La transformée de Fourier relie ces deux systèmes de coordonnées.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="une-représentation-nest-pas-un-nouvel-état" class="level1">
+<h1>1. Une représentation n’est pas un nouvel état</h1>
+<section id="le-modèle-fini-à-garder-en-tête" class="level2">
+<h2 class="anchored" data-anchor-id="le-modèle-fini-à-garder-en-tête">1.1 Le modèle fini à garder en tête</h2>
+<p>Dans <span class="math inline">\(\mathbb C^2\)</span>, considérons un vecteur abstrait <span class="math inline">\(|\psi\rangle\)</span>. Dans une base orthonormée <span class="math inline">\((|e_1\rangle,|e_2\rangle)\)</span>, ses coordonnées sont</p>
+<p><span class="math display">\[
+\begin{pmatrix}
+\psi_1\\
+\psi_2
+\end{pmatrix}.
+\]</span></p>
+<p>Dans une autre base orthonormée <span class="math inline">\((|f_1\rangle,|f_2\rangle)\)</span>, le même vecteur possède d’autres coordonnées :</p>
+<p><span class="math display">\[
+\begin{pmatrix}
+\widetilde\psi_1\\
+\widetilde\psi_2
+\end{pmatrix}
+=
+U
+\begin{pmatrix}
+\psi_1\\
+\psi_2
+\end{pmatrix},
+\]</span></p>
+<p>où <span class="math inline">\(U\)</span> est unitaire.</p>
+<p>Le vecteur n’a pas changé. Seule la liste de nombres utilisée pour le décrire a changé.</p>
+<p>En dimension infinie, la colonne de coordonnées peut devenir une fonction. La représentation position fournit <span class="math inline">\(x\mapsto\psi(x)\)</span> ; la représentation impulsion fournit <span class="math inline">\(p\mapsto\widetilde\psi(p)\)</span>. La matrice unitaire est remplacée par un opérateur intégral unitaire.</p>
+</section>
+<section id="ce-qui-doit-rester-invariant" class="level2">
+<h2 class="anchored" data-anchor-id="ce-qui-doit-rester-invariant">1.2 Ce qui doit rester invariant</h2>
+<p>Un changement de représentation cohérent conserve :</p>
+<ul>
+<li>la norme de l’état ;</li>
+<li>les produits scalaires ;</li>
+<li>les probabilités physiques ;</li>
+<li>les valeurs moyennes d’observables, lorsque les opérateurs sont transformés en même temps.</li>
+</ul>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\int_{\mathbb R}|\widetilde\psi(p)|^2\,dp.
+\]</span></p>
+<p>Cette égalité n’est pas un simple contrôle numérique. Elle exprime l’unitarité de Fourier et sera démontrée par le théorème de Plancherel.</p>
+</section>
+<section id="notation-abstraite-sans-bases-impropres" class="level2">
+<h2 class="anchored" data-anchor-id="notation-abstraite-sans-bases-impropres">1.3 Notation abstraite sans bases impropres</h2>
+<p>On écrit souvent</p>
+<p><span class="math display">\[
+\psi(x)=\langle x|\psi\rangle,
+\qquad
+\widetilde\psi(p)=\langle p|\psi\rangle.
+\]</span></p>
+<p>Ces notations sont pratiques, mais les symboles <span class="math inline">\(|x\rangle\)</span> et <span class="math inline">\(|p\rangle\)</span> ne sont pas des vecteurs ordinaires de <span class="math inline">\(L^2(\mathbb R)\)</span>. Le carnet 14 leur donnera un statut précis.</p>
+<p>Dans le présent carnet, nous pouvons travailler rigoureusement sans les utiliser comme des vecteurs :</p>
+<ul>
+<li>la représentation position est une identification unitaire avec <span class="math inline">\(L^2(dx)\)</span> ;</li>
+<li>la représentation impulsion est obtenue par l’opérateur unitaire <span class="math inline">\(\mathcal F_\hbar\)</span> ;</li>
+<li>les probabilités sont définies par les PVM de <span class="math inline">\(X\)</span> et de <span class="math inline">\(P\)</span>.</li>
+</ul>
+</section>
+</section>
+<section id="la-position-est-déjà-diagonale-dans-la-représentation-position" class="level1">
+<h1>2. La position est déjà diagonale dans la représentation position</h1>
+<p>Sur</p>
+<p><span class="math display">\[
+\mathcal H_x=L^2(\mathbb R,dx),
+\]</span></p>
+<p>l’opérateur de position est</p>
+<p><span class="math display">\[
+(X\psi)(x)=x\psi(x).
+\]</span></p>
+<p>Son domaine est</p>
+<p><span class="math display">\[
+D(X)
+=
+\left\{
+\psi\in L^2(\mathbb R):
+x\psi(x)\in L^2(\mathbb R)
+\right\}.
+\]</span></p>
+<p>La mesure spectrale est</p>
+<p><span class="math display">\[
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x).
+\]</span></p>
+<p>Pour un état normalisé,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb P_\psi(X\in\Delta)
+&amp;=
+\langle\psi,E_X(\Delta)\psi\rangle
+\\
+&amp;=
+\int_{\mathbb R}
+\overline{\psi(x)}\,
+\mathbf 1_\Delta(x)\psi(x)\,dx
+\\
+&amp;=
+\boxed{
+\int_\Delta |\psi(x)|^2\,dx.
+}
+\end{aligned}
+\]</span></p>
+<p>La densité <span class="math inline">\(|\psi(x)|^2\)</span> est donc la densité de probabilité de position.</p>
+<p>Les moments sont</p>
+<p><span class="math display">\[
+\langle X\rangle
+=
+\int x|\psi(x)|^2\,dx,
+\]</span></p>
+<p>et, si <span class="math inline">\(\psi\in D(X^2)\)</span>,</p>
+<p><span class="math display">\[
+\langle X^2\rangle
+=
+\int x^2|\psi(x)|^2\,dx.
+\]</span></p>
+<p>La variance est</p>
+<p><span class="math display">\[
+(\Delta X)^2
+=
+\langle X^2\rangle-\langle X\rangle^2.
+\]</span></p>
+<p>La position est donc déjà sous la forme générale promise par le théorème spectral : une variable réelle qui multiplie les fonctions dans une représentation adaptée.</p>
+</section>
+<section id="pourquoi-limpulsion-est-une-dérivée" class="level1">
+<h1>3. Pourquoi l’impulsion est une dérivée</h1>
+<p>Le carnet 11 a dérivé cette formule à partir des translations. Reprenons le raisonnement dans la perspective de Fourier.</p>
+<section id="traduire-un-état" class="level2">
+<h2 class="anchored" data-anchor-id="traduire-un-état">3.1 Traduire un état</h2>
+<p>Une translation spatiale de distance <span class="math inline">\(a\)</span> agit sur la fonction d’onde par</p>
+<p><span class="math display">\[
+(T(a)\psi)(x)=\psi(x-a).
+\]</span></p>
+<p>Pour un petit déplacement <span class="math inline">\(a\)</span>,</p>
+<p><span class="math display">\[
+\psi(x-a)
+=
+\psi(x)-a\psi'(x)+o(a).
+\]</span></p>
+<p>D’autre part, si <span class="math inline">\(P\)</span> est le générateur auto-adjoint des translations, le théorème de Stone conduit à</p>
+<p><span class="math display">\[
+T(a)=e^{-iaP/\hbar}.
+\]</span></p>
+<p>Pour <span class="math inline">\(a\)</span> petit,</p>
+<p><span class="math display">\[
+T(a)
+=
+I-\frac{ia}{\hbar}P+o(a).
+\]</span></p>
+<p>En comparant les deux développements,</p>
+<p><span class="math display">\[
+-\frac{i}{\hbar}P\psi
+=-\psi',
+\]</span></p>
+<p>d’où</p>
+<p><span class="math display">\[
+\boxed{
+P\psi=-i\hbar\psi'.
+}
+\]</span></p>
+<p>La dérivée apparaît parce qu’elle mesure la variation infinitésimale d’une fonction sous translation.</p>
+</section>
+<section id="une-phase-spatiale-uniforme" class="level2">
+<h2 class="anchored" data-anchor-id="une-phase-spatiale-uniforme">3.2 Une phase spatiale uniforme</h2>
+<p>Considérons formellement une onde plane</p>
+<p><span class="math display">\[
+\psi_k(x)=e^{ikx}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+-i\hbar\frac{d}{dx}e^{ikx}
+=
+\hbar k e^{ikx}.
+\]</span></p>
+<p>En identifiant</p>
+<p><span class="math display">\[
+p=\hbar k,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+P\psi_k=p\psi_k.
+\]</span></p>
+<p>La relation de de Broglie <span class="math inline">\(p=\hbar k\)</span> relie donc l’impulsion à la fréquence spatiale de la phase.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Une onde plane n'est pas un état normalisable">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Une onde plane n’est pas un état normalisable
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La fonction <span class="math inline">\(e^{ikx}\)</span> n’appartient pas à <span class="math inline">\(L^2(\mathbb R)\)</span> :</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|e^{ikx}|^2dx
+=
+\int_{\mathbb R}1\,dx
+=
++\infty.
+\]</span></p>
+<p>Elle indique néanmoins la forme des modes qui diagonalisent la dérivée. Leur statut précis sera donné par les distributions et les bases impropres dans le carnet 14.</p>
+</div>
+</div>
+</section>
+<section id="domaine-de-limpulsion" class="level2">
+<h2 class="anchored" data-anchor-id="domaine-de-limpulsion">3.3 Domaine de l’impulsion</h2>
+<p>Sur la droite, une réalisation auto-adjointe naturelle est</p>
+<p><span class="math display">\[
+P=-i\hbar\frac{d}{dx},
+\]</span></p>
+<p>avec domaine</p>
+<p><span class="math display">\[
+D(P)=H^1(\mathbb R),
+\]</span></p>
+<p>c’est-à-dire les fonctions de <span class="math inline">\(L^2\)</span> dont la dérivée faible appartient encore à <span class="math inline">\(L^2\)</span>.</p>
+<p>Pour les calculs de ce carnet, nous commencerons souvent sur l’espace de Schwartz</p>
+<p><span class="math display">\[
+\mathcal S(\mathbb R),
+\]</span></p>
+<p>constitué des fonctions lisses qui décroissent, avec toutes leurs dérivées, plus vite que toute puissance de <span class="math inline">\(1/|x|\)</span>. Cet espace est stable par dérivation, multiplication par <span class="math inline">\(x\)</span> et transformée de Fourier. Les intégrations par parties n’y produisent pas de terme de bord.</p>
+</section>
+</section>
+<section id="chercher-une-représentation-qui-diagonalise-la-dérivée" class="level1">
+<h1>4. Chercher une représentation qui diagonalise la dérivée</h1>
+<p>Nous cherchons une transformation linéaire <span class="math inline">\(\mathcal U\)</span> telle que</p>
+<p><span class="math display">\[
+\mathcal U P\mathcal U^{-1}
+\]</span></p>
+<p>soit une multiplication par la variable <span class="math inline">\(p\)</span>.</p>
+<p>Supposons que la transformation soit donnée par un noyau intégral :</p>
+<p><span class="math display">\[
+(\mathcal U\psi)(p)
+=
+\int_{\mathbb R}K(p,x)\psi(x)\,dx.
+\]</span></p>
+<p>Nous voulons</p>
+<p><span class="math display">\[
+\mathcal U(P\psi)(p)
+=
+p\,\mathcal U\psi(p).
+\]</span></p>
+<p>En remplaçant <span class="math inline">\(P\psi\)</span> par <span class="math inline">\(-i\hbar\psi'\)</span>,</p>
+<p><span class="math display">\[
+\int K(p,x)(-i\hbar\psi'(x))\,dx
+=
+p\int K(p,x)\psi(x)\,dx.
+\]</span></p>
+<p>Pour <span class="math inline">\(\psi\in\mathcal S\)</span>, une intégration par parties donne</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int K(-i\hbar\psi')dx
+&amp;=
+-i\hbar[K\psi]_{-\infty}^{+\infty}
++i\hbar\int \frac{\partial K}{\partial x}\psi\,dx
+\\
+&amp;=
+i\hbar\int \frac{\partial K}{\partial x}\psi\,dx.
+\end{aligned}
+\]</span></p>
+<p>Pour que cette expression soit égale à</p>
+<p><span class="math display">\[
+p\int K\psi\,dx
+\]</span></p>
+<p>pour toute fonction <span class="math inline">\(\psi\)</span>, le noyau doit vérifier</p>
+<p><span class="math display">\[
+i\hbar\frac{\partial K}{\partial x}(p,x)
+=
+pK(p,x).
+\]</span></p>
+<p>Cette équation différentielle se résout immédiatement :</p>
+<p><span class="math display">\[
+\frac{\partial K}{\partial x}
+=
+-\frac{ip}{\hbar}K,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+K(p,x)=C(p)e^{-ipx/\hbar}.
+\]</span></p>
+<p>La dépendance exponentielle de Fourier n’est donc pas choisie arbitrairement. Elle est imposée par la volonté de transformer la dérivée en multiplication.</p>
+<p>Il reste à fixer la normalisation. Le choix</p>
+<p><span class="math display">\[
+C(p)=\frac1{\sqrt{2\pi\hbar}}
+\]</span></p>
+<p>rendra la transformation unitaire.</p>
+</section>
+<section id="définition-de-la-transformée-de-fourier-quantique" class="level1">
+<h1>5. Définition de la transformée de Fourier quantique</h1>
+<p>Pour <span class="math inline">\(\psi\in\mathcal S(\mathbb R)\)</span>, définissons</p>
+<p><span class="math display">\[
+\boxed{
+(\mathcal F_\hbar\psi)(p)
+=
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}\psi(x)\,dx.
+}
+\]</span></p>
+<section id="vérification-des-dimensions" class="level2">
+<h2 class="anchored" data-anchor-id="vérification-des-dimensions">5.1 Vérification des dimensions</h2>
+<p>Une fonction d’onde normalisée vérifie</p>
+<p><span class="math display">\[
+\int |\psi(x)|^2dx=1.
+\]</span></p>
+<p>Elle possède donc la dimension</p>
+<p><span class="math display">\[
+[\psi]=L^{-1/2}.
+\]</span></p>
+<p>De même,</p>
+<p><span class="math display">\[
+\int |\widetilde\psi(p)|^2dp=1
+\]</span></p>
+<p>impose</p>
+<p><span class="math display">\[
+[\widetilde\psi]=P^{-1/2}.
+\]</span></p>
+<p>Dans l’intégrale,</p>
+<p><span class="math display">\[
+\frac{dx}{\sqrt{\hbar}}
+\]</span></p>
+<p>possède la dimension</p>
+<p><span class="math display">\[
+\frac{L}{\sqrt{PL}}
+=
+\sqrt{\frac{L}{P}}.
+\]</span></p>
+<p>Multiplié par <span class="math inline">\(L^{-1/2}\)</span>, il donne bien <span class="math inline">\(P^{-1/2}\)</span>.</p>
+</section>
+<section id="pourquoi-le-signe-moins" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-le-signe-moins">5.2 Pourquoi le signe moins ?</h2>
+<p>Le signe</p>
+<p><span class="math display">\[
+e^{-ipx/\hbar}
+\]</span></p>
+<p>est choisi pour que</p>
+<p><span class="math display">\[
+\mathcal F_\hbar(P\psi)(p)
+=p\widetilde\psi(p).
+\]</span></p>
+<p>Avec le signe opposé, l’opérateur deviendrait une multiplication par <span class="math inline">\(-p\)</span>. Les deux conventions sont mathématiquement possibles, mais il faut conserver la même convention dans la transformée inverse et dans toutes les formules opératorielles.</p>
+</section>
+<section id="fourier-comme-analyse-des-oscillations" class="level2">
+<h2 class="anchored" data-anchor-id="fourier-comme-analyse-des-oscillations">5.3 Fourier comme analyse des oscillations</h2>
+<p>Le facteur</p>
+<p><span class="math display">\[
+e^{-ipx/\hbar}
+\]</span></p>
+<p>compare la fonction <span class="math inline">\(\psi(x)\)</span> à une oscillation de nombre d’onde</p>
+<p><span class="math display">\[
+k=\frac p\hbar.
+\]</span></p>
+<p>La valeur <span class="math inline">\(\widetilde\psi(p)\)</span> est une amplitude complexe. Ce n’est pas encore une probabilité. La densité de probabilité d’impulsion sera</p>
+<p><span class="math display">\[
+|\widetilde\psi(p)|^2.
+\]</span></p>
+</section>
+</section>
+<section id="exemple-entièrement-calculé-transformée-dun-paquet-gaussien" class="level1">
+<h1>6. Exemple entièrement calculé : transformée d’un paquet gaussien</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+\boxed{
+\psi(x)
+=
+\frac{1}{(2\pi\sigma_x^2)^{1/4}}
+\exp\left[-\frac{(x-x_0)^2}{4\sigma_x^2}\right]
+\exp\left[\frac{ip_0(x-x_0)}{\hbar}\right].
+}
+\]</span></p>
+<p>Le premier facteur est une enveloppe gaussienne centrée en <span class="math inline">\(x_0\)</span>. Le second est une phase dont la pente spatiale vaut <span class="math inline">\(p_0/\hbar\)</span>.</p>
+<section id="normalisation-en-position" class="level2">
+<h2 class="anchored" data-anchor-id="normalisation-en-position">6.1 Normalisation en position</h2>
+<p>Le module carré est</p>
+<p><span class="math display">\[
+|\psi(x)|^2
+=
+\frac{1}{\sqrt{2\pi}\sigma_x}
+\exp\left[-\frac{(x-x_0)^2}{2\sigma_x^2}\right].
+\]</span></p>
+<p>En utilisant</p>
+<p><span class="math display">\[
+\int_{\mathbb R}
+e^{-u^2/2}\,du
+=
+\sqrt{2\pi},
+\]</span></p>
+<p>et le changement de variable</p>
+<p><span class="math display">\[
+u=\frac{x-x_0}{\sigma_x},
+\qquad
+dx=\sigma_x du,
+\]</span></p>
+<p>on trouve</p>
+<p><span class="math display">\[
+\int |\psi(x)|^2dx
+=
+1.
+\]</span></p>
+<p>La densité est une loi normale de moyenne <span class="math inline">\(x_0\)</span> et de variance <span class="math inline">\(\sigma_x^2\)</span>. Ainsi,</p>
+<p><span class="math display">\[
+\langle X\rangle=x_0,
+\qquad
+\Delta X=\sigma_x.
+\]</span></p>
+</section>
+<section id="calcul-de-la-transformée" class="level2">
+<h2 class="anchored" data-anchor-id="calcul-de-la-transformée">6.2 Calcul de la transformée</h2>
+<p>Par définition,</p>
+<p><span class="math display">\[
+\widetilde\psi(p)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\frac{1}{(2\pi\sigma_x^2)^{1/4}}
+\int_{\mathbb R}
+\exp\left[-\frac{(x-x_0)^2}{4\sigma_x^2}\right]
+\exp\left[\frac{ip_0(x-x_0)}{\hbar}\right]
+\exp\left[-\frac{ipx}{\hbar}\right]dx.
+\]</span></p>
+<p>Posons</p>
+<p><span class="math display">\[
+y=x-x_0,
+\qquad
+x=y+x_0.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widetilde\psi(p)
+&amp;=
+\frac{e^{-ipx_0/\hbar}}{\sqrt{2\pi\hbar}}
+\frac{1}{(2\pi\sigma_x^2)^{1/4}}
+\int_{\mathbb R}
+\exp\left[-\frac{y^2}{4\sigma_x^2}\right]
+\exp\left[-\frac{i(p-p_0)y}{\hbar}\right]dy.
+\end{aligned}
+\]</span></p>
+<p>Nous utilisons l’intégrale gaussienne complexe</p>
+<p><span class="math display">\[
+\int_{\mathbb R}e^{-ay^2+by}dy
+=
+\sqrt{\frac\pi a}
+\exp\left(\frac{b^2}{4a}\right),
+\qquad
+\operatorname{Re}(a)&gt;0.
+\]</span></p>
+<p>Ici,</p>
+<p><span class="math display">\[
+a=\frac{1}{4\sigma_x^2},
+\qquad
+b=-\frac{i(p-p_0)}\hbar.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\sqrt{\frac\pi a}
+=
+2\sigma_x\sqrt\pi,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\frac{b^2}{4a}
+=
+-\frac{\sigma_x^2(p-p_0)^2}{\hbar^2}.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+\widetilde\psi(p)
+=
+\left(\frac{2\sigma_x^2}{\pi\hbar^2}\right)^{1/4}
+\exp\left[-\frac{\sigma_x^2(p-p_0)^2}{\hbar^2}\right]
+\exp\left[-\frac{ipx_0}{\hbar}\right].
+}
+\]</span></p>
+</section>
+<section id="lecture-du-résultat" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-du-résultat">6.3 Lecture du résultat</h2>
+<p>Le module carré vaut</p>
+<p><span class="math display">\[
+|\widetilde\psi(p)|^2
+=
+\sqrt{\frac{2\sigma_x^2}{\pi\hbar^2}}
+\exp\left[-\frac{2\sigma_x^2(p-p_0)^2}{\hbar^2}\right].
+\]</span></p>
+<p>Il s’agit d’une loi gaussienne centrée en <span class="math inline">\(p_0\)</span>. Pour la comparer à</p>
+<p><span class="math display">\[
+\frac{1}{\sqrt{2\pi}\sigma_p}
+\exp\left[-\frac{(p-p_0)^2}{2\sigma_p^2}\right],
+\]</span></p>
+<p>nous identifions</p>
+<p><span class="math display">\[
+\frac{1}{2\sigma_p^2}
+=
+\frac{2\sigma_x^2}{\hbar^2}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\sigma_p
+=
+\frac{\hbar}{2\sigma_x}.
+}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\langle P\rangle=p_0,
+\qquad
+\Delta P=\frac\hbar{2\sigma_x},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{
+\Delta X\,\Delta P
+=
+\frac\hbar2.
+}
+\]</span></p>
+<p>Le paquet gaussien sature l’inégalité d’incertitude.</p>
+<p>La phase</p>
+<p><span class="math display">\[
+e^{-ipx_0/\hbar}
+\]</span></p>
+<p>ne modifie pas la densité d’impulsion. Une translation du paquet en position modifie les phases de ses composantes d’impulsion, mais pas leur distribution.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/13-gaussienne-fourier.png" class="img-fluid figure-img" style="width:95.0%" alt="À gauche, densité gaussienne en position centrée en x0. À droite, densité gaussienne en impulsion centrée en p0, avec largeur réciproque."></p>
+<figcaption>Une enveloppe large en position correspond à une distribution étroite en impulsion. La phase linéaire fixe le centre p0 de la distribution d’impulsion.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Premier résultat physique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Premier résultat physique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La transformée de la gaussienne fournit déjà l’intuition essentielle : une localisation étroite en position exige une distribution large en impulsion. La voie physique peut rejoindre directement la section 9, où l’impulsion devient une multiplication.</p>
+<p>Les sections 7 et 8 établissent rigoureusement l’inversion et l’unitarité de Fourier ; elles constituent le pont analytique de la voie rigoureuse.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="la-transformée-inverse-sans-invoquer-encore-les-kets-continus" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">7. La transformée inverse sans invoquer encore les kets continus</h1>
+<p>Pour <span class="math inline">\(\widetilde\psi\in\mathcal S(\mathbb R)\)</span>, nous posons</p>
+<p><span class="math display">\[
+\boxed{
+(\mathcal F_\hbar^{-1}\widetilde\psi)(x)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}e^{ipx/\hbar}\widetilde\psi(p)\,dp.
+}
+\]</span></p>
+<p>Le théorème d’inversion affirme que, pour <span class="math inline">\(\psi\in\mathcal S(\mathbb R)\)</span>,</p>
+<p><span class="math display">\[
+\mathcal F_\hbar^{-1}\mathcal F_\hbar\psi
+=
+\psi.
+\]</span></p>
+<section id="le-calcul-formel-et-son-problème" class="level2">
+<h2 class="anchored" data-anchor-id="le-calcul-formel-et-son-problème">7.1 Le calcul formel et son problème</h2>
+<p>En substituant la définition de <span class="math inline">\(\widetilde\psi\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+(\mathcal F_\hbar^{-1}\mathcal F_\hbar\psi)(x)
+&amp;=
+\frac1{2\pi\hbar}
+\int_{\mathbb R}dp
+\int_{\mathbb R}dy\,
+e^{ipx/\hbar}e^{-ipy/\hbar}\psi(y)
+\\
+&amp;=
+\int_{\mathbb R}
+\left[
+\frac1{2\pi\hbar}
+\int_{\mathbb R}e^{ip(x-y)/\hbar}dp
+\right]\psi(y)dy.
+\end{aligned}
+\]</span></p>
+<p>L’intégrale intérieure n’est pas une intégrale convergente ordinaire. On l’écrit souvent comme une distribution de Dirac. Mais nous pouvons comprendre l’inversion sans supposer cette notation acquise.</p>
+</section>
+<section id="régularisation-gaussienne" class="level2">
+<h2 class="anchored" data-anchor-id="régularisation-gaussienne">7.2 Régularisation gaussienne</h2>
+<p>Introduisons, pour <span class="math inline">\(\varepsilon&gt;0\)</span>,</p>
+<p><span class="math display">\[
+K_\varepsilon(x-y)
+=
+\frac1{2\pi\hbar}
+\int_{\mathbb R}
+e^{ip(x-y)/\hbar}
+e^{-\varepsilon p^2/(2\hbar^2)}dp.
+\]</span></p>
+<p>Cette fois, l’intégrale converge absolument. Avec</p>
+<p><span class="math display">\[
+a=\frac{\varepsilon}{2\hbar^2},
+\qquad
+b=\frac{i(x-y)}\hbar,
+\]</span></p>
+<p>l’intégrale gaussienne donne</p>
+<p><span class="math display">\[
+\int
+e^{-ap^2+bp}dp
+=
+\sqrt{\frac\pi a}e^{b^2/(4a)}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+K_\varepsilon(x-y)
+=
+\frac1{\sqrt{2\pi\varepsilon}}
+\exp\left[-\frac{(x-y)^2}{2\varepsilon}\right].
+}
+\]</span></p>
+<p>Ce noyau vérifie</p>
+<p><span class="math display">\[
+K_\varepsilon\geq0,
+\qquad
+\int K_\varepsilon(z)dz=1,
+\]</span></p>
+<p>et se concentre autour de <span class="math inline">\(z=0\)</span> lorsque <span class="math inline">\(\varepsilon\to0^+\)</span>.</p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+(K_\varepsilon*\psi)(x)
+=
+\int K_\varepsilon(x-y)\psi(y)dy
+\]</span></p>
+<p>converge vers <span class="math inline">\(\psi(x)\)</span> pour les fonctions régulières considérées ici. Le noyau oscillant de Fourier agit donc, après régularisation, comme une identité de plus en plus concentrée.</p>
+<p>Le carnet 14 exprimera cette limite par</p>
+<p><span class="math display">\[
+\frac1{2\pi\hbar}
+\int e^{ip(x-y)/\hbar}dp
+=
+\delta(x-y)
+\]</span></p>
+<p>au sens des distributions.</p>
+</section>
+</section>
+<section id="théorème-de-plancherel-fourier-est-unitaire" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">8. Théorème de Plancherel : Fourier est unitaire</h1>
+<p>Pour <span class="math inline">\(\phi,\psi\in\mathcal S(\mathbb R)\)</span>, le théorème de Plancherel affirme</p>
+<p><span class="math display">\[
+\boxed{
+\langle\mathcal F_\hbar\phi,
+\mathcal F_\hbar\psi\rangle_{L^2(dp)}
+=
+\langle\phi,\psi\rangle_{L^2(dx)}.
+}
+\]</span></p>
+<p>Une fois le théorème d’inversion établi,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle\mathcal F_\hbar\phi,
+\mathcal F_\hbar\psi\rangle
+&amp;=
+\langle\phi,
+\mathcal F_\hbar^{-1}\mathcal F_\hbar\psi\rangle
+\\
+&amp;=
+\langle\phi,\psi\rangle.
+\end{aligned}
+\]</span></p>
+<p>En prenant <span class="math inline">\(\phi=\psi\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\int_{\mathbb R}|\widetilde\psi(p)|^2dp
+=
+\int_{\mathbb R}|\psi(x)|^2dx.
+}
+\]</span></p>
+<section id="extension-de-mathcal-s-à-l2" class="level2">
+<h2 class="anchored" data-anchor-id="extension-de-mathcal-s-à-l2">8.1 Extension de <span class="math inline">\(\mathcal S\)</span> à <span class="math inline">\(L^2\)</span></h2>
+<p>L’espace de Schwartz est dense dans <span class="math inline">\(L^2(\mathbb R)\)</span>. Pour tout <span class="math inline">\(\psi\in L^2\)</span>, il existe une suite <span class="math inline">\((\psi_n)\)</span> dans <span class="math inline">\(\mathcal S\)</span> telle que</p>
+<p><span class="math display">\[
+\|\psi_n-\psi\|_2\to0.
+\]</span></p>
+<p>Plancherel implique</p>
+<p><span class="math display">\[
+\|\mathcal F_\hbar\psi_n-
+\mathcal F_\hbar\psi_m\|_2
+=
+\|\psi_n-\psi_m\|_2.
+\]</span></p>
+<p>La suite <span class="math inline">\((\mathcal F_\hbar\psi_n)\)</span> est donc de Cauchy dans <span class="math inline">\(L^2(dp)\)</span> et converge, puisque <span class="math inline">\(L^2\)</span> est complet. Cette limite définit <span class="math inline">\(\mathcal F_\hbar\psi\)</span>.</p>
+<p>On obtient ainsi un opérateur unitaire</p>
+<p><span class="math display">\[
+\boxed{
+\mathcal F_\hbar:
+L^2(\mathbb R,dx)
+\longrightarrow
+L^2(\mathbb R,dp).
+}
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Une intégrale qui n'existe pas nécessairement point par point">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Une intégrale qui n’existe pas nécessairement point par point
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour une fonction générale de <span class="math inline">\(L^2\)</span>, l’intégrale de Fourier écrite point par point peut ne pas converger au sens ordinaire. La transformée reste néanmoins bien définie comme limite dans la norme <span class="math inline">\(L^2\)</span>.</p>
+<p>Cette distinction est l’une des raisons pour lesquelles le cadre hilbertien est plus solide qu’une manipulation purement formelle des intégrales.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="limpulsion-devient-une-multiplication" class="level1">
+<h1>9. L’impulsion devient une multiplication</h1>
+<p>Soit <span class="math inline">\(\psi\in\mathcal S(\mathbb R)\)</span>. Calculons la transformée de <span class="math inline">\(P\psi\)</span> :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal F_\hbar(P\psi)(p)
+&amp;=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}
+(-i\hbar\psi'(x))dx.
+\end{aligned}
+\]</span></p>
+<p>Intégrons par parties :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int e^{-ipx/\hbar}\psi'(x)dx
+&amp;=
+\left[e^{-ipx/\hbar}\psi(x)\right]_{-\infty}^{+\infty}
+-
+\int\left(-\frac{ip}{\hbar}e^{-ipx/\hbar}\right)\psi(x)dx
+\\
+&amp;=
+\frac{ip}{\hbar}
+\int e^{-ipx/\hbar}\psi(x)dx.
+\end{aligned}
+\]</span></p>
+<p>Le terme de bord est nul pour une fonction de Schwartz. En multipliant par <span class="math inline">\(-i\hbar\)</span>,</p>
+<p><span class="math display">\[
+\mathcal F_\hbar(P\psi)(p)
+=
+p\widetilde\psi(p).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\mathcal F_\hbar P\mathcal F_\hbar^{-1}
+=M_p,
+}
+\]</span></p>
+<p>où</p>
+<p><span class="math display">\[
+(M_p\widetilde\psi)(p)=p\widetilde\psi(p).
+\]</span></p>
+<p>La transformée de Fourier est donc une représentation spectrale de l’impulsion.</p>
+<section id="domaine-spectral-de-p" class="level2">
+<h2 class="anchored" data-anchor-id="domaine-spectral-de-p">9.1 Domaine spectral de <span class="math inline">\(P\)</span></h2>
+<p>Dans la représentation impulsion, le domaine devient</p>
+<p><span class="math display">\[
+D(M_p)
+=
+\left\{
+\widetilde\psi\in L^2(dp):
+p\widetilde\psi(p)\in L^2(dp)
+\right\}.
+\]</span></p>
+<p>Par unitarité,</p>
+<p><span class="math display">\[
+\boxed{
+\psi\in D(P)
+\quad\Longleftrightarrow\quad
+p\widetilde\psi(p)\in L^2(dp).
+}
+\]</span></p>
+<p>Cette formulation rejoint le carnet 12 : le domaine de l’opérateur est l’ensemble des états pour lesquels le second moment spectral est fini.</p>
+</section>
+</section>
+<section id="la-mesure-dimpulsion" class="level1">
+<h1>10. La mesure d’impulsion</h1>
+<p>Puisque <span class="math inline">\(P\)</span> devient une multiplication par <span class="math inline">\(p\)</span>, sa PVM est simple dans la représentation impulsion :</p>
+<p><span class="math display">\[
+(E_P(\Gamma)\widetilde\psi)(p)
+=
+\mathbf 1_\Gamma(p)\widetilde\psi(p).
+\]</span></p>
+<p>Dans la représentation position,</p>
+<p><span class="math display">\[
+\boxed{
+E_P(\Gamma)
+=
+\mathcal F_\hbar^{-1}
+M_{\mathbf 1_\Gamma}
+\mathcal F_\hbar.
+}
+\]</span></p>
+<p>Pour un état normalisé,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb P_\psi(P\in\Gamma)
+&amp;=
+\langle\psi,E_P(\Gamma)\psi\rangle_{x}
+\\
+&amp;=
+\langle\widetilde\psi,
+M_{\mathbf 1_\Gamma}\widetilde\psi\rangle_{p}
+\\
+&amp;=
+\boxed{
+\int_\Gamma|\widetilde\psi(p)|^2dp.
+}
+\end{aligned}
+\]</span></p>
+<p>Ainsi <span class="math inline">\(|\widetilde\psi(p)|^2\)</span> est la densité de probabilité d’impulsion.</p>
+<p>Les moments sont</p>
+<p><span class="math display">\[
+\langle P\rangle
+=
+\int p|\widetilde\psi(p)|^2dp,
+\]</span></p>
+<p>et, si <span class="math inline">\(\psi\in D(P^2)\)</span>,</p>
+<p><span class="math display">\[
+\langle P^2\rangle
+=
+\int p^2|\widetilde\psi(p)|^2dp.
+\]</span></p>
+<p>La même quantité peut être calculée en position :</p>
+<p><span class="math display">\[
+\langle P\rangle
+=
+\int\overline{\psi(x)}
+\left(-i\hbar\psi'(x)\right)dx.
+\]</span></p>
+<p>Les deux calculs sont identiques parce qu’ils décrivent le même opérateur dans deux représentations unitaires.</p>
+</section>
+<section id="la-position-devient-une-dérivée-en-représentation-impulsion" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">11. La position devient une dérivée en représentation impulsion</h1>
+<p>Calculons la transformée de <span class="math inline">\(X\psi\)</span> :</p>
+<p><span class="math display">\[
+\mathcal F_\hbar(X\psi)(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}x\psi(x)dx.
+\]</span></p>
+<p>Dérivons <span class="math inline">\(\widetilde\psi\)</span> par rapport à <span class="math inline">\(p\)</span> :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{d\widetilde\psi}{dp}(p)
+&amp;=
+\frac1{\sqrt{2\pi\hbar}}
+\int
+\left(-\frac{ix}{\hbar}\right)
+e^{-ipx/\hbar}\psi(x)dx.
+\end{aligned}
+\]</span></p>
+<p>En multipliant par <span class="math inline">\(i\hbar\)</span>,</p>
+<p><span class="math display">\[
+i\hbar\frac{d\widetilde\psi}{dp}(p)
+=
+\mathcal F_\hbar(X\psi)(p).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\mathcal F_\hbar X\mathcal F_\hbar^{-1}
+=
+i\hbar\frac d{dp}.
+}
+\]</span></p>
+<p>Les deux représentations sont symétriques :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Observable</th>
+<th style="text-align: right;">Représentation position</th>
+<th style="text-align: right;">Représentation impulsion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(X\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(x\times\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(i\hbar\,d/dp\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(P\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-i\hbar\,d/dx\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(p\times\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>La représentation adaptée à une observable est celle dans laquelle elle agit par multiplication.</p>
+</section>
+<section id="le-commutateur-canonique-dans-les-deux-représentations" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">12. Le commutateur canonique dans les deux représentations</h1>
+<p>Sur l’espace de Schwartz, calculons</p>
+<p><span class="math display">\[
+[X,P]\psi
+=XP\psi-PX\psi.
+\]</span></p>
+<p>D’abord,</p>
+<p><span class="math display">\[
+XP\psi
+=
+x(-i\hbar\psi')
+=
+-i\hbar x\psi'.
+\]</span></p>
+<p>Ensuite,</p>
+<p><span class="math display">\[
+PX\psi
+=
+-i\hbar\frac d{dx}(x\psi)
+=
+-i\hbar(\psi+x\psi').
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\begin{aligned}
+[X,P]\psi
+&amp;=
+-i\hbar x\psi'
++
+i\hbar(\psi+x\psi')
+\\
+&amp;=
+i\hbar\psi.
+\end{aligned}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+[X,P]=i\hbar I
+}
+\]</span></p>
+<p>sur un domaine commun approprié, par exemple <span class="math inline">\(\mathcal S(\mathbb R)\)</span>.</p>
+<p>En représentation impulsion,</p>
+<p><span class="math display">\[
+X=i\hbar\frac d{dp},
+\qquad
+P=p,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\begin{aligned}
+[X,P]\widetilde\psi
+&amp;=
+i\hbar\frac d{dp}(p\widetilde\psi)
+-p\left(i\hbar\frac{d\widetilde\psi}{dp}\right)
+\\
+&amp;=
+i\hbar(\widetilde\psi+p\widetilde\psi')
+-i\hbar p\widetilde\psi'
+\\
+&amp;=
+i\hbar\widetilde\psi.
+\end{aligned}
+\]</span></p>
+<p>Le commutateur ne dépend donc pas de la représentation.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Une égalité avec des opérateurs non bornés">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Une égalité avec des opérateurs non bornés
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’écriture <span class="math inline">\([X,P]=i\hbar I\)</span> n’est pas une identité entre opérateurs bornés définis sur tout <span class="math inline">\(L^2\)</span>. Les produits <span class="math inline">\(XP\)</span> et <span class="math inline">\(PX\)</span> ne sont définis que sur des domaines appropriés.</p>
+<p>Les calculs précédents sont sûrs sur <span class="math inline">\(\mathcal S(\mathbb R)\)</span>, espace dense stable par <span class="math inline">\(X\)</span>, <span class="math inline">\(P\)</span> et Fourier.</p>
+</div>
+</div>
+</section>
+<section id="linégalité-dincertitude-positionimpulsion" class="level1">
+<h1>13. L’inégalité d’incertitude position–impulsion</h1>
+<p>Soit <span class="math inline">\(\psi\)</span> normalisé, suffisamment régulier pour que les expressions suivantes soient définies. Posons</p>
+<p><span class="math display">\[
+A=X-\langle X\rangle I,
+\qquad
+B=P-\langle P\rangle I.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\Delta X=\|A\psi\|,
+\qquad
+\Delta P=\|B\psi\|.
+\]</span></p>
+<p>L’inégalité de Cauchy–Schwarz donne</p>
+<p><span class="math display">\[
+\|A\psi\|\,\|B\psi\|
+\geq
+|\langle A\psi,B\psi\rangle|.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\Delta X\,\Delta P
+\geq
+|\langle A\psi,B\psi\rangle|.
+\]</span></p>
+<p>Pour tout nombre complexe <span class="math inline">\(z\)</span>,</p>
+<p><span class="math display">\[
+|z|\geq|\operatorname{Im}z|.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\begin{aligned}
+2i\operatorname{Im}
+\langle A\psi,B\psi\rangle
+&amp;=
+\langle A\psi,B\psi\rangle
+-
+\overline{\langle A\psi,B\psi\rangle}
+\\
+&amp;=
+\langle\psi,AB\psi\rangle
+-
+\langle\psi,BA\psi\rangle
+\\
+&amp;=
+\langle\psi,[A,B]\psi\rangle.
+\end{aligned}
+\]</span></p>
+<p>Comme les constantes commutent,</p>
+<p><span class="math display">\[
+[A,B]=[X,P]=i\hbar I.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\operatorname{Im}
+\langle A\psi,B\psi\rangle
+=
+\frac1{2i}
+\langle\psi,i\hbar\psi\rangle
+=
+\frac\hbar2.
+\]</span></p>
+<p>Nous obtenons</p>
+<p><span class="math display">\[
+\boxed{
+\Delta X\,\Delta P
+\geq
+\frac\hbar2.
+}
+\]</span></p>
+<section id="ce-que-linégalité-affirme" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-linégalité-affirme">13.1 Ce que l’inégalité affirme</h2>
+<p>Elle ne signifie pas qu’une mesure de position perturbe nécessairement une valeur d’impulsion préexistante. Elle affirme qu’un même état ne peut posséder simultanément une distribution de position et une distribution d’impulsion arbitrairement concentrées.</p>
+<p>Les deux distributions sont reliées par Fourier. Rendre <span class="math inline">\(\psi(x)\)</span> étroite exige la superposition d’un large ensemble de fréquences spatiales, donc d’impulsions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/13-incertitude-gaussiennes.png" class="img-fluid figure-img" style="width:95.0%" alt="Famille de trois gaussiennes en position et de leurs distributions d'impulsion réciproques. Les largeurs vérifient Delta x fois Delta p égale hbar sur deux."></p>
+<figcaption>Trois paquets gaussiens minimaux. Lorsqu’une densité se resserre en position, sa transformée s’élargit en impulsion de manière à conserver le produit des écarts-types.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="quels-états-saturent-linégalité" class="level1">
+<h1>14. Quels états saturent l’inégalité ?</h1>
+<p>L’égalité dans Cauchy–Schwarz est obtenue lorsque les vecteurs <span class="math inline">\(A\psi\)</span> et <span class="math inline">\(B\psi\)</span> sont proportionnels. Pour obtenir la partie imaginaire requise, écrivons</p>
+<p><span class="math display">\[
+B\psi=i\lambda A\psi,
+\qquad
+\lambda&gt;0.
+\]</span></p>
+<p>En représentation position,</p>
+<p><span class="math display">\[
+\left(-i\hbar\frac d{dx}-p_0\right)\psi(x)
+=
+i\lambda(x-x_0)\psi(x),
+\]</span></p>
+<p>où</p>
+<p><span class="math display">\[
+x_0=\langle X\rangle,
+\qquad
+p_0=\langle P\rangle.
+\]</span></p>
+<p>Réarrangeons :</p>
+<p><span class="math display">\[
+\psi'(x)
+=
+\left[
+\frac{ip_0}{\hbar}
+-
+\frac\lambda\hbar(x-x_0)
+\right]\psi(x).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\frac{\psi'(x)}{\psi(x)}
+=
+\frac{ip_0}{\hbar}
+-
+\frac\lambda\hbar(x-x_0).
+\]</span></p>
+<p>En intégrant,</p>
+<p><span class="math display">\[
+\ln\psi(x)
+=
+\frac{ip_0x}{\hbar}
+-
+\frac\lambda{2\hbar}(x-x_0)^2
++C.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+\psi(x)
+=C'
+\exp\left[-\frac\lambda{2\hbar}(x-x_0)^2\right]
+\exp\left[\frac{ip_0x}{\hbar}\right].
+}
+\]</span></p>
+<p>Les états qui saturent l’inégalité sont donc des gaussiennes, à une phase globale près.</p>
+<p>Si nous écrivons l’enveloppe sous la forme</p>
+<p><span class="math display">\[
+\exp\left[-\frac{(x-x_0)^2}{4\sigma_x^2}\right],
+\]</span></p>
+<p>alors</p>
+<p><span class="math display">\[
+\frac\lambda{2\hbar}
+=
+\frac1{4\sigma_x^2},
+\]</span></p>
+<p>d’où</p>
+<p><span class="math display">\[
+\lambda
+=
+\frac\hbar{2\sigma_x^2}.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+B\psi=i\lambda A\psi,
+\]</span></p>
+<p>nous avons</p>
+<p><span class="math display">\[
+(\Delta P)^2
+=
+\lambda^2(\Delta X)^2,
+\]</span></p>
+<p>et donc</p>
+<p><span class="math display">\[
+\Delta P
+=
+\lambda\Delta X
+=
+\frac\hbar{2\sigma_x}.
+\]</span></p>
+</section>
+<section id="translation-et-modulation-les-deux-règles-fondamentales" class="level1">
+<h1>15. Translation et modulation : les deux règles fondamentales</h1>
+<p>Fourier transforme les translations en phases et les phases linéaires en translations.</p>
+<section id="traduire-le-paquet-en-position" class="level2">
+<h2 class="anchored" data-anchor-id="traduire-le-paquet-en-position">15.1 Traduire le paquet en position</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+(T(a)\psi)(x)=\psi(x-a).
+\]</span></p>
+<p>Calculons sa transformée :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal F_\hbar[T(a)\psi](p)
+&amp;=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x-a)dx.
+\end{aligned}
+\]</span></p>
+<p>Posons</p>
+<p><span class="math display">\[
+y=x-a,
+\qquad
+x=y+a.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal F_\hbar[T(a)\psi](p)
+&amp;=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ip(y+a)/\hbar}\psi(y)dy
+\\
+&amp;=
+e^{-ipa/\hbar}\widetilde\psi(p).
+\end{aligned}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\mathcal F_\hbar[\psi(\cdot-a)](p)
+=
+e^{-ipa/\hbar}\widetilde\psi(p).
+}
+\]</span></p>
+<p>Le module carré ne change pas :</p>
+<p><span class="math display">\[
+|e^{-ipa/\hbar}\widetilde\psi(p)|^2
+=
+|\widetilde\psi(p)|^2.
+\]</span></p>
+<p>Déplacer un paquet sans changer sa forme ne change donc pas sa distribution d’impulsion.</p>
+</section>
+<section id="ajouter-une-phase-linéaire" class="level2">
+<h2 class="anchored" data-anchor-id="ajouter-une-phase-linéaire">15.2 Ajouter une phase linéaire</h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+(M(p_0)\psi)(x)
+=
+e^{ip_0x/\hbar}\psi(x).
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal F_\hbar[M(p_0)\psi](p)
+&amp;=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}
+e^{ip_0x/\hbar}\psi(x)dx
+\\
+&amp;=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-i(p-p_0)x/\hbar}\psi(x)dx
+\\
+&amp;=
+\widetilde\psi(p-p_0).
+\end{aligned}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\mathcal F_\hbar[e^{ip_0x/\hbar}\psi(x)](p)
+=
+\widetilde\psi(p-p_0).
+}
+\]</span></p>
+<p>La phase linéaire translate la distribution d’impulsion de <span class="math inline">\(p_0\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/13-translation-modulation.png" class="img-fluid figure-img" style="width:95.0%" alt="Deux graphiques : translation d'une gaussienne en position et translation correspondante d'une gaussienne en impulsion sous modulation de phase."></p>
+<figcaption>À gauche, une translation déplace la densité de position sans changer la densité d’impulsion. À droite, une modulation par une phase linéaire translate la distribution d’impulsion.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="exemple-physique-une-fente-rectangulaire-et-le-profil-sinc" class="level1">
+<h1>16. Exemple physique : une fente rectangulaire et le profil sinc</h1>
+<p>Considérons l’état idéalisé</p>
+<p><span class="math display">\[
+\psi_a(x)
+=
+\begin{cases}
+\dfrac1{\sqrt a},&amp; |x|\leq a/2,\\[2mm]
+0,&amp; |x|&gt;a/2.
+\end{cases}
+\]</span></p>
+<p>Il représente une amplitude uniforme sur une région de largeur <span class="math inline">\(a\)</span>.</p>
+<section id="normalisation" class="level2">
+<h2 class="anchored" data-anchor-id="normalisation">16.1 Normalisation</h2>
+<p><span class="math display">\[
+\int|\psi_a(x)|^2dx
+=
+\int_{-a/2}^{a/2}\frac1a dx
+=
+1.
+\]</span></p>
+</section>
+<section id="transformée-de-fourier" class="level2">
+<h2 class="anchored" data-anchor-id="transformée-de-fourier">16.2 Transformée de Fourier</h2>
+<p>Par définition,</p>
+<p><span class="math display">\[
+\widetilde\psi_a(p)
+=
+\frac1{\sqrt{2\pi\hbar a}}
+\int_{-a/2}^{a/2}e^{-ipx/\hbar}dx.
+\]</span></p>
+<p>Pour <span class="math inline">\(p\neq0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\int_{-a/2}^{a/2}e^{-ipx/\hbar}dx
+&amp;=
+\left[
+\frac{-\hbar}{ip}e^{-ipx/\hbar}
+\right]_{-a/2}^{a/2}
+\\
+&amp;=
+\frac{-\hbar}{ip}
+\left(
+e^{-ipa/(2\hbar)}-e^{ipa/(2\hbar)}
+\right)
+\\
+&amp;=
+\frac{-\hbar}{ip}
+\left(-2i\sin\frac{pa}{2\hbar}\right)
+\\
+&amp;=
+\frac{2\hbar}{p}
+\sin\left(\frac{pa}{2\hbar}\right).
+\end{aligned}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\widetilde\psi_a(p)
+=
+\frac{1}{\sqrt{2\pi\hbar a}}
+\frac{2\hbar}{p}
+\sin\left(\frac{pa}{2\hbar}\right).
+\]</span></p>
+<p>En définissant</p>
+<p><span class="math display">\[
+\operatorname{sinc}(u)
+=
+\frac{\sin u}{u},
+\]</span></p>
+<p>nous obtenons</p>
+<p><span class="math display">\[
+\boxed{
+\widetilde\psi_a(p)
+=
+\sqrt{\frac{a}{2\pi\hbar}}
+\operatorname{sinc}
+\left(\frac{pa}{2\hbar}\right).
+}
+\]</span></p>
+<p>Les premiers zéros non nuls vérifient</p>
+<p><span class="math display">\[
+\frac{pa}{2\hbar}=\pm\pi,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+p=\pm\frac{2\pi\hbar}{a}.
+\]</span></p>
+<p>Lorsque <span class="math inline">\(a\)</span> diminue, le lobe central s’élargit. Une localisation plus serrée en position produit une distribution plus large en impulsion.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/13-fente-sinc.png" class="img-fluid figure-img" style="width:95.0%" alt="Courbe sinc au carré en fonction de l'impulsion, avec un lobe central et des zéros régulièrement espacés."></p>
+<figcaption>La transformée d’une amplitude uniforme sur un intervalle est une fonction sinc. La densité d’impulsion possède un lobe central et des lobes secondaires.</figcaption>
+</figure>
+</div>
+</section>
+<section id="une-subtilité-de-domaine" class="level2">
+<h2 class="anchored" data-anchor-id="une-subtilité-de-domaine">16.3 Une subtilité de domaine</h2>
+<p>Pour les grandes valeurs de <span class="math inline">\(|p|\)</span>,</p>
+<p><span class="math display">\[
+|\widetilde\psi_a(p)|^2
+\sim
+\frac{C\sin^2(pa/(2\hbar))}{p^2}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+p^2|\widetilde\psi_a(p)|^2
+\]</span></p>
+<p>ne décroît pas vers zéro de façon intégrable. Par conséquent,</p>
+<p><span class="math display">\[
+\int p^2|\widetilde\psi_a(p)|^2dp
+=
++\infty.
+\]</span></p>
+<p>L’état possède une norme finie mais une variance d’impulsion infinie. Cela correspond au fait que la fonction rectangulaire possède des sauts : elle n’appartient pas à <span class="math inline">\(H^1(\mathbb R)\)</span> et n’est donc pas dans le domaine de <span class="math inline">\(P\)</span>.</p>
+<p>Cet exemple relie directement trois notions :</p>
+<p><span class="math display">\[
+\boxed{
+\text{discontinuité en position}
+\longrightarrow
+\text{queue lente en impulsion}
+\longrightarrow
+\text{second moment divergent}
+\longrightarrow
+\psi\notin D(P).
+}
+\]</span></p>
+</section>
+</section>
+<section id="propagation-libre-fourier-transforme-une-équation-différentielle-en-phase" class="level1">
+<h1>17. Propagation libre : Fourier transforme une équation différentielle en phase</h1>
+<p>Pour une particule libre,</p>
+<p><span class="math display">\[
+H=\frac{P^2}{2m}.
+\]</span></p>
+<p>En représentation position,</p>
+<p><span class="math display">\[
+i\hbar\frac{\partial\psi}{\partial t}
+=
+-\frac{\hbar^2}{2m}
+\frac{\partial^2\psi}{\partial x^2}.
+\]</span></p>
+<p>En représentation impulsion, <span class="math inline">\(P\)</span> est une multiplication par <span class="math inline">\(p\)</span>, donc</p>
+<p><span class="math display">\[
+H
+\longrightarrow
+\frac{p^2}{2m}.
+\]</span></p>
+<p>L’équation de Schrödinger devient, pour chaque valeur de <span class="math inline">\(p\)</span>,</p>
+<p><span class="math display">\[
+i\hbar\frac{\partial\widetilde\psi}{\partial t}(p,t)
+=
+\frac{p^2}{2m}\widetilde\psi(p,t).
+\]</span></p>
+<p>Il s’agit d’une équation différentielle ordinaire en <span class="math inline">\(t\)</span> :</p>
+<p><span class="math display">\[
+\frac{\partial\widetilde\psi}{\partial t}
+=
+-\frac{i p^2}{2m\hbar}\widetilde\psi.
+\]</span></p>
+<p>Sa solution est</p>
+<p><span class="math display">\[
+\boxed{
+\widetilde\psi(p,t)
+=
+e^{-ip^2t/(2m\hbar)}
+\widetilde\psi(p,0).
+}
+\]</span></p>
+<p>Le facteur d’évolution est une phase. Par conséquent,</p>
+<p><span class="math display">\[
+|\widetilde\psi(p,t)|^2
+=
+|\widetilde\psi(p,0)|^2.
+\]</span></p>
+<p>La distribution d’impulsion est conservée pour une particule libre.</p>
+<section id="retour-en-position" class="level2">
+<h2 class="anchored" data-anchor-id="retour-en-position">17.1 Retour en position</h2>
+<p>La fonction d’onde à l’instant <span class="math inline">\(t\)</span> est</p>
+<p><span class="math display">\[
+\boxed{
+\psi(x,t)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int
+e^{ipx/\hbar}
+e^{-ip^2t/(2m\hbar)}
+\widetilde\psi(p,0)dp.
+}
+\]</span></p>
+<p>Chaque composante d’impulsion conserve son amplitude mais accumule une phase dépendant quadratiquement de <span class="math inline">\(p\)</span>. Les phases relatives changent, et leur recombinaison en position produit le déplacement et l’étalement du paquet.</p>
+</section>
+<section id="paquet-gaussien-libre" class="level2">
+<h2 class="anchored" data-anchor-id="paquet-gaussien-libre">17.2 Paquet gaussien libre</h2>
+<p>Prenons à <span class="math inline">\(t=0\)</span> un paquet gaussien de largeur <span class="math inline">\(\sigma_0\)</span>, centré en <span class="math inline">\(x_0\)</span> et d’impulsion moyenne <span class="math inline">\(p_0\)</span>. Sa transformée est</p>
+<p><span class="math display">\[
+\widetilde\psi(p,0)
+=C
+\exp\left[-\frac{\sigma_0^2(p-p_0)^2}{\hbar^2}\right]
+e^{-ipx_0/\hbar}.
+\]</span></p>
+<p>À l’instant <span class="math inline">\(t\)</span>,</p>
+<p><span class="math display">\[
+\widetilde\psi(p,t)
+=C
+\exp\left[-\frac{\sigma_0^2(p-p_0)^2}{\hbar^2}\right]
+e^{-ipx_0/\hbar}
+e^{-ip^2t/(2m\hbar)}.
+\]</span></p>
+<p>Pour revenir en position, posons</p>
+<p><span class="math display">\[
+q=p-p_0.
+\]</span></p>
+<p>L’exposant de l’intégrale contient</p>
+<p><span class="math display">\[
+-\left(
+\frac{\sigma_0^2}{\hbar^2}
++
+\frac{it}{2m\hbar}
+\right)q^2
++
+\frac{i}{\hbar}
+\left(x-x_0-\frac{p_0t}{m}\right)q
+\]</span></p>
+<p>plus une phase globale indépendante de <span class="math inline">\(q\)</span>.</p>
+<p>L’intégrale est encore gaussienne. Après calcul du module carré, on obtient</p>
+<p><span class="math display">\[
+\boxed{
+|\psi(x,t)|^2
+=
+\frac1{\sqrt{2\pi}\sigma_x(t)}
+\exp\left[
+-\frac{(x-x_0-p_0t/m)^2}{2\sigma_x(t)^2}
+\right],
+}
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+\boxed{
+\sigma_x(t)
+=
+\sigma_0
+\sqrt{
+1+
+\left(
+\frac{\hbar t}{2m\sigma_0^2}
+\right)^2
+}.
+}
+\]</span></p>
+<p>Le centre suit</p>
+<p><span class="math display">\[
+\langle X\rangle_t
+=
+x_0+\frac{p_0}{m}t,
+\]</span></p>
+<p>comme une particule classique de vitesse <span class="math inline">\(p_0/m\)</span>. Mais la largeur augmente avec le temps.</p>
+<p>Pour <span class="math inline">\(|t|\)</span> grand,</p>
+<p><span class="math display">\[
+\sigma_x(t)
+\sim
+\frac{\hbar|t|}{2m\sigma_0}.
+\]</span></p>
+<p>Une distribution d’impulsion plus large produit donc un étalement spatial plus rapide.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/13-propagation-libre.png" class="img-fluid figure-img" style="width:95.0%" alt="Trois densités gaussiennes à des temps croissants. Le centre se déplace vers la droite et la courbe s'élargit."></p>
+<figcaption>Sous l’évolution libre, le centre d’un paquet gaussien se déplace à la vitesse p0 sur m tandis que sa largeur augmente.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="perspective-historique-minimale" class="level1">
+<h1>18. Perspective historique minimale</h1>
+<p>Fourier introduit au début du XIXe siècle la décomposition en modes oscillants pour résoudre l’équation de la chaleur. L’idée décisive est qu’une équation différentielle compliquée dans l’espace peut devenir une multiplication simple sur les fréquences.</p>
+<p>La mécanique quantique réemploie cette structure avec une interprétation nouvelle :</p>
+<ul>
+<li>la fréquence spatiale <span class="math inline">\(k\)</span> est reliée à l’impulsion par <span class="math inline">\(p=\hbar k\)</span> ;</li>
+<li>le coefficient de Fourier devient une amplitude quantique ;</li>
+<li>son module carré donne une densité de probabilité d’impulsion ;</li>
+<li>la transformée n’est pas seulement un outil de calcul, mais le changement unitaire entre deux représentations spectrales.</li>
+</ul>
+<p>Cette histoire explique pourquoi Fourier intervient naturellement dans la mécanique quantique : la position et l’impulsion forment une paire où multiplication et dérivation s’échangent.</p>
+</section>
+<section id="mini-labs-numériques" class="level1 parcours-section" data-parcours="physique">
+<h1 class="parcours-section" data-parcours="physique">19. Mini-labs numériques</h1>
+<section id="mini-lab-1-vérifier-la-transformée-dun-paquet-gaussien" class="level2">
+<h2 class="anchored" data-anchor-id="mini-lab-1-vérifier-la-transformée-dun-paquet-gaussien">Mini-lab 1 — Vérifier la transformée d’un paquet gaussien</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>hbar <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">4096</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fl">80.0</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span>L<span class="op">/</span><span class="dv">2</span>, L<span class="op">/</span><span class="dv">2</span>, N, endpoint<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>dx <span class="op">=</span> x[<span class="dv">1</span>] <span class="op">-</span> x[<span class="dv">0</span>]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> <span class="op">-</span><span class="fl">4.0</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>p0 <span class="op">=</span> <span class="fl">2.5</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>sigma_x <span class="op">=</span> <span class="fl">1.4</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>psi <span class="op">=</span> (<span class="dv">1</span><span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>sigma_x<span class="op">**</span><span class="dv">2</span>))<span class="op">**</span><span class="fl">0.25</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>psi <span class="op">*=</span> np.exp(<span class="op">-</span>(x<span class="op">-</span>x0)<span class="op">**</span><span class="dv">2</span><span class="op">/</span>(<span class="dv">4</span><span class="op">*</span>sigma_x<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>psi <span class="op">=</span> psi.astype(<span class="bu">complex</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>psi <span class="op">*=</span> np.exp(<span class="ot">1j</span><span class="op">*</span>p0<span class="op">*</span>(x<span class="op">-</span>x0)<span class="op">/</span>hbar)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Normalisation discrète</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>psi <span class="op">/=</span> np.sqrt(np.<span class="bu">sum</span>(np.<span class="bu">abs</span>(psi)<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>dx)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> <span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>hbar<span class="op">*</span>np.fft.fftshift(np.fft.fftfreq(N, d<span class="op">=</span>dx))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>dp <span class="op">=</span> p[<span class="dv">1</span>] <span class="op">-</span> p[<span class="dv">0</span>]</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>psi_p <span class="op">=</span> dx<span class="op">/</span>np.sqrt(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>hbar)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>psi_p <span class="op">*=</span> np.fft.fftshift(np.fft.fft(np.fft.ifftshift(psi)))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Norme en x :"</span>, np.<span class="bu">sum</span>(np.<span class="bu">abs</span>(psi)<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>dx)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Norme en p :"</span>, np.<span class="bu">sum</span>(np.<span class="bu">abs</span>(psi_p)<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>dp)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"&lt;x&gt; numérique :"</span>, np.<span class="bu">sum</span>(x<span class="op">*</span>np.<span class="bu">abs</span>(psi)<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>dx)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"&lt;p&gt; numérique :"</span>, np.<span class="bu">sum</span>(p<span class="op">*</span>np.<span class="bu">abs</span>(psi_p)<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>dp)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>plt.plot(x, np.<span class="bu">abs</span>(psi)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="cf">|</span><span class="er">\</span><span class="vs">psi</span><span class="kw">(</span><span class="vs">x</span><span class="kw">)</span><span class="cf">|</span><span class="dv">^</span><span class="vs">2</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Densité de position"</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>plt.plot(p, np.<span class="bu">abs</span>(psi_p)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>plt.xlim(p0<span class="op">-</span><span class="dv">4</span>, p0<span class="op">+</span><span class="dv">4</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"p"</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="cf">|</span><span class="dv">\w</span><span class="vs">idetilde</span><span class="er">\</span><span class="vs">psi</span><span class="kw">(</span><span class="vs">p</span><span class="kw">)</span><span class="cf">|</span><span class="dv">^</span><span class="vs">2</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Densité d'impulsion"</span>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Questions :</p>
+<ol type="1">
+<li>Les deux normes sont-elles proches de <span class="math inline">\(1\)</span> ?</li>
+<li>Que devient le centre de la densité d’impulsion lorsqu’on change <span class="math inline">\(p_0\)</span> ?</li>
+<li>Que devient sa largeur lorsqu’on augmente <span class="math inline">\(\sigma_x\)</span> ?</li>
+<li>Pourquoi le facteur <code>dx/sqrt(2*pi*hbar)</code> est-il nécessaire ?</li>
+</ol>
+</section>
+<section id="mini-lab-2-vérifier-léchange-dérivationmultiplication" class="level2">
+<h2 class="anchored" data-anchor-id="mini-lab-2-vérifier-léchange-dérivationmultiplication">Mini-lab 2 — Vérifier l’échange dérivation–multiplication</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dérivée spectrale de psi et action de P</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>Ppsi_x <span class="op">=</span> np.fft.fftshift(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    np.fft.ifft(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        np.fft.ifftshift((p<span class="op">/</span>hbar) <span class="op">*</span> np.fft.fftshift(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            np.fft.fft(np.fft.ifftshift(psi))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        ))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>) <span class="op">*</span> hbar</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Comparaison plus directe en représentation p : F(P psi) = p F(psi)</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>Ppsi_p <span class="op">=</span> p <span class="op">*</span> psi_p</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>mean_p_from_p <span class="op">=</span> np.<span class="bu">sum</span>(np.conj(psi_p) <span class="op">*</span> Ppsi_p) <span class="op">*</span> dp</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>mean_p_from_x <span class="op">=</span> np.<span class="bu">sum</span>(np.conj(psi) <span class="op">*</span> Ppsi_x) <span class="op">*</span> dx</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"&lt;P&gt; calculé en p :"</span>, mean_p_from_p)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"&lt;P&gt; calculé en x :"</span>, mean_p_from_x)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La partie imaginaire résiduelle provient des erreurs numériques. En raffinant la grille et en maintenant le paquet loin des bords périodiques implicites de la FFT, les deux valeurs convergent.</p>
+</section>
+<section id="mini-lab-3-propagation-libre-en-espace-des-impulsions" class="level2">
+<h2 class="anchored" data-anchor-id="mini-lab-3-propagation-libre-en-espace-des-impulsions">Mini-lab 3 — Propagation libre en espace des impulsions</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>times <span class="op">=</span> [<span class="fl">0.0</span>, <span class="fl">1.5</span>, <span class="fl">4.0</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> times:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    phase <span class="op">=</span> np.exp(<span class="op">-</span><span class="ot">1j</span><span class="op">*</span>p<span class="op">**</span><span class="dv">2</span><span class="op">*</span>t<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>m<span class="op">*</span>hbar))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    psi_p_t <span class="op">=</span> phase <span class="op">*</span> psi_p</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    psi_x_t <span class="op">=</span> np.sqrt(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>hbar)<span class="op">/</span>dx</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    psi_x_t <span class="op">*=</span> np.fft.fftshift(</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        np.fft.ifft(np.fft.ifftshift(psi_p_t))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Renormalisation pour neutraliser les conventions FFT de la cellule</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    psi_x_t <span class="op">/=</span> np.sqrt(np.<span class="bu">sum</span>(np.<span class="bu">abs</span>(psi_x_t)<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>dx)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, np.<span class="bu">abs</span>(psi_x_t)<span class="op">**</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"t=</span><span class="sc">{</span>t<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>plt.xlim(<span class="op">-</span><span class="dv">10</span>, <span class="dv">15</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="cf">|</span><span class="er">\</span><span class="vs">psi</span><span class="kw">(</span><span class="vs">x,t</span><span class="kw">)</span><span class="cf">|</span><span class="dv">^</span><span class="vs">2</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Propagation libre par multiplication de phase en impulsion"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>plt.grid(alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le calcul numérique suit exactement la stratégie analytique :</p>
+<ol type="1">
+<li>transformer l’état en impulsion ;</li>
+<li>multiplier chaque composante par <span class="math inline">\(e^{-ip^2t/(2m\hbar)}\)</span> ;</li>
+<li>appliquer la transformée inverse.</li>
+</ol>
+</section>
+</section>
+<section id="pièges-fréquents" class="level1">
+<h1>20. Pièges fréquents</h1>
+<section id="confondre-amplitude-et-densité" class="level2">
+<h2 class="anchored" data-anchor-id="confondre-amplitude-et-densité">20.1 Confondre amplitude et densité</h2>
+<p>La transformée de Fourier donne une amplitude complexe</p>
+<p><span class="math display">\[
+\widetilde\psi(p),
+\]</span></p>
+<p>pas directement une probabilité. La densité de probabilité est</p>
+<p><span class="math display">\[
+|\widetilde\psi(p)|^2.
+\]</span></p>
+<p>Les phases de <span class="math inline">\(\widetilde\psi\)</span> sont indispensables pour reconstruire <span class="math inline">\(\psi\)</span> et pour calculer l’évolution.</p>
+</section>
+<section id="croire-que-fourier-change-létat" class="level2">
+<h2 class="anchored" data-anchor-id="croire-que-fourier-change-létat">20.2 Croire que Fourier change l’état</h2>
+<p>La transformation</p>
+<p><span class="math display">\[
+\psi\mapsto\widetilde\psi
+\]</span></p>
+<p>est un changement de représentation. Elle ne décrit pas une interaction physique avec le système.</p>
+<p>Une transformation physique réelle serait un opérateur unitaire appliqué à l’état abstrait ; un changement de représentation transforme simultanément les coordonnées de l’état et celles des opérateurs.</p>
+</section>
+<section id="traiter-une-onde-plane-comme-un-vecteur-normalisé" class="level2">
+<h2 class="anchored" data-anchor-id="traiter-une-onde-plane-comme-un-vecteur-normalisé">20.3 Traiter une onde plane comme un vecteur normalisé</h2>
+<p>Les ondes planes diagonalisent formellement <span class="math inline">\(P\)</span>, mais elles ne sont pas dans <span class="math inline">\(L^2\)</span>. Elles sont utiles comme vecteurs généralisés ou comme limite de paquets de plus en plus étendus.</p>
+</section>
+<section id="oublier-les-domaines" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="oublier-les-domaines">20.4 Oublier les domaines</h2>
+<p>L’égalité</p>
+<p><span class="math display">\[
+P=-i\hbar\frac d{dx}
+\]</span></p>
+<p>n’est pas définie sur tout <span class="math inline">\(L^2\)</span>. De même,</p>
+<p><span class="math display">\[
+\langle P^2\rangle
+=
+\int p^2|\widetilde\psi(p)|^2dp
+\]</span></p>
+<p>peut diverger pour un état pourtant normalisé.</p>
+</section>
+<section id="employer-la-fft-comme-si-elle-était-la-transformée-continue-exacte" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="employer-la-fft-comme-si-elle-était-la-transformée-continue-exacte">20.5 Employer la FFT comme si elle était la transformée continue exacte</h2>
+<p>Une FFT travaille sur :</p>
+<ul>
+<li>un intervalle fini ;</li>
+<li>une grille discrète ;</li>
+<li>une périodicité implicite ;</li>
+<li>une bande de fréquences limitée.</li>
+</ul>
+<p>Il faut contrôler la taille de la boîte, le pas de grille, la normalisation et le repliement spectral.</p>
+</section>
+</section>
+<section id="exercices-progressifs" class="level1">
+<h1>21. Exercices progressifs</h1>
+<section id="exercice-1-transformée-dune-gaussienne-centrée" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-1-transformée-dune-gaussienne-centrée">Exercice 1 — Transformée d’une gaussienne centrée</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+\psi(x)=Ae^{-x^2/(4\sigma^2)}.
+\]</span></p>
+<ol type="1">
+<li>Déterminer <span class="math inline">\(A\)</span> pour que <span class="math inline">\(\psi\)</span> soit normalisée.</li>
+<li>Calculer <span class="math inline">\(\widetilde\psi(p)\)</span>.</li>
+<li>Déterminer <span class="math inline">\(\Delta X\)</span> et <span class="math inline">\(\Delta P\)</span>.</li>
+</ol>
+</section>
+<section id="exercice-2-effet-dune-translation" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-2-effet-dune-translation">Exercice 2 — Effet d’une translation</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+\psi_a(x)=\psi(x-a).
+\]</span></p>
+<p>Calculer <span class="math inline">\(\widetilde\psi_a(p)\)</span> et montrer que la distribution d’impulsion ne change pas.</p>
+</section>
+<section id="exercice-3-effet-dune-modulation" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-3-effet-dune-modulation">Exercice 3 — Effet d’une modulation</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+\phi(x)=e^{ip_0x/\hbar}\psi(x).
+\]</span></p>
+<p>Calculer <span class="math inline">\(\widetilde\phi(p)\)</span> et en déduire <span class="math inline">\(\langle P\rangle_\phi\)</span> lorsque <span class="math inline">\(\langle P\rangle_\psi=0\)</span>.</p>
+</section>
+<section id="exercice-4-largeur-dune-fente" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-4-largeur-dune-fente">Exercice 4 — Largeur d’une fente</h2>
+<p>Pour l’état rectangulaire de largeur <span class="math inline">\(a\)</span> :</p>
+<ol type="1">
+<li>retrouver la transformée sinc ;</li>
+<li>calculer la position des deux premiers zéros ;</li>
+<li>expliquer qualitativement l’effet de la diminution de <span class="math inline">\(a\)</span> ;</li>
+<li>montrer pourquoi <span class="math inline">\(\langle P^2\rangle\)</span> diverge.</li>
+</ol>
+</section>
+<section id="exercice-5-action-de-x-en-impulsion" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-5-action-de-x-en-impulsion">Exercice 5 — Action de <span class="math inline">\(X\)</span> en impulsion</h2>
+<p>Démontrer, pour <span class="math inline">\(\psi\in\mathcal S(\mathbb R)\)</span>,</p>
+<p><span class="math display">\[
+\mathcal F_\hbar[X\psi]
+=
+i\hbar\frac d{dp}\widetilde\psi.
+\]</span></p>
+<p>Préciser où intervient la régularité de <span class="math inline">\(\psi\)</span>.</p>
+</section>
+<section id="exercice-6-commutateur-et-incertitude" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-6-commutateur-et-incertitude">Exercice 6 — Commutateur et incertitude</h2>
+<ol type="1">
+<li>Calculer <span class="math inline">\([X,P]\psi\)</span> sur <span class="math inline">\(\mathcal S\)</span>.</li>
+<li>Reprendre la démonstration de l’inégalité <span class="math inline">\(\Delta X\Delta P\geq\hbar/2\)</span>.</li>
+<li>Identifier la condition d’égalité.</li>
+</ol>
+</section>
+<section id="exercice-7-énergie-cinétique-moyenne" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-7-énergie-cinétique-moyenne">Exercice 7 — Énergie cinétique moyenne</h2>
+<p>Montrer que, pour un état dans le domaine approprié,</p>
+<p><span class="math display">\[
+\left\langle\frac{P^2}{2m}\right\rangle
+=
+\int_{\mathbb R}
+\frac{p^2}{2m}|\widetilde\psi(p)|^2dp.
+\]</span></p>
+<p>Calculer cette quantité pour le paquet gaussien de largeur <span class="math inline">\(\sigma_x\)</span> et d’impulsion moyenne <span class="math inline">\(p_0\)</span>.</p>
+</section>
+<section id="exercice-8-propagation-libre-dun-moment-moyen" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-8-propagation-libre-dun-moment-moyen">Exercice 8 — Propagation libre d’un moment moyen</h2>
+<p>À partir de</p>
+<p><span class="math display">\[
+\widetilde\psi(p,t)
+=
+e^{-ip^2t/(2m\hbar)}\widetilde\psi(p,0),
+\]</span></p>
+<p>montrer que</p>
+<p><span class="math display">\[
+\langle P\rangle_t
+=
+\langle P\rangle_0
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle X\rangle_t
+=
+\langle X\rangle_0
++
+\frac{t}{m}\langle P\rangle_0.
+\]</span></p>
+</section>
+</section>
+<section id="corrigés-détaillés" class="level1 parcours-section" data-parcours="complet">
+<h1 class="parcours-section" data-parcours="complet">22. Corrigés détaillés</h1>
+<section id="corrigé-1-gaussienne-centrée" class="level2">
+<h2 class="anchored" data-anchor-id="corrigé-1-gaussienne-centrée">Corrigé 1 — Gaussienne centrée</h2>
+<p>La normalisation impose</p>
+<p><span class="math display">\[
+1
+=|A|^2\int e^{-x^2/(2\sigma^2)}dx
+=|A|^2\sqrt{2\pi}\sigma.
+\]</span></p>
+<p>Nous pouvons choisir <span class="math inline">\(A&gt;0\)</span> :</p>
+<p><span class="math display">\[
+\boxed{
+A=(2\pi\sigma^2)^{-1/4}.
+}
+\]</span></p>
+<p>La transformée est le cas <span class="math inline">\(x_0=p_0=0\)</span> du calcul de la section 6 :</p>
+<p><span class="math display">\[
+\boxed{
+\widetilde\psi(p)
+=
+\left(\frac{2\sigma^2}{\pi\hbar^2}\right)^{1/4}
+e^{-\sigma^2p^2/\hbar^2}.
+}
+\]</span></p>
+<p>Les densités sont des gaussiennes de variances</p>
+<p><span class="math display">\[
+(\Delta X)^2=\sigma^2,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+(\Delta P)^2
+=\frac{\hbar^2}{4\sigma^2}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\Delta X\Delta P=\frac\hbar2.
+}
+\]</span></p>
+</section>
+<section id="corrigé-2-translation" class="level2">
+<h2 class="anchored" data-anchor-id="corrigé-2-translation">Corrigé 2 — Translation</h2>
+<p>Par le changement de variable <span class="math inline">\(y=x-a\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widetilde\psi_a(p)
+&amp;=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x-a)dx
+\\
+&amp;=
+e^{-ipa/\hbar}
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipy/\hbar}\psi(y)dy
+\\
+&amp;=
+\boxed{
+e^{-ipa/\hbar}\widetilde\psi(p).
+}
+\end{aligned}
+\]</span></p>
+<p>Puisque le facteur ajouté est de module <span class="math inline">\(1\)</span>,</p>
+<p><span class="math display">\[
+|\widetilde\psi_a(p)|^2
+=|\widetilde\psi(p)|^2.
+\]</span></p>
+<p>La distribution d’impulsion est inchangée.</p>
+</section>
+<section id="corrigé-3-modulation" class="level2">
+<h2 class="anchored" data-anchor-id="corrigé-3-modulation">Corrigé 3 — Modulation</h2>
+<p><span class="math display">\[
+\begin{aligned}
+\widetilde\phi(p)
+&amp;=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}e^{ip_0x/\hbar}\psi(x)dx
+\\
+&amp;=
+\widetilde\psi(p-p_0).
+\end{aligned}
+\]</span></p>
+<p>La densité est donc translatée :</p>
+<p><span class="math display">\[
+|\widetilde\phi(p)|^2
+=|\widetilde\psi(p-p_0)|^2.
+\]</span></p>
+<p>Calculons la moyenne :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle P\rangle_\phi
+&amp;=
+\int p|\widetilde\psi(p-p_0)|^2dp.
+\end{aligned}
+\]</span></p>
+<p>Posons <span class="math inline">\(q=p-p_0\)</span>, donc <span class="math inline">\(p=q+p_0\)</span> :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle P\rangle_\phi
+&amp;=
+\int(q+p_0)|\widetilde\psi(q)|^2dq
+\\
+&amp;=
+\langle P\rangle_\psi
++p_0\int|\widetilde\psi(q)|^2dq.
+\end{aligned}
+\]</span></p>
+<p>Pour un état normalisé et <span class="math inline">\(\langle P\rangle_\psi=0\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\langle P\rangle_\phi=p_0.
+}
+\]</span></p>
+</section>
+<section id="corrigé-4-fente-rectangulaire" class="level2">
+<h2 class="anchored" data-anchor-id="corrigé-4-fente-rectangulaire">Corrigé 4 — Fente rectangulaire</h2>
+<p>Le calcul donne</p>
+<p><span class="math display">\[
+\widetilde\psi_a(p)
+=
+\sqrt{\frac a{2\pi\hbar}}
+\operatorname{sinc}
+\left(\frac{pa}{2\hbar}\right).
+\]</span></p>
+<p>Les zéros de <span class="math inline">\(\operatorname{sinc}(u)\)</span> sont <span class="math inline">\(u=n\pi\)</span>, <span class="math inline">\(n\neq0\)</span>. Les deux premiers zéros entourant l’origine sont donc</p>
+<p><span class="math display">\[
+\boxed{
+p=\pm\frac{2\pi\hbar}{a}.
+}
+\]</span></p>
+<p>Lorsque <span class="math inline">\(a\)</span> diminue, ces zéros s’éloignent de l’origine : la distribution s’élargit.</p>
+<p>Pour les grandes valeurs de <span class="math inline">\(p\)</span>,</p>
+<p><span class="math display">\[
+|\widetilde\psi_a(p)|^2
+\propto\frac{\sin^2(cp)}{p^2}.
+\]</span></p>
+<p>Ainsi</p>
+<p><span class="math display">\[
+p^2|\widetilde\psi_a(p)|^2
+\propto\sin^2(cp),
+\]</span></p>
+<p>qui ne possède pas une intégrale finie sur <span class="math inline">\(\mathbb R\)</span>. Donc</p>
+<p><span class="math display">\[
+\boxed{
+\langle P^2\rangle=+\infty.
+}
+\]</span></p>
+</section>
+<section id="corrigé-5-x-en-représentation-impulsion" class="level2">
+<h2 class="anchored" data-anchor-id="corrigé-5-x-en-représentation-impulsion">Corrigé 5 — <span class="math inline">\(X\)</span> en représentation impulsion</h2>
+<p>Partons de</p>
+<p><span class="math display">\[
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x)dx.
+\]</span></p>
+<p>Pour <span class="math inline">\(\psi\in\mathcal S\)</span>, nous pouvons dériver sous le signe intégral :</p>
+<p><span class="math display">\[
+\frac{d\widetilde\psi}{dp}
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int
+\left(-\frac{ix}\hbar\right)
+e^{-ipx/\hbar}\psi(x)dx.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\mathcal F_\hbar[X\psi]
+=
+i\hbar\widetilde\psi'.
+}
+\]</span></p>
+<p>La régularité et la décroissance de Schwartz justifient la dérivation sous l’intégrale et garantissent que <span class="math inline">\(x\psi\)</span> reste intégrable et de carré intégrable.</p>
+</section>
+<section id="corrigé-6-commutateur-et-incertitude" class="level2">
+<h2 class="anchored" data-anchor-id="corrigé-6-commutateur-et-incertitude">Corrigé 6 — Commutateur et incertitude</h2>
+<p>Nous avons</p>
+<p><span class="math display">\[
+XP\psi=-i\hbar x\psi',
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+PX\psi=-i\hbar(\psi+x\psi').
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+[X,P]\psi=i\hbar\psi.
+}
+\]</span></p>
+<p>Avec</p>
+<p><span class="math display">\[
+A=X-\langle X\rangle,
+\qquad
+B=P-\langle P\rangle,
+\]</span></p>
+<p>Cauchy–Schwarz donne</p>
+<p><span class="math display">\[
+\Delta X\Delta P
+\geq
+|\langle A\psi,B\psi\rangle|
+\geq
+|\operatorname{Im}\langle A\psi,B\psi\rangle|.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\operatorname{Im}\langle A\psi,B\psi\rangle
+=
+\frac1{2i}\langle[A,B]\rangle
+=
+\frac\hbar2.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\Delta X\Delta P\geq\frac\hbar2.
+}
+\]</span></p>
+<p>L’égalité exige</p>
+<p><span class="math display">\[
+B\psi=i\lambda A\psi,
+\]</span></p>
+<p>ce qui conduit aux paquets gaussiens.</p>
+</section>
+<section id="corrigé-7-énergie-cinétique-moyenne" class="level2">
+<h2 class="anchored" data-anchor-id="corrigé-7-énergie-cinétique-moyenne">Corrigé 7 — Énergie cinétique moyenne</h2>
+<p>En représentation impulsion,</p>
+<p><span class="math display">\[
+P^2\widetilde\psi(p)=p^2\widetilde\psi(p).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\left\langle\frac{P^2}{2m}\right\rangle
+=
+\int\frac{p^2}{2m}|\widetilde\psi(p)|^2dp.
+}
+\]</span></p>
+<p>Pour une distribution gaussienne de moyenne <span class="math inline">\(p_0\)</span> et de variance</p>
+<p><span class="math display">\[
+(\Delta P)^2
+=
+\frac{\hbar^2}{4\sigma_x^2},
+\]</span></p>
+<p>nous avons</p>
+<p><span class="math display">\[
+\langle P^2\rangle
+=p_0^2+(\Delta P)^2.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+\langle H\rangle
+=
+\frac{p_0^2}{2m}
++
+\frac{\hbar^2}{8m\sigma_x^2}.
+}
+\]</span></p>
+<p>Le premier terme est l’énergie associée au mouvement du centre. Le second est l’énergie liée à l’étalement en impulsion.</p>
+</section>
+<section id="corrigé-8-moments-sous-propagation-libre" class="level2">
+<h2 class="anchored" data-anchor-id="corrigé-8-moments-sous-propagation-libre">Corrigé 8 — Moments sous propagation libre</h2>
+<p>La densité d’impulsion ne change pas :</p>
+<p><span class="math display">\[
+|\widetilde\psi(p,t)|^2
+=|\widetilde\psi(p,0)|^2.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\langle P\rangle_t
+=
+\int p|\widetilde\psi(p,t)|^2dp
+=
+\langle P\rangle_0.
+}
+\]</span></p>
+<p>En représentation impulsion,</p>
+<p><span class="math display">\[
+X=i\hbar\frac d{dp}.
+\]</span></p>
+<p>Écrivons</p>
+<p><span class="math display">\[
+\widetilde\psi_t(p)
+=e^{-ip^2t/(2m\hbar)}\widetilde\psi_0(p).
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac d{dp}\widetilde\psi_t
+&amp;=
+e^{-ip^2t/(2m\hbar)}
+\left[
+-\frac{ipt}{m\hbar}\widetilde\psi_0
++
+\widetilde\psi_0'
+\right].
+\end{aligned}
+\]</span></p>
+<p>En multipliant par <span class="math inline">\(i\hbar\)</span>,</p>
+<p><span class="math display">\[
+X\widetilde\psi_t
+=
+e^{-ip^2t/(2m\hbar)}
+\left[
+\frac{pt}{m}\widetilde\psi_0
++
+i\hbar\widetilde\psi_0'
+\right].
+\]</span></p>
+<p>Le facteur de phase disparaît dans le produit scalaire. Ainsi,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle X\rangle_t
+&amp;=
+\int\overline{\widetilde\psi_0}
+\left[
+\frac{pt}{m}\widetilde\psi_0
++
+i\hbar\widetilde\psi_0'
+\right]dp
+\\
+&amp;=
+\frac{t}{m}\langle P\rangle_0
++
+\langle X\rangle_0.
+\end{aligned}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\langle X\rangle_t
+=
+\langle X\rangle_0
++
+\frac{t}{m}\langle P\rangle_0.
+}
+\]</span></p>
+</section>
+</section>
+<section id="ce-qui-est-acquis" class="level1">
+<h1>23. Ce qui est acquis</h1>
+<p>Nous avons construit la transformée de Fourier non comme une recette extérieure, mais comme la transformation unitaire qui diagonalise l’impulsion.</p>
+<p>Les résultats essentiels sont :</p>
+<p><span class="math display">\[
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x)dx,
+\]</span></p>
+<p><span class="math display">\[
+\psi(x)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{ipx/\hbar}\widetilde\psi(p)dp,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\int|\psi(x)|^2dx
+=
+\int|\widetilde\psi(p)|^2dp.
+\]</span></p>
+<p>Dans les deux représentations,</p>
+<p><span class="math display">\[
+\begin{array}{c|cc}
+&amp;\text{position}&amp;\text{impulsion}\\
+\hline
+X&amp;x&amp;i\hbar\,d/dp\\
+P&amp;-i\hbar\,d/dx&amp;p
+\end{array}
+\]</span></p>
+<p>Les probabilités de mesure sont</p>
+<p><span class="math display">\[
+\mathbb P(X\in\Delta)
+=
+\int_\Delta|\psi(x)|^2dx,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\mathbb P(P\in\Gamma)
+=
+\int_\Gamma|\widetilde\psi(p)|^2dp.
+\]</span></p>
+<p>Nous avons aussi établi :</p>
+<ul>
+<li>la relation entre translation et phase ;</li>
+<li>la relation entre modulation et déplacement en impulsion ;</li>
+<li>le commutateur <span class="math inline">\([X,P]=i\hbar I\)</span> sur un domaine adapté ;</li>
+<li>l’inégalité <span class="math inline">\(\Delta X\Delta P\geq\hbar/2\)</span> ;</li>
+<li>le rôle particulier des paquets gaussiens ;</li>
+<li>la solution de l’évolution libre en représentation impulsion ;</li>
+<li>le lien entre régularité en position, décroissance en impulsion et domaine de <span class="math inline">\(P\)</span>.</li>
+</ul>
+<p>La leçon générale est :</p>
+<p><span class="math display">\[
+\boxed{
+\text{Fourier ne relie pas deux états :
+il relie deux descriptions spectrales du même état.}
+}
+\]</span></p>
+</section>
+<section id="vers-le-carnet-14" class="level1">
+<h1>24. Vers le carnet 14</h1>
+<p>Nous avons utilisé les exponentielles</p>
+<p><span class="math display">\[
+e^{ipx/\hbar}
+\]</span></p>
+<p>pour diagonaliser l’impulsion. Nous avons également rencontré l’écriture formelle</p>
+<p><span class="math display">\[
+\frac1{2\pi\hbar}
+\int e^{ip(x-y)/\hbar}dp
+=
+\delta(x-y).
+\]</span></p>
+<p>Il reste à comprendre précisément les notations usuelles</p>
+<p><span class="math display">\[
+\psi(x)=\langle x|\psi\rangle,
+\qquad
+\widetilde\psi(p)=\langle p|\psi\rangle,
+\]</span></p>
+<p><span class="math display">\[
+\langle x|x'\rangle
+=
+\delta(x-x'),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\int |x\rangle\langle x|dx
+=I.
+\]</span></p>
+<p>Ces écritures sont extrêmement efficaces, mais elles ne sont pas des sommes et produits ordinaires de vecteurs appartenant à <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<p>Le carnet 14 introduira :</p>
+<ul>
+<li>les fonctions tests ;</li>
+<li>les distributions ;</li>
+<li>le triplet de Gelfand <span class="math display">\[
+\Phi\subset L^2\subset\Phi';
+\]</span></li>
+<li>les kets généralisés <span class="math inline">\(|x\rangle\)</span> et <span class="math inline">\(|p\rangle\)</span> ;</li>
+<li>la normalisation par la distribution de Dirac ;</li>
+<li>la résolution de l’identité dans un spectre continu.</li>
+</ul>
+<p>Il donnera ainsi un sens précis au langage de Dirac que le présent carnet a volontairement utilisé avec prudence.</p>
+</section>
+<section id="repères-terminologiques-françaisanglais" class="level1">
+<h1>Repères terminologiques français–anglais</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>représentation position</td>
+<td>position representation</td>
+</tr>
+<tr class="even">
+<td>représentation impulsion</td>
+<td>momentum representation</td>
+</tr>
+<tr class="odd">
+<td>transformée de Fourier</td>
+<td>Fourier transform</td>
+</tr>
+<tr class="even">
+<td>transformée inverse</td>
+<td>inverse Fourier transform</td>
+</tr>
+<tr class="odd">
+<td>théorème d’inversion</td>
+<td>Fourier inversion theorem</td>
+</tr>
+<tr class="even">
+<td>théorème de Plancherel</td>
+<td>Plancherel theorem</td>
+</tr>
+<tr class="odd">
+<td>nombre d’onde</td>
+<td>wave number</td>
+</tr>
+<tr class="even">
+<td>fréquence spatiale</td>
+<td>spatial frequency</td>
+</tr>
+<tr class="odd">
+<td>paquet d’ondes</td>
+<td>wave packet</td>
+</tr>
+<tr class="even">
+<td>onde plane</td>
+<td>plane wave</td>
+</tr>
+<tr class="odd">
+<td>translation</td>
+<td>translation</td>
+</tr>
+<tr class="even">
+<td>modulation</td>
+<td>modulation</td>
+</tr>
+<tr class="odd">
+<td>générateur infinitésimal</td>
+<td>infinitesimal generator</td>
+</tr>
+<tr class="even">
+<td>commutateur canonique</td>
+<td>canonical commutator</td>
+</tr>
+<tr class="odd">
+<td>relation d’incertitude</td>
+<td>uncertainty relation</td>
+</tr>
+<tr class="even">
+<td>état à incertitude minimale</td>
+<td>minimum-uncertainty state</td>
+</tr>
+<tr class="odd">
+<td>propagation libre</td>
+<td>free propagation</td>
+</tr>
+<tr class="even">
+<td>étalement du paquet</td>
+<td>wave-packet spreading</td>
+</tr>
+<tr class="odd">
+<td>espace de Schwartz</td>
+<td>Schwartz space</td>
+</tr>
+<tr class="even">
+<td>dérivée faible</td>
+<td>weak derivative</td>
+</tr>
+<tr class="odd">
+<td>repliement spectral</td>
+<td>aliasing</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li>A. Bilal, cours <em>Introduction to Quantum Mechanics I</em>, ENS-PSL, parties consacrées à la particule sur la droite, à l’impulsion et à la transformée de Fourier.</li>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I, chapitres sur les représentations et les relations d’incertitude.</li>
+<li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>, chapitres sur les symétries, les translations et les représentations continues.</li>
+<li>B. C. Hall, <em>Quantum Theory for Mathematicians</em>, chapitres sur Fourier, les opérateurs position–impulsion et le théorème de Stone.</li>
+<li>M. Reed et B. Simon, <em>Methods of Modern Mathematical Physics, vol.&nbsp;II: Fourier Analysis, Self-Adjointness</em>.</li>
+<li>G. B. Folland, <em>Fourier Analysis and Its Applications</em>.</li>
+<li>E. M. Stein et R. Shakarchi, <em>Fourier Analysis: An Introduction</em>.</li>
+<li>W. Thirring, <em>Quantum Mathematical Physics: Atoms, Molecules and Large Systems</em>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+---
+title: "Mécanique quantique II"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce cours prolonge la mecanique quantique I vers les systemes tridimensionnels, le moment cinetique et les problemes a potentiel central.
+
+## Repere officiel
+
+- **Parcours** : L3 + DENS
+- **ECTS** : 6
+- **Saison** : Printemps - Eté
+- **Langue** : français et anglais
+- **Enseignant** : [Adel Bilal](https://www.phys.ens.psl.eu/fr/annuaire/17/adel-bilal){target="_blank" rel="noopener"}
+- **Page ENS** : [Introduction to quantum mechanics II](https://www.phys.ens.psl.eu/fr/cours/introduction-quantum-mechanics-ii){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Completer les outils de mecanique quantique de base.
+- Comprendre le moment cinetique et les symetries de rotation.
+- Etudier les systemes a trois dimensions et les potentiels centraux.
+

@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Intégrales multiples et changements de coordonnées – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#pourquoi-plusieurs-intégrales" id="toc-pourquoi-plusieurs-intégrales" class="nav-link active" data-scroll-target="#pourquoi-plusieurs-intégrales">Pourquoi plusieurs intégrales ?</a>
+  <ul class="collapse">
+  <li><a href="#de-la-somme-discrète-à-la-masse-continue" id="toc-de-la-somme-discrète-à-la-masse-continue" class="nav-link" data-scroll-target="#de-la-somme-discrète-à-la-masse-continue">De la somme discrète à la masse continue</a></li>
+  <li><a href="#le-rôle-de-la-mesure" id="toc-le-rôle-de-la-mesure" class="nav-link" data-scroll-target="#le-rôle-de-la-mesure">Le rôle de la mesure</a></li>
+  </ul></li>
+  <li><a href="#intégrales-itérées-tonelli-et-fubini" id="toc-intégrales-itérées-tonelli-et-fubini" class="nav-link" data-scroll-target="#intégrales-itérées-tonelli-et-fubini">Intégrales itérées : Tonelli et Fubini</a>
+  <ul class="collapse">
+  <li><a href="#tonelli-pour-les-fonctions-positives" id="toc-tonelli-pour-les-fonctions-positives" class="nav-link" data-scroll-target="#tonelli-pour-les-fonctions-positives">Tonelli pour les fonctions positives</a></li>
+  <li><a href="#fubini-pour-les-fonctions-intégrables" id="toc-fubini-pour-les-fonctions-intégrables" class="nav-link" data-scroll-target="#fubini-pour-les-fonctions-intégrables">Fubini pour les fonctions intégrables</a></li>
+  <li><a href="#exemple-intégrale-sur-un-triangle" id="toc-exemple-intégrale-sur-un-triangle" class="nav-link" data-scroll-target="#exemple-intégrale-sur-un-triangle">Exemple : intégrale sur un triangle</a></li>
+  </ul></li>
+  <li><a href="#le-déterminant-comme-facteur-de-volume" id="toc-le-déterminant-comme-facteur-de-volume" class="nav-link" data-scroll-target="#le-déterminant-comme-facteur-de-volume">Le déterminant comme facteur de volume</a>
+  <ul class="collapse">
+  <li><a href="#une-application-linéaire-transforme-un-petit-parallélépipède" id="toc-une-application-linéaire-transforme-un-petit-parallélépipède" class="nav-link" data-scroll-target="#une-application-linéaire-transforme-un-petit-parallélépipède">Une application linéaire transforme un petit parallélépipède</a></li>
+  <li><a href="#trois-exemples-simples" id="toc-trois-exemples-simples" class="nav-link" data-scroll-target="#trois-exemples-simples">Trois exemples simples</a>
+  <ul class="collapse">
+  <li><a href="#dilatation-isotrope" id="toc-dilatation-isotrope" class="nav-link" data-scroll-target="#dilatation-isotrope">Dilatation isotrope</a></li>
+  <li><a href="#cisaillement" id="toc-cisaillement" class="nav-link" data-scroll-target="#cisaillement">Cisaillement</a></li>
+  <li><a href="#rotation" id="toc-rotation" class="nav-link" data-scroll-target="#rotation">Rotation</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#dune-transformation-non-linéaire-à-sa-différentielle" id="toc-dune-transformation-non-linéaire-à-sa-différentielle" class="nav-link" data-scroll-target="#dune-transformation-non-linéaire-à-sa-différentielle">D’une transformation non linéaire à sa différentielle</a></li>
+  <li><a href="#théorème-de-changement-de-variables" id="toc-théorème-de-changement-de-variables" class="nav-link" data-scroll-target="#théorème-de-changement-de-variables">Théorème de changement de variables</a></li>
+  <li><a href="#coordonnées-polaires" id="toc-coordonnées-polaires" class="nav-link" data-scroll-target="#coordonnées-polaires">Coordonnées polaires</a>
+  <ul class="collapse">
+  <li><a href="#la-transformation" id="toc-la-transformation" class="nav-link" data-scroll-target="#la-transformation">La transformation</a></li>
+  <li><a href="#lecture-géométrique" id="toc-lecture-géométrique" class="nav-link" data-scroll-target="#lecture-géométrique">Lecture géométrique</a></li>
+  <li><a href="#aire-du-disque" id="toc-aire-du-disque" class="nav-link" data-scroll-target="#aire-du-disque">Aire du disque</a></li>
+  <li><a href="#intégrale-gaussienne-en-dimension-deux" id="toc-intégrale-gaussienne-en-dimension-deux" class="nav-link" data-scroll-target="#intégrale-gaussienne-en-dimension-deux">Intégrale gaussienne en dimension deux</a></li>
+  </ul></li>
+  <li><a href="#coordonnées-cylindriques" id="toc-coordonnées-cylindriques" class="nav-link" data-scroll-target="#coordonnées-cylindriques">Coordonnées cylindriques</a>
+  <ul class="collapse">
+  <li><a href="#volume-dun-cylindre" id="toc-volume-dun-cylindre" class="nav-link" data-scroll-target="#volume-dun-cylindre">Volume d’un cylindre</a></li>
+  <li><a href="#moment-dinertie-autour-de-laxe" id="toc-moment-dinertie-autour-de-laxe" class="nav-link" data-scroll-target="#moment-dinertie-autour-de-laxe">Moment d’inertie autour de l’axe</a></li>
+  </ul></li>
+  <li><a href="#coordonnées-sphériques" id="toc-coordonnées-sphériques" class="nav-link" data-scroll-target="#coordonnées-sphériques">Coordonnées sphériques</a>
+  <ul class="collapse">
+  <li><a href="#lecture-géométrique-1" id="toc-lecture-géométrique-1" class="nav-link" data-scroll-target="#lecture-géométrique-1">Lecture géométrique</a></li>
+  <li><a href="#volume-de-la-boule" id="toc-volume-de-la-boule" class="nav-link" data-scroll-target="#volume-de-la-boule">Volume de la boule</a></li>
+  <li><a href="#moment-dinertie-dune-boule-homogène" id="toc-moment-dinertie-dune-boule-homogène" class="nav-link" data-scroll-target="#moment-dinertie-dune-boule-homogène">Moment d’inertie d’une boule homogène</a></li>
+  </ul></li>
+  <li><a href="#le-jacobien-comme-déterminant-et-comme-forme-volume" id="toc-le-jacobien-comme-déterminant-et-comme-forme-volume" class="nav-link" data-scroll-target="#le-jacobien-comme-déterminant-et-comme-forme-volume">Le jacobien comme déterminant et comme forme volume</a>
+  <ul class="collapse">
+  <li><a href="#lécriture-avec-les-différentielles" id="toc-lécriture-avec-les-différentielles" class="nav-link" data-scroll-target="#lécriture-avec-les-différentielles">L’écriture avec les différentielles</a></li>
+  <li><a href="#pourquoi-lintégrale-utilise-la-valeur-absolue" id="toc-pourquoi-lintégrale-utilise-la-valeur-absolue" class="nav-link" data-scroll-target="#pourquoi-lintégrale-utilise-la-valeur-absolue">Pourquoi l’intégrale utilise la valeur absolue</a></li>
+  </ul></li>
+  <li><a href="#coordonnées-singulières-et-multiplicités" id="toc-coordonnées-singulières-et-multiplicités" class="nav-link" data-scroll-target="#coordonnées-singulières-et-multiplicités">Coordonnées singulières et multiplicités</a>
+  <ul class="collapse">
+  <li><a href="#lorigine-en-polaires" id="toc-lorigine-en-polaires" class="nav-link" data-scroll-target="#lorigine-en-polaires">L’origine en polaires</a></li>
+  <li><a href="#les-pôles-en-sphériques" id="toc-les-pôles-en-sphériques" class="nav-link" data-scroll-target="#les-pôles-en-sphériques">Les pôles en sphériques</a></li>
+  <li><a href="#compter-plusieurs-fois-un-domaine" id="toc-compter-plusieurs-fois-un-domaine" class="nav-link" data-scroll-target="#compter-plusieurs-fois-un-domaine">Compter plusieurs fois un domaine</a></li>
+  </ul></li>
+  <li><a href="#intégrales-de-surface" id="toc-intégrales-de-surface" class="nav-link" data-scroll-target="#intégrales-de-surface">Intégrales de surface</a>
+  <ul class="collapse">
+  <li><a href="#paramétrisation" id="toc-paramétrisation" class="nav-link" data-scroll-target="#paramétrisation">Paramétrisation</a></li>
+  <li><a href="#exemple-sphère-de-rayon-r" id="toc-exemple-sphère-de-rayon-r" class="nav-link" data-scroll-target="#exemple-sphère-de-rayon-r">Exemple : sphère de rayon <span class="math inline">\(R\)</span></a></li>
+  </ul></li>
+  <li><a href="#trois-applications-physiques" id="toc-trois-applications-physiques" class="nav-link" data-scroll-target="#trois-applications-physiques">Trois applications physiques</a>
+  <ul class="collapse">
+  <li><a href="#centre-de-masse" id="toc-centre-de-masse" class="nav-link" data-scroll-target="#centre-de-masse">Centre de masse</a></li>
+  <li><a href="#charge-totale-et-potentiel" id="toc-charge-totale-et-potentiel" class="nav-link" data-scroll-target="#charge-totale-et-potentiel">Charge totale et potentiel</a></li>
+  <li><a href="#normalisation-dune-fonction-donde" id="toc-normalisation-dune-fonction-donde" class="nav-link" data-scroll-target="#normalisation-dune-fonction-donde">Normalisation d’une fonction d’onde</a></li>
+  </ul></li>
+  <li><a href="#mini-lab-une-région-vue-dans-deux-systèmes-de-coordonnées" id="toc-mini-lab-une-région-vue-dans-deux-systèmes-de-coordonnées" class="nav-link" data-scroll-target="#mini-lab-une-région-vue-dans-deux-systèmes-de-coordonnées">Mini-lab : une région vue dans deux systèmes de coordonnées</a></li>
+  <li><a href="#synthèse" id="toc-synthèse" class="nav-link" data-scroll-target="#synthèse">Synthèse</a></li>
+  <li><a href="#vers-le-carnet-suivant" id="toc-vers-le-carnet-suivant" class="nav-link" data-scroll-target="#vers-le-carnet-suivant">Vers le carnet suivant</a></li>
+  <li><a href="#exercices-guidés" id="toc-exercices-guidés" class="nav-link" data-scroll-target="#exercices-guidés">Exercices guidés</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-changer-lordre-dintégration" id="toc-exercice-1-changer-lordre-dintégration" class="nav-link" data-scroll-target="#exercice-1-changer-lordre-dintégration">Exercice 1 — Changer l’ordre d’intégration</a></li>
+  <li><a href="#exercice-2-ellipse" id="toc-exercice-2-ellipse" class="nav-link" data-scroll-target="#exercice-2-ellipse">Exercice 2 — Ellipse</a></li>
+  <li><a href="#exercice-3-volume-dun-ellipsoïde" id="toc-exercice-3-volume-dun-ellipsoïde" class="nav-link" data-scroll-target="#exercice-3-volume-dun-ellipsoïde">Exercice 3 — Volume d’un ellipsoïde</a></li>
+  <li><a href="#exercice-4-densité-radiale" id="toc-exercice-4-densité-radiale" class="nav-link" data-scroll-target="#exercice-4-densité-radiale">Exercice 4 — Densité radiale</a></li>
+  <li><a href="#exercice-5-surface-dun-graphe" id="toc-exercice-5-surface-dun-graphe" class="nav-link" data-scroll-target="#exercice-5-surface-dun-graphe">Exercice 5 — Surface d’un graphe</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Intégrales multiples et changements de coordonnées</h1>
+<p class="subtitle lead">Comment une mesure locale devient-elle un volume global ?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/index.html" class="nav-return">← Retour au cours</a></p>
+<blockquote class="blockquote">
+<p><strong>Idée directrice.</strong> Une intégrale multiple additionne des contributions locales. Lorsqu’on change de coordonnées, il faut corriger la taille des petits volumes. La différentielle décrit la déformation locale ; son déterminant en mesure le facteur volumique.</p>
+</blockquote>
+<div class="callout callout-style-default callout-important callout-titled" title="La question qui guide ce carnet">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>La question qui guide ce carnet
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nous voudrions calculer une aire, un volume, une masse ou une charge dans les coordonnées les mieux adaptées au problème. Le danger est de remplacer naïvement <span class="math inline">\(dx\,dy\)</span> par <span class="math inline">\(dr\,d\theta\)</span> ou <span class="math inline">\(dx\,dy\,dz\)</span> par <span class="math inline">\(dr\,d\theta\,d\varphi\)</span> sans tenir compte de la déformation locale des cellules.</p>
+<p>La structure qui rend le changement légitime est le <strong>jacobien</strong>, c’est-à-dire le déterminant de la différentielle locale.</p>
+</div>
+</div>
+<section id="pourquoi-plusieurs-intégrales" class="level1">
+<h1>Pourquoi plusieurs intégrales ?</h1>
+<section id="de-la-somme-discrète-à-la-masse-continue" class="level2">
+<h2 class="anchored" data-anchor-id="de-la-somme-discrète-à-la-masse-continue">De la somme discrète à la masse continue</h2>
+<p>Pour des masses ponctuelles <span class="math inline">\(m_i\)</span> placées en <span class="math inline">\(x_i\)</span>, la masse totale est</p>
+<p><span class="math display">\[
+M=\sum_i m_i.
+\]</span></p>
+<p>Pour une densité linéique <span class="math inline">\(\lambda(x)\)</span>,</p>
+<p><span class="math display">\[
+M=\int_I\lambda(x)\,dx.
+\]</span></p>
+<p>Pour une densité surfacique <span class="math inline">\(\sigma(x,y)\)</span>,</p>
+<p><span class="math display">\[
+M=\iint_D\sigma(x,y)\,dx\,dy.
+\]</span></p>
+<p>Pour une densité volumique <span class="math inline">\(\rho(x,y,z)\)</span>,</p>
+<p><span class="math display">\[
+M=\iiint_\Omega\rho(x,y,z)\,dx\,dy\,dz.
+\]</span></p>
+<p>L’intégrale multiple n’est pas une intégrale ordinaire répétée par goût formel. Elle additionne des contributions distribuées sur un espace de dimension supérieure.</p>
+</section>
+<section id="le-rôle-de-la-mesure" class="level2">
+<h2 class="anchored" data-anchor-id="le-rôle-de-la-mesure">Le rôle de la mesure</h2>
+<p>Une intégrale est toujours relative à une mesure. Sur <span class="math inline">\(\mathbb R^n\)</span>, la mesure de Lebesgue standard s’écrit symboliquement</p>
+<p><span class="math display">\[
+d^nx=dx^1\cdots dx^n.
+\]</span></p>
+<p>Elle mesure les volumes dans les coordonnées cartésiennes. En changeant de coordonnées, les mêmes régions physiques sont décrites par d’autres paramètres : la densité volumique de la mesure doit alors changer.</p>
+</section>
+</section>
+<section id="intégrales-itérées-tonelli-et-fubini" class="level1">
+<h1>Intégrales itérées : Tonelli et Fubini</h1>
+<section id="tonelli-pour-les-fonctions-positives" class="level2">
+<h2 class="anchored" data-anchor-id="tonelli-pour-les-fonctions-positives">Tonelli pour les fonctions positives</h2>
+<p>Si <span class="math inline">\(f\geq0\)</span> est mesurable sur <span class="math inline">\(X\times Y\)</span>, alors</p>
+<p><span class="math display">\[
+\int_{X\times Y}f\,d(\mu\otimes\nu)
+=
+\int_X\left(\int_Yf(x,y)\,d\nu(y)\right)d\mu(x),
+\]</span></p>
+<p>même si l’intégrale vaut <span class="math inline">\(+\infty\)</span>.</p>
+<p>Tonelli permet de permuter les intégrations pour les fonctions positives.</p>
+</section>
+<section id="fubini-pour-les-fonctions-intégrables" class="level2">
+<h2 class="anchored" data-anchor-id="fubini-pour-les-fonctions-intégrables">Fubini pour les fonctions intégrables</h2>
+<p>Si</p>
+<p><span class="math display">\[
+\int_{X\times Y}|f|\,d(\mu\otimes\nu)&lt;\infty,
+\]</span></p>
+<p>alors les intégrales itérées existent presque partout et</p>
+<p><span class="math display">\[
+\int_{X\times Y}f
+=
+\int_X\left(\int_Yf(x,y)\,dy\right)dx
+=
+\int_Y\left(\int_Xf(x,y)\,dx\right)dy.
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Pourquoi l’intégrabilité absolue compte">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Pourquoi l’intégrabilité absolue compte
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sans intégrabilité absolue, changer l’ordre d’intégration peut modifier la valeur ou rendre une intégrale divergente. Le carnet 02 a déjà montré le même phénomène pour les séries et les limites : les permutations d’opérations exigent des hypothèses.</p>
+</div>
+</div>
+</section>
+<section id="exemple-intégrale-sur-un-triangle" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-intégrale-sur-un-triangle">Exemple : intégrale sur un triangle</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+D=\{(x,y):0\leq x\leq1,\ 0\leq y\leq1-x\}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\iint_D(x+y)\,dx\,dy
+=
+\int_0^1\int_0^{1-x}(x+y)\,dy\,dx.
+\]</span></p>
+<p>L’intégrale intérieure vaut</p>
+<p><span class="math display">\[
+x(1-x)+\frac12(1-x)^2.
+\]</span></p>
+<p>Après simplification,</p>
+<p><span class="math display">\[
+x-x^2+\frac12- x+\frac12x^2
+=
+\frac12-\frac12x^2.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\iint_D(x+y)\,dx\,dy
+=
+\int_0^1\left(\frac12-\frac12x^2\right)dx
+=
+\frac12-\frac16
+=
+\frac13.
+\]</span></p>
+</section>
+</section>
+<section id="le-déterminant-comme-facteur-de-volume" class="level1">
+<h1>Le déterminant comme facteur de volume</h1>
+<section id="une-application-linéaire-transforme-un-petit-parallélépipède" class="level2">
+<h2 class="anchored" data-anchor-id="une-application-linéaire-transforme-un-petit-parallélépipède">Une application linéaire transforme un petit parallélépipède</h2>
+<p>Soit <span class="math inline">\(A:\mathbb R^n\to\mathbb R^n\)</span> linéaire. Le cube unité engendré par <span class="math inline">\((e_1,\dots,e_n)\)</span> devient le parallélépipède engendré par</p>
+<p><span class="math display">\[
+Ae_1,\dots,Ae_n.
+\]</span></p>
+<p>Son volume orienté est</p>
+<p><span class="math display">\[
+\det A.
+\]</span></p>
+<p>Le volume géométrique non orienté est</p>
+<p><span class="math display">\[
+|\det A|.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{\operatorname{Vol}(A(E))=|\det A|\operatorname{Vol}(E).}
+\]</span></p>
+</section>
+<section id="trois-exemples-simples" class="level2">
+<h2 class="anchored" data-anchor-id="trois-exemples-simples">Trois exemples simples</h2>
+<section id="dilatation-isotrope" class="level3">
+<h3 class="anchored" data-anchor-id="dilatation-isotrope">Dilatation isotrope</h3>
+<p>Pour <span class="math inline">\(A=\lambda I\)</span> dans <span class="math inline">\(\mathbb R^n\)</span>,</p>
+<p><span class="math display">\[
+\det A=\lambda^n.
+\]</span></p>
+<p>Toutes les longueurs sont multipliées par <span class="math inline">\(|\lambda|\)</span>, donc les volumes par <span class="math inline">\(|\lambda|^n\)</span>.</p>
+</section>
+<section id="cisaillement" class="level3">
+<h3 class="anchored" data-anchor-id="cisaillement">Cisaillement</h3>
+<p>En dimension deux,</p>
+<p><span class="math display">\[
+A=
+\begin{pmatrix}
+1&amp;s\\0&amp;1
+\end{pmatrix},
+\qquad
+\det A=1.
+\]</span></p>
+<p>La forme change, mais l’aire est conservée.</p>
+</section>
+<section id="rotation" class="level3">
+<h3 class="anchored" data-anchor-id="rotation">Rotation</h3>
+<p>Pour une rotation <span class="math inline">\(R\)</span>,</p>
+<p><span class="math display">\[
+\det R=1.
+\]</span></p>
+<p>Les volumes sont conservés avec orientation.</p>
+</section>
+</section>
+</section>
+<section id="dune-transformation-non-linéaire-à-sa-différentielle" class="level1">
+<h1>D’une transformation non linéaire à sa différentielle</h1>
+<p>Soit</p>
+<p><span class="math display">\[
+\Phi:U\subset\mathbb R^n\to V\subset\mathbb R^n.
+\]</span></p>
+<p>Au voisinage d’un point <span class="math inline">\(u\)</span>,</p>
+<p><span class="math display">\[
+\Phi(u+h)
+=
+\Phi(u)+d\Phi_u(h)+o(\|h\|).
+\]</span></p>
+<p>Une petite cellule autour de <span class="math inline">\(u\)</span> est donc, au premier ordre, transformée par l’application linéaire <span class="math inline">\(d\Phi_u\)</span>.</p>
+<p>Son volume est multiplié localement par</p>
+<p><span class="math display">\[
+|\det d\Phi_u|
+=
+|\det J_\Phi(u)|.
+\]</span></p>
+<p>C’est l’origine du jacobien.</p>
+</section>
+<section id="théorème-de-changement-de-variables" class="level1">
+<h1>Théorème de changement de variables</h1>
+<p>Sous des hypothèses régulières adaptées — typiquement <span class="math inline">\(\Phi\)</span> difféomorphisme <span class="math inline">\(C^1\)</span> entre ouverts —,</p>
+<p><span class="math display">\[
+\boxed{
+\int_V f(x)\,dx
+=
+\int_U f(\Phi(u))\,|\det J_\Phi(u)|\,du.
+}
+\]</span></p>
+<p>Le facteur absolu garantit que la mesure de volume reste positive, même si la transformation renverse l’orientation.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Trois vérifications avant de changer de variables">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Trois vérifications avant de changer de variables
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>La transformation couvre-t-elle exactement le domaine, sans oubli ni multiplicité non contrôlée ?</li>
+<li>Où le jacobien s’annule-t-il ?</li>
+<li>Les bornes décrivent-elles correctement l’image du domaine ?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="coordonnées-polaires" class="level1">
+<h1>Coordonnées polaires</h1>
+<section id="la-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="la-transformation">La transformation</h2>
+<p>On pose</p>
+<p><span class="math display">\[
+x=r\cos\theta,
+\qquad
+y=r\sin\theta.
+\]</span></p>
+<p>La jacobienne est</p>
+<p><span class="math display">\[
+J(r,\theta)
+=
+\begin{pmatrix}
+\cos\theta&amp;-r\sin\theta\\
+\sin\theta&amp;r\cos\theta
+\end{pmatrix}.
+\]</span></p>
+<p>Son déterminant vaut</p>
+<p><span class="math display">\[
+\det J
+=
+r\cos^2\theta+r\sin^2\theta
+=r.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{dx\,dy=r\,dr\,d\theta.}
+\]</span></p>
+</section>
+<section id="lecture-géométrique" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-géométrique">Lecture géométrique</h2>
+<p>Une petite variation <span class="math inline">\(dr\)</span> produit un côté radial de longueur <span class="math inline">\(dr\)</span>. Une petite variation angulaire <span class="math inline">\(d\theta\)</span> produit un arc de longueur approximative</p>
+<p><span class="math display">\[
+r\,d\theta.
+\]</span></p>
+<p>L’aire de la petite cellule est donc</p>
+<p><span class="math display">\[
+dr\times r\,d\theta=r\,dr\,d\theta.
+\]</span></p>
+<p>Le déterminant confirme cette géométrie locale.</p>
+</section>
+<section id="aire-du-disque" class="level2">
+<h2 class="anchored" data-anchor-id="aire-du-disque">Aire du disque</h2>
+<p>Pour le disque de rayon <span class="math inline">\(R\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{Aire}(D_R)
+=
+\int_0^{2\pi}\int_0^R r\,dr\,d\theta.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\operatorname{Aire}(D_R)
+=
+2\pi\frac{R^2}{2}
+=
+\pi R^2.
+\]</span></p>
+</section>
+<section id="intégrale-gaussienne-en-dimension-deux" class="level2">
+<h2 class="anchored" data-anchor-id="intégrale-gaussienne-en-dimension-deux">Intégrale gaussienne en dimension deux</h2>
+<p>Posons</p>
+<p><span class="math display">\[
+I=\int_{-\infty}^{\infty}e^{-x^2}\,dx.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+I^2
+=
+\iint_{\mathbb R^2}e^{-(x^2+y^2)}\,dx\,dy.
+\]</span></p>
+<p>En polaires,</p>
+<p><span class="math display">\[
+I^2
+=
+\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,dr\,d\theta.
+\]</span></p>
+<p>Avec <span class="math inline">\(u=r^2\)</span>, <span class="math inline">\(du=2r\,dr\)</span>,</p>
+<p><span class="math display">\[
+\int_0^\infty e^{-r^2}r\,dr
+=
+\frac12.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+I^2=2\pi\cdot\frac12=\pi,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{I=\sqrt\pi.}
+\]</span></p>
+</section>
+</section>
+<section id="coordonnées-cylindriques" class="level1">
+<h1>Coordonnées cylindriques</h1>
+<p>On pose</p>
+<p><span class="math display">\[
+x=r\cos\theta,
+\qquad
+y=r\sin\theta,
+\qquad z=z.
+\]</span></p>
+<p>Le jacobien vaut</p>
+<p><span class="math display">\[
+\boxed{dx\,dy\,dz=r\,dr\,d\theta\,dz.}
+\]</span></p>
+<section id="volume-dun-cylindre" class="level2">
+<h2 class="anchored" data-anchor-id="volume-dun-cylindre">Volume d’un cylindre</h2>
+<p>Pour un cylindre de rayon <span class="math inline">\(R\)</span> et hauteur <span class="math inline">\(H\)</span>,</p>
+<p><span class="math display">\[
+V
+=
+\int_0^H\int_0^{2\pi}\int_0^R r\,dr\,d\theta\,dz
+=
+H\cdot2\pi\cdot\frac{R^2}{2}.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{V=\pi R^2H.}
+\]</span></p>
+</section>
+<section id="moment-dinertie-autour-de-laxe" class="level2">
+<h2 class="anchored" data-anchor-id="moment-dinertie-autour-de-laxe">Moment d’inertie autour de l’axe</h2>
+<p>Pour une densité uniforme <span class="math inline">\(\rho\)</span>,</p>
+<p><span class="math display">\[
+I_z
+=
+\iiint_\Omega r^2\rho\,dV.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+I_z
+=
+\rho\int_0^H\int_0^{2\pi}\int_0^R r^2\,r\,dr\,d\theta\,dz.
+\]</span></p>
+<p>On obtient</p>
+<p><span class="math display">\[
+I_z
+=
+\rho H(2\pi)\frac{R^4}{4}
+=
+\frac12\rho\pi R^2H\,R^2.
+\]</span></p>
+<p>Comme <span class="math inline">\(M=\rho\pi R^2H\)</span>,</p>
+<p><span class="math display">\[
+\boxed{I_z=\frac12MR^2.}
+\]</span></p>
+</section>
+</section>
+<section id="coordonnées-sphériques" class="level1">
+<h1>Coordonnées sphériques</h1>
+<p>Nous adoptons la convention</p>
+<p><span class="math display">\[
+x=r\sin\theta\cos\varphi,
+\]</span></p>
+<p><span class="math display">\[
+y=r\sin\theta\sin\varphi,
+\]</span></p>
+<p><span class="math display">\[
+z=r\cos\theta,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+r\geq0,
+\qquad0\leq\theta\leq\pi,
+\qquad0\leq\varphi&lt;2\pi.
+\]</span></p>
+<p>Le jacobien vaut</p>
+<p><span class="math display">\[
+\boxed{dx\,dy\,dz=r^2\sin\theta\,dr\,d\theta\,d\varphi.}
+\]</span></p>
+<section id="lecture-géométrique-1" class="level2">
+<h2 class="anchored" data-anchor-id="lecture-géométrique-1">Lecture géométrique</h2>
+<p>Les trois petites longueurs sont approximativement</p>
+<p><span class="math display">\[
+dr,
+\qquad
+r\,d\theta,
+\qquad
+r\sin\theta\,d\varphi.
+\]</span></p>
+<p>Le volume élémentaire est leur produit :</p>
+<p><span class="math display">\[
+r^2\sin\theta\,dr\,d\theta\,d\varphi.
+\]</span></p>
+</section>
+<section id="volume-de-la-boule" class="level2">
+<h2 class="anchored" data-anchor-id="volume-de-la-boule">Volume de la boule</h2>
+<p>Pour une boule de rayon <span class="math inline">\(R\)</span>,</p>
+<p><span class="math display">\[
+V
+=
+\int_0^R\int_0^\pi\int_0^{2\pi}
+r^2\sin\theta\,d\varphi\,d\theta\,dr.
+\]</span></p>
+<p>Les trois facteurs valent</p>
+<p><span class="math display">\[
+\int_0^Rr^2dr=\frac{R^3}{3},
+\]</span></p>
+<p><span class="math display">\[
+\int_0^\pi\sin\theta\,d\theta=2,
+\]</span></p>
+<p><span class="math display">\[
+\int_0^{2\pi}d\varphi=2\pi.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{V=\frac{4\pi R^3}{3}.}
+\]</span></p>
+</section>
+<section id="moment-dinertie-dune-boule-homogène" class="level2">
+<h2 class="anchored" data-anchor-id="moment-dinertie-dune-boule-homogène">Moment d’inertie d’une boule homogène</h2>
+<p>Autour de l’axe <span class="math inline">\(z\)</span>, la distance à l’axe vaut</p>
+<p><span class="math display">\[
+r_\perp=r\sin\theta.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+I_z
+=
+\rho\iiint_Br^2\sin^2\theta\,dV.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+I_z
+=
+\rho
+\int_0^Rr^4dr
+\int_0^\pi\sin^3\theta\,d\theta
+\int_0^{2\pi}d\varphi.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\int_0^Rr^4dr=\frac{R^5}{5},
+\qquad
+\int_0^\pi\sin^3\theta\,d\theta=\frac43.
+\]</span></p>
+<p>D’où</p>
+<p><span class="math display">\[
+I_z
+=
+\rho\frac{R^5}{5}\frac43(2\pi)
+=
+\frac{8\pi\rho R^5}{15}.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+M=\frac{4\pi\rho R^3}{3},
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\boxed{I_z=\frac25MR^2.}
+\]</span></p>
+</section>
+</section>
+<section id="le-jacobien-comme-déterminant-et-comme-forme-volume" class="level1">
+<h1>Le jacobien comme déterminant et comme forme volume</h1>
+<section id="lécriture-avec-les-différentielles" class="level2">
+<h2 class="anchored" data-anchor-id="lécriture-avec-les-différentielles">L’écriture avec les différentielles</h2>
+<p>Si</p>
+<p><span class="math display">\[
+x^i=x^i(y^1,\dots,y^n),
+\]</span></p>
+<p>alors</p>
+<p><span class="math display">\[
+dx^i
+=
+\sum_j
+\frac{\partial x^i}{\partial y^j}dy^j.
+\]</span></p>
+<p>En prenant le produit extérieur,</p>
+<p><span class="math display">\[
+dx^1\wedge\cdots\wedge dx^n
+=
+\det\left(\frac{\partial x}{\partial y}\right)
+dy^1\wedge\cdots\wedge dy^n.
+\]</span></p>
+<p>Le déterminant apparaît parce que le produit extérieur est multilinéaire et alterné.</p>
+</section>
+<section id="pourquoi-lintégrale-utilise-la-valeur-absolue" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-lintégrale-utilise-la-valeur-absolue">Pourquoi l’intégrale utilise la valeur absolue</h2>
+<p>La forme volume orientée change de signe si l’orientation est inversée. Une mesure ordinaire reste positive. C’est pourquoi le théorème de changement de variables emploie</p>
+<p><span class="math display">\[
+\left|\det\frac{\partial x}{\partial y}\right|.
+\]</span></p>
+</section>
+</section>
+<section id="coordonnées-singulières-et-multiplicités" class="level1">
+<h1>Coordonnées singulières et multiplicités</h1>
+<section id="lorigine-en-polaires" class="level2">
+<h2 class="anchored" data-anchor-id="lorigine-en-polaires">L’origine en polaires</h2>
+<p>À <span class="math inline">\(r=0\)</span>, toutes les valeurs de <span class="math inline">\(\theta\)</span> décrivent le même point. La transformation n’est pas injective et son jacobien s’annule.</p>
+<p>Cela n’empêche pas l’intégration, car cet ensemble singulier est de mesure nulle. Mais il faut le reconnaître.</p>
+</section>
+<section id="les-pôles-en-sphériques" class="level2">
+<h2 class="anchored" data-anchor-id="les-pôles-en-sphériques">Les pôles en sphériques</h2>
+<p>À <span class="math inline">\(\theta=0\)</span> et <span class="math inline">\(\theta=\pi\)</span>, l’angle <span class="math inline">\(\varphi\)</span> n’est plus déterminé. Le facteur</p>
+<p><span class="math display">\[
+\sin\theta
+\]</span></p>
+<p>s’annule précisément à ces endroits.</p>
+</section>
+<section id="compter-plusieurs-fois-un-domaine" class="level2">
+<h2 class="anchored" data-anchor-id="compter-plusieurs-fois-un-domaine">Compter plusieurs fois un domaine</h2>
+<p>Si l’on prend</p>
+<p><span class="math display">\[
+0\leq r\leq R,
+\qquad0\leq\theta\leq4\pi,
+\]</span></p>
+<p>le disque est parcouru deux fois. Le jacobien ne corrige pas cette multiplicité. Les bornes doivent être choisies avec soin.</p>
+</section>
+</section>
+<section id="intégrales-de-surface" class="level1">
+<h1>Intégrales de surface</h1>
+<section id="paramétrisation" class="level2">
+<h2 class="anchored" data-anchor-id="paramétrisation">Paramétrisation</h2>
+<p>Soit une surface paramétrée par</p>
+<p><span class="math display">\[
+X(u,v)\in\mathbb R^3.
+\]</span></p>
+<p>Les vecteurs tangents sont</p>
+<p><span class="math display">\[
+X_u=\frac{\partial X}{\partial u},
+\qquad
+X_v=\frac{\partial X}{\partial v}.
+\]</span></p>
+<p>L’aire élémentaire vaut</p>
+<p><span class="math display">\[
+\boxed{dS=\|X_u\times X_v\|\,du\,dv.}
+\]</span></p>
+</section>
+<section id="exemple-sphère-de-rayon-r" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-sphère-de-rayon-r">Exemple : sphère de rayon <span class="math inline">\(R\)</span></h2>
+<p>La paramétrisation est</p>
+<p><span class="math display">\[
+X(\theta,\varphi)
+=
+R
+\begin{pmatrix}
+\sin\theta\cos\varphi\\
+\sin\theta\sin\varphi\\
+\cos\theta
+\end{pmatrix}.
+\]</span></p>
+<p>On trouve</p>
+<p><span class="math display">\[
+\|X_\theta\times X_\varphi\|
+=
+R^2\sin\theta.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\operatorname{Aire}(S_R)
+=
+\int_0^\pi\int_0^{2\pi}R^2\sin\theta\,d\varphi\,d\theta
+=4\pi R^2.
+\]</span></p>
+</section>
+</section>
+<section id="trois-applications-physiques" class="level1">
+<h1>Trois applications physiques</h1>
+<section id="centre-de-masse" class="level2">
+<h2 class="anchored" data-anchor-id="centre-de-masse">Centre de masse</h2>
+<p>Pour une densité <span class="math inline">\(\rho(x)\)</span> sur <span class="math inline">\(\Omega\)</span>,</p>
+<p><span class="math display">\[
+M=\int_\Omega\rho\,dV,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+r_G
+=
+\frac1M\int_\Omega r\,\rho(r)\,dV.
+\]</span></p>
+<p>Le choix de coordonnées doit respecter les symétries de <span class="math inline">\(\rho\)</span> et de <span class="math inline">\(\Omega\)</span>.</p>
+</section>
+<section id="charge-totale-et-potentiel" class="level2">
+<h2 class="anchored" data-anchor-id="charge-totale-et-potentiel">Charge totale et potentiel</h2>
+<p>Pour une densité de charge <span class="math inline">\(\rho\)</span>,</p>
+<p><span class="math display">\[
+Q=\int_\Omega\rho\,dV.
+\]</span></p>
+<p>Le potentiel électrostatique est</p>
+<p><span class="math display">\[
+V(r)
+=
+\frac1{4\pi\varepsilon_0}
+\int_\Omega
+\frac{\rho(r')}{\|r-r'\|}
+\,dV'.
+\]</span></p>
+<p>Les coordonnées sphériques deviennent naturelles si la distribution est radiale.</p>
+</section>
+<section id="normalisation-dune-fonction-donde" class="level2">
+<h2 class="anchored" data-anchor-id="normalisation-dune-fonction-donde">Normalisation d’une fonction d’onde</h2>
+<p>En trois dimensions,</p>
+<p><span class="math display">\[
+\int_{\mathbb R^3}|\psi(r)|^2\,d^3r=1.
+\]</span></p>
+<p>Pour un état sphériquement symétrique,</p>
+<p><span class="math display">\[
+1
+=
+4\pi\int_0^\infty|\psi(r)|^2r^2dr.
+\]</span></p>
+<p>Le facteur <span class="math inline">\(r^2\)</span> ne vient pas de la fonction d’onde, mais de la mesure volumique.</p>
+</section>
+</section>
+<section id="mini-lab-une-région-vue-dans-deux-systèmes-de-coordonnées" class="level1">
+<h1>Mini-lab : une région vue dans deux systèmes de coordonnées</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.linspace(<span class="fl">0.2</span>, <span class="fl">2.0</span>, <span class="dv">8</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span><span class="op">*</span>np.pi, <span class="dv">17</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rv <span class="kw">in</span> r:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    ax.plot(rv<span class="op">*</span>np.cos(theta), rv<span class="op">*</span>np.sin(theta))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tv <span class="kw">in</span> theta[:<span class="op">-</span><span class="dv">1</span>]:</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    ax.plot([<span class="dv">0</span>, <span class="dv">2</span><span class="op">*</span>np.cos(tv)], [<span class="dv">0</span>, <span class="dv">2</span><span class="op">*</span>np.sin(tv)])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"y"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Une grille régulière en $(r,</span><span class="ch">\\</span><span class="st">theta)$ devient non uniforme dans le plan"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout-question" title="À observer">
+<p>Pourquoi les cellules proches de l’origine ont-elles une aire plus petite ? Comment cela se lit-il dans le facteur <span class="math inline">\(r\)</span> ?</p>
+</div>
+</section>
+<section id="synthèse" class="level1">
+<h1>Synthèse</h1>
+<p>Le changement de variables relie trois idées :</p>
+<p><span class="math display">\[
+\text{différentielle locale}
+\longrightarrow
+\text{déformation linéaire}
+\longrightarrow
+\text{facteur de volume }|\det J|.
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Tonelli et Fubini autorisent les intégrales itérées sous des hypothèses précises.</li>
+<li>Le déterminant mesure la variation de volume d’une application linéaire.</li>
+<li>Une transformation non linéaire est localement remplacée par sa différentielle.</li>
+<li>En polaires, <span class="math inline">\(dx\,dy=r\,dr\,d\theta\)</span>.</li>
+<li>En sphériques, <span class="math inline">\(dV=r^2\sin\theta\,dr\,d\theta\,d\varphi\)</span>.</li>
+<li>Les bornes, les singularités de coordonnées et les multiplicités doivent être contrôlées.</li>
+<li>L’identité avec les formes différentielles explique intrinsèquement l’apparition du déterminant.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="vers-le-carnet-suivant" class="level1">
+<h1>Vers le carnet suivant</h1>
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html">Lire le carnet suivant : Probabilités comme théorie de la mesure</a>.</p>
+<p>Une densité positive normalisée peut être interprétée comme une loi de probabilité. Les intégrales multiples deviendront alors des espérances, les ensembles mesurables deviendront des événements, et les applications mesurables deviendront des variables aléatoires.</p>
+<p>La prochaine question sera :</p>
+<blockquote class="blockquote">
+<p>Comment la théorie de la mesure permet-elle de quantifier l’incertitude sans la réduire à une simple densité ?</p>
+</blockquote>
+</section>
+<section id="exercices-guidés" class="level1">
+<h1>Exercices guidés</h1>
+<section id="exercice-1-changer-lordre-dintégration" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-1-changer-lordre-dintégration">Exercice 1 — Changer l’ordre d’intégration</h2>
+<p>Réécrire</p>
+<p><span class="math display">\[
+\int_0^1\int_x^1f(x,y)\,dy\,dx
+\]</span></p>
+<p>en intégrant d’abord par rapport à <span class="math inline">\(x\)</span>.</p>
+</section>
+<section id="exercice-2-ellipse" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-ellipse">Exercice 2 — Ellipse</h2>
+<p>Calculer l’aire de</p>
+<p><span class="math display">\[
+\frac{x^2}{a^2}+\frac{y^2}{b^2}\leq1
+\]</span></p>
+<p>avec le changement</p>
+<p><span class="math display">\[
+x=ar\cos\theta,
+\qquad y=br\sin\theta.
+\]</span></p>
+</section>
+<section id="exercice-3-volume-dun-ellipsoïde" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-volume-dun-ellipsoïde">Exercice 3 — Volume d’un ellipsoïde</h2>
+<p>Calculer le volume de</p>
+<p><span class="math display">\[
+\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\leq1.
+\]</span></p>
+</section>
+<section id="exercice-4-densité-radiale" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-4-densité-radiale">Exercice 4 — Densité radiale</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+\rho(r)=\rho_0e^{-r/a}
+\]</span></p>
+<p>dans <span class="math inline">\(\mathbb R^3\)</span>. Calculer la masse totale.</p>
+</section>
+<section id="exercice-5-surface-dun-graphe" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-5-surface-dun-graphe">Exercice 5 — Surface d’un graphe</h2>
+<p>Pour une surface <span class="math inline">\(z=f(x,y)\)</span>, montrer que</p>
+<p><span class="math display">\[
+dS=\sqrt{1+|\nabla f|^2}\,dx\,dy.
+\]</span></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

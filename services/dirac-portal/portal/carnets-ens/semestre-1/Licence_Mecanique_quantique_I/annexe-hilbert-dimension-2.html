@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Annexe — L’espace de Hilbert de dimension 2 – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#un-espace-abstrait-plusieurs-systèmes-physiques" id="toc-un-espace-abstrait-plusieurs-systèmes-physiques" class="nav-link active" data-scroll-target="#un-espace-abstrait-plusieurs-systèmes-physiques">Un espace abstrait, plusieurs systèmes physiques</a>
+  <ul class="collapse">
+  <li><a href="#quatre-objets-quatre-besoins" id="toc-quatre-objets-quatre-besoins" class="nav-link" data-scroll-target="#quatre-objets-quatre-besoins">Quatre objets, quatre besoins</a></li>
+  </ul></li>
+  <li><a href="#pourquoi-mathbb-c2-est-un-espace-de-hilbert" id="toc-pourquoi-mathbb-c2-est-un-espace-de-hilbert" class="nav-link" data-scroll-target="#pourquoi-mathbb-c2-est-un-espace-de-hilbert">1. Pourquoi <span class="math inline">\(\mathbb C^2\)</span> est un espace de Hilbert</a>
+  <ul class="collapse">
+  <li><a href="#deux-dimensions-signifient-deux-vecteurs-de-base" id="toc-deux-dimensions-signifient-deux-vecteurs-de-base" class="nav-link" data-scroll-target="#deux-dimensions-signifient-deux-vecteurs-de-base">1.1 Deux dimensions signifient deux vecteurs de base</a></li>
+  <li><a href="#le-produit-scalaire-ajoute-longueur-orthogonalité-et-probabilité" id="toc-le-produit-scalaire-ajoute-longueur-orthogonalité-et-probabilité" class="nav-link" data-scroll-target="#le-produit-scalaire-ajoute-longueur-orthogonalité-et-probabilité">1.2 Le produit scalaire ajoute longueur, orthogonalité et probabilité</a></li>
+  <li><a href="#la-complétude-est-automatique-ici" id="toc-la-complétude-est-automatique-ici" class="nav-link" data-scroll-target="#la-complétude-est-automatique-ici">1.3 La complétude est automatique ici</a></li>
+  <li><a href="#bras-kets-et-produits-extérieurs" id="toc-bras-kets-et-produits-extérieurs" class="nav-link" data-scroll-target="#bras-kets-et-produits-extérieurs">1.4 Bras, kets et produits extérieurs</a></li>
+  </ul></li>
+  <li><a href="#des-coordonnées-à-la-sphère-de-bloch" id="toc-des-coordonnées-à-la-sphère-de-bloch" class="nav-link" data-scroll-target="#des-coordonnées-à-la-sphère-de-bloch">2. Des coordonnées à la sphère de Bloch</a>
+  <ul class="collapse">
+  <li><a href="#normalisation-rayon-et-phase-globale" id="toc-normalisation-rayon-et-phase-globale" class="nav-link" data-scroll-target="#normalisation-rayon-et-phase-globale">2.1 Normalisation, rayon et phase globale</a></li>
+  <li><a href="#les-coordonnées-sphériques-apparaissent-directement" id="toc-les-coordonnées-sphériques-apparaissent-directement" class="nav-link" data-scroll-target="#les-coordonnées-sphériques-apparaissent-directement">2.2 Les coordonnées sphériques apparaissent directement</a></li>
+  <li><a href="#ce-quune-mesure-dans-la-base-0rangle1rangle-voit" id="toc-ce-quune-mesure-dans-la-base-0rangle1rangle-voit" class="nav-link" data-scroll-target="#ce-quune-mesure-dans-la-base-0rangle1rangle-voit">2.3 Ce qu’une mesure dans la base <span class="math inline">\(|0\rangle,|1\rangle\)</span> voit</a></li>
+  <li><a href="#la-géométrie-de-la-sphère-a-un-sens-expérimental" id="toc-la-géométrie-de-la-sphère-a-un-sens-expérimental" class="nav-link" data-scroll-target="#la-géométrie-de-la-sphère-a-un-sens-expérimental">2.4 La géométrie de la sphère a un sens expérimental</a></li>
+  <li><a href="#un-projecteur-est-dabord-un-filtre" id="toc-un-projecteur-est-dabord-un-filtre" class="nav-link" data-scroll-target="#un-projecteur-est-dabord-un-filtre">2.5 Un projecteur est d’abord un filtre</a></li>
+  <li><a href="#pourquoi-un-projecteur-peut-il-aussi-représenter-un-état-pur" id="toc-pourquoi-un-projecteur-peut-il-aussi-représenter-un-état-pur" class="nav-link" data-scroll-target="#pourquoi-un-projecteur-peut-il-aussi-représenter-un-état-pur">2.6 Pourquoi un projecteur peut-il aussi représenter un état pur ?</a></li>
+  <li><a href="#la-trace-additionne-les-contributions-diagonales" id="toc-la-trace-additionne-les-contributions-diagonales" class="nav-link" data-scroll-target="#la-trace-additionne-les-contributions-diagonales">2.7 La trace additionne les contributions diagonales</a></li>
+  </ul></li>
+  <li><a href="#bases-matrices-et-changements-de-point-de-vue" id="toc-bases-matrices-et-changements-de-point-de-vue" class="nav-link" data-scroll-target="#bases-matrices-et-changements-de-point-de-vue">3. Bases, matrices et changements de point de vue</a>
+  <ul class="collapse">
+  <li><a href="#une-base-est-liée-à-une-question-expérimentale" id="toc-une-base-est-liée-à-une-question-expérimentale" class="nav-link" data-scroll-target="#une-base-est-liée-à-une-question-expérimentale">3.1 Une base est liée à une question expérimentale</a></li>
+  <li><a href="#changement-passif-ou-transformation-active" id="toc-changement-passif-ou-transformation-active" class="nav-link" data-scroll-target="#changement-passif-ou-transformation-active">3.2 Changement passif ou transformation active</a></li>
+  <li><a href="#une-égalité-dopérateurs-doit-être-indépendante-de-la-base" id="toc-une-égalité-dopérateurs-doit-être-indépendante-de-la-base" class="nav-link" data-scroll-target="#une-égalité-dopérateurs-doit-être-indépendante-de-la-base">3.3 Une égalité d’opérateurs doit être indépendante de la base</a></li>
+  </ul></li>
+  <li><a href="#tous-les-opérateurs-tiennent-dans-la-base-de-pauli" id="toc-tous-les-opérateurs-tiennent-dans-la-base-de-pauli" class="nav-link" data-scroll-target="#tous-les-opérateurs-tiennent-dans-la-base-de-pauli">4. Tous les opérateurs tiennent dans la base de Pauli</a>
+  <ul class="collapse">
+  <li><a href="#quatre-matrices-forment-une-base" id="toc-quatre-matrices-forment-une-base" class="nav-link" data-scroll-target="#quatre-matrices-forment-une-base">4.1 Quatre matrices forment une base</a></li>
+  <li><a href="#retrouver-la-sphère-dans-les-coefficients-de-pauli" id="toc-retrouver-la-sphère-dans-les-coefficients-de-pauli" class="nav-link" data-scroll-target="#retrouver-la-sphère-dans-les-coefficients-de-pauli">4.2 Retrouver la sphère dans les coefficients de Pauli</a></li>
+  <li><a href="#le-petit-formulaire-de-pauli" id="toc-le-petit-formulaire-de-pauli" class="nav-link" data-scroll-target="#le-petit-formulaire-de-pauli">4.3 Le petit formulaire de Pauli</a></li>
+  <li><a href="#adjoint-et-grandes-classes-dopérateurs" id="toc-adjoint-et-grandes-classes-dopérateurs" class="nav-link" data-scroll-target="#adjoint-et-grandes-classes-dopérateurs">4.4 Adjoint et grandes classes d’opérateurs</a></li>
+  </ul></li>
+  <li><a href="#observables-et-mesures" id="toc-observables-et-mesures" class="nav-link" data-scroll-target="#observables-et-mesures">5. Observables et mesures</a>
+  <ul class="collapse">
+  <li><a href="#toute-observable-est-un-axe-et-deux-nombres" id="toc-toute-observable-est-un-axe-et-deux-nombres" class="nav-link" data-scroll-target="#toute-observable-est-un-axe-et-deux-nombres">5.1 Toute observable est un axe et deux nombres</a></li>
+  <li><a href="#règle-de-born-sur-la-sphère" id="toc-règle-de-born-sur-la-sphère" class="nav-link" data-scroll-target="#règle-de-born-sur-la-sphère">5.2 Règle de Born sur la sphère</a></li>
+  <li><a href="#moyenne-et-dispersion" id="toc-moyenne-et-dispersion" class="nav-link" data-scroll-target="#moyenne-et-dispersion">5.3 Moyenne et dispersion</a></li>
+  <li><a href="#mesures-incompatibles-et-incertitude" id="toc-mesures-incompatibles-et-incertitude" class="nav-link" data-scroll-target="#mesures-incompatibles-et-incertitude">5.4 Mesures incompatibles et incertitude</a></li>
+  <li><a href="#état-après-une-mesure-projective" id="toc-état-après-une-mesure-projective" class="nav-link" data-scroll-target="#état-après-une-mesure-projective">5.5 État après une mesure projective</a></li>
+  </ul></li>
+  <li><a href="#pourquoi-faut-il-des-matrices-densité" id="toc-pourquoi-faut-il-des-matrices-densité" class="nav-link" data-scroll-target="#pourquoi-faut-il-des-matrices-densité">6. Pourquoi faut-il des matrices densité ?</a>
+  <ul class="collapse">
+  <li><a href="#une-expérience-quaucun-ket-ne-décrit" id="toc-une-expérience-quaucun-ket-ne-décrit" class="nav-link" data-scroll-target="#une-expérience-quaucun-ket-ne-décrit">6.1 Une expérience qu’aucun ket ne décrit</a></li>
+  <li><a href="#la-matrice-densité-est-une-moyenne-de-projecteurs" id="toc-la-matrice-densité-est-une-moyenne-de-projecteurs" class="nav-link" data-scroll-target="#la-matrice-densité-est-une-moyenne-de-projecteurs">6.2 La matrice densité est une moyenne de projecteurs</a>
+  <ul class="collapse">
+  <li><a href="#mesure-dont-on-oublie-le-résultat" id="toc-mesure-dont-on-oublie-le-résultat" class="nav-link" data-scroll-target="#mesure-dont-on-oublie-le-résultat">Mesure dont on oublie le résultat</a></li>
+  </ul></li>
+  <li><a href="#que-signifient-les-trois-conditions-sur-rho" id="toc-que-signifient-les-trois-conditions-sur-rho" class="nav-link" data-scroll-target="#que-signifient-les-trois-conditions-sur-rho">6.3 Que signifient les trois conditions sur <span class="math inline">\(\rho\)</span> ?</a>
+  <ul class="collapse">
+  <li><a href="#hermiticité" id="toc-hermiticité" class="nav-link" data-scroll-target="#hermiticité">Hermiticité</a></li>
+  <li><a href="#trace-égale-à-1" id="toc-trace-égale-à-1" class="nav-link" data-scroll-target="#trace-égale-à-1">Trace égale à <span class="math inline">\(1\)</span></a></li>
+  <li><a href="#positivité" id="toc-positivité" class="nav-link" data-scroll-target="#positivité">Positivité</a></li>
+  </ul></li>
+  <li><a href="#des-états-purs-à-la-boule-de-bloch" id="toc-des-états-purs-à-la-boule-de-bloch" class="nav-link" data-scroll-target="#des-états-purs-à-la-boule-de-bloch">6.4 Des états purs à la boule de Bloch</a></li>
+  <li><a href="#superposition-et-mélange-donnent-des-prédictions-différentes" id="toc-superposition-et-mélange-donnent-des-prédictions-différentes" class="nav-link" data-scroll-target="#superposition-et-mélange-donnent-des-prédictions-différentes">6.5 Superposition et mélange donnent des prédictions différentes</a></li>
+  <li><a href="#au-delà-des-mesures-projectives" id="toc-au-delà-des-mesures-projectives" class="nav-link" data-scroll-target="#au-delà-des-mesures-projectives">6.6 Au-delà des mesures projectives</a></li>
+  </ul></li>
+  <li><a href="#transformations-unitaires-et-dynamique" id="toc-transformations-unitaires-et-dynamique" class="nav-link" data-scroll-target="#transformations-unitaires-et-dynamique">7. Transformations unitaires et dynamique</a>
+  <ul class="collapse">
+  <li><a href="#forme-générale-dune-unitaire" id="toc-forme-générale-dune-unitaire" class="nav-link" data-scroll-target="#forme-générale-dune-unitaire">7.1 Forme générale d’une unitaire</a></li>
+  <li><a href="#portes-usuelles-et-rotations" id="toc-portes-usuelles-et-rotations" class="nav-link" data-scroll-target="#portes-usuelles-et-rotations">7.2 Portes usuelles et rotations</a></li>
+  <li><a href="#hamiltonien-général" id="toc-hamiltonien-général" class="nav-link" data-scroll-target="#hamiltonien-général">7.3 Hamiltonien général</a></li>
+  <li><a href="#exemple-précession-autour-de-z" id="toc-exemple-précession-autour-de-z" class="nav-link" data-scroll-target="#exemple-précession-autour-de-z">7.4 Exemple : précession autour de <span class="math inline">\(z\)</span></a></li>
+  </ul></li>
+  <li><a href="#reconstruire-expérimentalement-létat" id="toc-reconstruire-expérimentalement-létat" class="nav-link" data-scroll-target="#reconstruire-expérimentalement-létat">8. Reconstruire expérimentalement l’état</a>
+  <ul class="collapse">
+  <li><a href="#comptage-des-paramètres-réels" id="toc-comptage-des-paramètres-réels" class="nav-link" data-scroll-target="#comptage-des-paramètres-réels">Comptage des paramètres réels</a></li>
+  </ul></li>
+  <li><a href="#le-même-mathbb-c2-dans-plusieurs-expériences" id="toc-le-même-mathbb-c2-dans-plusieurs-expériences" class="nav-link" data-scroll-target="#le-même-mathbb-c2-dans-plusieurs-expériences">9. Le même <span class="math inline">\(\mathbb C^2\)</span> dans plusieurs expériences</a></li>
+  <li><a href="#ce-que-la-dimension-2-ne-doit-pas-faire-oublier" id="toc-ce-que-la-dimension-2-ne-doit-pas-faire-oublier" class="nav-link" data-scroll-target="#ce-que-la-dimension-2-ne-doit-pas-faire-oublier">10. Ce que la dimension <span class="math inline">\(2\)</span> ne doit pas faire oublier</a>
+  <ul class="collapse">
+  <li><a href="#un-qubit-nest-pas-un-bit-classique" id="toc-un-qubit-nest-pas-un-bit-classique" class="nav-link" data-scroll-target="#un-qubit-nest-pas-un-bit-classique">10.1 Un qubit n’est pas un bit classique</a></li>
+  <li><a href="#un-seul-mathbb-c2-ne-contient-pas-dintrication" id="toc-un-seul-mathbb-c2-ne-contient-pas-dintrication" class="nav-link" data-scroll-target="#un-seul-mathbb-c2-ne-contient-pas-dintrication">10.2 Un seul <span class="math inline">\(\mathbb C^2\)</span> ne contient pas d’intrication</a></li>
+  <li><a href="#une-évolution-ouverte-nest-pas-toujours-unitaire" id="toc-une-évolution-ouverte-nest-pas-toujours-unitaire" class="nav-link" data-scroll-target="#une-évolution-ouverte-nest-pas-toujours-unitaire">10.3 Une évolution ouverte n’est pas toujours unitaire</a></li>
+  <li><a href="#ce-quapportent-les-amplitudes-complexes" id="toc-ce-quapportent-les-amplitudes-complexes" class="nav-link" data-scroll-target="#ce-quapportent-les-amplitudes-complexes">10.4 Ce qu’apportent les amplitudes complexes</a></li>
+  </ul></li>
+  <li><a href="#formulaire-compact" id="toc-formulaire-compact" class="nav-link" data-scroll-target="#formulaire-compact">11. Formulaire compact</a>
+  <ul class="collapse">
+  <li><a href="#les-dix-confusions-à-éviter" id="toc-les-dix-confusions-à-éviter" class="nav-link" data-scroll-target="#les-dix-confusions-à-éviter">Les dix confusions à éviter</a></li>
+  <li><a href="#une-procédure-de-résolution-en-cinq-lignes" id="toc-une-procédure-de-résolution-en-cinq-lignes" class="nav-link" data-scroll-target="#une-procédure-de-résolution-en-cinq-lignes">Une procédure de résolution en cinq lignes</a></li>
+  </ul></li>
+  <li><a href="#six-tests-rapides" id="toc-six-tests-rapides" class="nav-link" data-scroll-target="#six-tests-rapides">12. Six tests rapides</a>
+  <ul class="collapse">
+  <li><a href="#test-1-deux-kets-représentent-ils-le-même-état" id="toc-test-1-deux-kets-représentent-ils-le-même-état" class="nav-link" data-scroll-target="#test-1-deux-kets-représentent-ils-le-même-état">Test 1 — Deux kets représentent-ils le même état ?</a></li>
+  <li><a href="#test-2-que-fait-réellement-un-projecteur" id="toc-test-2-que-fait-réellement-un-projecteur" class="nav-link" data-scroll-target="#test-2-que-fait-réellement-un-projecteur">Test 2 — Que fait réellement un projecteur ?</a></li>
+  <li><a href="#test-3-mesurer-selon-un-axe-incliné" id="toc-test-3-mesurer-selon-un-axe-incliné" class="nav-link" data-scroll-target="#test-3-mesurer-selon-un-axe-incliné">Test 3 — Mesurer selon un axe incliné</a></li>
+  <li><a href="#test-4-construire-une-matrice-densité-et-utiliser-la-trace" id="toc-test-4-construire-une-matrice-densité-et-utiliser-la-trace" class="nav-link" data-scroll-target="#test-4-construire-une-matrice-densité-et-utiliser-la-trace">Test 4 — Construire une matrice densité et utiliser la trace</a></li>
+  <li><a href="#test-5-diagonaliser-sans-déterminant" id="toc-test-5-diagonaliser-sans-déterminant" class="nav-link" data-scroll-target="#test-5-diagonaliser-sans-déterminant">Test 5 — Diagonaliser sans déterminant</a></li>
+  <li><a href="#test-6-pur-ou-mixte" id="toc-test-6-pur-ou-mixte" class="nav-link" data-scroll-target="#test-6-pur-ou-mixte">Test 6 — Pur ou mixte ?</a></li>
+  </ul></li>
+  <li><a href="#ce-qui-survivra-au-passage-à-la-dimension-infinie" id="toc-ce-qui-survivra-au-passage-à-la-dimension-infinie" class="nav-link" data-scroll-target="#ce-qui-survivra-au-passage-à-la-dimension-infinie">13. Ce qui survivra au passage à la dimension infinie</a></li>
+  <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Annexe — L’espace de Hilbert de dimension 2</h1>
+<p class="subtitle lead">Le dictionnaire entre <span class="math inline">\(\mathbb C^2\)</span>, la sphère de Bloch et les systèmes à deux états</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html">← 09 · Simplifier un circuit quantique</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html">10 · De <span class="math inline">\(\mathbb C^N\)</span> à l’espace de Hilbert infini →</a></p>
+</div>
+</div>
+<section id="un-espace-abstrait-plusieurs-systèmes-physiques" class="level1">
+<h1>Un espace abstrait, plusieurs systèmes physiques</h1>
+<p>Un système quantique possède un espace d’états de dimension <span class="math inline">\(2\)</span> lorsque deux amplitudes complexes suffisent pour décrire chacun de ses états purs. Après le choix d’une base orthonormée <span class="math inline">\(\{|0\rangle,|1\rangle\}\)</span>, un état s’écrit</p>
+<p><span class="math display">\[
+|\psi\rangle
+=\alpha|0\rangle+\beta|1\rangle.
+\]</span></p>
+<p>La même structure décrit des objets physiquement très différents : la polarisation d’un photon, un spin <span class="math inline">\(1/2\)</span>, deux niveaux d’un atome, les deux configurations d’une molécule, deux chemins optiques ou deux modes couplés. Les symboles <span class="math inline">\(|0\rangle\)</span> et <span class="math inline">\(|1\rangle\)</span> ne prennent un sens physique qu’après avoir précisé ce que l’appareil prépare et mesure.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="La distinction centrale">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>La distinction centrale
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’espace abstrait est un espace de Hilbert <span class="math inline">\(\mathcal H\)</span> de dimension <span class="math inline">\(2\)</span>.</p>
+<p>Le choix d’une base orthonormée permet de l’identifier à <span class="math inline">\(\mathbb C^2\)</span>. La colonne <span class="math inline">\(\binom{\alpha}{\beta}\)</span> est alors la <strong>représentation</strong> du vecteur <span class="math inline">\(|\psi\rangle\)</span> dans cette base, et non le vecteur indépendamment de tout choix de coordonnées.</p>
+</div>
+</div>
+<section id="quatre-objets-quatre-besoins" class="level2">
+<h2 class="anchored" data-anchor-id="quatre-objets-quatre-besoins">Quatre objets, quatre besoins</h2>
+<p>On n’introduit pas vecteurs, sphère, projecteurs et matrices densité pour donner quatre noms au même calcul. Chaque objet répond à une question différente.</p>
+<ol type="1">
+<li>Les deux amplitudes <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span> décrivent une <strong>superposition</strong> dans une base choisie.</li>
+<li>Après normalisation et suppression de la phase globale, deux angles suffisent : l’état pur devient un point de la <strong>sphère de Bloch</strong>.</li>
+<li>Pour demander « l’état est-il dans cette direction ? », il faut une application qui conserve cette composante et élimine la composante orthogonale : un <strong>projecteur</strong>.</li>
+<li>Si la préparation est aléatoire, aucun ket unique ne convient. On moyenne alors les projecteurs ; on obtient une <strong>matrice densité</strong>. La <strong>trace</strong> permet d’en extraire les probabilités sans privilégier une base.</li>
+</ol>
+<p>La progression naturelle est donc</p>
+<p><span class="math display">\[
+\boxed{
+\text{amplitudes}
+\longrightarrow
+\text{coordonnées sphériques}
+\longrightarrow
+\text{projecteurs}
+\longrightarrow
+\text{matrices densité et trace}.
+}
+\]</span></p>
+<p><img src="assets/annexe-c2-dictionnaire.svg" class="img-fluid" style="width:94.0%" data-fig-cap="Chaque nouvel objet résout un problème précis : représenter une superposition, supprimer la phase globale, formuler une question binaire ou décrire une préparation statistique." alt="Une chaîne relie un système physique à deux états, un ket normalisé, ses coordonnées sphériques et son point sur la sphère de Bloch, puis le projecteur associé, la matrice densité et les prédictions obtenues par la trace."></p>
+</section>
+</section>
+<section id="pourquoi-mathbb-c2-est-un-espace-de-hilbert" class="level1">
+<h1>1. Pourquoi <span class="math inline">\(\mathbb C^2\)</span> est un espace de Hilbert</h1>
+<section id="deux-dimensions-signifient-deux-vecteurs-de-base" class="level2">
+<h2 class="anchored" data-anchor-id="deux-dimensions-signifient-deux-vecteurs-de-base">1.1 Deux dimensions signifient deux vecteurs de base</h2>
+<p>Un espace vectoriel complexe de dimension <span class="math inline">\(2\)</span> possède une base <span class="math inline">\((|e_0\rangle,|e_1\rangle)\)</span>. Tout vecteur admet alors une décomposition unique</p>
+<p><span class="math display">\[
+|\psi\rangle
+=c_0|e_0\rangle+c_1|e_1\rangle,
+\qquad
+c_0,c_1\in\mathbb C.
+\]</span></p>
+<p>L’addition des vecteurs et la multiplication par un complexe rendent possible la superposition : si <span class="math inline">\(|\psi\rangle\)</span> et <span class="math inline">\(|\phi\rangle\)</span> sont admissibles, alors</p>
+<p><span class="math display">\[
+\alpha|\psi\rangle+\beta|\phi\rangle
+\]</span></p>
+<p>est encore un vecteur de l’espace. Il n’est pas nécessairement normalisé, mais il peut être normalisé s’il n’est pas nul.</p>
+<p>La dimension ne compte pas le nombre total d’états : il existe une infinité continue de superpositions. Elle compte le nombre minimal de vecteurs indépendants nécessaires pour engendrer l’espace.</p>
+</section>
+<section id="le-produit-scalaire-ajoute-longueur-orthogonalité-et-probabilité" class="level2">
+<h2 class="anchored" data-anchor-id="le-produit-scalaire-ajoute-longueur-orthogonalité-et-probabilité">1.2 Le produit scalaire ajoute longueur, orthogonalité et probabilité</h2>
+<p>Dans une base orthonormée, les colonnes</p>
+<p><span class="math display">\[
+|\psi\rangle=\begin{pmatrix}\alpha\\ \beta\end{pmatrix},
+\qquad
+|\phi\rangle=\begin{pmatrix}\gamma\\ \delta\end{pmatrix}
+\]</span></p>
+<p>ont pour produit scalaire</p>
+<p><span class="math display">\[
+\boxed{
+\langle\phi|\psi\rangle
+=\overline\gamma\,\alpha+\overline\delta\,\beta.
+}
+\]</span></p>
+<p>Avec la convention physique, ce produit est antilinéaire dans le premier argument et linéaire dans le second :</p>
+<p><span class="math display">\[
+\langle a\phi+b\chi|\psi\rangle
+=\overline a\langle\phi|\psi\rangle
++\overline b\langle\chi|\psi\rangle.
+\]</span></p>
+<p>La norme associée est</p>
+<p><span class="math display">\[
+\|\psi\|
+=\sqrt{\langle\psi|\psi\rangle}
+=\sqrt{|\alpha|^2+|\beta|^2}.
+\]</span></p>
+<p>Deux vecteurs sont orthogonaux lorsque <span class="math inline">\(\langle\phi|\psi\rangle=0\)</span>. Pour deux états normalisés, l’inégalité de Cauchy–Schwarz donne</p>
+<p><span class="math display">\[
+0\leq |\langle\phi|\psi\rangle|^2\leq1.
+\]</span></p>
+<p>Cette quantité devient la probabilité de trouver l’état <span class="math inline">\(|\phi\rangle\)</span> lors d’une mesure qui contient <span class="math inline">\(|\phi\rangle\)</span> parmi ses résultats.</p>
+</section>
+<section id="la-complétude-est-automatique-ici" class="level2">
+<h2 class="anchored" data-anchor-id="la-complétude-est-automatique-ici">1.3 La complétude est automatique ici</h2>
+<p>Un espace de Hilbert est un espace vectoriel muni d’un produit scalaire et complet pour la norme associée : toute suite de Cauchy doit converger vers un vecteur de l’espace.</p>
+<p>Tous les espaces vectoriels normés de dimension finie sont complets. Il n’y a donc aucun vecteur manquant à ajouter à <span class="math inline">\(\mathbb C^2\)</span>. Cette propriété, presque invisible ici, deviendra essentielle pour les fonctions d’onde et les séries infinies.</p>
+</section>
+<section id="bras-kets-et-produits-extérieurs" class="level2">
+<h2 class="anchored" data-anchor-id="bras-kets-et-produits-extérieurs">1.4 Bras, kets et produits extérieurs</h2>
+<p>Au ket colonne</p>
+<p><span class="math display">\[
+|\psi\rangle
+=\begin{pmatrix}\alpha\\ \beta\end{pmatrix}
+\]</span></p>
+<p>correspond le bra adjoint</p>
+<p><span class="math display">\[
+\langle\psi|
+=\begin{pmatrix}\overline\alpha&amp;\overline\beta\end{pmatrix}.
+\]</span></p>
+<p>Le produit scalaire identifie ainsi chaque ket à un bra, de façon antilinéaire. Réciproquement, toute forme linéaire <span class="math inline">\(f\)</span> sur <span class="math inline">\(\mathcal H\)</span> s’écrit de manière unique</p>
+<p><span class="math display">\[
+f(|\psi\rangle)=\langle\phi|\psi\rangle
+\]</span></p>
+<p>pour un certain <span class="math inline">\(|\phi\rangle\)</span>. C’est, en dimension finie, le théorème de représentation de Riesz.</p>
+<p>Le produit <span class="math inline">\(\langle\phi|\psi\rangle\)</span> est un nombre complexe. Dans l’ordre opposé, le produit extérieur <span class="math inline">\(|\psi\rangle\langle\phi|\)</span> est un opérateur :</p>
+<p><span class="math display">\[
+|\psi\rangle\langle\phi|
+=
+\begin{pmatrix}
+\alpha\overline\gamma &amp; \alpha\overline\delta\\
+\beta\overline\gamma &amp; \beta\overline\delta
+\end{pmatrix}.
+\]</span></p>
+<p>Une base orthonormée vérifie la résolution de l’identité</p>
+<p><span class="math display">\[
+\boxed{
+|0\rangle\langle0|+|1\rangle\langle1|=I_2.
+}
+\]</span></p>
+<p>Insérée devant un état, elle restitue sa décomposition :</p>
+<p><span class="math display">\[
+|\psi\rangle
+=I_2|\psi\rangle
+=|0\rangle\langle0|\psi\rangle
++|1\rangle\langle1|\psi\rangle.
+\]</span></p>
+<p>Les coordonnées sont donc des produits scalaires,</p>
+<p><span class="math display">\[
+\alpha=\langle0|\psi\rangle,
+\qquad
+\beta=\langle1|\psi\rangle,
+\]</span></p>
+<p>et la normalisation devient l’identité de Parseval</p>
+<p><span class="math display">\[
+|\langle0|\psi\rangle|^2
++|\langle1|\psi\rangle|^2=1.
+\]</span></p>
+</section>
+</section>
+<section id="des-coordonnées-à-la-sphère-de-bloch" class="level1">
+<h1>2. Des coordonnées à la sphère de Bloch</h1>
+<section id="normalisation-rayon-et-phase-globale" class="level2">
+<h2 class="anchored" data-anchor-id="normalisation-rayon-et-phase-globale">2.1 Normalisation, rayon et phase globale</h2>
+<p>Une préparation pure est d’abord représentée par un vecteur non nul. Or multiplier toutes ses coordonnées par le même complexe non nul ne change pas la direction qu’il définit. L’état physique est donc le <strong>rayon</strong></p>
+<p><span class="math display">\[
+[|\psi\rangle]
+=\{\lambda|\psi\rangle:\lambda\in\mathbb C,\ \lambda\neq0\}.
+\]</span></p>
+<p>On choisit en pratique un représentant normalisé. Deux représentants normalisés d’un même rayon ne peuvent alors différer que par un complexe de module <span class="math inline">\(1\)</span> :</p>
+<p><span class="math display">\[
+|\psi'\rangle=e^{i\gamma}|\psi\rangle.
+\]</span></p>
+<p>Toutes les probabilités sont inchangées, car</p>
+<p><span class="math display">\[
+|\langle\phi|e^{i\gamma}\psi\rangle|^2
+=|e^{i\gamma}|^2|\langle\phi|\psi\rangle|^2
+=|\langle\phi|\psi\rangle|^2.
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Phase globale et phase relative">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Phase globale et phase relative
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La phase globale <span class="math inline">\(e^{i\gamma}\)</span> multiplie toutes les amplitudes et n’est pas observable.</p>
+<p>La phase relative entre <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span> modifie les interférences. Les états <span class="math inline">\((|0\rangle+|1\rangle)/\sqrt2\)</span> et <span class="math inline">\((|0\rangle+i|1\rangle)/\sqrt2\)</span> ne représentent pas le même rayon.</p>
+</div>
+</div>
+<p>Le vecteur nul ne représente aucun état : il ne définit aucune direction et ne peut pas être normalisé.</p>
+</section>
+<section id="les-coordonnées-sphériques-apparaissent-directement" class="level2">
+<h2 class="anchored" data-anchor-id="les-coordonnées-sphériques-apparaissent-directement">2.2 Les coordonnées sphériques apparaissent directement</h2>
+<p>Écrivons un état normalisé</p>
+<p><span class="math display">\[
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,
+\qquad
+|\alpha|^2+|\beta|^2=1.
+\]</span></p>
+<p>Une phase globale permet de choisir <span class="math inline">\(\alpha\)</span> réel et non négatif. Les deux modules vérifiant l’équation d’un cercle, on peut poser</p>
+<p><span class="math display">\[
+|\alpha|=\cos\frac\theta2,
+\qquad
+|\beta|=\sin\frac\theta2,
+\qquad
+0\leq\theta\leq\pi.
+\]</span></p>
+<p>Il reste la phase relative <span class="math inline">\(\varphi\)</span> de <span class="math inline">\(\beta\)</span> par rapport à <span class="math inline">\(\alpha\)</span>. Tout rayon possède donc un représentant</p>
+<p><span class="math display">\[
+\boxed{
+|\psi(\theta,\varphi)\rangle
+=\cos\frac\theta2\,|0\rangle
++e^{i\varphi}\sin\frac\theta2\,|1\rangle,
+}
+\]</span></p>
+<p>avec <span class="math inline">\(0\leq\varphi&lt;2\pi\)</span>. Aux pôles <span class="math inline">\(\theta=0\)</span> et <span class="math inline">\(\theta=\pi\)</span>, la longitude <span class="math inline">\(\varphi\)</span> n’a plus d’effet, exactement comme pour des coordonnées sphériques ordinaires.</p>
+<p>Le demi-angle <span class="math inline">\(\theta/2\)</span> n’est pas une convention gratuite. Il assure que</p>
+<p><span class="math display">\[
+|\alpha|^2-|\beta|^2
+=\cos^2\frac\theta2-\sin^2\frac\theta2
+=\cos\theta,
+\]</span></p>
+<p>qui sera précisément la hauteur du point sur la sphère. Lorsque <span class="math inline">\(\theta\)</span> va de <span class="math inline">\(0\)</span> à <span class="math inline">\(\pi\)</span>, on passe ainsi du pôle <span class="math inline">\(|0\rangle\)</span> au pôle antipodal <span class="math inline">\(|1\rangle\)</span>.</p>
+<p>À ces deux angles associons directement le vecteur réel</p>
+<p><span class="math display">\[
+\boxed{
+\mathbf r(\theta,\varphi)
+=
+\begin{pmatrix}
+\sin\theta\cos\varphi\\
+\sin\theta\sin\varphi\\
+\cos\theta
+\end{pmatrix},
+\qquad
+\|\mathbf r\|=1.
+}
+\]</span></p>
+<p>Nous obtenons une sphère unité : la <strong>sphère de Bloch</strong>. Aucune matrice ni aucun projecteur n’est nécessaire pour la faire apparaître ; elle vient simplement des deux coordonnées sphériques qui restent après normalisation et suppression de la phase globale.</p>
+<p>Mathématiquement, l’ensemble des rayons est la droite projective complexe <span class="math inline">\(\mathbb{CP}^1\)</span> ; cette paramétrisation réalise l’identification géométrique</p>
+<p><span class="math display">\[
+\mathbb{CP}^1\simeq S^2.
+\]</span></p>
+<p><img src="assets/bloch-sphere.svg" class="img-fluid" style="width:72.0%" data-fig-cap="La colatitude $\theta$ règle la répartition entre les deux états de base ; la longitude $\varphi$ est leur phase relative." alt="Une sphère munie des axes x, y et z porte un vecteur r défini directement par les angles theta et phi. Le pôle nord est l’état zéro, le pôle sud l’état un, et la longitude représente la phase relative."></p>
+<p>Les six directions cartésiennes donnent des repères utiles :</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>point de la sphère</th>
+<th>angles</th>
+<th>état</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(+z\)</span></td>
+<td><span class="math inline">\(\theta=0\)</span></td>
+<td><span class="math inline">\(|0\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(-z\)</span></td>
+<td><span class="math inline">\(\theta=\pi\)</span></td>
+<td><span class="math inline">\(|1\rangle\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(+x\)</span></td>
+<td><span class="math inline">\(\theta=\pi/2,\ \varphi=0\)</span></td>
+<td><span class="math inline">\(|+\rangle=(|0\rangle+|1\rangle)/\sqrt2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(-x\)</span></td>
+<td><span class="math inline">\(\theta=\pi/2,\ \varphi=\pi\)</span></td>
+<td><span class="math inline">\(|-\rangle=(|0\rangle-|1\rangle)/\sqrt2\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(+y\)</span></td>
+<td><span class="math inline">\(\theta=\pi/2,\ \varphi=\pi/2\)</span></td>
+<td><span class="math inline">\(|+i\rangle=(|0\rangle+i|1\rangle)/\sqrt2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(-y\)</span></td>
+<td><span class="math inline">\(\theta=\pi/2,\ \varphi=3\pi/2\)</span></td>
+<td><span class="math inline">\(|-i\rangle=(|0\rangle-i|1\rangle)/\sqrt2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ce-quune-mesure-dans-la-base-0rangle1rangle-voit" class="level2">
+<h2 class="anchored" data-anchor-id="ce-quune-mesure-dans-la-base-0rangle1rangle-voit">2.3 Ce qu’une mesure dans la base <span class="math inline">\(|0\rangle,|1\rangle\)</span> voit</h2>
+<p>Dans la base de référence, les probabilités sont</p>
+<p><span class="math display">\[
+\boxed{
+p_0=|\alpha|^2=\cos^2\frac\theta2=\frac{1+r_z}{2},
+\qquad
+p_1=|\beta|^2=\sin^2\frac\theta2=\frac{1-r_z}{2}.
+}
+\]</span></p>
+<p>Cette mesure détermine la hauteur <span class="math inline">\(r_z=\cos\theta\)</span>, donc la latitude du point. Elle ne donne aucune information sur la longitude <span class="math inline">\(\varphi\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Pourquoi deux probabilités ne déterminent-elles pas l’état ?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pourquoi deux probabilités ne déterminent-elles pas l’état ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les amplitudes complexes <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span> déterminent le vecteur dans une base. Une mesure dans cette base ne livre cependant que leurs modules carrés.</p>
+<p>Comme <span class="math inline">\(p_0+p_1=1\)</span>, ces deux probabilités ne contiennent qu’un paramètre indépendant. Un rayon de <span class="math inline">\(\mathbb C^2\)</span> en possède deux : la phase relative manque. Par exemple, <span class="math inline">\(|+\rangle\)</span>, <span class="math inline">\(|-\rangle\)</span> et <span class="math inline">\(|+i\rangle\)</span> donnent tous <span class="math inline">\((1/2,1/2)\)</span> dans la base <span class="math inline">\(|0\rangle,|1\rangle\)</span>, mais occupent trois longitudes différentes sur l’équateur.</p>
+</div>
+</div>
+</section>
+<section id="la-géométrie-de-la-sphère-a-un-sens-expérimental" class="level2">
+<h2 class="anchored" data-anchor-id="la-géométrie-de-la-sphère-a-un-sens-expérimental">2.4 La géométrie de la sphère a un sens expérimental</h2>
+<p>Soient deux états purs représentés par les points <span class="math inline">\(\mathbf r\)</span> et <span class="math inline">\(\mathbf s\)</span>. Si <span class="math inline">\(\Theta\)</span> est l’angle ordinaire entre ces deux vecteurs réels, un calcul direct à partir des coordonnées sphériques donne</p>
+<p><span class="math display">\[
+\boxed{
+|\langle\psi_{\mathbf r}|\psi_{\mathbf s}\rangle|^2
+=\frac{1+\mathbf r\cdot\mathbf s}{2}
+=\cos^2\frac\Theta2.
+}
+\]</span></p>
+<p>La géométrie se lit donc immédiatement :</p>
+<ul>
+<li>le même point donne une probabilité de transition égale à <span class="math inline">\(1\)</span> ;</li>
+<li>deux points antipodaux représentent des états orthogonaux ;</li>
+<li>un quart de grand cercle, soit <span class="math inline">\(\Theta=\pi/2\)</span>, donne une probabilité <span class="math inline">\(1/2\)</span>.</li>
+</ul>
+<p>La distance de Fubini–Study entre les deux rayons peut s’écrire</p>
+<p><span class="math display">\[
+d_{\mathrm{FS}}(\psi,\phi)
+=\arccos|\langle\psi|\phi\rangle|
+=\frac\Theta2,
+\qquad
+0\leq d_{\mathrm{FS}}\leq\frac\pi2.
+\]</span></p>
+</section>
+<section id="un-projecteur-est-dabord-un-filtre" class="level2">
+<h2 class="anchored" data-anchor-id="un-projecteur-est-dabord-un-filtre">2.5 Un projecteur est d’abord un filtre</h2>
+<p>Prenons une direction normalisée <span class="math inline">\(|u\rangle\)</span>. Tout vecteur <span class="math inline">\(|\phi\rangle\)</span> se décompose en une composante parallèle à cette direction et une composante orthogonale :</p>
+<p><span class="math display">\[
+|\phi\rangle
+=\underbrace{\langle u|\phi\rangle\,|u\rangle}_{\text{composante parallèle}}
++|\phi_\perp\rangle,
+\qquad
+\langle u|\phi_\perp\rangle=0.
+\]</span></p>
+<p>L’application qui conserve la première composante et élimine la seconde est</p>
+<p><span class="math display">\[
+\boxed{
+P_u=|u\rangle\langle u|,
+\qquad
+P_u|\phi\rangle
+=\langle u|\phi\rangle\,|u\rangle.
+}
+\]</span></p>
+<p>C’est le <strong>projecteur orthogonal</strong> sur la droite engendrée par <span class="math inline">\(|u\rangle\)</span>. Il vérifie</p>
+<p><span class="math display">\[
+P_u^\dagger=P_u,
+\qquad
+P_u^2=P_u.
+\]</span></p>
+<p>La seconde égalité dit qu’une deuxième projection ne change plus rien. Les valeurs propres sont <span class="math inline">\(1\)</span> sur la direction conservée et <span class="math inline">\(0\)</span> sur la direction éliminée.</p>
+<p>Exemple :</p>
+<p><span class="math display">\[
+P_0=|0\rangle\langle0|
+=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix},
+\qquad
+P_0
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=\begin{pmatrix}\alpha\\0\end{pmatrix}.
+\]</span></p>
+<p>Un polariseur idéal ou un analyseur de spin réalise physiquement ce type de question binaire : « la composante transmise est-elle celle qui correspond à <span class="math inline">\(|u\rangle\)</span> ? »</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Le projecteur n’est pas introduit pour compliquer la notation">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le projecteur n’est pas introduit pour compliquer la notation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Il est introduit parce qu’une direction seule ne dit pas encore comment agir sur un état quelconque. Le projecteur transforme la direction <span class="math inline">\(|u\rangle\)</span> en une opération : conserver cette composante et supprimer l’orthogonale.</p>
+</div>
+</div>
+</section>
+<section id="pourquoi-un-projecteur-peut-il-aussi-représenter-un-état-pur" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-un-projecteur-peut-il-aussi-représenter-un-état-pur">2.6 Pourquoi un projecteur peut-il aussi représenter un état pur ?</h2>
+<p>Un état pur est un rayon, donc une droite complexe. Or une droite possède un unique projecteur orthogonal. Au rayon de <span class="math inline">\(|\psi\rangle\)</span> correspond ainsi</p>
+<p><span class="math display">\[
+\boxed{
+P_\psi=|\psi\rangle\langle\psi|.
+}
+\]</span></p>
+<p>La phase globale disparaît automatiquement :</p>
+<p><span class="math display">\[
+P_{e^{i\gamma}\psi}
+=|e^{i\gamma}\psi\rangle\langle e^{i\gamma}\psi|
+=|\psi\rangle\langle\psi|
+=P_\psi.
+\]</span></p>
+<p>Réciproquement, l’espace sur lequel <span class="math inline">\(P_\psi\)</span> projette permet de retrouver le rayon. Le ket normalisé, le rayon et le projecteur de rang <span class="math inline">\(1\)</span> contiennent donc la même information physique, mais le projecteur a trois avantages :</p>
+<ol type="1">
+<li>il ne contient plus la phase globale redondante ;</li>
+<li>il permet d’écrire directement les questions de mesure ;</li>
+<li>contrairement aux kets, les projecteurs peuvent être moyennés pour décrire une préparation statistique.</li>
+</ol>
+<p>Dans la base <span class="math inline">\(|0\rangle,|1\rangle\)</span>,</p>
+<p><span class="math display">\[
+P_\psi
+=
+\begin{pmatrix}
+|\alpha|^2 &amp; \alpha\overline\beta\\
+\overline\alpha\beta &amp; |\beta|^2
+\end{pmatrix}.
+\]</span></p>
+<p>Avec les coordonnées sphériques,</p>
+<p><span class="math display">\[
+P_\psi
+=
+\begin{pmatrix}
+\cos^2(\theta/2) &amp;
+\tfrac12e^{-i\varphi}\sin\theta\\
+\tfrac12e^{i\varphi}\sin\theta &amp;
+\sin^2(\theta/2)
+\end{pmatrix}.
+\]</span></p>
+<p>Les termes diagonaux contiennent les deux probabilités dans la base de référence ; les termes hors diagonale conservent la phase relative, donc la longitude sur la sphère.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Même forme mathématique, deux rôles physiques">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Même forme mathématique, deux rôles physiques
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(P_\psi\)</span> représente la direction <strong>préparée</strong> lorsqu’il décrit l’état.</p>
+<p><span class="math inline">\(P_u\)</span> représente la réponse « oui » à la question « l’état est-il selon <span class="math inline">\(|u\rangle\)</span> ? » lorsqu’il décrit une mesure.</p>
+<p>Le rôle vient du dispositif expérimental, pas de la seule formule <span class="math inline">\(|u\rangle\langle u|\)</span>.</p>
+</div>
+</div>
+<p>La composante transmise est <span class="math inline">\(P_u|\psi\rangle\)</span>. Sa norme au carré donne la probabilité de transmission :</p>
+<p><span class="math display">\[
+\boxed{
+p(u\mid\psi)
+=\|P_u|\psi\rangle\|^2
+=\langle\psi|P_u|\psi\rangle
+=|\langle u|\psi\rangle|^2.
+}
+\]</span></p>
+</section>
+<section id="la-trace-additionne-les-contributions-diagonales" class="level2">
+<h2 class="anchored" data-anchor-id="la-trace-additionne-les-contributions-diagonales">2.7 La trace additionne les contributions diagonales</h2>
+<p>Pour une matrice</p>
+<p><span class="math display">\[
+M=\begin{pmatrix}m_{00}&amp;m_{01}\\m_{10}&amp;m_{11}\end{pmatrix},
+\]</span></p>
+<p>la trace est simplement</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{tr}M=m_{00}+m_{11}.
+}
+\]</span></p>
+<p>Cette somme paraît dépendre de la base dans laquelle la matrice est écrite. La propriété cyclique</p>
+<p><span class="math display">\[
+\operatorname{tr}(AB)=\operatorname{tr}(BA)
+\]</span></p>
+<p>montre pourtant qu’elle est inchangée par un changement de base unitaire :</p>
+<p><span class="math display">\[
+\operatorname{tr}(U^\dagger MU)
+=\operatorname{tr}(MUU^\dagger)
+=\operatorname{tr}M.
+\]</span></p>
+<p>La trace fournit donc un nombre attaché à l’opérateur lui-même. L’identité essentielle est</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{tr}(|a\rangle\langle b|)
+=\langle b|a\rangle.
+}
+\]</span></p>
+<p>En effet, dans n’importe quelle base orthonormée <span class="math inline">\(\{|e_j\rangle\}\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{tr}(|a\rangle\langle b|)
+&amp;=\sum_j\langle e_j|a\rangle\langle b|e_j\rangle\\
+&amp;=\langle b|
+\left(\sum_j|e_j\rangle\langle e_j|\right)
+|a\rangle\\
+&amp;=\langle b|a\rangle.
+\end{aligned}
+\]</span></p>
+<p>En particulier,</p>
+<p><span class="math display">\[
+\operatorname{tr}P_\psi
+=\operatorname{tr}(|\psi\rangle\langle\psi|)
+=\langle\psi|\psi\rangle
+=1.
+\]</span></p>
+<p>Plus généralement, la trace d’un projecteur orthogonal est son rang : elle compte le nombre de directions indépendantes qu’il conserve. Ici, <span class="math inline">\(P_\psi\)</span> projette sur une droite, donc son rang et sa trace valent <span class="math inline">\(1\)</span>.</p>
+<p>Regardons maintenant ce que calcule <span class="math inline">\(\operatorname{tr}(P_\psi P_0)\)</span>. On a</p>
+<p><span class="math display">\[
+P_\psi P_0
+=
+\begin{pmatrix}
+|\alpha|^2&amp;0\\
+\overline\alpha\beta&amp;0
+\end{pmatrix},
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\operatorname{tr}(P_\psi P_0)=|\alpha|^2=p_0.
+\]</span></p>
+<p>De même, <span class="math inline">\(\operatorname{tr}(P_\psi P_1)=|\beta|^2\)</span>. Plus généralement,</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{tr}(P_\psi P_u)
+=|\langle u|\psi\rangle|^2.
+}
+\]</span></p>
+<p>La trace additionne ici les contributions compatibles entre l’état préparé et le résultat testé. Comme <span class="math inline">\(P_0+P_1=I_2\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{tr}\!\left[P_\psi(P_0+P_1)\right]
+=\operatorname{tr}P_\psi
+=1,
+\]</span></p>
+<p>ce qui exprime que la probabilité totale vaut <span class="math inline">\(1\)</span>.</p>
+<p>Enfin, si une observable s’écrit</p>
+<p><span class="math display">\[
+A=a_0P_0+a_1P_1,
+\]</span></p>
+<p>alors sa moyenne est</p>
+<p><span class="math display">\[
+\langle A\rangle_\psi
+=a_0p_0+a_1p_1
+=\operatorname{tr}(P_\psi A).
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled" title="La trace n’est pas, à elle seule, une probabilité">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>La trace n’est pas, à elle seule, une probabilité
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\operatorname{tr}M\)</span> peut être négative ou complexe pour une matrice arbitraire. Elle devient une probabilité dans l’expression <span class="math inline">\(\operatorname{tr}(P_\psi P_u)\)</span> parce que les deux projecteurs ont les propriétés physiques requises. La section 6 étendra ce même mécanisme aux préparations statistiques.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="bases-matrices-et-changements-de-point-de-vue" class="level1">
+<h1>3. Bases, matrices et changements de point de vue</h1>
+<section id="une-base-est-liée-à-une-question-expérimentale" class="level2">
+<h2 class="anchored" data-anchor-id="une-base-est-liée-à-une-question-expérimentale">3.1 Une base est liée à une question expérimentale</h2>
+<p>Choisir la base <span class="math inline">\(\{|0\rangle,|1\rangle\}\)</span> revient souvent à choisir une mesure de référence : polarisation horizontale ou verticale, spin vers le haut ou le bas, état fondamental ou excité.</p>
+<p>Une autre base orthonormée <span class="math inline">\(\{|e'_0\rangle,|e'_1\rangle\}\)</span> est reliée à la première par une matrice unitaire <span class="math inline">\(U\)</span> :</p>
+<p><span class="math display">\[
+|e'_j\rangle
+=\sum_{k=0}^1|e_k\rangle U_{kj},
+\qquad
+U^\dagger U=I_2.
+\]</span></p>
+<p>Si <span class="math inline">\(c\)</span> est la colonne des coordonnées dans l’ancienne base et <span class="math inline">\(c'\)</span> celle dans la nouvelle, alors</p>
+<p><span class="math display">\[
+\boxed{c'=U^\dagger c.}
+\]</span></p>
+<p>Le vecteur abstrait n’a pas changé ; seules ses coordonnées ont changé.</p>
+</section>
+<section id="changement-passif-ou-transformation-active" class="level2">
+<h2 class="anchored" data-anchor-id="changement-passif-ou-transformation-active">3.2 Changement passif ou transformation active</h2>
+<p>Deux calculs utilisent souvent la même matrice unitaire mais ne décrivent pas la même opération.</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>opération</th>
+<th>état physique</th>
+<th>base</th>
+<th>coordonnées</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>changement passif de base</td>
+<td>inchangé</td>
+<td><span class="math inline">\(|e_j\rangle\mapsto|e'_j\rangle\)</span></td>
+<td><span class="math inline">\(c\mapsto U^\dagger c\)</span></td>
+</tr>
+<tr class="even">
+<td>transformation active</td>
+<td><span class="math inline">\(|\psi\rangle\mapsto U|\psi\rangle\)</span></td>
+<td>inchangée</td>
+<td><span class="math inline">\(c\mapsto Uc\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Dans une expérience, tourner l’analyseur change la base de mesure ; placer une lame d’onde ou appliquer une impulsion radiofréquence transforme activement l’état. On peut souvent transférer mathématiquement la rotation de l’appareil vers l’état, mais il faut préciser quel point de vue est adopté.</p>
+</section>
+<section id="une-égalité-dopérateurs-doit-être-indépendante-de-la-base" class="level2">
+<h2 class="anchored" data-anchor-id="une-égalité-dopérateurs-doit-être-indépendante-de-la-base">3.3 Une égalité d’opérateurs doit être indépendante de la base</h2>
+<p>Si un opérateur abstrait <span class="math inline">\(A\)</span> possède la matrice <span class="math inline">\([A]\)</span> dans une base et <span class="math inline">\([A]'\)</span> dans la base transformée par <span class="math inline">\(U\)</span>, alors</p>
+<p><span class="math display">\[
+[A]'=U^\dagger[A]U.
+\]</span></p>
+<p>Les coefficients changent, mais les valeurs propres, la trace et le déterminant restent inchangés :</p>
+<p><span class="math display">\[
+\operatorname{tr}(U^\dagger AU)=\operatorname{tr}A,
+\qquad
+\det(U^\dagger AU)=\det A.
+\]</span></p>
+<p>Ces quantités sont attachées à l’opérateur, pas à sa matrice dans une base particulière.</p>
+</section>
+</section>
+<section id="tous-les-opérateurs-tiennent-dans-la-base-de-pauli" class="level1">
+<h1>4. Tous les opérateurs tiennent dans la base de Pauli</h1>
+<section id="quatre-matrices-forment-une-base" class="level2">
+<h2 class="anchored" data-anchor-id="quatre-matrices-forment-une-base">4.1 Quatre matrices forment une base</h2>
+<p>L’espace des applications linéaires de <span class="math inline">\(\mathbb C^2\)</span> vers lui-même a dimension complexe <span class="math inline">\(4\)</span>. Introduisons les quatre matrices</p>
+<p><span class="math display">\[
+I_2=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},
+\qquad
+\sigma_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},
+\qquad
+\sigma_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix},
+\qquad
+\sigma_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}.
+\]</span></p>
+<p>Elles forment une base orthogonale pour le produit de Hilbert–Schmidt</p>
+<p><span class="math display">\[
+\langle A,B\rangle_{\mathrm{HS}}
+=\operatorname{tr}(A^\dagger B).
+\]</span></p>
+<p>Tout opérateur <span class="math inline">\(M\)</span> s’écrit donc de manière unique</p>
+<p><span class="math display">\[
+\boxed{
+M=m_0I_2+\mathbf m\cdot\boldsymbol\sigma,
+}
+\]</span></p>
+<p>avec des coefficients complexes donnés par</p>
+<p><span class="math display">\[
+m_0=\frac12\operatorname{tr}M,
+\qquad
+m_j=\frac12\operatorname{tr}(M\sigma_j).
+\]</span></p>
+</section>
+<section id="retrouver-la-sphère-dans-les-coefficients-de-pauli" class="level2">
+<h2 class="anchored" data-anchor-id="retrouver-la-sphère-dans-les-coefficients-de-pauli">4.2 Retrouver la sphère dans les coefficients de Pauli</h2>
+<p>Reprenons le projecteur obtenu à partir des coordonnées sphériques :</p>
+<p><span class="math display">\[
+P_\psi
+=
+\begin{pmatrix}
+\cos^2(\theta/2) &amp;
+\tfrac12e^{-i\varphi}\sin\theta\\
+\tfrac12e^{i\varphi}\sin\theta &amp;
+\sin^2(\theta/2)
+\end{pmatrix}.
+\]</span></p>
+<p>En utilisant</p>
+<p><span class="math display">\[
+\cos^2\frac\theta2=\frac{1+\cos\theta}{2},
+\qquad
+\sin^2\frac\theta2=\frac{1-\cos\theta}{2},
+\]</span></p>
+<p>et <span class="math inline">\(e^{i\varphi}=\cos\varphi+i\sin\varphi\)</span>, cette matrice devient</p>
+<p><span class="math display">\[
+\boxed{
+P_\psi
+=\frac12
+\left[
+I_2
++\sin\theta\cos\varphi\,\sigma_x
++\sin\theta\sin\varphi\,\sigma_y
++\cos\theta\,\sigma_z
+\right].
+}
+\]</span></p>
+<p>Le vecteur réel qui multiplie les matrices de Pauli est précisément</p>
+<p><span class="math display">\[
+\mathbf r
+=
+\begin{pmatrix}
+\sin\theta\cos\varphi\\
+\sin\theta\sin\varphi\\
+\cos\theta
+\end{pmatrix}.
+\]</span></p>
+<p>On peut donc condenser l’écriture en</p>
+<p><span class="math display">\[
+\boxed{
+P_\psi
+=\frac12(I_2+\mathbf r\cdot\boldsymbol\sigma),
+\qquad
+\|\mathbf r\|=1.
+}
+\]</span></p>
+<p>Cette formule ne sert pas à <strong>définir</strong> la sphère de Bloch : la sphère est déjà apparue à partir de <span class="math inline">\(\theta\)</span> et <span class="math inline">\(\varphi\)</span>. Elle traduit simplement la même géométrie dans la base matricielle de Pauli. Les trois coordonnées de <span class="math inline">\(\mathbf r\)</span> sont aussi</p>
+<p><span class="math display">\[
+r_x=2\operatorname{Re}(\overline\alpha\beta),
+\qquad
+r_y=2\operatorname{Im}(\overline\alpha\beta),
+\qquad
+r_z=|\alpha|^2-|\beta|^2.
+\]</span></p>
+</section>
+<section id="le-petit-formulaire-de-pauli" class="level2">
+<h2 class="anchored" data-anchor-id="le-petit-formulaire-de-pauli">4.3 Le petit formulaire de Pauli</h2>
+<p>Les identités fondamentales sont</p>
+<p><span class="math display">\[
+\sigma_i\sigma_j
+=\delta_{ij}I_2+i\sum_k\varepsilon_{ijk}\sigma_k,
+\]</span></p>
+<p>donc, pour deux vecteurs réels <span class="math inline">\(\mathbf a\)</span> et <span class="math inline">\(\mathbf b\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+(\mathbf a\cdot\boldsymbol\sigma)
+(\mathbf b\cdot\boldsymbol\sigma)
+=(\mathbf a\cdot\mathbf b)I_2
++i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma.
+}
+\]</span></p>
+<p>On en déduit</p>
+<p><span class="math display">\[
+(\mathbf a\cdot\boldsymbol\sigma)^2
+=\|\mathbf a\|^2I_2,
+\]</span></p>
+<p>L’identité se prolonge aussi à des coefficients complexes si les produits scalaire et vectoriel y sont compris par bilinéarité, sans conjugaison. Pour les vecteurs réels utilisés dans les observables et sur la sphère de Bloch, <span class="math inline">\(\mathbf a\cdot\mathbf a=\|\mathbf a\|^2\)</span>.</p>
+<p><span class="math display">\[
+[\mathbf a\cdot\boldsymbol\sigma,
+\mathbf b\cdot\boldsymbol\sigma]
+=2i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\{\mathbf a\cdot\boldsymbol\sigma,
+\mathbf b\cdot\boldsymbol\sigma\}
+=2(\mathbf a\cdot\mathbf b)I_2.
+\]</span></p>
+<p>Enfin,</p>
+<p><span class="math display">\[
+\operatorname{tr}\sigma_i=0,
+\qquad
+\operatorname{tr}(\sigma_i\sigma_j)=2\delta_{ij}.
+\]</span></p>
+<p>Ces quelques relations remplacent de nombreuses multiplications de matrices <span class="math inline">\(2\times2\)</span>.</p>
+</section>
+<section id="adjoint-et-grandes-classes-dopérateurs" class="level2">
+<h2 class="anchored" data-anchor-id="adjoint-et-grandes-classes-dopérateurs">4.4 Adjoint et grandes classes d’opérateurs</h2>
+<p>Pour une matrice <span class="math inline">\(M\)</span>, l’adjoint est la transposée conjuguée</p>
+<p><span class="math display">\[
+M^\dagger=\overline M^{\,T}.
+\]</span></p>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>propriété</th>
+<th>équation</th>
+<th>rôle physique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>hermitien</td>
+<td><span class="math inline">\(A^\dagger=A\)</span></td>
+<td>observable ou Hamiltonien</td>
+</tr>
+<tr class="even">
+<td>unitaire</td>
+<td><span class="math inline">\(U^\dagger U=UU^\dagger=I_2\)</span></td>
+<td>évolution réversible, changement de base</td>
+</tr>
+<tr class="odd">
+<td>positif</td>
+<td><span class="math inline">\(\langle\psi|E|\psi\rangle\geq0\)</span></td>
+<td>probabilité ou état statistique</td>
+</tr>
+<tr class="even">
+<td>projecteur orthogonal</td>
+<td><span class="math inline">\(P^2=P=P^\dagger\)</span></td>
+<td>événement de mesure, sous-espace</td>
+</tr>
+<tr class="odd">
+<td>normal</td>
+<td><span class="math inline">\(N^\dagger N=NN^\dagger\)</span></td>
+<td>diagonalisable dans une base orthonormée</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Un opérateur hermitien ou unitaire est normal. Une matrice arbitraire ne l’est pas nécessairement.</p>
+</section>
+</section>
+<section id="observables-et-mesures" class="level1">
+<h1>5. Observables et mesures</h1>
+<section id="toute-observable-est-un-axe-et-deux-nombres" class="level2">
+<h2 class="anchored" data-anchor-id="toute-observable-est-un-axe-et-deux-nombres">5.1 Toute observable est un axe et deux nombres</h2>
+<p>Les coefficients de Pauli d’un opérateur hermitien sont réels. Toute observable de dimension <span class="math inline">\(2\)</span> s’écrit</p>
+<p><span class="math display">\[
+A=a_0I_2+\mathbf a\cdot\boldsymbol\sigma,
+\qquad
+a_0\in\mathbb R,
+\quad
+\mathbf a\in\mathbb R^3.
+\]</span></p>
+<p>Pour une matrice écrite directement sous la forme</p>
+<p><span class="math display">\[
+A=
+\begin{pmatrix}
+u&amp;z\\
+\overline z&amp;v
+\end{pmatrix},
+\qquad
+u,v\in\mathbb R,
+\]</span></p>
+<p>le passage à la base de Pauli donne</p>
+<p><span class="math display">\[
+a_0=\frac{u+v}{2},
+\qquad
+\mathbf a=
+\left(
+\operatorname{Re}z,
+-\operatorname{Im}z,
+\frac{u-v}{2}
+\right).
+\]</span></p>
+<p>On lit aussi</p>
+<p><span class="math display">\[
+\operatorname{tr}A=2a_0,
+\qquad
+\det A=a_0^2-\|\mathbf a\|^2.
+\]</span></p>
+<p>Si <span class="math inline">\(\mathbf a\neq0\)</span>, posons</p>
+<p><span class="math display">\[
+a=\|\mathbf a\|,
+\qquad
+\mathbf n=\frac{\mathbf a}{a}.
+\]</span></p>
+<p>Comme <span class="math inline">\((\mathbf n\cdot\boldsymbol\sigma)^2=I_2\)</span>, ses valeurs propres sont <span class="math inline">\(+1\)</span> et <span class="math inline">\(-1\)</span>. L’observable <span class="math inline">\(A\)</span> possède donc</p>
+<p><span class="math display">\[
+\boxed{
+a_+=a_0+a,
+\qquad
+a_-=a_0-a
+}
+\]</span></p>
+<p>comme résultats possibles, avec les projecteurs</p>
+<p><span class="math display">\[
+\boxed{
+P_\pm
+=\frac12\left(I_2\pm\mathbf n\cdot\boldsymbol\sigma\right).
+}
+\]</span></p>
+<p>Sa décomposition spectrale est</p>
+<p><span class="math display">\[
+A=a_+P_++a_-P_-.
+\]</span></p>
+<p>Ainsi, une observable non dégénérée de dimension <span class="math inline">\(2\)</span> est entièrement déterminée par deux valeurs réelles et un axe de la sphère de Bloch. Si <span class="math inline">\(\mathbf a=0\)</span>, alors <span class="math inline">\(A=a_0I_2\)</span> : les deux valeurs coïncident et aucun axe n’est privilégié.</p>
+</section>
+<section id="règle-de-born-sur-la-sphère" class="level2">
+<h2 class="anchored" data-anchor-id="règle-de-born-sur-la-sphère">5.2 Règle de Born sur la sphère</h2>
+<p>Considérons d’abord un état pur de vecteur de Bloch <span class="math inline">\(\mathbf r\)</span>, donc</p>
+<p><span class="math display">\[
+P_\psi=\frac12(I_2+\mathbf r\cdot\boldsymbol\sigma).
+\]</span></p>
+<p>Pour une mesure selon l’axe <span class="math inline">\(\mathbf n\)</span>, la règle de Born donne</p>
+<p><span class="math display">\[
+\boxed{
+p_\pm
+=\langle\psi|P_\pm|\psi\rangle
+=\operatorname{tr}(P_\psi P_\pm)
+=\frac{1\pm\mathbf r\cdot\mathbf n}{2}.
+}
+\]</span></p>
+<p>La formule résume toute la géométrie d’une mesure binaire :</p>
+<ul>
+<li>si <span class="math inline">\(\mathbf r=\mathbf n\)</span>, le résultat <span class="math inline">\(+\)</span> est certain ;</li>
+<li>si <span class="math inline">\(\mathbf r=-\mathbf n\)</span>, le résultat <span class="math inline">\(-\)</span> est certain ;</li>
+<li>si <span class="math inline">\(\mathbf r\perp\mathbf n\)</span>, les deux résultats ont probabilité <span class="math inline">\(1/2\)</span>.</li>
+</ul>
+</section>
+<section id="moyenne-et-dispersion" class="level2">
+<h2 class="anchored" data-anchor-id="moyenne-et-dispersion">5.3 Moyenne et dispersion</h2>
+<p>Pour ce même état pur, la valeur moyenne d’une observable vaut</p>
+<p><span class="math display">\[
+\boxed{
+\langle A\rangle_\psi
+=\langle\psi|A|\psi\rangle
+=\operatorname{tr}(P_\psi A)
+=a_0+\mathbf a\cdot\mathbf r.
+}
+\]</span></p>
+<p>Sa variance est</p>
+<p><span class="math display">\[
+\boxed{
+(\Delta A)^2
+=\langle A^2\rangle_\psi-\langle A\rangle_\psi^2
+=\|\mathbf a\|^2-(\mathbf a\cdot\mathbf r)^2.
+}
+\]</span></p>
+<p>Le terme <span class="math inline">\(a_0I_2\)</span> déplace tous les résultats de la même quantité et ne contribue donc pas à la dispersion.</p>
+</section>
+<section id="mesures-incompatibles-et-incertitude" class="level2">
+<h2 class="anchored" data-anchor-id="mesures-incompatibles-et-incertitude">5.4 Mesures incompatibles et incertitude</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+A=a_0I_2+\mathbf a\cdot\boldsymbol\sigma,
+\qquad
+B=b_0I_2+\mathbf b\cdot\boldsymbol\sigma,
+\]</span></p>
+<p>le commutateur est</p>
+<p><span class="math display">\[
+[A,B]
+=2i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma.
+\]</span></p>
+<p>Deux observables non dégénérées commutent exactement lorsque leurs axes sont parallèles ou antiparallèles. Dans l’état pur de vecteur de Bloch <span class="math inline">\(\mathbf r\)</span>, la relation de Robertson devient</p>
+<p><span class="math display">\[
+\boxed{
+\Delta A\,\Delta B
+\geq
+|\mathbf r\cdot(\mathbf a\times\mathbf b)|.
+}
+\]</span></p>
+<p>L’incompatibilité n’est donc pas une propriété vague : elle est mesurée par le produit vectoriel des deux axes d’observation.</p>
+</section>
+<section id="état-après-une-mesure-projective" class="level2">
+<h2 class="anchored" data-anchor-id="état-après-une-mesure-projective">5.5 État après une mesure projective</h2>
+<p>Si le résultat <span class="math inline">\(s\in\{+,-\}\)</span> est lu et conservé, le ket conditionnel est</p>
+<p><span class="math display">\[
+|\psi\rangle
+\longmapsto
+\frac{P_s|\psi\rangle}
+{\sqrt{\langle\psi|P_s|\psi\rangle}}.
+\]</span></p>
+<p>En dimension <span class="math inline">\(2\)</span>, <span class="math inline">\(P_s\)</span> est de rang <span class="math inline">\(1\)</span>. Dès que <span class="math inline">\(p_s\neq0\)</span>, l’état final est donc le rayon propre associé au résultat <span class="math inline">\(s\)</span>.</p>
+<p>Si le résultat n’est pas conservé, la source produit désormais l’état <span class="math inline">\(+\)</span> avec la probabilité <span class="math inline">\(p_+\)</span> et l’état <span class="math inline">\(-\)</span> avec la probabilité <span class="math inline">\(p_-\)</span>. Il ne reste aucun ket unique qui représente cette préparation : une superposition des deux kets réintroduirait une phase relative qui n’existe pas dans cette expérience.</p>
+<p>Ce cas fournit précisément le besoin physique qui conduit à la matrice densité dans la section suivante.</p>
+</section>
+</section>
+<section id="pourquoi-faut-il-des-matrices-densité" class="level1">
+<h1>6. Pourquoi faut-il des matrices densité ?</h1>
+<section id="une-expérience-quaucun-ket-ne-décrit" class="level2">
+<h2 class="anchored" data-anchor-id="une-expérience-quaucun-ket-ne-décrit">6.1 Une expérience qu’aucun ket ne décrit</h2>
+<p>Supposons qu’une source choisisse au hasard :</p>
+<ul>
+<li>une fois sur deux, elle prépare <span class="math inline">\(|0\rangle\)</span> ;</li>
+<li>une fois sur deux, elle prépare <span class="math inline">\(|1\rangle\)</span>.</li>
+</ul>
+<p>Dans la base <span class="math inline">\(|0\rangle,|1\rangle\)</span>, les fréquences sont donc <span class="math inline">\((1/2,1/2)\)</span>. On pourrait être tenté de remplacer cette préparation par le ket</p>
+<p><span class="math display">\[
+|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},
+\]</span></p>
+<p>qui donne les mêmes fréquences dans cette base. Ce serait pourtant un autre état physique. Dans la base <span class="math inline">\(x\)</span>, <span class="math inline">\(|+\rangle\)</span> donne toujours le résultat <span class="math inline">\(+\)</span>, tandis que la source aléatoire donne <span class="math inline">\(+\)</span> ou <span class="math inline">\(-\)</span> avec probabilité <span class="math inline">\(1/2\)</span>.</p>
+<p>Une ignorance classique sur la préparation n’est pas une phase cohérente. Il faut donc un objet qui retienne à la fois les états possibles et leurs probabilités, sans inventer de phase relative entre eux.</p>
+<p>Le même besoin apparaît lorsqu’un qubit appartient à un système intriqué dont l’autre partie n’est pas observée : localement, l’information perdue ne peut plus être représentée par un ket unique.</p>
+</section>
+<section id="la-matrice-densité-est-une-moyenne-de-projecteurs" class="level2">
+<h2 class="anchored" data-anchor-id="la-matrice-densité-est-une-moyenne-de-projecteurs">6.2 La matrice densité est une moyenne de projecteurs</h2>
+<p>Si la source prépare <span class="math inline">\(|\psi_j\rangle\)</span> avec la probabilité classique <span class="math inline">\(p_j\)</span>, on associe à chaque état pur son projecteur <span class="math inline">\(P_{\psi_j}\)</span> et l’on forme</p>
+<p><span class="math display">\[
+\boxed{
+\rho
+=\sum_jp_jP_{\psi_j}
+=\sum_jp_j|\psi_j\rangle\langle\psi_j|,
+\qquad
+p_j\geq0,
+\quad
+\sum_jp_j=1.
+}
+\]</span></p>
+<p>Voilà l’avantage décisif de la représentation par projecteurs : on peut <strong>moyenner des projecteurs</strong>, alors que moyenner des kets produirait une nouvelle superposition et donc une autre expérience.</p>
+<p>Un état pur est le cas particulier où un seul terme intervient :</p>
+<p><span class="math display">\[
+\rho=P_\psi=|\psi\rangle\langle\psi|.
+\]</span></p>
+<p>Considérons maintenant un résultat de mesure représenté par un projecteur <span class="math inline">\(P_u\)</span>. La probabilité observée sur l’ensemble préparé est la moyenne classique des probabilités quantiques :</p>
+<p><span class="math display">\[
+\begin{aligned}
+p(u)
+&amp;=\sum_jp_j\,|\langle u|\psi_j\rangle|^2\\
+&amp;=\sum_jp_j\,\operatorname{tr}(P_{\psi_j}P_u)\\
+&amp;=\operatorname{tr}\!\left(
+\sum_jp_jP_{\psi_j}\,P_u
+\right).
+\end{aligned}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+p(u)=\operatorname{tr}(\rho P_u).
+}
+\]</span></p>
+<p>La moyenne d’une observable est, de la même façon,</p>
+<p><span class="math display">\[
+\boxed{
+\langle A\rangle_\rho=\operatorname{tr}(\rho A).
+}
+\]</span></p>
+<p>La trace n’est donc pas un artifice ajouté après coup : elle est exactement l’opération qui transforme la moyenne des projecteurs préparés en moyenne des probabilités mesurées.</p>
+<section id="mesure-dont-on-oublie-le-résultat" class="level3">
+<h3 class="anchored" data-anchor-id="mesure-dont-on-oublie-le-résultat">Mesure dont on oublie le résultat</h3>
+<p>Revenons à une mesure projective selon <span class="math inline">\(\mathbf n\)</span>. Si le résultat n’est pas conservé, l’état devient</p>
+<p><span class="math display">\[
+\boxed{
+\rho'
+=P_+\rho P_+
++P_-\rho P_-.
+}
+\]</span></p>
+<p>Sur la boule de Bloch, cette opération efface la composante transverse :</p>
+<p><span class="math display">\[
+\mathbf r
+\longmapsto
+(\mathbf r\cdot\mathbf n)\mathbf n.
+\]</span></p>
+<p>Le point quitte donc généralement la surface de la sphère : l’oubli d’un résultat pur peut produire un état mixte.</p>
+</section>
+</section>
+<section id="que-signifient-les-trois-conditions-sur-rho" class="level2">
+<h2 class="anchored" data-anchor-id="que-signifient-les-trois-conditions-sur-rho">6.3 Que signifient les trois conditions sur <span class="math inline">\(\rho\)</span> ?</h2>
+<p>Une matrice densité vérifie</p>
+<p><span class="math display">\[
+\boxed{
+\rho^\dagger=\rho,
+\qquad
+\rho\geq0,
+\qquad
+\operatorname{tr}\rho=1.
+}
+\]</span></p>
+<p>Ces conditions ont chacune un sens concret.</p>
+<section id="hermiticité" class="level3">
+<h3 class="anchored" data-anchor-id="hermiticité">Hermiticité</h3>
+<p>Chaque projecteur <span class="math inline">\(P_{\psi_j}\)</span> est hermitien ; leur moyenne l’est aussi. Dans la base <span class="math inline">\(|0\rangle,|1\rangle\)</span>, on peut donc écrire</p>
+<p><span class="math display">\[
+\rho=
+\begin{pmatrix}
+p&amp;c\\
+\overline c&amp;1-p
+\end{pmatrix}.
+\]</span></p>
+<p>Les coefficients diagonaux sont réels, et les deux termes hors diagonale sont conjugués.</p>
+</section>
+<section id="trace-égale-à-1" class="level3">
+<h3 class="anchored" data-anchor-id="trace-égale-à-1">Trace égale à <span class="math inline">\(1\)</span></h3>
+<p>Par linéarité,</p>
+<p><span class="math display">\[
+\operatorname{tr}\rho
+=\sum_jp_j\operatorname{tr}P_{\psi_j}
+=\sum_jp_j
+=1.
+\]</span></p>
+<p>Dans la base de référence,</p>
+<p><span class="math display">\[
+\rho_{00}
+=\operatorname{tr}(\rho P_0)
+=p(0),
+\qquad
+\rho_{11}
+=\operatorname{tr}(\rho P_1)
+=p(1).
+\]</span></p>
+<p>La trace <span class="math inline">\(\rho_{00}+\rho_{11}=1\)</span> est donc simplement la somme des probabilités de deux résultats exhaustifs.</p>
+</section>
+<section id="positivité" class="level3">
+<h3 class="anchored" data-anchor-id="positivité">Positivité</h3>
+<p>Pour tout ket <span class="math inline">\(|\phi\rangle\)</span>,</p>
+<p><span class="math display">\[
+\langle\phi|\rho|\phi\rangle
+=\sum_jp_j|\langle\phi|\psi_j\rangle|^2
+\geq0.
+\]</span></p>
+<p>Cette condition empêche la règle de Born de produire une probabilité négative. Pour la matrice précédente, elle impose</p>
+<p><span class="math display">\[
+0\leq p\leq1,
+\qquad
+|c|^2\leq p(1-p).
+\]</span></p>
+<p>Les diagonales <span class="math inline">\(p\)</span> et <span class="math inline">\(1-p\)</span> sont les <strong>populations</strong> dans la base choisie. Le terme <span class="math inline">\(c\)</span> est une <strong>cohérence</strong> : il contient l’information de phase qui peut produire des interférences dans une autre base.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Le mot « densité »">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Le mot « densité »
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La matrice densité n’est pas une densité spatiale comme <span class="math inline">\(|\psi(x)|^2\)</span>. C’est le nom historique de l’opérateur qui rassemble toutes les probabilités accessibles à une préparation, pure ou statistique. On l’appelle aussi <strong>opérateur d’état</strong>.</p>
+</div>
+</div>
+<p>Réciproquement, toute matrice hermitienne, positive et de trace <span class="math inline">\(1\)</span> peut être diagonalisée sous la forme</p>
+<p><span class="math display">\[
+\rho=\lambda_+|\lambda_+\rangle\langle\lambda_+|
++\lambda_-|\lambda_-\rangle\langle\lambda_-|,
+\]</span></p>
+<p>avec <span class="math inline">\(\lambda_\pm\geq0\)</span> et <span class="math inline">\(\lambda_++\lambda_-=1\)</span>. Elle décrit donc bien un mélange d’états purs.</p>
+</section>
+</section>
+<section id="des-états-purs-à-la-boule-de-bloch" class="level2">
+<h2 class="anchored" data-anchor-id="des-états-purs-à-la-boule-de-bloch">6.4 Des états purs à la boule de Bloch</h2>
+<p>Puisque <span class="math inline">\(\rho\)</span> est hermitienne et de trace <span class="math inline">\(1\)</span>, sa décomposition dans la base de Pauli prend la forme</p>
+<p><span class="math display">\[
+\boxed{
+\rho=\frac12(I_2+\mathbf r\cdot\boldsymbol\sigma),
+\qquad
+\mathbf r\in\mathbb R^3.
+}
+\]</span></p>
+<p>Ses valeurs propres sont</p>
+<p><span class="math display">\[
+\lambda_\pm=\frac{1\pm\|\mathbf r\|}{2}.
+\]</span></p>
+<p>La positivité <span class="math inline">\(\lambda_\pm\geq0\)</span> équivaut donc à</p>
+<p><span class="math display">\[
+\boxed{\|\mathbf r\|\leq1.}
+\]</span></p>
+<p>La sphère des états purs devient ainsi la frontière d’une boule :</p>
+<ul>
+<li><span class="math inline">\(\|\mathbf r\|=1\)</span> : un projecteur de rang <span class="math inline">\(1\)</span>, donc un état pur ;</li>
+<li><span class="math inline">\(0&lt;\|\mathbf r\|&lt;1\)</span> : un état mixte ;</li>
+<li><span class="math inline">\(\mathbf r=0\)</span> : <span class="math inline">\(\rho_*=I_2/2\)</span>, l’état maximalement mélangé.</li>
+</ul>
+<p>On obtient aussi</p>
+<p><span class="math display">\[
+\det\rho=\frac{1-\|\mathbf r\|^2}{4},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{tr}(\rho^2)
+=\frac{1+\|\mathbf r\|^2}{2}.
+}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\rho\text{ pur}
+\Longleftrightarrow
+\rho^2=\rho
+\Longleftrightarrow
+\operatorname{tr}(\rho^2)=1
+\Longleftrightarrow
+\|\mathbf r\|=1.
+\]</span></p>
+<p>La quantité <span class="math inline">\(\operatorname{tr}(\rho^2)\)</span> est la <strong>pureté</strong>. Elle varie de <span class="math inline">\(1/2\)</span> pour <span class="math inline">\(I_2/2\)</span> à <span class="math inline">\(1\)</span> pour un état pur.</p>
+<p>L’entropie de von Neumann dépend seulement des deux valeurs propres :</p>
+<p><span class="math display">\[
+S(\rho)
+=-\operatorname{tr}(\rho\log\rho)
+=-\sum_{s=\pm}\lambda_s\log\lambda_s.
+\]</span></p>
+<p>Elle vaut <span class="math inline">\(0\)</span> pour un état pur et <span class="math inline">\(\log2\)</span> pour <span class="math inline">\(I_2/2\)</span>.</p>
+</section>
+<section id="superposition-et-mélange-donnent-des-prédictions-différentes" class="level2">
+<h2 class="anchored" data-anchor-id="superposition-et-mélange-donnent-des-prédictions-différentes">6.5 Superposition et mélange donnent des prédictions différentes</h2>
+<p>Considérons l’état pur</p>
+<p><span class="math display">\[
+|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},
+\qquad
+\rho_{+x}=P_{+x}
+=\frac12
+\begin{pmatrix}
+1&amp;1\\1&amp;1
+\end{pmatrix},
+\]</span></p>
+<p>et le mélange équiprobable</p>
+<p><span class="math display">\[
+\rho_{\mathrm{mix}}
+=\frac12P_0+\frac12P_1
+=\frac12
+\begin{pmatrix}
+1&amp;0\\0&amp;1
+\end{pmatrix}.
+\]</span></p>
+<p>Les deux donnent <span class="math inline">\(1/2\)</span> et <span class="math inline">\(1/2\)</span> dans la base <span class="math inline">\(z\)</span>. Mais dans la base <span class="math inline">\(x\)</span>,</p>
+<p><span class="math display">\[
+p_x(+\mid\rho_{+x})=1,
+\qquad
+p_x(+\mid\rho_{\mathrm{mix}})=\frac12.
+\]</span></p>
+<p>Les termes hors diagonale de <span class="math inline">\(\rho_{+x}\)</span> conservent la cohérence nécessaire à cette interférence. Leur absence dans <span class="math inline">\(\rho_{\mathrm{mix}}\)</span> exprime qu’aucune phase relative n’a été préparée.</p>
+<p><img src="assets/density-matrix-coherence.svg" class="img-fluid" style="width:82.0%" data-fig-cap="Populations et cohérences sont définies relativement à une base. Un changement de base peut transformer des termes diagonaux en termes hors diagonale, et réciproquement." alt="Une matrice densité deux par deux sépare ses populations diagonales de ses cohérences hors diagonale."></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Un même état mixte, plusieurs préparations">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Un même état mixte, plusieurs préparations
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La décomposition <span class="math inline">\(\rho=\sum_jp_j|\psi_j\rangle\langle\psi_j|\)</span> n’est généralement pas unique. Par exemple,</p>
+<p><span class="math display">\[
+\frac12I_2
+=\frac12P_0+\frac12P_1
+=\frac12P_{+x}+\frac12P_{-x}.
+\]</span></p>
+<p>La matrice densité, et non une décomposition particulière en ensembles, contient toutes les prédictions accessibles au système.</p>
+</div>
+</div>
+</section>
+<section id="au-delà-des-mesures-projectives" class="level2">
+<h2 class="anchored" data-anchor-id="au-delà-des-mesures-projectives">6.6 Au-delà des mesures projectives</h2>
+<p>Une fois la matrice densité comprise, la généralisation des mesures devient concise. Une mesure générale est décrite par des effets positifs <span class="math inline">\(E_k\)</span> satisfaisant</p>
+<p><span class="math display">\[
+E_k\geq0,
+\qquad
+\sum_kE_k=I_2.
+\]</span></p>
+<p>La probabilité du résultat <span class="math inline">\(k\)</span> est</p>
+<p><span class="math display">\[
+\boxed{
+p_k=\operatorname{tr}(\rho E_k).
+}
+\]</span></p>
+<p>L’ensemble <span class="math inline">\((E_k)\)</span> est une <strong>POVM</strong>. Pour décrire aussi l’état après le résultat, on peut choisir des opérateurs de mesure <span class="math inline">\(M_k\)</span> tels que <span class="math inline">\(E_k=M_k^\dagger M_k\)</span> :</p>
+<p><span class="math display">\[
+\rho_k
+=\frac{M_k\rho M_k^\dagger}{p_k}.
+\]</span></p>
+<p>La mesure projective correspond au cas particulier <span class="math inline">\(M_k=E_k=P_k\)</span>.</p>
+<p>Les effets <span class="math inline">\(E_k\)</span> fixent les probabilités mais ne fixent pas, à eux seuls, la perturbation de l’état. Plusieurs dispositifs physiques peuvent réaliser la même POVM avec des opérateurs de mesure différents.</p>
+</section>
+</section>
+<section id="transformations-unitaires-et-dynamique" class="level1">
+<h1>7. Transformations unitaires et dynamique</h1>
+<section id="forme-générale-dune-unitaire" class="level2">
+<h2 class="anchored" data-anchor-id="forme-générale-dune-unitaire">7.1 Forme générale d’une unitaire</h2>
+<p>Toute matrice unitaire <span class="math inline">\(2\times2\)</span> peut s’écrire</p>
+<p><span class="math display">\[
+\boxed{
+U
+=e^{i\chi}
+\left(
+\cos\frac\vartheta2\,I_2
+-i\sin\frac\vartheta2\,\mathbf n\cdot\boldsymbol\sigma
+\right),
+}
+\]</span></p>
+<p>où <span class="math inline">\(\mathbf n\)</span> est un vecteur unitaire. Sous l’action</p>
+<p><span class="math display">\[
+\rho\longmapsto U\rho U^\dagger,
+\]</span></p>
+<p>le vecteur de Bloch tourne d’un angle <span class="math inline">\(\vartheta\)</span> autour de l’axe <span class="math inline">\(\mathbf n\)</span>. Les matrices <span class="math inline">\(U\)</span> et <span class="math inline">\(-U\)</span> produisent la même rotation de la sphère : le groupe <span class="math inline">\(SU(2)\)</span> est un double revêtement du groupe des rotations <span class="math inline">\(SO(3)\)</span>.</p>
+<p>La phase <span class="math inline">\(e^{i\chi}\)</span> n’a aucun effet sur le rayon d’un état isolé. Elle peut cependant devenir une phase relative observable si cette opération n’est appliquée qu’à une branche d’un système plus grand.</p>
+</section>
+<section id="portes-usuelles-et-rotations" class="level2">
+<h2 class="anchored" data-anchor-id="portes-usuelles-et-rotations">7.2 Portes usuelles et rotations</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>unitaire</th>
+<th>action sur les kets ou la sphère de Bloch</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(X=\sigma_x\)</span></td>
+<td>échange <span class="math inline">\(|0\rangle\)</span> et <span class="math inline">\(|1\rangle\)</span> ; demi-tour autour de <span class="math inline">\(x\)</span> à une phase globale près</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Z=\sigma_z\)</span></td>
+<td>change le signe de <span class="math inline">\(|1\rangle\)</span> ; demi-tour autour de <span class="math inline">\(z\)</span> à une phase globale près</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(S=\operatorname{diag}(1,i)\)</span></td>
+<td>ajoute une phase relative <span class="math inline">\(\pi/2\)</span> ; quart de tour autour de <span class="math inline">\(z\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(H=(\sigma_x+\sigma_z)/\sqrt2\)</span></td>
+<td>échange les bases <span class="math inline">\(z\)</span> et <span class="math inline">\(x\)</span> ; envoie <span class="math inline">\(y\)</span> sur <span class="math inline">\(-y\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(R_{\mathbf n}(\vartheta)=e^{-i\vartheta\mathbf n\cdot\boldsymbol\sigma/2}\)</span></td>
+<td>rotation d’angle <span class="math inline">\(\vartheta\)</span> autour de <span class="math inline">\(\mathbf n\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="hamiltonien-général" class="level2">
+<h2 class="anchored" data-anchor-id="hamiltonien-général">7.3 Hamiltonien général</h2>
+<p>Tout Hamiltonien à deux niveaux s’écrit</p>
+<p><span class="math display">\[
+\boxed{
+H=h_0I_2+\frac{\hbar\Omega}{2}\,
+\mathbf n\cdot\boldsymbol\sigma.
+}
+\]</span></p>
+<p>Ici <span class="math inline">\(h_0\in\mathbb R\)</span>, <span class="math inline">\(\Omega\geq0\)</span> a la dimension d’une fréquence angulaire et <span class="math inline">\(\mathbf n\)</span> est un vecteur unitaire.</p>
+<p>Lorsque <span class="math inline">\(\Omega=0\)</span>, l’axe <span class="math inline">\(\mathbf n\)</span> est arbitraire et le Hamiltonien est proportionnel à l’identité.</p>
+<p>S’il est indépendant du temps,</p>
+<p><span class="math display">\[
+\begin{aligned}
+U(t)
+&amp;=e^{-iHt/\hbar}\\
+&amp;=e^{-ih_0t/\hbar}
+\left[
+\cos\frac{\Omega t}{2}\,I_2
+-i\sin\frac{\Omega t}{2}\,
+\mathbf n\cdot\boldsymbol\sigma
+\right].
+\end{aligned}
+\]</span></p>
+<p>Le facteur <span class="math inline">\(e^{-ih_0t/\hbar}\)</span> est une phase globale pour un système isolé. La partie proportionnelle à <span class="math inline">\(\mathbf n\cdot\boldsymbol\sigma\)</span> fait tourner le vecteur de Bloch autour de <span class="math inline">\(\mathbf n\)</span> à la vitesse angulaire <span class="math inline">\(\Omega\)</span>.</p>
+<p>L’équation de Schrödinger devient ainsi l’équation de Bloch</p>
+<p><span class="math display">\[
+\boxed{
+\dot{\mathbf r}
+=\Omega\,\mathbf n\times\mathbf r.
+}
+\]</span></p>
+</section>
+<section id="exemple-précession-autour-de-z" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-précession-autour-de-z">7.4 Exemple : précession autour de <span class="math inline">\(z\)</span></h2>
+<p>Prenons</p>
+<p><span class="math display">\[
+H=\frac{\hbar\omega}{2}\sigma_z,
+\qquad
+|\psi(0)\rangle=|+\rangle.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+|\psi(t)\rangle
+=\frac{e^{-i\omega t/2}|0\rangle
++e^{i\omega t/2}|1\rangle}{\sqrt2}.
+\]</span></p>
+<p>Après retrait de la phase globale <span class="math inline">\(e^{-i\omega t/2}\)</span>,</p>
+<p><span class="math display">\[
+|\psi(t)\rangle
+\sim
+\frac{|0\rangle+e^{i\omega t}|1\rangle}{\sqrt2}.
+\]</span></p>
+<p>Le vecteur de Bloch est</p>
+<p><span class="math display">\[
+\mathbf r(t)
+=(\cos\omega t,\sin\omega t,0).
+\]</span></p>
+<p>Une phase relative qui croît linéairement devient donc une rotation observable dans le plan équatorial.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Hamiltonien dépendant du temps">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Hamiltonien dépendant du temps
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si <span class="math inline">\(H(t)\)</span> ne commute pas avec lui-même à des instants différents, on ne peut pas écrire simplement</p>
+<p><span class="math display">\[
+U(t)=\exp\left[-\frac{i}{\hbar}\int_0^tH(s)\,ds\right].
+\]</span></p>
+<p>Il faut tenir compte de l’ordre temporel. La représentation de Bloch reste valable, mais l’axe instantané de rotation change au cours du temps.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="reconstruire-expérimentalement-létat" class="level1">
+<h1>8. Reconstruire expérimentalement l’état</h1>
+<p>Une seule mesure sur un seul exemplaire ne révèle pas l’état. Il faut répéter la même préparation sur de nombreux systèmes et mesurer plusieurs observables.</p>
+<p>Pour un qubit,</p>
+<p><span class="math display">\[
+r_x=\langle\sigma_x\rangle,
+\qquad
+r_y=\langle\sigma_y\rangle,
+\qquad
+r_z=\langle\sigma_z\rangle.
+\]</span></p>
+<p>Chaque composante est la différence des fréquences des deux résultats dans la base correspondante :</p>
+<p><span class="math display">\[
+r_j=p_j(+)-p_j(-).
+\]</span></p>
+<p>Les trois mesures reconstruisent</p>
+<p><span class="math display">\[
+\boxed{
+\rho
+=\frac12
+\left(
+I_2+r_x\sigma_x+r_y\sigma_y+r_z\sigma_z
+\right).
+}
+\]</span></p>
+<p>C’est la tomographie complète d’un qubit. Les données expérimentales doivent satisfaire <span class="math inline">\(\|\mathbf r\|\leq1\)</span> ; les fluctuations statistiques peuvent donner une estimation brute légèrement extérieure à la boule, qu’une reconstruction physique doit alors corriger.</p>
+<section id="comptage-des-paramètres-réels" class="level2">
+<h2 class="anchored" data-anchor-id="comptage-des-paramètres-réels">Comptage des paramètres réels</h2>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>objet</th>
+<th style="text-align: right;">paramètres avant contraintes</th>
+<th style="text-align: right;">contraintes ou redondances</th>
+<th style="text-align: right;">paramètres physiques</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ket pur de <span class="math inline">\(\mathbb C^2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;">norme <span class="math inline">\(1\)</span> et phase globale</td>
+<td style="text-align: right;"><span class="math inline">\(2\)</span></td>
+</tr>
+<tr class="even">
+<td>matrice densité</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span> pour une hermitienne</td>
+<td style="text-align: right;">trace <span class="math inline">\(1\)</span> ; positivité borne le domaine</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span></td>
+</tr>
+<tr class="odd">
+<td>observable hermitienne</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;">aucune</td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+</tr>
+<tr class="even">
+<td>unitaire de <span class="math inline">\(U(2)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;">phase globale ignorée sur un état isolé</td>
+<td style="text-align: right;"><span class="math inline">\(3\)</span> pour la rotation</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>La surface à deux paramètres décrit les états purs ; la boule à trois paramètres décrit tous les états.</p>
+</section>
+</section>
+<section id="le-même-mathbb-c2-dans-plusieurs-expériences" class="level1">
+<h1>9. Le même <span class="math inline">\(\mathbb C^2\)</span> dans plusieurs expériences</h1>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>système</th>
+<th>base de référence</th>
+<th>axe <span class="math inline">\(z\)</span></th>
+<th>autres axes ou transformations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>polarisation d’un photon</td>
+<td><span class="math inline">\(|H\rangle,|V\rangle\)</span></td>
+<td>analyseur <span class="math inline">\(H/V\)</span></td>
+<td><span class="math inline">\(x\)</span> : <span class="math inline">\(D/A\)</span> ; <span class="math inline">\(y\)</span> : polarisations circulaires ; lames d’onde : unitaires</td>
+</tr>
+<tr class="even">
+<td>spin <span class="math inline">\(1/2\)</span></td>
+<td><span class="math inline">\(|+z\rangle,|-z\rangle\)</span></td>
+<td>Stern–Gerlach selon <span class="math inline">\(z\)</span></td>
+<td><span class="math inline">\(\mathbf n\cdot\boldsymbol\sigma\)</span> : mesure selon <span class="math inline">\(\mathbf n\)</span> ; champ magnétique : précession</td>
+</tr>
+<tr class="odd">
+<td>atome à deux niveaux</td>
+<td><span class="math inline">\(|g\rangle,|e\rangle\)</span></td>
+<td>population fondamentale/excitée</td>
+<td>champ résonant : rotations de Rabi</td>
+</tr>
+<tr class="even">
+<td>molécule à double puits</td>
+<td><span class="math inline">\(|L\rangle,|R\rangle\)</span></td>
+<td>localisation gauche/droite</td>
+<td>tunnel : terme en <span class="math inline">\(\sigma_x\)</span> ; biais : terme en <span class="math inline">\(\sigma_z\)</span></td>
+</tr>
+<tr class="odd">
+<td>deux chemins optiques</td>
+<td><span class="math inline">\(|0\rangle,|1\rangle\)</span></td>
+<td>détecteur de chemin</td>
+<td>séparateur : mélange des amplitudes ; déphaseur : rotation autour de <span class="math inline">\(z\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="La sphère de Bloch est parfois physique, parfois abstraite">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>La sphère de Bloch est parfois physique, parfois abstraite
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour un spin <span class="math inline">\(1/2\)</span>, l’axe de Bloch est directement relié à une direction de polarisation du spin dans l’espace physique.</p>
+<p>Pour deux niveaux atomiques ou deux chemins, les axes de Bloch décrivent des superpositions et des phases dans un espace de contrôle abstrait. Ils ne sont pas des directions géométriques parcourues par la particule.</p>
+</div>
+</div>
+</section>
+<section id="ce-que-la-dimension-2-ne-doit-pas-faire-oublier" class="level1">
+<h1>10. Ce que la dimension <span class="math inline">\(2\)</span> ne doit pas faire oublier</h1>
+<section id="un-qubit-nest-pas-un-bit-classique" class="level2">
+<h2 class="anchored" data-anchor-id="un-qubit-nest-pas-un-bit-classique">10.1 Un qubit n’est pas un bit classique</h2>
+<p>Un bit classique pur possède seulement deux états, <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span>. Un qubit pur possède une sphère continue de rayons et des bases de mesure incompatibles. Une probabilité classique entre <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span> correspond seulement au segment <span class="math inline">\(z\)</span> de la boule de Bloch ; elle ne contient pas les cohérences selon <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span>.</p>
+</section>
+<section id="un-seul-mathbb-c2-ne-contient-pas-dintrication" class="level2">
+<h2 class="anchored" data-anchor-id="un-seul-mathbb-c2-ne-contient-pas-dintrication">10.2 Un seul <span class="math inline">\(\mathbb C^2\)</span> ne contient pas d’intrication</h2>
+<p>L’intrication demande une décomposition en sous-systèmes. Deux qubits vivent dans</p>
+<p><span class="math display">\[
+\mathcal H_A\otimes\mathcal H_B
+\simeq\mathbb C^2\otimes\mathbb C^2
+\simeq\mathbb C^4.
+\]</span></p>
+<p>Un vecteur de ce produit peut ne pas être factorisable. À l’inverse, un seul système à quatre niveaux vit aussi dans un espace isomorphe à <span class="math inline">\(\mathbb C^4\)</span>, mais cette seule dimension ne fournit pas automatiquement une notion de sous-systèmes ni d’intrication. La structure tensorielle doit être précisée physiquement.</p>
+</section>
+<section id="une-évolution-ouverte-nest-pas-toujours-unitaire" class="level2">
+<h2 class="anchored" data-anchor-id="une-évolution-ouverte-nest-pas-toujours-unitaire">10.3 Une évolution ouverte n’est pas toujours unitaire</h2>
+<p>Une unitaire décrit un système fermé. Si le qubit interagit avec un environnement non observé, son état peut se contracter vers l’intérieur de la boule de Bloch. L’évolution générale d’une matrice densité est alors un canal quantique, c’est-à-dire une application linéaire complètement positive et préservant la trace.</p>
+<p>La décohérence, la relaxation et le bruit ne sont donc pas des rotations ordinaires de la sphère.</p>
+</section>
+<section id="ce-quapportent-les-amplitudes-complexes" class="level2">
+<h2 class="anchored" data-anchor-id="ce-quapportent-les-amplitudes-complexes">10.4 Ce qu’apportent les amplitudes complexes</h2>
+<p>Si l’on n’autorisait que des amplitudes réelles, les états accessibles resteraient sur un grand cercle de la sphère. La phase relative complexe fournit la direction <span class="math inline">\(y\)</span>, les polarisations circulaires et toute la géométrie tridimensionnelle de Bloch.</p>
+</section>
+</section>
+<section id="formulaire-compact" class="level1">
+<h1>11. Formulaire compact</h1>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>question</th>
+<th>formule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>normaliser <span class="math inline">\(\binom{\alpha}{\beta}\)</span></td>
+<td><span class="math inline">\(|\alpha|^2+|\beta|^2=1\)</span></td>
+</tr>
+<tr class="even">
+<td>même état pur ?</td>
+<td><span class="math inline">\(|\phi\rangle=e^{i\gamma}|\psi\rangle\)</span> pour des représentants normalisés</td>
+</tr>
+<tr class="odd">
+<td>coordonnées dans une base</td>
+<td><span class="math inline">\(c_j=\langle e_j|\psi\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td>projeter selon <span class="math inline">\(|u\rangle\)</span></td>
+<td><span class="math inline">\(P_u=|u\rangle\langle u|\)</span>, <span class="math inline">\(P_u^2=P_u=P_u^\dagger\)</span></td>
+</tr>
+<tr class="odd">
+<td>état pur comme opérateur</td>
+<td><span class="math inline">\(\rho=P_\psi=|\psi\rangle\langle\psi|\)</span></td>
+</tr>
+<tr class="even">
+<td>trace</td>
+<td><span class="math inline">\(\operatorname{tr}\!\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=a+d\)</span></td>
+</tr>
+<tr class="odd">
+<td>état général</td>
+<td><span class="math inline">\(\rho=\sum_jp_jP_{\psi_j}=\tfrac12(I_2+\mathbf r\cdot\boldsymbol\sigma)\)</span>, <span class="math inline">\(\|\mathbf r\|\leq1\)</span></td>
+</tr>
+<tr class="even">
+<td>règle de Born</td>
+<td><span class="math inline">\(p(k)=\operatorname{tr}(\rho E_k)\)</span></td>
+</tr>
+<tr class="odd">
+<td>pureté</td>
+<td><span class="math inline">\(\operatorname{tr}\rho^2=(1+\|\mathbf r\|^2)/2\)</span></td>
+</tr>
+<tr class="even">
+<td>décomposer un opérateur</td>
+<td><span class="math inline">\(M=\tfrac12\operatorname{tr}(M)I_2+\tfrac12\sum_j\operatorname{tr}(M\sigma_j)\sigma_j\)</span></td>
+</tr>
+<tr class="odd">
+<td>spectre de <span class="math inline">\(A=a_0I_2+\mathbf a\cdot\boldsymbol\sigma\)</span></td>
+<td><span class="math inline">\(a_0\pm\|\mathbf a\|\)</span></td>
+</tr>
+<tr class="even">
+<td>projecteurs spectraux</td>
+<td><span class="math inline">\(P_\pm=\tfrac12(I_2\pm\widehat{\mathbf a}\cdot\boldsymbol\sigma)\)</span></td>
+</tr>
+<tr class="odd">
+<td>probabilité selon <span class="math inline">\(\mathbf n\)</span></td>
+<td><span class="math inline">\(p_\pm=(1\pm\mathbf r\cdot\mathbf n)/2\)</span></td>
+</tr>
+<tr class="even">
+<td>moyenne de <span class="math inline">\(A\)</span></td>
+<td><span class="math inline">\(\langle A\rangle=a_0+\mathbf a\cdot\mathbf r\)</span></td>
+</tr>
+<tr class="odd">
+<td>variance de <span class="math inline">\(A\)</span></td>
+<td><span class="math inline">\((\Delta A)^2=\|\mathbf a\|^2-(\mathbf a\cdot\mathbf r)^2\)</span></td>
+</tr>
+<tr class="even">
+<td>rotation d’angle <span class="math inline">\(\vartheta\)</span> autour de <span class="math inline">\(\mathbf n\)</span></td>
+<td><span class="math inline">\(U=e^{-i\vartheta\mathbf n\cdot\boldsymbol\sigma/2}\)</span></td>
+</tr>
+<tr class="odd">
+<td>évolution de Bloch</td>
+<td><span class="math inline">\(\dot{\mathbf r}=\Omega\mathbf n\times\mathbf r\)</span></td>
+</tr>
+<tr class="even">
+<td>recouvrement de deux états purs</td>
+<td><span class="math inline">\(|\langle\psi_{\mathbf r}|\psi_{\mathbf s}\rangle|^2=(1+\mathbf r\cdot\mathbf s)/2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="les-dix-confusions-à-éviter" class="level2">
+<h2 class="anchored" data-anchor-id="les-dix-confusions-à-éviter">Les dix confusions à éviter</h2>
+<ol type="1">
+<li><strong>Vecteur abstrait et colonne</strong> : la colonne dépend de la base.</li>
+<li><strong>Vecteur normalisé et rayon</strong> : le vecteur conserve une phase globale redondante.</li>
+<li><strong>Phase globale et phase relative</strong> : seule la seconde modifie les interférences.</li>
+<li><strong>Direction et projecteur</strong> : <span class="math inline">\(|u\rangle\)</span> nomme une direction ; <span class="math inline">\(P_u\)</span> est l’opération qui projette sur elle.</li>
+<li><strong>Projecteur d’état et projecteur de mesure</strong> : la même forme <span class="math inline">\(|u\rangle\langle u|\)</span> peut décrire la direction préparée ou le résultat testé ; le dispositif fixe son rôle.</li>
+<li><strong>Trace et probabilité</strong> : la trace d’une matrice arbitraire n’est pas une probabilité ; <span class="math inline">\(\operatorname{tr}(\rho E)\)</span> en est une grâce aux propriétés de <span class="math inline">\(\rho\)</span> et de <span class="math inline">\(E\)</span>.</li>
+<li><strong>Transpose et adjoint</strong> : sur <span class="math inline">\(\mathbb C\)</span>, l’adjoint conjugue puis transpose.</li>
+<li><strong>Observable et résultat</strong> : l’observable est un opérateur ; ses valeurs propres sont les résultats.</li>
+<li><strong>Changement de base et évolution</strong> : l’un change les coordonnées, l’autre change l’état physique.</li>
+<li><strong>Superposition et mélange</strong> : un ket cohérent et une matrice densité diagonale peuvent donner les mêmes statistiques dans une base, mais pas dans toutes.</li>
+</ol>
+</section>
+<section id="une-procédure-de-résolution-en-cinq-lignes" class="level2">
+<h2 class="anchored" data-anchor-id="une-procédure-de-résolution-en-cinq-lignes">Une procédure de résolution en cinq lignes</h2>
+<p>Pour un nouveau problème à deux états :</p>
+<ol type="1">
+<li>identifier les deux états de base et ce que mesure l’appareil ;</li>
+<li>décider si la préparation est pure ou statistique, puis écrire <span class="math inline">\(P_\psi\)</span> ou <span class="math inline">\(\rho\)</span> ;</li>
+<li>écrire <span class="math inline">\(\rho\)</span>, <span class="math inline">\(H\)</span> et les observables dans la base <span class="math inline">\(I_2,\sigma_x,\sigma_y,\sigma_z\)</span> ;</li>
+<li>lire les axes de Bloch, les valeurs propres et les projecteurs, puis calculer les probabilités avec <span class="math inline">\(\operatorname{tr}(\rho P)\)</span> ;</li>
+<li>traiter la dynamique comme une rotation lorsque le système est fermé.</li>
+</ol>
+</section>
+</section>
+<section id="six-tests-rapides" class="level1">
+<h1>12. Six tests rapides</h1>
+<section id="test-1-deux-kets-représentent-ils-le-même-état" class="level2">
+<h2 class="anchored" data-anchor-id="test-1-deux-kets-représentent-ils-le-même-état">Test 1 — Deux kets représentent-ils le même état ?</h2>
+<p>Comparer</p>
+<p><span class="math display">\[
+|\psi\rangle=\frac{|0\rangle+i|1\rangle}{\sqrt2},
+\qquad
+|\phi\rangle=\frac{i|0\rangle-|1\rangle}{\sqrt2}.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On a</p>
+<p><span class="math display">\[
+i|\psi\rangle
+=\frac{i|0\rangle-|1\rangle}{\sqrt2}
+=|\phi\rangle.
+\]</span></p>
+<p>Les deux kets normalisés diffèrent par la phase globale <span class="math inline">\(i\)</span> et représentent donc le même rayon.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="test-2-que-fait-réellement-un-projecteur" class="level2">
+<h2 class="anchored" data-anchor-id="test-2-que-fait-réellement-un-projecteur">Test 2 — Que fait réellement un projecteur ?</h2>
+<p>Dans la base <span class="math inline">\(|0\rangle,|1\rangle\)</span>,</p>
+<p><span class="math display">\[
+P_{+x}=|+\rangle\langle+|
+=\frac12
+\begin{pmatrix}
+1&amp;1\\1&amp;1
+\end{pmatrix}.
+\]</span></p>
+<p>Calculer son action sur <span class="math inline">\(|\psi\rangle=\alpha|0\rangle+\beta|1\rangle\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La multiplication donne</p>
+<p><span class="math display">\[
+P_{+x}|\psi\rangle
+=\frac{\alpha+\beta}{2}
+\begin{pmatrix}1\\1\end{pmatrix}
+=\frac{\alpha+\beta}{\sqrt2}|+\rangle.
+\]</span></p>
+<p>Le vecteur final est bien parallèle à <span class="math inline">\(|+\rangle\)</span> : toute composante selon <span class="math inline">\(|-\rangle\)</span> a disparu. La probabilité de transmission est</p>
+<p><span class="math display">\[
+\|P_{+x}|\psi\rangle\|^2
+=\frac{|\alpha+\beta|^2}{2}.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="test-3-mesurer-selon-un-axe-incliné" class="level2">
+<h2 class="anchored" data-anchor-id="test-3-mesurer-selon-un-axe-incliné">Test 3 — Mesurer selon un axe incliné</h2>
+<p>Un état pur possède le vecteur de Bloch <span class="math inline">\(\mathbf r=(0,0,1)\)</span>. On mesure selon</p>
+<p><span class="math display">\[
+\mathbf n=(\sin\theta,0,\cos\theta).
+\]</span></p>
+<p>Calculer <span class="math inline">\(p_+\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le produit scalaire géométrique vaut <span class="math inline">\(\mathbf r\cdot\mathbf n=\cos\theta\)</span>. Donc</p>
+<p><span class="math display">\[
+p_+
+=\frac{1+\cos\theta}{2}
+=\cos^2\frac\theta2.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="test-4-construire-une-matrice-densité-et-utiliser-la-trace" class="level2">
+<h2 class="anchored" data-anchor-id="test-4-construire-une-matrice-densité-et-utiliser-la-trace">Test 4 — Construire une matrice densité et utiliser la trace</h2>
+<p>Une source prépare <span class="math inline">\(|0\rangle\)</span> avec probabilité <span class="math inline">\(1/2\)</span> et <span class="math inline">\(|1\rangle\)</span> avec probabilité <span class="math inline">\(1/2\)</span>. Construire <span class="math inline">\(\rho\)</span> et calculer la probabilité du résultat <span class="math inline">\(+x\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La matrice densité est la moyenne des deux projecteurs :</p>
+<p><span class="math display">\[
+\rho
+=\frac12P_0+\frac12P_1
+=\frac12I_2.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+P_{+x}
+=\frac12
+\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix},
+\]</span></p>
+<p>la règle de Born donne</p>
+<p><span class="math display">\[
+p(+x)
+=\operatorname{tr}(\rho P_{+x})
+=\frac12\operatorname{tr}P_{+x}
+=\frac12.
+\]</span></p>
+<p>La trace de <span class="math inline">\(P_{+x}\)</span> vaut <span class="math inline">\(1\)</span> parce qu’il projette sur une droite.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="test-5-diagonaliser-sans-déterminant" class="level2">
+<h2 class="anchored" data-anchor-id="test-5-diagonaliser-sans-déterminant">Test 5 — Diagonaliser sans déterminant</h2>
+<p>Trouver le spectre de</p>
+<p><span class="math display">\[
+A=3I_2+2\sigma_x-2\sigma_z.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ici <span class="math inline">\(a_0=3\)</span> et <span class="math inline">\(\mathbf a=(2,0,-2)\)</span>, donc <span class="math inline">\(\|\mathbf a\|=2\sqrt2\)</span>. Les valeurs propres sont</p>
+<p><span class="math display">\[
+a_\pm=3\pm2\sqrt2.
+\]</span></p>
+<p>L’axe propre est <span class="math inline">\(\mathbf n=(1,0,-1)/\sqrt2\)</span> et les projecteurs sont <span class="math inline">\((I_2\pm\mathbf n\cdot\boldsymbol\sigma)/2\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="test-6-pur-ou-mixte" class="level2">
+<h2 class="anchored" data-anchor-id="test-6-pur-ou-mixte">Test 6 — Pur ou mixte ?</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+\rho=\frac12(I_2+0{,}6\,\sigma_x+0{,}8\,\sigma_z).
+\]</span></p>
+<p>L’état est-il pur ?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le vecteur de Bloch est <span class="math inline">\(\mathbf r=(0{,}6,0,0{,}8)\)</span> et</p>
+<p><span class="math display">\[
+\|\mathbf r\|^2=0{,}6^2+0{,}8^2=1.
+\]</span></p>
+<p>L’état est donc pur. Sa matrice vérifie <span class="math inline">\(\rho^2=\rho\)</span> et <span class="math inline">\(\operatorname{tr}(\rho^2)=1\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ce-qui-survivra-au-passage-à-la-dimension-infinie" class="level1">
+<h1>13. Ce qui survivra au passage à la dimension infinie</h1>
+<p>La structure conceptuelle ne sera pas abandonnée :</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>notion</th>
+<th>en dimension <span class="math inline">\(2\)</span></th>
+<th>en dimension infinie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>état</td>
+<td>vecteur ou matrice densité</td>
+<td>même principe</td>
+</tr>
+<tr class="even">
+<td>produit scalaire</td>
+<td>somme de deux termes</td>
+<td>série ou intégrale</td>
+</tr>
+<tr class="odd">
+<td>base</td>
+<td>deux vecteurs</td>
+<td>famille souvent infinie</td>
+</tr>
+<tr class="even">
+<td>observable</td>
+<td>matrice hermitienne partout définie</td>
+<td>opérateur auto-adjoint, parfois non borné et défini sur un domaine</td>
+</tr>
+<tr class="odd">
+<td>spectre</td>
+<td>au plus deux valeurs propres</td>
+<td>spectre discret, continu ou mixte</td>
+</tr>
+<tr class="even">
+<td>identité</td>
+<td>somme finie de projecteurs</td>
+<td>série convergente ou mesure spectrale</td>
+</tr>
+<tr class="odd">
+<td>complétude</td>
+<td>automatique</td>
+<td>condition structurante</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html">carnet 10</a> conservera donc états, produits scalaires, bases, observables et règle de Born. Il devra en revanche donner un sens précis aux limites, aux fonctions d’onde, aux séries infinies et au spectre continu.</p>
+</section>
+<section id="références" class="level1">
+<h1>Références</h1>
+<ul>
+<li>Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.</li>
+<li>B. Zwiebach, <a href="https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/"><em>Quantum Physics II — Lecture Notes</em></a>, MIT OpenCourseWare, sections sur le spin <span class="math inline">\(1/2\)</span>, l’algèbre linéaire et les systèmes à deux états.</li>
+<li>J. Preskill, <a href="https://www.preskill.caltech.edu/ph219/chap2_15.pdf"><em>Lecture Notes for Physics 219 / Computer Science 219</em></a>, Caltech, chapitres sur les qubits, matrices densité et mesures.</li>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I.</li>
+<li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>.</li>
+<li>M. A. Nielsen et I. L. Chuang, <em>Quantum Computation and Quantum Information</em>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

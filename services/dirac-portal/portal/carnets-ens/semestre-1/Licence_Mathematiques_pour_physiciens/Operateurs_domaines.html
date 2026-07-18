@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Opérateurs et domaines – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#une-matrice-agit-partout-une-dérivée-non" id="toc-une-matrice-agit-partout-une-dérivée-non" class="nav-link active" data-scroll-target="#une-matrice-agit-partout-une-dérivée-non">Une matrice agit partout ; une dérivée, non</a>
+  <ul class="collapse">
+  <li><a href="#en-dimension-finie" id="toc-en-dimension-finie" class="nav-link" data-scroll-target="#en-dimension-finie">En dimension finie</a></li>
+  <li><a href="#en-dimension-infinie" id="toc-en-dimension-infinie" class="nav-link" data-scroll-target="#en-dimension-infinie">En dimension infinie</a></li>
+  </ul></li>
+  <li><a href="#opérateurs-bornés" id="toc-opérateurs-bornés" class="nav-link" data-scroll-target="#opérateurs-bornés">Opérateurs bornés</a>
+  <ul class="collapse">
+  <li><a href="#définition" id="toc-définition" class="nav-link" data-scroll-target="#définition">Définition</a></li>
+  <li><a href="#exemple-multiplication-bornée" id="toc-exemple-multiplication-bornée" class="nav-link" data-scroll-target="#exemple-multiplication-bornée">Exemple : multiplication bornée</a></li>
+  </ul></li>
+  <li><a href="#opérateurs-non-bornés" id="toc-opérateurs-non-bornés" class="nav-link" data-scroll-target="#opérateurs-non-bornés">Opérateurs non bornés</a>
+  <ul class="collapse">
+  <li><a href="#exemple-multiplication-par-x" id="toc-exemple-multiplication-par-x" class="nav-link" data-scroll-target="#exemple-multiplication-par-x">Exemple : multiplication par <span class="math inline">\(x\)</span></a></li>
+  <li><a href="#exemple-dérivation" id="toc-exemple-dérivation" class="nav-link" data-scroll-target="#exemple-dérivation">Exemple : dérivation</a></li>
+  </ul></li>
+  <li><a href="#le-domaine-fait-partie-de-lopérateur" id="toc-le-domaine-fait-partie-de-lopérateur" class="nav-link" data-scroll-target="#le-domaine-fait-partie-de-lopérateur">Le domaine fait partie de l’opérateur</a>
+  <ul class="collapse">
+  <li><a href="#spectre-périodique" id="toc-spectre-périodique" class="nav-link" data-scroll-target="#spectre-périodique">Spectre périodique</a></li>
+  <li><a href="#condition-quasi-périodique" id="toc-condition-quasi-périodique" class="nav-link" data-scroll-target="#condition-quasi-périodique">Condition quasi-périodique</a></li>
+  </ul></li>
+  <li><a href="#graphe-fermeture-et-opérateur-fermé" id="toc-graphe-fermeture-et-opérateur-fermé" class="nav-link" data-scroll-target="#graphe-fermeture-et-opérateur-fermé">Graphe, fermeture et opérateur fermé</a>
+  <ul class="collapse">
+  <li><a href="#graphe" id="toc-graphe" class="nav-link" data-scroll-target="#graphe">Graphe</a></li>
+  <li><a href="#opérateur-fermé" id="toc-opérateur-fermé" class="nav-link" data-scroll-target="#opérateur-fermé">Opérateur fermé</a></li>
+  <li><a href="#norme-du-graphe" id="toc-norme-du-graphe" class="nav-link" data-scroll-target="#norme-du-graphe">Norme du graphe</a></li>
+  </ul></li>
+  <li><a href="#opérateur-adjoint" id="toc-opérateur-adjoint" class="nav-link" data-scroll-target="#opérateur-adjoint">Opérateur adjoint</a>
+  <ul class="collapse">
+  <li><a href="#le-cas-borné" id="toc-le-cas-borné" class="nav-link" data-scroll-target="#le-cas-borné">Le cas borné</a></li>
+  <li><a href="#le-cas-non-borné" id="toc-le-cas-non-borné" class="nav-link" data-scroll-target="#le-cas-non-borné">Le cas non borné</a></li>
+  </ul></li>
+  <li><a href="#intégration-par-parties-et-termes-de-bord" id="toc-intégration-par-parties-et-termes-de-bord" class="nav-link" data-scroll-target="#intégration-par-parties-et-termes-de-bord">Intégration par parties et termes de bord</a></li>
+  <li><a href="#symétrique-auto-adjoint-essentiellement-auto-adjoint" id="toc-symétrique-auto-adjoint-essentiellement-auto-adjoint" class="nav-link" data-scroll-target="#symétrique-auto-adjoint-essentiellement-auto-adjoint">Symétrique, auto-adjoint, essentiellement auto-adjoint</a>
+  <ul class="collapse">
+  <li><a href="#symétrie" id="toc-symétrie" class="nav-link" data-scroll-target="#symétrie">Symétrie</a></li>
+  <li><a href="#auto-adjonction" id="toc-auto-adjonction" class="nav-link" data-scroll-target="#auto-adjonction">Auto-adjonction</a></li>
+  <li><a href="#essentielle-auto-adjonction" id="toc-essentielle-auto-adjonction" class="nav-link" data-scroll-target="#essentielle-auto-adjonction">Essentielle auto-adjonction</a></li>
+  </ul></li>
+  <li><a href="#exemple-impulsion-sur-la-droite-et-sur-un-intervalle" id="toc-exemple-impulsion-sur-la-droite-et-sur-un-intervalle" class="nav-link" data-scroll-target="#exemple-impulsion-sur-la-droite-et-sur-un-intervalle">Exemple : impulsion sur la droite et sur un intervalle</a>
+  <ul class="collapse">
+  <li><a href="#sur-mathbb-r" id="toc-sur-mathbb-r" class="nav-link" data-scroll-target="#sur-mathbb-r">Sur <span class="math inline">\(\mathbb R\)</span></a></li>
+  <li><a href="#sur-un-intervalle" id="toc-sur-un-intervalle" class="nav-link" data-scroll-target="#sur-un-intervalle">Sur un intervalle</a></li>
+  </ul></li>
+  <li><a href="#laplacien-et-conditions-aux-bords" id="toc-laplacien-et-conditions-aux-bords" class="nav-link" data-scroll-target="#laplacien-et-conditions-aux-bords">Laplacien et conditions aux bords</a>
+  <ul class="collapse">
+  <li><a href="#dirichlet" id="toc-dirichlet" class="nav-link" data-scroll-target="#dirichlet">Dirichlet</a></li>
+  <li><a href="#neumann" id="toc-neumann" class="nav-link" data-scroll-target="#neumann">Neumann</a></li>
+  </ul></li>
+  <li><a href="#résolvante-et-spectre" id="toc-résolvante-et-spectre" class="nav-link" data-scroll-target="#résolvante-et-spectre">Résolvante et spectre</a>
+  <ul class="collapse">
+  <li><a href="#résolvante" id="toc-résolvante" class="nav-link" data-scroll-target="#résolvante">Résolvante</a></li>
+  <li><a href="#spectre" id="toc-spectre" class="nav-link" data-scroll-target="#spectre">Spectre</a></li>
+  </ul></li>
+  <li><a href="#spectre-discret-et-continu" id="toc-spectre-discret-et-continu" class="nav-link" data-scroll-target="#spectre-discret-et-continu">Spectre discret et continu</a>
+  <ul class="collapse">
+  <li><a href="#valeur-propre" id="toc-valeur-propre" class="nav-link" data-scroll-target="#valeur-propre">Valeur propre</a></li>
+  <li><a href="#spectre-continu" id="toc-spectre-continu" class="nav-link" data-scroll-target="#spectre-continu">Spectre continu</a></li>
+  <li><a href="#suites-de-weyl-intuition" id="toc-suites-de-weyl-intuition" class="nav-link" data-scroll-target="#suites-de-weyl-intuition">Suites de Weyl : intuition</a></li>
+  </ul></li>
+  <li><a href="#théorème-spectral-aperçu" id="toc-théorème-spectral-aperçu" class="nav-link" data-scroll-target="#théorème-spectral-aperçu">Théorème spectral : aperçu</a></li>
+  <li><a href="#fourier-comme-diagonalisation-dopérateurs" id="toc-fourier-comme-diagonalisation-dopérateurs" class="nav-link" data-scroll-target="#fourier-comme-diagonalisation-dopérateurs">Fourier comme diagonalisation d’opérateurs</a></li>
+  <li><a href="#commutateurs-et-domaines" id="toc-commutateurs-et-domaines" class="nav-link" data-scroll-target="#commutateurs-et-domaines">Commutateurs et domaines</a></li>
+  <li><a href="#fonction-de-green-et-résolvante" id="toc-fonction-de-green-et-résolvante" class="nav-link" data-scroll-target="#fonction-de-green-et-résolvante">Fonction de Green et résolvante</a></li>
+  <li><a href="#mini-lab-matrices-de-différences-finies" id="toc-mini-lab-matrices-de-différences-finies" class="nav-link" data-scroll-target="#mini-lab-matrices-de-différences-finies">Mini-lab : matrices de différences finies</a></li>
+  <li><a href="#synthèse" id="toc-synthèse" class="nav-link" data-scroll-target="#synthèse">Synthèse</a></li>
+  <li><a href="#vers-le-carnet-suivant" id="toc-vers-le-carnet-suivant" class="nav-link" data-scroll-target="#vers-le-carnet-suivant">Vers le carnet suivant</a></li>
+  <li><a href="#exercices-guidés" id="toc-exercices-guidés" class="nav-link" data-scroll-target="#exercices-guidés">Exercices guidés</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-multiplication" id="toc-exercice-1-multiplication" class="nav-link" data-scroll-target="#exercice-1-multiplication">Exercice 1 — Multiplication</a></li>
+  <li><a href="#exercice-2-non-bornitude" id="toc-exercice-2-non-bornitude" class="nav-link" data-scroll-target="#exercice-2-non-bornitude">Exercice 2 — Non-bornitude</a></li>
+  <li><a href="#exercice-3-conditions-aux-bords" id="toc-exercice-3-conditions-aux-bords" class="nav-link" data-scroll-target="#exercice-3-conditions-aux-bords">Exercice 3 — Conditions aux bords</a></li>
+  <li><a href="#exercice-4-spectre-périodique" id="toc-exercice-4-spectre-périodique" class="nav-link" data-scroll-target="#exercice-4-spectre-périodique">Exercice 4 — Spectre périodique</a></li>
+  <li><a href="#exercice-5-domaine-spectral" id="toc-exercice-5-domaine-spectral" class="nav-link" data-scroll-target="#exercice-5-domaine-spectral">Exercice 5 — Domaine spectral</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Opérateurs et domaines</h1>
+<p class="subtitle lead">Une formule n’est pas encore un opérateur</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/index.html" class="nav-return">← Retour au cours</a></p>
+<blockquote class="blockquote">
+<p><strong>Idée directrice.</strong> Pour un opérateur différentiel, la formule ne détermine pas tout. Le domaine, les conditions aux bords et la topologie de l’espace font partie de l’objet mathématique.</p>
+</blockquote>
+<div class="callout callout-style-default callout-important callout-titled" title="La question qui guide ce carnet">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>La question qui guide ce carnet
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nous voudrions traiter la dérivation, l’impulsion ou le Laplacien comme des matrices infinies : prendre leur adjoint, chercher leurs valeurs propres, les inverser et construire une évolution. Le danger est que ces opérateurs sont souvent non bornés et ne sont pas définis sur tout l’espace de Hilbert.</p>
+<p>La structure qui rend ces opérations légitimes est le couple</p>
+<p><span class="math display">\[
+(A,D(A)),
+\]</span></p>
+<p>formé d’une règle d’action et de son domaine.</p>
+</div>
+</div>
+<section id="une-matrice-agit-partout-une-dérivée-non" class="level1">
+<h1>Une matrice agit partout ; une dérivée, non</h1>
+<section id="en-dimension-finie" class="level2">
+<h2 class="anchored" data-anchor-id="en-dimension-finie">En dimension finie</h2>
+<p>Toute application linéaire</p>
+<p><span class="math display">\[
+A:\mathbb C^n\to\mathbb C^n
+\]</span></p>
+<p>est continue et bornée. Il existe <span class="math inline">\(C&gt;0\)</span> tel que</p>
+<p><span class="math display">\[
+\|Av\|\leq C\|v\|.
+\]</span></p>
+<p>Son domaine est automatiquement tout l’espace.</p>
+</section>
+<section id="en-dimension-infinie" class="level2">
+<h2 class="anchored" data-anchor-id="en-dimension-infinie">En dimension infinie</h2>
+<p>Dans <span class="math inline">\(L^2(\mathbb R)\)</span>, la formule</p>
+<p><span class="math display">\[
+Af=f'
+\]</span></p>
+<p>n’a pas de sens pour toute classe de fonctions de <span class="math inline">\(L^2\)</span>. Une fonction de carré intégrable peut ne pas posséder de dérivée classique, et même si elle en possède une, celle-ci peut ne pas appartenir à <span class="math inline">\(L^2\)</span>.</p>
+<p>Il faut donc écrire</p>
+<p><span class="math display">\[
+A:D(A)\subset L^2(\mathbb R)\to L^2(\mathbb R).
+\]</span></p>
+</section>
+</section>
+<section id="opérateurs-bornés" class="level1">
+<h1>Opérateurs bornés</h1>
+<section id="définition" class="level2">
+<h2 class="anchored" data-anchor-id="définition">Définition</h2>
+<p>Un opérateur linéaire <span class="math inline">\(A:H\to H\)</span> sur un espace de Hilbert est borné s’il existe <span class="math inline">\(C\)</span> tel que</p>
+<p><span class="math display">\[
+\|A\psi\|\leq C\|\psi\|
+\]</span></p>
+<p>pour tout <span class="math inline">\(\psi\in H\)</span>.</p>
+<p>Sa norme est</p>
+<p><span class="math display">\[
+\|A\|
+=
+\sup_{\|\psi\|=1}\|A\psi\|.
+\]</span></p>
+<p>Borné, continu et défini partout sont étroitement liés pour un opérateur linéaire entre espaces normés.</p>
+</section>
+<section id="exemple-multiplication-bornée" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-multiplication-bornée">Exemple : multiplication bornée</h2>
+<p>Si <span class="math inline">\(m\in L^\infty\)</span>, l’opérateur</p>
+<p><span class="math display">\[
+(M_mf)(x)=m(x)f(x)
+\]</span></p>
+<p>est borné sur <span class="math inline">\(L^2\)</span>, avec</p>
+<p><span class="math display">\[
+\|M_m\|=\|m\|_\infty.
+\]</span></p>
+<p>En effet,</p>
+<p><span class="math display">\[
+\|M_mf\|_2^2
+=
+\int|m|^2|f|^2
+\leq
+\|m\|_\infty^2\|f\|_2^2.
+\]</span></p>
+</section>
+</section>
+<section id="opérateurs-non-bornés" class="level1">
+<h1>Opérateurs non bornés</h1>
+<section id="exemple-multiplication-par-x" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-multiplication-par-x">Exemple : multiplication par <span class="math inline">\(x\)</span></h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+(Xf)(x)=xf(x).
+\]</span></p>
+<p>Son domaine naturel est</p>
+<p><span class="math display">\[
+D(X)=\{f\in L^2(\mathbb R):xf(x)\in L^2(\mathbb R)\}.
+\]</span></p>
+<p>L’opérateur n’est pas borné. Prenons des fonctions normalisées concentrées près de <span class="math inline">\(x=n\)</span> ; alors</p>
+<p><span class="math display">\[
+\|Xf_n\|_2\approx n\|f_n\|_2=n.
+\]</span></p>
+<p>Aucune constante uniforme ne peut majorer <span class="math inline">\(\|Xf\|_2\)</span> par <span class="math inline">\(\|f\|_2\)</span>.</p>
+</section>
+<section id="exemple-dérivation" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-dérivation">Exemple : dérivation</h2>
+<p>Sur <span class="math inline">\(L^2(\mathbb R)\)</span>, un domaine naturel est</p>
+<p><span class="math display">\[
+D(D)=H^1(\mathbb R),
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+Df=f'.
+\]</span></p>
+<p>Pour</p>
+<p><span class="math display">\[
+f_n(x)=e^{inx}\phi(x),
+\]</span></p>
+<p>avec <span class="math inline">\(\phi\)</span> régulière et fixée,</p>
+<p><span class="math display">\[
+f_n'=ine^{inx}\phi+e^{inx}\phi'.
+\]</span></p>
+<p>La norme de la dérivée croît comme <span class="math inline">\(n\)</span>, tandis que <span class="math inline">\(\|f_n\|_2=\|\phi\|_2\)</span>. L’opérateur est non borné.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Non borné ne signifie pas pathologique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Non borné ne signifie pas pathologique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les observables fondamentales de la mécanique quantique et les opérateurs différentiels des EDP sont généralement non bornés. Le problème n’est pas de les éviter, mais de préciser correctement leur domaine.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="le-domaine-fait-partie-de-lopérateur" class="level1">
+<h1>Le domaine fait partie de l’opérateur</h1>
+<p>Considérons sur <span class="math inline">\(L^2([0,1])\)</span> la même formule</p>
+<p><span class="math display">\[
+Af=-i\frac{df}{dx}.
+\]</span></p>
+<p>On peut choisir différents domaines :</p>
+<p><span class="math display">\[
+D_0=\{f\in H^1([0,1]):f(0)=f(1)=0\},
+\]</span></p>
+<p>ou</p>
+<p><span class="math display">\[
+D_{\mathrm{per}}=\{f\in H^1([0,1]):f(1)=f(0)\},
+\]</span></p>
+<p>ou encore</p>
+<p><span class="math display">\[
+D_\theta=\{f\in H^1([0,1]):f(1)=e^{i\theta}f(0)\}.
+\]</span></p>
+<p>Ces opérateurs ont la même expression différentielle mais des propriétés spectrales différentes.</p>
+<section id="spectre-périodique" class="level2">
+<h2 class="anchored" data-anchor-id="spectre-périodique">Spectre périodique</h2>
+<p>Avec <span class="math inline">\(D_{\mathrm{per}}\)</span>, les fonctions</p>
+<p><span class="math display">\[
+f_n(x)=e^{2\pi inx}
+\]</span></p>
+<p>satisfont</p>
+<p><span class="math display">\[
+Af_n=2\pi n f_n.
+\]</span></p>
+<p>Le spectre est discret :</p>
+<p><span class="math display">\[
+\{2\pi n:n\in\mathbb Z\}.
+\]</span></p>
+</section>
+<section id="condition-quasi-périodique" class="level2">
+<h2 class="anchored" data-anchor-id="condition-quasi-périodique">Condition quasi-périodique</h2>
+<p>Avec</p>
+<p><span class="math display">\[
+f(1)=e^{i\theta}f(0),
+\]</span></p>
+<p>les modes deviennent</p>
+<p><span class="math display">\[
+f_n(x)=e^{i(2\pi n+\theta)x},
+\]</span></p>
+<p>et les valeurs propres</p>
+<p><span class="math display">\[
+2\pi n+\theta.
+\]</span></p>
+<p>Le domaine modifie le spectre.</p>
+</section>
+</section>
+<section id="graphe-fermeture-et-opérateur-fermé" class="level1">
+<h1>Graphe, fermeture et opérateur fermé</h1>
+<section id="graphe" class="level2">
+<h2 class="anchored" data-anchor-id="graphe">Graphe</h2>
+<p>Le graphe de <span class="math inline">\(A\)</span> est</p>
+<p><span class="math display">\[
+\mathcal G(A)
+=
+\{(\psi,A\psi):\psi\in D(A)\}
+\subset H\times H.
+\]</span></p>
+</section>
+<section id="opérateur-fermé" class="level2">
+<h2 class="anchored" data-anchor-id="opérateur-fermé">Opérateur fermé</h2>
+<p><span class="math inline">\(A\)</span> est fermé si son graphe est fermé. Concrètement, si</p>
+<p><span class="math display">\[
+\psi_n\to\psi
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+A\psi_n\to\eta,
+\]</span></p>
+<p>alors</p>
+<p><span class="math display">\[
+\psi\in D(A)
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+A\psi=\eta.
+\]</span></p>
+<p>Un opérateur fermé ne perd pas sa relation d’action lors d’un passage à la limite simultané sur les entrées et les sorties.</p>
+</section>
+<section id="norme-du-graphe" class="level2">
+<h2 class="anchored" data-anchor-id="norme-du-graphe">Norme du graphe</h2>
+<p>Sur <span class="math inline">\(D(A)\)</span>, on définit</p>
+<p><span class="math display">\[
+\|\psi\|_A^2
+=
+\|\psi\|^2+\|A\psi\|^2.
+\]</span></p>
+<p>L’opérateur est fermé si et seulement si <span class="math inline">\(D(A)\)</span> est complet pour cette norme.</p>
+</section>
+</section>
+<section id="opérateur-adjoint" class="level1">
+<h1>Opérateur adjoint</h1>
+<section id="le-cas-borné" class="level2">
+<h2 class="anchored" data-anchor-id="le-cas-borné">Le cas borné</h2>
+<p>Pour <span class="math inline">\(A\)</span> borné sur <span class="math inline">\(H\)</span>, il existe un unique opérateur borné <span class="math inline">\(A^*\)</span> tel que</p>
+<p><span class="math display">\[
+\langle A\psi,\phi\rangle
+=
+\langle\psi,A^*\phi\rangle
+\]</span></p>
+<p>pour tous <span class="math inline">\(\psi,\phi\in H\)</span>.</p>
+</section>
+<section id="le-cas-non-borné" class="level2">
+<h2 class="anchored" data-anchor-id="le-cas-non-borné">Le cas non borné</h2>
+<p>Pour <span class="math inline">\(A\)</span> densément défini, le domaine de l’adjoint est</p>
+<p><span class="math display">\[
+D(A^*)
+=
+\left\{
+\phi\in H:
+\exists\eta\in H,
+\ \langle A\psi,\phi\rangle
+=
+\langle\psi,\eta\rangle
+\ \forall\psi\in D(A)
+\right\}.
+\]</span></p>
+<p>On pose alors</p>
+<p><span class="math display">\[
+A^*\phi=\eta.
+\]</span></p>
+<p>Le domaine de l’adjoint est déterminé par la possibilité de représenter le fonctionnel</p>
+<p><span class="math display">\[
+\psi\mapsto\langle A\psi,\phi\rangle
+\]</span></p>
+<p>par un vecteur de <span class="math inline">\(H\)</span>.</p>
+</section>
+</section>
+<section id="intégration-par-parties-et-termes-de-bord" class="level1">
+<h1>Intégration par parties et termes de bord</h1>
+<p>Pour</p>
+<p><span class="math display">\[
+A=-i\frac d{dx},
+\]</span></p>
+<p>on a formellement</p>
+<p><span class="math display">\[
+\langle Af,g\rangle
+=
+\int_0^1\overline{-if'}g\,dx.
+\]</span></p>
+<p>Selon la convention du produit scalaire, une intégration par parties fait apparaître un terme de bord proportionnel à</p>
+<p><span class="math display">\[
+\overline{f(1)}g(1)-\overline{f(0)}g(0).
+\]</span></p>
+<p>Pour que <span class="math inline">\(A\)</span> soit symétrique, ce terme doit s’annuler pour tous <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> du domaine.</p>
+<p>Les conditions aux bords ne sont donc pas un supplément extérieur : elles décident de l’adjonction.</p>
+</section>
+<section id="symétrique-auto-adjoint-essentiellement-auto-adjoint" class="level1">
+<h1>Symétrique, auto-adjoint, essentiellement auto-adjoint</h1>
+<section id="symétrie" class="level2">
+<h2 class="anchored" data-anchor-id="symétrie">Symétrie</h2>
+<p><span class="math inline">\(A\)</span> est symétrique si</p>
+<p><span class="math display">\[
+\langle A\psi,\phi\rangle
+=
+\langle\psi,A\phi\rangle
+\]</span></p>
+<p>pour tous <span class="math inline">\(\psi,\phi\in D(A)\)</span>.</p>
+<p>Cela implique</p>
+<p><span class="math display">\[
+A\subset A^*,
+\]</span></p>
+<p>c’est-à-dire</p>
+<p><span class="math display">\[
+D(A)\subset D(A^*)
+\]</span></p>
+<p>et égalité des actions sur <span class="math inline">\(D(A)\)</span>.</p>
+</section>
+<section id="auto-adjonction" class="level2">
+<h2 class="anchored" data-anchor-id="auto-adjonction">Auto-adjonction</h2>
+<p><span class="math inline">\(A\)</span> est auto-adjoint si</p>
+<p><span class="math display">\[
+\boxed{A=A^*.}
+\]</span></p>
+<p>Cela exige à la fois :</p>
+<ul>
+<li>la même action ;</li>
+<li>le même domaine.</li>
+</ul>
+<p>Une égalité formelle obtenue par intégration par parties ne suffit pas.</p>
+</section>
+<section id="essentielle-auto-adjonction" class="level2">
+<h2 class="anchored" data-anchor-id="essentielle-auto-adjonction">Essentielle auto-adjonction</h2>
+<p>Un opérateur symétrique est essentiellement auto-adjoint si sa fermeture est auto-adjointe. Cela signifie que le domaine initial détermine une unique extension auto-adjointe.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Pourquoi la mécanique quantique demande l’auto-adjonction">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pourquoi la mécanique quantique demande l’auto-adjonction
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un opérateur auto-adjoint possède un spectre réel et engendre une évolution unitaire</p>
+<p><span class="math display">\[
+U(t)=e^{-itA}.
+\]</span></p>
+<p>La simple symétrie ne garantit pas toujours ces propriétés globales.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="exemple-impulsion-sur-la-droite-et-sur-un-intervalle" class="level1">
+<h1>Exemple : impulsion sur la droite et sur un intervalle</h1>
+<section id="sur-mathbb-r" class="level2">
+<h2 class="anchored" data-anchor-id="sur-mathbb-r">Sur <span class="math inline">\(\mathbb R\)</span></h2>
+<p>L’opérateur</p>
+<p><span class="math display">\[
+P=-i\hbar\frac d{dx}
+\]</span></p>
+<p>sur le domaine <span class="math inline">\(H^1(\mathbb R)\)</span> est auto-adjoint.</p>
+<p>Sa représentation de Fourier est la multiplication par <span class="math inline">\(p\)</span> :</p>
+<p><span class="math display">\[
+\mathcal F P\mathcal F^{-1}=M_p.
+\]</span></p>
+<p>Le spectre est continu et égal à <span class="math inline">\(\mathbb R\)</span>.</p>
+</section>
+<section id="sur-un-intervalle" class="level2">
+<h2 class="anchored" data-anchor-id="sur-un-intervalle">Sur un intervalle</h2>
+<p>Sur <span class="math inline">\([0,L]\)</span>, les conditions</p>
+<p><span class="math display">\[
+f(L)=e^{i\theta}f(0)
+\]</span></p>
+<p>fournissent une famille d’extensions auto-adjointes. Les valeurs propres sont</p>
+<p><span class="math display">\[
+p_n
+=
+\hbar\frac{2\pi n+\theta}{L}.
+\]</span></p>
+<p>L’espace confiné transforme le spectre continu en spectre discret.</p>
+</section>
+</section>
+<section id="laplacien-et-conditions-aux-bords" class="level1">
+<h1>Laplacien et conditions aux bords</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+A=-\frac{d^2}{dx^2}
+\]</span></p>
+<p>sur <span class="math inline">\(L^2([0,L])\)</span>.</p>
+<section id="dirichlet" class="level2">
+<h2 class="anchored" data-anchor-id="dirichlet">Dirichlet</h2>
+<p>Avec</p>
+<p><span class="math display">\[
+f(0)=f(L)=0,
+\]</span></p>
+<p>les modes propres sont</p>
+<p><span class="math display">\[
+f_n(x)=\sin\left(\frac{n\pi x}{L}\right),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\lambda_n=\left(\frac{n\pi}{L}\right)^2.
+\]</span></p>
+</section>
+<section id="neumann" class="level2">
+<h2 class="anchored" data-anchor-id="neumann">Neumann</h2>
+<p>Avec</p>
+<p><span class="math display">\[
+f'(0)=f'(L)=0,
+\]</span></p>
+<p>les modes sont</p>
+<p><span class="math display">\[
+f_n(x)=\cos\left(\frac{n\pi x}{L}\right),
+\]</span></p>
+<p>avec un mode constant de valeur propre nulle.</p>
+<p>La formule <span class="math inline">\(-d^2/dx^2\)</span> est la même ; le spectre et la physique changent.</p>
+</section>
+</section>
+<section id="résolvante-et-spectre" class="level1">
+<h1>Résolvante et spectre</h1>
+<section id="résolvante" class="level2">
+<h2 class="anchored" data-anchor-id="résolvante">Résolvante</h2>
+<p>Pour un opérateur fermé <span class="math inline">\(A\)</span>, un nombre complexe <span class="math inline">\(z\)</span> appartient à l’ensemble résolvant <span class="math inline">\(\rho(A)\)</span> si</p>
+<p><span class="math display">\[
+A-zI:D(A)\to H
+\]</span></p>
+<p>est bijectif et si son inverse est borné.</p>
+<p>La résolvante est</p>
+<p><span class="math display">\[
+R(z;A)=(A-zI)^{-1}.
+\]</span></p>
+</section>
+<section id="spectre" class="level2">
+<h2 class="anchored" data-anchor-id="spectre">Spectre</h2>
+<p>Le spectre est</p>
+<p><span class="math display">\[
+\boxed{\sigma(A)=\mathbb C\setminus\rho(A).}
+\]</span></p>
+<p>En dimension finie, le spectre est l’ensemble des valeurs propres. En dimension infinie, un point spectral peut ne correspondre à aucun vecteur propre de <span class="math inline">\(H\)</span>.</p>
+</section>
+</section>
+<section id="spectre-discret-et-continu" class="level1">
+<h1>Spectre discret et continu</h1>
+<section id="valeur-propre" class="level2">
+<h2 class="anchored" data-anchor-id="valeur-propre">Valeur propre</h2>
+<p><span class="math inline">\(\lambda\)</span> est une valeur propre s’il existe</p>
+<p><span class="math display">\[
+0\neq\psi\in D(A)
+\]</span></p>
+<p>tel que</p>
+<p><span class="math display">\[
+A\psi=\lambda\psi.
+\]</span></p>
+</section>
+<section id="spectre-continu" class="level2">
+<h2 class="anchored" data-anchor-id="spectre-continu">Spectre continu</h2>
+<p>Pour l’opérateur de multiplication</p>
+<p><span class="math display">\[
+(M_xf)(x)=xf(x)
+\]</span></p>
+<p>sur <span class="math inline">\(L^2(\mathbb R)\)</span>, le spectre est <span class="math inline">\(\mathbb R\)</span>, mais il n’existe pas de fonction <span class="math inline">\(L^2\)</span> non nulle vérifiant</p>
+<p><span class="math display">\[
+xf(x)=\lambda f(x)
+\]</span></p>
+<p>presque partout. Une telle fonction devrait être concentrée au point <span class="math inline">\(x=\lambda\)</span>.</p>
+<p>Les objets généralisés correspondants sont les distributions de Dirac du carnet 07.</p>
+</section>
+<section id="suites-de-weyl-intuition" class="level2">
+<h2 class="anchored" data-anchor-id="suites-de-weyl-intuition">Suites de Weyl : intuition</h2>
+<p>Même sans vecteur propre, on peut construire des fonctions normalisées <span class="math inline">\(\psi_n\)</span> concentrées près de <span class="math inline">\(\lambda\)</span> telles que</p>
+<p><span class="math display">\[
+\|(A-\lambda)\psi_n\|\to0.
+\]</span></p>
+<p>Elles se comportent comme des vecteurs propres approximatifs.</p>
+</section>
+</section>
+<section id="théorème-spectral-aperçu" class="level1">
+<h1>Théorème spectral : aperçu</h1>
+<p>Pour une matrice hermitienne,</p>
+<p><span class="math display">\[
+A=U^*DU.
+\]</span></p>
+<p>Pour un opérateur auto-adjoint, le théorème spectral remplace la somme discrète par une mesure spectrale :</p>
+<p><span class="math display">\[
+\boxed{
+A=\int_{\mathbb R}\lambda\,dE(\lambda).
+}
+\]</span></p>
+<p>Et pour une fonction mesurable <span class="math inline">\(f\)</span>,</p>
+<p><span class="math display">\[
+f(A)=\int_{\mathbb R}f(\lambda)\,dE(\lambda).
+\]</span></p>
+<p>Cette écriture donne un sens à</p>
+<p><span class="math display">\[
+e^{-itA},
+\qquad
+(A-zI)^{-1},
+\qquad
+|A|^{1/2}.
+\]</span></p>
+<p>Le carnet n’en développe pas toute la preuve, mais en explique le rôle : étendre la diagonalisation à la dimension infinie et au spectre continu.</p>
+</section>
+<section id="fourier-comme-diagonalisation-dopérateurs" class="level1">
+<h1>Fourier comme diagonalisation d’opérateurs</h1>
+<p>Pour la dérivation,</p>
+<p><span class="math display">\[
+\widehat{f'}(k)=ik\widehat f(k).
+\]</span></p>
+<p>Pour le Laplacien,</p>
+<p><span class="math display">\[
+\widehat{-f''}(k)=k^2\widehat f(k).
+\]</span></p>
+<p>Ainsi, Fourier transforme ces opérateurs différentiels en opérateurs de multiplication.</p>
+<p>Mais la formule spectrale ne suffit pas à fixer le domaine. Par exemple,</p>
+<p><span class="math display">\[
+D(-\partial_x^2)
+=
+\{f\in L^2:k^2\widehat f(k)\in L^2\}
+=
+H^2(\mathbb R).
+\]</span></p>
+<p>Le domaine se lit comme une condition d’intégrabilité pondérée dans l’espace spectral.</p>
+</section>
+<section id="commutateurs-et-domaines" class="level1">
+<h1>Commutateurs et domaines</h1>
+<p>Le commutateur formel</p>
+<p><span class="math display">\[
+[A,B]=AB-BA
+\]</span></p>
+<p>n’a de sens que sur les vecteurs appartenant aux domaines de <span class="math inline">\(AB\)</span> et <span class="math inline">\(BA\)</span>.</p>
+<p>Pour position et impulsion,</p>
+<p><span class="math display">\[
+[X,P]f=i\hbar f
+\]</span></p>
+<p>sur un espace test comme <span class="math inline">\(\mathcal S(\mathbb R)\)</span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Une identité formelle a un domaine">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Une identité formelle a un domaine
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Écrire <span class="math inline">\([X,P]=i\hbar I\)</span> sans préciser un domaine commun masque une difficulté réelle. Le choix <span class="math inline">\(\mathcal S\)</span> fournit un cœur invariant commode.</p>
+</div>
+</div>
+</section>
+<section id="fonction-de-green-et-résolvante" class="level1">
+<h1>Fonction de Green et résolvante</h1>
+<p>L’équation</p>
+<p><span class="math display">\[
+(A-zI)u=f
+\]</span></p>
+<p>s’écrit</p>
+<p><span class="math display">\[
+u=R(z;A)f.
+\]</span></p>
+<p>Lorsque <span class="math inline">\(R(z;A)\)</span> possède une représentation intégrale,</p>
+<p><span class="math display">\[
+u(x)=\int G_z(x,y)f(y)dy,
+\]</span></p>
+<p>le noyau <span class="math inline">\(G_z\)</span> est la fonction de Green de la résolvante.</p>
+<p>Les singularités de <span class="math inline">\(R(z;A)\)</span> en fonction de <span class="math inline">\(z\)</span> révèlent le spectre.</p>
+</section>
+<section id="mini-lab-matrices-de-différences-finies" class="level1">
+<h1>Mini-lab : matrices de différences finies</h1>
+<p>Une discrétisation transforme temporairement un opérateur différentiel en matrice. Elle illustre le rôle des conditions aux bords sans remplacer la théorie continue.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">120</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> L<span class="op">/</span>(N<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> (<span class="dv">2</span><span class="op">*</span>np.eye(N) <span class="op">-</span> np.eye(N, k<span class="op">=</span><span class="dv">1</span>) <span class="op">-</span> np.eye(N, k<span class="op">=-</span><span class="dv">1</span>))<span class="op">/</span>h<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>values, vectors <span class="op">=</span> np.linalg.eigh(A)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(h, L<span class="op">-</span>h, N)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    mode <span class="op">=</span> vectors[:, n]</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    mode <span class="op">=</span> mode <span class="op">/</span> np.<span class="bu">max</span>(np.<span class="bu">abs</span>(mode))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    ax.plot(x, mode, label<span class="op">=</span><span class="ss">f"mode </span><span class="sc">{</span>n<span class="op">+</span><span class="dv">1</span><span class="sc">}</span><span class="ss">, λ≈</span><span class="sc">{</span>values[n]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"amplitude normalisée"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Premiers modes du Laplacien de Dirichlet discrétisé"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="synthèse" class="level1">
+<h1>Synthèse</h1>
+<div class="callout callout-style-default callout-important callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Un opérateur non borné est défini par sa formule et son domaine.</li>
+<li>Le même opérateur différentiel avec des domaines différents peut avoir des spectres différents.</li>
+<li>L’adjoint d’un opérateur non borné possède son propre domaine.</li>
+<li>Symétrique ne signifie pas nécessairement auto-adjoint.</li>
+<li>L’auto-adjonction garantit un spectre réel et une évolution unitaire.</li>
+<li>Le spectre en dimension infinie ne se réduit pas aux valeurs propres.</li>
+<li>Fourier diagonalise certains opérateurs, mais la condition de domaine demeure essentielle.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="vers-le-carnet-suivant" class="level1">
+<h1>Vers le carnet suivant</h1>
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html">Lire le carnet suivant : Dérivées faibles, espaces de Sobolev et méthodes variationnelles</a>.</p>
+<p>Les domaines naturels des opérateurs différentiels sont des espaces de Sobolev. Ils permettent de parler de dérivées lorsque les fonctions ne sont pas dérivables classiquement.</p>
+<p>Le dernier carnet de la collection réunira ainsi :</p>
+<ul>
+<li>distributions ;</li>
+<li>dérivées faibles ;</li>
+<li>espaces de Hilbert ;</li>
+<li>opérateurs ;</li>
+<li>formulations variationnelles ;</li>
+<li>solutions faibles des EDP.</li>
+</ul>
+</section>
+<section id="exercices-guidés" class="level1">
+<h1>Exercices guidés</h1>
+<section id="exercice-1-multiplication" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-1-multiplication">Exercice 1 — Multiplication</h2>
+<p>Déterminer le domaine maximal de</p>
+<p><span class="math display">\[
+(Mf)(x)=x^2f(x)
+\]</span></p>
+<p>sur <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+</section>
+<section id="exercice-2-non-bornitude" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-non-bornitude">Exercice 2 — Non-bornitude</h2>
+<p>Construire une suite normalisée montrant que <span class="math inline">\(M_x\)</span> est non borné.</p>
+</section>
+<section id="exercice-3-conditions-aux-bords" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-conditions-aux-bords">Exercice 3 — Conditions aux bords</h2>
+<p>Vérifier par intégration par parties la symétrie du Laplacien avec conditions de Dirichlet.</p>
+</section>
+<section id="exercice-4-spectre-périodique" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-4-spectre-périodique">Exercice 4 — Spectre périodique</h2>
+<p>Calculer les valeurs propres de <span class="math inline">\(-i\partial_x\)</span> sur <span class="math inline">\([0,L]\)</span> avec</p>
+<p><span class="math display">\[
+f(L)=e^{i\theta}f(0).
+\]</span></p>
+</section>
+<section id="exercice-5-domaine-spectral" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-5-domaine-spectral">Exercice 5 — Domaine spectral</h2>
+<p>À l’aide de Fourier, montrer que le domaine naturel de <span class="math inline">\(-\partial_x^2\)</span> sur <span class="math inline">\(\mathbb R\)</span> est <span class="math inline">\(H^2(\mathbb R)\)</span>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

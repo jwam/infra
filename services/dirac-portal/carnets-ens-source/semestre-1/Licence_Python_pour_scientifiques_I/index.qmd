@@ -1,0 +1,25 @@
+---
+title: "Python pour scientifiques I"
+---
+
+[← Retour au Semestre 1](../index.qmd){.nav-return}
+
+Ce cours donne les bases pratiques pour utiliser Python comme outil scientifique : donnees, calcul, visualisation, ajustement et analyse spectrale.
+Il reste naturellement lie aux notebooks Jupyter, mais les Carnets peuvent servir a expliquer les idees avant le code.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 3
+- **Saison** : Automne - Hiver
+- **Langue** : français
+- **Enseignant** : [Pierre Cladé](https://www.phys.ens.psl.eu/fr/annuaire/60/pierre-clade){target="_blank" rel="noopener"}
+- **Page ENS** : [Python pour scientifiques I](https://www.phys.ens.psl.eu/fr/cours/python-pour-scientifiques-i-traitement-des-donnees-et-interfacage-dexperiences-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Bases du langage Python et manipulation de fichiers.
+- Calcul numerique avec `numpy`.
+- Visualisation avec `matplotlib`.
+- Ajustement de donnees, incertitudes, transformee de Fourier et equations differentielles.
+Les mini-labs Jupyter resteront probablement le format principal pour les exercices de code.

@@ -1,0 +1,25 @@
+---
+title: "Physique statistique des systèmes en équilibre"
+---
+
+[← Retour au Semestre 1](../index.qmd){.nav-return}
+
+Ce cours explique comment les lois microscopiques produisent des grandeurs macroscopiques.
+C'est le lieu naturel pour comprendre entropie, temperature, ensembles statistiques, transitions de phase et statistiques quantiques.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 9
+- **Saison** : Automne - Hiver
+- **Langue** : français
+- **Enseignant** : [Frédéric Chevy](https://www.phys.ens.psl.eu/fr/annuaire/43/frederic-chevy){target="_blank" rel="noopener"}
+- **Page ENS** : [Physique statistique des systèmes en équilibre](https://www.phys.ens.psl.eu/fr/cours/physique-statistique-des-systemes-en-equilibre-0){target="_blank" rel="noopener"}
+- **Notes de cours** : [Lecture notes Stat Phys L3](https://www.phys.ens.fr/~lbocquet/Lecture-Notes-Stat-Phys-L3-Bocquet.pdf){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Passer du microcanonique au canonique puis au grand canonique.
+- Voir comment la thermodynamique emerge du comptage statistique.
+- Comprendre les systemes ideaux, les interactions et les transitions de phase.
+- Relier statistiques classiques et statistiques quantiques.

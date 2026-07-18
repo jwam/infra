@@ -1,0 +1,49 @@
+---
+title: "Espace des phases"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+L'espace des phases contient toutes les positions generalisees et tous les moments conjugues. Un etat classique y est un point, et l'evolution y est une courbe.
+:::
+
+## Definition
+
+Pour $n$ degres de liberte, l'espace des phases a dimension $2n$ :
+
+$$
+(q_1,\dots,q_n,p_1,\dots,p_n).
+$$
+
+Le passage de $q$ seul a $(q,p)$ transforme la dynamique en flot.
+
+## Pourquoi pas seulement l'espace des configurations ?
+
+La position seule ne determine pas l'evolution. Il faut aussi les vitesses ou, en hamiltonien, les moments.
+
+L'espace des phases encode donc l'information necessaire pour poursuivre la trajectoire.
+
+## Lecture geometrique
+
+Un ensemble de conditions initiales forme une region de l'espace des phases. Le flot hamiltonien deforme cette region sans changer son volume, selon le theoreme de Liouville.
+
+```{mermaid}
+flowchart LR
+  initial["Conditions initiales"] --> point["Point dans l'espace des phases"]
+  point --> flow["Flot hamiltonien"]
+  flow --> trajectory["Trajectoire"]
+  flow --> volume["Volume conserve"]
+```
+
+## A retenir
+
+- Un etat classique complet est un point de l'espace des phases.
+- L'evolution hamiltonienne est un flot.
+- Le volume de phase joue un role central en physique statistique.
+
+## Liens utiles
+
+- [Theoreme de Liouville](Theoreme_de_Liouville.qmd)
+- [Formalisme hamiltonien](Formalisme_hamiltonien.qmd)

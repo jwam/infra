@@ -1,0 +1,22 @@
+---
+title: "Séminaire de la FIP"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Le seminaire de la FIP donne une ouverture reguliere vers la recherche actuelle, en alternance avec le colloque du departement de physique.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 3
+- **Saison** : Printemps - Eté
+- **Langue** : français
+- **Enseignants** : [Kris Van Houcke](https://www.phys.ens.psl.eu/fr/annuaire/38/kris-van-houcke){target="_blank" rel="noopener"}, [Christina Psaroudaki](https://www.phys.ens.psl.eu/fr/annuaire/240/christina-psaroudaki){target="_blank" rel="noopener"}
+- **Page ENS** : [Séminaire de la FIP](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/seminaire-de-la-fip-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Decouvrir des questions de recherche recentes.
+- Entendre des chercheurs presenter des problemes encore vivants.
+- Construire progressivement une culture de la physique contemporaine.

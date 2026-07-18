@@ -1,0 +1,2835 @@
+---
+title: "Position, impulsion et transformée de Fourier"
+subtitle: "Deux représentations d'un même état"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 12 · Théorème spectral et mesures quantiques](12-theoreme-spectral-mesures.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[14 · Bases impropres |x⟩ et |p⟩ →](14-bases-impropres-x-p.qmd)
+:::
+::::
+
+# Entrée dans le carnet {.parcours-section data-parcours="commun"}
+
+> **Question directrice**
+>
+> Comment décrire le même état quantique de façon à rendre tantôt la position, tantôt l'impulsion, aussi simple qu'une multiplication ?
+
+Le carnet précédent a donné une formulation générale de la mesure d'une observable auto-adjointe. Pour la position sur la droite,
+
+$$
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x),
+$$
+
+et
+
+$$
+\mathbb P_\psi(X\in\Delta)
+=
+\int_\Delta |\psi(x)|^2\,dx.
+$$
+
+La représentation position rend donc l'observable $X$ particulièrement simple :
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Dans cette même représentation, l'impulsion agit par dérivation :
+
+$$
+(P\psi)(x)
+=
+-i\hbar\frac{d\psi}{dx}(x).
+$$
+
+Cette formule est locale et calculable, mais elle ne montre pas directement la distribution des résultats d'une mesure d'impulsion. Pour lire ces probabilités aussi simplement que celles de position, nous cherchons une autre représentation dans laquelle $P$ devient un opérateur de multiplication.
+
+La transformation recherchée sera la transformée de Fourier adaptée aux unités de la mécanique quantique :
+
+$$
+\boxed{
+\widetilde\psi(p)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+ e^{-ipx/\hbar}\psi(x)\,dx.
+}
+$$
+
+Elle ne transforme pas un état en un autre état physique. Elle donne d'autres coordonnées au **même vecteur abstrait**.
+
+La progression sera :
+
+$$
+\boxed{
+\text{même état abstrait}
+\longrightarrow
+\text{deux représentations}
+\longrightarrow
+\text{diagonaliser la dérivée}
+\longrightarrow
+\text{Fourier}
+\longrightarrow
+\text{Plancherel}
+\longrightarrow
+\text{mesure d'impulsion}
+\longrightarrow
+\text{incertitude}
+\longrightarrow
+\text{propagation libre}.
+}
+$$
+
+::: {.callout-important title="Trois niveaux à ne pas confondre"}
+Dans ce carnet, il faut distinguer :
+
+1. le vecteur abstrait $|\psi\rangle\in\mathcal H$ ;
+2. sa représentation position $\psi(x)$ ;
+3. sa représentation impulsion $\widetilde\psi(p)$.
+
+Les deux fonctions sont différentes, mais elles codent le même état. Elles sont reliées par une transformation unitaire.
+:::
+
+```{=html}
+<div class="parcours-selector" data-parcours-selector data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+```
+
+Le **parcours physique** suit les représentations position–impulsion, l’incertitude, la diffraction et la propagation. Le **parcours mathématique** ajoute inversion régularisée, Plancherel et domaines. Le **cours complet** inclut tous les mini-labs et corrigés.
+
+## Conventions
+
+L'espace de Hilbert abstrait est celui d'une particule sans spin sur la droite. Une représentation position l'identifie à
+
+$$
+L^2(\mathbb R,dx),
+$$
+
+et une représentation impulsion à
+
+$$
+L^2(\mathbb R,dp).
+$$
+
+Nous utilisons la convention
+
+$$
+\mathcal F_\hbar[\psi](p)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}e^{-ipx/\hbar}\psi(x)\,dx,
+$$
+
+avec inverse
+
+$$
+\mathcal F_\hbar^{-1}[\widetilde\psi](x)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}e^{ipx/\hbar}\widetilde\psi(p)\,dp.
+$$
+
+Le facteur $\hbar$ dans l'exponentielle garantit que $px/\hbar$ est sans dimension. Le facteur $1/\sqrt{2\pi\hbar}$ rend la transformation unitaire.
+
+![Le même vecteur abstrait peut être représenté par une fonction de la position ou par une fonction de l'impulsion. La transformée de Fourier relie ces deux systèmes de coordonnées.](assets/13-deux-representations.png){fig-alt="Un ket abstrait se projette vers une fonction psi de x et une fonction psi tilde de p, reliées par la transformée de Fourier unitaire." width="95%"}
+
+# 1. Une représentation n'est pas un nouvel état
+
+## 1.1 Le modèle fini à garder en tête
+
+Dans $\mathbb C^2$, considérons un vecteur abstrait $|\psi\rangle$. Dans une base orthonormée $(|e_1\rangle,|e_2\rangle)$, ses coordonnées sont
+
+$$
+\begin{pmatrix}
+\psi_1\\
+\psi_2
+\end{pmatrix}.
+$$
+
+Dans une autre base orthonormée $(|f_1\rangle,|f_2\rangle)$, le même vecteur possède d'autres coordonnées :
+
+$$
+\begin{pmatrix}
+\widetilde\psi_1\\
+\widetilde\psi_2
+\end{pmatrix}
+=
+U
+\begin{pmatrix}
+\psi_1\\
+\psi_2
+\end{pmatrix},
+$$
+
+où $U$ est unitaire.
+
+Le vecteur n'a pas changé. Seule la liste de nombres utilisée pour le décrire a changé.
+
+En dimension infinie, la colonne de coordonnées peut devenir une fonction. La représentation position fournit $x\mapsto\psi(x)$ ; la représentation impulsion fournit $p\mapsto\widetilde\psi(p)$. La matrice unitaire est remplacée par un opérateur intégral unitaire.
+
+## 1.2 Ce qui doit rester invariant
+
+Un changement de représentation cohérent conserve :
+
+- la norme de l'état ;
+- les produits scalaires ;
+- les probabilités physiques ;
+- les valeurs moyennes d'observables, lorsque les opérateurs sont transformés en même temps.
+
+Ainsi,
+
+$$
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\int_{\mathbb R}|\widetilde\psi(p)|^2\,dp.
+$$
+
+Cette égalité n'est pas un simple contrôle numérique. Elle exprime l'unitarité de Fourier et sera démontrée par le théorème de Plancherel.
+
+## 1.3 Notation abstraite sans bases impropres
+
+On écrit souvent
+
+$$
+\psi(x)=\langle x|\psi\rangle,
+\qquad
+\widetilde\psi(p)=\langle p|\psi\rangle.
+$$
+
+Ces notations sont pratiques, mais les symboles $|x\rangle$ et $|p\rangle$ ne sont pas des vecteurs ordinaires de $L^2(\mathbb R)$. Le carnet 14 leur donnera un statut précis.
+
+Dans le présent carnet, nous pouvons travailler rigoureusement sans les utiliser comme des vecteurs :
+
+- la représentation position est une identification unitaire avec $L^2(dx)$ ;
+- la représentation impulsion est obtenue par l'opérateur unitaire $\mathcal F_\hbar$ ;
+- les probabilités sont définies par les PVM de $X$ et de $P$.
+
+# 2. La position est déjà diagonale dans la représentation position
+
+Sur
+
+$$
+\mathcal H_x=L^2(\mathbb R,dx),
+$$
+
+l'opérateur de position est
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Son domaine est
+
+$$
+D(X)
+=
+\left\{
+\psi\in L^2(\mathbb R):
+x\psi(x)\in L^2(\mathbb R)
+\right\}.
+$$
+
+La mesure spectrale est
+
+$$
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x).
+$$
+
+Pour un état normalisé,
+
+$$
+\begin{aligned}
+\mathbb P_\psi(X\in\Delta)
+&=
+\langle\psi,E_X(\Delta)\psi\rangle
+\\
+&=
+\int_{\mathbb R}
+\overline{\psi(x)}\,
+\mathbf 1_\Delta(x)\psi(x)\,dx
+\\
+&=
+\boxed{
+\int_\Delta |\psi(x)|^2\,dx.
+}
+\end{aligned}
+$$
+
+La densité $|\psi(x)|^2$ est donc la densité de probabilité de position.
+
+Les moments sont
+
+$$
+\langle X\rangle
+=
+\int x|\psi(x)|^2\,dx,
+$$
+
+et, si $\psi\in D(X^2)$,
+
+$$
+\langle X^2\rangle
+=
+\int x^2|\psi(x)|^2\,dx.
+$$
+
+La variance est
+
+$$
+(\Delta X)^2
+=
+\langle X^2\rangle-\langle X\rangle^2.
+$$
+
+La position est donc déjà sous la forme générale promise par le théorème spectral : une variable réelle qui multiplie les fonctions dans une représentation adaptée.
+
+# 3. Pourquoi l'impulsion est une dérivée
+
+Le carnet 11 a dérivé cette formule à partir des translations. Reprenons le raisonnement dans la perspective de Fourier.
+
+## 3.1 Traduire un état
+
+Une translation spatiale de distance $a$ agit sur la fonction d'onde par
+
+$$
+(T(a)\psi)(x)=\psi(x-a).
+$$
+
+Pour un petit déplacement $a$,
+
+$$
+\psi(x-a)
+=
+\psi(x)-a\psi'(x)+o(a).
+$$
+
+D'autre part, si $P$ est le générateur auto-adjoint des translations, le théorème de Stone conduit à
+
+$$
+T(a)=e^{-iaP/\hbar}.
+$$
+
+Pour $a$ petit,
+
+$$
+T(a)
+=
+I-\frac{ia}{\hbar}P+o(a).
+$$
+
+En comparant les deux développements,
+
+$$
+-\frac{i}{\hbar}P\psi
+=-\psi',
+$$
+
+d'où
+
+$$
+\boxed{
+P\psi=-i\hbar\psi'.
+}
+$$
+
+La dérivée apparaît parce qu'elle mesure la variation infinitésimale d'une fonction sous translation.
+
+## 3.2 Une phase spatiale uniforme
+
+Considérons formellement une onde plane
+
+$$
+\psi_k(x)=e^{ikx}.
+$$
+
+Alors
+
+$$
+-i\hbar\frac{d}{dx}e^{ikx}
+=
+\hbar k e^{ikx}.
+$$
+
+En identifiant
+
+$$
+p=\hbar k,
+$$
+
+on obtient
+
+$$
+P\psi_k=p\psi_k.
+$$
+
+La relation de de Broglie $p=\hbar k$ relie donc l'impulsion à la fréquence spatiale de la phase.
+
+::: {.callout-warning title="Une onde plane n'est pas un état normalisable"}
+La fonction $e^{ikx}$ n'appartient pas à $L^2(\mathbb R)$ :
+
+$$
+\int_{\mathbb R}|e^{ikx}|^2dx
+=
+\int_{\mathbb R}1\,dx
+=
++\infty.
+$$
+
+Elle indique néanmoins la forme des modes qui diagonalisent la dérivée. Leur statut précis sera donné par les distributions et les bases impropres dans le carnet 14.
+:::
+
+## 3.3 Domaine de l'impulsion
+
+Sur la droite, une réalisation auto-adjointe naturelle est
+
+$$
+P=-i\hbar\frac{d}{dx},
+$$
+
+avec domaine
+
+$$
+D(P)=H^1(\mathbb R),
+$$
+
+c'est-à-dire les fonctions de $L^2$ dont la dérivée faible appartient encore à $L^2$.
+
+Pour les calculs de ce carnet, nous commencerons souvent sur l'espace de Schwartz
+
+$$
+\mathcal S(\mathbb R),
+$$
+
+constitué des fonctions lisses qui décroissent, avec toutes leurs dérivées, plus vite que toute puissance de $1/|x|$. Cet espace est stable par dérivation, multiplication par $x$ et transformée de Fourier. Les intégrations par parties n'y produisent pas de terme de bord.
+
+# 4. Chercher une représentation qui diagonalise la dérivée
+
+Nous cherchons une transformation linéaire $\mathcal U$ telle que
+
+$$
+\mathcal U P\mathcal U^{-1}
+$$
+
+soit une multiplication par la variable $p$.
+
+Supposons que la transformation soit donnée par un noyau intégral :
+
+$$
+(\mathcal U\psi)(p)
+=
+\int_{\mathbb R}K(p,x)\psi(x)\,dx.
+$$
+
+Nous voulons
+
+$$
+\mathcal U(P\psi)(p)
+=
+p\,\mathcal U\psi(p).
+$$
+
+En remplaçant $P\psi$ par $-i\hbar\psi'$,
+
+$$
+\int K(p,x)(-i\hbar\psi'(x))\,dx
+=
+p\int K(p,x)\psi(x)\,dx.
+$$
+
+Pour $\psi\in\mathcal S$, une intégration par parties donne
+
+$$
+\begin{aligned}
+\int K(-i\hbar\psi')dx
+&=
+-i\hbar[K\psi]_{-\infty}^{+\infty}
++i\hbar\int \frac{\partial K}{\partial x}\psi\,dx
+\\
+&=
+i\hbar\int \frac{\partial K}{\partial x}\psi\,dx.
+\end{aligned}
+$$
+
+Pour que cette expression soit égale à
+
+$$
+p\int K\psi\,dx
+$$
+
+pour toute fonction $\psi$, le noyau doit vérifier
+
+$$
+i\hbar\frac{\partial K}{\partial x}(p,x)
+=
+pK(p,x).
+$$
+
+Cette équation différentielle se résout immédiatement :
+
+$$
+\frac{\partial K}{\partial x}
+=
+-\frac{ip}{\hbar}K,
+$$
+
+donc
+
+$$
+K(p,x)=C(p)e^{-ipx/\hbar}.
+$$
+
+La dépendance exponentielle de Fourier n'est donc pas choisie arbitrairement. Elle est imposée par la volonté de transformer la dérivée en multiplication.
+
+Il reste à fixer la normalisation. Le choix
+
+$$
+C(p)=\frac1{\sqrt{2\pi\hbar}}
+$$
+
+rendra la transformation unitaire.
+
+# 5. Définition de la transformée de Fourier quantique
+
+Pour $\psi\in\mathcal S(\mathbb R)$, définissons
+
+$$
+\boxed{
+(\mathcal F_\hbar\psi)(p)
+=
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+ e^{-ipx/\hbar}\psi(x)\,dx.
+}
+$$
+
+## 5.1 Vérification des dimensions
+
+Une fonction d'onde normalisée vérifie
+
+$$
+\int |\psi(x)|^2dx=1.
+$$
+
+Elle possède donc la dimension
+
+$$
+[\psi]=L^{-1/2}.
+$$
+
+De même,
+
+$$
+\int |\widetilde\psi(p)|^2dp=1
+$$
+
+impose
+
+$$
+[\widetilde\psi]=P^{-1/2}.
+$$
+
+Dans l'intégrale,
+
+$$
+\frac{dx}{\sqrt{\hbar}}
+$$
+
+possède la dimension
+
+$$
+\frac{L}{\sqrt{PL}}
+=
+\sqrt{\frac{L}{P}}.
+$$
+
+Multiplié par $L^{-1/2}$, il donne bien $P^{-1/2}$.
+
+## 5.2 Pourquoi le signe moins ?
+
+Le signe
+
+$$
+e^{-ipx/\hbar}
+$$
+
+est choisi pour que
+
+$$
+\mathcal F_\hbar(P\psi)(p)
+=p\widetilde\psi(p).
+$$
+
+Avec le signe opposé, l'opérateur deviendrait une multiplication par $-p$. Les deux conventions sont mathématiquement possibles, mais il faut conserver la même convention dans la transformée inverse et dans toutes les formules opératorielles.
+
+## 5.3 Fourier comme analyse des oscillations
+
+Le facteur
+
+$$
+e^{-ipx/\hbar}
+$$
+
+compare la fonction $\psi(x)$ à une oscillation de nombre d'onde
+
+$$
+k=\frac p\hbar.
+$$
+
+La valeur $\widetilde\psi(p)$ est une amplitude complexe. Ce n'est pas encore une probabilité. La densité de probabilité d'impulsion sera
+
+$$
+|\widetilde\psi(p)|^2.
+$$
+
+# 6. Exemple entièrement calculé : transformée d'un paquet gaussien
+
+Considérons
+
+$$
+\boxed{
+\psi(x)
+=
+\frac{1}{(2\pi\sigma_x^2)^{1/4}}
+\exp\left[-\frac{(x-x_0)^2}{4\sigma_x^2}\right]
+\exp\left[\frac{ip_0(x-x_0)}{\hbar}\right].
+}
+$$
+
+Le premier facteur est une enveloppe gaussienne centrée en $x_0$. Le second est une phase dont la pente spatiale vaut $p_0/\hbar$.
+
+## 6.1 Normalisation en position
+
+Le module carré est
+
+$$
+|\psi(x)|^2
+=
+\frac{1}{\sqrt{2\pi}\sigma_x}
+\exp\left[-\frac{(x-x_0)^2}{2\sigma_x^2}\right].
+$$
+
+En utilisant
+
+$$
+\int_{\mathbb R}
+ e^{-u^2/2}\,du
+=
+\sqrt{2\pi},
+$$
+
+et le changement de variable
+
+$$
+u=\frac{x-x_0}{\sigma_x},
+\qquad
+dx=\sigma_x du,
+$$
+
+on trouve
+
+$$
+\int |\psi(x)|^2dx
+=
+1.
+$$
+
+La densité est une loi normale de moyenne $x_0$ et de variance $\sigma_x^2$. Ainsi,
+
+$$
+\langle X\rangle=x_0,
+\qquad
+\Delta X=\sigma_x.
+$$
+
+## 6.2 Calcul de la transformée
+
+Par définition,
+
+$$
+\widetilde\psi(p)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\frac{1}{(2\pi\sigma_x^2)^{1/4}}
+\int_{\mathbb R}
+\exp\left[-\frac{(x-x_0)^2}{4\sigma_x^2}\right]
+\exp\left[\frac{ip_0(x-x_0)}{\hbar}\right]
+\exp\left[-\frac{ipx}{\hbar}\right]dx.
+$$
+
+Posons
+
+$$
+y=x-x_0,
+\qquad
+x=y+x_0.
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\widetilde\psi(p)
+&=
+\frac{e^{-ipx_0/\hbar}}{\sqrt{2\pi\hbar}}
+\frac{1}{(2\pi\sigma_x^2)^{1/4}}
+\int_{\mathbb R}
+\exp\left[-\frac{y^2}{4\sigma_x^2}\right]
+\exp\left[-\frac{i(p-p_0)y}{\hbar}\right]dy.
+\end{aligned}
+$$
+
+Nous utilisons l'intégrale gaussienne complexe
+
+$$
+\int_{\mathbb R}e^{-ay^2+by}dy
+=
+\sqrt{\frac\pi a}
+\exp\left(\frac{b^2}{4a}\right),
+\qquad
+\operatorname{Re}(a)>0.
+$$
+
+Ici,
+
+$$
+a=\frac{1}{4\sigma_x^2},
+\qquad
+b=-\frac{i(p-p_0)}\hbar.
+$$
+
+Donc
+
+$$
+\sqrt{\frac\pi a}
+=
+2\sigma_x\sqrt\pi,
+$$
+
+et
+
+$$
+\frac{b^2}{4a}
+=
+-\frac{\sigma_x^2(p-p_0)^2}{\hbar^2}.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\widetilde\psi(p)
+=
+\left(\frac{2\sigma_x^2}{\pi\hbar^2}\right)^{1/4}
+\exp\left[-\frac{\sigma_x^2(p-p_0)^2}{\hbar^2}\right]
+\exp\left[-\frac{ipx_0}{\hbar}\right].
+}
+$$
+
+## 6.3 Lecture du résultat
+
+Le module carré vaut
+
+$$
+|\widetilde\psi(p)|^2
+=
+\sqrt{\frac{2\sigma_x^2}{\pi\hbar^2}}
+\exp\left[-\frac{2\sigma_x^2(p-p_0)^2}{\hbar^2}\right].
+$$
+
+Il s'agit d'une loi gaussienne centrée en $p_0$. Pour la comparer à
+
+$$
+\frac{1}{\sqrt{2\pi}\sigma_p}
+\exp\left[-\frac{(p-p_0)^2}{2\sigma_p^2}\right],
+$$
+
+nous identifions
+
+$$
+\frac{1}{2\sigma_p^2}
+=
+\frac{2\sigma_x^2}{\hbar^2}.
+$$
+
+Donc
+
+$$
+\boxed{
+\sigma_p
+=
+\frac{\hbar}{2\sigma_x}.
+}
+$$
+
+Ainsi,
+
+$$
+\langle P\rangle=p_0,
+\qquad
+\Delta P=\frac\hbar{2\sigma_x},
+$$
+
+et
+
+$$
+\boxed{
+\Delta X\,\Delta P
+=
+\frac\hbar2.
+}
+$$
+
+Le paquet gaussien sature l'inégalité d'incertitude.
+
+La phase
+
+$$
+e^{-ipx_0/\hbar}
+$$
+
+ne modifie pas la densité d'impulsion. Une translation du paquet en position modifie les phases de ses composantes d'impulsion, mais pas leur distribution.
+
+![Une enveloppe large en position correspond à une distribution étroite en impulsion. La phase linéaire fixe le centre p0 de la distribution d'impulsion.](assets/13-gaussienne-fourier.png){fig-alt="À gauche, densité gaussienne en position centrée en x0. À droite, densité gaussienne en impulsion centrée en p0, avec largeur réciproque." width="95%"}
+
+::: {.callout-important title="Premier résultat physique"}
+La transformée de la gaussienne fournit déjà l'intuition essentielle : une localisation étroite en position exige une distribution large en impulsion. La voie physique peut rejoindre directement la section 9, où l'impulsion devient une multiplication.
+
+Les sections 7 et 8 établissent rigoureusement l'inversion et l'unitarité de Fourier ; elles constituent le pont analytique de la voie rigoureuse.
+:::
+
+# 7. La transformée inverse sans invoquer encore les kets continus {.parcours-section data-parcours="mathematique"}
+
+Pour $\widetilde\psi\in\mathcal S(\mathbb R)$, nous posons
+
+$$
+\boxed{
+(\mathcal F_\hbar^{-1}\widetilde\psi)(x)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}e^{ipx/\hbar}\widetilde\psi(p)\,dp.
+}
+$$
+
+Le théorème d'inversion affirme que, pour $\psi\in\mathcal S(\mathbb R)$,
+
+$$
+\mathcal F_\hbar^{-1}\mathcal F_\hbar\psi
+=
+\psi.
+$$
+
+## 7.1 Le calcul formel et son problème
+
+En substituant la définition de $\widetilde\psi$,
+
+$$
+\begin{aligned}
+(\mathcal F_\hbar^{-1}\mathcal F_\hbar\psi)(x)
+&=
+\frac1{2\pi\hbar}
+\int_{\mathbb R}dp
+\int_{\mathbb R}dy\,
+ e^{ipx/\hbar}e^{-ipy/\hbar}\psi(y)
+\\
+&=
+\int_{\mathbb R}
+\left[
+\frac1{2\pi\hbar}
+\int_{\mathbb R}e^{ip(x-y)/\hbar}dp
+\right]\psi(y)dy.
+\end{aligned}
+$$
+
+L'intégrale intérieure n'est pas une intégrale convergente ordinaire. On l'écrit souvent comme une distribution de Dirac. Mais nous pouvons comprendre l'inversion sans supposer cette notation acquise.
+
+## 7.2 Régularisation gaussienne
+
+Introduisons, pour $\varepsilon>0$,
+
+$$
+K_\varepsilon(x-y)
+=
+\frac1{2\pi\hbar}
+\int_{\mathbb R}
+ e^{ip(x-y)/\hbar}
+ e^{-\varepsilon p^2/(2\hbar^2)}dp.
+$$
+
+Cette fois, l'intégrale converge absolument. Avec
+
+$$
+a=\frac{\varepsilon}{2\hbar^2},
+\qquad
+b=\frac{i(x-y)}\hbar,
+$$
+
+l'intégrale gaussienne donne
+
+$$
+\int
+ e^{-ap^2+bp}dp
+=
+\sqrt{\frac\pi a}e^{b^2/(4a)}.
+$$
+
+Donc
+
+$$
+\boxed{
+K_\varepsilon(x-y)
+=
+\frac1{\sqrt{2\pi\varepsilon}}
+\exp\left[-\frac{(x-y)^2}{2\varepsilon}\right].
+}
+$$
+
+Ce noyau vérifie
+
+$$
+K_\varepsilon\geq0,
+\qquad
+\int K_\varepsilon(z)dz=1,
+$$
+
+et se concentre autour de $z=0$ lorsque $\varepsilon\to0^+$.
+
+Ainsi,
+
+$$
+(K_\varepsilon*\psi)(x)
+=
+\int K_\varepsilon(x-y)\psi(y)dy
+$$
+
+converge vers $\psi(x)$ pour les fonctions régulières considérées ici. Le noyau oscillant de Fourier agit donc, après régularisation, comme une identité de plus en plus concentrée.
+
+Le carnet 14 exprimera cette limite par
+
+$$
+\frac1{2\pi\hbar}
+\int e^{ip(x-y)/\hbar}dp
+=
+\delta(x-y)
+$$
+
+au sens des distributions.
+
+# 8. Théorème de Plancherel : Fourier est unitaire {.parcours-section data-parcours="mathematique"}
+
+Pour $\phi,\psi\in\mathcal S(\mathbb R)$, le théorème de Plancherel affirme
+
+$$
+\boxed{
+\langle\mathcal F_\hbar\phi,
+\mathcal F_\hbar\psi\rangle_{L^2(dp)}
+=
+\langle\phi,\psi\rangle_{L^2(dx)}.
+}
+$$
+
+Une fois le théorème d'inversion établi,
+
+$$
+\begin{aligned}
+\langle\mathcal F_\hbar\phi,
+\mathcal F_\hbar\psi\rangle
+&=
+\langle\phi,
+\mathcal F_\hbar^{-1}\mathcal F_\hbar\psi\rangle
+\\
+&=
+\langle\phi,\psi\rangle.
+\end{aligned}
+$$
+
+En prenant $\phi=\psi$,
+
+$$
+\boxed{
+\int_{\mathbb R}|\widetilde\psi(p)|^2dp
+=
+\int_{\mathbb R}|\psi(x)|^2dx.
+}
+$$
+
+## 8.1 Extension de $\mathcal S$ à $L^2$
+
+L'espace de Schwartz est dense dans $L^2(\mathbb R)$. Pour tout $\psi\in L^2$, il existe une suite $(\psi_n)$ dans $\mathcal S$ telle que
+
+$$
+\|\psi_n-\psi\|_2\to0.
+$$
+
+Plancherel implique
+
+$$
+\|\mathcal F_\hbar\psi_n-
+\mathcal F_\hbar\psi_m\|_2
+=
+\|\psi_n-\psi_m\|_2.
+$$
+
+La suite $(\mathcal F_\hbar\psi_n)$ est donc de Cauchy dans $L^2(dp)$ et converge, puisque $L^2$ est complet. Cette limite définit $\mathcal F_\hbar\psi$.
+
+On obtient ainsi un opérateur unitaire
+
+$$
+\boxed{
+\mathcal F_\hbar:
+L^2(\mathbb R,dx)
+\longrightarrow
+L^2(\mathbb R,dp).
+}
+$$
+
+::: {.callout-note title="Une intégrale qui n'existe pas nécessairement point par point"}
+Pour une fonction générale de $L^2$, l'intégrale de Fourier écrite point par point peut ne pas converger au sens ordinaire. La transformée reste néanmoins bien définie comme limite dans la norme $L^2$.
+
+Cette distinction est l'une des raisons pour lesquelles le cadre hilbertien est plus solide qu'une manipulation purement formelle des intégrales.
+:::
+
+# 9. L'impulsion devient une multiplication
+
+Soit $\psi\in\mathcal S(\mathbb R)$. Calculons la transformée de $P\psi$ :
+
+$$
+\begin{aligned}
+\mathcal F_\hbar(P\psi)(p)
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}
+(-i\hbar\psi'(x))dx.
+\end{aligned}
+$$
+
+Intégrons par parties :
+
+$$
+\begin{aligned}
+\int e^{-ipx/\hbar}\psi'(x)dx
+&=
+\left[e^{-ipx/\hbar}\psi(x)\right]_{-\infty}^{+\infty}
+-
+\int\left(-\frac{ip}{\hbar}e^{-ipx/\hbar}\right)\psi(x)dx
+\\
+&=
+\frac{ip}{\hbar}
+\int e^{-ipx/\hbar}\psi(x)dx.
+\end{aligned}
+$$
+
+Le terme de bord est nul pour une fonction de Schwartz. En multipliant par $-i\hbar$,
+
+$$
+\mathcal F_\hbar(P\psi)(p)
+=
+p\widetilde\psi(p).
+$$
+
+Donc
+
+$$
+\boxed{
+\mathcal F_\hbar P\mathcal F_\hbar^{-1}
+=M_p,
+}
+$$
+
+où
+
+$$
+(M_p\widetilde\psi)(p)=p\widetilde\psi(p).
+$$
+
+La transformée de Fourier est donc une représentation spectrale de l'impulsion.
+
+## 9.1 Domaine spectral de $P$
+
+Dans la représentation impulsion, le domaine devient
+
+$$
+D(M_p)
+=
+\left\{
+\widetilde\psi\in L^2(dp):
+p\widetilde\psi(p)\in L^2(dp)
+\right\}.
+$$
+
+Par unitarité,
+
+$$
+\boxed{
+\psi\in D(P)
+\quad\Longleftrightarrow\quad
+p\widetilde\psi(p)\in L^2(dp).
+}
+$$
+
+Cette formulation rejoint le carnet 12 : le domaine de l'opérateur est l'ensemble des états pour lesquels le second moment spectral est fini.
+
+# 10. La mesure d'impulsion
+
+Puisque $P$ devient une multiplication par $p$, sa PVM est simple dans la représentation impulsion :
+
+$$
+(E_P(\Gamma)\widetilde\psi)(p)
+=
+\mathbf 1_\Gamma(p)\widetilde\psi(p).
+$$
+
+Dans la représentation position,
+
+$$
+\boxed{
+E_P(\Gamma)
+=
+\mathcal F_\hbar^{-1}
+M_{\mathbf 1_\Gamma}
+\mathcal F_\hbar.
+}
+$$
+
+Pour un état normalisé,
+
+$$
+\begin{aligned}
+\mathbb P_\psi(P\in\Gamma)
+&=
+\langle\psi,E_P(\Gamma)\psi\rangle_{x}
+\\
+&=
+\langle\widetilde\psi,
+M_{\mathbf 1_\Gamma}\widetilde\psi\rangle_{p}
+\\
+&=
+\boxed{
+\int_\Gamma|\widetilde\psi(p)|^2dp.
+}
+\end{aligned}
+$$
+
+Ainsi $|\widetilde\psi(p)|^2$ est la densité de probabilité d'impulsion.
+
+Les moments sont
+
+$$
+\langle P\rangle
+=
+\int p|\widetilde\psi(p)|^2dp,
+$$
+
+et, si $\psi\in D(P^2)$,
+
+$$
+\langle P^2\rangle
+=
+\int p^2|\widetilde\psi(p)|^2dp.
+$$
+
+La même quantité peut être calculée en position :
+
+$$
+\langle P\rangle
+=
+\int\overline{\psi(x)}
+\left(-i\hbar\psi'(x)\right)dx.
+$$
+
+Les deux calculs sont identiques parce qu'ils décrivent le même opérateur dans deux représentations unitaires.
+
+# 11. La position devient une dérivée en représentation impulsion {.parcours-section data-parcours="mathematique"}
+
+Calculons la transformée de $X\psi$ :
+
+$$
+\mathcal F_\hbar(X\psi)(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}x\psi(x)dx.
+$$
+
+Dérivons $\widetilde\psi$ par rapport à $p$ :
+
+$$
+\begin{aligned}
+\frac{d\widetilde\psi}{dp}(p)
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int
+\left(-\frac{ix}{\hbar}\right)
+ e^{-ipx/\hbar}\psi(x)dx.
+\end{aligned}
+$$
+
+En multipliant par $i\hbar$,
+
+$$
+i\hbar\frac{d\widetilde\psi}{dp}(p)
+=
+\mathcal F_\hbar(X\psi)(p).
+$$
+
+Donc
+
+$$
+\boxed{
+\mathcal F_\hbar X\mathcal F_\hbar^{-1}
+=
+i\hbar\frac d{dp}.
+}
+$$
+
+Les deux représentations sont symétriques :
+
+| Observable | Représentation position | Représentation impulsion |
+|---|---:|---:|
+| $X$ | $x\times$ | $i\hbar\,d/dp$ |
+| $P$ | $-i\hbar\,d/dx$ | $p\times$ |
+
+La représentation adaptée à une observable est celle dans laquelle elle agit par multiplication.
+
+# 12. Le commutateur canonique dans les deux représentations {.parcours-section data-parcours="mathematique"}
+
+Sur l'espace de Schwartz, calculons
+
+$$
+[X,P]\psi
+=XP\psi-PX\psi.
+$$
+
+D'abord,
+
+$$
+XP\psi
+=
+x(-i\hbar\psi')
+=
+-i\hbar x\psi'.
+$$
+
+Ensuite,
+
+$$
+PX\psi
+=
+-i\hbar\frac d{dx}(x\psi)
+=
+-i\hbar(\psi+x\psi').
+$$
+
+Donc
+
+$$
+\begin{aligned}
+[X,P]\psi
+&=
+-i\hbar x\psi'
++
+i\hbar(\psi+x\psi')
+\\
+&=
+i\hbar\psi.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+[X,P]=i\hbar I
+}
+$$
+
+sur un domaine commun approprié, par exemple $\mathcal S(\mathbb R)$.
+
+En représentation impulsion,
+
+$$
+X=i\hbar\frac d{dp},
+\qquad
+P=p,
+$$
+
+et
+
+$$
+\begin{aligned}
+[X,P]\widetilde\psi
+&=
+i\hbar\frac d{dp}(p\widetilde\psi)
+-p\left(i\hbar\frac{d\widetilde\psi}{dp}\right)
+\\
+&=
+i\hbar(\widetilde\psi+p\widetilde\psi')
+-i\hbar p\widetilde\psi'
+\\
+&=
+i\hbar\widetilde\psi.
+\end{aligned}
+$$
+
+Le commutateur ne dépend donc pas de la représentation.
+
+::: {.callout-warning title="Une égalité avec des opérateurs non bornés"}
+L'écriture $[X,P]=i\hbar I$ n'est pas une identité entre opérateurs bornés définis sur tout $L^2$. Les produits $XP$ et $PX$ ne sont définis que sur des domaines appropriés.
+
+Les calculs précédents sont sûrs sur $\mathcal S(\mathbb R)$, espace dense stable par $X$, $P$ et Fourier.
+:::
+
+# 13. L'inégalité d'incertitude position–impulsion
+
+Soit $\psi$ normalisé, suffisamment régulier pour que les expressions suivantes soient définies. Posons
+
+$$
+A=X-\langle X\rangle I,
+\qquad
+B=P-\langle P\rangle I.
+$$
+
+Alors
+
+$$
+\Delta X=\|A\psi\|,
+\qquad
+\Delta P=\|B\psi\|.
+$$
+
+L'inégalité de Cauchy–Schwarz donne
+
+$$
+\|A\psi\|\,\|B\psi\|
+\geq
+|\langle A\psi,B\psi\rangle|.
+$$
+
+Donc
+
+$$
+\Delta X\,\Delta P
+\geq
+|\langle A\psi,B\psi\rangle|.
+$$
+
+Pour tout nombre complexe $z$,
+
+$$
+|z|\geq|\operatorname{Im}z|.
+$$
+
+Or
+
+$$
+\begin{aligned}
+2i\operatorname{Im}
+\langle A\psi,B\psi\rangle
+&=
+\langle A\psi,B\psi\rangle
+-
+\overline{\langle A\psi,B\psi\rangle}
+\\
+&=
+\langle\psi,AB\psi\rangle
+-
+\langle\psi,BA\psi\rangle
+\\
+&=
+\langle\psi,[A,B]\psi\rangle.
+\end{aligned}
+$$
+
+Comme les constantes commutent,
+
+$$
+[A,B]=[X,P]=i\hbar I.
+$$
+
+Ainsi,
+
+$$
+\operatorname{Im}
+\langle A\psi,B\psi\rangle
+=
+\frac1{2i}
+\langle\psi,i\hbar\psi\rangle
+=
+\frac\hbar2.
+$$
+
+Nous obtenons
+
+$$
+\boxed{
+\Delta X\,\Delta P
+\geq
+\frac\hbar2.
+}
+$$
+
+## 13.1 Ce que l'inégalité affirme
+
+Elle ne signifie pas qu'une mesure de position perturbe nécessairement une valeur d'impulsion préexistante. Elle affirme qu'un même état ne peut posséder simultanément une distribution de position et une distribution d'impulsion arbitrairement concentrées.
+
+Les deux distributions sont reliées par Fourier. Rendre $\psi(x)$ étroite exige la superposition d'un large ensemble de fréquences spatiales, donc d'impulsions.
+
+![Trois paquets gaussiens minimaux. Lorsqu'une densité se resserre en position, sa transformée s'élargit en impulsion de manière à conserver le produit des écarts-types.](assets/13-incertitude-gaussiennes.png){fig-alt="Famille de trois gaussiennes en position et de leurs distributions d'impulsion réciproques. Les largeurs vérifient Delta x fois Delta p égale hbar sur deux." width="95%"}
+
+# 14. Quels états saturent l'inégalité ?
+
+L'égalité dans Cauchy–Schwarz est obtenue lorsque les vecteurs $A\psi$ et $B\psi$ sont proportionnels. Pour obtenir la partie imaginaire requise, écrivons
+
+$$
+B\psi=i\lambda A\psi,
+\qquad
+\lambda>0.
+$$
+
+En représentation position,
+
+$$
+\left(-i\hbar\frac d{dx}-p_0\right)\psi(x)
+=
+i\lambda(x-x_0)\psi(x),
+$$
+
+où
+
+$$
+x_0=\langle X\rangle,
+\qquad
+p_0=\langle P\rangle.
+$$
+
+Réarrangeons :
+
+$$
+\psi'(x)
+=
+\left[
+\frac{ip_0}{\hbar}
+-
+\frac\lambda\hbar(x-x_0)
+\right]\psi(x).
+$$
+
+Donc
+
+$$
+\frac{\psi'(x)}{\psi(x)}
+=
+\frac{ip_0}{\hbar}
+-
+\frac\lambda\hbar(x-x_0).
+$$
+
+En intégrant,
+
+$$
+\ln\psi(x)
+=
+\frac{ip_0x}{\hbar}
+-
+\frac\lambda{2\hbar}(x-x_0)^2
++C.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\psi(x)
+=C'
+\exp\left[-\frac\lambda{2\hbar}(x-x_0)^2\right]
+\exp\left[\frac{ip_0x}{\hbar}\right].
+}
+$$
+
+Les états qui saturent l'inégalité sont donc des gaussiennes, à une phase globale près.
+
+Si nous écrivons l'enveloppe sous la forme
+
+$$
+\exp\left[-\frac{(x-x_0)^2}{4\sigma_x^2}\right],
+$$
+
+alors
+
+$$
+\frac\lambda{2\hbar}
+=
+\frac1{4\sigma_x^2},
+$$
+
+d'où
+
+$$
+\lambda
+=
+\frac\hbar{2\sigma_x^2}.
+$$
+
+Comme
+
+$$
+B\psi=i\lambda A\psi,
+$$
+
+nous avons
+
+$$
+(\Delta P)^2
+=
+\lambda^2(\Delta X)^2,
+$$
+
+et donc
+
+$$
+\Delta P
+=
+\lambda\Delta X
+=
+\frac\hbar{2\sigma_x}.
+$$
+
+# 15. Translation et modulation : les deux règles fondamentales
+
+Fourier transforme les translations en phases et les phases linéaires en translations.
+
+## 15.1 Traduire le paquet en position
+
+Soit
+
+$$
+(T(a)\psi)(x)=\psi(x-a).
+$$
+
+Calculons sa transformée :
+
+$$
+\begin{aligned}
+\mathcal F_\hbar[T(a)\psi](p)
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x-a)dx.
+\end{aligned}
+$$
+
+Posons
+
+$$
+y=x-a,
+\qquad
+x=y+a.
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\mathcal F_\hbar[T(a)\psi](p)
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ip(y+a)/\hbar}\psi(y)dy
+\\
+&=
+e^{-ipa/\hbar}\widetilde\psi(p).
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\mathcal F_\hbar[\psi(\cdot-a)](p)
+=
+e^{-ipa/\hbar}\widetilde\psi(p).
+}
+$$
+
+Le module carré ne change pas :
+
+$$
+|e^{-ipa/\hbar}\widetilde\psi(p)|^2
+=
+|\widetilde\psi(p)|^2.
+$$
+
+Déplacer un paquet sans changer sa forme ne change donc pas sa distribution d'impulsion.
+
+## 15.2 Ajouter une phase linéaire
+
+Considérons
+
+$$
+(M(p_0)\psi)(x)
+=
+e^{ip_0x/\hbar}\psi(x).
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\mathcal F_\hbar[M(p_0)\psi](p)
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}
+e^{ip_0x/\hbar}\psi(x)dx
+\\
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-i(p-p_0)x/\hbar}\psi(x)dx
+\\
+&=
+\widetilde\psi(p-p_0).
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\mathcal F_\hbar[e^{ip_0x/\hbar}\psi(x)](p)
+=
+\widetilde\psi(p-p_0).
+}
+$$
+
+La phase linéaire translate la distribution d'impulsion de $p_0$.
+
+![À gauche, une translation déplace la densité de position sans changer la densité d'impulsion. À droite, une modulation par une phase linéaire translate la distribution d'impulsion.](assets/13-translation-modulation.png){fig-alt="Deux graphiques : translation d'une gaussienne en position et translation correspondante d'une gaussienne en impulsion sous modulation de phase." width="95%"}
+
+# 16. Exemple physique : une fente rectangulaire et le profil sinc
+
+Considérons l'état idéalisé
+
+$$
+\psi_a(x)
+=
+\begin{cases}
+\dfrac1{\sqrt a},& |x|\leq a/2,\\[2mm]
+0,& |x|>a/2.
+\end{cases}
+$$
+
+Il représente une amplitude uniforme sur une région de largeur $a$.
+
+## 16.1 Normalisation
+
+$$
+\int|\psi_a(x)|^2dx
+=
+\int_{-a/2}^{a/2}\frac1a dx
+=
+1.
+$$
+
+## 16.2 Transformée de Fourier
+
+Par définition,
+
+$$
+\widetilde\psi_a(p)
+=
+\frac1{\sqrt{2\pi\hbar a}}
+\int_{-a/2}^{a/2}e^{-ipx/\hbar}dx.
+$$
+
+Pour $p\neq0$,
+
+$$
+\begin{aligned}
+\int_{-a/2}^{a/2}e^{-ipx/\hbar}dx
+&=
+\left[
+\frac{-\hbar}{ip}e^{-ipx/\hbar}
+\right]_{-a/2}^{a/2}
+\\
+&=
+\frac{-\hbar}{ip}
+\left(
+e^{-ipa/(2\hbar)}-e^{ipa/(2\hbar)}
+\right)
+\\
+&=
+\frac{-\hbar}{ip}
+\left(-2i\sin\frac{pa}{2\hbar}\right)
+\\
+&=
+\frac{2\hbar}{p}
+\sin\left(\frac{pa}{2\hbar}\right).
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\widetilde\psi_a(p)
+=
+\frac{1}{\sqrt{2\pi\hbar a}}
+\frac{2\hbar}{p}
+\sin\left(\frac{pa}{2\hbar}\right).
+$$
+
+En définissant
+
+$$
+\operatorname{sinc}(u)
+=
+\frac{\sin u}{u},
+$$
+
+nous obtenons
+
+$$
+\boxed{
+\widetilde\psi_a(p)
+=
+\sqrt{\frac{a}{2\pi\hbar}}
+\operatorname{sinc}
+\left(\frac{pa}{2\hbar}\right).
+}
+$$
+
+Les premiers zéros non nuls vérifient
+
+$$
+\frac{pa}{2\hbar}=\pm\pi,
+$$
+
+donc
+
+$$
+p=\pm\frac{2\pi\hbar}{a}.
+$$
+
+Lorsque $a$ diminue, le lobe central s'élargit. Une localisation plus serrée en position produit une distribution plus large en impulsion.
+
+![La transformée d'une amplitude uniforme sur un intervalle est une fonction sinc. La densité d'impulsion possède un lobe central et des lobes secondaires.](assets/13-fente-sinc.png){fig-alt="Courbe sinc au carré en fonction de l'impulsion, avec un lobe central et des zéros régulièrement espacés." width="95%"}
+
+## 16.3 Une subtilité de domaine
+
+Pour les grandes valeurs de $|p|$,
+
+$$
+|\widetilde\psi_a(p)|^2
+\sim
+\frac{C\sin^2(pa/(2\hbar))}{p^2}.
+$$
+
+Alors
+
+$$
+p^2|\widetilde\psi_a(p)|^2
+$$
+
+ne décroît pas vers zéro de façon intégrable. Par conséquent,
+
+$$
+\int p^2|\widetilde\psi_a(p)|^2dp
+=
++\infty.
+$$
+
+L'état possède une norme finie mais une variance d'impulsion infinie. Cela correspond au fait que la fonction rectangulaire possède des sauts : elle n'appartient pas à $H^1(\mathbb R)$ et n'est donc pas dans le domaine de $P$.
+
+Cet exemple relie directement trois notions :
+
+$$
+\boxed{
+\text{discontinuité en position}
+\longrightarrow
+\text{queue lente en impulsion}
+\longrightarrow
+\text{second moment divergent}
+\longrightarrow
+\psi\notin D(P).
+}
+$$
+
+# 17. Propagation libre : Fourier transforme une équation différentielle en phase
+
+Pour une particule libre,
+
+$$
+H=\frac{P^2}{2m}.
+$$
+
+En représentation position,
+
+$$
+i\hbar\frac{\partial\psi}{\partial t}
+=
+-\frac{\hbar^2}{2m}
+\frac{\partial^2\psi}{\partial x^2}.
+$$
+
+En représentation impulsion, $P$ est une multiplication par $p$, donc
+
+$$
+H
+\longrightarrow
+\frac{p^2}{2m}.
+$$
+
+L'équation de Schrödinger devient, pour chaque valeur de $p$,
+
+$$
+i\hbar\frac{\partial\widetilde\psi}{\partial t}(p,t)
+=
+\frac{p^2}{2m}\widetilde\psi(p,t).
+$$
+
+Il s'agit d'une équation différentielle ordinaire en $t$ :
+
+$$
+\frac{\partial\widetilde\psi}{\partial t}
+=
+-\frac{i p^2}{2m\hbar}\widetilde\psi.
+$$
+
+Sa solution est
+
+$$
+\boxed{
+\widetilde\psi(p,t)
+=
+ e^{-ip^2t/(2m\hbar)}
+\widetilde\psi(p,0).
+}
+$$
+
+Le facteur d'évolution est une phase. Par conséquent,
+
+$$
+|\widetilde\psi(p,t)|^2
+=
+|\widetilde\psi(p,0)|^2.
+$$
+
+La distribution d'impulsion est conservée pour une particule libre.
+
+## 17.1 Retour en position
+
+La fonction d'onde à l'instant $t$ est
+
+$$
+\boxed{
+\psi(x,t)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int
+ e^{ipx/\hbar}
+ e^{-ip^2t/(2m\hbar)}
+\widetilde\psi(p,0)dp.
+}
+$$
+
+Chaque composante d'impulsion conserve son amplitude mais accumule une phase dépendant quadratiquement de $p$. Les phases relatives changent, et leur recombinaison en position produit le déplacement et l'étalement du paquet.
+
+## 17.2 Paquet gaussien libre
+
+Prenons à $t=0$ un paquet gaussien de largeur $\sigma_0$, centré en $x_0$ et d'impulsion moyenne $p_0$. Sa transformée est
+
+$$
+\widetilde\psi(p,0)
+=C
+\exp\left[-\frac{\sigma_0^2(p-p_0)^2}{\hbar^2}\right]
+ e^{-ipx_0/\hbar}.
+$$
+
+À l'instant $t$,
+
+$$
+\widetilde\psi(p,t)
+=C
+\exp\left[-\frac{\sigma_0^2(p-p_0)^2}{\hbar^2}\right]
+ e^{-ipx_0/\hbar}
+ e^{-ip^2t/(2m\hbar)}.
+$$
+
+Pour revenir en position, posons
+
+$$
+q=p-p_0.
+$$
+
+L'exposant de l'intégrale contient
+
+$$
+-\left(
+\frac{\sigma_0^2}{\hbar^2}
++
+\frac{it}{2m\hbar}
+\right)q^2
++
+\frac{i}{\hbar}
+\left(x-x_0-\frac{p_0t}{m}\right)q
+$$
+
+plus une phase globale indépendante de $q$.
+
+L'intégrale est encore gaussienne. Après calcul du module carré, on obtient
+
+$$
+\boxed{
+|\psi(x,t)|^2
+=
+\frac1{\sqrt{2\pi}\sigma_x(t)}
+\exp\left[
+-\frac{(x-x_0-p_0t/m)^2}{2\sigma_x(t)^2}
+\right],
+}
+$$
+
+avec
+
+$$
+\boxed{
+\sigma_x(t)
+=
+\sigma_0
+\sqrt{
+1+
+\left(
+\frac{\hbar t}{2m\sigma_0^2}
+\right)^2
+}.
+}
+$$
+
+Le centre suit
+
+$$
+\langle X\rangle_t
+=
+x_0+\frac{p_0}{m}t,
+$$
+
+comme une particule classique de vitesse $p_0/m$. Mais la largeur augmente avec le temps.
+
+Pour $|t|$ grand,
+
+$$
+\sigma_x(t)
+\sim
+\frac{\hbar|t|}{2m\sigma_0}.
+$$
+
+Une distribution d'impulsion plus large produit donc un étalement spatial plus rapide.
+
+![Sous l'évolution libre, le centre d'un paquet gaussien se déplace à la vitesse p0 sur m tandis que sa largeur augmente.](assets/13-propagation-libre.png){fig-alt="Trois densités gaussiennes à des temps croissants. Le centre se déplace vers la droite et la courbe s'élargit." width="95%"}
+
+# 18. Perspective historique minimale
+
+Fourier introduit au début du XIXe siècle la décomposition en modes oscillants pour résoudre l'équation de la chaleur. L'idée décisive est qu'une équation différentielle compliquée dans l'espace peut devenir une multiplication simple sur les fréquences.
+
+La mécanique quantique réemploie cette structure avec une interprétation nouvelle :
+
+- la fréquence spatiale $k$ est reliée à l'impulsion par $p=\hbar k$ ;
+- le coefficient de Fourier devient une amplitude quantique ;
+- son module carré donne une densité de probabilité d'impulsion ;
+- la transformée n'est pas seulement un outil de calcul, mais le changement unitaire entre deux représentations spectrales.
+
+Cette histoire explique pourquoi Fourier intervient naturellement dans la mécanique quantique : la position et l'impulsion forment une paire où multiplication et dérivation s'échangent.
+
+# 19. Mini-labs numériques {.parcours-section data-parcours="physique"}
+
+## Mini-lab 1 — Vérifier la transformée d'un paquet gaussien
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+hbar = 1.0
+N = 4096
+L = 80.0
+x = np.linspace(-L/2, L/2, N, endpoint=False)
+dx = x[1] - x[0]
+
+x0 = -4.0
+p0 = 2.5
+sigma_x = 1.4
+
+psi = (1/(2*np.pi*sigma_x**2))**0.25
+psi *= np.exp(-(x-x0)**2/(4*sigma_x**2))
+psi = psi.astype(complex)
+psi *= np.exp(1j*p0*(x-x0)/hbar)
+
+# Normalisation discrète
+psi /= np.sqrt(np.sum(np.abs(psi)**2)*dx)
+
+p = 2*np.pi*hbar*np.fft.fftshift(np.fft.fftfreq(N, d=dx))
+dp = p[1] - p[0]
+
+psi_p = dx/np.sqrt(2*np.pi*hbar)
+psi_p *= np.fft.fftshift(np.fft.fft(np.fft.ifftshift(psi)))
+
+print("Norme en x :", np.sum(np.abs(psi)**2)*dx)
+print("Norme en p :", np.sum(np.abs(psi_p)**2)*dp)
+print("<x> numérique :", np.sum(x*np.abs(psi)**2)*dx)
+print("<p> numérique :", np.sum(p*np.abs(psi_p)**2)*dp)
+
+plt.figure(figsize=(8, 4))
+plt.plot(x, np.abs(psi)**2)
+plt.xlabel("x")
+plt.ylabel(r"$|\psi(x)|^2$")
+plt.title("Densité de position")
+plt.grid(alpha=0.25)
+plt.show()
+
+plt.figure(figsize=(8, 4))
+plt.plot(p, np.abs(psi_p)**2)
+plt.xlim(p0-4, p0+4)
+plt.xlabel("p")
+plt.ylabel(r"$|\widetilde\psi(p)|^2$")
+plt.title("Densité d'impulsion")
+plt.grid(alpha=0.25)
+plt.show()
+```
+
+Questions :
+
+1. Les deux normes sont-elles proches de $1$ ?
+2. Que devient le centre de la densité d'impulsion lorsqu'on change $p_0$ ?
+3. Que devient sa largeur lorsqu'on augmente $\sigma_x$ ?
+4. Pourquoi le facteur `dx/sqrt(2*pi*hbar)` est-il nécessaire ?
+
+## Mini-lab 2 — Vérifier l'échange dérivation–multiplication
+
+```python
+# Dérivée spectrale de psi et action de P
+Ppsi_x = np.fft.fftshift(
+    np.fft.ifft(
+        np.fft.ifftshift((p/hbar) * np.fft.fftshift(
+            np.fft.fft(np.fft.ifftshift(psi))
+        ))
+    )
+) * hbar
+
+# Comparaison plus directe en représentation p : F(P psi) = p F(psi)
+Ppsi_p = p * psi_p
+
+mean_p_from_p = np.sum(np.conj(psi_p) * Ppsi_p) * dp
+mean_p_from_x = np.sum(np.conj(psi) * Ppsi_x) * dx
+
+print("<P> calculé en p :", mean_p_from_p)
+print("<P> calculé en x :", mean_p_from_x)
+```
+
+La partie imaginaire résiduelle provient des erreurs numériques. En raffinant la grille et en maintenant le paquet loin des bords périodiques implicites de la FFT, les deux valeurs convergent.
+
+## Mini-lab 3 — Propagation libre en espace des impulsions
+
+```python
+m = 1.0
+times = [0.0, 1.5, 4.0]
+
+plt.figure(figsize=(9, 4.5))
+for t in times:
+    phase = np.exp(-1j*p**2*t/(2*m*hbar))
+    psi_p_t = phase * psi_p
+    psi_x_t = np.sqrt(2*np.pi*hbar)/dx
+    psi_x_t *= np.fft.fftshift(
+        np.fft.ifft(np.fft.ifftshift(psi_p_t))
+    )
+    # Renormalisation pour neutraliser les conventions FFT de la cellule
+    psi_x_t /= np.sqrt(np.sum(np.abs(psi_x_t)**2)*dx)
+    plt.plot(x, np.abs(psi_x_t)**2, label=f"t={t}")
+
+plt.xlim(-10, 15)
+plt.xlabel("x")
+plt.ylabel(r"$|\psi(x,t)|^2$")
+plt.title("Propagation libre par multiplication de phase en impulsion")
+plt.legend()
+plt.grid(alpha=0.25)
+plt.show()
+```
+
+Le calcul numérique suit exactement la stratégie analytique :
+
+1. transformer l'état en impulsion ;
+2. multiplier chaque composante par $e^{-ip^2t/(2m\hbar)}$ ;
+3. appliquer la transformée inverse.
+
+# 20. Pièges fréquents
+
+## 20.1 Confondre amplitude et densité
+
+La transformée de Fourier donne une amplitude complexe
+
+$$
+\widetilde\psi(p),
+$$
+
+pas directement une probabilité. La densité de probabilité est
+
+$$
+|\widetilde\psi(p)|^2.
+$$
+
+Les phases de $\widetilde\psi$ sont indispensables pour reconstruire $\psi$ et pour calculer l'évolution.
+
+## 20.2 Croire que Fourier change l'état
+
+La transformation
+
+$$
+\psi\mapsto\widetilde\psi
+$$
+
+est un changement de représentation. Elle ne décrit pas une interaction physique avec le système.
+
+Une transformation physique réelle serait un opérateur unitaire appliqué à l'état abstrait ; un changement de représentation transforme simultanément les coordonnées de l'état et celles des opérateurs.
+
+## 20.3 Traiter une onde plane comme un vecteur normalisé
+
+Les ondes planes diagonalisent formellement $P$, mais elles ne sont pas dans $L^2$. Elles sont utiles comme vecteurs généralisés ou comme limite de paquets de plus en plus étendus.
+
+## 20.4 Oublier les domaines {.parcours-section data-parcours="mathematique"}
+
+L'égalité
+
+$$
+P=-i\hbar\frac d{dx}
+$$
+
+n'est pas définie sur tout $L^2$. De même,
+
+$$
+\langle P^2\rangle
+=
+\int p^2|\widetilde\psi(p)|^2dp
+$$
+
+peut diverger pour un état pourtant normalisé.
+
+## 20.5 Employer la FFT comme si elle était la transformée continue exacte {.parcours-section data-parcours="physique"}
+
+Une FFT travaille sur :
+
+- un intervalle fini ;
+- une grille discrète ;
+- une périodicité implicite ;
+- une bande de fréquences limitée.
+
+Il faut contrôler la taille de la boîte, le pas de grille, la normalisation et le repliement spectral.
+
+# 21. Exercices progressifs
+
+## Exercice 1 — Transformée d'une gaussienne centrée {.parcours-section data-parcours="physique"}
+
+Soit
+
+$$
+\psi(x)=Ae^{-x^2/(4\sigma^2)}.
+$$
+
+1. Déterminer $A$ pour que $\psi$ soit normalisée.
+2. Calculer $\widetilde\psi(p)$.
+3. Déterminer $\Delta X$ et $\Delta P$.
+
+## Exercice 2 — Effet d'une translation {.parcours-section data-parcours="physique"}
+
+Soit
+
+$$
+\psi_a(x)=\psi(x-a).
+$$
+
+Calculer $\widetilde\psi_a(p)$ et montrer que la distribution d'impulsion ne change pas.
+
+## Exercice 3 — Effet d'une modulation {.parcours-section data-parcours="physique"}
+
+Soit
+
+$$
+\phi(x)=e^{ip_0x/\hbar}\psi(x).
+$$
+
+Calculer $\widetilde\phi(p)$ et en déduire $\langle P\rangle_\phi$ lorsque $\langle P\rangle_\psi=0$.
+
+## Exercice 4 — Largeur d'une fente {.parcours-section data-parcours="physique"}
+
+Pour l'état rectangulaire de largeur $a$ :
+
+1. retrouver la transformée sinc ;
+2. calculer la position des deux premiers zéros ;
+3. expliquer qualitativement l'effet de la diminution de $a$ ;
+4. montrer pourquoi $\langle P^2\rangle$ diverge.
+
+## Exercice 5 — Action de $X$ en impulsion {.parcours-section data-parcours="mathematique"}
+
+Démontrer, pour $\psi\in\mathcal S(\mathbb R)$,
+
+$$
+\mathcal F_\hbar[X\psi]
+=
+i\hbar\frac d{dp}\widetilde\psi.
+$$
+
+Préciser où intervient la régularité de $\psi$.
+
+## Exercice 6 — Commutateur et incertitude {.parcours-section data-parcours="mathematique"}
+
+1. Calculer $[X,P]\psi$ sur $\mathcal S$.
+2. Reprendre la démonstration de l'inégalité
+   $\Delta X\Delta P\geq\hbar/2$.
+3. Identifier la condition d'égalité.
+
+## Exercice 7 — Énergie cinétique moyenne {.parcours-section data-parcours="mathematique"}
+
+Montrer que, pour un état dans le domaine approprié,
+
+$$
+\left\langle\frac{P^2}{2m}\right\rangle
+=
+\int_{\mathbb R}
+\frac{p^2}{2m}|\widetilde\psi(p)|^2dp.
+$$
+
+Calculer cette quantité pour le paquet gaussien de largeur $\sigma_x$ et d'impulsion moyenne $p_0$.
+
+## Exercice 8 — Propagation libre d'un moment moyen {.parcours-section data-parcours="physique"}
+
+À partir de
+
+$$
+\widetilde\psi(p,t)
+=
+e^{-ip^2t/(2m\hbar)}\widetilde\psi(p,0),
+$$
+
+montrer que
+
+$$
+\langle P\rangle_t
+=
+\langle P\rangle_0
+$$
+
+et
+
+$$
+\langle X\rangle_t
+=
+\langle X\rangle_0
++
+\frac{t}{m}\langle P\rangle_0.
+$$
+
+# 22. Corrigés détaillés {.parcours-section data-parcours="complet"}
+
+## Corrigé 1 — Gaussienne centrée
+
+La normalisation impose
+
+$$
+1
+=|A|^2\int e^{-x^2/(2\sigma^2)}dx
+=|A|^2\sqrt{2\pi}\sigma.
+$$
+
+Nous pouvons choisir $A>0$ :
+
+$$
+\boxed{
+A=(2\pi\sigma^2)^{-1/4}.
+}
+$$
+
+La transformée est le cas $x_0=p_0=0$ du calcul de la section 6 :
+
+$$
+\boxed{
+\widetilde\psi(p)
+=
+\left(\frac{2\sigma^2}{\pi\hbar^2}\right)^{1/4}
+ e^{-\sigma^2p^2/\hbar^2}.
+}
+$$
+
+Les densités sont des gaussiennes de variances
+
+$$
+(\Delta X)^2=\sigma^2,
+$$
+
+et
+
+$$
+(\Delta P)^2
+=\frac{\hbar^2}{4\sigma^2}.
+$$
+
+Donc
+
+$$
+\boxed{
+\Delta X\Delta P=\frac\hbar2.
+}
+$$
+
+## Corrigé 2 — Translation
+
+Par le changement de variable $y=x-a$,
+
+$$
+\begin{aligned}
+\widetilde\psi_a(p)
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x-a)dx
+\\
+&=
+e^{-ipa/\hbar}
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipy/\hbar}\psi(y)dy
+\\
+&=
+\boxed{
+e^{-ipa/\hbar}\widetilde\psi(p).
+}
+\end{aligned}
+$$
+
+Puisque le facteur ajouté est de module $1$,
+
+$$
+|\widetilde\psi_a(p)|^2
+=|\widetilde\psi(p)|^2.
+$$
+
+La distribution d'impulsion est inchangée.
+
+## Corrigé 3 — Modulation
+
+$$
+\begin{aligned}
+\widetilde\phi(p)
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}e^{ip_0x/\hbar}\psi(x)dx
+\\
+&=
+\widetilde\psi(p-p_0).
+\end{aligned}
+$$
+
+La densité est donc translatée :
+
+$$
+|\widetilde\phi(p)|^2
+=|\widetilde\psi(p-p_0)|^2.
+$$
+
+Calculons la moyenne :
+
+$$
+\begin{aligned}
+\langle P\rangle_\phi
+&=
+\int p|\widetilde\psi(p-p_0)|^2dp.
+\end{aligned}
+$$
+
+Posons $q=p-p_0$, donc $p=q+p_0$ :
+
+$$
+\begin{aligned}
+\langle P\rangle_\phi
+&=
+\int(q+p_0)|\widetilde\psi(q)|^2dq
+\\
+&=
+\langle P\rangle_\psi
++p_0\int|\widetilde\psi(q)|^2dq.
+\end{aligned}
+$$
+
+Pour un état normalisé et $\langle P\rangle_\psi=0$,
+
+$$
+\boxed{
+\langle P\rangle_\phi=p_0.
+}
+$$
+
+## Corrigé 4 — Fente rectangulaire
+
+Le calcul donne
+
+$$
+\widetilde\psi_a(p)
+=
+\sqrt{\frac a{2\pi\hbar}}
+\operatorname{sinc}
+\left(\frac{pa}{2\hbar}\right).
+$$
+
+Les zéros de $\operatorname{sinc}(u)$ sont $u=n\pi$, $n\neq0$. Les deux premiers zéros entourant l'origine sont donc
+
+$$
+\boxed{
+p=\pm\frac{2\pi\hbar}{a}.
+}
+$$
+
+Lorsque $a$ diminue, ces zéros s'éloignent de l'origine : la distribution s'élargit.
+
+Pour les grandes valeurs de $p$,
+
+$$
+|\widetilde\psi_a(p)|^2
+\propto\frac{\sin^2(cp)}{p^2}.
+$$
+
+Ainsi
+
+$$
+p^2|\widetilde\psi_a(p)|^2
+\propto\sin^2(cp),
+$$
+
+qui ne possède pas une intégrale finie sur $\mathbb R$. Donc
+
+$$
+\boxed{
+\langle P^2\rangle=+\infty.
+}
+$$
+
+## Corrigé 5 — $X$ en représentation impulsion
+
+Partons de
+
+$$
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x)dx.
+$$
+
+Pour $\psi\in\mathcal S$, nous pouvons dériver sous le signe intégral :
+
+$$
+\frac{d\widetilde\psi}{dp}
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int
+\left(-\frac{ix}\hbar\right)
+ e^{-ipx/\hbar}\psi(x)dx.
+$$
+
+Donc
+
+$$
+\boxed{
+\mathcal F_\hbar[X\psi]
+=
+i\hbar\widetilde\psi'.
+}
+$$
+
+La régularité et la décroissance de Schwartz justifient la dérivation sous l'intégrale et garantissent que $x\psi$ reste intégrable et de carré intégrable.
+
+## Corrigé 6 — Commutateur et incertitude
+
+Nous avons
+
+$$
+XP\psi=-i\hbar x\psi',
+$$
+
+et
+
+$$
+PX\psi=-i\hbar(\psi+x\psi').
+$$
+
+Donc
+
+$$
+\boxed{
+[X,P]\psi=i\hbar\psi.
+}
+$$
+
+Avec
+
+$$
+A=X-\langle X\rangle,
+\qquad
+B=P-\langle P\rangle,
+$$
+
+Cauchy–Schwarz donne
+
+$$
+\Delta X\Delta P
+\geq
+|\langle A\psi,B\psi\rangle|
+\geq
+|\operatorname{Im}\langle A\psi,B\psi\rangle|.
+$$
+
+Or
+
+$$
+\operatorname{Im}\langle A\psi,B\psi\rangle
+=
+\frac1{2i}\langle[A,B]\rangle
+=
+\frac\hbar2.
+$$
+
+Donc
+
+$$
+\boxed{
+\Delta X\Delta P\geq\frac\hbar2.
+}
+$$
+
+L'égalité exige
+
+$$
+B\psi=i\lambda A\psi,
+$$
+
+ce qui conduit aux paquets gaussiens.
+
+## Corrigé 7 — Énergie cinétique moyenne
+
+En représentation impulsion,
+
+$$
+P^2\widetilde\psi(p)=p^2\widetilde\psi(p).
+$$
+
+Donc
+
+$$
+\boxed{
+\left\langle\frac{P^2}{2m}\right\rangle
+=
+\int\frac{p^2}{2m}|\widetilde\psi(p)|^2dp.
+}
+$$
+
+Pour une distribution gaussienne de moyenne $p_0$ et de variance
+
+$$
+(\Delta P)^2
+=
+\frac{\hbar^2}{4\sigma_x^2},
+$$
+
+nous avons
+
+$$
+\langle P^2\rangle
+=p_0^2+(\Delta P)^2.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\langle H\rangle
+=
+\frac{p_0^2}{2m}
++
+\frac{\hbar^2}{8m\sigma_x^2}.
+}
+$$
+
+Le premier terme est l'énergie associée au mouvement du centre. Le second est l'énergie liée à l'étalement en impulsion.
+
+## Corrigé 8 — Moments sous propagation libre
+
+La densité d'impulsion ne change pas :
+
+$$
+|\widetilde\psi(p,t)|^2
+=|\widetilde\psi(p,0)|^2.
+$$
+
+Donc
+
+$$
+\boxed{
+\langle P\rangle_t
+=
+\int p|\widetilde\psi(p,t)|^2dp
+=
+\langle P\rangle_0.
+}
+$$
+
+En représentation impulsion,
+
+$$
+X=i\hbar\frac d{dp}.
+$$
+
+Écrivons
+
+$$
+\widetilde\psi_t(p)
+=e^{-ip^2t/(2m\hbar)}\widetilde\psi_0(p).
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\frac d{dp}\widetilde\psi_t
+&=
+e^{-ip^2t/(2m\hbar)}
+\left[
+-\frac{ipt}{m\hbar}\widetilde\psi_0
++
+\widetilde\psi_0'
+\right].
+\end{aligned}
+$$
+
+En multipliant par $i\hbar$,
+
+$$
+X\widetilde\psi_t
+=
+e^{-ip^2t/(2m\hbar)}
+\left[
+\frac{pt}{m}\widetilde\psi_0
++
+i\hbar\widetilde\psi_0'
+\right].
+$$
+
+Le facteur de phase disparaît dans le produit scalaire. Ainsi,
+
+$$
+\begin{aligned}
+\langle X\rangle_t
+&=
+\int\overline{\widetilde\psi_0}
+\left[
+\frac{pt}{m}\widetilde\psi_0
++
+i\hbar\widetilde\psi_0'
+\right]dp
+\\
+&=
+\frac{t}{m}\langle P\rangle_0
++
+\langle X\rangle_0.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\langle X\rangle_t
+=
+\langle X\rangle_0
++
+\frac{t}{m}\langle P\rangle_0.
+}
+$$
+
+# 23. Ce qui est acquis
+
+Nous avons construit la transformée de Fourier non comme une recette extérieure, mais comme la transformation unitaire qui diagonalise l'impulsion.
+
+Les résultats essentiels sont :
+
+$$
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{-ipx/\hbar}\psi(x)dx,
+$$
+
+$$
+\psi(x)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int e^{ipx/\hbar}\widetilde\psi(p)dp,
+$$
+
+et
+
+$$
+\int|\psi(x)|^2dx
+=
+\int|\widetilde\psi(p)|^2dp.
+$$
+
+Dans les deux représentations,
+
+$$
+\begin{array}{c|cc}
+&\text{position}&\text{impulsion}\\
+\hline
+X&x&i\hbar\,d/dp\\
+P&-i\hbar\,d/dx&p
+\end{array}
+$$
+
+Les probabilités de mesure sont
+
+$$
+\mathbb P(X\in\Delta)
+=
+\int_\Delta|\psi(x)|^2dx,
+$$
+
+et
+
+$$
+\mathbb P(P\in\Gamma)
+=
+\int_\Gamma|\widetilde\psi(p)|^2dp.
+$$
+
+Nous avons aussi établi :
+
+- la relation entre translation et phase ;
+- la relation entre modulation et déplacement en impulsion ;
+- le commutateur $[X,P]=i\hbar I$ sur un domaine adapté ;
+- l'inégalité $\Delta X\Delta P\geq\hbar/2$ ;
+- le rôle particulier des paquets gaussiens ;
+- la solution de l'évolution libre en représentation impulsion ;
+- le lien entre régularité en position, décroissance en impulsion et domaine de $P$.
+
+La leçon générale est :
+
+$$
+\boxed{
+\text{Fourier ne relie pas deux états :
+il relie deux descriptions spectrales du même état.}
+}
+$$
+
+# 24. Vers le carnet 14
+
+Nous avons utilisé les exponentielles
+
+$$
+e^{ipx/\hbar}
+$$
+
+pour diagonaliser l'impulsion. Nous avons également rencontré l'écriture formelle
+
+$$
+\frac1{2\pi\hbar}
+\int e^{ip(x-y)/\hbar}dp
+=
+\delta(x-y).
+$$
+
+Il reste à comprendre précisément les notations usuelles
+
+$$
+\psi(x)=\langle x|\psi\rangle,
+\qquad
+\widetilde\psi(p)=\langle p|\psi\rangle,
+$$
+
+$$
+\langle x|x'\rangle
+=
+\delta(x-x'),
+$$
+
+et
+
+$$
+\int |x\rangle\langle x|dx
+=I.
+$$
+
+Ces écritures sont extrêmement efficaces, mais elles ne sont pas des sommes et produits ordinaires de vecteurs appartenant à $L^2(\mathbb R)$.
+
+Le carnet 14 introduira :
+
+- les fonctions tests ;
+- les distributions ;
+- le triplet de Gelfand
+  $$
+  \Phi\subset L^2\subset\Phi';
+  $$
+- les kets généralisés $|x\rangle$ et $|p\rangle$ ;
+- la normalisation par la distribution de Dirac ;
+- la résolution de l'identité dans un spectre continu.
+
+Il donnera ainsi un sens précis au langage de Dirac que le présent carnet a volontairement utilisé avec prudence.
+
+# Repères terminologiques français–anglais
+
+| Français | English |
+|---|---|
+| représentation position | position representation |
+| représentation impulsion | momentum representation |
+| transformée de Fourier | Fourier transform |
+| transformée inverse | inverse Fourier transform |
+| théorème d'inversion | Fourier inversion theorem |
+| théorème de Plancherel | Plancherel theorem |
+| nombre d'onde | wave number |
+| fréquence spatiale | spatial frequency |
+| paquet d'ondes | wave packet |
+| onde plane | plane wave |
+| translation | translation |
+| modulation | modulation |
+| générateur infinitésimal | infinitesimal generator |
+| commutateur canonique | canonical commutator |
+| relation d'incertitude | uncertainty relation |
+| état à incertitude minimale | minimum-uncertainty state |
+| propagation libre | free propagation |
+| étalement du paquet | wave-packet spreading |
+| espace de Schwartz | Schwartz space |
+| dérivée faible | weak derivative |
+| repliement spectral | aliasing |
+
+# Sources et prolongements
+
+- A. Bilal, cours *Introduction to Quantum Mechanics I*, ENS-PSL, parties consacrées à la particule sur la droite, à l'impulsion et à la transformée de Fourier.
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I, chapitres sur les représentations et les relations d'incertitude.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*, chapitres sur les symétries, les translations et les représentations continues.
+- B. C. Hall, *Quantum Theory for Mathematicians*, chapitres sur Fourier, les opérateurs position–impulsion et le théorème de Stone.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, vol. II: Fourier Analysis, Self-Adjointness*.
+- G. B. Folland, *Fourier Analysis and Its Applications*.
+- E. M. Stein et R. Shakarchi, *Fourier Analysis: An Introduction*.
+- W. Thirring, *Quantum Mathematical Physics: Atoms, Molecules and Large Systems*.

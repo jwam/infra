@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="430" viewBox="0 0 1150 430">
+  <rect width="100%" height="100%" fill="white"/>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 z" fill="#333"/></marker><style>.txt{font-family:Arial,Helvetica,sans-serif;fill:#222}.label{font-size:22px;font-weight:600}.small{font-size:18px}.box{fill:#f5f5f5;stroke:#555;stroke-width:2;rx:14}.beam{stroke:#4c78a8;stroke-width:8;marker-end:url(#arr)}.field{fill:none;stroke:#d62728;stroke-width:4}.plate{fill:#ddd;stroke:#666;stroke-width:2}</style></defs>
+  <rect x="35" y="145" width="160" height="120" class="box"/><text x="115" y="195" text-anchor="middle" class="txt label">source</text><text x="115" y="225" text-anchor="middle" class="txt small">NH₃</text>
+  <line x1="195" y1="205" x2="330" y2="205" class="beam"/>
+  <rect x="335" y="70" width="250" height="270" class="box"/><text x="460" y="105" text-anchor="middle" class="txt label">sélecteur d’états</text>
+  <path d="M375 135 C420 110 500 110 545 135" class="field"/><path d="M375 275 C420 300 500 300 545 275" class="field"/>
+  <line x1="365" y1="130" x2="365" y2="280" class="plate"/><line x1="555" y1="130" x2="555" y2="280" class="plate"/>
+  <text x="460" y="190" text-anchor="middle" class="txt small">sépare les molécules</text><text x="460" y="218" text-anchor="middle" class="txt small">selon leur état d’inversion</text>
+  <line x1="585" y1="205" x2="720" y2="205" class="beam"/>
+  <rect x="725" y="85" width="300" height="240" class="box"/><text x="875" y="120" text-anchor="middle" class="txt label">cavité micro-onde</text>
+  <path d="M770 205 C800 150 830 260 860 205 C890 150 920 260 950 205 C980 150 1010 260 1040 205" class="field"/>
+  <text x="875" y="285" text-anchor="middle" class="txt small">émission stimulée et amplification</text>
+  <line x1="1025" y1="205" x2="1120" y2="205" class="beam"/>
+  <text x="1080" y="178" text-anchor="middle" class="txt small">signal</text>
+  <text x="575" y="390" text-anchor="middle" class="txt small">Une inversion de population fournit du gain ; la cavité sélectionne et entretient un mode résonant.</text>
+</svg>

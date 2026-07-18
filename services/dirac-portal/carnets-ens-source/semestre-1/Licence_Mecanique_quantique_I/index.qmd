@@ -1,0 +1,115 @@
+---
+title: "Mécanique quantique I"
+subtitle: "Carnets ENS — apprendre à penser en amplitudes, états et observables"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+---
+
+[← Retour au Semestre 1](../index.qmd)
+
+La mécanique quantique oblige à changer de langage : un état organise des amplitudes, une mesure transforme ces amplitudes en probabilités, et la composition de plusieurs systèmes fait apparaître des possibilités qui n'existent pas pour leurs parties prises séparément.
+
+Les seize carnets suivent ce déplacement pas à pas. Ils commencent dans l'espace familier des systèmes à deux états, passent à l'intrication et à l'information quantique, puis construisent le cadre continu nécessaire à la fonction d'onde, aux potentiels et aux approximations.
+
+La collection se lit dans l'ordre. Le premier carnet suit volontairement un parcours unique. À partir du deuxième, trois boutons permettent de choisir une lecture physique, une lecture mathématique ou le cours complet ; le choix reste mémorisé lorsque l'on passe au carnet suivant.
+
+# La collection complète
+
+Trois mouvements structurent le cours. Chacun répond à une difficulté nouvelle plutôt qu'à un simple changement de technique.
+
+## Mouvement I — Deux états et contrôle cohérent
+
+La grammaire quantique se construit ici dans $\mathbb C^2$. La polarisation fait apparaître les amplitudes ; Stern–Gerlach donne un sens physique aux observables ; l’ammoniac introduit l’énergie et l’évolution. Le quatrième carnet rassemble seulement ensuite leur structure commune.
+
+1. [**Polarisation d’un photon**](01-un-photon-deux-sorties.qmd)\
+   *Préparer, mesurer et prévoir*
+
+2. [**Le spin $1/2$**](02-spin-un-demi.qmd)\
+   *De Stern–Gerlach aux observables*
+
+3. [**L’ammoniac, système à deux états**](03-ammoniac-deux-etats.qmd)\
+   *Énergie, effet tunnel et oscillations*
+
+4. [**Mesures et évolution en dimension finie**](04-synthese-dimension-finie.qmd)\
+   *Observables, probabilités et dynamique unitaire*
+
+## Mouvement II — Systèmes composés et information quantique
+
+Deux systèmes quantiques ne se contentent pas de juxtaposer leurs propriétés. Le produit tensoriel mène à l'intrication, aux corrélations de Bell, à la téléportation et au langage graphique des circuits.
+
+5. [**Deux systèmes quantiques**](05-produit-tensoriel-systemes-composes.qmd)\
+   *Des résultats conjoints au produit tensoriel*
+
+6. [**Intrication et états réduits**](06-intrication-etats-reduits.qmd)\
+   *De la paire de Bell à la matrice densité*
+
+7. [**Le test de Bell**](07-epr-bell.qmd)\
+   *Des coïncidences à l’inégalité CHSH*
+
+8. [**Non-clonage et téléportation**](08-non-clonage-teleportation.qmd)\
+   *Ce que la linéarité interdit et ce que l'intrication permet*
+
+9. [**Simplifier un circuit quantique**](09-circuits-calcul-zx.qmd)\
+   *Une introduction concrète au calcul ZX*
+
+   → [**Annexe — L’espace de Hilbert de dimension 2**](annexe-hilbert-dimension-2.qmd)\
+   *Le dictionnaire entre $\mathbb C^2$, la sphère de Bloch et les systèmes à deux états*
+
+Le calcul ZX appartient au tronc commun du cours : il ne constitue pas un interlude facultatif, mais une autre manière d'effectuer et de simplifier exactement les calculs quantiques.
+
+L’annexe clôt le mouvement fini en réunissant, sous forme d’aide-mémoire, les différentes représentations d’un état, les opérateurs de Pauli, les mesures, les états mixtes et la dynamique d’un système à deux niveaux.
+
+## Mouvement III — Dimension infinie, représentations et dynamique
+
+La particule sur une droite impose de passer des colonnes finies aux fonctions d'onde. Ce mouvement construit d'abord les outils du continu, puis revient à la dynamique concrète : propagation, confinement, effet tunnel, oscillateur et perturbations.
+
+10. [**De $\mathbb C^N$ à l'espace de Hilbert infini**](10-hilbert-dimension-infinie.qmd)\
+    *Que devient un état lorsque ses coordonnées sont indexées continûment ?*
+
+    → [**Annexe — Les deux types d'espaces de Hilbert**](annexe-classification-espaces-hilbert.qmd)\
+    *Pourquoi $L^2(\mathbb R)$ et $\ell^2(\mathbb N)$ décrivent-ils la même géométrie abstraite ?*
+
+11. [**Opérateurs, domaines et auto-adjonction**](11-operateurs-domaines-autoadjonction.qmd)\
+    *Une formule différentielle suffit-elle à définir une observable ?*
+
+12. [**Théorème spectral et mesures quantiques**](12-theoreme-spectral-mesures.qmd)\
+    *Comment diagonaliser lorsqu'une liste de vecteurs propres ne suffit plus ?*
+
+13. [**Position, impulsion et transformée de Fourier**](13-position-impulsion-fourier.qmd)\
+    *Deux représentations d'un même état*
+
+14. [**Bases impropres $|x\rangle$ et $|p\rangle$**](14-bases-impropres-x-p.qmd)\
+    *Donner un sens précis aux écritures du spectre continu*
+
+15. [**Équation de Schrödinger et potentiels unidimensionnels**](15-schrodinger-potentiels-1d.qmd)\
+    *Comment un potentiel transforme-t-il une onde quantique ?*
+
+16. [**Oscillateur harmonique et théorie des perturbations**](16-oscillateur-perturbations.qmd)\
+    *Du modèle exactement soluble aux systèmes réels*
+
+# Lire sans vouloir tout absorber d'un coup
+
+::: {.callout-tip title="Choisir une profondeur sans perdre le fil"}
+Le carnet 01 conserve un parcours guidé commun. À partir du carnet 02 :
+
+- Le **parcours physique** conserve les expériences, les modèles et les prédictions indispensables.
+- Le **parcours mathématique** reprend ce socle et révèle les démonstrations, domaines et constructions plus abstraites.
+- Le **cours complet** affiche aussi tous les approfondissements, mini-labs, exercices et corrigés.
+
+Dans le carnet 16, ces trois choix matérialisent en plus les trois niveaux : oscillateur harmonique, perturbations stationnaires, puis perturbations dépendantes du temps.
+:::
+
+Dans tous les cas, la première question à se poser reste la même : **quel problème physique oblige à introduire la notion suivante ?** Les démonstrations techniques deviennent beaucoup plus lisibles lorsque cette nécessité est déjà claire.
+
+Les exercices et mini-labs servent ensuite à vérifier que les notions ne restent pas seulement verbales : ils font passer des idées aux calculs, puis des calculs aux prédictions.
+
+# Et après ?
+
+Cette première collection construit les fondations nécessaires à Mécanique quantique II : symétries et rotations en trois dimensions, addition des moments cinétiques, potentiels centraux et atome d'hydrogène.
+
+[Commencer la collection : **Polarisation d’un photon**](01-un-photon-deux-sorties.qmd)

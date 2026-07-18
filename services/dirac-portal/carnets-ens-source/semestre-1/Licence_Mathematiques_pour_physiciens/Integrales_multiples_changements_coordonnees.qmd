@@ -1,0 +1,875 @@
+---
+title: 'Intégrales multiples et changements de coordonnées'
+subtitle: "Comment une mesure locale devient-elle un volume global ?"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+
+> **Idée directrice.** Une intégrale multiple additionne des contributions locales. Lorsqu’on change de coordonnées, il faut corriger la taille des petits volumes. La différentielle décrit la déformation locale ; son déterminant en mesure le facteur volumique.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Nous voudrions calculer une aire, un volume, une masse ou une charge dans les coordonnées les mieux adaptées au problème. Le danger est de remplacer naïvement $dx\,dy$ par $dr\,d\theta$ ou $dx\,dy\,dz$ par $dr\,d\theta\,d\varphi$ sans tenir compte de la déformation locale des cellules.
+
+La structure qui rend le changement légitime est le **jacobien**, c’est-à-dire le déterminant de la différentielle locale.
+:::
+
+# Pourquoi plusieurs intégrales ?
+
+## De la somme discrète à la masse continue
+
+Pour des masses ponctuelles $m_i$ placées en $x_i$, la masse totale est
+
+$$
+M=\sum_i m_i.
+$$
+
+Pour une densité linéique $\lambda(x)$,
+
+$$
+M=\int_I\lambda(x)\,dx.
+$$
+
+Pour une densité surfacique $\sigma(x,y)$,
+
+$$
+M=\iint_D\sigma(x,y)\,dx\,dy.
+$$
+
+Pour une densité volumique $\rho(x,y,z)$,
+
+$$
+M=\iiint_\Omega\rho(x,y,z)\,dx\,dy\,dz.
+$$
+
+L’intégrale multiple n’est pas une intégrale ordinaire répétée par goût formel. Elle additionne des contributions distribuées sur un espace de dimension supérieure.
+
+## Le rôle de la mesure
+
+Une intégrale est toujours relative à une mesure. Sur $\mathbb R^n$, la mesure de Lebesgue standard s’écrit symboliquement
+
+$$
+d^nx=dx^1\cdots dx^n.
+$$
+
+Elle mesure les volumes dans les coordonnées cartésiennes. En changeant de coordonnées, les mêmes régions physiques sont décrites par d’autres paramètres : la densité volumique de la mesure doit alors changer.
+
+# Intégrales itérées : Tonelli et Fubini
+
+## Tonelli pour les fonctions positives
+
+Si $f\geq0$ est mesurable sur $X\times Y$, alors
+
+$$
+\int_{X\times Y}f\,d(\mu\otimes\nu)
+=
+\int_X\left(\int_Yf(x,y)\,d\nu(y)\right)d\mu(x),
+$$
+
+même si l’intégrale vaut $+\infty$.
+
+Tonelli permet de permuter les intégrations pour les fonctions positives.
+
+## Fubini pour les fonctions intégrables
+
+Si
+
+$$
+\int_{X\times Y}|f|\,d(\mu\otimes\nu)<\infty,
+$$
+
+alors les intégrales itérées existent presque partout et
+
+$$
+\int_{X\times Y}f
+=
+\int_X\left(\int_Yf(x,y)\,dy\right)dx
+=
+\int_Y\left(\int_Xf(x,y)\,dx\right)dy.
+$$
+
+::: {.callout-warning title="Pourquoi l’intégrabilité absolue compte"}
+Sans intégrabilité absolue, changer l’ordre d’intégration peut modifier la valeur ou rendre une intégrale divergente. Le carnet 02 a déjà montré le même phénomène pour les séries et les limites : les permutations d’opérations exigent des hypothèses.
+:::
+
+## Exemple : intégrale sur un triangle
+
+Soit
+
+$$
+D=\{(x,y):0\leq x\leq1,\ 0\leq y\leq1-x\}.
+$$
+
+Alors
+
+$$
+\iint_D(x+y)\,dx\,dy
+=
+\int_0^1\int_0^{1-x}(x+y)\,dy\,dx.
+$$
+
+L’intégrale intérieure vaut
+
+$$
+x(1-x)+\frac12(1-x)^2.
+$$
+
+Après simplification,
+
+$$
+x-x^2+\frac12- x+\frac12x^2
+=
+\frac12-\frac12x^2.
+$$
+
+Donc
+
+$$
+\iint_D(x+y)\,dx\,dy
+=
+\int_0^1\left(\frac12-\frac12x^2\right)dx
+=
+\frac12-\frac16
+=
+\frac13.
+$$
+
+# Le déterminant comme facteur de volume
+
+## Une application linéaire transforme un petit parallélépipède
+
+Soit $A:\mathbb R^n\to\mathbb R^n$ linéaire. Le cube unité engendré par $(e_1,\dots,e_n)$ devient le parallélépipède engendré par
+
+$$
+Ae_1,\dots,Ae_n.
+$$
+
+Son volume orienté est
+
+$$
+\det A.
+$$
+
+Le volume géométrique non orienté est
+
+$$
+|\det A|.
+$$
+
+Ainsi,
+
+$$
+\boxed{\operatorname{Vol}(A(E))=|\det A|\operatorname{Vol}(E).}
+$$
+
+## Trois exemples simples
+
+### Dilatation isotrope
+
+Pour $A=\lambda I$ dans $\mathbb R^n$,
+
+$$
+\det A=\lambda^n.
+$$
+
+Toutes les longueurs sont multipliées par $|\lambda|$, donc les volumes par $|\lambda|^n$.
+
+### Cisaillement
+
+En dimension deux,
+
+$$
+A=
+\begin{pmatrix}
+1&s\\0&1
+\end{pmatrix},
+\qquad
+\det A=1.
+$$
+
+La forme change, mais l’aire est conservée.
+
+### Rotation
+
+Pour une rotation $R$,
+
+$$
+\det R=1.
+$$
+
+Les volumes sont conservés avec orientation.
+
+# D’une transformation non linéaire à sa différentielle
+
+Soit
+
+$$
+\Phi:U\subset\mathbb R^n\to V\subset\mathbb R^n.
+$$
+
+Au voisinage d’un point $u$,
+
+$$
+\Phi(u+h)
+=
+\Phi(u)+d\Phi_u(h)+o(\|h\|).
+$$
+
+Une petite cellule autour de $u$ est donc, au premier ordre, transformée par l’application linéaire $d\Phi_u$.
+
+Son volume est multiplié localement par
+
+$$
+|\det d\Phi_u|
+=
+|\det J_\Phi(u)|.
+$$
+
+C’est l’origine du jacobien.
+
+# Théorème de changement de variables
+
+Sous des hypothèses régulières adaptées — typiquement $\Phi$ difféomorphisme $C^1$ entre ouverts —,
+
+$$
+\boxed{
+\int_V f(x)\,dx
+=
+\int_U f(\Phi(u))\,|\det J_\Phi(u)|\,du.
+}
+$$
+
+Le facteur absolu garantit que la mesure de volume reste positive, même si la transformation renverse l’orientation.
+
+::: {.callout-warning title="Trois vérifications avant de changer de variables"}
+1. La transformation couvre-t-elle exactement le domaine, sans oubli ni multiplicité non contrôlée ?
+2. Où le jacobien s’annule-t-il ?
+3. Les bornes décrivent-elles correctement l’image du domaine ?
+:::
+
+# Coordonnées polaires
+
+## La transformation
+
+On pose
+
+$$
+x=r\cos\theta,
+\qquad
+y=r\sin\theta.
+$$
+
+La jacobienne est
+
+$$
+J(r,\theta)
+=
+\begin{pmatrix}
+\cos\theta&-r\sin\theta\\
+\sin\theta&r\cos\theta
+\end{pmatrix}.
+$$
+
+Son déterminant vaut
+
+$$
+\det J
+=
+r\cos^2\theta+r\sin^2\theta
+=r.
+$$
+
+Ainsi,
+
+$$
+\boxed{dx\,dy=r\,dr\,d\theta.}
+$$
+
+## Lecture géométrique
+
+Une petite variation $dr$ produit un côté radial de longueur $dr$. Une petite variation angulaire $d\theta$ produit un arc de longueur approximative
+
+$$
+r\,d\theta.
+$$
+
+L’aire de la petite cellule est donc
+
+$$
+dr\times r\,d\theta=r\,dr\,d\theta.
+$$
+
+Le déterminant confirme cette géométrie locale.
+
+## Aire du disque
+
+Pour le disque de rayon $R$,
+
+$$
+\operatorname{Aire}(D_R)
+=
+\int_0^{2\pi}\int_0^R r\,dr\,d\theta.
+$$
+
+Donc
+
+$$
+\operatorname{Aire}(D_R)
+=
+2\pi\frac{R^2}{2}
+=
+\pi R^2.
+$$
+
+## Intégrale gaussienne en dimension deux
+
+Posons
+
+$$
+I=\int_{-\infty}^{\infty}e^{-x^2}\,dx.
+$$
+
+Alors
+
+$$
+I^2
+=
+\iint_{\mathbb R^2}e^{-(x^2+y^2)}\,dx\,dy.
+$$
+
+En polaires,
+
+$$
+I^2
+=
+\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,dr\,d\theta.
+$$
+
+Avec $u=r^2$, $du=2r\,dr$,
+
+$$
+\int_0^\infty e^{-r^2}r\,dr
+=
+\frac12.
+$$
+
+Donc
+
+$$
+I^2=2\pi\cdot\frac12=\pi,
+$$
+
+et
+
+$$
+\boxed{I=\sqrt\pi.}
+$$
+
+# Coordonnées cylindriques
+
+On pose
+
+$$
+x=r\cos\theta,
+\qquad
+y=r\sin\theta,
+\qquad z=z.
+$$
+
+Le jacobien vaut
+
+$$
+\boxed{dx\,dy\,dz=r\,dr\,d\theta\,dz.}
+$$
+
+## Volume d’un cylindre
+
+Pour un cylindre de rayon $R$ et hauteur $H$,
+
+$$
+V
+=
+\int_0^H\int_0^{2\pi}\int_0^R r\,dr\,d\theta\,dz
+=
+H\cdot2\pi\cdot\frac{R^2}{2}.
+$$
+
+Ainsi,
+
+$$
+\boxed{V=\pi R^2H.}
+$$
+
+## Moment d’inertie autour de l’axe
+
+Pour une densité uniforme $\rho$,
+
+$$
+I_z
+=
+\iiint_\Omega r^2\rho\,dV.
+$$
+
+Donc
+
+$$
+I_z
+=
+\rho\int_0^H\int_0^{2\pi}\int_0^R r^2\,r\,dr\,d\theta\,dz.
+$$
+
+On obtient
+
+$$
+I_z
+=
+\rho H(2\pi)\frac{R^4}{4}
+=
+\frac12\rho\pi R^2H\,R^2.
+$$
+
+Comme $M=\rho\pi R^2H$,
+
+$$
+\boxed{I_z=\frac12MR^2.}
+$$
+
+# Coordonnées sphériques
+
+Nous adoptons la convention
+
+$$
+x=r\sin\theta\cos\varphi,
+$$
+
+$$
+y=r\sin\theta\sin\varphi,
+$$
+
+$$
+z=r\cos\theta,
+$$
+
+avec
+
+$$
+r\geq0,
+\qquad0\leq\theta\leq\pi,
+\qquad0\leq\varphi<2\pi.
+$$
+
+Le jacobien vaut
+
+$$
+\boxed{dx\,dy\,dz=r^2\sin\theta\,dr\,d\theta\,d\varphi.}
+$$
+
+## Lecture géométrique
+
+Les trois petites longueurs sont approximativement
+
+$$
+dr,
+\qquad
+r\,d\theta,
+\qquad
+r\sin\theta\,d\varphi.
+$$
+
+Le volume élémentaire est leur produit :
+
+$$
+r^2\sin\theta\,dr\,d\theta\,d\varphi.
+$$
+
+## Volume de la boule
+
+Pour une boule de rayon $R$,
+
+$$
+V
+=
+\int_0^R\int_0^\pi\int_0^{2\pi}
+r^2\sin\theta\,d\varphi\,d\theta\,dr.
+$$
+
+Les trois facteurs valent
+
+$$
+\int_0^Rr^2dr=\frac{R^3}{3},
+$$
+
+$$
+\int_0^\pi\sin\theta\,d\theta=2,
+$$
+
+$$
+\int_0^{2\pi}d\varphi=2\pi.
+$$
+
+Donc
+
+$$
+\boxed{V=\frac{4\pi R^3}{3}.}
+$$
+
+## Moment d’inertie d’une boule homogène
+
+Autour de l’axe $z$, la distance à l’axe vaut
+
+$$
+r_\perp=r\sin\theta.
+$$
+
+Ainsi,
+
+$$
+I_z
+=
+\rho\iiint_Br^2\sin^2\theta\,dV.
+$$
+
+Donc
+
+$$
+I_z
+=
+\rho
+\int_0^Rr^4dr
+\int_0^\pi\sin^3\theta\,d\theta
+\int_0^{2\pi}d\varphi.
+$$
+
+Or
+
+$$
+\int_0^Rr^4dr=\frac{R^5}{5},
+\qquad
+\int_0^\pi\sin^3\theta\,d\theta=\frac43.
+$$
+
+D’où
+
+$$
+I_z
+=
+\rho\frac{R^5}{5}\frac43(2\pi)
+=
+\frac{8\pi\rho R^5}{15}.
+$$
+
+Comme
+
+$$
+M=\frac{4\pi\rho R^3}{3},
+$$
+
+on obtient
+
+$$
+\boxed{I_z=\frac25MR^2.}
+$$
+
+# Le jacobien comme déterminant et comme forme volume
+
+## L’écriture avec les différentielles
+
+Si
+
+$$
+x^i=x^i(y^1,\dots,y^n),
+$$
+
+alors
+
+$$
+dx^i
+=
+\sum_j
+\frac{\partial x^i}{\partial y^j}dy^j.
+$$
+
+En prenant le produit extérieur,
+
+$$
+dx^1\wedge\cdots\wedge dx^n
+=
+\det\left(\frac{\partial x}{\partial y}\right)
+ dy^1\wedge\cdots\wedge dy^n.
+$$
+
+Le déterminant apparaît parce que le produit extérieur est multilinéaire et alterné.
+
+## Pourquoi l’intégrale utilise la valeur absolue
+
+La forme volume orientée change de signe si l’orientation est inversée. Une mesure ordinaire reste positive. C’est pourquoi le théorème de changement de variables emploie
+
+$$
+\left|\det\frac{\partial x}{\partial y}\right|.
+$$
+
+# Coordonnées singulières et multiplicités
+
+## L’origine en polaires
+
+À $r=0$, toutes les valeurs de $\theta$ décrivent le même point. La transformation n’est pas injective et son jacobien s’annule.
+
+Cela n’empêche pas l’intégration, car cet ensemble singulier est de mesure nulle. Mais il faut le reconnaître.
+
+## Les pôles en sphériques
+
+À $\theta=0$ et $\theta=\pi$, l’angle $\varphi$ n’est plus déterminé. Le facteur
+
+$$
+\sin\theta
+$$
+
+s’annule précisément à ces endroits.
+
+## Compter plusieurs fois un domaine
+
+Si l’on prend
+
+$$
+0\leq r\leq R,
+\qquad0\leq\theta\leq4\pi,
+$$
+
+le disque est parcouru deux fois. Le jacobien ne corrige pas cette multiplicité. Les bornes doivent être choisies avec soin.
+
+# Intégrales de surface
+
+## Paramétrisation
+
+Soit une surface paramétrée par
+
+$$
+X(u,v)\in\mathbb R^3.
+$$
+
+Les vecteurs tangents sont
+
+$$
+X_u=\frac{\partial X}{\partial u},
+\qquad
+X_v=\frac{\partial X}{\partial v}.
+$$
+
+L’aire élémentaire vaut
+
+$$
+\boxed{dS=\|X_u\times X_v\|\,du\,dv.}
+$$
+
+## Exemple : sphère de rayon $R$
+
+La paramétrisation est
+
+$$
+X(\theta,\varphi)
+=
+R
+\begin{pmatrix}
+\sin\theta\cos\varphi\\
+\sin\theta\sin\varphi\\
+\cos\theta
+\end{pmatrix}.
+$$
+
+On trouve
+
+$$
+\|X_\theta\times X_\varphi\|
+=
+R^2\sin\theta.
+$$
+
+Ainsi,
+
+$$
+\operatorname{Aire}(S_R)
+=
+\int_0^\pi\int_0^{2\pi}R^2\sin\theta\,d\varphi\,d\theta
+=4\pi R^2.
+$$
+
+# Trois applications physiques
+
+## Centre de masse
+
+Pour une densité $\rho(x)$ sur $\Omega$,
+
+$$
+M=\int_\Omega\rho\,dV,
+$$
+
+et
+
+$$
+r_G
+=
+\frac1M\int_\Omega r\,\rho(r)\,dV.
+$$
+
+Le choix de coordonnées doit respecter les symétries de $\rho$ et de $\Omega$.
+
+## Charge totale et potentiel
+
+Pour une densité de charge $\rho$,
+
+$$
+Q=\int_\Omega\rho\,dV.
+$$
+
+Le potentiel électrostatique est
+
+$$
+V(r)
+=
+\frac1{4\pi\varepsilon_0}
+\int_\Omega
+\frac{\rho(r')}{\|r-r'\|}
+\,dV'.
+$$
+
+Les coordonnées sphériques deviennent naturelles si la distribution est radiale.
+
+## Normalisation d’une fonction d’onde
+
+En trois dimensions,
+
+$$
+\int_{\mathbb R^3}|\psi(r)|^2\,d^3r=1.
+$$
+
+Pour un état sphériquement symétrique,
+
+$$
+1
+=
+4\pi\int_0^\infty|\psi(r)|^2r^2dr.
+$$
+
+Le facteur $r^2$ ne vient pas de la fonction d’onde, mais de la mesure volumique.
+
+# Mini-lab : une région vue dans deux systèmes de coordonnées
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+r = np.linspace(0.2, 2.0, 8)
+theta = np.linspace(0, 2*np.pi, 17)
+
+fig, ax = plt.subplots(figsize=(6, 6))
+for rv in r:
+    ax.plot(rv*np.cos(theta), rv*np.sin(theta))
+for tv in theta[:-1]:
+    ax.plot([0, 2*np.cos(tv)], [0, 2*np.sin(tv)])
+
+ax.set_aspect("equal")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.set_title("Une grille régulière en $(r,\\theta)$ devient non uniforme dans le plan")
+plt.show()
+```
+
+::: {.callout-question title="À observer"}
+Pourquoi les cellules proches de l’origine ont-elles une aire plus petite ? Comment cela se lit-il dans le facteur $r$ ?
+:::
+
+# Synthèse
+
+Le changement de variables relie trois idées :
+
+$$
+\text{différentielle locale}
+\longrightarrow
+\text{déformation linéaire}
+\longrightarrow
+\text{facteur de volume }|\det J|.
+$$
+
+::: {.callout-important title="À retenir"}
+- Tonelli et Fubini autorisent les intégrales itérées sous des hypothèses précises.
+- Le déterminant mesure la variation de volume d’une application linéaire.
+- Une transformation non linéaire est localement remplacée par sa différentielle.
+- En polaires, $dx\,dy=r\,dr\,d\theta$.
+- En sphériques, $dV=r^2\sin\theta\,dr\,d\theta\,d\varphi$.
+- Les bornes, les singularités de coordonnées et les multiplicités doivent être contrôlées.
+- L’identité avec les formes différentielles explique intrinsèquement l’apparition du déterminant.
+:::
+
+# Vers le carnet suivant
+
+[Lire le carnet suivant : Probabilités comme théorie de la mesure](Probabilites_mesure.qmd).
+
+Une densité positive normalisée peut être interprétée comme une loi de probabilité. Les intégrales multiples deviendront alors des espérances, les ensembles mesurables deviendront des événements, et les applications mesurables deviendront des variables aléatoires.
+
+La prochaine question sera :
+
+> Comment la théorie de la mesure permet-elle de quantifier l’incertitude sans la réduire à une simple densité ?
+
+# Exercices guidés
+
+## Exercice 1 — Changer l’ordre d’intégration
+
+Réécrire
+
+$$
+\int_0^1\int_x^1f(x,y)\,dy\,dx
+$$
+
+en intégrant d’abord par rapport à $x$.
+
+## Exercice 2 — Ellipse
+
+Calculer l’aire de
+
+$$
+\frac{x^2}{a^2}+\frac{y^2}{b^2}\leq1
+$$
+
+avec le changement
+
+$$
+x=ar\cos\theta,
+\qquad y=br\sin\theta.
+$$
+
+## Exercice 3 — Volume d’un ellipsoïde
+
+Calculer le volume de
+
+$$
+\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\leq1.
+$$
+
+## Exercice 4 — Densité radiale
+
+Soit
+
+$$
+\rho(r)=\rho_0e^{-r/a}
+$$
+
+dans $\mathbb R^3$. Calculer la masse totale.
+
+## Exercice 5 — Surface d’un graphe
+
+Pour une surface $z=f(x,y)$, montrer que
+
+$$
+dS=\sqrt{1+|\nabla f|^2}\,dx\,dy.
+$$

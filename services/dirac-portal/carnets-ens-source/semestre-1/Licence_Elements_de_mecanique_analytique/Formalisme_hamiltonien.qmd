@@ -1,0 +1,48 @@
+---
+title: "Formalisme hamiltonien"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Le formalisme hamiltonien decrit la dynamique dans l'espace des phases. Les coordonnees et les moments deviennent les variables fondamentales.
+:::
+
+## Equations de Hamilton
+
+Pour un hamiltonien $H(q,p,t)$,
+
+$$
+\dot q_i = \frac{\partial H}{\partial p_i},
+\qquad
+\dot p_i = -\frac{\partial H}{\partial q_i}.
+$$
+
+Ces equations remplacent une equation du second ordre par deux equations du premier ordre.
+
+## Energie et generateur
+
+Quand le lagrangien ne depend pas explicitement du temps et que la transformee de Legendre est reguliere, le hamiltonien coincide souvent avec l'energie totale.
+
+Mais son role plus profond est de generer le flot dans l'espace des phases.
+
+## Pourquoi c'est utile
+
+Le formalisme hamiltonien prepare :
+
+- les crochets de Poisson ;
+- le theoreme de Liouville ;
+- les transformations canoniques ;
+- le pont vers la quantification.
+
+## A retenir
+
+- Les variables naturelles sont $(q,p)$.
+- Le hamiltonien genere la dynamique.
+- Les equations de Hamilton sont du premier ordre.
+
+## Liens utiles
+
+- [Transformee de Legendre](Transformee_de_Legendre.qmd)
+- [Crochets de Poisson](Crochets_de_Poisson.qmd)

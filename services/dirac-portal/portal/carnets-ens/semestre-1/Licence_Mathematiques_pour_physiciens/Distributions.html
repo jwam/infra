@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Une introduction progressive aux distributions ordinaires et tempérées, fondée sur la dualité, la dérivation faible, Dirac, les sauts et la convergence dans les espaces duaux.">
+
+<title>Les distributions – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#deux-objets-face-à-face-espace-et-dual" id="toc-deux-objets-face-à-face-espace-et-dual" class="nav-link active" data-scroll-target="#deux-objets-face-à-face-espace-et-dual">Deux objets face à face : espace et dual</a></li>
+  <li><a href="#ce-que-la-dimension-infinie-change" id="toc-ce-que-la-dimension-infinie-change" class="nav-link" data-scroll-target="#ce-que-la-dimension-infinie-change">Ce que la dimension infinie change</a>
+  <ul class="collapse">
+  <li><a href="#dual-algébrique-et-dual-continu" id="toc-dual-algébrique-et-dual-continu" class="nav-link" data-scroll-target="#dual-algébrique-et-dual-continu">Dual algébrique et dual continu</a></li>
+  <li><a href="#le-dual-dépend-de-la-topologie" id="toc-le-dual-dépend-de-la-topologie" class="nav-link" data-scroll-target="#le-dual-dépend-de-la-topologie">Le dual dépend de la topologie</a></li>
+  <li><a href="#la-dimension-infinie-agrandit-les-possibilités" id="toc-la-dimension-infinie-agrandit-les-possibilités" class="nav-link" data-scroll-target="#la-dimension-infinie-agrandit-les-possibilités">La dimension infinie agrandit les possibilités</a></li>
+  </ul></li>
+  <li><a href="#choisir-lespace-de-départ-cest-choisir-le-dual" id="toc-choisir-lespace-de-départ-cest-choisir-le-dual" class="nav-link" data-scroll-target="#choisir-lespace-de-départ-cest-choisir-le-dual">Choisir l’espace de départ, c’est choisir le dual</a>
+  <ul class="collapse">
+  <li><a href="#le-cas-de-l2" id="toc-le-cas-de-l2" class="nav-link" data-scroll-target="#le-cas-de-l2">Le cas de <span class="math inline">\(L^2\)</span></a></li>
+  <li><a href="#le-cas-des-fonctions-continues" id="toc-le-cas-des-fonctions-continues" class="nav-link" data-scroll-target="#le-cas-des-fonctions-continues">Le cas des fonctions continues</a></li>
+  <li><a href="#le-cas-des-fonctions-lisses-à-support-compact" id="toc-le-cas-des-fonctions-lisses-à-support-compact" class="nav-link" data-scroll-target="#le-cas-des-fonctions-lisses-à-support-compact">Le cas des fonctions lisses à support compact</a></li>
+  <li><a href="#le-cas-des-fonctions-de-schwartz" id="toc-le-cas-des-fonctions-de-schwartz" class="nav-link" data-scroll-target="#le-cas-des-fonctions-de-schwartz">Le cas des fonctions de Schwartz</a></li>
+  </ul></li>
+  <li><a href="#fonctions-et-distributions-ont-le-même-statut" id="toc-fonctions-et-distributions-ont-le-même-statut" class="nav-link" data-scroll-target="#fonctions-et-distributions-ont-le-même-statut">Fonctions et distributions ont le même statut</a>
+  <ul class="collapse">
+  <li><a href="#distributions-régulières" id="toc-distributions-régulières" class="nav-link" data-scroll-target="#distributions-régulières">Distributions régulières</a></li>
+  <li><a href="#distributions-singulières" id="toc-distributions-singulières" class="nav-link" data-scroll-target="#distributions-singulières">Distributions singulières</a></li>
+  </ul></li>
+  <li><a href="#les-distributions-ordinaires" id="toc-les-distributions-ordinaires" class="nav-link" data-scroll-target="#les-distributions-ordinaires">Les distributions ordinaires</a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-des-fonctions-infiniment-lisses" id="toc-pourquoi-des-fonctions-infiniment-lisses" class="nav-link" data-scroll-target="#pourquoi-des-fonctions-infiniment-lisses">Pourquoi des fonctions infiniment lisses ?</a></li>
+  <li><a href="#pourquoi-un-support-compact" id="toc-pourquoi-un-support-compact" class="nav-link" data-scroll-target="#pourquoi-un-support-compact">Pourquoi un support compact ?</a></li>
+  <li><a href="#que-signifie-la-continuité-sur-mathcal-d" id="toc-que-signifie-la-continuité-sur-mathcal-d" class="nav-link" data-scroll-target="#que-signifie-la-continuité-sur-mathcal-d">Que signifie la continuité sur <span class="math inline">\(\mathcal D\)</span> ?</a></li>
+  </ul></li>
+  <li><a href="#les-distributions-tempérées" id="toc-les-distributions-tempérées" class="nav-link" data-scroll-target="#les-distributions-tempérées">Les distributions tempérées</a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-cette-décroissance-rapide" id="toc-pourquoi-cette-décroissance-rapide" class="nav-link" data-scroll-target="#pourquoi-cette-décroissance-rapide">Pourquoi cette décroissance rapide ?</a></li>
+  <li><a href="#une-distribution-ordinaire-qui-nest-pas-tempérée" id="toc-une-distribution-ordinaire-qui-nest-pas-tempérée" class="nav-link" data-scroll-target="#une-distribution-ordinaire-qui-nest-pas-tempérée">Une distribution ordinaire qui n’est pas tempérée</a></li>
+  <li><a href="#application-physique-londe-plane" id="toc-application-physique-londe-plane" class="nav-link" data-scroll-target="#application-physique-londe-plane">Application physique : l’onde plane</a></li>
+  </ul></li>
+  <li><a href="#dirac-comme-covecteur-singulier" id="toc-dirac-comme-covecteur-singulier" class="nav-link" data-scroll-target="#dirac-comme-covecteur-singulier">Dirac comme covecteur singulier</a>
+  <ul class="collapse">
+  <li><a href="#linéarité" id="toc-linéarité" class="nav-link" data-scroll-target="#linéarité">Linéarité</a></li>
+  <li><a href="#continuité" id="toc-continuité" class="nav-link" data-scroll-target="#continuité">Continuité</a></li>
+  <li><a href="#dirac-nest-pas-une-fonction" id="toc-dirac-nest-pas-une-fonction" class="nav-link" data-scroll-target="#dirac-nest-pas-une-fonction">Dirac n’est pas une fonction</a></li>
+  <li><a href="#application-physique-masse-ponctuelle" id="toc-application-physique-masse-ponctuelle" class="nav-link" data-scroll-target="#application-physique-masse-ponctuelle">Application physique : masse ponctuelle</a></li>
+  </ul></li>
+  <li><a href="#dérivation-par-dualité" id="toc-dérivation-par-dualité" class="nav-link" data-scroll-target="#dérivation-par-dualité">Dérivation par dualité</a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-cette-définition-est-naturelle" id="toc-pourquoi-cette-définition-est-naturelle" class="nav-link" data-scroll-target="#pourquoi-cette-définition-est-naturelle">Pourquoi cette définition est naturelle</a></li>
+  <li><a href="#dérivée-de-dirac" id="toc-dérivée-de-dirac" class="nav-link" data-scroll-target="#dérivée-de-dirac">Dérivée de Dirac</a></li>
+  <li><a href="#application-physique-dipôle-ponctuel" id="toc-application-physique-dipôle-ponctuel" class="nav-link" data-scroll-target="#application-physique-dipôle-ponctuel">Application physique : dipôle ponctuel</a></li>
+  </ul></li>
+  <li><a href="#heaviside-sauts-et-sources-surfaciques" id="toc-heaviside-sauts-et-sources-surfaciques" class="nav-link" data-scroll-target="#heaviside-sauts-et-sources-surfaciques">Heaviside, sauts et sources surfaciques</a>
+  <ul class="collapse">
+  <li><a href="#fonction-régulière-par-morceaux" id="toc-fonction-régulière-par-morceaux" class="nav-link" data-scroll-target="#fonction-régulière-par-morceaux">Fonction régulière par morceaux</a></li>
+  <li><a href="#interface-entre-deux-milieux" id="toc-interface-entre-deux-milieux" class="nav-link" data-scroll-target="#interface-entre-deux-milieux">Interface entre deux milieux</a></li>
+  <li><a href="#sources-surfaciques" id="toc-sources-surfaciques" class="nav-link" data-scroll-target="#sources-surfaciques">Sources surfaciques</a></li>
+  </ul></li>
+  <li><a href="#convergence-dans-un-dual" id="toc-convergence-dans-un-dual" class="nav-link" data-scroll-target="#convergence-dans-un-dual">Convergence dans un dual</a>
+  <ul class="collapse">
+  <li><a href="#concentration-vers-dirac" id="toc-concentration-vers-dirac" class="nav-link" data-scroll-target="#concentration-vers-dirac">Concentration vers Dirac</a></li>
+  </ul></li>
+  <li><a href="#la-chaîne-des-espaces" id="toc-la-chaîne-des-espaces" class="nav-link" data-scroll-target="#la-chaîne-des-espaces">La chaîne des espaces</a></li>
+  <li><a href="#ce-que-lon-peut-faire-et-ce-qui-résiste-encore" id="toc-ce-que-lon-peut-faire-et-ce-qui-résiste-encore" class="nav-link" data-scroll-target="#ce-que-lon-peut-faire-et-ce-qui-résiste-encore">Ce que l’on peut faire — et ce qui résiste encore</a>
+  <ul class="collapse">
+  <li><a href="#multiplier-par-une-fonction-lisse" id="toc-multiplier-par-une-fonction-lisse" class="nav-link" data-scroll-target="#multiplier-par-une-fonction-lisse">Multiplier par une fonction lisse</a></li>
+  <li><a href="#multiplier-deux-distributions" id="toc-multiplier-deux-distributions" class="nav-link" data-scroll-target="#multiplier-deux-distributions">Multiplier deux distributions</a></li>
+  <li><a href="#support-dune-distribution" id="toc-support-dune-distribution" class="nav-link" data-scroll-target="#support-dune-distribution">Support d’une distribution</a></li>
+  </ul></li>
+  <li><a href="#ouverture-vers-les-bases-impropres" id="toc-ouverture-vers-les-bases-impropres" class="nav-link" data-scroll-target="#ouverture-vers-les-bases-impropres">Ouverture vers les bases impropres</a></li>
+  <li><a href="#pourquoi-ces-concepts-sont-apparus-historiquement" id="toc-pourquoi-ces-concepts-sont-apparus-historiquement" class="nav-link" data-scroll-target="#pourquoi-ces-concepts-sont-apparus-historiquement">Pourquoi ces concepts sont apparus historiquement</a>
+  <ul class="collapse">
+  <li><a href="#les-sources-ponctuelles-avant-la-théorie" id="toc-les-sources-ponctuelles-avant-la-théorie" class="nav-link" data-scroll-target="#les-sources-ponctuelles-avant-la-théorie">Les sources ponctuelles avant la théorie</a></li>
+  <li><a href="#sobolev-et-les-dérivées-faibles" id="toc-sobolev-et-les-dérivées-faibles" class="nav-link" data-scroll-target="#sobolev-et-les-dérivées-faibles">Sobolev et les dérivées faibles</a></li>
+  <li><a href="#schwartz-et-la-théorie-générale" id="toc-schwartz-et-la-théorie-générale" class="nav-link" data-scroll-target="#schwartz-et-la-théorie-générale">Schwartz et la théorie générale</a></li>
+  <li><a href="#de-la-théorie-locale-à-fourier" id="toc-de-la-théorie-locale-à-fourier" class="nav-link" data-scroll-target="#de-la-théorie-locale-à-fourier">De la théorie locale à Fourier</a></li>
+  </ul></li>
+  <li><a href="#pièges-fréquents" id="toc-pièges-fréquents" class="nav-link" data-scroll-target="#pièges-fréquents">Pièges fréquents</a></li>
+  <li><a href="#mini-lab-concentration-vers-dirac" id="toc-mini-lab-concentration-vers-dirac" class="nav-link" data-scroll-target="#mini-lab-concentration-vers-dirac">Mini-lab : concentration vers Dirac</a></li>
+  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">Ce qu’il faut retenir</a></li>
+  <li><a href="#vers-les-autres-fiches" id="toc-vers-les-autres-fiches" class="nav-link" data-scroll-target="#vers-les-autres-fiches">Vers les autres fiches</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Les distributions</h1>
+<p class="subtitle lead">Du dual des fonctions lisses aux sources singulières</p>
+</div>
+
+<div>
+  <div class="description">
+    Une introduction progressive aux distributions ordinaires et tempérées, fondée sur la dualité, la dérivation faible, Dirac, les sauts et la convergence dans les espaces duaux.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/index.html" class="nav-return">← Retour au cours</a></p>
+<div class="hero-block">
+<p>Une fonction est un profil. Une distribution est un covecteur porté par un espace de profils.</p>
+<p>Les deux objets ont un statut mathématique propre. Ils ne vivent simplement pas dans le même espace.</p>
+<p>La question centrale de cette fiche sera :</p>
+<blockquote class="blockquote">
+<p><strong>Quel espace de profils faut-il choisir pour que les objets singuliers de la physique — masses ponctuelles, interfaces, impulsions, ondes planes — deviennent des éléments légitimes de son dual ?</strong></p>
+</blockquote>
+</div>
+<section id="deux-objets-face-à-face-espace-et-dual" class="level1">
+<h1>Deux objets face à face : espace et dual</h1>
+<p>Dans un espace vectoriel de dimension finie, nous avons rencontré deux objets distincts :</p>
+<p><span class="math display">\[
+V
+\qquad\text{et}\qquad
+V^*.
+\]</span></p>
+<p>Le vecteur est ce qui est : une direction, un état, une variation.</p>
+<p>Le covecteur est ce qui mesure : une règle graduée linéaire.</p>
+<p>Leur relation naturelle est la contraction</p>
+<p><span class="math display">\[
+V^*\times V
+\longrightarrow
+\mathbb K,
+\qquad
+(\alpha,v)
+\longmapsto
+\alpha(v).
+\]</span></p>
+<p>Cette contraction ne réduit pas le covecteur à une simple procédure extérieure. Elle est l’opération naturelle qui relie deux espaces placés face à face.</p>
+<p>Pour un espace de fonctions <span class="math inline">\(E\)</span>, le même schéma réapparaît :</p>
+<p><span class="math display">\[
+E
+\qquad\text{et}\qquad
+E'.
+\]</span></p>
+<p>Les éléments de <span class="math inline">\(E\)</span> sont des profils. Les éléments de <span class="math inline">\(E'\)</span> sont des mesureurs linéaires continus sur ces profils.</p>
+<p>La contraction s’écrit</p>
+<p><span class="math display">\[
+E'\times E
+\longrightarrow
+\mathbb K,
+\qquad
+(T,\varphi)
+\longmapsto
+\langle T,\varphi\rangle.
+\]</span></p>
+<p>Une distribution est un tel élément dual.</p>
+<p>Elle n’est donc pas une fonction mal définie, ni une notation destinée à masquer une limite divergente. Elle appartient à un espace vectoriel topologique précis.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Le fil directeur">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Le fil directeur
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nous allons construire les distributions comme on construit un dual :</p>
+<ol type="1">
+<li>choisir un espace de départ ;</li>
+<li>préciser sa topologie ;</li>
+<li>prendre son dual continu ;</li>
+<li>comprendre quels objets vivent dans ce dual ;</li>
+<li>définir les opérations par dualité.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="ce-que-la-dimension-infinie-change" class="level1">
+<h1>Ce que la dimension infinie change</h1>
+<p>En dimension finie, beaucoup de distinctions restent invisibles.</p>
+<p>Si <span class="math inline">\(V\)</span> est un espace vectoriel normé de dimension finie :</p>
+<ul>
+<li>toute forme linéaire est continue ;</li>
+<li>toutes les normes sont équivalentes ;</li>
+<li>le dual algébrique et le dual topologique coïncident ;</li>
+<li><span class="math inline">\(\dim V^*=\dim V\)</span> ;</li>
+<li><span class="math inline">\(V\)</span> est canoniquement isomorphe à <span class="math inline">\(V^{**}\)</span>.</li>
+</ul>
+<p>En dimension infinie, ces propriétés se séparent.</p>
+<section id="dual-algébrique-et-dual-continu" class="level2">
+<h2 class="anchored" data-anchor-id="dual-algébrique-et-dual-continu">Dual algébrique et dual continu</h2>
+<p>Le dual algébrique contient toutes les formes linéaires :</p>
+<p><span class="math display">\[
+V^\#
+=
+\operatorname{Hom}_{\mathbb K}(V,\mathbb K).
+\]</span></p>
+<p>Le dual topologique ne conserve que les formes linéaires continues :</p>
+<p><span class="math display">\[
+V'
+=
+\left\{
+\ell:V\to\mathbb K
+\; ;\;
+\ell\text{ linéaire et continue}
+\right\}.
+\]</span></p>
+<p>La continuité signifie que la contraction respecte les limites :</p>
+<p><span class="math display">\[
+v_n\longrightarrow v
+\quad\Longrightarrow\quad
+\ell(v_n)\longrightarrow\ell(v).
+\]</span></p>
+<p>Dans un problème physique, cela signifie qu’une petite perturbation de l’état ne doit pas produire une variation arbitrairement grande de la mesure.</p>
+</section>
+<section id="le-dual-dépend-de-la-topologie" class="level2">
+<h2 class="anchored" data-anchor-id="le-dual-dépend-de-la-topologie">Le dual dépend de la topologie</h2>
+<p>Un même ensemble de fonctions peut recevoir plusieurs topologies.</p>
+<p>Selon la topologie choisie, une même formule peut être continue ou non.</p>
+<p>Par exemple, l’évaluation ponctuelle</p>
+<p><span class="math display">\[
+f\longmapsto f(a)
+\]</span></p>
+<p>est continue sur <span class="math inline">\(C([0,1])\)</span> muni de la norme uniforme, puisque</p>
+<p><span class="math display">\[
+|f(a)|
+\leq
+\|f\|_\infty.
+\]</span></p>
+<p>Mais elle n’est pas définie sur <span class="math inline">\(L^2([0,1])\)</span>, car un élément de <span class="math inline">\(L^2\)</span> est une classe de fonctions égales presque partout.</p>
+<p>Le dual ne dépend donc pas seulement des objets de départ. Il dépend de la manière dont on définit leurs approximations.</p>
+</section>
+<section id="la-dimension-infinie-agrandit-les-possibilités" class="level2">
+<h2 class="anchored" data-anchor-id="la-dimension-infinie-agrandit-les-possibilités">La dimension infinie agrandit les possibilités</h2>
+<p>En dimension finie, le dual a la même dimension que l’espace initial.</p>
+<p>En dimension infinie, le dual topologique peut avoir une structure très différente de celle de l’espace de départ.</p>
+<p>Par exemple,</p>
+<p><span class="math display">\[
+(\ell^1)^*=\ell^\infty.
+\]</span></p>
+<p>L’espace <span class="math inline">\(\ell^1\)</span> est séparable, tandis que <span class="math inline">\(\ell^\infty\)</span> ne l’est pas.</p>
+<p>Le passage au dual peut donc modifier profondément les propriétés topologiques de l’espace.</p>
+</section>
+</section>
+<section id="choisir-lespace-de-départ-cest-choisir-le-dual" class="level1">
+<h1>Choisir l’espace de départ, c’est choisir le dual</h1>
+<p>Il n’existe pas un unique espace de distributions.</p>
+<p>Il existe plusieurs espaces de profils, chacun muni d’une topologie adaptée à certaines opérations. Leur dual contient alors les objets compatibles avec cette structure.</p>
+<section id="le-cas-de-l2" class="level2">
+<h2 class="anchored" data-anchor-id="le-cas-de-l2">Le cas de <span class="math inline">\(L^2\)</span></h2>
+<p>Le théorème de Riesz donne</p>
+<p><span class="math display">\[
+(L^2)^*\simeq L^2.
+\]</span></p>
+<p>Toute forme linéaire continue sur <span class="math inline">\(L^2\)</span> s’écrit</p>
+<p><span class="math display">\[
+\ell_g(f)
+=
+\int \overline g\,f
+\]</span></p>
+<p>pour un unique <span class="math inline">\(g\in L^2\)</span>.</p>
+<p>Le dual de <span class="math inline">\(L^2\)</span> ne contient donc pas d’objet plus singulier que <span class="math inline">\(L^2\)</span> lui-même.</p>
+<p>En particulier, Dirac n’appartient pas à <span class="math inline">\((L^2)^*\)</span>.</p>
+</section>
+<section id="le-cas-des-fonctions-continues" class="level2">
+<h2 class="anchored" data-anchor-id="le-cas-des-fonctions-continues">Le cas des fonctions continues</h2>
+<p>Sur un espace localement compact, le dual de</p>
+<p><span class="math display">\[
+C_0(\Omega)
+\]</span></p>
+<p>muni de la norme uniforme est l’espace des mesures de Radon finies :</p>
+<p><span class="math display">\[
+C_0(\Omega)^*
+\simeq
+\mathcal M(\Omega).
+\]</span></p>
+<p>La Dirac y apparaît naturellement :</p>
+<p><span class="math display">\[
+\delta_a(\varphi)=\varphi(a).
+\]</span></p>
+<p>Une mesure peut donc être diffuse, atomique, ou combiner les deux.</p>
+<p>Par exemple,</p>
+<p><span class="math display">\[
+\mu=2\,dx+3\delta_a
+\]</span></p>
+<p>définit</p>
+<p><span class="math display">\[
+\langle\mu,\varphi\rangle
+=
+2\int\varphi(x)\,dx
++
+3\varphi(a).
+\]</span></p>
+</section>
+<section id="le-cas-des-fonctions-lisses-à-support-compact" class="level2">
+<h2 class="anchored" data-anchor-id="le-cas-des-fonctions-lisses-à-support-compact">Le cas des fonctions lisses à support compact</h2>
+<p>Pour construire une théorie locale, stable par dérivation, on choisit</p>
+<p><span class="math display">\[
+\mathcal D(\Omega)
+=
+C_c^\infty(\Omega).
+\]</span></p>
+<p>Son dual continu est</p>
+<p><span class="math display">\[
+\mathcal D'(\Omega).
+\]</span></p>
+<p>C’est l’espace des distributions ordinaires.</p>
+</section>
+<section id="le-cas-des-fonctions-de-schwartz" class="level2">
+<h2 class="anchored" data-anchor-id="le-cas-des-fonctions-de-schwartz">Le cas des fonctions de Schwartz</h2>
+<p>Pour les problèmes globaux sur <span class="math inline">\(\mathbb R^n\)</span>, on choisit l’espace de Schwartz</p>
+<p><span class="math display">\[
+\mathcal S(\mathbb R^n).
+\]</span></p>
+<p>Son dual continu est</p>
+<p><span class="math display">\[
+\mathcal S'(\mathbb R^n),
+\]</span></p>
+<p>l’espace des distributions tempérées.</p>
+<p>Cette comparaison peut se résumer ainsi :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Espace de départ</th>
+<th>Ce qu’il contrôle</th>
+<th>Dual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(L^2\)</span></td>
+<td>énergie quadratique</td>
+<td><span class="math inline">\(L^2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(C_0\)</span></td>
+<td>continuité uniforme</td>
+<td>mesures de Radon</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal D\)</span></td>
+<td>régularité locale et support compact</td>
+<td>distributions ordinaires</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathcal S\)</span></td>
+<td>régularité et décroissance rapide</td>
+<td>distributions tempérées</td>
+</tr>
+</tbody>
+</table>
+<p>Le reste de cette fiche sera centré sur <span class="math inline">\(\mathcal D'\)</span> et <span class="math inline">\(\mathcal S'\)</span>.</p>
+</section>
+</section>
+<section id="fonctions-et-distributions-ont-le-même-statut" class="level1">
+<h1>Fonctions et distributions ont le même statut</h1>
+<p>Une fonction localement intégrable</p>
+<p><span class="math display">\[
+f\in L^1_{\mathrm{loc}}(\Omega)
+\]</span></p>
+<p>définit une distribution <span class="math inline">\(T_f\)</span> par</p>
+<p><span class="math display">\[
+\langle T_f,\varphi\rangle
+=
+\int_\Omega f(x)\varphi(x)\,dx.
+\]</span></p>
+<p>Cette formule définit une application linéaire</p>
+<p><span class="math display">\[
+L^1_{\mathrm{loc}}(\Omega)
+\longrightarrow
+\mathcal D'(\Omega).
+\]</span></p>
+<p>Elle est injective : si</p>
+<p><span class="math display">\[
+\int_\Omega f(x)\varphi(x)\,dx=0
+\]</span></p>
+<p>pour toute fonction test <span class="math inline">\(\varphi\)</span>, alors</p>
+<p><span class="math display">\[
+f=0
+\]</span></p>
+<p>presque partout.</p>
+<p>On peut donc écrire</p>
+<p><span class="math display">\[
+\boxed{
+L^1_{\mathrm{loc}}(\Omega)
+\hookrightarrow
+\mathcal D'(\Omega).
+}
+\]</span></p>
+<p>Les fonctions localement intégrables forment ainsi une sous-classe des distributions.</p>
+<section id="distributions-régulières" class="level2">
+<h2 class="anchored" data-anchor-id="distributions-régulières">Distributions régulières</h2>
+<p>Une distribution de la forme <span class="math inline">\(T_f\)</span> est dite régulière.</p>
+<p>Par exemple, la fonction</p>
+<p><span class="math display">\[
+f(x)=|x|
+\]</span></p>
+<p>définit</p>
+<p><span class="math display">\[
+\langle T_f,\varphi\rangle
+=
+\int_{\mathbb R}|x|\varphi(x)\,dx.
+\]</span></p>
+</section>
+<section id="distributions-singulières" class="level2">
+<h2 class="anchored" data-anchor-id="distributions-singulières">Distributions singulières</h2>
+<p>Une distribution qui ne provient d’aucune fonction localement intégrable est dite singulière.</p>
+<p>La Dirac en est le premier exemple.</p>
+<p>Il n’existe pas de fonction localement intégrable <span class="math inline">\(f\)</span> telle que</p>
+<p><span class="math display">\[
+\int f(x)\varphi(x)\,dx
+=
+\varphi(0)
+\]</span></p>
+<p>pour toute fonction test <span class="math inline">\(\varphi\)</span>.</p>
+<p>La distinction essentielle n’est donc pas entre objets véritables et objets formels.</p>
+<p>Elle est entre :</p>
+<p><span class="math display">\[
+\text{distributions représentables par une densité}
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\text{distributions non représentables par une densité}.
+\]</span></p>
+</section>
+</section>
+<section id="les-distributions-ordinaires" class="level1">
+<h1>Les distributions ordinaires</h1>
+<p>On définit</p>
+<p><span class="math display">\[
+\mathcal D(\Omega)
+=
+C_c^\infty(\Omega).
+\]</span></p>
+<p>Une distribution sur <span class="math inline">\(\Omega\)</span> est une forme linéaire continue</p>
+<p><span class="math display">\[
+T:\mathcal D(\Omega)\to\mathbb K.
+\]</span></p>
+<p>L’espace de toutes ces distributions est noté</p>
+<p><span class="math display">\[
+\mathcal D'(\Omega).
+\]</span></p>
+<section id="pourquoi-des-fonctions-infiniment-lisses" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-des-fonctions-infiniment-lisses">Pourquoi des fonctions infiniment lisses ?</h2>
+<p>La régularité infinie est choisie pour que toutes les dérivées des fonctions tests existent.</p>
+<p>Nous pourrons alors définir toutes les dérivées d’une distribution en transférant la dérivation de l’objet dual vers la fonction test.</p>
+<p>Si les fonctions tests n’étaient que <span class="math inline">\(C^k\)</span>, cette procédure s’arrêterait après <span class="math inline">\(k\)</span> dérivées.</p>
+</section>
+<section id="pourquoi-un-support-compact" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-un-support-compact">Pourquoi un support compact ?</h2>
+<p>Le support compact donne à la théorie un caractère local.</p>
+<p>Une fonction test <span class="math inline">\(\varphi\)</span> sélectionne une région bornée de <span class="math inline">\(\Omega\)</span>. Le comportement à l’infini n’intervient pas.</p>
+<p>Le support compact permet également de faire disparaître les termes de bord lors des intégrations par parties.</p>
+</section>
+<section id="que-signifie-la-continuité-sur-mathcal-d" class="level2">
+<h2 class="anchored" data-anchor-id="que-signifie-la-continuité-sur-mathcal-d">Que signifie la continuité sur <span class="math inline">\(\mathcal D\)</span> ?</h2>
+<p>La topologie de <span class="math inline">\(\mathcal D\)</span> n’est pas donnée par une seule norme.</p>
+<p>Une suite <span class="math inline">\(\varphi_n\)</span> converge vers <span class="math inline">\(0\)</span> si :</p>
+<ol type="1">
+<li><p>tous les supports sont contenus dans un même compact <span class="math inline">\(K\)</span> ;</p></li>
+<li><p>pour tout multi-indice <span class="math inline">\(\alpha\)</span>,</p>
+<p><span class="math display">\[
+\sup_{x\in K}
+|\partial^\alpha\varphi_n(x)|
+\longrightarrow0.
+\]</span></p></li>
+</ol>
+<p>Une distribution <span class="math inline">\(T\)</span> est continue si</p>
+<p><span class="math display">\[
+\varphi_n\to0
+\quad\Longrightarrow\quad
+\langle T,\varphi_n\rangle\to0.
+\]</span></p>
+<p>Cette topologie enregistre simultanément :</p>
+<ul>
+<li>la localisation ;</li>
+<li>la taille des fonctions ;</li>
+<li>la taille de toutes leurs dérivées.</li>
+</ul>
+</section>
+</section>
+<section id="les-distributions-tempérées" class="level1">
+<h1>Les distributions tempérées</h1>
+<p>Les distributions ordinaires sont adaptées à une théorie locale.</p>
+<p>Pour préparer Fourier, il faut un espace global sur <span class="math inline">\(\mathbb R^n\)</span>.</p>
+<p>On choisit l’espace de Schwartz</p>
+<p><span class="math display">\[
+\mathcal S(\mathbb R^n).
+\]</span></p>
+<p>Une fonction <span class="math inline">\(\varphi\)</span> appartient à <span class="math inline">\(\mathcal S\)</span> si elle est <span class="math inline">\(C^\infty\)</span> et si</p>
+<p><span class="math display">\[
+\sup_{x\in\mathbb R^n}
+\left|
+x^\alpha\partial^\beta\varphi(x)
+\right|
+&lt;\infty
+\]</span></p>
+<p>pour tous multi-indices <span class="math inline">\(\alpha,\beta\)</span>.</p>
+<p>Autrement dit :</p>
+<ul>
+<li><span class="math inline">\(\varphi\)</span> est infiniment dérivable ;</li>
+<li><span class="math inline">\(\varphi\)</span> décroît plus vite que toute puissance inverse ;</li>
+<li>toutes ses dérivées possèdent la même propriété.</li>
+</ul>
+<p>Le dual continu de <span class="math inline">\(\mathcal S\)</span> est noté</p>
+<p><span class="math display">\[
+\mathcal S'(\mathbb R^n).
+\]</span></p>
+<p>Ses éléments sont les distributions tempérées.</p>
+<section id="pourquoi-cette-décroissance-rapide" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-cette-décroissance-rapide">Pourquoi cette décroissance rapide ?</h2>
+<p>Elle permet de contracter les fonctions de Schwartz avec des objets qui croissent polynomialement.</p>
+<p>Par exemple, le polynôme</p>
+<p><span class="math display">\[
+P(x)=x^3
+\]</span></p>
+<p>définit</p>
+<p><span class="math display">\[
+\langle T_P,\varphi\rangle
+=
+\int_{\mathbb R}x^3\varphi(x)\,dx.
+\]</span></p>
+<p>Pour montrer la continuité, écrivons</p>
+<p><span class="math display">\[
+|x^3\varphi(x)|
+=
+\frac{1}{1+x^2}
+\left|
+(1+x^2)x^3\varphi(x)
+\right|.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+|\langle T_P,\varphi\rangle|
+\leq
+\left(
+\int_{\mathbb R}
+\frac{dx}{1+x^2}
+\right)
+\sup_{y\in\mathbb R}
+\left|
+(1+y^2)y^3\varphi(y)
+\right|.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\int_{\mathbb R}\frac{dx}{1+x^2}
+=
+\pi,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+|\langle T_P,\varphi\rangle|
+\leq
+\pi
+\sup_{y\in\mathbb R}
+\left|
+(1+y^2)y^3\varphi(y)
+\right|.
+\]</span></p>
+<p>Donc <span class="math inline">\(x^3\)</span> définit une distribution tempérée.</p>
+<p>Plus généralement, toute fonction à croissance au plus polynomiale définit une distribution tempérée.</p>
+</section>
+<section id="une-distribution-ordinaire-qui-nest-pas-tempérée" class="level2">
+<h2 class="anchored" data-anchor-id="une-distribution-ordinaire-qui-nest-pas-tempérée">Une distribution ordinaire qui n’est pas tempérée</h2>
+<p>La fonction</p>
+<p><span class="math display">\[
+f(x)=e^{x^2}
+\]</span></p>
+<p>définit une distribution ordinaire, car toute fonction de <span class="math inline">\(\mathcal D\)</span> a un support compact.</p>
+<p>En revanche, elle ne définit pas une distribution tempérée par la formule</p>
+<p><span class="math display">\[
+\varphi\longmapsto
+\int_{\mathbb R}e^{x^2}\varphi(x)\,dx,
+\]</span></p>
+<p>car la décroissance d’une fonction de Schwartz n’est pas nécessairement assez forte pour compenser <span class="math inline">\(e^{x^2}\)</span>.</p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\mathcal S'
+\subsetneq
+\mathcal D'.
+\]</span></p>
+</section>
+<section id="application-physique-londe-plane" class="level2">
+<h2 class="anchored" data-anchor-id="application-physique-londe-plane">Application physique : l’onde plane</h2>
+<p>L’onde plane</p>
+<p><span class="math display">\[
+e^{ikx}
+\]</span></p>
+<p>n’appartient pas à <span class="math inline">\(L^2(\mathbb R)\)</span> :</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|e^{ikx}|^2\,dx
+=
+\infty.
+\]</span></p>
+<p>Mais elle définit une distribution tempérée :</p>
+<p><span class="math display">\[
+\langle e^{ikx},\varphi\rangle
+=
+\int_{\mathbb R}e^{ikx}\varphi(x)\,dx.
+\]</span></p>
+<p>La décroissance rapide de <span class="math inline">\(\varphi\)</span> rend cette intégrale convergente.</p>
+<p>Cette observation préparera les états de quantité de mouvement et les bases impropres.</p>
+</section>
+</section>
+<section id="dirac-comme-covecteur-singulier" class="level1">
+<h1>Dirac comme covecteur singulier</h1>
+<p>Fixons <span class="math inline">\(a\in\Omega\)</span>.</p>
+<p>La distribution de Dirac en <span class="math inline">\(a\)</span> est définie par</p>
+<p><span class="math display">\[
+\boxed{
+\langle\delta_a,\varphi\rangle
+=
+\varphi(a).
+}
+\]</span></p>
+<p>Dirac est donc le covecteur d’évaluation au point <span class="math inline">\(a\)</span> sur l’espace <span class="math inline">\(\mathcal D\)</span>.</p>
+<section id="linéarité" class="level2">
+<h2 class="anchored" data-anchor-id="linéarité">Linéarité</h2>
+<p>Pour <span class="math inline">\(\lambda,\mu\in\mathbb K\)</span>,</p>
+<p><span class="math display">\[
+\langle\delta_a,\lambda\varphi+\mu\psi\rangle
+=
+\lambda\varphi(a)+\mu\psi(a).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\langle\delta_a,\lambda\varphi+\mu\psi\rangle
+=
+\lambda\langle\delta_a,\varphi\rangle
++
+\mu\langle\delta_a,\psi\rangle.
+\]</span></p>
+</section>
+<section id="continuité" class="level2">
+<h2 class="anchored" data-anchor-id="continuité">Continuité</h2>
+<p>Si <span class="math inline">\(\varphi_n\to0\)</span> dans <span class="math inline">\(\mathcal D\)</span>, alors les supports sont contenus dans un compact commun et</p>
+<p><span class="math display">\[
+\sup|\varphi_n|\to0.
+\]</span></p>
+<p>En particulier,</p>
+<p><span class="math display">\[
+|\varphi_n(a)|
+\leq
+\sup|\varphi_n|
+\longrightarrow0.
+\]</span></p>
+<p>Donc <span class="math inline">\(\delta_a\)</span> est continue.</p>
+</section>
+<section id="dirac-nest-pas-une-fonction" class="level2">
+<h2 class="anchored" data-anchor-id="dirac-nest-pas-une-fonction">Dirac n’est pas une fonction</h2>
+<p>Supposons qu’il existe <span class="math inline">\(f\in L^1_{\mathrm{loc}}\)</span> telle que</p>
+<p><span class="math display">\[
+\int f(x)\varphi(x)\,dx
+=
+\varphi(a)
+\]</span></p>
+<p>pour toute <span class="math inline">\(\varphi\)</span>.</p>
+<p>Prenons des fonctions tests nulles au voisinage de <span class="math inline">\(a\)</span>. On obtient alors</p>
+<p><span class="math display">\[
+\int f\varphi=0
+\]</span></p>
+<p>pour toute fonction test supportée hors de <span class="math inline">\(a\)</span>.</p>
+<p>Cela impose</p>
+<p><span class="math display">\[
+f=0
+\]</span></p>
+<p>presque partout hors de <span class="math inline">\(\{a\}\)</span>.</p>
+<p>Mais un point est de mesure nulle, donc <span class="math inline">\(f=0\)</span> presque partout.</p>
+<p>La distribution associée serait alors nulle, contradiction.</p>
+<p>Dirac est donc une distribution singulière.</p>
+</section>
+<section id="application-physique-masse-ponctuelle" class="level2">
+<h2 class="anchored" data-anchor-id="application-physique-masse-ponctuelle">Application physique : masse ponctuelle</h2>
+<p>Une masse ponctuelle <span class="math inline">\(m\)</span> placée en <span class="math inline">\(a\)</span> est représentée par</p>
+<p><span class="math display">\[
+m\delta_a.
+\]</span></p>
+<p>Sa contraction avec un profil <span class="math inline">\(\varphi\)</span> vaut</p>
+<p><span class="math display">\[
+\langle m\delta_a,\varphi\rangle
+=
+m\varphi(a).
+\]</span></p>
+<p>Si <span class="math inline">\(\varphi\)</span> représente un potentiel, cette contraction extrait l’énergie associée à la masse localisée.</p>
+</section>
+</section>
+<section id="dérivation-par-dualité" class="level1">
+<h1>Dérivation par dualité</h1>
+<p>Considérons d’abord une fonction régulière <span class="math inline">\(f\)</span>.</p>
+<p>Une intégration par parties donne</p>
+<p><span class="math display">\[
+\int f'(x)\varphi(x)\,dx
+=
+-\int f(x)\varphi'(x)\,dx,
+\]</span></p>
+<p>car <span class="math inline">\(\varphi\)</span> est à support compact.</p>
+<p>Cette identité suggère de définir la dérivée d’une distribution <span class="math inline">\(T\)</span> par</p>
+<p><span class="math display">\[
+\boxed{
+\langle T',\varphi\rangle
+=
+-\langle T,\varphi'\rangle.
+}
+\]</span></p>
+<p>En dimension <span class="math inline">\(n\)</span>, pour un multi-indice <span class="math inline">\(\alpha\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\langle\partial^\alpha T,\varphi\rangle
+=
+(-1)^{|\alpha|}
+\langle T,\partial^\alpha\varphi\rangle.
+}
+\]</span></p>
+<section id="pourquoi-cette-définition-est-naturelle" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-cette-définition-est-naturelle">Pourquoi cette définition est naturelle</h2>
+<p>La dérivation est transférée de l’objet dual vers le profil de départ.</p>
+<p>Elle ne demande aucune valeur ponctuelle de <span class="math inline">\(T\)</span>.</p>
+<p>Elle prolonge la dérivée classique : si <span class="math inline">\(T=T_f\)</span> et si <span class="math inline">\(f\)</span> est régulière, alors</p>
+<p><span class="math display">\[
+\partial T_f
+=
+T_{\partial f}.
+\]</span></p>
+</section>
+<section id="dérivée-de-dirac" class="level2">
+<h2 class="anchored" data-anchor-id="dérivée-de-dirac">Dérivée de Dirac</h2>
+<p>La dérivée <span class="math inline">\(\delta_a'\)</span> est définie par</p>
+<p><span class="math display">\[
+\langle\delta_a',\varphi\rangle
+=
+-\varphi'(a).
+\]</span></p>
+<p>Ce nouvel objet n’est pas une mesure.</p>
+<p>Il mesure la variation locale du profil au point <span class="math inline">\(a\)</span>.</p>
+</section>
+<section id="application-physique-dipôle-ponctuel" class="level2">
+<h2 class="anchored" data-anchor-id="application-physique-dipôle-ponctuel">Application physique : dipôle ponctuel</h2>
+<p>En dimension trois, une densité de dipôle ponctuel de moment <span class="math inline">\(p\)</span> s’écrit</p>
+<p><span class="math display">\[
+\rho
+=
+-p\cdot\nabla\delta_0.
+\]</span></p>
+<p>Sa contraction avec <span class="math inline">\(\varphi\)</span> vaut</p>
+<p><span class="math display">\[
+\langle\rho,\varphi\rangle
+=
+p\cdot\nabla\varphi(0).
+\]</span></p>
+<p>Le monopôle mesure la valeur du profil.</p>
+<p>Le dipôle mesure sa variation première.</p>
+<p>Les dérivées d’ordre supérieur de Dirac décrivent les multipôles plus élevés.</p>
+</section>
+</section>
+<section id="heaviside-sauts-et-sources-surfaciques" class="level1">
+<h1>Heaviside, sauts et sources surfaciques</h1>
+<p>Considérons la fonction de Heaviside</p>
+<p><span class="math display">\[
+H(x)
+=
+\begin{cases}
+0,&amp;x&lt;0,\\
+1,&amp;x&gt;0.
+\end{cases}
+\]</span></p>
+<p>Elle est localement intégrable et définit donc une distribution régulière.</p>
+<p>Calculons sa dérivée distributionnelle :</p>
+<p><span class="math display">\[
+\langle H',\varphi\rangle
+=
+-\langle H,\varphi'\rangle.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\langle H',\varphi\rangle
+=
+-\int_0^\infty\varphi'(x)\,dx.
+\]</span></p>
+<p>Comme <span class="math inline">\(\varphi\)</span> est à support compact,</p>
+<p><span class="math display">\[
+\varphi(x)=0
+\]</span></p>
+<p>pour <span class="math inline">\(x\)</span> assez grand.</p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+-\int_0^\infty\varphi'(x)\,dx
+=
+-\left[
+\varphi(x)
+\right]_0^\infty
+=
+\varphi(0).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+H'=\delta_0.
+}
+\]</span></p>
+<p>La dérivée d’un saut est une masse ponctuelle.</p>
+<section id="fonction-régulière-par-morceaux" class="level2">
+<h2 class="anchored" data-anchor-id="fonction-régulière-par-morceaux">Fonction régulière par morceaux</h2>
+<p>Supposons que <span class="math inline">\(f\)</span> soit <span class="math inline">\(C^1\)</span> par morceaux et possède des sauts en des points <span class="math inline">\(a_j\)</span>.</p>
+<p>Alors</p>
+<p><span class="math display">\[
+Df
+=
+f'_{\mathrm{classique}}
++
+\sum_j
+[f]_{a_j}\delta_{a_j},
+\]</span></p>
+<p>où</p>
+<p><span class="math display">\[
+[f]_{a_j}
+=
+f(a_j^+)-f(a_j^-).
+\]</span></p>
+<p>La dérivée distributionnelle contient :</p>
+<ul>
+<li>la variation régulière sur chaque intervalle ;</li>
+<li>une contribution singulière à chaque saut.</li>
+</ul>
+</section>
+<section id="interface-entre-deux-milieux" class="level2">
+<h2 class="anchored" data-anchor-id="interface-entre-deux-milieux">Interface entre deux milieux</h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+\rho(x)
+=
+\rho_-\mathbf 1_{x&lt;0}
++
+\rho_+\mathbf 1_{x&gt;0}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+D\rho
+=
+(\rho_+-\rho_-)\delta_0.
+\]</span></p>
+<p>L’interface est concentrée dans le terme de Dirac.</p>
+</section>
+<section id="sources-surfaciques" class="level2">
+<h2 class="anchored" data-anchor-id="sources-surfaciques">Sources surfaciques</h2>
+<p>En dimension trois, si une grandeur saute à travers une surface <span class="math inline">\(\Sigma\)</span>, sa dérivée distributionnelle contient une contribution supportée sur <span class="math inline">\(\Sigma\)</span>.</p>
+<p>Schématiquement,</p>
+<p><span class="math display">\[
+\nabla f
+=
+\nabla f_{\mathrm{régulier}}
++
+[f]_\Sigma\,n\,\delta_\Sigma,
+\]</span></p>
+<p>où <span class="math inline">\(n\)</span> est la normale à la surface.</p>
+<p>Cette structure apparaît dans :</p>
+<ul>
+<li>les charges surfaciques en électromagnétisme ;</li>
+<li>les interfaces de matériaux ;</li>
+<li>les chocs en mécanique des fluides ;</li>
+<li>les lois de conservation en milieux continus.</li>
+</ul>
+</section>
+</section>
+<section id="convergence-dans-un-dual" class="level1">
+<h1>Convergence dans un dual</h1>
+<p>Une suite de distributions <span class="math inline">\((T_n)\)</span> converge vers <span class="math inline">\(T\)</span> dans <span class="math inline">\(\mathcal D'\)</span> si</p>
+<p><span class="math display">\[
+\boxed{
+\langle T_n,\varphi\rangle
+\longrightarrow
+\langle T,\varphi\rangle
+}
+\]</span></p>
+<p>pour toute fonction test <span class="math inline">\(\varphi\in\mathcal D\)</span>.</p>
+<p>La convergence est donc définie par les contractions avec tous les profils de l’espace de départ.</p>
+<p>Dans <span class="math inline">\(\mathcal S'\)</span>, on utilise de la même manière toutes les fonctions de Schwartz.</p>
+<section id="concentration-vers-dirac" class="level2">
+<h2 class="anchored" data-anchor-id="concentration-vers-dirac">Concentration vers Dirac</h2>
+<p>Posons</p>
+<p><span class="math display">\[
+\rho_n(x)
+=
+n\mathbf 1_{[0,1/n]}(x).
+\]</span></p>
+<p>Pour toute fonction test <span class="math inline">\(\varphi\)</span>,</p>
+<p><span class="math display">\[
+\langle\rho_n,\varphi\rangle
+=
+n\int_0^{1/n}\varphi(x)\,dx.
+\]</span></p>
+<p>Avec le changement de variable</p>
+<p><span class="math display">\[
+x=\frac yn,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\langle\rho_n,\varphi\rangle
+=
+\int_0^1
+\varphi\left(\frac yn\right)dy.
+\]</span></p>
+<p>Comme <span class="math inline">\(\varphi\)</span> est continue,</p>
+<p><span class="math display">\[
+\varphi\left(\frac yn\right)
+\longrightarrow
+\varphi(0)
+\]</span></p>
+<p>uniformément pour <span class="math inline">\(y\in[0,1]\)</span>.</p>
+<p>Donc</p>
+<p><span class="math display">\[
+\langle\rho_n,\varphi\rangle
+\longrightarrow
+\int_0^1\varphi(0)\,dy
+=
+\varphi(0).
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+\rho_n\longrightarrow\delta_0
+}
+\]</span></p>
+<p>dans <span class="math inline">\(\mathcal D'\)</span>.</p>
+<p>La masse ne disparaît pas. Elle se concentre et devient un objet singulier du dual.</p>
+</section>
+</section>
+<section id="la-chaîne-des-espaces" class="level1">
+<h1>La chaîne des espaces</h1>
+<p>Nous pouvons maintenant réunir les espaces rencontrés.</p>
+<p>On a les inclusions continues et denses</p>
+<p><span class="math display">\[
+\mathcal D(\mathbb R^n)
+\subset
+\mathcal S(\mathbb R^n)
+\subset
+L^2(\mathbb R^n).
+\]</span></p>
+<p>Le passage au dual renverse les flèches :</p>
+<p><span class="math display">\[
+(L^2)'
+\subset
+\mathcal S'
+\subset
+\mathcal D'.
+\]</span></p>
+<p>Le théorème de Riesz identifie</p>
+<p><span class="math display">\[
+(L^2)'
+\simeq
+L^2.
+\]</span></p>
+<p>On obtient donc</p>
+<p><span class="math display">\[
+\boxed{
+\mathcal D
+\subset
+\mathcal S
+\subset
+L^2
+\subset
+\mathcal S'
+\subset
+\mathcal D'.
+}
+\]</span></p>
+<p>Chaque inclusion a un sens précis.</p>
+<ul>
+<li><span class="math inline">\(\mathcal D\subset\mathcal S\)</span> : une fonction lisse à support compact décroît rapidement.</li>
+<li><span class="math inline">\(\mathcal S\subset L^2\)</span> : une fonction à décroissance rapide est de carré intégrable.</li>
+<li><span class="math inline">\(L^2\subset\mathcal S'\)</span> : toute fonction de <span class="math inline">\(L^2\)</span> définit une forme continue sur <span class="math inline">\(\mathcal S\)</span>.</li>
+<li><span class="math inline">\(\mathcal S'\subset\mathcal D'\)</span> : toute distribution tempérée peut être restreinte aux fonctions tests compactes.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled" title="Le principe de renversement">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le principe de renversement
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Plus l’espace de départ impose de régularité et de décroissance, plus son dual peut accueillir des objets singuliers.</p>
+<p>Ce principe doit toujours être lu avec la topologie choisie : ce n’est pas seulement l’ensemble sous-jacent qui compte.</p>
+</div>
+</div>
+</section>
+<section id="ce-que-lon-peut-faire-et-ce-qui-résiste-encore" class="level1">
+<h1>Ce que l’on peut faire — et ce qui résiste encore</h1>
+<section id="multiplier-par-une-fonction-lisse" class="level2">
+<h2 class="anchored" data-anchor-id="multiplier-par-une-fonction-lisse">Multiplier par une fonction lisse</h2>
+<p>Si <span class="math inline">\(a\in C^\infty(\Omega)\)</span> et <span class="math inline">\(T\in\mathcal D'(\Omega)\)</span>, on définit</p>
+<p><span class="math display">\[
+\langle aT,\varphi\rangle
+=
+\langle T,a\varphi\rangle.
+\]</span></p>
+<p>Cette opération est bien définie parce que</p>
+<p><span class="math display">\[
+a\varphi\in\mathcal D(\Omega).
+\]</span></p>
+</section>
+<section id="multiplier-deux-distributions" class="level2">
+<h2 class="anchored" data-anchor-id="multiplier-deux-distributions">Multiplier deux distributions</h2>
+<p>Il n’existe pas de produit canonique de deux distributions arbitraires.</p>
+<p>L’expression</p>
+<p><span class="math display">\[
+\delta^2
+\]</span></p>
+<p>n’a pas de sens général dans la théorie classique.</p>
+<p>Cette obstruction est profonde : les régularisations possibles peuvent conduire à des limites différentes.</p>
+</section>
+<section id="support-dune-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="support-dune-distribution">Support d’une distribution</h2>
+<p>Une distribution <span class="math inline">\(T\)</span> est nulle sur un ouvert <span class="math inline">\(U\)</span> si</p>
+<p><span class="math display">\[
+\langle T,\varphi\rangle=0
+\]</span></p>
+<p>pour toute fonction test supportée dans <span class="math inline">\(U\)</span>.</p>
+<p>Le support de <span class="math inline">\(T\)</span> est le complémentaire du plus grand ouvert sur lequel elle est nulle.</p>
+<p>Par exemple,</p>
+<p><span class="math display">\[
+\operatorname{supp}\delta_a=\{a\}.
+\]</span></p>
+<p>Le support permet de parler précisément de sources ponctuelles, linéiques ou surfaciques.</p>
+</section>
+</section>
+<section id="ouverture-vers-les-bases-impropres" class="level1">
+<h1>Ouverture vers les bases impropres</h1>
+<p>Le prochain carnet utilisera la chaîne</p>
+<p><span class="math display">\[
+\mathcal S
+\subset
+L^2
+\subset
+\mathcal S'.
+\]</span></p>
+<p>Cette structure permettra de comprendre les objets</p>
+<p><span class="math display">\[
+|x\rangle
+\qquad\text{et}\qquad
+|p\rangle.
+\]</span></p>
+<p>Ils ne sont pas des vecteurs ordinaires de <span class="math inline">\(L^2\)</span>.</p>
+<p>Ils appartiennent à un espace dual plus large, où l’évaluation ponctuelle et les ondes planes deviennent des objets légitimes.</p>
+<p>L’idée essentielle sera la suivante :</p>
+<ul>
+<li><span class="math inline">\(L^2\)</span> contient les états normalisables ;</li>
+<li><span class="math inline">\(\mathcal S\)</span> contient des états particulièrement réguliers ;</li>
+<li><span class="math inline">\(\mathcal S'\)</span> contient des états généralisés ;</li>
+<li>les contractions entre ces espaces donnent un sens aux amplitudes formelles.</li>
+</ul>
+</section>
+<section id="pourquoi-ces-concepts-sont-apparus-historiquement" class="level1">
+<h1>Pourquoi ces concepts sont apparus historiquement</h1>
+<section id="les-sources-ponctuelles-avant-la-théorie" class="level2">
+<h2 class="anchored" data-anchor-id="les-sources-ponctuelles-avant-la-théorie">Les sources ponctuelles avant la théorie</h2>
+<p>Bien avant la formulation moderne, la physique utilisait des masses ponctuelles, des charges concentrées et des impulsions idéales.</p>
+<p>La notation de Dirac a fourni un calcul extrêmement efficace, mais encore informel.</p>
+</section>
+<section id="sobolev-et-les-dérivées-faibles" class="level2">
+<h2 class="anchored" data-anchor-id="sobolev-et-les-dérivées-faibles">Sobolev et les dérivées faibles</h2>
+<p>Dans les années 1930, Sergueï Sobolev développe l’idée de dérivée faible pour étudier des équations différentielles dont les solutions ne sont pas suffisamment régulières au sens classique.</p>
+</section>
+<section id="schwartz-et-la-théorie-générale" class="level2">
+<h2 class="anchored" data-anchor-id="schwartz-et-la-théorie-générale">Schwartz et la théorie générale</h2>
+<p>Laurent Schwartz construit à la fin des années 1940 une théorie cohérente des distributions.</p>
+<p>Son idée essentielle consiste à définir les objets généralisés comme des formes linéaires continues sur des espaces de fonctions tests soigneusement choisis.</p>
+<p>La dérivation devient alors toujours possible, tandis que les difficultés sont déplacées vers le choix de l’espace de départ et de sa topologie.</p>
+</section>
+<section id="de-la-théorie-locale-à-fourier" class="level2">
+<h2 class="anchored" data-anchor-id="de-la-théorie-locale-à-fourier">De la théorie locale à Fourier</h2>
+<p>L’espace <span class="math inline">\(\mathcal D'\)</span> fournit une théorie locale très générale.</p>
+<p>L’espace <span class="math inline">\(\mathcal S'\)</span> est ensuite conçu pour que la transformation de Fourier s’étende naturellement aux objets généralisés.</p>
+<p>Le choix de l’espace de Schwartz n’est donc pas un raffinement gratuit. Il prépare une opération fondamentale de la physique mathématique.</p>
+</section>
+</section>
+<section id="pièges-fréquents" class="level1">
+<h1>Pièges fréquents</h1>
+<div class="callout callout-style-default callout-warning callout-titled" title="1. Parler de « la » distribution sans préciser l’espace">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Parler de « la » distribution sans préciser l’espace
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une distribution appartient toujours au dual d’un espace de départ.</p>
+<p>Il faut distinguer au minimum <span class="math inline">\(\mathcal D'\)</span> et <span class="math inline">\(\mathcal S'\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="2. Confondre distribution et fonction singulière">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Confondre distribution et fonction singulière
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Certaines fonctions singulières sont localement intégrables et définissent des distributions régulières.</p>
+<p>Dirac, en revanche, ne provient d’aucune fonction localement intégrable.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="3. Écrire une valeur ponctuelle de distribution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Écrire une valeur ponctuelle de distribution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une distribution générale n’a pas de valeur <span class="math inline">\(T(x)\)</span>.</p>
+<p>Son objet naturel est la contraction</p>
+<p><span class="math display">\[
+\langle T,\varphi\rangle.
+\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="4. Oublier le signe dans la dérivation">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Oublier le signe dans la dérivation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Par définition,</p>
+<p><span class="math display">\[
+\langle T',\varphi\rangle
+=
+-\langle T,\varphi'\rangle.
+\]</span></p>
+<p>Chaque dérivée transférée apporte un facteur <span class="math inline">\(-1\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="5. Croire que toute distribution est tempérée">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Croire que toute distribution est tempérée
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une distribution tempérée est une distribution ordinaire, mais la réciproque est fausse.</p>
+<p>Une croissance trop rapide à l’infini peut empêcher la continuité sur <span class="math inline">\(\mathcal S\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="6. Multiplier librement les distributions">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Multiplier librement les distributions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La dérivation est toujours définie.</p>
+<p>La multiplication de deux distributions arbitraires ne l’est pas.</p>
+</div>
+</div>
+</section>
+<section id="mini-lab-concentration-vers-dirac" class="level1">
+<h1>Mini-lab : concentration vers Dirac</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="dv">2000</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">30</span>]:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    rho <span class="op">=</span> np.where(x <span class="op">&lt;=</span> <span class="fl">1.0</span> <span class="op">/</span> n, n, <span class="fl">0.0</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, rho, label<span class="op">=</span><span class="ss">f"n=</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\r</span><span class="vs">ho_n</span><span class="kw">(</span><span class="vs">x</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Concentration d’une masse unité"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On peut vérifier la contraction avec</p>
+<p><span class="math display">\[
+\varphi(x)=e^{-x^2}.
+\]</span></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> phi(x):</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.exp(<span class="op">-</span>x<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">100</span>, <span class="dv">300</span>, <span class="dv">1000</span>]:</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, <span class="fl">1.0</span> <span class="op">/</span> n, <span class="dv">10000</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> n <span class="op">*</span> np.trapz(phi(y), y)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"n=</span><span class="sc">{</span>n<span class="sc">:4d}</span><span class="ss">  &lt;rho_n, phi&gt; ≈ </span><span class="sc">{</span>value<span class="sc">:.10f}</span><span class="ss">"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"phi(0) ="</span>, phi(<span class="fl">0.0</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="ce-quil-faut-retenir" class="level1">
+<h1>Ce qu’il faut retenir</h1>
+<p>Une distribution est un covecteur appartenant au dual continu d’un espace de profils.</p>
+<ul>
+<li><p>Le choix de l’espace de départ détermine le dual.</p></li>
+<li><p><span class="math inline">\(L^2\)</span> est auto-dual par Riesz.</p></li>
+<li><p>Le dual de <span class="math inline">\(C_0\)</span> contient les mesures de Radon.</p></li>
+<li><p><span class="math inline">\(\mathcal D'\)</span> est le dual des fonctions lisses à support compact.</p></li>
+<li><p><span class="math inline">\(\mathcal S'\)</span> est le dual des fonctions de Schwartz.</p></li>
+<li><p>Les fonctions localement intégrables s’injectent dans <span class="math inline">\(\mathcal D'\)</span>.</p></li>
+<li><p>Dirac est un covecteur singulier, non une fonction.</p></li>
+<li><p>La dérivation est définie par dualité.</p></li>
+<li><p>Les sauts produisent des Dirac.</p></li>
+<li><p>La convergence distributionnelle est définie par toutes les contractions avec les fonctions tests.</p></li>
+<li><p>La chaîne</p>
+<p><span class="math display">\[
+\mathcal D
+\subset
+\mathcal S
+\subset
+L^2
+\subset
+\mathcal S'
+\subset
+\mathcal D'
+\]</span></p>
+<p>organise les passages entre profils réguliers, états normalisables et objets généralisés.</p></li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Une distribution n’est pas moins réelle qu’une fonction. Elle appartient simplement à l’autre côté de la dualité.</strong></p>
+</blockquote>
+</section>
+<section id="vers-les-autres-fiches" class="level1">
+<h1>Vers les autres fiches</h1>
+<p>Cette fiche prolonge :</p>
+<ul>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html">Le dual</a>.</li>
+</ul>
+<p>Elle prépare directement :</p>
+<ul>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html">Les bases impropres <span class="math inline">\(|x\rangle\)</span> et <span class="math inline">\(|p\rangle\)</span></a> ;</li>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html">Fourier</a> ;</li>
+<li><strong>Dérivées faibles et Sobolev</strong>.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Question à emporter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Question à emporter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Face à un objet singulier, demandez :</p>
+<blockquote class="blockquote">
+<p><strong>Quel espace de profils possède cet objet dans son dual continu ?</strong></p>
+</blockquote>
+</div>
+</div>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li>L. Schwartz, <em>Théorie des distributions</em>.</li>
+<li>F. G. Friedlander et M. Joshi, <em>Introduction to the Theory of Distributions</em>.</li>
+<li>H. Brezis, <em>Functional Analysis, Sobolev Spaces and Partial Differential Equations</em>.</li>
+<li>W. Rudin, <em>Functional Analysis</em>.</li>
+<li>M. Reed et B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I</em>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

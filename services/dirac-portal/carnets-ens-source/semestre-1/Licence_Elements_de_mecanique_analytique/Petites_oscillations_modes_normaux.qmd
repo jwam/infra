@@ -1,0 +1,48 @@
+---
+title: "Petites oscillations et modes normaux"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Pres d'un equilibre stable, beaucoup de systemes mecaniques deviennent lineaires. Les modes normaux diagonaliseront alors les petites oscillations.
+:::
+
+## Approximation quadratique
+
+Autour d'un point d'equilibre $q_0$, on developpe le potentiel :
+
+$$
+V(q_0+\eta)
+\simeq
+V(q_0)
++
+\frac12 \eta^T K \eta.
+$$
+
+La matrice $K$ encode la raideur locale.
+
+## Modes normaux
+
+En presence d'une energie cinetique quadratique, les equations linearisees conduisent a un probleme aux valeurs propres. Les vecteurs propres sont les modes normaux, et les valeurs propres donnent les frequences.
+
+## Pourquoi c'est important
+
+Les modes normaux apparaissent partout :
+
+- petites oscillations de molecules ;
+- vibrations de solides ;
+- champs libres ;
+- oscillateurs harmoniques quantiques.
+
+## A retenir
+
+- Autour d'un equilibre stable, le premier terme non trivial est quadratique.
+- Les modes normaux decouplent la dynamique lineaire.
+- Cette diagonalisation annonce beaucoup de physique des ondes et des quanta.
+
+## Liens utiles
+
+- [Formalisme hamiltonien](Formalisme_hamiltonien.qmd)
+- Oscillateur harmonique et operateurs echelle

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Bases impropres x et p – Carnets ENS</title>
+<title>Théorème de Liouville – Carnets ENS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -71,40 +71,7 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
-<meta name="mermaid-theme" content="neutral">
-<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../../styles/carnets-ens.css">
 </head>
@@ -152,16 +119,11 @@ window.Quarto = {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul>
-  <li><a href="#pourquoi-lvert-x-rangle-et-lvert-p-rangle-posent-question" id="toc-pourquoi-lvert-x-rangle-et-lvert-p-rangle-posent-question" class="nav-link active" data-scroll-target="#pourquoi-lvert-x-rangle-et-lvert-p-rangle-posent-question">Pourquoi <span class="math inline">\(\lvert x \rangle\)</span> et <span class="math inline">\(\lvert p \rangle\)</span> posent question</a></li>
-  <li><a href="#ce-quon-appelle-une-base-impropre" id="toc-ce-quon-appelle-une-base-impropre" class="nav-link" data-scroll-target="#ce-quon-appelle-une-base-impropre">Ce qu’on appelle une base impropre</a></li>
-  <li><a href="#le-role-central-de-la-distribution-de-dirac" id="toc-le-role-central-de-la-distribution-de-dirac" class="nav-link" data-scroll-target="#le-role-central-de-la-distribution-de-dirac">Le role central de la distribution de Dirac</a></li>
-  <li><a href="#comment-comprendre-langle-x-mid-psi-rangle-psix" id="toc-comment-comprendre-langle-x-mid-psi-rangle-psix" class="nav-link" data-scroll-target="#comment-comprendre-langle-x-mid-psi-rangle-psix">Comment comprendre <span class="math inline">\(\langle x \mid \psi \rangle = \psi(x)\)</span></a></li>
-  <li><a href="#comment-comprendre-langle-p-mid-psi-rangle" id="toc-comment-comprendre-langle-p-mid-psi-rangle" class="nav-link" data-scroll-target="#comment-comprendre-langle-p-mid-psi-rangle">Comment comprendre <span class="math inline">\(\langle p \mid \psi \rangle\)</span></a></li>
-  <li><a href="#representation-position-et-representation-impulsion" id="toc-representation-position-et-representation-impulsion" class="nav-link" data-scroll-target="#representation-position-et-representation-impulsion">Representation position et representation impulsion</a></li>
-  <li><a href="#pourquoi-ce-formalisme-est-physiquement-utile" id="toc-pourquoi-ce-formalisme-est-physiquement-utile" class="nav-link" data-scroll-target="#pourquoi-ce-formalisme-est-physiquement-utile">Pourquoi ce formalisme est physiquement utile</a></li>
-  <li><a href="#le-lien-avec-le-theoreme-spectral" id="toc-le-lien-avec-le-theoreme-spectral" class="nav-link" data-scroll-target="#le-lien-avec-le-theoreme-spectral">Le lien avec le theoreme spectral</a></li>
-  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">Ce qu’il faut retenir</a></li>
-  <li><a href="#ponts-utiles" id="toc-ponts-utiles" class="nav-link" data-scroll-target="#ponts-utiles">Ponts utiles</a></li>
+  <li><a href="#enonce-intuitif" id="toc-enonce-intuitif" class="nav-link active" data-scroll-target="#enonce-intuitif">Enonce intuitif</a></li>
+  <li><a href="#pourquoi-cest-vrai" id="toc-pourquoi-cest-vrai" class="nav-link" data-scroll-target="#pourquoi-cest-vrai">Pourquoi c’est vrai</a></li>
+  <li><a href="#importance-physique" id="toc-importance-physique" class="nav-link" data-scroll-target="#importance-physique">Importance physique</a></li>
+  <li><a href="#a-retenir" id="toc-a-retenir" class="nav-link" data-scroll-target="#a-retenir">A retenir</a></li>
+  <li><a href="#liens-utiles" id="toc-liens-utiles" class="nav-link" data-scroll-target="#liens-utiles">Liens utiles</a></li>
   </ul>
 </nav>
     </div>
@@ -170,8 +132,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Bases impropres x et p</h1>
-<p class="subtitle lead">Mécanique quantique I</p>
+<h1 class="title">Théorème de Liouville</h1>
+<p class="subtitle lead">Éléments de mécanique analytique</p>
 </div>
 
 
@@ -188,189 +150,41 @@ window.Quarto = {
 </header>
 
 
-<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html" class="nav-return">← Retour au cours</a></p>
+<p><a href="../../semestre-1/Licence_Elements_de_mecanique_analytique/index.html" class="nav-return">← Retour au cours</a></p>
 <div class="hero-block">
-<p>Le formalisme des vecteurs <span class="math inline">\(\lvert x \rangle\)</span> et <span class="math inline">\(\lvert p \rangle\)</span> est extremement efficace, mais il faut l’utiliser avec le bon niveau de prudence. Ces objets ressemblent a des vecteurs de base, sans etre des vecteurs ordinaires de <span class="math inline">\(L^2(\mathbb{R})\)</span>.</p>
+<p>Le theoreme de Liouville dit que le flot hamiltonien conserve le volume dans l’espace des phases. C’est un pont direct entre mecanique analytique et physique statistique.</p>
 </div>
-<section id="pourquoi-lvert-x-rangle-et-lvert-p-rangle-posent-question" class="level2">
-<h2 class="anchored" data-anchor-id="pourquoi-lvert-x-rangle-et-lvert-p-rangle-posent-question">Pourquoi <span class="math inline">\(\lvert x \rangle\)</span> et <span class="math inline">\(\lvert p \rangle\)</span> posent question</h2>
-<p>Dans un espace de Hilbert ordinaire, une base est composee de vecteurs de norme finie. Or les “etats de position exacte” et les “etats d’impulsion exacte” ne sont pas normalisables au sens <span class="math inline">\(L^2\)</span>.</p>
-<p>En effet :</p>
+<section id="enonce-intuitif" class="level2">
+<h2 class="anchored" data-anchor-id="enonce-intuitif">Enonce intuitif</h2>
+<p>Prenons un paquet de conditions initiales dans l’espace des phases. Sous l’evolution hamiltonienne, ce paquet peut s’etirer et se plier, mais son volume total reste constant.</p>
+</section>
+<section id="pourquoi-cest-vrai" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-cest-vrai">Pourquoi c’est vrai</h2>
+<p>Le champ de vecteurs hamiltonien a une divergence nulle dans les coordonnees canoniques. Cette propriete exprime la structure symplectique de la dynamique.</p>
+</section>
+<section id="importance-physique" class="level2">
+<h2 class="anchored" data-anchor-id="importance-physique">Importance physique</h2>
+<p>La conservation du volume de phase fonde l’idee que la dynamique hamiltonienne ne cree ni ne detruit de micro-etats. Elle est essentielle pour :</p>
 <ul>
-<li>une particule parfaitement localisee en un point correspondrait intuitivement a une distribution de Dirac ;</li>
-<li>une onde plane <span class="math inline">\(e^{ipx/\hbar}\)</span> a module constant et n’est pas dans <span class="math inline">\(L^2(\mathbb{R})\)</span>.</li>
-</ul>
-<p>Autrement dit, ces objets sont utiles, mais ils vivent un peu <strong>au bord</strong> de l’espace de Hilbert.</p>
-</section>
-<section id="ce-quon-appelle-une-base-impropre" class="level2">
-<h2 class="anchored" data-anchor-id="ce-quon-appelle-une-base-impropre">Ce qu’on appelle une base impropre</h2>
-<p>On parle de base impropre parce que les vecteurs <span class="math inline">\(\lvert x \rangle\)</span> et <span class="math inline">\(\lvert p \rangle\)</span> satisfont formellement les relations d’une base continue :</p>
-<p><span class="math display">\[
-\langle x \mid x' \rangle = \delta(x-x'),
-\]</span></p>
-<p><span class="math display">\[
-\langle p \mid p' \rangle = \delta(p-p'),
-\]</span></p>
-<p>et</p>
-<p><span class="math display">\[
-\int_{\mathbb{R}} \lvert x \rangle \langle x \rvert \, dx = I,
-\qquad
-\int_{\mathbb{R}} \lvert p \rangle \langle p \rvert \, dp = I.
-\]</span></p>
-<p>Ces ecritures sont tres puissantes, mais elles sont a comprendre dans un sens distributionnel, pas comme de simples sommes sur une base orthonormee finie ou denombrable.</p>
-</section>
-<section id="le-role-central-de-la-distribution-de-dirac" class="level2">
-<h2 class="anchored" data-anchor-id="le-role-central-de-la-distribution-de-dirac">Le role central de la distribution de Dirac</h2>
-<p>La distribution de Dirac <span class="math inline">\(\delta\)</span> n’est pas une fonction ordinaire. Elle est definie par la propriete</p>
-<p><span class="math display">\[
-\int_{\mathbb{R}} \delta(x-a) \varphi(x)\,dx = \varphi(a)
-\]</span></p>
-<p>pour toute fonction test raisonnable <span class="math inline">\(\varphi\)</span>.</p>
-<p>Dire que</p>
-<p><span class="math display">\[
-\langle x \mid x' \rangle = \delta(x-x')
-\]</span></p>
-<p>revient donc a dire que les etiquettes continues <span class="math inline">\(x\)</span> jouent le role d’une orthogonalite ideale, mais au sens des distributions.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Piege classique : penser que <span class="math inline">\(\delta(x-a)\)</span> est une fonction tres pointue. Ce n’est pas une fonction de <span class="math inline">\(L^2\)</span> qui serait juste “tres concentree”. C’est un objet plus general.</p>
-</div>
-</div>
-</section>
-<section id="comment-comprendre-langle-x-mid-psi-rangle-psix" class="level2">
-<h2 class="anchored" data-anchor-id="comment-comprendre-langle-x-mid-psi-rangle-psix">Comment comprendre <span class="math inline">\(\langle x \mid \psi \rangle = \psi(x)\)</span></h2>
-<p>Si <span class="math inline">\(\psi\)</span> est un etat de <span class="math inline">\(L^2(\mathbb{R})\)</span>, alors sa representation de position est</p>
-<p><span class="math display">\[
-\psi(x) = \langle x \mid \psi \rangle.
-\]</span></p>
-<p>Cette formule ne dit pas qu’il existe un vrai vecteur de base ordinaire appele <span class="math inline">\(\lvert x \rangle\)</span> dans <span class="math inline">\(L^2\)</span>. Elle dit plutot :</p>
-<ul>
-<li>a chaque etat abstrait <span class="math inline">\(\lvert \psi \rangle\)</span> on peut associer une amplitude de position ;</li>
-<li>l’objet <span class="math inline">\(\lvert x \rangle\)</span> sert de sonde ideale pour extraire cette amplitude.</li>
-</ul>
-<p>Le langage bra-ket condense donc une operation d’evaluation qui, rigoureusement, demande plus de soin que dans un espace euclidien usuel.</p>
-</section>
-<section id="comment-comprendre-langle-p-mid-psi-rangle" class="level2">
-<h2 class="anchored" data-anchor-id="comment-comprendre-langle-p-mid-psi-rangle">Comment comprendre <span class="math inline">\(\langle p \mid \psi \rangle\)</span></h2>
-<p>De meme, la representation impulsion est</p>
-<p><span class="math display">\[
-\widetilde{\psi}(p) = \langle p \mid \psi \rangle.
-\]</span></p>
-<p>Elle est reliee a la representation position par une transformee de Fourier, avec une convention usuelle :</p>
-<p><span class="math display">\[
-\widetilde{\psi}(p)
-= \frac{1}{\sqrt{2\pi\hbar}}
-\int_{\mathbb{R}} e^{-ipx/\hbar} \psi(x)\,dx.
-\]</span></p>
-<p>Reciproquement,</p>
-<p><span class="math display">\[
-\psi(x)
-= \frac{1}{\sqrt{2\pi\hbar}}
-\int_{\mathbb{R}} e^{ipx/\hbar} \widetilde{\psi}(p)\,dp.
-\]</span></p>
-<p>On peut alors lire <span class="math inline">\(\lvert p \rangle\)</span> comme les ondes planes generalisees qui diagonaliseront l’operateur impulsion.</p>
-</section>
-<section id="representation-position-et-representation-impulsion" class="level2">
-<h2 class="anchored" data-anchor-id="representation-position-et-representation-impulsion">Representation position et representation impulsion</h2>
-<p>Le meme etat abstrait <span class="math inline">\(\lvert \psi \rangle\)</span> peut donc etre decrit de deux manieres :</p>
-<ul>
-<li>par la fonction <span class="math inline">\(\psi(x)\)</span> dans l’espace des positions ;</li>
-<li>par la fonction <span class="math inline">\(\widetilde{\psi}(p)\)</span> dans l’espace des impulsions.</li>
-</ul>
-<p>Ce ne sont pas deux etats differents. Ce sont deux <strong>coordonnees</strong> du meme etat dans deux representations differentes.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-<pre class="mermaid mermaid-js">flowchart LR
-  abstract["Etat abstrait"]
-  xrep["Representation position"]
-  prep["Representation impulsion"]
-  fourier["Transformee de Fourier"]
-  xamp["Amplitudes de position"]
-  dynamics["Impulsion et dynamique"]
-
-  abstract --&gt; xrep
-  abstract --&gt; prep
-  xrep --&gt; fourier
-  fourier --&gt; prep
-  prep --&gt; fourier
-  xrep --&gt; xamp
-  prep --&gt; dynamics
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>Dans le texte mathematique, les relations exactes restent :</p>
-<p><span class="math display">\[
-\psi(x)=\langle x \mid \psi\rangle,
-\qquad
-\widetilde{\psi}(p)=\langle p \mid \psi\rangle.
-\]</span></p>
-</section>
-<section id="pourquoi-ce-formalisme-est-physiquement-utile" class="level2">
-<h2 class="anchored" data-anchor-id="pourquoi-ce-formalisme-est-physiquement-utile">Pourquoi ce formalisme est physiquement utile</h2>
-<p>Le formalisme des bases impropres permet d’ecrire naturellement :</p>
-<ul>
-<li>des amplitudes de probabilite ;</li>
-<li>des resolutions de l’identite ;</li>
-<li>des changements de representation ;</li>
-<li>des kernels d’operateurs ;</li>
-<li>des propagateurs.</li>
-</ul>
-<p>Par exemple, un operateur <span class="math inline">\(A\)</span> peut etre vu en representation position via son noyau</p>
-<p><span class="math display">\[
-K_A(x,x') = \langle x \mid A \mid x' \rangle.
-\]</span></p>
-<p>Cette ecriture devient rapidement indispensable des qu’on veut passer de l’algebre abstraite au calcul concret.</p>
-</section>
-<section id="le-lien-avec-le-theoreme-spectral" class="level2">
-<h2 class="anchored" data-anchor-id="le-lien-avec-le-theoreme-spectral">Le lien avec le theoreme spectral</h2>
-<p>L’idee profonde derriere tout cela est que les observables auto-adjointes admettent une decomposition spectrale.</p>
-<p>Dans le cas d’un spectre discret, on obtient une vraie somme sur des vecteurs propres normalisables. Dans le cas d’un spectre continu, comme pour la position ou l’impulsion sur <span class="math inline">\(\mathbb{R}\)</span>, on obtient une version continue de cette decomposition.</p>
-<p>Le langage des bases impropres est donc une facon tres efficace de parler d’un spectre continu sans deplier tout l’appareil technique des mesures spectrales a chaque ligne.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Astuce
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Bonne intuition : <span class="math inline">\(\lvert x \rangle\)</span> et <span class="math inline">\(\lvert p \rangle\)</span> ne sont pas des habitants ordinaires de <span class="math inline">\(L^2\)</span>, mais des objets generalises qui permettent de diagonaliser des observables a spectre continu.</p>
-</div>
-</div>
-</section>
-<section id="ce-quil-faut-retenir" class="level2">
-<h2 class="anchored" data-anchor-id="ce-quil-faut-retenir">Ce qu’il faut retenir</h2>
-<ul>
-<li><span class="math inline">\(\lvert x \rangle\)</span> et <span class="math inline">\(\lvert p \rangle\)</span> ne sont pas des vecteurs ordinaires normalisables de <span class="math inline">\(L^2\)</span>.</li>
-<li>Leur orthogonalite fait intervenir la distribution de Dirac.</li>
-<li>Les amplitudes <span class="math inline">\(\langle x \mid \psi \rangle\)</span> et <span class="math inline">\(\langle p \mid \psi \rangle\)</span> donnent deux representations du meme etat.</li>
-<li>Le passage de l’une a l’autre se fait par la transformee de Fourier.</li>
-<li>Ce formalisme est extraordinairement pratique, a condition de se souvenir qu’il est distributionnel.</li>
+<li>ensembles microcanoniques ;</li>
+<li>ergodicite ;</li>
+<li>interpretation statistique ;</li>
+<li>irreversibilite apparente.</li>
 </ul>
 </section>
-<section id="ponts-utiles" class="level2">
-<h2 class="anchored" data-anchor-id="ponts-utiles">Ponts utiles</h2>
+<section id="a-retenir" class="level2">
+<h2 class="anchored" data-anchor-id="a-retenir">A retenir</h2>
 <ul>
-<li><a href="../../index.html">Retour aux Carnets ENS</a></li>
-<li><a href="../../semestre-1/index.html">Retour au Semestre 1</a></li>
-<li>Revenir a <a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html">Espace L2</a> pour le decor hilbertien.</li>
-<li>Si un notebook est ajoute plus tard : <code>ouvrir le mini-lab associe</code> via <code>http://&lt;host&gt;:8888/lab/tree/carnets-ens/semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p_lab.ipynb</code></li>
+<li>Le flot hamiltonien conserve les volumes de phase.</li>
+<li>Cette conservation ne signifie pas que les trajectoires ne divergent pas.</li>
+<li>Liouville est une brique de la physique statistique.</li>
+</ul>
+</section>
+<section id="liens-utiles" class="level2">
+<h2 class="anchored" data-anchor-id="liens-utiles">Liens utiles</h2>
+<ul>
+<li><a href="../../semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html">Espace des phases</a></li>
+<li><a href="../../semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html">Formalisme hamiltonien</a></li>
 </ul>
 
 
@@ -414,17 +228,67 @@ Astuce
                     <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
                     <div class="carnets-nav-panel">
                       ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
-                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "Espace L2")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
                     </div>
                   </details>
                   <details class="carnets-nav-details">
                     <summary class="carnets-nav-summary">Mécanique quantique I</summary>
                     <div class="carnets-nav-panel">
                       ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/Bases_impropres_x_p.html", "Bases impropres x et p")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
                     </div>
                   </details>
-                  ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Éléments de mécanique analytique")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
                   ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
                   ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
                   ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
@@ -467,6 +331,294 @@ Astuce
     document.addEventListener("DOMContentLoaded", installProgressiveNav);
   } else {
     installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
   }
 })();
 </script>

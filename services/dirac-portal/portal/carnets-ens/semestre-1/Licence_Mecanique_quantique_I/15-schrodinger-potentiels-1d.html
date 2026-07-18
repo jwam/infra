@@ -1,0 +1,3345 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Équation de Schrödinger et potentiels unidimensionnels – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#entrée-dans-le-carnet" id="toc-entrée-dans-le-carnet" class="nav-link active" data-scroll-target="#entrée-dans-le-carnet">Entrée dans le carnet</a></li>
+  <li><a href="#de-lévolution-abstraite-à-léquation-en-position" id="toc-de-lévolution-abstraite-à-léquation-en-position" class="nav-link" data-scroll-target="#de-lévolution-abstraite-à-léquation-en-position">1. De l’évolution abstraite à l’équation en position</a>
+  <ul class="collapse">
+  <li><a href="#le-hamiltonien-dune-particule-dans-un-potentiel" id="toc-le-hamiltonien-dune-particule-dans-un-potentiel" class="nav-link" data-scroll-target="#le-hamiltonien-dune-particule-dans-un-potentiel">1.1 Le Hamiltonien d’une particule dans un potentiel</a></li>
+  <li><a href="#pourquoi-léquation-est-elle-du-premier-ordre-en-temps" id="toc-pourquoi-léquation-est-elle-du-premier-ordre-en-temps" class="nav-link" data-scroll-target="#pourquoi-léquation-est-elle-du-premier-ordre-en-temps">1.2 Pourquoi l’équation est-elle du premier ordre en temps ?</a></li>
+  <li><a href="#ce-que-le-potentiel-change" id="toc-ce-que-le-potentiel-change" class="nav-link" data-scroll-target="#ce-que-le-potentiel-change">1.3 Ce que le potentiel change</a></li>
+  </ul></li>
+  <li><a href="#densité-courant-et-équation-de-continuité" id="toc-densité-courant-et-équation-de-continuité" class="nav-link" data-scroll-target="#densité-courant-et-équation-de-continuité">2. Densité, courant et équation de continuité</a>
+  <ul class="collapse">
+  <li><a href="#la-densité-de-probabilité" id="toc-la-densité-de-probabilité" class="nav-link" data-scroll-target="#la-densité-de-probabilité">2.1 La densité de probabilité</a></li>
+  <li><a href="#dérivation-complète" id="toc-dérivation-complète" class="nav-link" data-scroll-target="#dérivation-complète">2.2 Dérivation complète</a></li>
+  <li><a href="#interprétation-sur-un-intervalle" id="toc-interprétation-sur-un-intervalle" class="nav-link" data-scroll-target="#interprétation-sur-un-intervalle">2.3 Interprétation sur un intervalle</a></li>
+  <li><a href="#exemple-enveloppe-réelle-modulée" id="toc-exemple-enveloppe-réelle-modulée" class="nav-link" data-scroll-target="#exemple-enveloppe-réelle-modulée">2.4 Exemple : enveloppe réelle modulée</a></li>
+  </ul></li>
+  <li><a href="#états-stationnaires-et-séparation-du-temps" id="toc-états-stationnaires-et-séparation-du-temps" class="nav-link" data-scroll-target="#états-stationnaires-et-séparation-du-temps">3. États stationnaires et séparation du temps</a>
+  <ul class="collapse">
+  <li><a href="#potentiel-indépendant-du-temps" id="toc-potentiel-indépendant-du-temps" class="nav-link" data-scroll-target="#potentiel-indépendant-du-temps">3.1 Potentiel indépendant du temps</a></li>
+  <li><a href="#pourquoi-dit-on-stationnaire" id="toc-pourquoi-dit-on-stationnaire" class="nav-link" data-scroll-target="#pourquoi-dit-on-stationnaire">3.2 Pourquoi dit-on « stationnaire » ?</a></li>
+  <li><a href="#une-superposition-dénergies-nest-généralement-pas-stationnaire" id="toc-une-superposition-dénergies-nest-généralement-pas-stationnaire" class="nav-link" data-scroll-target="#une-superposition-dénergies-nest-généralement-pas-stationnaire">3.3 Une superposition d’énergies n’est généralement pas stationnaire</a></li>
+  </ul></li>
+  <li><a href="#résoudre-une-région-où-le-potentiel-est-constant" id="toc-résoudre-une-région-où-le-potentiel-est-constant" class="nav-link" data-scroll-target="#résoudre-une-région-où-le-potentiel-est-constant">4. Résoudre une région où le potentiel est constant</a>
+  <ul class="collapse">
+  <li><a href="#région-classiquement-permise-ev_c" id="toc-région-classiquement-permise-ev_c" class="nav-link" data-scroll-target="#région-classiquement-permise-ev_c">4.1 Région classiquement permise : <span class="math inline">\(E&gt;V_c\)</span></a></li>
+  <li><a href="#région-classiquement-interdite-ev_c" id="toc-région-classiquement-interdite-ev_c" class="nav-link" data-scroll-target="#région-classiquement-interdite-ev_c">4.2 Région classiquement interdite : <span class="math inline">\(E&lt;V_c\)</span></a></li>
+  </ul></li>
+  <li><a href="#pourquoi-phi-et-phi-doivent-se-raccorder" id="toc-pourquoi-phi-et-phi-doivent-se-raccorder" class="nav-link" data-scroll-target="#pourquoi-phi-et-phi-doivent-se-raccorder">5. Pourquoi <span class="math inline">\(\phi\)</span> et <span class="math inline">\(\phi'\)</span> doivent se raccorder</a></li>
+  <li><a href="#particule-libre-spectre-continu-et-paquets-dondes" id="toc-particule-libre-spectre-continu-et-paquets-dondes" class="nav-link" data-scroll-target="#particule-libre-spectre-continu-et-paquets-dondes">6. Particule libre : spectre continu et paquets d’ondes</a></li>
+  <li><a href="#le-puits-infini-les-conditions-aux-bords-quantifient-lénergie" id="toc-le-puits-infini-les-conditions-aux-bords-quantifient-lénergie" class="nav-link" data-scroll-target="#le-puits-infini-les-conditions-aux-bords-quantifient-lénergie">7. Le puits infini : les conditions aux bords quantifient l’énergie</a>
+  <ul class="collapse">
+  <li><a href="#définition-du-modèle" id="toc-définition-du-modèle" class="nav-link" data-scroll-target="#définition-du-modèle">7.1 Définition du modèle</a></li>
+  <li><a href="#calcul-des-fonctions-propres" id="toc-calcul-des-fonctions-propres" class="nav-link" data-scroll-target="#calcul-des-fonctions-propres">7.2 Calcul des fonctions propres</a></li>
+  <li><a href="#normalisation" id="toc-normalisation" class="nav-link" data-scroll-target="#normalisation">7.3 Normalisation</a></li>
+  <li><a href="#exemple-dynamique-superposition-des-deux-premiers-niveaux" id="toc-exemple-dynamique-superposition-des-deux-premiers-niveaux" class="nav-link" data-scroll-target="#exemple-dynamique-superposition-des-deux-premiers-niveaux">7.4 Exemple dynamique : superposition des deux premiers niveaux</a></li>
+  </ul></li>
+  <li><a href="#la-marche-de-potentiel" id="toc-la-marche-de-potentiel" class="nav-link" data-scroll-target="#la-marche-de-potentiel">8. La marche de potentiel</a>
+  <ul class="collapse">
+  <li><a href="#cas-ev_0" id="toc-cas-ev_0" class="nav-link" data-scroll-target="#cas-ev_0">8.1 Cas <span class="math inline">\(E&gt;V_0\)</span></a></li>
+  <li><a href="#les-probabilités-se-calculent-avec-les-courants" id="toc-les-probabilités-se-calculent-avec-les-courants" class="nav-link" data-scroll-target="#les-probabilités-se-calculent-avec-les-courants">8.2 Les probabilités se calculent avec les courants</a></li>
+  <li><a href="#exemple-numérique-e125v_0" id="toc-exemple-numérique-e125v_0" class="nav-link" data-scroll-target="#exemple-numérique-e125v_0">8.3 Exemple numérique : <span class="math inline">\(E=1{,}25V_0\)</span></a></li>
+  <li><a href="#cas-0ev_0-onde-évanescente" id="toc-cas-0ev_0-onde-évanescente" class="nav-link" data-scroll-target="#cas-0ev_0-onde-évanescente">8.4 Cas <span class="math inline">\(0&lt;E&lt;V_0\)</span> : onde évanescente</a></li>
+  </ul></li>
+  <li><a href="#la-barrière-rectangulaire-et-leffet-tunnel" id="toc-la-barrière-rectangulaire-et-leffet-tunnel" class="nav-link" data-scroll-target="#la-barrière-rectangulaire-et-leffet-tunnel">9. La barrière rectangulaire et l’effet tunnel</a>
+  <ul class="collapse">
+  <li><a href="#les-trois-solutions" id="toc-les-trois-solutions" class="nav-link" data-scroll-target="#les-trois-solutions">9.1 Les trois solutions</a></li>
+  <li><a href="#raccordement-à-la-seconde-interface" id="toc-raccordement-à-la-seconde-interface" class="nav-link" data-scroll-target="#raccordement-à-la-seconde-interface">9.2 Raccordement à la seconde interface</a></li>
+  <li><a href="#raccordement-à-la-première-interface" id="toc-raccordement-à-la-première-interface" class="nav-link" data-scroll-target="#raccordement-à-la-première-interface">9.3 Raccordement à la première interface</a></li>
+  <li><a href="#calcul-de-t" id="toc-calcul-de-t" class="nav-link" data-scroll-target="#calcul-de-t">9.4 Calcul de <span class="math inline">\(T\)</span></a></li>
+  <li><a href="#barrière-opaque" id="toc-barrière-opaque" class="nav-link" data-scroll-target="#barrière-opaque">9.5 Barrière opaque</a>
+  <ul class="collapse">
+  <li><a href="#exemple" id="toc-exemple" class="nav-link" data-scroll-target="#exemple">Exemple</a></li>
+  </ul></li>
+  <li><a href="#cas-ev_0-et-résonances" id="toc-cas-ev_0-et-résonances" class="nav-link" data-scroll-target="#cas-ev_0-et-résonances">9.6 Cas <span class="math inline">\(E&gt;V_0\)</span> et résonances</a></li>
+  </ul></li>
+  <li><a href="#mini-lab-1-tracer-r-et-t" id="toc-mini-lab-1-tracer-r-et-t" class="nav-link" data-scroll-target="#mini-lab-1-tracer-r-et-t">10. Mini-lab 1 — Tracer <span class="math inline">\(R\)</span> et <span class="math inline">\(T\)</span></a></li>
+  <li><a href="#le-puits-fini-symétrique" id="toc-le-puits-fini-symétrique" class="nav-link" data-scroll-target="#le-puits-fini-symétrique">11. Le puits fini symétrique</a>
+  <ul class="collapse">
+  <li><a href="#deux-nombres-donde-reliés" id="toc-deux-nombres-donde-reliés" class="nav-link" data-scroll-target="#deux-nombres-donde-reliés">11.1 Deux nombres d’onde reliés</a></li>
+  <li><a href="#états-pairs" id="toc-états-pairs" class="nav-link" data-scroll-target="#états-pairs">11.2 États pairs</a></li>
+  <li><a href="#états-impairs" id="toc-états-impairs" class="nav-link" data-scroll-target="#états-impairs">11.3 États impairs</a></li>
+  <li><a href="#forme-sans-dimension" id="toc-forme-sans-dimension" class="nav-link" data-scroll-target="#forme-sans-dimension">11.4 Forme sans dimension</a></li>
+  <li><a href="#exemple-z_05" id="toc-exemple-z_05" class="nav-link" data-scroll-target="#exemple-z_05">11.5 Exemple : <span class="math inline">\(z_0=5\)</span></a></li>
+  <li><a href="#ce-qui-distingue-le-puits-fini-du-puits-infini" id="toc-ce-qui-distingue-le-puits-fini-du-puits-infini" class="nav-link" data-scroll-target="#ce-qui-distingue-le-puits-fini-du-puits-infini">11.6 Ce qui distingue le puits fini du puits infini</a></li>
+  </ul></li>
+  <li><a href="#états-liés-états-de-diffusion-et-spectre" id="toc-états-liés-états-de-diffusion-et-spectre" class="nav-link" data-scroll-target="#états-liés-états-de-diffusion-et-spectre">12. États liés, états de diffusion et spectre</a>
+  <ul class="collapse">
+  <li><a href="#états-liés" id="toc-états-liés" class="nav-link" data-scroll-target="#états-liés">12.1 États liés</a></li>
+  <li><a href="#états-de-diffusion" id="toc-états-de-diffusion" class="nav-link" data-scroll-target="#états-de-diffusion">12.2 États de diffusion</a></li>
+  <li><a href="#non-dégénérescence-des-états-liés-en-une-dimension" id="toc-non-dégénérescence-des-états-liés-en-une-dimension" class="nav-link" data-scroll-target="#non-dégénérescence-des-états-liés-en-une-dimension">12.3 Non-dégénérescence des états liés en une dimension</a></li>
+  </ul></li>
+  <li><a href="#résolution-numérique-par-différences-finies" id="toc-résolution-numérique-par-différences-finies" class="nav-link" data-scroll-target="#résolution-numérique-par-différences-finies">13. Résolution numérique par différences finies</a>
+  <ul class="collapse">
+  <li><a href="#dérivée-seconde-centrée" id="toc-dérivée-seconde-centrée" class="nav-link" data-scroll-target="#dérivée-seconde-centrée">13.1 Dérivée seconde centrée</a></li>
+  <li><a href="#mini-lab-2-états-liés-dun-puits-fini" id="toc-mini-lab-2-états-liés-dun-puits-fini" class="nav-link" data-scroll-target="#mini-lab-2-états-liés-dun-puits-fini">13.2 Mini-lab 2 — États liés d’un puits fini</a></li>
+  <li><a href="#contrôles-indispensables" id="toc-contrôles-indispensables" class="nav-link" data-scroll-target="#contrôles-indispensables">13.3 Contrôles indispensables</a></li>
+  </ul></li>
+  <li><a href="#propagation-dun-paquet-sur-une-barrière" id="toc-propagation-dun-paquet-sur-une-barrière" class="nav-link" data-scroll-target="#propagation-dun-paquet-sur-une-barrière">14. Propagation d’un paquet sur une barrière</a>
+  <ul class="collapse">
+  <li><a href="#décomposition-spectrale" id="toc-décomposition-spectrale" class="nav-link" data-scroll-target="#décomposition-spectrale">14.1 Décomposition spectrale</a></li>
+  <li><a href="#méthode-spectrale-à-pas-fractionnés" id="toc-méthode-spectrale-à-pas-fractionnés" class="nav-link" data-scroll-target="#méthode-spectrale-à-pas-fractionnés">14.2 Méthode spectrale à pas fractionnés</a></li>
+  <li><a href="#mini-lab-3-séparation-réfléchietransmise" id="toc-mini-lab-3-séparation-réfléchietransmise" class="nav-link" data-scroll-target="#mini-lab-3-séparation-réfléchietransmise">14.3 Mini-lab 3 — Séparation réfléchie/transmise</a></li>
+  </ul></li>
+  <li><a href="#exercices-progressifs" id="toc-exercices-progressifs" class="nav-link" data-scroll-target="#exercices-progressifs">15. Exercices progressifs</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-courant-dune-superposition-dondes-planes" id="toc-exercice-1-courant-dune-superposition-dondes-planes" class="nav-link" data-scroll-target="#exercice-1-courant-dune-superposition-dondes-planes">Exercice 1 — Courant d’une superposition d’ondes planes</a>
+  <ul class="collapse">
+  <li><a href="#correction" id="toc-correction" class="nav-link" data-scroll-target="#correction">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-2-potentiel-complexe-et-perte-de-probabilité" id="toc-exercice-2-potentiel-complexe-et-perte-de-probabilité" class="nav-link" data-scroll-target="#exercice-2-potentiel-complexe-et-perte-de-probabilité">Exercice 2 — Potentiel complexe et perte de probabilité</a>
+  <ul class="collapse">
+  <li><a href="#correction-1" id="toc-correction-1" class="nav-link" data-scroll-target="#correction-1">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-3-énergie-et-période-dans-le-puits-infini" id="toc-exercice-3-énergie-et-période-dans-le-puits-infini" class="nav-link" data-scroll-target="#exercice-3-énergie-et-période-dans-le-puits-infini">Exercice 3 — Énergie et période dans le puits infini</a>
+  <ul class="collapse">
+  <li><a href="#correction-2" id="toc-correction-2" class="nav-link" data-scroll-target="#correction-2">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-4-marche-avec-e2v_0" id="toc-exercice-4-marche-avec-e2v_0" class="nav-link" data-scroll-target="#exercice-4-marche-avec-e2v_0">Exercice 4 — Marche avec <span class="math inline">\(E=2V_0\)</span></a>
+  <ul class="collapse">
+  <li><a href="#correction-3" id="toc-correction-3" class="nav-link" data-scroll-target="#correction-3">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-5-profondeur-de-pénétration" id="toc-exercice-5-profondeur-de-pénétration" class="nav-link" data-scroll-target="#exercice-5-profondeur-de-pénétration">Exercice 5 — Profondeur de pénétration</a>
+  <ul class="collapse">
+  <li><a href="#correction-4" id="toc-correction-4" class="nav-link" data-scroll-target="#correction-4">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-6-sensibilité-exponentielle-du-tunnel" id="toc-exercice-6-sensibilité-exponentielle-du-tunnel" class="nav-link" data-scroll-target="#exercice-6-sensibilité-exponentielle-du-tunnel">Exercice 6 — Sensibilité exponentielle du tunnel</a>
+  <ul class="collapse">
+  <li><a href="#correction-5" id="toc-correction-5" class="nav-link" data-scroll-target="#correction-5">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-7-un-état-lié-du-potentiel-delta-attractif" id="toc-exercice-7-un-état-lié-du-potentiel-delta-attractif" class="nav-link" data-scroll-target="#exercice-7-un-état-lié-du-potentiel-delta-attractif">Exercice 7 — Un état lié du potentiel delta attractif</a>
+  <ul class="collapse">
+  <li><a href="#correction-6" id="toc-correction-6" class="nav-link" data-scroll-target="#correction-6">Correction</a></li>
+  </ul></li>
+  <li><a href="#exercice-8-équations-du-puits-fini" id="toc-exercice-8-équations-du-puits-fini" class="nav-link" data-scroll-target="#exercice-8-équations-du-puits-fini">Exercice 8 — Équations du puits fini</a>
+  <ul class="collapse">
+  <li><a href="#correction-7" id="toc-correction-7" class="nav-link" data-scroll-target="#correction-7">Correction</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#synthèse" id="toc-synthèse" class="nav-link" data-scroll-target="#synthèse">16. Synthèse</a>
+  <ul class="collapse">
+  <li><a href="#la-dynamique-locale" id="toc-la-dynamique-locale" class="nav-link" data-scroll-target="#la-dynamique-locale">16.1 La dynamique locale</a></li>
+  <li><a href="#les-solutions-stationnaires" id="toc-les-solutions-stationnaires" class="nav-link" data-scroll-target="#les-solutions-stationnaires">16.2 Les solutions stationnaires</a></li>
+  <li><a href="#les-interfaces" id="toc-les-interfaces" class="nav-link" data-scroll-target="#les-interfaces">16.3 Les interfaces</a></li>
+  <li><a href="#diffusion-et-confinement" id="toc-diffusion-et-confinement" class="nav-link" data-scroll-target="#diffusion-et-confinement">16.4 Diffusion et confinement</a></li>
+  </ul></li>
+  <li><a href="#vers-le-carnet-16" id="toc-vers-le-carnet-16" class="nav-link" data-scroll-target="#vers-le-carnet-16">17. Vers le carnet 16</a></li>
+  <li><a href="#repères-terminologiques-françaisanglais" id="toc-repères-terminologiques-françaisanglais" class="nav-link" data-scroll-target="#repères-terminologiques-françaisanglais">Repères terminologiques français–anglais</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Équation de Schrödinger et potentiels unidimensionnels</h1>
+<p class="subtitle lead">Comment un potentiel transforme-t-il une onde quantique ?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html">← 14 · Bases impropres |x⟩ et |p⟩</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html">16 · Oscillateur harmonique et théorie des perturbations →</a></p>
+</div>
+</div>
+<section id="entrée-dans-le-carnet" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">Entrée dans le carnet</h1>
+<blockquote class="blockquote">
+<p><strong>Question directrice</strong></p>
+<p>Comment une particule quantique se propage-t-elle, se réfléchit-elle, traverse-t-elle une barrière ou se trouve-t-elle confinée lorsqu’un potentiel dépend de la position ?</p>
+</blockquote>
+<p>Les carnets 10 à 14 ont construit le cadre continu avant de résoudre des potentiels. Nous savons maintenant distinguer :</p>
+<ul>
+<li>l’état abstrait <span class="math inline">\(|\psi\rangle\)</span> et sa représentation <span class="math inline">\(\psi(x)\)</span> ;</li>
+<li>un opérateur différentiel et son domaine ;</li>
+<li>un spectre discret et un spectre continu ;</li>
+<li>un vecteur de <span class="math inline">\(L^2\)</span> et un état propre généralisé ;</li>
+<li>une fonction d’onde en position et son amplitude de Fourier en impulsion.</li>
+</ul>
+<p>Nous pouvons donc partir de l’équation</p>
+<p><span class="math display">\[
+\boxed{
+i\hbar\frac{\partial\psi}{\partial t}(x,t)
+=
+\left[
+-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}
++V(x)
+\right]\psi(x,t)
+}
+\]</span></p>
+<p>sans lire <span class="math inline">\(\psi\)</span> comme une trajectoire classique. Cette équation fait évoluer une amplitude complexe. Les prédictions expérimentales viennent ensuite de <span class="math inline">\(|\psi|^2\)</span>, des courants et des mesures spectrales.</p>
+<p>Le fil du carnet sera :</p>
+<p><span class="math display">\[
+\boxed{
+\text{évolution unitaire}
+\longrightarrow
+\text{conservation locale}
+\longrightarrow
+\text{états stationnaires}
+\longrightarrow
+\text{raccordements}
+\longrightarrow
+\text{réflexion et transmission}
+\longrightarrow
+\text{confinement et quantification}.
+}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/15-paysages-potentiel.png" class="img-fluid figure-img" style="width:94.0%" alt="Quatre graphiques de potentiels unidimensionnels : puits infini, marche, barrière rectangulaire et puits fini symétrique."></p>
+<figcaption>Puits infini, marche, barrière et puits fini posent des questions différentes : confinement, réflexion, transmission et existence d’états liés.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Cadre mathématique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Cadre mathématique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’espace des états est <span class="math inline">\(\mathcal H=L^2(\mathbb R)\)</span>, ou <span class="math inline">\(L^2(0,L)\)</span> pour le puits infini. Le potentiel est supposé réel et indépendant du temps.</p>
+<p>Pour un potentiel réel borné, on peut prendre</p>
+<p><span class="math display">\[
+H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+V(x),
+\qquad
+D(H)=H^2(\mathbb R).
+\]</span></p>
+<p>Les parois infinies et les potentiels singuliers demandent des domaines différents. Les conditions aux bords font alors partie de la définition de <span class="math inline">\(H\)</span>.</p>
+</div>
+</div>
+<div class="parcours-selector" data-parcours-selector="" data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+<p>Le <strong>parcours physique</strong> suit courant, états stationnaires, diffusion, tunnel et confinement. Le <strong>parcours mathématique</strong> ajoute les dérivations et raccordements complets. Le <strong>cours complet</strong> réunit aussi toutes les méthodes numériques et tous les exercices.</p>
+</section>
+<section id="de-lévolution-abstraite-à-léquation-en-position" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">1. De l’évolution abstraite à l’équation en position</h1>
+<section id="le-hamiltonien-dune-particule-dans-un-potentiel" class="level2">
+<h2 class="anchored" data-anchor-id="le-hamiltonien-dune-particule-dans-un-potentiel">1.1 Le Hamiltonien d’une particule dans un potentiel</h2>
+<p>En mécanique classique, l’énergie d’une particule de masse <span class="math inline">\(m\)</span> est</p>
+<p><span class="math display">\[
+H_{\mathrm{cl}}(x,p)
+=
+\frac{p^2}{2m}+V(x).
+\]</span></p>
+<p>La mécanique quantique remplace les variables <span class="math inline">\(x\)</span> et <span class="math inline">\(p\)</span> par les opérateurs auto-adjoints <span class="math inline">\(X\)</span> et <span class="math inline">\(P\)</span> :</p>
+<p><span class="math display">\[
+H
+=
+\frac{P^2}{2m}+V(X).
+\]</span></p>
+<p>Dans la représentation position,</p>
+<p><span class="math display">\[
+(X\psi)(x)=x\psi(x),
+\qquad
+(P\psi)(x)=-i\hbar\psi'(x).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+(P^2\psi)(x)
+=
+(-i\hbar)^2\psi''(x)
+=
+-\hbar^2\psi''(x),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+(H\psi)(x)
+=
+-\frac{\hbar^2}{2m}\psi''(x)+V(x)\psi(x).
+\]</span></p>
+<p>L’équation abstraite</p>
+<p><span class="math display">\[
+i\hbar\frac{d}{dt}|\psi(t)\rangle
+=
+H|\psi(t)\rangle
+\]</span></p>
+<p>devient ainsi l’équation de Schrödinger dépendant du temps.</p>
+</section>
+<section id="pourquoi-léquation-est-elle-du-premier-ordre-en-temps" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-léquation-est-elle-du-premier-ordre-en-temps">1.2 Pourquoi l’équation est-elle du premier ordre en temps ?</h2>
+<p>Si <span class="math inline">\(H\)</span> est auto-adjoint et indépendant du temps,</p>
+<p><span class="math display">\[
+|\psi(t)\rangle
+=
+e^{-itH/\hbar}|\psi(0)\rangle.
+\]</span></p>
+<p>La connaissance de l’état à un instant détermine donc l’état à tout autre instant. Une dérivée temporelle d’ordre un est compatible avec cette loi de groupe :</p>
+<p><span class="math display">\[
+U(t+s)=U(t)U(s).
+\]</span></p>
+<p>En revanche, l’opérateur cinétique est quadratique en impulsion. Comme <span class="math inline">\(P\)</span> est une dérivée d’ordre un en position, <span class="math inline">\(P^2/(2m)\)</span> produit une dérivée spatiale d’ordre deux.</p>
+</section>
+<section id="ce-que-le-potentiel-change" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-le-potentiel-change">1.3 Ce que le potentiel change</h2>
+<p>Le terme <span class="math inline">\(V(x)\psi(x,t)\)</span> multiplie localement la fonction d’onde. Le terme cinétique couple au contraire des positions voisines par la dérivée seconde.</p>
+<ul>
+<li>Si <span class="math inline">\(V\)</span> est constant, les ondes planes restent des modes propres.</li>
+<li>Si <span class="math inline">\(V\)</span> change à une interface, les amplitudes doivent se raccorder.</li>
+<li>Si <span class="math inline">\(V\)</span> enferme la particule, seules certaines énergies sont compatibles avec les conditions aux bords.</li>
+<li>Si <span class="math inline">\(V\)</span> contient une barrière, une amplitude peut subsister dans une région classiquement interdite.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Question intermédiaire</strong></p>
+<p>Comment vérifier que cette évolution conserve bien la probabilité totale ? Il faut obtenir une loi locale, et non seulement invoquer l’unitarité abstraite.</p>
+</blockquote>
+</section>
+</section>
+<section id="densité-courant-et-équation-de-continuité" class="level1">
+<h1>2. Densité, courant et équation de continuité</h1>
+<section id="la-densité-de-probabilité" class="level2">
+<h2 class="anchored" data-anchor-id="la-densité-de-probabilité">2.1 La densité de probabilité</h2>
+<p>Dans la représentation position,</p>
+<p><span class="math display">\[
+\rho(x,t)=|\psi(x,t)|^2
+\]</span></p>
+<p>est la densité de probabilité. Pour un état normalisé,</p>
+<p><span class="math display">\[
+\int_{\mathbb R}\rho(x,t)\,dx=1.
+\]</span></p>
+<p>La conservation globale doit résulter d’une conservation locale : la probabilité ne disparaît pas dans une région ; elle traverse ses frontières.</p>
+</section>
+<section id="dérivation-complète" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="dérivation-complète">2.2 Dérivation complète</h2>
+<p>Partons de</p>
+<p><span class="math display">\[
+i\hbar\partial_t\psi
+=
+-\frac{\hbar^2}{2m}\partial_x^2\psi+V\psi.
+\]</span></p>
+<p>Comme <span class="math inline">\(V\)</span> est réel, l’équation conjuguée est</p>
+<p><span class="math display">\[
+-i\hbar\partial_t\overline\psi
+=
+-\frac{\hbar^2}{2m}\partial_x^2\overline\psi+V\overline\psi.
+\]</span></p>
+<p>La dérivée de la densité vaut</p>
+<p><span class="math display">\[
+\partial_t\rho
+=
+\overline\psi\,\partial_t\psi
++
+\psi\,\partial_t\overline\psi.
+\]</span></p>
+<p>En remplaçant les dérivées temporelles,</p>
+<p><span class="math display">\[
+\partial_t\psi
+=
+\frac{i\hbar}{2m}\partial_x^2\psi
+-\frac{i}{\hbar}V\psi,
+\]</span></p>
+<p><span class="math display">\[
+\partial_t\overline\psi
+=
+-\frac{i\hbar}{2m}\partial_x^2\overline\psi
++\frac{i}{\hbar}V\overline\psi.
+\]</span></p>
+<p>Les deux termes contenant <span class="math inline">\(V\)</span> s’annulent :</p>
+<p><span class="math display">\[
+\partial_t\rho
+=
+\frac{i\hbar}{2m}
+\left(
+\overline\psi\,\partial_x^2\psi
+-
+\psi\,\partial_x^2\overline\psi
+\right).
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\partial_x
+\left(
+\overline\psi\,\partial_x\psi
+-
+\psi\,\partial_x\overline\psi
+\right)
+=
+\overline\psi\,\partial_x^2\psi
+-
+\psi\,\partial_x^2\overline\psi.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\partial_t\rho
+=
+-\partial_x j,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+\boxed{
+j(x,t)
+=
+\frac{\hbar}{2mi}
+\left(
+\overline\psi\,\partial_x\psi
+-
+\psi\,\partial_x\overline\psi
+\right)
+=
+\frac{\hbar}{m}
+\operatorname{Im}
+\left(
+\overline\psi\,\partial_x\psi
+\right).
+}
+\]</span></p>
+<p>Nous obtenons l’équation de continuité :</p>
+<p><span class="math display">\[
+\boxed{
+\partial_t\rho+\partial_xj=0.
+}
+\]</span></p>
+</section>
+<section id="interprétation-sur-un-intervalle" class="level2">
+<h2 class="anchored" data-anchor-id="interprétation-sur-un-intervalle">2.3 Interprétation sur un intervalle</h2>
+<p>Intégrons entre <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> :</p>
+<p><span class="math display">\[
+\frac{d}{dt}
+\int_a^b\rho(x,t)\,dx
+=
+-\int_a^b\partial_xj\,dx.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\frac{d}{dt}
+\mathbb P(a&lt;X&lt;b)
+=
+j(a,t)-j(b,t).
+}
+\]</span></p>
+<p>La probabilité dans l’intervalle augmente par le flux entrant en <span class="math inline">\(a\)</span> et diminue par le flux sortant en <span class="math inline">\(b\)</span>.</p>
+</section>
+<section id="exemple-enveloppe-réelle-modulée" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-enveloppe-réelle-modulée">2.4 Exemple : enveloppe réelle modulée</h2>
+<p>Considérons à un instant donné</p>
+<p><span class="math display">\[
+\psi(x)=f(x)e^{ik_0x},
+\]</span></p>
+<p>où <span class="math inline">\(f\)</span> est réelle. Alors</p>
+<p><span class="math display">\[
+\psi'(x)
+=
+f'(x)e^{ik_0x}+ik_0f(x)e^{ik_0x},
+\]</span></p>
+<p>d’où</p>
+<p><span class="math display">\[
+\overline\psi\,\psi'
+=
+f(x)f'(x)+ik_0f(x)^2.
+\]</span></p>
+<p>Sa partie imaginaire vaut <span class="math inline">\(k_0f^2\)</span>. Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+j(x)=\frac{\hbar k_0}{m}|\psi(x)|^2.
+}
+\]</span></p>
+<p>Le facteur</p>
+<p><span class="math display">\[
+v_0=\frac{\hbar k_0}{m}
+\]</span></p>
+<p>est la vitesse de groupe associée à l’impulsion <span class="math inline">\(p_0=\hbar k_0\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/15-densite-courant.png" class="img-fluid figure-img" style="width:92.0%" alt="Courbes d'une densité gaussienne et du courant correspondant, deux fois plus grand dans les unités choisies."></p>
+<figcaption>Une enveloppe gaussienne réelle modulée par une onde plane porte un courant proportionnel à sa densité.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Un courant n'est pas une trajectoire">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Un courant n’est pas une trajectoire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(j(x,t)\)</span> décrit un transport de probabilité pour un ensemble d’expériences répétées. Il ne définit pas, à lui seul, la trajectoire individuelle d’une particule.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="états-stationnaires-et-séparation-du-temps" class="level1">
+<h1>3. États stationnaires et séparation du temps</h1>
+<section id="potentiel-indépendant-du-temps" class="level2">
+<h2 class="anchored" data-anchor-id="potentiel-indépendant-du-temps">3.1 Potentiel indépendant du temps</h2>
+<p>Cherchons une solution séparée</p>
+<p><span class="math display">\[
+\psi(x,t)=\phi(x)T(t).
+\]</span></p>
+<p>En l’insérant dans Schrödinger,</p>
+<p><span class="math display">\[
+i\hbar\phi(x)T'(t)
+=
+T(t)
+\left[
+-\frac{\hbar^2}{2m}\phi''(x)+V(x)\phi(x)
+\right].
+\]</span></p>
+<p>Après division par <span class="math inline">\(\phi T\)</span>,</p>
+<p><span class="math display">\[
+i\hbar\frac{T'}{T}
+=
+-\frac{\hbar^2}{2m}\frac{\phi''}{\phi}+V(x).
+\]</span></p>
+<p>Le membre de gauche dépend seulement de <span class="math inline">\(t\)</span>, celui de droite seulement de <span class="math inline">\(x\)</span>. Ils sont donc égaux à une constante, notée <span class="math inline">\(E\)</span> :</p>
+<p><span class="math display">\[
+i\hbar T'=ET,
+\]</span></p>
+<p><span class="math display">\[
+-\frac{\hbar^2}{2m}\phi''+V\phi=E\phi.
+\]</span></p>
+<p>La partie temporelle est</p>
+<p><span class="math display">\[
+T(t)=e^{-iEt/\hbar},
+\]</span></p>
+<p>et l’équation stationnaire est</p>
+<p><span class="math display">\[
+\boxed{
+H\phi=E\phi,
+\qquad
+-\frac{\hbar^2}{2m}\phi''(x)+V(x)\phi(x)=E\phi(x).
+}
+\]</span></p>
+</section>
+<section id="pourquoi-dit-on-stationnaire" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-dit-on-stationnaire">3.2 Pourquoi dit-on « stationnaire » ?</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+\psi_E(x,t)=\phi_E(x)e^{-iEt/\hbar},
+\]</span></p>
+<p>la densité vaut</p>
+<p><span class="math display">\[
+|\psi_E(x,t)|^2
+=
+|\phi_E(x)|^2.
+\]</span></p>
+<p>La phase dépend du temps, mais toutes les probabilités de position restent constantes.</p>
+<p>Cela ne signifie pas que le courant est nécessairement nul. Une onde plane d’énergie définie porte un courant constant. En revanche, un état lié non dégénéré d’un potentiel réel peut être choisi réel ; son courant est alors nul.</p>
+</section>
+<section id="une-superposition-dénergies-nest-généralement-pas-stationnaire" class="level2">
+<h2 class="anchored" data-anchor-id="une-superposition-dénergies-nest-généralement-pas-stationnaire">3.3 Une superposition d’énergies n’est généralement pas stationnaire</h2>
+<p>Si</p>
+<p><span class="math display">\[
+\psi(x,t)
+=
+\sum_n c_n\phi_n(x)e^{-iE_nt/\hbar},
+\]</span></p>
+<p>alors</p>
+<p><span class="math display">\[
+|\psi|^2
+=
+\sum_n|c_n|^2|\phi_n|^2
++
+\sum_{m\neq n}
+\overline c_m c_n
+\overline\phi_m\phi_n
+e^{-i(E_n-E_m)t/\hbar}.
+\]</span></p>
+<p>Les termes croisés oscillent aux fréquences de Bohr</p>
+<p><span class="math display">\[
+\omega_{nm}=\frac{E_n-E_m}{\hbar}.
+\]</span></p>
+<p>La dynamique observable vient donc des phases <strong>relatives</strong> entre composantes d’énergie.</p>
+</section>
+</section>
+<section id="résoudre-une-région-où-le-potentiel-est-constant" class="level1">
+<h1>4. Résoudre une région où le potentiel est constant</h1>
+<p>Supposons</p>
+<p><span class="math display">\[
+V(x)=V_c
+\]</span></p>
+<p>dans un intervalle. L’équation stationnaire devient</p>
+<p><span class="math display">\[
+\phi''(x)
++
+\frac{2m}{\hbar^2}(E-V_c)\phi(x)=0.
+\]</span></p>
+<section id="région-classiquement-permise-ev_c" class="level2">
+<h2 class="anchored" data-anchor-id="région-classiquement-permise-ev_c">4.1 Région classiquement permise : <span class="math inline">\(E&gt;V_c\)</span></h2>
+<p>Posons</p>
+<p><span class="math display">\[
+k
+=
+\frac{\sqrt{2m(E-V_c)}}{\hbar}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\phi''+k^2\phi=0,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{
+\phi(x)=Ae^{ikx}+Be^{-ikx}.
+}
+\]</span></p>
+<p>Le premier terme porte un courant vers la droite,</p>
+<p><span class="math display">\[
+j_+=\frac{\hbar k}{m}|A|^2,
+\]</span></p>
+<p>et le second vers la gauche,</p>
+<p><span class="math display">\[
+j_-=-\frac{\hbar k}{m}|B|^2.
+\]</span></p>
+</section>
+<section id="région-classiquement-interdite-ev_c" class="level2">
+<h2 class="anchored" data-anchor-id="région-classiquement-interdite-ev_c">4.2 Région classiquement interdite : <span class="math inline">\(E&lt;V_c\)</span></h2>
+<p>Posons</p>
+<p><span class="math display">\[
+\kappa
+=
+\frac{\sqrt{2m(V_c-E)}}{\hbar}.
+\]</span></p>
+<p>L’équation devient</p>
+<p><span class="math display">\[
+\phi''-\kappa^2\phi=0,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{
+\phi(x)=Ce^{\kappa x}+De^{-\kappa x}.
+}
+\]</span></p>
+<p>Une exponentielle réelle isolée possède un courant nul. Elle représente une amplitude évanescente, pas une onde de probabilité se propageant seule vers la droite ou la gauche.</p>
+</section>
+</section>
+<section id="pourquoi-phi-et-phi-doivent-se-raccorder" class="level1">
+<h1>5. Pourquoi <span class="math inline">\(\phi\)</span> et <span class="math inline">\(\phi'\)</span> doivent se raccorder</h1>
+<p>Considérons une interface <span class="math inline">\(x=x_0\)</span> où <span class="math inline">\(V\)</span> possède un saut fini. Intégrons l’équation stationnaire de <span class="math inline">\(x_0-\varepsilon\)</span> à <span class="math inline">\(x_0+\varepsilon\)</span> :</p>
+<p><span class="math display">\[
+-\frac{\hbar^2}{2m}
+\int_{x_0-\varepsilon}^{x_0+\varepsilon}
+\phi''(x)\,dx
++
+\int_{x_0-\varepsilon}^{x_0+\varepsilon}
+(V-E)\phi\,dx
+=0.
+\]</span></p>
+<p>Le premier terme vaut</p>
+<p><span class="math display">\[
+-\frac{\hbar^2}{2m}
+\left[
+\phi'(x_0+\varepsilon)-\phi'(x_0-\varepsilon)
+\right].
+\]</span></p>
+<p>Si <span class="math inline">\(V\)</span> et <span class="math inline">\(\phi\)</span> restent bornés, la seconde intégrale tend vers zéro lorsque <span class="math inline">\(\varepsilon\to0\)</span>. Donc</p>
+<p><span class="math display">\[
+\boxed{
+\phi'(x_0^+)=\phi'(x_0^-).
+}
+\]</span></p>
+<p>La fonction <span class="math inline">\(\phi\)</span> elle-même doit aussi être continue. Une discontinuité finie de <span class="math inline">\(\phi\)</span> produirait une distribution de Dirac dans <span class="math inline">\(\phi'\)</span> puis une dérivée de Dirac dans <span class="math inline">\(\phi''\)</span>, absente du reste de l’équation.</p>
+<p>Ainsi, pour un potentiel fini par morceaux,</p>
+<p><span class="math display">\[
+\boxed{
+\phi(x_0^-)=\phi(x_0^+),
+\qquad
+\phi'(x_0^-)=\phi'(x_0^+).
+}
+\]</span></p>
+<p>Ces deux conditions assurent également la continuité du courant.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Exception utile : potentiel delta">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Exception utile : potentiel delta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour</p>
+<p><span class="math display">\[
+V(x)=g\delta(x-x_0),
+\]</span></p>
+<p>la fonction d’onde reste continue, mais sa dérivée saute :</p>
+<p><span class="math display">\[
+\boxed{
+\phi'(x_0^+)-\phi'(x_0^-)
+=
+\frac{2mg}{\hbar^2}\phi(x_0).
+}
+\]</span></p>
+<p>Le saut n’est donc pas une règle arbitraire : il provient du terme singulier présent dans l’équation.</p>
+</div>
+</div>
+</section>
+<section id="particule-libre-spectre-continu-et-paquets-dondes" class="level1">
+<h1>6. Particule libre : spectre continu et paquets d’ondes</h1>
+<p>Pour <span class="math inline">\(V=0\)</span>, l’équation stationnaire donne</p>
+<p><span class="math display">\[
+E=\frac{\hbar^2k^2}{2m}.
+\]</span></p>
+<p>Les solutions généralisées sont</p>
+<p><span class="math display">\[
+\phi_k(x)=\frac1{\sqrt{2\pi}}e^{ikx}.
+\]</span></p>
+<p>Elles ne sont pas dans <span class="math inline">\(L^2(\mathbb R)\)</span>, mais elles sont normalisées au sens de Dirac. Un état physique normalisable est un paquet :</p>
+<p><span class="math display">\[
+\psi(x,t)
+=
+\frac1{\sqrt{2\pi}}
+\int_{\mathbb R}
+\widetilde\psi(k,0)
+e^{ikx-i\hbar k^2t/(2m)}\,dk.
+\]</span></p>
+<p>La relation de dispersion</p>
+<p><span class="math display">\[
+\omega(k)=\frac{\hbar k^2}{2m}
+\]</span></p>
+<p>donne</p>
+<p><span class="math display">\[
+v_{\mathrm{phase}}=\frac{\omega}{k}=\frac{\hbar k}{2m},
+\qquad
+v_{\mathrm{groupe}}=\frac{d\omega}{dk}=\frac{\hbar k}{m}.
+\]</span></p>
+<p>La vitesse de groupe coïncide avec <span class="math inline">\(p/m\)</span>. La courbure de <span class="math inline">\(\omega(k)\)</span> fait aussi disperser le paquet, comme étudié au carnet 13.</p>
+</section>
+<section id="le-puits-infini-les-conditions-aux-bords-quantifient-lénergie" class="level1">
+<h1>7. Le puits infini : les conditions aux bords quantifient l’énergie</h1>
+<section id="définition-du-modèle" class="level2">
+<h2 class="anchored" data-anchor-id="définition-du-modèle">7.1 Définition du modèle</h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+V(x)=
+\begin{cases}
+0,&amp;0&lt;x&lt;L,\\
++\infty,&amp;\text{sinon}.
+\end{cases}
+\]</span></p>
+<p>L’espace de Hilbert est <span class="math inline">\(L^2(0,L)\)</span> et les parois imposent</p>
+<p><span class="math display">\[
+\phi(0)=\phi(L)=0.
+\]</span></p>
+<p>Le Hamiltonien est le Laplacien de Dirichlet :</p>
+<p><span class="math display">\[
+H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2},
+\qquad
+D(H)=H^2(0,L)\cap H_0^1(0,L).
+\]</span></p>
+</section>
+<section id="calcul-des-fonctions-propres" class="level2">
+<h2 class="anchored" data-anchor-id="calcul-des-fonctions-propres">7.2 Calcul des fonctions propres</h2>
+<p>À l’intérieur,</p>
+<p><span class="math display">\[
+\phi''+k^2\phi=0,
+\qquad
+E=\frac{\hbar^2k^2}{2m}.
+\]</span></p>
+<p>La solution générale est</p>
+<p><span class="math display">\[
+\phi(x)=A\sin(kx)+B\cos(kx).
+\]</span></p>
+<p>La condition en <span class="math inline">\(x=0\)</span> donne</p>
+<p><span class="math display">\[
+\phi(0)=B=0.
+\]</span></p>
+<p>La condition en <span class="math inline">\(x=L\)</span> donne</p>
+<p><span class="math display">\[
+A\sin(kL)=0.
+\]</span></p>
+<p>Pour une solution non nulle, <span class="math inline">\(A\neq0\)</span>, donc</p>
+<p><span class="math display">\[
+kL=n\pi,
+\qquad
+n=1,2,3,\ldots
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+k_n=\frac{n\pi}{L},
+\qquad
+E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}.
+}
+\]</span></p>
+</section>
+<section id="normalisation" class="level2">
+<h2 class="anchored" data-anchor-id="normalisation">7.3 Normalisation</h2>
+<p>Nous imposons</p>
+<p><span class="math display">\[
+1
+=|A|^2\int_0^L\sin^2\left(\frac{n\pi x}{L}\right)dx.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\int_0^L\sin^2\left(\frac{n\pi x}{L}\right)dx
+=\frac L2,
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\boxed{
+\phi_n(x)
+=\sqrt{\frac2L}
+\sin\left(\frac{n\pi x}{L}\right).
+}
+\]</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/15-puits-infini-modes.png" class="img-fluid figure-img" style="width:92.0%" alt="Quatre sinusoïdes dans un intervalle, décalées aux niveaux d'énergie proportionnels à n carré."></p>
+<figcaption>Les quatre premiers modes du puits infini sont décalés verticalement à leur énergie. Le nombre de nœuds augmente avec n.</figcaption>
+</figure>
+</div>
+</section>
+<section id="exemple-dynamique-superposition-des-deux-premiers-niveaux" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-dynamique-superposition-des-deux-premiers-niveaux">7.4 Exemple dynamique : superposition des deux premiers niveaux</h2>
+<p>Prenons</p>
+<p><span class="math display">\[
+\psi(x,0)
+=\frac1{\sqrt2}
+\left(\phi_1(x)+\phi_2(x)\right).
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\psi(x,t)
+=\frac1{\sqrt2}
+\left(
+\phi_1(x)e^{-iE_1t/\hbar}
++
+\phi_2(x)e^{-iE_2t/\hbar}
+\right).
+\]</span></p>
+<p>Les fonctions propres sont réelles, donc</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\psi(x,t)|^2
+&amp;=\frac12\phi_1(x)^2
++\frac12\phi_2(x)^2\\
+&amp;\quad+
+\phi_1(x)\phi_2(x)
+\cos\left(\frac{E_2-E_1}{\hbar}t\right).
+\end{aligned}
+\]</span></p>
+<p>Ici</p>
+<p><span class="math display">\[
+E_2-E_1
+=\frac{3\pi^2\hbar^2}{2mL^2}.
+\]</span></p>
+<p>La densité oscille donc avec la période</p>
+<p><span class="math display">\[
+\boxed{
+T
+=\frac{2\pi\hbar}{E_2-E_1}
+=\frac{4mL^2}{3\pi\hbar}.
+}
+\]</span></p>
+<p>Chaque composante d’énergie est stationnaire, mais leur superposition ne l’est pas.</p>
+</section>
+</section>
+<section id="la-marche-de-potentiel" class="level1">
+<h1>8. La marche de potentiel</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+V(x)=
+\begin{cases}
+0,&amp;x&lt;0,\\
+V_0,&amp;x&gt;0,
+\end{cases}
+\qquad V_0&gt;0.
+\]</span></p>
+<p>Une onde arrive de la gauche. La marche permet de comprendre séparément deux phénomènes : la réflexion quantique lorsque <span class="math inline">\(E&gt;V_0\)</span>, puis la pénétration évanescente lorsque <span class="math inline">\(E&lt;V_0\)</span>.</p>
+<section id="cas-ev_0" class="level2">
+<h2 class="anchored" data-anchor-id="cas-ev_0">8.1 Cas <span class="math inline">\(E&gt;V_0\)</span></h2>
+<p>Définissons</p>
+<p><span class="math display">\[
+k_1=\frac{\sqrt{2mE}}{\hbar},
+\qquad
+k_2=\frac{\sqrt{2m(E-V_0)}}{\hbar}.
+\]</span></p>
+<p>À gauche, il y a une onde incidente et une onde réfléchie :</p>
+<p><span class="math display">\[
+\phi_I(x)=Ae^{ik_1x}+Be^{-ik_1x}.
+\]</span></p>
+<p>À droite, nous supposons qu’aucune onde n’arrive depuis <span class="math inline">\(+\infty\)</span> :</p>
+<p><span class="math display">\[
+\phi_{II}(x)=Ce^{ik_2x}.
+\]</span></p>
+<p>Les raccordements en <span class="math inline">\(x=0\)</span> donnent</p>
+<p><span class="math display">\[
+A+B=C,
+\]</span></p>
+<p><span class="math display">\[
+k_1(A-B)=k_2C.
+\]</span></p>
+<p>Posons</p>
+<p><span class="math display">\[
+r=\frac BA,
+\qquad
+t=\frac CA.
+\]</span></p>
+<p>Après division par <span class="math inline">\(A\)</span>,</p>
+<p><span class="math display">\[
+1+r=t,
+\]</span></p>
+<p><span class="math display">\[
+k_1(1-r)=k_2t.
+\]</span></p>
+<p>En remplaçant <span class="math inline">\(t=1+r\)</span> dans la seconde équation,</p>
+<p><span class="math display">\[
+k_1-k_1r=k_2+k_2r,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+(k_1-k_2)=(k_1+k_2)r.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+r=\frac{k_1-k_2}{k_1+k_2},
+\qquad
+t=1+r=\frac{2k_1}{k_1+k_2}.
+}
+\]</span></p>
+</section>
+<section id="les-probabilités-se-calculent-avec-les-courants" class="level2">
+<h2 class="anchored" data-anchor-id="les-probabilités-se-calculent-avec-les-courants">8.2 Les probabilités se calculent avec les courants</h2>
+<p>Les courants sont</p>
+<p><span class="math display">\[
+j_{\mathrm{inc}}
+=\frac{\hbar k_1}{m}|A|^2,
+\]</span></p>
+<p><span class="math display">\[
+j_{\mathrm{refl}}
+=-\frac{\hbar k_1}{m}|B|^2,
+\]</span></p>
+<p><span class="math display">\[
+j_{\mathrm{trans}}
+=\frac{\hbar k_2}{m}|C|^2.
+\]</span></p>
+<p>Le coefficient de réflexion est le rapport des modules des flux :</p>
+<p><span class="math display">\[
+R
+=\frac{|j_{\mathrm{refl}}|}{j_{\mathrm{inc}}}
+=\left|\frac BA\right|^2
+=|r|^2.
+\]</span></p>
+<p>Le coefficient de transmission est</p>
+<p><span class="math display">\[
+T
+=\frac{j_{\mathrm{trans}}}{j_{\mathrm{inc}}}
+=\frac{k_2}{k_1}|t|^2.
+\]</span></p>
+<p>Nous obtenons</p>
+<p><span class="math display">\[
+\boxed{
+R=\left(\frac{k_1-k_2}{k_1+k_2}\right)^2,
+}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{
+T=\frac{4k_1k_2}{(k_1+k_2)^2}.
+}
+\]</span></p>
+<p>Vérifions la conservation :</p>
+<p><span class="math display">\[
+\begin{aligned}
+R+T
+&amp;=\frac{(k_1-k_2)^2+4k_1k_2}{(k_1+k_2)^2}\\
+&amp;=\frac{k_1^2+2k_1k_2+k_2^2}{(k_1+k_2)^2}\\
+&amp;=1.
+\end{aligned}
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="Amplitude transmise et probabilité transmise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Amplitude transmise et probabilité transmise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En général,</p>
+<p><span class="math display">\[
+T\neq|t|^2.
+\]</span></p>
+<p>Le facteur <span class="math inline">\(k_2/k_1\)</span> compare les vitesses de flux dans les deux régions. Les amplitudes seules ne sont pas des probabilités.</p>
+</div>
+</div>
+</section>
+<section id="exemple-numérique-e125v_0" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-numérique-e125v_0">8.3 Exemple numérique : <span class="math inline">\(E=1{,}25V_0\)</span></h2>
+<p>Alors</p>
+<p><span class="math display">\[
+\frac{k_2}{k_1}
+=\sqrt{\frac{E-V_0}{E}}
+=\sqrt{\frac{0{,}25}{1{,}25}}
+=\frac1{\sqrt5}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+R
+=\left(
+\frac{1-1/\sqrt5}{1+1/\sqrt5}
+\right)^2
+\simeq0{,}146,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+T\simeq0{,}854.
+\]</span></p>
+<p>Une particule classique avec <span class="math inline">\(E&gt;V_0\)</span> franchirait toujours la marche. L’onde quantique se réfléchit partiellement parce que le nombre d’onde change brutalement.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/15-marche-coefficients.png" class="img-fluid figure-img" style="width:92.0%" alt="Courbes des coefficients de réflexion et de transmission en fonction de E sur V0 pour une marche de potentiel."></p>
+<figcaption>Sous le seuil, la marche réfléchit tout le flux ; au-dessus, la transmission augmente progressivement mais la réflexion ne disparaît qu’asymptotiquement.</figcaption>
+</figure>
+</div>
+</section>
+<section id="cas-0ev_0-onde-évanescente" class="level2">
+<h2 class="anchored" data-anchor-id="cas-0ev_0-onde-évanescente">8.4 Cas <span class="math inline">\(0&lt;E&lt;V_0\)</span> : onde évanescente</h2>
+<p>À gauche,</p>
+<p><span class="math display">\[
+\phi_I(x)=Ae^{ikx}+Be^{-ikx},
+\qquad
+k=\frac{\sqrt{2mE}}{\hbar}.
+\]</span></p>
+<p>À droite, la solution qui ne diverge pas lorsque <span class="math inline">\(x\to+\infty\)</span> est</p>
+<p><span class="math display">\[
+\phi_{II}(x)=Ce^{-\kappa x},
+\qquad
+\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}.
+\]</span></p>
+<p>Les raccordements donnent</p>
+<p><span class="math display">\[
+A+B=C,
+\]</span></p>
+<p><span class="math display">\[
+ik(A-B)=-\kappa C.
+\]</span></p>
+<p>Avec <span class="math inline">\(r=B/A\)</span> et <span class="math inline">\(t=C/A\)</span>,</p>
+<p><span class="math display">\[
+1+r=t,
+\]</span></p>
+<p><span class="math display">\[
+ik(1-r)=-\kappa t.
+\]</span></p>
+<p>En éliminant <span class="math inline">\(t\)</span>,</p>
+<p><span class="math display">\[
+ik-ikr=-\kappa-\kappa r,
+\]</span></p>
+<p><span class="math display">\[
+(\kappa+ik)=(ik-\kappa)r.
+\]</span></p>
+<p>Une forme équivalente et plus lisible est</p>
+<p><span class="math display">\[
+\boxed{
+r=\frac{k-i\kappa}{k+i\kappa}.
+}
+\]</span></p>
+<p>Son module vaut</p>
+<p><span class="math display">\[
+|r|^2
+=\frac{k^2+\kappa^2}{k^2+\kappa^2}
+=1.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{R=1.}
+\]</span></p>
+<p>Pourtant, <span class="math inline">\(\phi\)</span> n’est pas nulle dans <span class="math inline">\(x&gt;0\)</span>. Elle décroît sur la longueur</p>
+<p><span class="math display">\[
+\boxed{\ell=\frac1\kappa.}
+\]</span></p>
+<p>Comme <span class="math inline">\(Ce^{-\kappa x}\)</span> peut être choisi avec une phase globale constante,</p>
+<p><span class="math display">\[
+j_{II}=0.
+\]</span></p>
+<p>La marche semi-infinie possède donc une pénétration évanescente mais aucun flux transmis à l’infini. Une barrière de largeur finie changera ce résultat, car l’amplitude peut atteindre une seconde interface.</p>
+</section>
+</section>
+<section id="la-barrière-rectangulaire-et-leffet-tunnel" class="level1">
+<h1>9. La barrière rectangulaire et l’effet tunnel</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+V(x)=
+\begin{cases}
+0,&amp;x&lt;0,\\
+V_0,&amp;0&lt;x&lt;a,\\
+0,&amp;x&gt;a.
+\end{cases}
+\]</span></p>
+<p>Nous commençons par le cas <span class="math inline">\(0&lt;E&lt;V_0\)</span>.</p>
+<section id="les-trois-solutions" class="level2">
+<h2 class="anchored" data-anchor-id="les-trois-solutions">9.1 Les trois solutions</h2>
+<p>Posons</p>
+<p><span class="math display">\[
+k=\frac{\sqrt{2mE}}{\hbar},
+\qquad
+\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}.
+\]</span></p>
+<p>Les fonctions d’onde stationnaires sont</p>
+<p><span class="math display">\[
+\phi_I(x)=Ae^{ikx}+Be^{-ikx},
+\]</span></p>
+<p><span class="math display">\[
+\phi_{II}(x)=Ce^{\kappa x}+De^{-\kappa x},
+\]</span></p>
+<p><span class="math display">\[
+\phi_{III}(x)=Fe^{ikx}.
+\]</span></p>
+<p>Il n’y a pas d’onde incidente venant de la droite.</p>
+</section>
+<section id="raccordement-à-la-seconde-interface" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="raccordement-à-la-seconde-interface">9.2 Raccordement à la seconde interface</h2>
+<p>En <span class="math inline">\(x=a\)</span>,</p>
+<p><span class="math display">\[
+Ce^{\kappa a}+De^{-\kappa a}=Fe^{ika},
+\]</span></p>
+<p><span class="math display">\[
+\kappa Ce^{\kappa a}-\kappa De^{-\kappa a}=ikFe^{ika}.
+\]</span></p>
+<p>En additionnant et soustrayant les deux équations,</p>
+<p><span class="math display">\[
+Ce^{\kappa a}
+=\frac{Fe^{ika}}2
+\left(1+\frac{ik}{\kappa}\right),
+\]</span></p>
+<p><span class="math display">\[
+De^{-\kappa a}
+=\frac{Fe^{ika}}2
+\left(1-\frac{ik}{\kappa}\right).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+C
+=\frac{Fe^{ika-\kappa a}}2
+\left(1+\frac{ik}{\kappa}\right),
+\]</span></p>
+<p><span class="math display">\[
+D
+=\frac{Fe^{ika+\kappa a}}2
+\left(1-\frac{ik}{\kappa}\right).
+\]</span></p>
+</section>
+<section id="raccordement-à-la-première-interface" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="raccordement-à-la-première-interface">9.3 Raccordement à la première interface</h2>
+<p>En <span class="math inline">\(x=0\)</span>,</p>
+<p><span class="math display">\[
+A+B=C+D,
+\]</span></p>
+<p><span class="math display">\[
+ik(A-B)=\kappa(C-D).
+\]</span></p>
+<p>Pour isoler <span class="math inline">\(A\)</span>, additionnons la première équation à la seconde divisée par <span class="math inline">\(ik\)</span> :</p>
+<p><span class="math display">\[
+2A
+=C+D+\frac{\kappa}{ik}(C-D).
+\]</span></p>
+<p>En remplaçant <span class="math inline">\(C\)</span> et <span class="math inline">\(D\)</span> par les expressions précédentes puis en regroupant les exponentielles en <span class="math inline">\(\cosh\)</span> et <span class="math inline">\(\sinh\)</span>, on obtient</p>
+<p><span class="math display">\[
+A
+=Fe^{ika}
+\left[
+\cosh(\kappa a)
++i\frac{\kappa^2-k^2}{2k\kappa}
+\sinh(\kappa a)
+\right].
+\]</span></p>
+<p>L’amplitude de transmission est donc</p>
+<p><span class="math display">\[
+\boxed{
+t=\frac FA
+=
+\frac{e^{-ika}}
+{\cosh(\kappa a)
++i\dfrac{\kappa^2-k^2}{2k\kappa}
+\sinh(\kappa a)}.
+}
+\]</span></p>
+<p>Les potentiels sont identiques à gauche et à droite, donc les vitesses de flux sont les mêmes et</p>
+<p><span class="math display">\[
+T=|t|^2.
+\]</span></p>
+</section>
+<section id="calcul-de-t" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="calcul-de-t">9.4 Calcul de <span class="math inline">\(T\)</span></h2>
+<p>Le module carré du dénominateur vaut</p>
+<p><span class="math display">\[
+\cosh^2(\kappa a)
++
+\frac{(\kappa^2-k^2)^2}{4k^2\kappa^2}
+\sinh^2(\kappa a).
+\]</span></p>
+<p>Avec</p>
+<p><span class="math display">\[
+\cosh^2u=1+\sinh^2u,
+\]</span></p>
+<p>le coefficient de <span class="math inline">\(\sinh^2\)</span> devient</p>
+<p><span class="math display">\[
+1+
+\frac{(\kappa^2-k^2)^2}{4k^2\kappa^2}
+=
+\frac{(\kappa^2+k^2)^2}{4k^2\kappa^2}.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+k^2=\frac{2mE}{\hbar^2},
+\qquad
+\kappa^2=\frac{2m(V_0-E)}{\hbar^2},
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\frac{(\kappa^2+k^2)^2}{4k^2\kappa^2}
+=
+\frac{V_0^2}{4E(V_0-E)}.
+\]</span></p>
+<p>Finalement,</p>
+<p><span class="math display">\[
+\boxed{
+T
+=
+\left[
+1+
+\frac{V_0^2}{4E(V_0-E)}
+\sinh^2(\kappa a)
+\right]^{-1},
+\qquad 0&lt;E&lt;V_0.
+}
+\]</span></p>
+<p>Cette quantité est strictement positive pour toute largeur finie <span class="math inline">\(a\)</span>.</p>
+</section>
+<section id="barrière-opaque" class="level2">
+<h2 class="anchored" data-anchor-id="barrière-opaque">9.5 Barrière opaque</h2>
+<p>Si</p>
+<p><span class="math display">\[
+\kappa a\gg1,
+\]</span></p>
+<p>alors</p>
+<p><span class="math display">\[
+\sinh^2(\kappa a)
+\simeq\frac14e^{2\kappa a}.
+\]</span></p>
+<p>Si le terme exponentiel domine le <span class="math inline">\(1\)</span> du dénominateur,</p>
+<p><span class="math display">\[
+\boxed{
+T
+\simeq
+\frac{16E(V_0-E)}{V_0^2}
+e^{-2\kappa a}.
+}
+\]</span></p>
+<p>L’exponentielle explique la grande sensibilité de l’effet tunnel à la masse, à la hauteur et à la largeur de la barrière.</p>
+<section id="exemple" class="level3">
+<h3 class="anchored" data-anchor-id="exemple">Exemple</h3>
+<p>Prenons</p>
+<p><span class="math display">\[
+E=0{,}4V_0,
+\qquad
+\kappa a=2.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\frac{V_0^2}{4E(V_0-E)}
+=\frac1{4\times0{,}4\times0{,}6}
+\simeq1{,}042,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+T
+=\frac1{1+1{,}042\sinh^2(2)}
+\simeq0{,}068.
+\]</span></p>
+<p>Environ <span class="math inline">\(6{,}8\%\)</span> du flux est transmis.</p>
+</section>
+</section>
+<section id="cas-ev_0-et-résonances" class="level2">
+<h2 class="anchored" data-anchor-id="cas-ev_0-et-résonances">9.6 Cas <span class="math inline">\(E&gt;V_0\)</span> et résonances</h2>
+<p>Posons</p>
+<p><span class="math display">\[
+q=\frac{\sqrt{2m(E-V_0)}}{\hbar}.
+\]</span></p>
+<p>La région centrale devient oscillatoire. Le remplacement analytique</p>
+<p><span class="math display">\[
+\kappa\mapsto iq
+\]</span></p>
+<p>transforme <span class="math inline">\(\sinh(\kappa a)\)</span> en <span class="math inline">\(i\sin(qa)\)</span>. On obtient</p>
+<p><span class="math display">\[
+\boxed{
+T
+=
+\left[
+1+
+\frac{V_0^2}{4E(E-V_0)}
+\sin^2(qa)
+\right]^{-1},
+\qquad E&gt;V_0.
+}
+\]</span></p>
+<p>Lorsque</p>
+<p><span class="math display">\[
+qa=n\pi,
+\]</span></p>
+<p>on a</p>
+<p><span class="math display">\[
+\boxed{T=1.}
+\]</span></p>
+<p>La barrière devient parfaitement transparente à certaines énergies. Ce sont des résonances d’interférence dans la région centrale.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/15-barriere-transmission.png" class="img-fluid figure-img" style="width:92.0%" alt="Trois courbes de transmission d'une barrière rectangulaire pour trois largeurs différentes, avec tunnel sous le seuil et oscillations au-dessus."></p>
+<figcaption>La transmission dépend exponentiellement de la largeur sous la barrière et oscille au-dessus en raison des résonances.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="mini-lab-1-tracer-r-et-t" class="level1 parcours-section" data-parcours="physique">
+<h1 class="parcours-section" data-parcours="physique">10. Mini-lab 1 — Tracer <span class="math inline">\(R\)</span> et <span class="math inline">\(T\)</span></h1>
+<p>Le code suivant vérifie numériquement les formules de la marche et de la barrière en unités réduites <span class="math inline">\(V_0=1\)</span> et <span class="math inline">\(2m/\hbar^2=1\)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-coefficients-diffusion</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Coefficients de transmission d'une marche et d'une barrière rectangulaire."</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Courbes numériques de réflexion et de transmission en fonction de l'énergie réduite."</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> np.linspace(<span class="fl">0.02</span>, <span class="fl">3.0</span>, <span class="dv">1800</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>V0 <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="fl">1.5</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Marche</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>R_step <span class="op">=</span> np.ones_like(E)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>T_step <span class="op">=</span> np.zeros_like(E)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>above <span class="op">=</span> E <span class="op">&gt;</span> V0</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>k1 <span class="op">=</span> np.sqrt(E[above])</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>k2 <span class="op">=</span> np.sqrt(E[above] <span class="op">-</span> V0)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>R_step[above] <span class="op">=</span> ((k1 <span class="op">-</span> k2) <span class="op">/</span> (k1 <span class="op">+</span> k2))<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>T_step[above] <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> k1 <span class="op">*</span> k2 <span class="op">/</span> (k1 <span class="op">+</span> k2)<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Barrière</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>T_barrier <span class="op">=</span> np.empty_like(E)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>below <span class="op">=</span> E <span class="op">&lt;</span> V0</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>kappa <span class="op">=</span> np.sqrt(V0 <span class="op">-</span> E[below])</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>T_barrier[below] <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> V0<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> np.sinh(kappa <span class="op">*</span> a)<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">/</span> (<span class="dv">4</span> <span class="op">*</span> E[below] <span class="op">*</span> (V0 <span class="op">-</span> E[below]))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.sqrt(E[above] <span class="op">-</span> V0)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>T_barrier[above] <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> V0<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> np.sin(q <span class="op">*</span> a)<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="op">/</span> (<span class="dv">4</span> <span class="op">*</span> E[above] <span class="op">*</span> (E[above] <span class="op">-</span> V0))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.8</span>))</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>ax.plot(E, R_step, label<span class="op">=</span><span class="st">"R, marche"</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>ax.plot(E, T_step, label<span class="op">=</span><span class="st">"T, marche"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>ax.plot(E, T_barrier, label<span class="op">=</span><span class="st">"T, barrière"</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>ax.axvline(V0, linestyle<span class="op">=</span><span class="st">"--"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"E/V0"</span>, ylabel<span class="op">=</span><span class="st">"coefficient"</span>, ylim<span class="op">=</span>(<span class="op">-</span><span class="fl">0.03</span>, <span class="fl">1.03</span>))</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Erreur maximale de conservation pour la marche :"</span>,</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>      np.<span class="bu">max</span>(np.<span class="bu">abs</span>(R_step <span class="op">+</span> T_step <span class="op">-</span> <span class="dv">1</span>)))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La dernière ligne doit donner une erreur proche de la précision machine.</p>
+</section>
+<section id="le-puits-fini-symétrique" class="level1">
+<h1>11. Le puits fini symétrique</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+V(x)=
+\begin{cases}
+-V_0,&amp;|x|&lt;a,\\
+0,&amp;|x|&gt;a,
+\end{cases}
+\qquad V_0&gt;0.
+\]</span></p>
+<p>Nous cherchons des états liés. Ils doivent satisfaire</p>
+<p><span class="math display">\[
+-V_0&lt;E&lt;0.
+\]</span></p>
+<p>À l’intérieur du puits, <span class="math inline">\(E+V_0&gt;0\)</span>, donc les solutions oscillent. À l’extérieur, <span class="math inline">\(E&lt;0\)</span>, donc elles décroissent exponentiellement.</p>
+<section id="deux-nombres-donde-reliés" class="level2">
+<h2 class="anchored" data-anchor-id="deux-nombres-donde-reliés">11.1 Deux nombres d’onde reliés</h2>
+<p>Posons</p>
+<p><span class="math display">\[
+k=\frac{\sqrt{2m(E+V_0)}}{\hbar},
+\]</span></p>
+<p><span class="math display">\[
+\kappa=\frac{\sqrt{-2mE}}{\hbar}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\boxed{
+k^2+\kappa^2
+=\frac{2mV_0}{\hbar^2}.
+}
+\]</span></p>
+<p>Le potentiel est pair. Comme le Hamiltonien commute avec la parité, les états liés peuvent être choisis pairs ou impairs.</p>
+</section>
+<section id="états-pairs" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="états-pairs">11.2 États pairs</h2>
+<p>À l’intérieur,</p>
+<p><span class="math display">\[
+\phi(x)=A\cos(kx),
+\qquad |x|&lt;a.
+\]</span></p>
+<p>À droite,</p>
+<p><span class="math display">\[
+\phi(x)=Be^{-\kappa x},
+\qquad x&gt;a.
+\]</span></p>
+<p>La partie gauche est obtenue par parité.</p>
+<p>À <span class="math inline">\(x=a\)</span>, la continuité donne</p>
+<p><span class="math display">\[
+A\cos(ka)=Be^{-\kappa a}.
+\]</span></p>
+<p>La continuité de la dérivée donne</p>
+<p><span class="math display">\[
+-Ak\sin(ka)=-\kappa Be^{-\kappa a}.
+\]</span></p>
+<p>En divisant la seconde équation par la première,</p>
+<p><span class="math display">\[
+\boxed{
+k\tan(ka)=\kappa.
+}
+\]</span></p>
+</section>
+<section id="états-impairs" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="états-impairs">11.3 États impairs</h2>
+<p>À l’intérieur,</p>
+<p><span class="math display">\[
+\phi(x)=A\sin(kx).
+\]</span></p>
+<p>À droite,</p>
+<p><span class="math display">\[
+\phi(x)=Be^{-\kappa x}.
+\]</span></p>
+<p>Les raccordements donnent</p>
+<p><span class="math display">\[
+A\sin(ka)=Be^{-\kappa a},
+\]</span></p>
+<p><span class="math display">\[
+Ak\cos(ka)=-\kappa Be^{-\kappa a}.
+\]</span></p>
+<p>En divisant,</p>
+<p><span class="math display">\[
+\boxed{
+-k\cot(ka)=\kappa.
+}
+\]</span></p>
+</section>
+<section id="forme-sans-dimension" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="forme-sans-dimension">11.4 Forme sans dimension</h2>
+<p>Définissons</p>
+<p><span class="math display">\[
+z=ka,
+\qquad
+y=\kappa a,
+\qquad
+z_0=a\frac{\sqrt{2mV_0}}{\hbar}.
+\]</span></p>
+<p>La relation <span class="math inline">\(k^2+\kappa^2=2mV_0/\hbar^2\)</span> devient</p>
+<p><span class="math display">\[
+z^2+y^2=z_0^2.
+\]</span></p>
+<p>Les équations de quantification sont donc</p>
+<p><span class="math display">\[
+\boxed{
+z\tan z=\sqrt{z_0^2-z^2}
+\quad\text{(états pairs)},
+}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{
+-z\cot z=\sqrt{z_0^2-z^2}
+\quad\text{(états impairs)}.
+}
+\]</span></p>
+<p>Elles sont transcendantes : on ne peut généralement pas isoler <span class="math inline">\(z\)</span> par des fonctions élémentaires.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/15-puits-fini-quantification.png" class="img-fluid figure-img" style="width:92.0%" alt="Graphique des équations transcendantes du puits fini pour z0 égal à 5, montrant quatre intersections."></p>
+<figcaption>Les intersections de la courbe circulaire avec les branches trigonométriques donnent les états liés pairs et impairs.</figcaption>
+</figure>
+</div>
+</section>
+<section id="exemple-z_05" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exemple-z_05">11.5 Exemple : <span class="math inline">\(z_0=5\)</span></h2>
+<p>Les racines numériques sont approximativement</p>
+<p><span class="math display">\[
+\begin{array}{c|c|c}
+\text{parité}&amp;z&amp; E/V_0\\
+\hline
+\text{paire}&amp;1{,}30644&amp;-0{,}93173\\
+\text{impaire}&amp;2{,}59574&amp;-0{,}73049\\
+\text{paire}&amp;3{,}83747&amp;-0{,}41095\\
+\text{impaire}&amp;4{,}90630&amp;-0{,}03713
+\end{array}
+\]</span></p>
+<p>La conversion vient de</p>
+<p><span class="math display">\[
+E+V_0
+=\frac{\hbar^2k^2}{2m},
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\frac{E}{V_0}
+=\frac{z^2}{z_0^2}-1.
+\]</span></p>
+<p>Le dernier état est très faiblement lié : son énergie est proche de zéro et sa queue exponentielle s’étend loin hors du puits.</p>
+</section>
+<section id="ce-qui-distingue-le-puits-fini-du-puits-infini" class="level2">
+<h2 class="anchored" data-anchor-id="ce-qui-distingue-le-puits-fini-du-puits-infini">11.6 Ce qui distingue le puits fini du puits infini</h2>
+<p>Dans le puits infini, la fonction d’onde s’annule aux parois. Dans le puits fini :</p>
+<ul>
+<li><span class="math inline">\(\phi\)</span> et <span class="math inline">\(\phi'\)</span> restent continues ;</li>
+<li>la fonction d’onde pénètre dans la région extérieure ;</li>
+<li>le nombre d’états liés est fini ;</li>
+<li>au-dessus de <span class="math inline">\(E=0\)</span> commence un spectre continu d’états de diffusion.</li>
+</ul>
+<p>Le spectre du puits fini possède donc une partie discrète négative et une partie continue positive.</p>
+</section>
+</section>
+<section id="états-liés-états-de-diffusion-et-spectre" class="level1">
+<h1>12. États liés, états de diffusion et spectre</h1>
+<section id="états-liés" class="level2">
+<h2 class="anchored" data-anchor-id="états-liés">12.1 États liés</h2>
+<p>Un état lié satisfait</p>
+<p><span class="math display">\[
+\phi\in L^2(\mathbb R).
+\]</span></p>
+<p>Pour un potentiel qui tend vers zéro à l’infini, il possède généralement une énergie</p>
+<p><span class="math display">\[
+E&lt;0.
+\]</span></p>
+<p>Sa fonction d’onde décroît exponentiellement à l’extérieur de la région d’interaction. Les énergies liées forment une liste discrète.</p>
+</section>
+<section id="états-de-diffusion" class="level2">
+<h2 class="anchored" data-anchor-id="états-de-diffusion">12.2 États de diffusion</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+E&gt;0,
+\]</span></p>
+<p>les solutions sont oscillatoires à l’infini. Elles ne sont pas normalisables dans <span class="math inline">\(L^2\)</span>, mais servent d’états propres généralisés. Un état physique de diffusion est un paquet d’ondes construit comme superposition d’énergies ou d’impulsions.</p>
+<p>Les coefficients <span class="math inline">\(R(E)\)</span> et <span class="math inline">\(T(E)\)</span> sont définis pour les modes stationnaires, puis interprétés expérimentalement avec des paquets suffisamment étroits en énergie.</p>
+</section>
+<section id="non-dégénérescence-des-états-liés-en-une-dimension" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="non-dégénérescence-des-états-liés-en-une-dimension">12.3 Non-dégénérescence des états liés en une dimension</h2>
+<p>Supposons que <span class="math inline">\(\phi_1\)</span> et <span class="math inline">\(\phi_2\)</span> soient deux états liés de même énergie. Leur wronskien</p>
+<p><span class="math display">\[
+W(x)=\phi_1\phi_2'-\phi_1'\phi_2
+\]</span></p>
+<p>vérifie</p>
+<p><span class="math display">\[
+W'(x)=0
+\]</span></p>
+<p>car les deux fonctions satisfont la même équation de Schrödinger sans terme en dérivée première.</p>
+<p>Donc <span class="math inline">\(W\)</span> est constant. Comme les deux fonctions et leurs dérivées tendent vers zéro à l’infini pour un état lié,</p>
+<p><span class="math display">\[
+W=0.
+\]</span></p>
+<p>Deux solutions dont le wronskien est nul sont linéairement dépendantes. Ainsi, les états liés d’un potentiel unidimensionnel régulier sont non dégénérés.</p>
+</section>
+</section>
+<section id="résolution-numérique-par-différences-finies" class="level1 parcours-section" data-parcours="physique">
+<h1 class="parcours-section" data-parcours="physique">13. Résolution numérique par différences finies</h1>
+<p>Les équations transcendantes ne sont disponibles que pour quelques potentiels simples. Pour un potentiel général, on discrétise l’opérateur.</p>
+<section id="dérivée-seconde-centrée" class="level2">
+<h2 class="anchored" data-anchor-id="dérivée-seconde-centrée">13.1 Dérivée seconde centrée</h2>
+<p>Sur une grille</p>
+<p><span class="math display">\[
+x_j=x_{\min}+j\Delta x,
+\]</span></p>
+<p>on approxime</p>
+<p><span class="math display">\[
+\phi''(x_j)
+\simeq
+\frac{\phi_{j+1}-2\phi_j+\phi_{j-1}}{\Delta x^2}.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+-\frac{\hbar^2}{2m}\phi''(x_j)
+\simeq
+-\frac{\hbar^2}{2m\Delta x^2}\phi_{j+1}
++
+\frac{\hbar^2}{m\Delta x^2}\phi_j
+-
+\frac{\hbar^2}{2m\Delta x^2}\phi_{j-1}.
+\]</span></p>
+<p>La matrice du Hamiltonien est tridiagonale :</p>
+<p><span class="math display">\[
+H_{jj}
+=
+\frac{\hbar^2}{m\Delta x^2}+V(x_j),
+\]</span></p>
+<p><span class="math display">\[
+H_{j,j\pm1}
+=
+-\frac{\hbar^2}{2m\Delta x^2}.
+\]</span></p>
+<p>Les bords de la boîte numérique imposent ici des conditions de Dirichlet. Ils doivent être assez éloignés pour ne pas déformer les états liés étudiés.</p>
+</section>
+<section id="mini-lab-2-états-liés-dun-puits-fini" class="level2">
+<h2 class="anchored" data-anchor-id="mini-lab-2-états-liés-dun-puits-fini">13.2 Mini-lab 2 — États liés d’un puits fini</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-puits-fini-numerique-lab</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "États liés d'un puits fini calculés par différences finies."</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Puits carré négatif et trois fonctions propres décalées à leurs énergies négatives."</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.linalg <span class="im">import</span> eigh_tridiagonal</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Unités : hbar^2/(2m) = 1</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fl">8.0</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">1600</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span>L, L, N)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>dx <span class="op">=</span> x[<span class="dv">1</span>] <span class="op">-</span> x[<span class="dv">0</span>]</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="fl">1.5</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>V0 <span class="op">=</span> <span class="fl">10.0</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> np.where(np.<span class="bu">abs</span>(x) <span class="op">&lt;</span> a, <span class="op">-</span>V0, <span class="fl">0.0</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>main <span class="op">=</span> <span class="dv">2</span> <span class="op">/</span> dx<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> V</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>off <span class="op">=</span> <span class="op">-</span>np.ones(N <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> dx<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>energies, states <span class="op">=</span> eigh_tridiagonal(</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    main,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    off,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    select<span class="op">=</span><span class="st">"v"</span>,</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    select_range<span class="op">=</span>(<span class="op">-</span>V0, <span class="op">-</span><span class="fl">1e-8</span>),</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co"># La diagonalisation euclidienne donne sum |v_j|^2 = 1.</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co"># On renormalise pour approcher integral |psi|^2 dx = 1.</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(states.shape[<span class="dv">1</span>]):</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    norm <span class="op">=</span> np.sqrt(np.trapezoid(np.<span class="bu">abs</span>(states[:, n])<span class="op">**</span><span class="dv">2</span>, x))</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    states[:, n] <span class="op">/=</span> norm</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Énergies liées :"</span>, energies)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">5.4</span>))</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>ax.plot(x, V, label<span class="op">=</span><span class="st">"V(x)"</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n, energy <span class="kw">in</span> <span class="bu">enumerate</span>(energies):</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    ax.plot(x, energy <span class="op">+</span> <span class="fl">1.2</span> <span class="op">*</span> states[:, n],</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>            label<span class="op">=</span><span class="ss">f"E</span><span class="sc">{</span>n<span class="sc">}</span><span class="ss"> = </span><span class="sc">{</span>energy<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(xlim<span class="op">=</span>(<span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>), xlabel<span class="op">=</span><span class="st">"x"</span>, ylabel<span class="op">=</span><span class="st">"énergie"</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>ax.grid(alpha<span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/15-puits-fini-numerique.png" class="img-fluid figure-img" style="width:92.0%" alt="Puits fini carré et trois états liés numériques de parités alternées."></p>
+<figcaption>La discrétisation retrouve trois états liés pour les paramètres choisis. Les fonctions alternent en parité paire et impaire.</figcaption>
+</figure>
+</div>
+</section>
+<section id="contrôles-indispensables" class="level2">
+<h2 class="anchored" data-anchor-id="contrôles-indispensables">13.3 Contrôles indispensables</h2>
+<p>Un résultat numérique ne doit pas être accepté à partir d’un seul maillage. Il faut vérifier :</p>
+<ol type="1">
+<li>la convergence lorsque <span class="math inline">\(\Delta x\)</span> diminue ;</li>
+<li>la stabilité lorsque la boîte numérique s’agrandit ;</li>
+<li>la normalisation des vecteurs propres ;</li>
+<li>l’orthogonalité des états ;</li>
+<li>la parité attendue si le potentiel est pair ;</li>
+<li>l’accord avec une limite exactement soluble.</li>
+</ol>
+</section>
+</section>
+<section id="propagation-dun-paquet-sur-une-barrière" class="level1">
+<h1>14. Propagation d’un paquet sur une barrière</h1>
+<p>Les coefficients stationnaires décrivent une énergie précise. Une expérience prépare plutôt un paquet centré autour d’une impulsion <span class="math inline">\(p_0\)</span> avec une dispersion <span class="math inline">\(\Delta p\)</span>.</p>
+<section id="décomposition-spectrale" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="décomposition-spectrale">14.1 Décomposition spectrale</h2>
+<p>Si le paquet est étroit en énergie, les fractions transmises et réfléchies sont approximativement</p>
+<p><span class="math display">\[
+P_{\mathrm T}\simeq T(E_0),
+\qquad
+P_{\mathrm R}\simeq R(E_0).
+\]</span></p>
+<p>Pour un paquet large, chaque composante d’énergie possède son propre coefficient. Il faut intégrer :</p>
+<p><span class="math display">\[
+P_{\mathrm T}
+\simeq
+\int T(E(p))|\widetilde\psi(p)|^2\,dp
+\]</span></p>
+<p>lorsque les composantes sont essentiellement dirigées vers la droite.</p>
+</section>
+<section id="méthode-spectrale-à-pas-fractionnés" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="méthode-spectrale-à-pas-fractionnés">14.2 Méthode spectrale à pas fractionnés</h2>
+<p>Écrivons</p>
+<p><span class="math display">\[
+H=T+V,
+\qquad
+T=\frac{P^2}{2m}.
+\]</span></p>
+<p>Pour un petit pas <span class="math inline">\(\Delta t\)</span>, la décomposition symétrique de Strang donne</p>
+<p><span class="math display">\[
+\boxed{
+e^{-iH\Delta t/\hbar}
+=
+e^{-iV\Delta t/(2\hbar)}
+e^{-iT\Delta t/\hbar}
+e^{-iV\Delta t/(2\hbar)}
++O(\Delta t^3).
+}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(V\)</span> est multiplicatif en position.</li>
+<li><span class="math inline">\(T\)</span> est multiplicatif en impulsion.</li>
+<li>Fourier permet de passer de l’un à l’autre.</li>
+</ul>
+<p>Chaque facteur est unitaire pour un potentiel réel. La méthode conserve donc très bien la norme.</p>
+</section>
+<section id="mini-lab-3-séparation-réfléchietransmise" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="mini-lab-3-séparation-réfléchietransmise">14.3 Mini-lab 3 — Séparation réfléchie/transmise</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-paquet-barriere-lab</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Propagation d'un paquet gaussien à travers une barrière rectangulaire."</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "Trois instantanés d'une densité gaussienne avant, pendant et après sa rencontre avec une barrière."</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Unités réduites : hbar = m = 1</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">2048</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fl">80.0</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span>L<span class="op">/</span><span class="dv">2</span>, L<span class="op">/</span><span class="dv">2</span>, N, endpoint<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>dx <span class="op">=</span> x[<span class="dv">1</span>] <span class="op">-</span> x[<span class="dv">0</span>]</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> np.fft.fftfreq(N, d<span class="op">=</span>dx)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>V0 <span class="op">=</span> <span class="fl">2.2</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>width <span class="op">=</span> <span class="fl">2.0</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>V <span class="op">=</span> np.where(np.<span class="bu">abs</span>(x) <span class="op">&lt;</span> width<span class="op">/</span><span class="dv">2</span>, V0, <span class="fl">0.0</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="fl">2.0</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>x0 <span class="op">=</span> <span class="op">-</span><span class="fl">18.0</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>k0 <span class="op">=</span> <span class="fl">2.3</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>psi <span class="op">=</span> np.exp(<span class="op">-</span>(x <span class="op">-</span> x0)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span> <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span>)) <span class="op">*</span> np.exp(<span class="ot">1j</span> <span class="op">*</span> k0 <span class="op">*</span> x)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>psi <span class="op">/=</span> np.sqrt(np.<span class="bu">sum</span>(np.<span class="bu">abs</span>(psi)<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> dx)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>dt <span class="op">=</span> <span class="fl">0.012</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>phase_V <span class="op">=</span> np.exp(<span class="op">-</span><span class="ot">0.5j</span> <span class="op">*</span> V <span class="op">*</span> dt)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>phase_T <span class="op">=</span> np.exp(<span class="op">-</span><span class="ot">0.5j</span> <span class="op">*</span> k<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> dt)  <span class="co"># p^2/(2m) = k^2/2</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>snapshot_steps <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">650</span>, <span class="dv">1250</span>]</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>snapshots <span class="op">=</span> []</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> step <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">max</span>(snapshot_steps) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> step <span class="kw">in</span> snapshot_steps:</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        snapshots.append((step <span class="op">*</span> dt, (np.<span class="bu">abs</span>(psi)<span class="op">**</span><span class="dv">2</span>).copy()))</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    psi <span class="op">=</span> phase_V <span class="op">*</span> psi</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    psi <span class="op">=</span> np.fft.ifft(phase_T <span class="op">*</span> np.fft.fft(psi))</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    psi <span class="op">=</span> phase_V <span class="op">*</span> psi</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>norm <span class="op">=</span> np.<span class="bu">sum</span>(np.<span class="bu">abs</span>(psi)<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> dx</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Norme finale :"</span>, norm)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">3</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">7</span>), sharex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (time, density) <span class="kw">in</span> <span class="bu">zip</span>(axes, snapshots):</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    ax.plot(x, density, label<span class="op">=</span><span class="ss">f"t = </span><span class="sc">{</span>time<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    ax.fill_between(x, <span class="dv">0</span>, <span class="fl">0.22</span> <span class="op">*</span> V <span class="op">/</span> V0, alpha<span class="op">=</span><span class="fl">0.15</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    ax.set_ylabel(<span class="st">"|psi|^2"</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    ax.legend()</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    ax.grid(alpha<span class="op">=</span><span class="fl">0.18</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>axes[<span class="op">-</span><span class="dv">1</span>].set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/15-paquet-barriere.png" class="img-fluid figure-img" style="width:92.0%" alt="Trois instantanés d'un paquet d'ondes rencontrant une barrière et se séparant en deux paquets."></p>
+<figcaption>Après la collision, le paquet possède une partie réfléchie et une partie transmise. Une onde plane stationnaire cachait cette séparation spatiale.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Boîte périodique numérique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Boîte périodique numérique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La FFT impose implicitement une boîte périodique. Il faut arrêter la simulation avant que les paquets atteignent les bords, ou ajouter des couches absorbantes. Sinon, une onde sortant à droite réapparaît artificiellement à gauche.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="exercices-progressifs" class="level1">
+<h1>15. Exercices progressifs</h1>
+<section id="exercice-1-courant-dune-superposition-dondes-planes" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-1-courant-dune-superposition-dondes-planes">Exercice 1 — Courant d’une superposition d’ondes planes</h2>
+<p><strong>Énoncé.</strong> Soit</p>
+<p><span class="math display">\[
+\psi(x)=Ae^{ikx}+Be^{-ikx}.
+\]</span></p>
+<p>Calculer le courant et montrer que les termes d’interférence ne contribuent pas au flux net.</p>
+<section id="correction" class="level3">
+<h3 class="anchored" data-anchor-id="correction">Correction</h3>
+<p>La dérivée est</p>
+<p><span class="math display">\[
+\psi'=ikAe^{ikx}-ikBe^{-ikx}.
+\]</span></p>
+<p>Calculons</p>
+<p><span class="math display">\[
+\overline\psi\,\psi'
+=
+(\overline A e^{-ikx}+\overline B e^{ikx})
+(ikAe^{ikx}-ikBe^{-ikx}).
+\]</span></p>
+<p>En développant,</p>
+<p><span class="math display">\[
+\overline\psi\,\psi'
+=
+ik|A|^2-ik|B|^2
+-ik\overline A B e^{-2ikx}
++ik\overline B A e^{2ikx}.
+\]</span></p>
+<p>Les deux derniers termes forment une quantité réelle : si</p>
+<p><span class="math display">\[
+z=\overline B A e^{2ikx},
+\]</span></p>
+<p>ils valent</p>
+<p><span class="math display">\[
+ik(z-\overline z)
+=-2k\operatorname{Im}z,
+\]</span></p>
+<p>qui est réel. Ils ne contribuent donc pas à la partie imaginaire. Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+j
+=\frac{\hbar k}{m}
+\left(|A|^2-|B|^2\right).
+}
+\]</span></p>
+<p>La densité possède des franges d’interférence, mais le flux net est la différence des flux droit et gauche.</p>
+</section>
+</section>
+<section id="exercice-2-potentiel-complexe-et-perte-de-probabilité" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-2-potentiel-complexe-et-perte-de-probabilité">Exercice 2 — Potentiel complexe et perte de probabilité</h2>
+<p><strong>Énoncé.</strong> Reprendre la dérivation de l’équation de continuité pour</p>
+<p><span class="math display">\[
+V=V_R+iV_I.
+\]</span></p>
+<section id="correction-1" class="level3">
+<h3 class="anchored" data-anchor-id="correction-1">Correction</h3>
+<p>L’équation conjuguée contient <span class="math inline">\(\overline V=V_R-iV_I\)</span>. Les termes de potentiel ne s’annulent plus :</p>
+<p><span class="math display">\[
+-\frac{i}{\hbar}V|\psi|^2
++
+\frac{i}{\hbar}\overline V|\psi|^2
+=
+\frac{i}{\hbar}(\overline V-V)|\psi|^2.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\overline V-V=-2iV_I.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\partial_t\rho+\partial_xj
+=
+\frac{2V_I}{\hbar}\rho.
+}
+\]</span></p>
+<p>Si <span class="math inline">\(V_I&lt;0\)</span>, le potentiel absorbe de la probabilité. Un Hamiltonien avec potentiel complexe n’est pas auto-adjoint et l’évolution n’est pas unitaire.</p>
+</section>
+</section>
+<section id="exercice-3-énergie-et-période-dans-le-puits-infini" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-3-énergie-et-période-dans-le-puits-infini">Exercice 3 — Énergie et période dans le puits infini</h2>
+<p><strong>Énoncé.</strong> Pour une particule dans <span class="math inline">\(0&lt;x&lt;L\)</span>, calculer la période de la densité pour</p>
+<p><span class="math display">\[
+\psi(x,0)=\frac{\phi_2(x)+i\phi_3(x)}{\sqrt2}.
+\]</span></p>
+<section id="correction-2" class="level3">
+<h3 class="anchored" data-anchor-id="correction-2">Correction</h3>
+<p>L’évolution est</p>
+<p><span class="math display">\[
+\psi(x,t)
+=\frac1{\sqrt2}
+\left(
+\phi_2e^{-iE_2t/\hbar}
++i\phi_3e^{-iE_3t/\hbar}
+\right).
+\]</span></p>
+<p>La densité contient un terme croisé oscillant à la pulsation</p>
+<p><span class="math display">\[
+\omega=\frac{E_3-E_2}{\hbar}.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+E_n=\frac{n^2\pi^2\hbar^2}{2mL^2},
+\]</span></p>
+<p><span class="math display">\[
+E_3-E_2
+=\frac{5\pi^2\hbar^2}{2mL^2}.
+\]</span></p>
+<p>La période est</p>
+<p><span class="math display">\[
+\boxed{
+T=\frac{2\pi}{\omega}
+=\frac{4mL^2}{5\pi\hbar}.
+}
+\]</span></p>
+<p>Le facteur <span class="math inline">\(i\)</span> initial déplace la phase des oscillations mais ne change pas leur période.</p>
+</section>
+</section>
+<section id="exercice-4-marche-avec-e2v_0" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-4-marche-avec-e2v_0">Exercice 4 — Marche avec <span class="math inline">\(E=2V_0\)</span></h2>
+<p><strong>Énoncé.</strong> Calculer <span class="math inline">\(R\)</span> et <span class="math inline">\(T\)</span> pour une onde arrivant sur une marche avec <span class="math inline">\(E=2V_0\)</span>.</p>
+<section id="correction-3" class="level3">
+<h3 class="anchored" data-anchor-id="correction-3">Correction</h3>
+<p>Nous avons</p>
+<p><span class="math display">\[
+\frac{k_2}{k_1}
+=\sqrt{\frac{E-V_0}{E}}
+=\frac1{\sqrt2}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+R
+=\left(
+\frac{1-1/\sqrt2}{1+1/\sqrt2}
+\right)^2
+=\left(\frac{\sqrt2-1}{\sqrt2+1}\right)^2.
+\]</span></p>
+<p>En rationalisant,</p>
+<p><span class="math display">\[
+\frac{\sqrt2-1}{\sqrt2+1}
+=(\sqrt2-1)^2
+=3-2\sqrt2.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{R=(3-2\sqrt2)^2\simeq0{,}0294.}
+\]</span></p>
+<p>Puis</p>
+<p><span class="math display">\[
+\boxed{T=1-R\simeq0{,}9706.}
+\]</span></p>
+</section>
+</section>
+<section id="exercice-5-profondeur-de-pénétration" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-5-profondeur-de-pénétration">Exercice 5 — Profondeur de pénétration</h2>
+<p><strong>Énoncé.</strong> Une particule d’énergie <span class="math inline">\(E&lt;V_0\)</span> rencontre une marche. À quelle distance <span class="math inline">\(d\)</span> la densité dans la région interdite est-elle divisée par <span class="math inline">\(e\)</span> ?</p>
+<section id="correction-4" class="level3">
+<h3 class="anchored" data-anchor-id="correction-4">Correction</h3>
+<p>L’amplitude décroît comme</p>
+<p><span class="math display">\[
+\phi(x)=Ce^{-\kappa x}.
+\]</span></p>
+<p>La densité décroît donc comme</p>
+<p><span class="math display">\[
+|\phi(x)|^2=|C|^2e^{-2\kappa x}.
+\]</span></p>
+<p>Nous cherchons <span class="math inline">\(d\)</span> tel que</p>
+<p><span class="math display">\[
+e^{-2\kappa d}=e^{-1}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+d=\frac1{2\kappa}
+=\frac{\hbar}{2\sqrt{2m(V_0-E)}}.
+}
+\]</span></p>
+<p>La longueur <span class="math inline">\(1/\kappa\)</span> caractérise la décroissance de l’amplitude ; la densité décroît deux fois plus vite dans l’exposant.</p>
+</section>
+</section>
+<section id="exercice-6-sensibilité-exponentielle-du-tunnel" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-6-sensibilité-exponentielle-du-tunnel">Exercice 6 — Sensibilité exponentielle du tunnel</h2>
+<p><strong>Énoncé.</strong> Dans l’approximation opaque, comparer les transmissions de deux barrières identiques sauf que la seconde a une largeur <span class="math inline">\(a+\Delta a\)</span>.</p>
+<section id="correction-5" class="level3">
+<h3 class="anchored" data-anchor-id="correction-5">Correction</h3>
+<p>Dans cette approximation,</p>
+<p><span class="math display">\[
+T(a)\simeq C e^{-2\kappa a},
+\]</span></p>
+<p>où <span class="math inline">\(C\)</span> ne dépend pas de <span class="math inline">\(a\)</span>. Donc</p>
+<p><span class="math display">\[
+\frac{T(a+\Delta a)}{T(a)}
+=e^{-2\kappa\Delta a}.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+T(a+\Delta a)
+=T(a)e^{-2\kappa\Delta a}.
+}
+\]</span></p>
+<p>Une augmentation de largeur égale à <span class="math inline">\(1/\kappa\)</span> divise la transmission par <span class="math inline">\(e^2\simeq7{,}39\)</span>.</p>
+</section>
+</section>
+<section id="exercice-7-un-état-lié-du-potentiel-delta-attractif" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-7-un-état-lié-du-potentiel-delta-attractif">Exercice 7 — Un état lié du potentiel delta attractif</h2>
+<p><strong>Énoncé.</strong> Considérons</p>
+<p><span class="math display">\[
+V(x)=-g\delta(x),
+\qquad g&gt;0.
+\]</span></p>
+<p>Montrer qu’il existe un unique état lié et calculer son énergie.</p>
+<section id="correction-6" class="level3">
+<h3 class="anchored" data-anchor-id="correction-6">Correction</h3>
+<p>Pour <span class="math inline">\(x\neq0\)</span> et <span class="math inline">\(E&lt;0\)</span>, écrivons</p>
+<p><span class="math display">\[
+E=-\frac{\hbar^2\kappa^2}{2m},
+\qquad \kappa&gt;0.
+\]</span></p>
+<p>La solution normalisable et paire est</p>
+<p><span class="math display">\[
+\phi(x)=A e^{-\kappa|x|}.
+\]</span></p>
+<p>Le saut de dérivée pour un potentiel <span class="math inline">\(-g\delta\)</span> est</p>
+<p><span class="math display">\[
+\phi'(0^+)-\phi'(0^-)
+=-\frac{2mg}{\hbar^2}\phi(0).
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\phi'(0^+)=-\kappa A,
+\qquad
+\phi'(0^-)=\kappa A.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+-2\kappa A
+=-\frac{2mg}{\hbar^2}A.
+\]</span></p>
+<p>Pour <span class="math inline">\(A\neq0\)</span>,</p>
+<p><span class="math display">\[
+\kappa=\frac{mg}{\hbar^2}.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+E
+=-\frac{\hbar^2\kappa^2}{2m}
+=-\frac{mg^2}{2\hbar^2}.
+}
+\]</span></p>
+<p>La normalisation donne</p>
+<p><span class="math display">\[
+1
+=2|A|^2\int_0^\infty e^{-2\kappa x}dx
+=\frac{|A|^2}{\kappa},
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+A=\sqrt\kappa
+\]</span></p>
+<p>à une phase globale près.</p>
+</section>
+</section>
+<section id="exercice-8-équations-du-puits-fini" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-8-équations-du-puits-fini">Exercice 8 — Équations du puits fini</h2>
+<p><strong>Énoncé.</strong> Vérifier ou réfuter l’affirmation suivante : « un état pair très faiblement lié satisfait approximativement</p>
+<p><span class="math display">\[
+ka\simeq\frac\pi2
+\]</span></p>
+<p>lorsque son énergie tend vers <span class="math inline">\(0^-\)</span> et qu’il appartient à la première branche paire excitée. »</p>
+<section id="correction-7" class="level3">
+<h3 class="anchored" data-anchor-id="correction-7">Correction</h3>
+<p>Pour un état pair,</p>
+<p><span class="math display">\[
+k\tan(ka)=\kappa.
+\]</span></p>
+<p>Lorsque <span class="math inline">\(E\to0^-\)</span>,</p>
+<p><span class="math display">\[
+\kappa\to0^+.
+\]</span></p>
+<p>Il faut donc</p>
+<p><span class="math display">\[
+k\tan(ka)\to0.
+\]</span></p>
+<p>Sur une branche où <span class="math inline">\(k\neq0\)</span>, cela impose</p>
+<p><span class="math display">\[
+\tan(ka)\to0,
+\]</span></p>
+<p>soit</p>
+<p><span class="math display">\[
+ka\to n\pi.
+\]</span></p>
+<p>La formulation proposée dans l’énoncé est donc fausse pour une branche paire : <span class="math inline">\(ka\simeq\pi/2\)</span> correspond à un pôle de <span class="math inline">\(\tan\)</span>, pas à un membre de droite nul.</p>
+<p>Pour un état <strong>impair</strong>, l’équation est</p>
+<p><span class="math display">\[
+-k\cot(ka)=\kappa\to0,
+\]</span></p>
+<p>ce qui impose</p>
+<p><span class="math display">\[
+\cot(ka)\to0,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+ka\to\frac\pi2+n\pi.
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Pourquoi inclure un énoncé à corriger ?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Pourquoi inclure un énoncé à corriger ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>À l’oral, une approximation plausible peut être incompatible avec l’équation transcendante. Tester la limite dans l’équation évite de mémoriser une règle de branche incorrecte.</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="synthèse" class="level1">
+<h1>16. Synthèse</h1>
+<section id="la-dynamique-locale" class="level2">
+<h2 class="anchored" data-anchor-id="la-dynamique-locale">16.1 La dynamique locale</h2>
+<p>L’équation de Schrödinger</p>
+<p><span class="math display">\[
+i\hbar\partial_t\psi
+=
+\left(-\frac{\hbar^2}{2m}\partial_x^2+V\right)\psi
+\]</span></p>
+<p>implique, pour un potentiel réel,</p>
+<p><span class="math display">\[
+\partial_t|\psi|^2+\partial_xj=0,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+j=\frac{\hbar}{m}\operatorname{Im}(\overline\psi\,\partial_x\psi).
+\]</span></p>
+</section>
+<section id="les-solutions-stationnaires" class="level2">
+<h2 class="anchored" data-anchor-id="les-solutions-stationnaires">16.2 Les solutions stationnaires</h2>
+<p>Pour un potentiel indépendant du temps,</p>
+<p><span class="math display">\[
+\psi_E(x,t)=\phi_E(x)e^{-iEt/\hbar},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+H\phi_E=E\phi_E.
+\]</span></p>
+<p>Dans une région de potentiel constant :</p>
+<p><span class="math display">\[
+E&gt;V
+\Rightarrow
+\text{solutions oscillantes},
+\]</span></p>
+<p><span class="math display">\[
+E&lt;V
+\Rightarrow
+\text{solutions exponentielles}.
+\]</span></p>
+</section>
+<section id="les-interfaces" class="level2">
+<h2 class="anchored" data-anchor-id="les-interfaces">16.3 Les interfaces</h2>
+<p>Pour un potentiel fini par morceaux,</p>
+<p><span class="math display">\[
+\phi\text{ et }\phi'
+\text{ sont continues}.
+\]</span></p>
+<p>Ces raccordements déterminent les amplitudes de réflexion et de transmission.</p>
+</section>
+<section id="diffusion-et-confinement" class="level2">
+<h2 class="anchored" data-anchor-id="diffusion-et-confinement">16.4 Diffusion et confinement</h2>
+<ul>
+<li>Une marche produit une réflexion même pour <span class="math inline">\(E&gt;V_0\)</span>.</li>
+<li>Une marche avec <span class="math inline">\(E&lt;V_0\)</span> produit une queue évanescente mais aucun flux transmis à l’infini.</li>
+<li>Une barrière finie autorise l’effet tunnel.</li>
+<li>Une barrière peut devenir transparente par résonance.</li>
+<li>Un puits infini possède une infinité d’énergies discrètes.</li>
+<li>Un puits fini possède un nombre fini d’états liés et un continuum de diffusion.</li>
+</ul>
+<p>La même équation différentielle conduit donc à des spectres et à des phénomènes différents selon le potentiel, les conditions aux bords et le comportement imposé à l’infini.</p>
+</section>
+</section>
+<section id="vers-le-carnet-16" class="level1">
+<h1>17. Vers le carnet 16</h1>
+<p>Les potentiels rectangulaires sont exactement solubles parce que l’équation possède des coefficients constants par morceaux. Deux difficultés restent ouvertes.</p>
+<p>Premièrement, un potentiel lisse comme</p>
+<p><span class="math display">\[
+V(x)=\frac12m\omega^2x^2
+\]</span></p>
+<p>ne se résout pas par simple raccordement d’exponentielles. L’oscillateur harmonique introduira une méthode algébrique fondée sur les opérateurs de création et d’annihilation :</p>
+<p><span class="math display">\[
+H=\hbar\omega\left(a^\dagger a+\frac12\right).
+\]</span></p>
+<p>Deuxièmement, la plupart des Hamiltoniens réels ne sont pas exactement solubles. On les écrit sous la forme</p>
+<p><span class="math display">\[
+H=H_0+\lambda W
+\]</span></p>
+<p>et l’on cherche comment les énergies et les états changent lorsque <span class="math inline">\(\lambda\)</span> est petit.</p>
+<p>Le carnet 16 réunira donc :</p>
+<ul>
+<li>l’oscillateur harmonique en représentation position ;</li>
+<li>la méthode des opérateurs <span class="math inline">\(a\)</span> et <span class="math inline">\(a^\dagger\)</span> ;</li>
+<li>les états cohérents ;</li>
+<li>les perturbations stationnaires non dégénérées et dégénérées ;</li>
+<li>une introduction aux perturbations dépendantes du temps.</li>
+</ul>
+</section>
+<section id="repères-terminologiques-françaisanglais" class="level1">
+<h1>Repères terminologiques français–anglais</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>équation de Schrödinger dépendant du temps</td>
+<td>time-dependent Schrödinger equation</td>
+</tr>
+<tr class="even">
+<td>équation stationnaire</td>
+<td>time-independent Schrödinger equation</td>
+</tr>
+<tr class="odd">
+<td>densité de probabilité</td>
+<td>probability density</td>
+</tr>
+<tr class="even">
+<td>courant de probabilité</td>
+<td>probability current</td>
+</tr>
+<tr class="odd">
+<td>équation de continuité</td>
+<td>continuity equation</td>
+</tr>
+<tr class="even">
+<td>état stationnaire</td>
+<td>stationary state</td>
+</tr>
+<tr class="odd">
+<td>état lié</td>
+<td>bound state</td>
+</tr>
+<tr class="even">
+<td>état de diffusion</td>
+<td>scattering state</td>
+</tr>
+<tr class="odd">
+<td>région classiquement permise</td>
+<td>classically allowed region</td>
+</tr>
+<tr class="even">
+<td>région classiquement interdite</td>
+<td>classically forbidden region</td>
+</tr>
+<tr class="odd">
+<td>condition de raccordement</td>
+<td>matching condition</td>
+</tr>
+<tr class="even">
+<td>coefficient de réflexion</td>
+<td>reflection coefficient</td>
+</tr>
+<tr class="odd">
+<td>coefficient de transmission</td>
+<td>transmission coefficient</td>
+</tr>
+<tr class="even">
+<td>onde évanescente</td>
+<td>evanescent wave</td>
+</tr>
+<tr class="odd">
+<td>effet tunnel</td>
+<td>tunnelling effect</td>
+</tr>
+<tr class="even">
+<td>profondeur de pénétration</td>
+<td>penetration depth</td>
+</tr>
+<tr class="odd">
+<td>puits infini</td>
+<td>infinite square well</td>
+</tr>
+<tr class="even">
+<td>puits fini</td>
+<td>finite square well</td>
+</tr>
+<tr class="odd">
+<td>barrière rectangulaire</td>
+<td>rectangular barrier</td>
+</tr>
+<tr class="even">
+<td>résonance de transmission</td>
+<td>transmission resonance</td>
+</tr>
+<tr class="odd">
+<td>différences finies</td>
+<td>finite differences</td>
+</tr>
+<tr class="even">
+<td>méthode à pas fractionnés</td>
+<td>split-step method</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I, Hermann.</li>
+<li>D. J. Griffiths et D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, Cambridge University Press.</li>
+<li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>, Cambridge University Press.</li>
+<li>R. Shankar, <em>Principles of Quantum Mechanics</em>, Springer.</li>
+<li>B. C. Hall, <em>Quantum Theory for Mathematicians</em>, Springer.</li>
+<li>M. Reed et B. Simon, <em>Methods of Modern Mathematical Physics, vol.&nbsp;II: Fourier Analysis, Self-Adjointness</em>, Academic Press.</li>
+<li>R. P. Feynman, R. B. Leighton et M. Sands, <em>The Feynman Lectures on Physics</em>, volume III.</li>
+<li>W. H. Press et al., <em>Numerical Recipes</em>, sections sur les problèmes aux valeurs propres et les méthodes spectrales.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

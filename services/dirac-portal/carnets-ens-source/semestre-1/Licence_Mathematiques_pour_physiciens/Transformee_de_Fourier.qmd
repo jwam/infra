@@ -1,0 +1,3686 @@
+---
+title: "De l’algèbre linéaire à la transformée de Fourier"
+subtitle: "Changer de représentation"
+description: "Comprendre la transformée de Fourier comme une analyse des composantes oscillatoires, puis comme une reconstruction fréquentielle, avant de relier ce langage aux représentations position-impulsion et aux distributions tempérées."
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+> **Idée directrice.** La transformée de Fourier n’est pas d’abord une recette de calcul. C’est un changement de représentation, analogue à un changement de base en dimension finie.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Quelle opération voudrions-nous effectuer, pourquoi est-elle dangereuse, et quelle structure mathématique la rend légitime ?
+
+Ici, l’opération désirée est la suivante : **décomposer une fonction en oscillations élémentaires**, manipuler séparément ces oscillations, puis recomposer la fonction. Le danger est que ces oscillations ne sont généralement ni intégrables ni de carré intégrable, que les « sommes » deviennent des intégrales, et que les identités écrites avec des bases continues n’ont souvent qu’un sens faible ou distributionnel.
+:::
+
+::: {.callout-note title="Le chemin choisi dans cette version"}
+Nous ne partirons ni d’un noyau intégral, ni d’une résolution continue de l’identité. Nous suivrons une démarche plus élémentaire :
+
+1. dans une base orthonormée, une coordonnée se **mesure** par un produit scalaire ;
+2. pour une fonction périodique, on mesure de la même façon la présence de chaque oscillation ;
+3. sur la droite réelle, la liste discrète de coefficients devient un spectre continu ;
+4. la reconstruction vient ensuite ;
+5. le langage des noyaux et la résolution de l’identité ne seront introduits qu’après coup, comme des notations condensées de ce mécanisme d’analyse et de synthèse.
+
+La question directrice sera donc :
+
+> **Quelle quantité de l’oscillation de fréquence donnée est présente dans la fonction ?**
+:::
+
+# Pourquoi changer de représentation ?
+
+Les carnets précédents ont construit, une à une, les structures dont nous allons maintenant avoir besoin :
+
+- les différents sens de la convergence ;
+- l’intégration de Lebesgue ;
+- les espaces $L^p$ ;
+- la géométrie hilbertienne de $L^2$ ;
+- les espaces duaux ;
+- les distributions tempérées ;
+- les bras et kets généralisés associés à un spectre continu.
+
+Le présent carnet est le point où ces constructions cessent d’apparaître comme des précautions séparées. Elles deviennent les pièces d’une seule machine : la transformée de Fourier.
+
+## Un vecteur n’est pas la liste de ses coordonnées
+
+Considérons un espace vectoriel réel $V$ de dimension $n$. Un vecteur $v\in V$ existe indépendamment du choix d’une base. Si
+
+$$
+\mathcal E=(e_1,\dots,e_n),
+$$
+
+alors il s’écrit
+
+$$
+v=\sum_{j=1}^n v_j e_j.
+$$
+
+La liste
+
+$$
+[v]_{\mathcal E}
+=
+\begin{pmatrix}
+v_1\\
+\vdots\\
+v_n
+\end{pmatrix}
+$$
+
+n’est pas le vecteur lui-même. C’est sa **représentation dans la base $\mathcal E$**.
+
+Choisissons une autre base
+
+$$
+\mathcal F=(f_1,\dots,f_n).
+$$
+
+Le même vecteur possède de nouvelles coordonnées :
+
+$$
+v=\sum_{i=1}^n u_i f_i.
+$$
+
+Nous avons donc deux descriptions du même objet abstrait :
+
+$$
+[v]_{\mathcal E}
+\qquad\text{et}\qquad
+[v]_{\mathcal F}.
+$$
+
+::: {.callout-warning title="Piège conceptuel"}
+Changer de base ne change pas le vecteur. Cela change les nombres utilisés pour le décrire.
+
+Cette distinction, banale en dimension finie, devient décisive en mécanique quantique et en analyse de Fourier : la fonction $\psi(x)$ ne sera pas « l’état lui-même », mais sa représentation dans la base généralisée de position.
+:::
+
+## Le changement de base comme matrice
+
+Supposons que les vecteurs de la nouvelle base s’écrivent dans l’ancienne base sous la forme
+
+$$
+f_j=\sum_{i=1}^n P_{ij}e_i.
+$$
+
+Alors
+
+$$
+v
+=
+\sum_j u_jf_j
+=
+\sum_j u_j\sum_iP_{ij}e_i
+=
+\sum_i\left(\sum_jP_{ij}u_j\right)e_i.
+$$
+
+Par unicité des coordonnées dans la base $\mathcal E$,
+
+$$
+\boxed{
+ v_i=\sum_jP_{ij}u_j.
+}
+$$
+
+En notation matricielle,
+
+$$
+[v]_{\mathcal E}=P[v]_{\mathcal F}.
+$$
+
+Chaque coefficient $P_{ij}$ répond à une question précise :
+
+> Quelle est la composante du $j$-ième vecteur de la nouvelle base le long du $i$-ième axe de l’ancienne base ?
+
+Dans un espace euclidien muni de bases orthonormées,
+
+$$
+P_{ij}=\langle e_i,f_j\rangle.
+$$
+
+Ainsi, les coefficients de changement de base sont des **recouvrements** entre vecteurs de base.
+
+## Exemple : tourner les axes dans le plan
+
+Dans $\mathbb R^2$, prenons la base canonique
+
+$$
+e_1=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+ e_2=\begin{pmatrix}0\\1\end{pmatrix},
+$$
+
+et la base tournée d’un angle $\theta$ :
+
+$$
+f_1=
+\begin{pmatrix}
+\cos\theta\\
+\sin\theta
+\end{pmatrix},
+\qquad
+f_2=
+\begin{pmatrix}
+-\sin\theta\\
+\cos\theta
+\end{pmatrix}.
+$$
+
+La matrice de passage de $\mathcal F$ vers $\mathcal E$ est
+
+$$
+P=
+\begin{pmatrix}
+\langle e_1,f_1\rangle & \langle e_1,f_2\rangle\\
+\langle e_2,f_1\rangle & \langle e_2,f_2\rangle
+\end{pmatrix}
+=
+\begin{pmatrix}
+\cos\theta & -\sin\theta\\
+\sin\theta & \cos\theta
+\end{pmatrix}.
+$$
+
+Pour obtenir les coordonnées dans la base canonique à partir des coordonnées dans la base tournée, on multiplie par cette matrice.
+
+La transformée de Fourier prolongera cette idée, mais nous n’introduirons pas immédiatement une « matrice continue ». Nous partirons d’une opération plus élémentaire encore : dans une base orthonormée, une coordonnée se mesure par un produit scalaire.
+
+La question devient alors : **comment mesurer la quantité de chaque oscillation présente dans une fonction ?** La réponse conduira d’abord aux coefficients de Fourier, puis à la reconstruction, et seulement ensuite au langage condensé des noyaux et des résolutions continues de l’identité.
+
+# Mesurer la présence d’une oscillation
+
+L’algèbre linéaire ne nous apprend pas seulement à **reconstruire** un vecteur à partir de ses coordonnées. Elle nous apprend d’abord à **mesurer** chacune de ces coordonnées.
+
+C’est ce geste élémentaire qui conduira à Fourier.
+
+## Une coordonnée se mesure par projection
+
+Soit $(e_1,\dots,e_n)$ une base orthonormée d’un espace euclidien ou hermitien. Si
+
+$$
+v=\sum_{j=1}^n c_j e_j,
+$$
+
+alors le coefficient $c_k$ s’obtient en prenant le produit scalaire avec $e_k$ :
+
+$$
+\begin{aligned}
+\langle e_k,v\rangle
+&=
+\left\langle e_k,
+\sum_{j=1}^n c_j e_j
+\right\rangle\\
+&=
+\sum_{j=1}^n c_j\langle e_k,e_j\rangle\\
+&=c_k.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+c_k=\langle e_k,v\rangle.
+}
+$$
+
+Cette formule répond à une question très concrète :
+
+> Quelle quantité du vecteur $e_k$ est présente dans le vecteur $v$ ?
+
+L’opération comporte donc deux temps :
+
+1. **analyse** : mesurer les coefficients $c_k$ ;
+2. **synthèse** : reconstruire le vecteur par
+   $$
+   v=\sum_k c_ke_k.
+   $$
+
+La transformée de Fourier conservera exactement cette structure. La différence est que les objets élémentaires ne seront plus des vecteurs en nombre fini, mais des oscillations étiquetées par leur fréquence.
+
+::: {.callout-important title="Le changement de point de vue"}
+Nous ne commencerons pas par une résolution de l’identité ni par un noyau intégral.
+
+Nous poserons une question plus élémentaire :
+
+> Comment mesurer la présence de chaque oscillation dans une fonction ?
+
+La transformée de Fourier sera la collection de toutes ces mesures.
+:::
+
+## Un terrain où tout est encore ordinaire : les fonctions périodiques
+
+Avant de travailler sur toute la droite réelle, considérons des fonctions de période $L$. Sur l’intervalle
+
+$$
+I_L=\left[-\frac L2,\frac L2\right],
+$$
+
+introduisons les oscillations normalisées
+
+$$
+\boxed{
+e_n(x)=\frac1{\sqrt L}e^{2\pi i n x/L},
+\qquad n\in\mathbb Z.
+}
+$$
+
+Elles appartiennent réellement à $L^2(I_L)$ et vérifient
+
+$$
+\begin{aligned}
+\langle e_n,e_m\rangle
+&=
+\int_{-L/2}^{L/2}
+\overline{e_n(x)}e_m(x)\,dx\\
+&=
+\frac1L
+\int_{-L/2}^{L/2}
+ e^{2\pi i(m-n)x/L}\,dx\\
+&=\delta_{nm}.
+\end{aligned}
+$$
+
+Ici, nous sommes dans la situation familière d’une véritable famille orthonormée.
+
+Pour une fonction périodique $f\in L^2(I_L)$, la quantité du mode $e_n$ présente dans $f$ est donc
+
+$$
+\boxed{
+c_n
+=
+\langle e_n,f\rangle
+=
+\frac1{\sqrt L}
+\int_{-L/2}^{L/2}
+f(x)e^{-2\pi i n x/L}\,dx.
+}
+$$
+
+Sous les hypothèses appropriées, ou dans $L^2$ au sens de la convergence quadratique, on reconstruit ensuite $f$ par
+
+$$
+\boxed{
+f(x)=\sum_{n\in\mathbb Z}c_ne_n(x).
+}
+$$
+
+C’est la série de Fourier écrite comme un changement de coordonnées.
+
+### Un premier test : une oscillation pure
+
+Prenons
+
+$$
+f=e_m.
+$$
+
+Alors
+
+$$
+c_n=\langle e_n,e_m\rangle=\delta_{nm}.
+$$
+
+Tous les coefficients sont nuls sauf celui correspondant exactement à la fréquence $m/L$.
+
+L’analyse de Fourier reconnaît donc une oscillation pure de la même manière qu’une base orthonormée reconnaît l’un de ses propres vecteurs.
+
+### Un signal réel contient deux fréquences complexes
+
+Considérons
+
+$$
+f(x)=\cos\left(\frac{2\pi m x}{L}\right).
+$$
+
+La formule d’Euler donne
+
+$$
+\cos\left(\frac{2\pi m x}{L}\right)
+=
+\frac12e^{2\pi i m x/L}
++
+\frac12e^{-2\pi i m x/L}.
+$$
+
+Comme $e_{\pm m}(x)=L^{-1/2}e^{\pm2\pi i m x/L}$,
+
+$$
+f
+=
+\frac{\sqrt L}{2}e_m
++
+\frac{\sqrt L}{2}e_{-m}.
+$$
+
+Le cosinus réel correspond donc à deux composantes complexes symétriques, de fréquences opposées.
+
+Ce n’est pas un artifice : une amplitude complexe contient à la fois une grandeur et une phase, tandis que la symétrie entre $+m$ et $-m$ garantit que la fonction reconstruite reste réelle.
+
+## Pourquoi l’intégrale détecte-t-elle une fréquence ?
+
+La formule
+
+$$
+c_n
+=
+\frac1{\sqrt L}
+\int_{-L/2}^{L/2}
+f(x)e^{-2\pi i n x/L}\,dx
+$$
+
+peut sembler formelle. Elle possède pourtant une interprétation très simple.
+
+Pour tester si $f$ contient l’oscillation
+
+$$
+e^{2\pi i n x/L},
+$$
+
+on la multiplie par l’oscillation opposée
+
+$$
+e^{-2\pi i n x/L}.
+$$
+
+Deux situations se présentent.
+
+### La fréquence testée est la bonne
+
+Si
+
+$$
+f(x)=Ae^{2\pi i n x/L},
+$$
+
+alors
+
+$$
+f(x)e^{-2\pi i n x/L}=A.
+$$
+
+L’oscillation a disparu. Toutes les contributions à l’intégrale possèdent la même phase et s’additionnent sans s’annuler :
+
+$$
+\int_{-L/2}^{L/2}A\,dx=AL.
+$$
+
+### La fréquence testée est différente
+
+Si
+
+$$
+f(x)=Ae^{2\pi i m x/L},
+\qquad m\neq n,
+$$
+
+alors
+
+$$
+f(x)e^{-2\pi i n x/L}
+=
+Ae^{2\pi i(m-n)x/L}.
+$$
+
+Le produit continue d’osciller. Sur une période complète, ses différentes phases se compensent :
+
+$$
+\int_{-L/2}^{L/2}
+Ae^{2\pi i(m-n)x/L}\,dx=0.
+$$
+
+La transformée de Fourier repose sur ce mécanisme de **mise en phase** :
+
+- la bonne fréquence est rendue stationnaire et s’accumule dans l’intégrale ;
+- les fréquences différentes continuent à tourner et tendent à s’annuler.
+
+::: {.callout-tip title="Une image mentale utile"}
+Pour chercher une fréquence $\xi$, on fait tourner le signal en sens inverse à la vitesse $\xi$.
+
+- Si cette rotation compense exactement celle d’une composante du signal, cette composante cesse de tourner et produit une moyenne non nulle.
+- Si les vitesses ne coïncident pas, la phase continue à tourner et la moyenne se compense.
+
+La transformée de Fourier est ainsi un analyseur de cohérence de phase.
+:::
+
+## De coefficients discrets à un spectre continu
+
+Pour une fonction périodique de période $L$, les fréquences permises sont discrètes :
+
+$$
+\xi_n=\frac nL,
+\qquad n\in\mathbb Z.
+$$
+
+La description fréquentielle est donc une suite de coefficients $(c_n)$.
+
+Sur toute la droite réelle, aucune période privilégiée ne sélectionne une liste discrète de fréquences. La variable fréquentielle peut prendre toute valeur
+
+$$
+\xi\in\mathbb R.
+$$
+
+La suite de coordonnées est alors remplacée par une fonction de la fréquence. Pour une fonction $f\in L^1(\mathbb R)$, on pose
+
+$$
+\boxed{
+\widehat f(\xi)
+=
+\int_{\mathbb R}
+f(x)e^{-2\pi i x\xi}\,dx.
+}
+$$
+
+Pour chaque fréquence $\xi$, le nombre complexe $\widehat f(\xi)$ mesure la réponse du signal au test oscillant $e^{2\pi i x\xi}$.
+
+La collection
+
+$$
+\xi\longmapsto\widehat f(\xi)
+$$
+
+constitue la **représentation fréquentielle** de $f$.
+
+La fonction $f(x)$ et son spectre $\widehat f(\xi)$ ne sont donc pas deux objets indépendants. Ce sont deux descriptions du même signal :
+
+$$
+\boxed{
+\text{description selon la position }x
+\quad\longleftrightarrow\quad
+\text{description selon la fréquence }\xi.
+}
+$$
+
+::: {.callout-warning title="Pourquoi le mot projection demande une précaution"}
+Sur un intervalle fini, les fonctions $e_n$ appartiennent à $L^2$ : les coefficients $c_n=\langle e_n,f\rangle$ sont de véritables projections hilbertiennes.
+
+Sur $\mathbb R$, l’onde plane
+
+$$
+x\longmapsto e^{2\pi i x\xi}
+$$
+
+n’appartient pas à $L^2(\mathbb R)$. L’expression
+
+$$
+\int f(x)e^{-2\pi i x\xi}\,dx
+$$
+
+n’est donc pas, littéralement, le produit scalaire de deux éléments de $L^2$.
+
+Pour $f\in L^1$, c’est une intégrale ordinaire. Pour $f\in\mathcal S$ puis pour les distributions tempérées, elle s’interprète dans le cadre construit aux carnets 06 et 07. L’idée de projection reste le guide conceptuel, mais son sens mathématique doit être élargi.
+:::
+
+## Analyser, puis reconstruire
+
+Mesurer toutes les fréquences ne suffit pas. Il faut vérifier que ces mesures permettent de retrouver la fonction de départ.
+
+Pour $f\in\mathcal S(\mathbb R)$, le théorème d’inversion affirme
+
+$$
+\boxed{
+f(x)
+=
+\int_{\mathbb R}
+\widehat f(\xi)e^{2\pi i x\xi}\,d\xi.
+}
+$$
+
+La première formule effectue l’**analyse** :
+
+$$
+f(x)
+\longmapsto
+\widehat f(\xi)
+=
+\int f(x)e^{-2\pi i x\xi}\,dx.
+$$
+
+La seconde effectue la **synthèse** :
+
+$$
+\widehat f(\xi)
+\longmapsto
+f(x)
+=
+\int\widehat f(\xi)e^{2\pi i x\xi}\,d\xi.
+$$
+
+Une fonction est ainsi décrite comme une superposition continue d’oscillations élémentaires, chacune pondérée par son amplitude complexe $\widehat f(\xi)$.
+
+::: {.callout-note title="Ce qui est annoncé ici et démontré plus loin"}
+À ce stade, nous faisons apparaître la structure de Fourier. Les questions de légitimité seront traitées progressivement :
+
+- sur $L^1$, l’intégrale définissant $\widehat f$ est bien définie, mais l’inversion exige des hypothèses supplémentaires ;
+- sur $\mathcal S$, analyse et synthèse sont parfaitement stables ;
+- sur $L^2$, Plancherel prolonge Fourier comme opérateur unitaire ;
+- sur $\mathcal S'$, la dualité permet de transformer Dirac, les constantes, les ondes planes et Heaviside.
+:::
+
+# Position et impulsion : deux analyses du même état
+
+La mécanique quantique fournit un langage particulièrement clair pour distinguer un objet abstrait de ses représentations.
+
+Soit $|\psi\rangle$ un état abstrait. Sa représentation en position est
+
+$$
+\boxed{
+\psi(x)=\langle x|\psi\rangle.
+}
+$$
+
+Sa représentation en impulsion sera notée
+
+$$
+\boxed{
+\widetilde\psi(p)=\langle p|\psi\rangle.
+}
+$$
+
+Ces deux fonctions ne décrivent pas deux états différents. Elles donnent deux systèmes de coordonnées pour le même état.
+
+La question est maintenant la suivante :
+
+> Comment mesurer, à partir de $\psi(x)$, la quantité du mode d’impulsion $p$ présente dans l’état ?
+
+## Quelle oscillation représente une impulsion donnée ?
+
+Dans la représentation en position, l’opérateur d’impulsion s’écrit
+
+$$
+P=-i\hbar\partial_x.
+$$
+
+Sans développer encore la théorie générale des opérateurs non bornés, cherchons la forme en position d’un état généralisé d’impulsion $p$. Notons cette forme
+
+$$
+\phi_p(x).
+$$
+
+Elle doit satisfaire l’équation propre généralisée
+
+$$
+-i\hbar\frac{d\phi_p}{dx}(x)
+=p\phi_p(x).
+$$
+
+Cette équation équivaut à
+
+$$
+\phi_p'(x)=\frac{ip}{\hbar}\phi_p(x),
+$$
+
+d’où
+
+$$
+\phi_p(x)=C(p)e^{ipx/\hbar}.
+$$
+
+Le mode d’impulsion $p$ est donc une onde plane dont la phase varie comme $px/\hbar$.
+
+Pour fixer la normalisation, on demande l’orthogonalité continue
+
+$$
+\int_{\mathbb R}
+\overline{\phi_p(x)}\phi_{p'}(x)\,dx
+=
+\delta(p-p')
+$$
+
+au sens des distributions tempérées. Avec $C(p)=C$ indépendant de $p$ à une phase près,
+
+$$
+\begin{aligned}
+\int_{\mathbb R}
+\overline{\phi_p(x)}\phi_{p'}(x)\,dx
+&=
+|C|^2
+\int_{\mathbb R}
+e^{i(p'-p)x/\hbar}\,dx\\
+&=
+|C|^2(2\pi\hbar)\delta(p'-p).
+\end{aligned}
+$$
+
+Il faut donc
+
+$$
+|C|^2(2\pi\hbar)=1.
+$$
+
+Avec le choix de phase usuel,
+
+$$
+\boxed{
+\phi_p(x)
+=
+\frac1{\sqrt{2\pi\hbar}}e^{ipx/\hbar}.
+}
+$$
+
+Dans le langage de Dirac, cette fonction généralisée s’écrit
+
+$$
+\boxed{
+\phi_p(x)=\langle x|p\rangle.
+}
+$$
+
+::: {.callout-warning title="Une onde plane n’est pas un état normalisable"}
+Pour $p$ fixé,
+
+$$
+|\phi_p(x)|^2=\frac1{2\pi\hbar}
+$$
+
+est constant. Par conséquent,
+
+$$
+\int_{\mathbb R}|\phi_p(x)|^2\,dx=+\infty.
+$$
+
+Le mode $\phi_p$ n’appartient pas à $L^2(\mathbb R)$. Il définit néanmoins un objet généralisé compatible avec $\mathcal S'(\mathbb R)$.
+
+L’égalité
+
+$$
+\langle p|p'\rangle=\delta(p-p')
+$$
+
+est distributionnelle : son membre de droite agit sur une fonction test $\eta(p')$ par
+
+$$
+\int_{\mathbb R}\delta(p-p')\eta(p')\,dp'=\eta(p).
+$$
+:::
+
+## Mesurer la composante d’impulsion $p$
+
+Reprenons maintenant le principe de la section précédente : pour mesurer la présence d’un mode, on compare la fonction à ce mode en conjuguant son oscillation.
+
+La composante d’impulsion $p$ de l’état est donc
+
+$$
+\begin{aligned}
+\widetilde\psi(p)
+&=
+\int_{\mathbb R}
+\overline{\phi_p(x)}\psi(x)\,dx\\
+&=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}\psi(x)\,dx.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}\psi(x)\,dx.
+}
+$$
+
+Cette formule est la transformée de Fourier position-impulsion.
+
+Elle possède exactement la même signification que le coefficient
+
+$$
+c_k=\langle e_k,v\rangle
+$$
+
+en dimension finie : elle mesure la composante de l’état selon le mode étiqueté par $p$.
+
+Dans le langage de Dirac, on abrège cette analyse par
+
+$$
+\widetilde\psi(p)=\langle p|\psi\rangle.
+$$
+
+::: {.callout-important title="Le point conceptuel délicat"}
+L’écriture
+
+$$
+\langle p|\psi\rangle
+$$
+
+ressemble à un produit scalaire ordinaire, mais $|p\rangle\notin L^2(\mathbb R)$.
+
+Pour $\psi\in\mathcal S(\mathbb R)$, la formule intégrale est parfaitement définie. Le bra généralisé $\langle p|$ est alors une forme fonctionnelle sur l’espace test. Le carnet 07 a construit précisément le cadre qui rend cette écriture légitime.
+:::
+
+## Reconstruire la représentation en position
+
+Connaître toutes les amplitudes $\widetilde\psi(p)$ permet de recomposer l’état dans la représentation en position :
+
+$$
+\boxed{
+\psi(x)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{ipx/\hbar}\widetilde\psi(p)\,dp.
+}
+$$
+
+Autrement dit,
+
+$$
+\psi(x)
+=
+\int_{\mathbb R}
+\phi_p(x)\widetilde\psi(p)\,dp.
+$$
+
+Chaque valeur de $p$ fournit une oscillation élémentaire $\phi_p(x)$ ; le coefficient $\widetilde\psi(p)$ précise avec quelle amplitude complexe cette oscillation participe à la reconstruction.
+
+Nous retrouvons la structure générale :
+
+$$
+\boxed{
+\begin{array}{ccl}
+\text{analyse}
+&:&
+\displaystyle
+\widetilde\psi(p)
+=
+\int\overline{\phi_p(x)}\psi(x)\,dx,
+\\[1.2em]
+\text{synthèse}
+&:&
+\displaystyle
+\psi(x)
+=
+\int\phi_p(x)\widetilde\psi(p)\,dp.
+\end{array}
+}
+$$
+
+La transformée de Fourier n’est donc pas d’abord une matrice continue que l’on aurait à deviner. Elle est l’opération qui :
+
+1. compare l’état à chaque oscillation d’impulsion possible ;
+2. enregistre le résultat dans la fonction $p\mapsto\widetilde\psi(p)$ ;
+3. permet de reconstruire l’état en superposant ces mêmes oscillations.
+
+## La résolution de l’identité n’arrive qu’après la reconstruction
+
+Une fois les formules d’analyse et de synthèse comprises, on peut les condenser dans le langage des bras et des kets.
+
+Puisque
+
+$$
+\phi_p(x)=\langle x|p\rangle
+$$
+
+et
+
+$$
+\widetilde\psi(p)=\langle p|\psi\rangle,
+$$
+
+la reconstruction devient
+
+$$
+\boxed{
+\langle x|\psi\rangle
+=
+\int_{\mathbb R}
+\langle x|p\rangle
+\langle p|\psi\rangle\,dp.
+}
+$$
+
+On peut alors résumer cette relation par la résolution faible de l’identité
+
+$$
+\boxed{
+I=\int_{\mathbb R}|p\rangle\langle p|\,dp.
+}
+$$
+
+Mais l’ordre logique est désormais clair :
+
+- nous n’avons pas utilisé cette identité pour découvrir Fourier ;
+- nous avons d’abord mesuré puis recomposé les oscillations ;
+- la résolution de l’identité est la notation condensée de cette propriété de reconstruction.
+
+Elle signifie que, pour des états tests convenables $|\varphi\rangle$ et $|\psi\rangle$,
+
+$$
+\langle\varphi|\psi\rangle
+=
+\int_{\mathbb R}
+\langle\varphi|p\rangle
+\langle p|\psi\rangle\,dp.
+$$
+
+Il s’agit d’une égalité faible, lue à travers des appariements, et non d’une somme ordinaire de vecteurs de $L^2$.
+
+::: {.callout-note title="Lien avec le carnet 07"}
+Avec $\Phi=\mathcal S(\mathbb R)$, les bras généralisés appartiennent à $\Phi'$ et les kets généralisés au dual de l’espace conjugué $(\overline\Phi)'$.
+
+Le triplet de Gelfand
+
+$$
+\Phi\subset L^2(\mathbb R)\subset\Phi'
+$$
+
+permet de donner un sens précis à ces amplitudes généralisées et aux résolutions continues de l’identité.
+:::
+
+## Fourier apparaît comme changement de représentation
+
+Nous pouvons maintenant résumer le passage entre les deux descriptions du même état :
+
+$$
+\boxed{
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}\psi(x)\,dx
+}
+$$
+
+et
+
+$$
+\boxed{
+\psi(x)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{ipx/\hbar}\widetilde\psi(p)\,dp.
+}
+$$
+
+La première formule demande :
+
+> Quelle quantité de l’oscillation d’impulsion $p$ est présente dans $\psi$ ?
+
+La seconde répond :
+
+> Comment reconstruire $\psi$ en superposant toutes les oscillations d’impulsion ?
+
+La transformée de Fourier est ainsi un changement de représentation :
+
+$$
+\boxed{
+\psi(x)=\langle x|\psi\rangle
+\quad\longleftrightarrow\quad
+\widetilde\psi(p)=\langle p|\psi\rangle.
+}
+$$
+
+::: {.callout-tip title="Synthèse"}
+En dimension finie, on analyse un vecteur par
+
+$$
+c_j=\langle e_j,v\rangle
+$$
+
+et on le reconstruit par
+
+$$
+v=\sum_jc_je_j.
+$$
+
+Pour Fourier, on analyse une fonction par
+
+$$
+\widehat f(\xi)
+=
+\int f(x)e^{-2\pi ix\xi}\,dx
+$$
+
+et on la reconstruit par
+
+$$
+f(x)
+=
+\int\widehat f(\xi)e^{2\pi ix\xi}\,d\xi.
+$$
+
+L’intégrale remplace la somme parce que la fréquence est désormais une variable continue.
+:::
+
+
+# Courte biographie de l’exponentielle complexe
+
+Pourquoi l’exponentielle complexe apparaît-elle partout ? Non parce qu’elle serait une astuce particulièrement commode, mais parce qu’elle est simultanément adaptée à plusieurs opérations fondamentales.
+
+## Elle résout les équations différentielles linéaires
+
+L’équation
+
+$$
+y'(x)=\lambda y(x)
+$$
+
+admet pour solution
+
+$$
+y(x)=Ce^{\lambda x}.
+$$
+
+L’exponentielle est donc la fonction qui conserve sa forme sous dérivation.
+
+## Elle décrit les oscillations
+
+Pour $\lambda=i k$, la formule d’Euler donne
+
+$$
+e^{ikx}=\cos(kx)+i\sin(kx).
+$$
+
+Une seule exponentielle complexe encode deux oscillations réelles déphasées de $\pi/2$.
+
+L’amplitude reste constante :
+
+$$
+|e^{ikx}|=1.
+$$
+
+La phase $kx$ tourne à vitesse constante lorsque $x$ varie.
+
+## Elle est vecteur propre de la dérivation
+
+Nous avons
+
+$$
+\frac{d}{dx}e^{ikx}=ik e^{ikx}.
+$$
+
+La dérivation, qui est une opération locale compliquée sur une fonction générale, devient une simple multiplication par $ik$ sur une exponentielle complexe.
+
+C’est le premier miracle spectral de Fourier :
+
+$$
+\partial_x
+\quad\longleftrightarrow\quad
+ik.
+$$
+
+## Elle est vecteur propre des translations
+
+Soit l’opérateur de translation
+
+$$
+(T_a f)(x)=f(x-a).
+$$
+
+Alors
+
+$$
+T_a(e^{ikx})
+=e^{ik(x-a)}
+=e^{-ika}e^{ikx}.
+$$
+
+L’exponentielle est encore un vecteur propre, cette fois avec valeur propre $e^{-ika}$.
+
+Ainsi, dérivations et translations partagent les mêmes vecteurs propres généralisés. Ce n’est pas un hasard : la dérivation est le générateur infinitésimal des translations.
+
+Formellement,
+
+$$
+T_a=e^{-a\partial_x}.
+$$
+
+Sur une exponentielle,
+
+$$
+e^{-a\partial_x}e^{ikx}
+=e^{-a(ik)}e^{ikx}
+=e^{-ika}e^{ikx}.
+$$
+
+## Elle est vecteur propre de l’impulsion
+
+En mécanique quantique,
+
+$$
+P=-i\hbar\partial_x.
+$$
+
+Donc
+
+$$
+P e^{ipx/\hbar}
+=
+-i\hbar\frac{ip}{\hbar}e^{ipx/\hbar}
+=p e^{ipx/\hbar}.
+$$
+
+L’onde plane $e^{ipx/\hbar}$ est un vecteur propre généralisé de l’impulsion.
+
+## Elle devient à la fois sonde et brique de reconstruction
+
+Dans l’analyse de Fourier, l’exponentielle complexe joue deux rôles complémentaires.
+
+Pour **détecter** la fréquence $\xi$, on compare la fonction à l’oscillation conjuguée :
+
+$$
+\widehat f(\xi)
+=
+\int_{\mathbb R}
+f(x)e^{-2\pi i x\xi}\,dx.
+$$
+
+Pour **reconstruire** la fonction, on superpose les oscillations avec les amplitudes ainsi mesurées :
+
+$$
+f(x)
+=
+\int_{\mathbb R}
+\widehat f(\xi)e^{2\pi i x\xi}\,d\xi.
+$$
+
+L’exponentielle complexe est donc successivement :
+
+- solution d’équations différentielles ;
+- oscillation élémentaire ;
+- vecteur propre de la dérivation ;
+- vecteur propre des translations ;
+- vecteur propre généralisé de l’impulsion ;
+- oscillation-test dans l’analyse de Fourier ;
+- brique élémentaire dans la synthèse de Fourier.
+
+::: {.callout-important title="La raison structurelle"}
+Les opérateurs invariants par translation sont naturellement diagonalisés par les exponentielles complexes. Fourier organise une fonction selon ces modes propres.
+:::
+
+# Pourquoi existe-t-il plusieurs conventions de Fourier ?
+
+Les différentes conventions ne décrivent pas des théories différentes. Elles répartissent autrement trois ingrédients :
+
+1. le facteur $2\pi$ ;
+2. les constantes de normalisation ;
+3. la variable spectrale utilisée : fréquence $\xi$, pulsation spatiale $k$, ou impulsion $p$.
+
+## Convention mathématique en fréquence
+
+Nous utiliserons principalement dans les sections mathématiques la convention
+
+$$
+\boxed{
+\widehat f(\xi)
+=
+\int_{\mathbb R}
+f(x)e^{-2\pi i x\xi}\,dx.
+}
+$$
+
+L’inversion s’écrit alors
+
+$$
+\boxed{
+f(x)
+=
+\int_{\mathbb R}
+\widehat f(\xi)e^{2\pi i x\xi}\,d\xi.
+}
+$$
+
+Cette convention présente plusieurs avantages :
+
+- l’inversion ne contient aucun facteur supplémentaire ;
+- la convolution se transforme exactement en produit ;
+- la gaussienne $e^{-\pi x^2}$ est fixe par Fourier ;
+- la variable $\xi$ est une fréquence en cycles par unité de longueur.
+
+## Convention symétrique en nombre d’onde
+
+En physique, on utilise souvent le nombre d’onde angulaire $k=2\pi\xi$ :
+
+$$
+\boxed{
+\widehat f(k)
+=
+\frac1{\sqrt{2\pi}}
+\int_{\mathbb R}
+f(x)e^{-ikx}\,dx.
+}
+$$
+
+L’inversion est symétrique :
+
+$$
+\boxed{
+f(x)
+=
+\frac1{\sqrt{2\pi}}
+\int_{\mathbb R}
+\widehat f(k)e^{ikx}\,dk.
+}
+$$
+
+Le facteur $1/\sqrt{2\pi}$ est partagé entre transformation directe et transformation inverse.
+
+## Convention position-impulsion
+
+En mécanique quantique,
+
+$$
+p=\hbar k=2\pi\hbar\xi.
+$$
+
+La convention naturelle est
+
+$$
+\boxed{
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+ e^{-ipx/\hbar}\psi(x)\,dx.
+}
+$$
+
+L’inversion devient
+
+$$
+\boxed{
+\psi(x)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+ e^{ipx/\hbar}\widetilde\psi(p)\,dp.
+}
+$$
+
+Le facteur $\hbar$ n’est pas décoratif. Il rend $px/\hbar$ sans dimension et relie la variable spectrale mathématique à l’impulsion physique.
+
+## Tableau de conversion
+
+Les trois variables sont liées par
+
+$$
+k=2\pi\xi,
+\qquad
+p=\hbar k=2\pi\hbar\xi.
+$$
+
+| Variable | Sens | Noyau direct |
+|---|---|---|
+| $\xi$ | fréquence spatiale | $e^{-2\pi i x\xi}$ |
+| $k$ | nombre d’onde angulaire | $e^{-ikx}$ |
+| $p$ | impulsion | $e^{-ipx/\hbar}$ |
+
+::: {.callout-warning title="Ne jamais mélanger les formules"}
+Une identité correcte dans une convention peut devenir fausse si l’on conserve ses constantes tout en changeant la définition de la transformée.
+
+Dans la suite, sauf mention explicite, nous adoptons la convention mathématique
+
+$$
+\widehat f(\xi)=\int f(x)e^{-2\pi i x\xi}\,dx.
+$$
+:::
+
+# Fourier sur $L^1(\mathbb R)$ : la première définition légitime
+
+## Pourquoi commencer par $L^1$ ?
+
+Pour définir
+
+$$
+\widehat f(\xi)
+=
+\int_{\mathbb R}f(x)e^{-2\pi i x\xi}\,dx,
+$$
+
+nous devons nous assurer que l’intégrale existe.
+
+Comme
+
+$$
+|e^{-2\pi i x\xi}|=1,
+$$
+
+nous avons
+
+$$
+|f(x)e^{-2\pi i x\xi}|=|f(x)|.
+$$
+
+Si $f\in L^1(\mathbb R)$, alors
+
+$$
+\int_{\mathbb R}|f(x)e^{-2\pi i x\xi}|\,dx
+=
+\|f\|_1<\infty.
+$$
+
+L’intégrale est donc absolument convergente pour tout $\xi$.
+
+## Définition
+
+Pour $f\in L^1(\mathbb R)$, on définit
+
+$$
+\boxed{
+\mathcal Ff(\xi)=\widehat f(\xi)
+=
+\int_{\mathbb R}
+f(x)e^{-2\pi i x\xi}\,dx.
+}
+$$
+
+Immédiatement,
+
+$$
+|\widehat f(\xi)|
+\leq
+\int_{\mathbb R}|f(x)|\,dx
+=
+\|f\|_1.
+$$
+
+Ainsi,
+
+$$
+\|\widehat f\|_\infty\leq\|f\|_1.
+$$
+
+La transformée de Fourier envoie donc continûment $L^1$ dans $L^\infty$.
+
+Mais elle fait mieux : $\widehat f$ est uniformément continue et tend vers zéro à l’infini.
+
+## Lemme de Riemann-Lebesgue
+
+Si $f\in L^1(\mathbb R)$, alors
+
+$$
+\boxed{
+\widehat f(\xi)\longrightarrow0
+\qquad\text{lorsque }|\xi|\to\infty.
+}
+$$
+
+Intuitivement, lorsque $|\xi|$ devient grand, le facteur $e^{-2\pi i x\xi}$ oscille très vite. Les contributions positives et négatives se compensent.
+
+Cette intuition doit toutefois être maniée avec prudence : ce n’est pas « l’oscillation seule » qui suffit, mais l’oscillation combinée à l’intégrabilité de $f$.
+
+::: {.callout-note title="Ce que Fourier fait à une fonction intégrable"}
+Pour $f\in L^1$,
+
+$$
+\widehat f\in C_0(\mathbb R),
+$$
+
+où $C_0(\mathbb R)$ désigne les fonctions continues qui tendent vers zéro à l’infini.
+
+En revanche, $\widehat f$ n’est pas nécessairement dans $L^1$.
+:::
+
+## Inversion : une opération plus délicate
+
+On aimerait écrire immédiatement
+
+$$
+f(x)
+\stackrel{?}{=}
+\int_{\mathbb R}\widehat f(\xi)e^{2\pi i x\xi}\,d\xi.
+$$
+
+Mais cette intégrale n’est pas automatiquement définie, car $\widehat f$ peut ne pas être intégrable.
+
+Une version simple du théorème d’inversion affirme : si
+
+$$
+f\in L^1(\mathbb R)
+\qquad\text{et}\qquad
+\widehat f\in L^1(\mathbb R),
+$$
+
+alors
+
+$$
+f(x)
+=
+\int_{\mathbb R}\widehat f(\xi)e^{2\pi i x\xi}\,d\xi
+$$
+
+presque partout, et en tout point où $f$ possède la régularité appropriée, notamment en tout point de continuité pour une représentante convenable.
+
+::: {.callout-warning title="Pourquoi l’inversion n’est pas formelle"}
+Échanger deux intégrales, introduire une intégrale oscillante ou faire apparaître un Dirac requiert un théorème de convergence, une hypothèse d’intégrabilité ou un cadre distributionnel.
+
+Le symbole
+
+$$
+\int e^{2\pi i(x-y)\xi}\,d\xi=\delta(x-y)
+$$
+
+est correct au sens des distributions tempérées, pas comme intégrale ordinaire convergente.
+:::
+
+# Le dictionnaire de Fourier
+
+Les propriétés suivantes ne sont pas une collection arbitraire de trucs de calcul. Chacune exprime qu’une opération compliquée dans une représentation devient simple dans l’autre.
+
+Dans cette section, on suppose d’abord les fonctions assez régulières et décroissantes pour que tous les calculs soient justifiés, par exemple $f,g\in\mathcal S(\mathbb R)$. Nous étendrons ensuite les identités à d’autres espaces.
+
+## Linéarité
+
+Pour $a,b\in\mathbb C$,
+
+$$
+\widehat{af+bg}
+=a\widehat f+b\widehat g.
+$$
+
+La transformée de Fourier est linéaire parce que l’intégrale l’est.
+
+## Translation dans l’espace direct
+
+Posons
+
+$$
+(\tau_a f)(x)=f(x-a).
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\widehat{\tau_a f}(\xi)
+&=
+\int_{\mathbb R}f(x-a)e^{-2\pi i x\xi}\,dx.
+\end{aligned}
+$$
+
+Avec le changement de variable $y=x-a$,
+
+$$
+\begin{aligned}
+\widehat{\tau_a f}(\xi)
+&=
+\int_{\mathbb R}f(y)e^{-2\pi i(y+a)\xi}\,dy\\
+&=
+e^{-2\pi i a\xi}\widehat f(\xi).
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+ f(x-a)
+\quad\xleftrightarrow{\ \mathcal F\ }\quad
+ e^{-2\pi i a\xi}\widehat f(\xi).
+}
+$$
+
+Une translation ne change pas le module du spectre :
+
+$$
+|\widehat{\tau_a f}(\xi)|=|\widehat f(\xi)|.
+$$
+
+Elle modifie seulement sa phase.
+
+## Modulation dans l’espace direct
+
+Posons
+
+$$
+(M_{\xi_0}f)(x)=e^{2\pi i\xi_0x}f(x).
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\widehat{M_{\xi_0}f}(\xi)
+&=
+\int f(x)e^{2\pi i\xi_0x}e^{-2\pi i x\xi}\,dx\\
+&=
+\int f(x)e^{-2\pi i x(\xi-\xi_0)}\,dx\\
+&=
+\widehat f(\xi-\xi_0).
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+ e^{2\pi i\xi_0x}f(x)
+\quad\xleftrightarrow{\ \mathcal F\ }\quad
+\widehat f(\xi-\xi_0).
+}
+$$
+
+Multiplier par une onde plane translate le spectre.
+
+## Changement d’échelle
+
+Soit $a\neq0$ et
+
+$$
+g(x)=f(ax).
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\widehat g(\xi)
+&=
+\int f(ax)e^{-2\pi i x\xi}\,dx.
+\end{aligned}
+$$
+
+Avec $y=ax$, donc $dx=dy/|a|$ en tenant compte de l’orientation,
+
+$$
+\boxed{
+\widehat{f(a\,\cdot)}(\xi)
+=
+\frac1{|a|}\widehat f\!\left(\frac\xi a\right).
+}
+$$
+
+Une compression dans l’espace direct produit un élargissement dans l’espace spectral.
+
+C’est la racine géométrique du principe d’incertitude.
+
+## Dérivation
+
+Supposons $f$ suffisamment régulière et décroissante. Alors
+
+$$
+\widehat{f'}(\xi)
+=
+\int f'(x)e^{-2\pi i x\xi}\,dx.
+$$
+
+Une intégration par parties donne
+
+$$
+\begin{aligned}
+\widehat{f'}(\xi)
+&=
+\left[f(x)e^{-2\pi i x\xi}\right]_{-\infty}^{+\infty}
++2\pi i\xi\int f(x)e^{-2\pi i x\xi}\,dx\\
+&=
+2\pi i\xi\widehat f(\xi).
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+ f'
+\quad\xleftrightarrow{\ \mathcal F\ }\quad
+2\pi i\xi\widehat f.
+}
+$$
+
+Plus généralement,
+
+$$
+\widehat{f^{(n)}}(\xi)
+=(2\pi i\xi)^n\widehat f(\xi).
+$$
+
+La dérivation devient multiplication.
+
+## Multiplication par $x$
+
+Dérivons $\widehat f$ par rapport à $\xi$ :
+
+$$
+\begin{aligned}
+\frac{d}{d\xi}\widehat f(\xi)
+&=
+\int f(x)(-2\pi ix)e^{-2\pi i x\xi}\,dx\\
+&=
+-2\pi i\widehat{xf}(\xi).
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\widehat{xf}(\xi)
+=
+-\frac1{2\pi i}\frac{d}{d\xi}\widehat f(\xi)
+=
+\frac{i}{2\pi}\widehat f\,'(\xi).
+}
+$$
+
+La multiplication par la coordonnée devient dérivation spectrale.
+
+Les deux règles
+
+$$
+\partial_x\longleftrightarrow 2\pi i\xi,
+\qquad
+x\longleftrightarrow -\frac1{2\pi i}\partial_\xi
+$$
+
+sont duales.
+
+## Convolution
+
+La convolution de deux fonctions est définie par
+
+$$
+(f*g)(x)
+=
+\int_{\mathbb R}f(x-y)g(y)\,dy.
+$$
+
+Sous des hypothèses permettant d’appliquer Fubini,
+
+$$
+\begin{aligned}
+\widehat{f*g}(\xi)
+&=
+\int\!\int f(x-y)g(y)e^{-2\pi i x\xi}\,dy\,dx.
+\end{aligned}
+$$
+
+Posons $z=x-y$. Alors $x=z+y$ :
+
+$$
+\begin{aligned}
+\widehat{f*g}(\xi)
+&=
+\int\!\int f(z)g(y)e^{-2\pi i(z+y)\xi}\,dz\,dy\\
+&=
+\left(\int f(z)e^{-2\pi iz\xi}\,dz\right)
+\left(\int g(y)e^{-2\pi iy\xi}\,dy\right).
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\widehat{f*g}=\widehat f\,\widehat g.
+}
+$$
+
+Réciproquement, lorsque les opérations sont définies,
+
+$$
+\boxed{
+\widehat{fg}=\widehat f*\widehat g.
+}
+$$
+
+::: {.callout-important title="Pourquoi la convolution est centrale"}
+Une convolution mélange chaque point avec tous ses voisins. Dans l’espace direct, c’est une opération intégrale non locale. Dans l’espace de Fourier, elle devient une multiplication point par point.
+
+C’est pourquoi les filtres, les réponses impulsionnelles, les fonctions de Green et de nombreux opérateurs invariants par translation deviennent simples après transformation de Fourier.
+:::
+
+## Réflexion, conjugaison et parité
+
+Si
+
+$$
+\check f(x)=f(-x),
+$$
+
+alors
+
+$$
+\widehat{\check f}(\xi)=\widehat f(-\xi).
+$$
+
+De plus,
+
+$$
+\widehat{\overline f}(\xi)
+=
+\overline{\widehat f(-\xi)}.
+$$
+
+Si $f$ est réelle,
+
+$$
+\widehat f(-\xi)=\overline{\widehat f(\xi)}.
+$$
+
+Si $f$ est réelle et paire, sa transformée est réelle et paire. Si $f$ est réelle et impaire, sa transformée est imaginaire pure et impaire.
+
+# L’espace de Schwartz : le laboratoire idéal
+
+## Pourquoi $L^1$ ne suffit pas pour tous les calculs
+
+Sur $L^1$, la transformée est bien définie, mais :
+
+- la dérivée de $f$ peut ne pas être intégrable ;
+- la multiplication par $x$ peut détruire l’intégrabilité ;
+- l’inversion peut demander des hypothèses supplémentaires ;
+- les intégrations par parties doivent être justifiées.
+
+Nous cherchons donc un espace stable par les opérations naturelles de Fourier.
+
+## Définition de $\mathcal S(\mathbb R)$
+
+L’espace de Schwartz est
+
+$$
+\mathcal S(\mathbb R)
+=
+\left\{
+\varphi\in C^\infty(\mathbb R)
+\;\middle|\;
+\sup_{x\in\mathbb R}
+|x^m\varphi^{(n)}(x)|<\infty,
+\ \forall m,n\in\mathbb N
+\right\}.
+$$
+
+Une fonction de Schwartz est lisse et décroît, avec toutes ses dérivées, plus vite que toute puissance inverse de $|x|$.
+
+Exemples :
+
+$$
+e^{-x^2},
+\qquad
+P(x)e^{-ax^2}
+$$
+
+pour tout polynôme $P$ et tout $a>0$.
+
+Contre-exemples :
+
+$$
+\frac1{1+x^2},
+\qquad
+ e^{-a|x|},
+\qquad
+\mathbf 1_{[-1,1]}.
+$$
+
+Ces fonctions peuvent être intégrables, mais elles ne sont pas toutes lisses ou ne décroissent pas assez vite avec leurs dérivées.
+
+## Fourier préserve l’espace de Schwartz
+
+La transformée de Fourier est un automorphisme continu de $\mathcal S(\mathbb R)$ :
+
+$$
+\boxed{
+\mathcal F:\mathcal S(\mathbb R)\longrightarrow\mathcal S(\mathbb R)
+}
+$$
+
+est bijective, et son inverse est continu.
+
+Pourquoi ? Parce que les opérations qui définissent les semi-normes de Schwartz s’échangent sous Fourier :
+
+$$
+x^m\partial_x^n
+\quad\longleftrightarrow\quad
+\left(-\frac1{2\pi i}\partial_\xi\right)^m
+(2\pi i\xi)^n.
+$$
+
+La décroissance rapide de $\widehat\varphi$ provient donc de la régularité de $\varphi$, et la régularité de $\widehat\varphi$ provient des moments $x^m\varphi(x)$.
+
+::: {.callout-tip title="Régularité et décroissance sont duales"}
+- Plus une fonction est régulière, plus sa transformée tend à décroître vite.
+- Plus une fonction possède de moments intégrables, plus sa transformée est dérivable.
+- Une discontinuité dans l’espace direct laisse une longue traîne dans l’espace spectral.
+:::
+
+## Inversion exacte sur $\mathcal S$
+
+Pour toute $\varphi\in\mathcal S(\mathbb R)$,
+
+$$
+\boxed{
+\mathcal F^{-1}\varphi(x)
+=
+\int_{\mathbb R}
+\varphi(\xi)e^{2\pi i x\xi}\,d\xi.
+}
+$$
+
+De plus,
+
+$$
+\mathcal F^2\varphi(x)=\varphi(-x),
+$$
+
+et donc
+
+$$
+\mathcal F^4=I.
+$$
+
+La transformée de Fourier n’est pas une projection. Appliquée deux fois, elle produit une réflexion ; appliquée quatre fois, elle redonne la fonction initiale.
+
+# Fourier sur $L^2(\mathbb R)$ : Plancherel et changement de représentation unitaire
+
+## Le problème
+
+Une fonction de $L^2$ n’est pas nécessairement dans $L^1$. L’intégrale
+
+$$
+\int f(x)e^{-2\pi i x\xi}\,dx
+$$
+
+peut donc ne pas converger absolument, ni même être définie point par point.
+
+Pourtant, $L^2$ est l’espace naturel de l’énergie des signaux et des amplitudes quantiques. Nous voulons y étendre Fourier sans prétendre que l’intégrale classique existe pour toute fonction.
+
+## Identité de Parseval sur $\mathcal S$
+
+Pour $f,g\in\mathcal S(\mathbb R)$,
+
+$$
+\boxed{
+\int_{\mathbb R}f(x)\overline{g(x)}\,dx
+=
+\int_{\mathbb R}
+\widehat f(\xi)
+\overline{\widehat g(\xi)}\,d\xi.
+}
+$$
+
+En prenant $g=f$,
+
+$$
+\boxed{
+\|f\|_2=\|\widehat f\|_2.
+}
+$$
+
+La transformée conserve la norme $L^2$.
+
+## Extension par densité
+
+L’espace $\mathcal S(\mathbb R)$ est dense dans $L^2(\mathbb R)$. Pour $f\in L^2$, choisissons une suite $(f_n)$ de fonctions de Schwartz telle que
+
+$$
+f_n\longrightarrow f
+\qquad\text{dans }L^2.
+$$
+
+Comme
+
+$$
+\|\widehat f_n-\widehat f_m\|_2
+=
+\|f_n-f_m\|_2,
+$$
+
+la suite $(\widehat f_n)$ est de Cauchy dans $L^2$. Puisque $L^2$ est complet, elle converge vers un élément de $L^2$, que l’on définit comme la transformée de Fourier de $f$.
+
+Cette définition ne dépend pas de la suite approximante.
+
+## Théorème de Plancherel
+
+La transformée de Fourier s’étend de manière unique en un opérateur unitaire
+
+$$
+\boxed{
+\mathcal F:L^2(\mathbb R)\longrightarrow L^2(\mathbb R).
+}
+$$
+
+Elle vérifie
+
+$$
+\langle f,g\rangle_{L^2}
+=
+\langle\widehat f,\widehat g\rangle_{L^2}
+$$
+
+et
+
+$$
+\|f\|_2=\|\widehat f\|_2.
+$$
+
+::: {.callout-warning title="Ce que signifie la transformée d’une fonction $L^2$"}
+Pour une fonction générale $f\in L^2$, $\widehat f$ est définie comme une classe d’équivalence dans $L^2$, par prolongement continu.
+
+La formule intégrale ponctuelle peut ne pas avoir de sens. On ne doit pas confondre :
+
+1. une intégrale classique définissant une fonction en chaque $\xi$ ;
+2. une limite dans la norme $L^2$ définissant une classe presque partout.
+:::
+
+## Interprétation géométrique
+
+Plancherel dit que Fourier est un changement de représentation **unitaire**. Il conserve :
+
+- les normes ;
+- les angles ;
+- les produits scalaires ;
+- les probabilités totales en mécanique quantique ;
+- l’énergie quadratique d’un signal.
+
+Dans la convention position-impulsion,
+
+$$
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\int_{\mathbb R}|\widetilde\psi(p)|^2\,dp.
+$$
+
+La même norme abstraite est calculée dans deux représentations différentes.
+
+# Le principe d’incertitude
+
+## Une fonction et son spectre ne peuvent pas être simultanément très concentrés
+
+Le changement d’échelle montrait déjà le phénomène : si
+
+$$
+f_a(x)=f(ax),
+$$
+
+alors
+
+$$
+\widehat f_a(\xi)
+=
+\frac1{|a|}\widehat f\!\left(\frac\xi a\right).
+$$
+
+Lorsque $|a|$ est grand, $f_a$ est étroite en $x$, mais $\widehat f_a$ est large en $\xi$.
+
+Pour transformer cette observation en théorème, supposons $\|f\|_2=1$ et définissons les moyennes
+
+$$
+\mu_x=\int x|f(x)|^2\,dx,
+$$
+
+$$
+\mu_\xi=\int \xi|\widehat f(\xi)|^2\,d\xi.
+$$
+
+Les variances sont
+
+$$
+\sigma_x^2
+=
+\int (x-\mu_x)^2|f(x)|^2\,dx,
+$$
+
+$$
+\sigma_\xi^2
+=
+\int (\xi-\mu_\xi)^2|\widehat f(\xi)|^2\,d\xi.
+$$
+
+## Démonstration dans le cas centré
+
+Supposons pour simplifier $\mu_x=\mu_\xi=0$. Une intégration par parties donne
+
+$$
+\int_{\mathbb R}x\frac{d}{dx}|f(x)|^2\,dx
+=-\int_{\mathbb R}|f(x)|^2\,dx=-1.
+$$
+
+Or
+
+$$
+\frac{d}{dx}|f|^2
+=f'\overline f+f\overline{f'}
+=2\operatorname{Re}(f'\overline f).
+$$
+
+Donc
+
+$$
+1
+=
+-2\operatorname{Re}
+\int x f'(x)\overline{f(x)}\,dx.
+$$
+
+Par Cauchy-Schwarz,
+
+$$
+1
+\leq
+2\|xf\|_2\|f'\|_2.
+$$
+
+Ainsi,
+
+$$
+\|xf\|_2\|f'\|_2\geq\frac12.
+$$
+
+Mais
+
+$$
+\widehat{f'}(\xi)=2\pi i\xi\widehat f(\xi),
+$$
+
+donc, par Plancherel,
+
+$$
+\|f'\|_2
+=2\pi\|\xi\widehat f\|_2.
+$$
+
+Par conséquent,
+
+$$
+2\pi\sigma_x\sigma_\xi\geq\frac12,
+$$
+
+soit
+
+$$
+\boxed{
+\sigma_x\sigma_\xi\geq\frac1{4\pi}.
+}
+$$
+
+Dans la variable impulsion
+
+$$
+p=2\pi\hbar\xi,
+$$
+
+on obtient
+
+$$
+\boxed{
+\Delta x\,\Delta p\geq\frac\hbar2.
+}
+$$
+
+## Pourquoi la gaussienne est optimale
+
+L’égalité dans Cauchy-Schwarz exige que $f'$ soit proportionnelle à $xf$ :
+
+$$
+f'(x)=-axf(x)
+$$
+
+avec $a>0$. La solution est une gaussienne :
+
+$$
+f(x)=Ce^{-ax^2/2}.
+$$
+
+La gaussienne minimise donc le produit des dispersions. Sa stabilité sous Fourier n’est pas un accident : elle est la forme qui équilibre au mieux localisation spatiale et localisation spectrale.
+
+# Fourier sur les distributions tempérées
+
+## Pourquoi élargir encore l’espace ?
+
+Plusieurs objets indispensables en physique ne sont pas dans $L^1$ :
+
+- la constante $1$ ;
+- une onde plane $e^{2\pi i\xi_0x}$ ;
+- la distribution de Dirac ;
+- la fonction de Heaviside ;
+- certaines fonctions de Green.
+
+Les exclure rendrait la théorie artificiellement étroite. Les distributions tempérées $\mathcal S'(\mathbb R)$ constituent précisément le dual adapté, car Fourier préserve l’espace test $\mathcal S(\mathbb R)$.
+
+## Définition par dualité
+
+Soit $T\in\mathcal S'(\mathbb R)$. Sa transformée de Fourier $\widehat T$ est définie par
+
+$$
+\boxed{
+\langle\widehat T,\varphi\rangle
+=
+\langle T,\widehat\varphi\rangle,
+\qquad
+\forall\varphi\in\mathcal S(\mathbb R).
+}
+$$
+
+Cette définition prolonge la transformée classique. En effet, si $T=T_f$ est la distribution régulière associée à une fonction intégrable $f$, alors
+
+$$
+\begin{aligned}
+\langle\widehat{T_f},\varphi\rangle
+&=
+\langle T_f,\widehat\varphi\rangle\\
+&=
+\int f(x)\widehat\varphi(x)\,dx\\
+&=
+\int\widehat f(\xi)\varphi(\xi)\,d\xi\\
+&=
+\langle T_{\widehat f},\varphi\rangle.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\widehat{T_f}=T_{\widehat f}.
+$$
+
+::: {.callout-important title="Une distribution n’est pas une fausse fonction"}
+Une distribution est une forme linéaire continue sur un espace test. Sa transformée est définie en transportant l’action de Fourier sur les fonctions tests.
+
+Quand une distribution est engendrée par une fonction, on peut la représenter par cette fonction. Quand ce n’est pas le cas, son action sur les tests demeure l’objet fondamental.
+:::
+
+## Les règles de calcul survivent
+
+Dans $\mathcal S'$, les identités deviennent
+
+$$
+\widehat{T'}(\xi)=2\pi i\xi\widehat T(\xi),
+$$
+
+et
+
+$$
+\widehat{xT}
+=-\frac1{2\pi i}(\widehat T)'.
+$$
+
+Ces égalités sont distributionnelles. Par exemple, la première signifie que pour toute $\varphi\in\mathcal S$,
+
+$$
+\langle\widehat{T'},\varphi\rangle
+=
+\langle 2\pi i\xi\widehat T,\varphi\rangle.
+$$
+
+L’extension à $\mathcal S'$ n’ajoute donc pas des exceptions à la théorie : elle permet au contraire de conserver les lois algébriques dans un espace plus vaste.
+
+# Calculs fondamentaux de transformées
+
+Dans cette section, toutes les transformées utilisent la convention
+
+$$
+\widehat f(\xi)
+=
+\int_{\mathbb R}f(x)e^{-2\pi i x\xi}\,dx.
+$$
+
+## La gaussienne : calcul complet par équation différentielle
+
+Considérons
+
+$$
+g(x)=e^{-\pi x^2}.
+$$
+
+Nous voulons calculer
+
+$$
+G(\xi)
+=
+\int_{\mathbb R}
+e^{-\pi x^2}e^{-2\pi i x\xi}\,dx.
+$$
+
+L’intégrale converge absolument. Nous pouvons dériver sous le signe intégral, car le facteur $|x|e^{-\pi x^2}$ est intégrable :
+
+$$
+G'(\xi)
+=
+-2\pi i
+\int_{\mathbb R}
+x e^{-\pi x^2}e^{-2\pi i x\xi}\,dx.
+$$
+
+Or
+
+$$
+\frac{d}{dx}e^{-\pi x^2}
+=-2\pi x e^{-\pi x^2},
+$$
+
+donc
+
+$$
+x e^{-\pi x^2}
+=-\frac1{2\pi}
+\frac{d}{dx}e^{-\pi x^2}.
+$$
+
+Ainsi,
+
+$$
+G'(\xi)
+=i\int_{\mathbb R}
+\frac{d}{dx}(e^{-\pi x^2})
+ e^{-2\pi i x\xi}\,dx.
+$$
+
+Intégrons par parties. Le terme de bord est nul grâce à la décroissance gaussienne :
+
+$$
+\begin{aligned}
+G'(\xi)
+&=
+i\left(
+0-
+\int e^{-\pi x^2}
+\frac{d}{dx}e^{-2\pi i x\xi}\,dx
+\right)\\
+&=
+-i\int e^{-\pi x^2}(-2\pi i\xi)
+ e^{-2\pi i x\xi}\,dx\\
+&=
+-2\pi\xi G(\xi).
+\end{aligned}
+$$
+
+La transformée satisfait donc l’équation différentielle
+
+$$
+G'(\xi)=-2\pi\xi G(\xi).
+$$
+
+Sa solution est
+
+$$
+G(\xi)=Ce^{-\pi\xi^2}.
+$$
+
+Pour déterminer $C$, évaluons en $\xi=0$ :
+
+$$
+C=G(0)=\int_{\mathbb R}e^{-\pi x^2}\,dx=1.
+$$
+
+Nous obtenons
+
+$$
+\boxed{
+\mathcal F(e^{-\pi x^2})(\xi)
+=e^{-\pi\xi^2}.
+}
+$$
+
+La gaussienne $e^{-\pi x^2}$ est exactement fixe par Fourier.
+
+### Gaussienne générale
+
+Pour $a>0$, posons
+
+$$
+g_a(x)=e^{-\pi a x^2}.
+$$
+
+Comme
+
+$$
+g_a(x)=g(\sqrt a\,x),
+$$
+
+la règle de changement d’échelle donne
+
+$$
+\boxed{
+\widehat{g_a}(\xi)
+=
+\frac1{\sqrt a}
+ e^{-\pi\xi^2/a}.
+}
+$$
+
+Une gaussienne étroite en $x$ est large en $\xi$, et réciproquement.
+
+::: {.callout-note title="Une autre méthode : compléter le carré dans le plan complexe"}
+Formellement,
+
+$$
+-\pi x^2-2\pi i\xi x
+=-\pi(x+i\xi)^2-\pi\xi^2.
+$$
+
+On voudrait donc déplacer le contour d’intégration de $\mathbb R$ vers $\mathbb R+i\xi$. Cette opération est légitime parce que $z\mapsto e^{-\pi z^2}$ est entière et que les contributions verticales s’annulent sur des rectangles adaptés.
+
+Cette preuve sera reprise avec les outils des carnets sur l’holomorphie et les résidus. Ici, la méthode par équation différentielle évite de supposer déjà acquise la théorie complexe.
+:::
+
+## L’exponentielle décroissante $e^{-a|x|}$
+
+Soit $a>0$ et
+
+$$
+f(x)=e^{-a|x|}.
+$$
+
+La fonction est paire, donc
+
+$$
+\widehat f(\xi)
+=2\int_0^{\infty}e^{-ax}\cos(2\pi\xi x)\,dx.
+$$
+
+On peut aussi calculer directement :
+
+$$
+\begin{aligned}
+\widehat f(\xi)
+&=
+\int_{-\infty}^0e^{ax}e^{-2\pi i\xi x}\,dx
++
+\int_0^{\infty}e^{-ax}e^{-2\pi i\xi x}\,dx\\
+&=
+\frac1{a-2\pi i\xi}
++
+\frac1{a+2\pi i\xi}\\
+&=
+\frac{2a}{a^2+4\pi^2\xi^2}.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\mathcal F(e^{-a|x|})(\xi)
+=
+\frac{2a}{a^2+4\pi^2\xi^2}.
+}
+$$
+
+La pointe non dérivable en $x=0$ se traduit par une décroissance seulement quadratique du spectre.
+
+## La fonction porte
+
+Pour $T>0$, définissons
+
+$$
+\operatorname{rect}_T(x)
+=
+\mathbf 1_{[-T/2,T/2]}(x).
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\widehat{\operatorname{rect}_T}(\xi)
+&=
+\int_{-T/2}^{T/2}e^{-2\pi i x\xi}\,dx\\
+&=
+\left[
+\frac{e^{-2\pi i x\xi}}{-2\pi i\xi}
+\right]_{-T/2}^{T/2}\\
+&=
+\frac{e^{-\pi iT\xi}-e^{\pi iT\xi}}{-2\pi i\xi}\\
+&=
+\frac{\sin(\pi T\xi)}{\pi\xi}.
+\end{aligned}
+$$
+
+Définissons le sinus cardinal normalisé
+
+$$
+\operatorname{sinc}(u)
+=
+\begin{cases}
+\dfrac{\sin(\pi u)}{\pi u},&u\neq0,\\[1ex]
+1,&u=0.
+\end{cases}
+$$
+
+Alors
+
+$$
+\boxed{
+\widehat{\operatorname{rect}_T}(\xi)
+=T\operatorname{sinc}(T\xi).
+}
+$$
+
+La discontinuité brutale de la porte engendre un spectre à longue traîne, qui ne décroît qu’en $1/|\xi|$.
+
+## La fonction triangle
+
+Définissons
+
+$$
+\Lambda_T(x)
+=
+\begin{cases}
+1-|x|/T,&|x|\leq T,\\
+0,&|x|>T.
+\end{cases}
+$$
+
+La fonction triangle est la convolution de deux portes :
+
+$$
+\Lambda_T
+=
+\frac1T
+\operatorname{rect}_T*\operatorname{rect}_T.
+$$
+
+Par le théorème de convolution,
+
+$$
+\begin{aligned}
+\widehat{\Lambda_T}(\xi)
+&=
+\frac1T
+\left(T\operatorname{sinc}(T\xi)\right)^2.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\widehat{\Lambda_T}(\xi)
+=T\operatorname{sinc}^2(T\xi).
+}
+$$
+
+La fonction triangle est continue, contrairement à la porte. Son spectre décroît en $1/\xi^2$, plus vite que celui de la porte. Une régularité supplémentaire produit une décroissance spectrale supplémentaire.
+
+## La distribution de Dirac
+
+Pour $x_0\in\mathbb R$, la distribution $\delta_{x_0}$ agit par
+
+$$
+\langle\delta_{x_0},\varphi\rangle
+=
+\varphi(x_0).
+$$
+
+Calculons sa transformée par dualité :
+
+$$
+\begin{aligned}
+\langle\widehat{\delta_{x_0}},\varphi\rangle
+&=
+\langle\delta_{x_0},\widehat\varphi\rangle\\
+&=
+\widehat\varphi(x_0)\\
+&=
+\int_{\mathbb R}
+\varphi(\xi)e^{-2\pi i x_0\xi}\,d\xi.
+\end{aligned}
+$$
+
+La distribution transformée est donc la distribution régulière associée à l’onde plane $e^{-2\pi i x_0\xi}$ :
+
+$$
+\boxed{
+\widehat{\delta_{x_0}}(\xi)
+=e^{-2\pi i x_0\xi}
+}
+$$
+
+au sens des distributions tempérées.
+
+En particulier,
+
+$$
+\boxed{
+\widehat{\delta_0}=1.
+}
+$$
+
+## La constante
+
+La constante $1$ n’est pas dans $L^1$, mais elle définit une distribution tempérée régulière :
+
+$$
+\langle1,\varphi\rangle
+=
+\int_{\mathbb R}\varphi(x)\,dx.
+$$
+
+Pour toute fonction test $\varphi$,
+
+$$
+\begin{aligned}
+\langle\widehat1,\varphi\rangle
+&=
+\langle1,\widehat\varphi\rangle\\
+&=
+\int_{\mathbb R}\widehat\varphi(x)\,dx\\
+&=
+\varphi(0)\\
+&=
+\langle\delta_0,\varphi\rangle.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\widehat1=\delta_0
+}
+$$
+
+au sens des distributions tempérées.
+
+Les identités
+
+$$
+\widehat{\delta_0}=1,
+\qquad
+\widehat1=\delta_0
+$$
+
+expriment une dualité extrême : concentration parfaite d’un côté, étalement uniforme de l’autre.
+
+## L’onde plane
+
+Considérons
+
+$$
+f(x)=e^{2\pi i\xi_0x}.
+$$
+
+Cette fonction n’est ni dans $L^1$ ni dans $L^2$, mais elle définit une distribution tempérée. Pour toute $\varphi\in\mathcal S$,
+
+$$
+\begin{aligned}
+\langle\widehat f,\varphi\rangle
+&=
+\int e^{2\pi i\xi_0x}\widehat\varphi(x)\,dx\\
+&=
+\varphi(\xi_0).
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\mathcal F\left(e^{2\pi i\xi_0x}\right)
+=
+\delta_{\xi_0}
+}
+$$
+
+au sens des distributions tempérées.
+
+Une fréquence parfaitement pure possède un spectre concentré en un point.
+
+## La dérivée de Dirac
+
+Nous savons que
+
+$$
+\widehat{T'}=2\pi i\xi\widehat T.
+$$
+
+Pour $T=\delta_0$,
+
+$$
+\widehat{\delta_0'}
+=2\pi i\xi\widehat{\delta_0}
+=2\pi i\xi.
+$$
+
+Donc
+
+$$
+\boxed{
+\widehat{\delta_0'}(\xi)=2\pi i\xi
+}
+$$
+
+au sens des distributions tempérées.
+
+Vérifions l’action :
+
+$$
+\langle\delta_0',\varphi\rangle=-\varphi'(0).
+$$
+
+La dérivée n’est pas une « pointe encore plus fine » ; c’est une forme linéaire qui mesure la dérivée de la fonction test au point zéro, avec un signe moins.
+
+## La fonction de Heaviside
+
+Définissons
+
+$$
+H(x)=
+\begin{cases}
+0,&x<0,\\
+1,&x>0.
+\end{cases}
+$$
+
+La valeur en $x=0$ est sans importance pour la distribution régulière associée.
+
+Nous savons distributionnellement que
+
+$$
+H'=\delta_0.
+$$
+
+En transformant,
+
+$$
+2\pi i\xi\widehat H=1.
+$$
+
+Il serait tentant de diviser par $\xi$, mais $1/\xi$ n’est pas localement intégrable au voisinage de zéro. Il faut introduire la valeur principale de Cauchy :
+
+$$
+\left\langle
+\operatorname{pv}\frac1\xi,
+\varphi
+\right\rangle
+=
+\lim_{\varepsilon\to0^+}
+\int_{|\xi|>\varepsilon}
+\frac{\varphi(\xi)}{\xi}\,d\xi.
+$$
+
+Une solution de
+
+$$
+2\pi i\xi\widehat H=1
+$$
+
+est
+
+$$
+\operatorname{pv}\frac1{2\pi i\xi}.
+$$
+
+Mais nous pouvons ajouter n’importe quel multiple de $\delta_0$, car
+
+$$
+\xi\delta_0=0.
+$$
+
+L’équation dérivée ne détermine donc pas entièrement $\widehat H$. Pour fixer le terme en Dirac, utilisons
+
+$$
+H(x)+H(-x)=1
+$$
+
+au sens des distributions. En transformant,
+
+$$
+\widehat H(\xi)+\widehat H(-\xi)=\delta_0.
+$$
+
+La valeur principale est impaire, donc les deux termes de valeur principale s’annulent. Il reste deux fois le coefficient du Dirac. Nous obtenons finalement
+
+$$
+\boxed{
+\widehat H
+=
+\frac12\delta_0
++
+\operatorname{pv}\frac1{2\pi i\xi}.
+}
+$$
+
+Comme $1/i=-i$, on peut aussi écrire
+
+$$
+\boxed{
+\widehat H
+=
+\frac12\delta_0
+-
+\frac{i}{2\pi}
+\operatorname{pv}\frac1\xi.
+}
+$$
+
+::: {.callout-warning title="Pourquoi le terme $\tfrac12\delta_0$ est indispensable"}
+La relation $H'=\delta_0$ ne voit pas les constantes : dériver détruit toute composante constante. Dans l’espace de Fourier, cette information perdue est portée par une distribution concentrée à fréquence nulle.
+
+Le terme $\tfrac12\delta_0$ code précisément la composante moyenne de Heaviside.
+:::
+
+# Fourier diagonalise les opérateurs invariants par translation
+
+## L’idée de diagonalisation
+
+En dimension finie, si un opérateur $A$ possède une base de vecteurs propres $(e_j)$,
+
+$$
+Ae_j=\lambda_j e_j,
+$$
+
+alors, pour
+
+$$
+v=\sum_jv_je_j,
+$$
+
+on obtient
+
+$$
+Av=\sum_j\lambda_jv_je_j.
+$$
+
+Dans la base propre, appliquer $A$ revient à multiplier chaque coordonnée par une valeur propre.
+
+Fourier réalise le même programme pour de nombreux opérateurs sur les fonctions. Les exponentielles
+
+$$
+e_\xi(x)=e^{2\pi i x\xi}
+$$
+
+jouent le rôle de vecteurs propres généralisés.
+
+## Dérivation
+
+Pour $D=\partial_x$,
+
+$$
+De_\xi=2\pi i\xi e_\xi.
+$$
+
+Le symbole spectral de $D$ est donc
+
+$$
+\sigma_D(\xi)=2\pi i\xi.
+$$
+
+Pour un polynôme différentiel à coefficients constants
+
+$$
+L=a_0+a_1\partial_x+\cdots+a_n\partial_x^n,
+$$
+
+nous avons
+
+$$
+Le_\xi
+=
+\left[
+ a_0+a_1(2\pi i\xi)+\cdots+a_n(2\pi i\xi)^n
+\right]e_\xi.
+$$
+
+Le symbole est
+
+$$
+\boxed{
+\sigma_L(\xi)
+=
+ a_0+a_1(2\pi i\xi)+\cdots+a_n(2\pi i\xi)^n.
+}
+$$
+
+Après transformation de Fourier,
+
+$$
+\boxed{
+\widehat{Lf}(\xi)
+=
+\sigma_L(\xi)\widehat f(\xi).
+}
+$$
+
+L’équation différentielle $Lf=g$ devient formellement l’équation algébrique
+
+$$
+\sigma_L(\xi)\widehat f(\xi)=\widehat g(\xi).
+$$
+
+## Opérateurs de convolution
+
+Soit
+
+$$
+(T_gf)(x)=(g*f)(x).
+$$
+
+Alors
+
+$$
+\widehat{T_gf}(\xi)
+=
+\widehat g(\xi)\widehat f(\xi).
+$$
+
+Le symbole de l’opérateur de convolution est simplement $\widehat g$.
+
+Cela explique un fait profond : les opérateurs linéaires continus qui commutent avec les translations sont, sous des hypothèses adaptées, des opérateurs de convolution, et Fourier les transforme en multiplicateurs.
+
+Le schéma est
+
+$$
+\boxed{
+\text{invariance par translation}
+\Longrightarrow
+\text{convolution}
+\Longrightarrow
+\text{multiplication en Fourier}.
+}
+$$
+
+::: {.callout-note title="Pourquoi les exponentielles sont inévitables"}
+Si un opérateur $T$ commute avec toutes les translations, il doit préserver les sous-espaces propres des translations. Or
+
+$$
+\tau_a e_\xi=e^{-2\pi i a\xi}e_\xi.
+$$
+
+Les exponentielles sont donc les modes naturels de tout système homogène, c’est-à-dire identique en chaque point de l’espace.
+:::
+
+# Convolution et fonctions de Green
+
+## Le problème de la source ponctuelle
+
+Considérons une équation linéaire
+
+$$
+Lu=f.
+$$
+
+Une fonction de Green $G$ est une solution distributionnelle de
+
+$$
+LG=\delta_0.
+$$
+
+Si $L$ commute avec les translations, alors
+
+$$
+L(G*f)=(LG)*f=\delta_0*f=f.
+$$
+
+Une solution est donc
+
+$$
+\boxed{
+u=G*f.
+}
+$$
+
+La fonction de Green est la réponse du système à une source ponctuelle ; la convolution additionne les réponses aux sources réparties.
+
+## Construction spectrale
+
+En transformant
+
+$$
+LG=\delta_0,
+$$
+
+nous obtenons
+
+$$
+\sigma_L(\xi)\widehat G(\xi)=1.
+$$
+
+Formellement,
+
+$$
+\boxed{
+\widehat G(\xi)=\frac1{\sigma_L(\xi)}.
+}
+$$
+
+Cette division peut être dangereuse lorsque $\sigma_L$ s’annule. Il faut alors préciser une prescription distributionnelle, des conditions aux limites ou une condition de rayonnement. Nous n’ouvrons pas encore ici toute la théorie des domaines et des opérateurs non bornés.
+
+## Exemple : opérateur de Helmholtz modifié en dimension un
+
+Considérons
+
+$$
+L=-\partial_x^2+m^2,
+\qquad m>0.
+$$
+
+Son symbole est
+
+$$
+\sigma_L(\xi)=4\pi^2\xi^2+m^2.
+$$
+
+La fonction de Green doit satisfaire
+
+$$
+\widehat G(\xi)
+=
+\frac1{4\pi^2\xi^2+m^2}.
+$$
+
+Or nous avons calculé
+
+$$
+\mathcal F(e^{-m|x|})(\xi)
+=
+\frac{2m}{m^2+4\pi^2\xi^2}.
+$$
+
+Donc
+
+$$
+\boxed{
+G(x)=\frac1{2m}e^{-m|x|}.
+}
+$$
+
+Vérifions directement la singularité. Pour $x\neq0$,
+
+$$
+-G''+m^2G=0.
+$$
+
+Mais $G'$ possède un saut en zéro :
+
+$$
+G'(0^+)=-\frac12,
+\qquad
+G'(0^-)=\frac12.
+$$
+
+Le saut vaut $-1$, si bien que la dérivée distributionnelle seconde contient $-\delta_0$. Par conséquent,
+
+$$
+-G''+m^2G=\delta_0.
+$$
+
+Fourier a transformé une équation différentielle avec source singulière en une division algébrique.
+
+# Résoudre l’équation de la chaleur par Fourier
+
+## Le problème
+
+Considérons sur la droite
+
+$$
+\begin{cases}
+\partial_tu(x,t)=\kappa\partial_x^2u(x,t),\\
+u(x,0)=u_0(x),
+\end{cases}
+$$
+
+avec $\kappa>0$ et, pour commencer, $u_0\in\mathcal S(\mathbb R)$.
+
+La diffusion couple chaque point à ses voisins. Dans l’espace direct, l’équation est locale mais différentielle. Fourier va la décomposer en modes indépendants.
+
+## Transformation en espace
+
+Transformons seulement la variable $x$ :
+
+$$
+\widehat u(\xi,t)
+=
+\int u(x,t)e^{-2\pi i x\xi}\,dx.
+$$
+
+Comme
+
+$$
+\widehat{\partial_x^2u}
+=(2\pi i\xi)^2\widehat u
+=-4\pi^2\xi^2\widehat u,
+$$
+
+l’équation devient
+
+$$
+\partial_t\widehat u(\xi,t)
+=-4\pi^2\kappa\xi^2\widehat u(\xi,t).
+$$
+
+Pour chaque fréquence $\xi$, c’est une équation différentielle ordinaire :
+
+$$
+\widehat u(\xi,t)
+=
+C(\xi)e^{-4\pi^2\kappa\xi^2t}.
+$$
+
+La condition initiale donne
+
+$$
+C(\xi)=\widehat u_0(\xi).
+$$
+
+Donc
+
+$$
+\boxed{
+\widehat u(\xi,t)
+=
+e^{-4\pi^2\kappa t\xi^2}
+\widehat u_0(\xi).
+}
+$$
+
+## Retour dans l’espace direct
+
+Le multiplicateur gaussien est la transformée de
+
+$$
+G_t(x)
+=
+\frac1{\sqrt{4\pi\kappa t}}
+\exp\left(-\frac{x^2}{4\kappa t}\right).
+$$
+
+En effet, écrivons
+
+$$
+G_t(x)
+=
+\frac1{\sqrt{4\pi\kappa t}}
+ e^{-\pi a x^2}
+$$
+
+avec
+
+$$
+a=\frac1{4\pi\kappa t}.
+$$
+
+La formule gaussienne donne
+
+$$
+\widehat G_t(\xi)
+=e^{-4\pi^2\kappa t\xi^2}.
+$$
+
+Par le théorème de convolution,
+
+$$
+\boxed{
+u(x,t)=(G_t*u_0)(x).
+}
+$$
+
+Explicitement,
+
+$$
+\boxed{
+ u(x,t)
+=
+\frac1{\sqrt{4\pi\kappa t}}
+\int_{\mathbb R}
+\exp\left(-\frac{(x-y)^2}{4\kappa t}\right)
+ u_0(y)\,dy.
+}
+$$
+
+## Lecture physique
+
+Chaque mode de fréquence $\xi$ est multiplié par
+
+$$
+e^{-4\pi^2\kappa t\xi^2}.
+$$
+
+Les hautes fréquences, correspondant aux variations rapides, sont amorties beaucoup plus vite que les basses fréquences. La chaleur agit comme un filtre passe-bas.
+
+Pour tout $t>0$, la convolution par une gaussienne régularise fortement la donnée initiale. Même une donnée initiale peu régulière devient immédiatement lisse sous des hypothèses adaptées.
+
+De plus,
+
+$$
+\widehat u(0,t)=\widehat u_0(0),
+$$
+
+ce qui signifie
+
+$$
+\int u(x,t)\,dx
+=
+\int u_0(x)\,dx.
+$$
+
+La masse totale est conservée.
+
+# Un exemple de propagation : l’équation d’onde
+
+## Le problème
+
+Considérons
+
+$$
+\begin{cases}
+\partial_t^2u=c^2\partial_x^2u,\\
+u(x,0)=f(x),\\
+\partial_tu(x,0)=g(x).
+\end{cases}
+$$
+
+Transformons en $x$ :
+
+$$
+\partial_t^2\widehat u(\xi,t)
+=-4\pi^2c^2\xi^2\widehat u(\xi,t).
+$$
+
+Pour chaque $\xi$, nous obtenons l’équation d’un oscillateur harmonique de pulsation
+
+$$
+\omega(\xi)=2\pi c|\xi|.
+$$
+
+## Solution mode par mode
+
+Pour $\xi\neq0$,
+
+$$
+\widehat u(\xi,t)
+=
+\widehat f(\xi)
+\cos(2\pi c|\xi|t)
++
+\widehat g(\xi)
+\frac{\sin(2\pi c|\xi|t)}{2\pi c|\xi|}.
+$$
+
+En $\xi=0$, le quotient est prolongé par continuité :
+
+$$
+\frac{\sin(2\pi c|\xi|t)}{2\pi c|\xi|}
+\longrightarrow t.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\widehat u(\xi,t)
+=
+\widehat f(\xi)
+\cos(2\pi c|\xi|t)
++
+\widehat g(\xi)
+\frac{\sin(2\pi c|\xi|t)}{2\pi c|\xi|}.
+}
+$$
+
+Contrairement à la chaleur, les hautes fréquences ne sont pas amorties. Chaque mode oscille.
+
+## Retour à la formule de d’Alembert
+
+En dimension un, l’inversion conduit à
+
+$$
+\boxed{
+ u(x,t)
+=
+\frac12\bigl[f(x-ct)+f(x+ct)\bigr]
++
+\frac1{2c}
+\int_{x-ct}^{x+ct}g(y)\,dy.
+}
+$$
+
+La donnée initiale se décompose en deux ondes voyageant en sens opposés à vitesse $c$.
+
+Fourier ne remplace donc pas l’interprétation géométrique de la propagation. Il explique pourquoi la dynamique se décompose en oscillateurs indépendants dans l’espace spectral.
+
+# Mini-labs Python : voir le changement de représentation
+
+Les transformées numériques utilisent la FFT, qui calcule une transformée de Fourier discrète. Pour approcher la convention continue
+
+$$
+\widehat f(\xi)
+=
+\int f(x)e^{-2\pi i x\xi}\,dx,
+$$
+
+sur une grille uniforme de pas $\Delta x$, nous multiplions la FFT par $\Delta x$.
+
+::: {.callout-warning title="Une FFT n’est pas la transformée continue"}
+La FFT travaille sur un nombre fini d’échantillons et suppose implicitement une périodisation du signal. Les phénomènes d’aliasing, de troncature et de résolution fréquentielle doivent être distingués des propriétés exactes de la transformée continue.
+:::
+
+## Outils communs
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+def continuous_fft(x, f):
+    """Approxime F[f](xi) = integral f(x) exp(-2 pi i x xi) dx."""
+    dx = x[1] - x[0]
+    xi = np.fft.fftshift(np.fft.fftfreq(x.size, d=dx))
+    f_hat = dx * np.fft.fftshift(np.fft.fft(np.fft.ifftshift(f)))
+    return xi, f_hat
+```
+
+## Une fonction et son spectre
+
+Prenons une superposition de deux paquets gaussiens modulés. Le signal spatial paraît compliqué, mais son spectre révèle les fréquences dominantes.
+
+```python
+N = 2**14
+x = np.linspace(-10, 10, N, endpoint=False)
+
+f = (
+    np.exp(-((x + 2.0) / 1.2) ** 2) * np.cos(2 * np.pi * 1.5 * x)
+    + 0.7 * np.exp(-((x - 2.5) / 0.8) ** 2) * np.cos(2 * np.pi * 3.5 * x)
+)
+
+plt.figure(figsize=(9, 4))
+plt.plot(x, f)
+plt.xlabel("x")
+plt.ylabel("f(x)")
+plt.title("Fonction dans la représentation spatiale")
+plt.xlim(-7, 7)
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+```python
+xi, f_hat = continuous_fft(x, f)
+
+plt.figure(figsize=(9, 4))
+plt.plot(xi, np.abs(f_hat))
+plt.xlabel(r"fréquence $\xi$")
+plt.ylabel(r"$|\widehat f(\xi)|$")
+plt.title("Même objet dans la représentation fréquentielle")
+plt.xlim(-6, 6)
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## Effet d’une translation
+
+La théorie prévoit
+
+$$
+f(x-a)
+\quad\longleftrightarrow\quad
+ e^{-2\pi ia\xi}\widehat f(\xi).
+$$
+
+Le module spectral doit rester inchangé, tandis que la phase acquiert une pente linéaire.
+
+```python
+a = 2.0
+base = np.exp(-x**2)
+translated = np.exp(-(x - a) ** 2)
+
+xi, base_hat = continuous_fft(x, base)
+_, translated_hat = continuous_fft(x, translated)
+
+plt.figure(figsize=(9, 4))
+plt.plot(xi, np.abs(base_hat), label="fonction initiale")
+plt.plot(xi, np.abs(translated_hat), "--", label="fonction translatée")
+plt.xlabel(r"$\xi$")
+plt.ylabel("module")
+plt.title("Invariance du module spectral par translation")
+plt.xlim(-3, 3)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+```python
+mask = np.abs(base_hat) > 1e-5
+ratio = translated_hat[mask] / base_hat[mask]
+xi_mask = xi[mask]
+
+plt.figure(figsize=(9, 4))
+plt.plot(xi_mask, np.unwrap(np.angle(ratio)), label="phase numérique")
+plt.plot(xi_mask, -2 * np.pi * a * xi_mask, "--", label=r"$-2\pi a\xi$")
+plt.xlabel(r"$\xi$")
+plt.ylabel("phase déroulée")
+plt.title("La translation devient une phase linéaire")
+plt.xlim(-2, 2)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## Effet d’une modulation
+
+La théorie prévoit
+
+$$
+e^{2\pi i\xi_0x}f(x)
+\quad\longleftrightarrow\quad
+\widehat f(\xi-\xi_0).
+$$
+
+```python
+xi0 = 3.0
+envelope = np.exp(-x**2)
+modulated = envelope * np.exp(2j * np.pi * xi0 * x)
+
+xi, envelope_hat = continuous_fft(x, envelope)
+_, modulated_hat = continuous_fft(x, modulated)
+
+plt.figure(figsize=(9, 4))
+plt.plot(xi, np.abs(envelope_hat), label="enveloppe")
+plt.plot(xi, np.abs(modulated_hat), label="enveloppe modulée")
+plt.axvline(xi0, linestyle="--", linewidth=1)
+plt.xlabel(r"$\xi$")
+plt.ylabel("module spectral")
+plt.title("Translation du spectre par modulation")
+plt.xlim(-2, 6)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## Gaussienne étroite, spectre large
+
+Pour
+
+$$
+f_\sigma(x)=e^{-x^2/(2\sigma^2)},
+$$
+
+réduire $\sigma$ concentre la fonction, mais élargit son spectre.
+
+```python
+sigma_large = 1.2
+sigma_small = 0.35
+
+g_large = np.exp(-x**2 / (2 * sigma_large**2))
+g_small = np.exp(-x**2 / (2 * sigma_small**2))
+
+plt.figure(figsize=(9, 4))
+plt.plot(x, g_large, label=fr"$\sigma={sigma_large}$")
+plt.plot(x, g_small, label=fr"$\sigma={sigma_small}$")
+plt.xlabel("x")
+plt.ylabel("amplitude")
+plt.title("Concentration spatiale")
+plt.xlim(-4, 4)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+```python
+xi, g_large_hat = continuous_fft(x, g_large)
+_, g_small_hat = continuous_fft(x, g_small)
+
+large_norm = np.abs(g_large_hat) / np.max(np.abs(g_large_hat))
+small_norm = np.abs(g_small_hat) / np.max(np.abs(g_small_hat))
+
+plt.figure(figsize=(9, 4))
+plt.plot(xi, large_norm, label=fr"spectre de $\sigma={sigma_large}$")
+plt.plot(xi, small_norm, label=fr"spectre de $\sigma={sigma_small}$")
+plt.xlabel(r"$\xi$")
+plt.ylabel("module normalisé")
+plt.title("Élargissement spectral")
+plt.xlim(-3, 3)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+## Une porte et son sinus cardinal
+
+```python
+T = 2.0
+rect = (np.abs(x) <= T / 2).astype(float)
+
+plt.figure(figsize=(9, 4))
+plt.plot(x, rect)
+plt.xlabel("x")
+plt.ylabel(r"$\operatorname{rect}_T(x)$")
+plt.title("Fonction porte")
+plt.xlim(-3, 3)
+plt.ylim(-0.1, 1.2)
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+```python
+xi, rect_hat = continuous_fft(x, rect)
+theory = T * np.sinc(T * xi)
+
+plt.figure(figsize=(9, 4))
+plt.plot(xi, np.real(rect_hat), label="FFT approchée")
+plt.plot(xi, theory, "--", label=r"$T\,\operatorname{sinc}(T\xi)$")
+plt.xlabel(r"$\xi$")
+plt.ylabel("transformée")
+plt.title("La porte et son sinus cardinal")
+plt.xlim(-5, 5)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
+```
+
+La lente décroissance du sinus cardinal est la signature spectrale des discontinuités de la porte.
+
+# Tables de synthèse
+
+## Opérations
+
+Dans la convention
+
+$$
+\widehat f(\xi)=\int f(x)e^{-2\pi i x\xi}\,dx,
+$$
+
+nous avons :
+
+| Espace direct | Espace de Fourier |
+|---|---|
+| $af+bg$ | $a\widehat f+b\widehat g$ |
+| $f(x-a)$ | $e^{-2\pi ia\xi}\widehat f(\xi)$ |
+| $e^{2\pi i\xi_0x}f(x)$ | $\widehat f(\xi-\xi_0)$ |
+| $f(ax)$ | $|a|^{-1}\widehat f(\xi/a)$ |
+| $f'(x)$ | $2\pi i\xi\widehat f(\xi)$ |
+| $x f(x)$ | $-\dfrac1{2\pi i}\partial_\xi\widehat f(\xi)$ |
+| $f*g$ | $\widehat f\,\widehat g$ |
+| $fg$ | $\widehat f*\widehat g$ |
+
+## Transformées fondamentales
+
+Toutes les égalités impliquant des objets non intégrables sont à comprendre dans $\mathcal S'(\mathbb R)$.
+
+| Objet | Transformée |
+|---|---|
+| $e^{-\pi x^2}$ | $e^{-\pi\xi^2}$ |
+| $e^{-\pi a x^2}$, $a>0$ | $a^{-1/2}e^{-\pi\xi^2/a}$ |
+| $e^{-a|x|}$, $a>0$ | $\dfrac{2a}{a^2+4\pi^2\xi^2}$ |
+| $\mathbf 1_{[-T/2,T/2]}$ | $T\operatorname{sinc}(T\xi)$ |
+| $\Lambda_T$ | $T\operatorname{sinc}^2(T\xi)$ |
+| $\delta_{x_0}$ | $e^{-2\pi ix_0\xi}$ |
+| $1$ | $\delta_0$ |
+| $e^{2\pi i\xi_0x}$ | $\delta_{\xi_0}$ |
+| $\delta_0'$ | $2\pi i\xi$ |
+| $H$ | $\dfrac12\delta_0+\operatorname{pv}\dfrac1{2\pi i\xi}$ |
+
+# Ce que les espaces successifs rendent légitime
+
+La transformée de Fourier ne vit pas dans un espace unique. Chaque espace répond à une difficulté différente.
+
+## Sur $L^1$
+
+L’intégrale
+
+$$
+\widehat f(\xi)=\int f(x)e^{-2\pi ix\xi}\,dx
+$$
+
+est absolument convergente pour chaque $\xi$. On obtient une fonction continue qui tend vers zéro à l’infini.
+
+## Sur $\mathcal S$
+
+Toutes les opérations de dérivation, multiplication polynomiale, intégration par parties et inversion sont stables. C’est l’espace test idéal.
+
+## Sur $L^2$
+
+Fourier devient un changement de représentation unitaire. La transformée est définie par densité et complétude, même lorsque l’intégrale ponctuelle n’existe pas.
+
+## Sur $\mathcal S'$
+
+Les constantes, ondes planes, Dirac, Heaviside et fonctions de Green deviennent des objets admissibles. Les identités sont interprétées par leur action sur les fonctions tests.
+
+::: {.callout-important title="Les carnets 1 à 7 étaient nécessaires"}
+- La **convergence** permet de définir Fourier par approximation dans $L^2$.
+- La **mesure de Lebesgue** donne un sens aux intégrales et aux classes presque partout.
+- Les espaces **$L^p$** précisent les hypothèses d’intégrabilité.
+- La structure de **Hilbert** rend Plancherel et l’unitarité possibles.
+- La **dualité** explique les coefficients de représentation.
+- Les **distributions** donnent un statut à Dirac, aux ondes planes et à Heaviside.
+- Les **bases impropres** rendent cohérentes les représentations continues $|x\rangle$ et $|p\rangle$.
+
+Fourier est le lieu où toute cette architecture se met en mouvement.
+:::
+
+# Questions de compréhension
+
+## Pourquoi une translation ne déplace-t-elle pas le module du spectre ?
+
+Parce que
+
+$$
+\widehat{f(\cdot-a)}(\xi)
+=e^{-2\pi ia\xi}\widehat f(\xi),
+$$
+
+et que le facteur de phase possède un module égal à un.
+
+## Pourquoi une discontinuité produit-elle une longue traîne spectrale ?
+
+Une intégration par parties fait gagner un facteur $1/\xi$ lorsque la fonction possède une dérivée intégrable et que les termes de bord sont contrôlés. Une discontinuité empêche de répéter indéfiniment cette opération. Le manque de régularité limite donc la vitesse de décroissance du spectre.
+
+## Pourquoi $\widehat1=\delta_0$ ?
+
+Une constante ne contient aucune variation spatiale : toute son information est située à fréquence nulle. Cette phrase intuitive devient l’identité distributionnelle
+
+$$
+\langle\widehat1,\varphi\rangle
+=
+\varphi(0).
+$$
+
+## Pourquoi $\langle x|x_0\rangle$ et $\langle x|p\rangle$ n’ont-ils pas le même statut apparent ?
+
+Le premier est
+
+$$
+\langle x|x_0\rangle=\delta(x-x_0)
+$$
+
+au sens des distributions : il exprime le recouvrement de deux éléments de la même base continue de position.
+
+Le second possède le représentant régulier
+
+$$
+\langle x|p\rangle
+=
+\frac1{\sqrt{2\pi\hbar}}e^{ipx/\hbar}.
+$$
+
+Cette onde plane n’est pas dans $L^2$, mais elle définit une distribution tempérée régulière. Elle exprime le recouvrement entre deux représentations différentes.
+
+## Que signifie « Fourier diagonalise la dérivation » ?
+
+Cela signifie que
+
+$$
+\mathcal F\partial_x\mathcal F^{-1}
+$$
+
+agit comme la multiplication par $2\pi i\xi$ dans la représentation de Fourier. Une opération différentielle devient un multiplicateur spectral.
+
+# Exercices guidés
+
+## Exercice 1 — Translation et modulation
+
+Soit
+
+$$
+g(x)=e^{2\pi i\xi_0x}f(x-a).
+$$
+
+Montrer que
+
+$$
+\widehat g(\xi)
+=
+e^{-2\pi ia(\xi-\xi_0)}
+\widehat f(\xi-\xi_0).
+$$
+
+::: {.callout-tip title="Indication"}
+Appliquer d’abord la formule de translation, puis celle de modulation, en respectant l’ordre des opérations.
+:::
+
+## Exercice 2 — Transformée d’une dérivée seconde
+
+Pour $f\in\mathcal S$, montrer que
+
+$$
+\widehat{f''}(\xi)
+=-4\pi^2\xi^2\widehat f(\xi).
+$$
+
+En déduire que l’équation
+
+$$
+-f''+m^2f=g
+$$
+
+se transforme en
+
+$$
+(4\pi^2\xi^2+m^2)\widehat f=\widehat g.
+$$
+
+## Exercice 3 — Triangle par convolution
+
+Vérifier directement que
+
+$$
+\operatorname{rect}_T*\operatorname{rect}_T
+=
+T\Lambda_T.
+$$
+
+Interpréter géométriquement la convolution comme la longueur de l’intersection de deux intervalles.
+
+## Exercice 4 — Dirac translaté
+
+À partir de la définition par dualité, calculer la transformée de
+
+$$
+\delta_{x_0}^{(n)}.
+$$
+
+Résultat attendu :
+
+$$
+\widehat{\delta_{x_0}^{(n)}}(\xi)
+=(2\pi i\xi)^n e^{-2\pi ix_0\xi}.
+$$
+
+## Exercice 5 — Conservation de la masse pour la chaleur
+
+À partir de
+
+$$
+\widehat u(\xi,t)
+=e^{-4\pi^2\kappa t\xi^2}\widehat u_0(\xi),
+$$
+
+montrer que
+
+$$
+\int u(x,t)\,dx
+=
+\int u_0(x)\,dx.
+$$
+
+Que représente la valeur $\widehat u(0,t)$ ?
+
+# Conclusion : changer de représentation pour rendre les opérations simples
+
+Nous sommes partis d’un fait élémentaire : un vecteur ne se confond pas avec ses coordonnées.
+
+Dans une base orthonormée, une coordonnée se mesure par projection :
+
+$$
+c_j=\langle e_j,v\rangle,
+$$
+
+puis le vecteur se reconstruit par
+
+$$
+v=\sum_jc_je_j.
+$$
+
+Fourier transpose ce double geste aux fonctions. On mesure d’abord la présence de chaque oscillation :
+
+$$
+\widehat f(\xi)
+=
+\int_{\mathbb R}
+f(x)e^{-2\pi ix\xi}\,dx.
+$$
+
+On reconstruit ensuite la fonction en superposant toutes les oscillations avec les amplitudes obtenues :
+
+$$
+f(x)
+=
+\int_{\mathbb R}
+\widehat f(\xi)e^{2\pi ix\xi}\,d\xi.
+$$
+
+La fonction $f(x)$ et son spectre $\widehat f(\xi)$ sont ainsi deux représentations du même objet.
+
+La mécanique quantique fournit une incarnation précise de cette idée. Le mode d’impulsion $p$ possède pour représentation en position
+
+$$
+\phi_p(x)
+=
+\frac1{\sqrt{2\pi\hbar}}e^{ipx/\hbar},
+$$
+
+et sa présence dans l’état $\psi$ se mesure par
+
+$$
+\widetilde\psi(p)
+=
+\int_{\mathbb R}
+\overline{\phi_p(x)}\psi(x)\,dx
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}\psi(x)\,dx.
+$$
+
+La notation de Dirac
+
+$$
+\widetilde\psi(p)=\langle p|\psi\rangle
+$$
+
+et la résolution faible
+
+$$
+I=\int |p\rangle\langle p|\,dp
+$$
+
+résument ensuite cette analyse et cette reconstruction. Elles n’ont pas été nécessaires pour découvrir la formule de Fourier ; elles en donnent une écriture abstraite et compacte.
+
+Cette lecture explique pourquoi :
+
+- les dérivées deviennent des multiplications ;
+- les translations deviennent des phases ;
+- les modulations deviennent des translations spectrales ;
+- les convolutions deviennent des produits ;
+- les opérateurs invariants par translation se diagonalisent ;
+- les fonctions de Green se construisent par inversion de symboles ;
+- les EDP se décomposent en familles d’équations ordinaires ;
+- localisation et largeur spectrale sont inséparables.
+
+La transformée de Fourier ne supprime pas la difficulté. Elle déplace le problème vers une représentation où sa structure devient visible.
+
+::: {.callout-tip title="La phrase à retenir"}
+Fourier analyse une fonction en mesurant sa cohérence avec chaque oscillation, puis la reconstruit par superposition. C’est l’analogue continu de l’analyse et de la synthèse d’un vecteur dans une base orthonormée.
+:::
+
+## Vers la suite
+
+[Le prochain mouvement de la collection](Differentielle_calcul_Rn.qmd) reviendra au calcul différentiel en dimension finie. La différentielle y apparaîtra comme une application linéaire, le gradient comme une représentation métrique d’un covecteur, et le jacobien comme l’expression locale d’un changement de coordonnées.
+
+Les idées de ce carnet réapparaîtront ensuite dans les probabilités, où les fonctions caractéristiques sont des transformées de Fourier de mesures, puis dans l’analyse complexe, les opérateurs et les espaces de Sobolev.

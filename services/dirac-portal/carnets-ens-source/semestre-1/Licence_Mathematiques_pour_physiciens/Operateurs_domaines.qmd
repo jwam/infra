@@ -1,0 +1,774 @@
+---
+title: 'Opérateurs et domaines'
+subtitle: 'Une formule n’est pas encore un opérateur'
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+
+> **Idée directrice.** Pour un opérateur différentiel, la formule ne détermine pas tout. Le domaine, les conditions aux bords et la topologie de l’espace font partie de l’objet mathématique.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Nous voudrions traiter la dérivation, l’impulsion ou le Laplacien comme des matrices infinies : prendre leur adjoint, chercher leurs valeurs propres, les inverser et construire une évolution. Le danger est que ces opérateurs sont souvent non bornés et ne sont pas définis sur tout l’espace de Hilbert.
+
+La structure qui rend ces opérations légitimes est le couple
+
+$$
+(A,D(A)),
+$$
+
+formé d’une règle d’action et de son domaine.
+:::
+
+# Une matrice agit partout ; une dérivée, non
+
+## En dimension finie
+
+Toute application linéaire
+
+$$
+A:\mathbb C^n\to\mathbb C^n
+$$
+
+est continue et bornée. Il existe $C>0$ tel que
+
+$$
+\|Av\|\leq C\|v\|.
+$$
+
+Son domaine est automatiquement tout l’espace.
+
+## En dimension infinie
+
+Dans $L^2(\mathbb R)$, la formule
+
+$$
+Af=f'
+$$
+
+n’a pas de sens pour toute classe de fonctions de $L^2$. Une fonction de carré intégrable peut ne pas posséder de dérivée classique, et même si elle en possède une, celle-ci peut ne pas appartenir à $L^2$.
+
+Il faut donc écrire
+
+$$
+A:D(A)\subset L^2(\mathbb R)\to L^2(\mathbb R).
+$$
+
+# Opérateurs bornés
+
+## Définition
+
+Un opérateur linéaire $A:H\to H$ sur un espace de Hilbert est borné s’il existe $C$ tel que
+
+$$
+\|A\psi\|\leq C\|\psi\|
+$$
+
+pour tout $\psi\in H$.
+
+Sa norme est
+
+$$
+\|A\|
+=
+\sup_{\|\psi\|=1}\|A\psi\|.
+$$
+
+Borné, continu et défini partout sont étroitement liés pour un opérateur linéaire entre espaces normés.
+
+## Exemple : multiplication bornée
+
+Si $m\in L^\infty$, l’opérateur
+
+$$
+(M_mf)(x)=m(x)f(x)
+$$
+
+est borné sur $L^2$, avec
+
+$$
+\|M_m\|=\|m\|_\infty.
+$$
+
+En effet,
+
+$$
+\|M_mf\|_2^2
+=
+\int|m|^2|f|^2
+\leq
+\|m\|_\infty^2\|f\|_2^2.
+$$
+
+# Opérateurs non bornés
+
+## Exemple : multiplication par $x$
+
+Considérons
+
+$$
+(Xf)(x)=xf(x).
+$$
+
+Son domaine naturel est
+
+$$
+D(X)=\{f\in L^2(\mathbb R):xf(x)\in L^2(\mathbb R)\}.
+$$
+
+L’opérateur n’est pas borné. Prenons des fonctions normalisées concentrées près de $x=n$ ; alors
+
+$$
+\|Xf_n\|_2\approx n\|f_n\|_2=n.
+$$
+
+Aucune constante uniforme ne peut majorer $\|Xf\|_2$ par $\|f\|_2$.
+
+## Exemple : dérivation
+
+Sur $L^2(\mathbb R)$, un domaine naturel est
+
+$$
+D(D)=H^1(\mathbb R),
+$$
+
+avec
+
+$$
+Df=f'.
+$$
+
+Pour
+
+$$
+f_n(x)=e^{inx}\phi(x),
+$$
+
+avec $\phi$ régulière et fixée,
+
+$$
+f_n'=ine^{inx}\phi+e^{inx}\phi'.
+$$
+
+La norme de la dérivée croît comme $n$, tandis que $\|f_n\|_2=\|\phi\|_2$. L’opérateur est non borné.
+
+::: {.callout-warning title="Non borné ne signifie pas pathologique"}
+Les observables fondamentales de la mécanique quantique et les opérateurs différentiels des EDP sont généralement non bornés. Le problème n’est pas de les éviter, mais de préciser correctement leur domaine.
+:::
+
+# Le domaine fait partie de l’opérateur
+
+Considérons sur $L^2([0,1])$ la même formule
+
+$$
+Af=-i\frac{df}{dx}.
+$$
+
+On peut choisir différents domaines :
+
+$$
+D_0=\{f\in H^1([0,1]):f(0)=f(1)=0\},
+$$
+
+ou
+
+$$
+D_{\mathrm{per}}=\{f\in H^1([0,1]):f(1)=f(0)\},
+$$
+
+ou encore
+
+$$
+D_\theta=\{f\in H^1([0,1]):f(1)=e^{i\theta}f(0)\}.
+$$
+
+Ces opérateurs ont la même expression différentielle mais des propriétés spectrales différentes.
+
+## Spectre périodique
+
+Avec $D_{\mathrm{per}}$, les fonctions
+
+$$
+f_n(x)=e^{2\pi inx}
+$$
+
+satisfont
+
+$$
+Af_n=2\pi n f_n.
+$$
+
+Le spectre est discret :
+
+$$
+\{2\pi n:n\in\mathbb Z\}.
+$$
+
+## Condition quasi-périodique
+
+Avec
+
+$$
+f(1)=e^{i\theta}f(0),
+$$
+
+les modes deviennent
+
+$$
+f_n(x)=e^{i(2\pi n+\theta)x},
+$$
+
+et les valeurs propres
+
+$$
+2\pi n+\theta.
+$$
+
+Le domaine modifie le spectre.
+
+# Graphe, fermeture et opérateur fermé
+
+## Graphe
+
+Le graphe de $A$ est
+
+$$
+\mathcal G(A)
+=
+\{(\psi,A\psi):\psi\in D(A)\}
+\subset H\times H.
+$$
+
+## Opérateur fermé
+
+$A$ est fermé si son graphe est fermé. Concrètement, si
+
+$$
+\psi_n\to\psi
+$$
+
+et
+
+$$
+A\psi_n\to\eta,
+$$
+
+alors
+
+$$
+\psi\in D(A)
+$$
+
+et
+
+$$
+A\psi=\eta.
+$$
+
+Un opérateur fermé ne perd pas sa relation d’action lors d’un passage à la limite simultané sur les entrées et les sorties.
+
+## Norme du graphe
+
+Sur $D(A)$, on définit
+
+$$
+\|\psi\|_A^2
+=
+\|\psi\|^2+\|A\psi\|^2.
+$$
+
+L’opérateur est fermé si et seulement si $D(A)$ est complet pour cette norme.
+
+# Opérateur adjoint
+
+## Le cas borné
+
+Pour $A$ borné sur $H$, il existe un unique opérateur borné $A^*$ tel que
+
+$$
+\langle A\psi,\phi\rangle
+=
+\langle\psi,A^*\phi\rangle
+$$
+
+pour tous $\psi,\phi\in H$.
+
+## Le cas non borné
+
+Pour $A$ densément défini, le domaine de l’adjoint est
+
+$$
+D(A^*)
+=
+\left\{
+\phi\in H:
+\exists\eta\in H,
+\ \langle A\psi,\phi\rangle
+=
+\langle\psi,\eta\rangle
+\ \forall\psi\in D(A)
+\right\}.
+$$
+
+On pose alors
+
+$$
+A^*\phi=\eta.
+$$
+
+Le domaine de l’adjoint est déterminé par la possibilité de représenter le fonctionnel
+
+$$
+\psi\mapsto\langle A\psi,\phi\rangle
+$$
+
+par un vecteur de $H$.
+
+# Intégration par parties et termes de bord
+
+Pour
+
+$$
+A=-i\frac d{dx},
+$$
+
+on a formellement
+
+$$
+\langle Af,g\rangle
+=
+\int_0^1\overline{-if'}g\,dx.
+$$
+
+Selon la convention du produit scalaire, une intégration par parties fait apparaître un terme de bord proportionnel à
+
+$$
+\overline{f(1)}g(1)-\overline{f(0)}g(0).
+$$
+
+Pour que $A$ soit symétrique, ce terme doit s’annuler pour tous $f$ et $g$ du domaine.
+
+Les conditions aux bords ne sont donc pas un supplément extérieur : elles décident de l’adjonction.
+
+# Symétrique, auto-adjoint, essentiellement auto-adjoint
+
+## Symétrie
+
+$A$ est symétrique si
+
+$$
+\langle A\psi,\phi\rangle
+=
+\langle\psi,A\phi\rangle
+$$
+
+pour tous $\psi,\phi\in D(A)$.
+
+Cela implique
+
+$$
+A\subset A^*,
+$$
+
+c’est-à-dire
+
+$$
+D(A)\subset D(A^*)
+$$
+
+et égalité des actions sur $D(A)$.
+
+## Auto-adjonction
+
+$A$ est auto-adjoint si
+
+$$
+\boxed{A=A^*.}
+$$
+
+Cela exige à la fois :
+
+- la même action ;
+- le même domaine.
+
+Une égalité formelle obtenue par intégration par parties ne suffit pas.
+
+## Essentielle auto-adjonction
+
+Un opérateur symétrique est essentiellement auto-adjoint si sa fermeture est auto-adjointe. Cela signifie que le domaine initial détermine une unique extension auto-adjointe.
+
+::: {.callout-important title="Pourquoi la mécanique quantique demande l’auto-adjonction"}
+Un opérateur auto-adjoint possède un spectre réel et engendre une évolution unitaire
+
+$$
+U(t)=e^{-itA}.
+$$
+
+La simple symétrie ne garantit pas toujours ces propriétés globales.
+:::
+
+# Exemple : impulsion sur la droite et sur un intervalle
+
+## Sur $\mathbb R$
+
+L’opérateur
+
+$$
+P=-i\hbar\frac d{dx}
+$$
+
+sur le domaine $H^1(\mathbb R)$ est auto-adjoint.
+
+Sa représentation de Fourier est la multiplication par $p$ :
+
+$$
+\mathcal F P\mathcal F^{-1}=M_p.
+$$
+
+Le spectre est continu et égal à $\mathbb R$.
+
+## Sur un intervalle
+
+Sur $[0,L]$, les conditions
+
+$$
+f(L)=e^{i\theta}f(0)
+$$
+
+fournissent une famille d’extensions auto-adjointes. Les valeurs propres sont
+
+$$
+p_n
+=
+\hbar\frac{2\pi n+\theta}{L}.
+$$
+
+L’espace confiné transforme le spectre continu en spectre discret.
+
+# Laplacien et conditions aux bords
+
+Considérons
+
+$$
+A=-\frac{d^2}{dx^2}
+$$
+
+sur $L^2([0,L])$.
+
+## Dirichlet
+
+Avec
+
+$$
+f(0)=f(L)=0,
+$$
+
+les modes propres sont
+
+$$
+f_n(x)=\sin\left(\frac{n\pi x}{L}\right),
+$$
+
+et
+
+$$
+\lambda_n=\left(\frac{n\pi}{L}\right)^2.
+$$
+
+## Neumann
+
+Avec
+
+$$
+f'(0)=f'(L)=0,
+$$
+
+les modes sont
+
+$$
+f_n(x)=\cos\left(\frac{n\pi x}{L}\right),
+$$
+
+avec un mode constant de valeur propre nulle.
+
+La formule $-d^2/dx^2$ est la même ; le spectre et la physique changent.
+
+# Résolvante et spectre
+
+## Résolvante
+
+Pour un opérateur fermé $A$, un nombre complexe $z$ appartient à l’ensemble résolvant $\rho(A)$ si
+
+$$
+A-zI:D(A)\to H
+$$
+
+est bijectif et si son inverse est borné.
+
+La résolvante est
+
+$$
+R(z;A)=(A-zI)^{-1}.
+$$
+
+## Spectre
+
+Le spectre est
+
+$$
+\boxed{\sigma(A)=\mathbb C\setminus\rho(A).}
+$$
+
+En dimension finie, le spectre est l’ensemble des valeurs propres. En dimension infinie, un point spectral peut ne correspondre à aucun vecteur propre de $H$.
+
+# Spectre discret et continu
+
+## Valeur propre
+
+$\lambda$ est une valeur propre s’il existe
+
+$$
+0\neq\psi\in D(A)
+$$
+
+tel que
+
+$$
+A\psi=\lambda\psi.
+$$
+
+## Spectre continu
+
+Pour l’opérateur de multiplication
+
+$$
+(M_xf)(x)=xf(x)
+$$
+
+sur $L^2(\mathbb R)$, le spectre est $\mathbb R$, mais il n’existe pas de fonction $L^2$ non nulle vérifiant
+
+$$
+xf(x)=\lambda f(x)
+$$
+
+presque partout. Une telle fonction devrait être concentrée au point $x=\lambda$.
+
+Les objets généralisés correspondants sont les distributions de Dirac du carnet 07.
+
+## Suites de Weyl : intuition
+
+Même sans vecteur propre, on peut construire des fonctions normalisées $\psi_n$ concentrées près de $\lambda$ telles que
+
+$$
+\|(A-\lambda)\psi_n\|\to0.
+$$
+
+Elles se comportent comme des vecteurs propres approximatifs.
+
+# Théorème spectral : aperçu
+
+Pour une matrice hermitienne,
+
+$$
+A=U^*DU.
+$$
+
+Pour un opérateur auto-adjoint, le théorème spectral remplace la somme discrète par une mesure spectrale :
+
+$$
+\boxed{
+A=\int_{\mathbb R}\lambda\,dE(\lambda).
+}
+$$
+
+Et pour une fonction mesurable $f$,
+
+$$
+f(A)=\int_{\mathbb R}f(\lambda)\,dE(\lambda).
+$$
+
+Cette écriture donne un sens à
+
+$$
+e^{-itA},
+\qquad
+(A-zI)^{-1},
+\qquad
+|A|^{1/2}.
+$$
+
+Le carnet n’en développe pas toute la preuve, mais en explique le rôle : étendre la diagonalisation à la dimension infinie et au spectre continu.
+
+# Fourier comme diagonalisation d’opérateurs
+
+Pour la dérivation,
+
+$$
+\widehat{f'}(k)=ik\widehat f(k).
+$$
+
+Pour le Laplacien,
+
+$$
+\widehat{-f''}(k)=k^2\widehat f(k).
+$$
+
+Ainsi, Fourier transforme ces opérateurs différentiels en opérateurs de multiplication.
+
+Mais la formule spectrale ne suffit pas à fixer le domaine. Par exemple,
+
+$$
+D(-\partial_x^2)
+=
+\{f\in L^2:k^2\widehat f(k)\in L^2\}
+=
+H^2(\mathbb R).
+$$
+
+Le domaine se lit comme une condition d’intégrabilité pondérée dans l’espace spectral.
+
+# Commutateurs et domaines
+
+Le commutateur formel
+
+$$
+[A,B]=AB-BA
+$$
+
+n’a de sens que sur les vecteurs appartenant aux domaines de $AB$ et $BA$.
+
+Pour position et impulsion,
+
+$$
+[X,P]f=i\hbar f
+$$
+
+sur un espace test comme $\mathcal S(\mathbb R)$.
+
+::: {.callout-warning title="Une identité formelle a un domaine"}
+Écrire $[X,P]=i\hbar I$ sans préciser un domaine commun masque une difficulté réelle. Le choix $\mathcal S$ fournit un cœur invariant commode.
+:::
+
+# Fonction de Green et résolvante
+
+L’équation
+
+$$
+(A-zI)u=f
+$$
+
+s’écrit
+
+$$
+u=R(z;A)f.
+$$
+
+Lorsque $R(z;A)$ possède une représentation intégrale,
+
+$$
+u(x)=\int G_z(x,y)f(y)dy,
+$$
+
+le noyau $G_z$ est la fonction de Green de la résolvante.
+
+Les singularités de $R(z;A)$ en fonction de $z$ révèlent le spectre.
+
+# Mini-lab : matrices de différences finies
+
+Une discrétisation transforme temporairement un opérateur différentiel en matrice. Elle illustre le rôle des conditions aux bords sans remplacer la théorie continue.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 120
+L = 1.0
+h = L/(N+1)
+
+A = (2*np.eye(N) - np.eye(N, k=1) - np.eye(N, k=-1))/h**2
+values, vectors = np.linalg.eigh(A)
+
+x = np.linspace(h, L-h, N)
+
+fig, ax = plt.subplots(figsize=(7, 4))
+for n in range(3):
+    mode = vectors[:, n]
+    mode = mode / np.max(np.abs(mode))
+    ax.plot(x, mode, label=f"mode {n+1}, λ≈{values[n]:.2f}")
+
+ax.set_xlabel("x")
+ax.set_ylabel("amplitude normalisée")
+ax.set_title("Premiers modes du Laplacien de Dirichlet discrétisé")
+ax.legend()
+plt.show()
+```
+
+# Synthèse
+
+::: {.callout-important title="À retenir"}
+- Un opérateur non borné est défini par sa formule et son domaine.
+- Le même opérateur différentiel avec des domaines différents peut avoir des spectres différents.
+- L’adjoint d’un opérateur non borné possède son propre domaine.
+- Symétrique ne signifie pas nécessairement auto-adjoint.
+- L’auto-adjonction garantit un spectre réel et une évolution unitaire.
+- Le spectre en dimension infinie ne se réduit pas aux valeurs propres.
+- Fourier diagonalise certains opérateurs, mais la condition de domaine demeure essentielle.
+:::
+
+# Vers le carnet suivant
+
+[Lire le carnet suivant : Dérivées faibles, espaces de Sobolev et méthodes variationnelles](Derivees_faibles_Sobolev.qmd).
+
+Les domaines naturels des opérateurs différentiels sont des espaces de Sobolev. Ils permettent de parler de dérivées lorsque les fonctions ne sont pas dérivables classiquement.
+
+Le dernier carnet de la collection réunira ainsi :
+
+- distributions ;
+- dérivées faibles ;
+- espaces de Hilbert ;
+- opérateurs ;
+- formulations variationnelles ;
+- solutions faibles des EDP.
+
+# Exercices guidés
+
+## Exercice 1 — Multiplication
+
+Déterminer le domaine maximal de
+
+$$
+(Mf)(x)=x^2f(x)
+$$
+
+sur $L^2(\mathbb R)$.
+
+## Exercice 2 — Non-bornitude
+
+Construire une suite normalisée montrant que $M_x$ est non borné.
+
+## Exercice 3 — Conditions aux bords
+
+Vérifier par intégration par parties la symétrie du Laplacien avec conditions de Dirichlet.
+
+## Exercice 4 — Spectre périodique
+
+Calculer les valeurs propres de $-i\partial_x$ sur $[0,L]$ avec
+
+$$
+f(L)=e^{i\theta}f(0).
+$$
+
+## Exercice 5 — Domaine spectral
+
+À l’aide de Fourier, montrer que le domaine naturel de $-\partial_x^2$ sur $\mathbb R$ est $H^2(\mathbb R)$.

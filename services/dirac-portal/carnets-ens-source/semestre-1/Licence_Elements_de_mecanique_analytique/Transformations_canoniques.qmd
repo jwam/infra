@@ -1,0 +1,41 @@
+---
+title: "Transformations canoniques"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Une transformation canonique est un changement de variables dans l'espace des phases qui preserve la forme des equations de Hamilton.
+:::
+
+## Changer de variables sans casser la structure
+
+Un changement quelconque de $(q,p)$ peut rendre les equations illisibles. Une transformation canonique preserve les crochets de Poisson fondamentaux :
+
+$$
+\{Q_i,P_j\}=\delta_{ij},
+\qquad
+\{Q_i,Q_j\}=0,
+\qquad
+\{P_i,P_j\}=0.
+$$
+
+## Pourquoi c'est utile
+
+On cherche souvent des variables ou la dynamique devient plus simple. Dans le meilleur cas, le hamiltonien depend seulement de nouveaux moments, et les nouvelles coordonnees evoluent lineairement.
+
+## Generatrices
+
+Les transformations canoniques peuvent etre decrites par des fonctions generatrices. Elles jouent le role d'un potentiel pour le changement de variables.
+
+## A retenir
+
+- Canonique signifie : preserve la structure hamiltonienne.
+- Les crochets de Poisson sont le test naturel.
+- Ces transformations preparent Hamilton-Jacobi et les variables action-angle.
+
+## Liens utiles
+
+- [Crochets de Poisson](Crochets_de_Poisson.qmd)
+- [Hamilton-Jacobi](Hamilton_Jacobi.qmd)

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1450" viewBox="0 0 760 1450" role="img" aria-labelledby="title desc">
+  <title id="title">Inverser une CNOT par changement de couleur</title>
+  <desc id="desc">Cinq étapes verticales traduisent une CNOT entourée de Hadamard en spiders, insèrent une paire de Hadamard sur la connexion interne, changent les couleurs, puis reconnaissent la CNOT inversée.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+  <style>
+    .outer{fill:#fff;stroke:#b9c2c8;stroke-width:2}
+    .panel{fill:#f8fafb;stroke:#cbd2d7;stroke-width:2}
+    .wire{stroke:#222;stroke-width:4;fill:none}
+    .gate{fill:#fff;stroke:#244d61;stroke-width:3}
+    .z{fill:#4caf68;stroke:#176b31;stroke-width:3.5}
+    .x{fill:#e4616b;stroke:#8d202b;stroke-width:3.5}
+    .title{font:700 28px system-ui,sans-serif;fill:#13242d}
+    .head{font:700 22px system-ui,sans-serif;fill:#173746}
+    .label{font:20px system-ui,sans-serif;fill:#25343b}
+    .node{font:700 17px system-ui,sans-serif;fill:#fff}
+    .h{font:700 19px system-ui,sans-serif;fill:#173746}
+    .rule{font:700 19px system-ui,sans-serif;fill:#7a3d00}
+  </style>
+  <rect x="10" y="10" width="740" height="1430" rx="22" class="outer"/>
+  <text x="380" y="48" text-anchor="middle" class="title">Chaque flèche applique une seule règle</text>
+
+  <rect x="45" y="72" width="670" height="210" rx="16" class="panel"/>
+  <text x="70" y="105" class="head">1 · Circuit de départ</text>
+  <line x1="105" y1="165" x2="655" y2="165" class="wire"/>
+  <line x1="105" y1="235" x2="655" y2="235" class="wire"/>
+  <rect x="145" y="139" width="52" height="52" rx="6" class="gate"/>
+  <rect x="145" y="209" width="52" height="52" rx="6" class="gate"/>
+  <rect x="560" y="139" width="52" height="52" rx="6" class="gate"/>
+  <rect x="560" y="209" width="52" height="52" rx="6" class="gate"/>
+  <text x="171" y="173" text-anchor="middle" class="h">H</text>
+  <text x="171" y="243" text-anchor="middle" class="h">H</text>
+  <text x="586" y="173" text-anchor="middle" class="h">H</text>
+  <text x="586" y="243" text-anchor="middle" class="h">H</text>
+  <circle cx="380" cy="165" r="9" fill="#222"/>
+  <line x1="380" y1="174" x2="380" y2="235" class="wire"/>
+  <circle cx="380" cy="235" r="22" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="364" y1="235" x2="396" y2="235" class="wire"/>
+  <line x1="380" y1="219" x2="380" y2="251" class="wire"/>
+
+  <line x1="380" y1="285" x2="380" y2="320" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="312" class="rule">traduire CNOT</text>
+
+  <rect x="45" y="330" width="670" height="210" rx="16" class="panel"/>
+  <text x="70" y="363" class="head">2 · La porte est ouverte en deux spiders</text>
+  <line x1="105" y1="423" x2="655" y2="423" class="wire"/>
+  <line x1="105" y1="493" x2="655" y2="493" class="wire"/>
+  <rect x="145" y="397" width="52" height="52" rx="6" class="gate"/>
+  <rect x="145" y="467" width="52" height="52" rx="6" class="gate"/>
+  <rect x="560" y="397" width="52" height="52" rx="6" class="gate"/>
+  <rect x="560" y="467" width="52" height="52" rx="6" class="gate"/>
+  <text x="171" y="431" text-anchor="middle" class="h">H</text>
+  <text x="171" y="501" text-anchor="middle" class="h">H</text>
+  <text x="586" y="431" text-anchor="middle" class="h">H</text>
+  <text x="586" y="501" text-anchor="middle" class="h">H</text>
+  <circle cx="380" cy="423" r="24" class="z"/>
+  <circle cx="380" cy="493" r="24" class="x"/>
+  <text x="380" y="429" text-anchor="middle" class="node">Z</text>
+  <text x="380" y="499" text-anchor="middle" class="node">X</text>
+  <line x1="380" y1="447" x2="380" y2="469" class="wire"/>
+  <text x="650" y="388" text-anchor="end" class="label">facteur √2</text>
+
+  <line x1="380" y1="543" x2="380" y2="578" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="570" class="rule">insérer H² = I₂</text>
+
+  <rect x="45" y="588" width="670" height="250" rx="16" class="panel"/>
+  <text x="70" y="621" class="head">3 · Chaque spider est entouré de Hadamard</text>
+  <line x1="105" y1="665" x2="655" y2="665" class="wire"/>
+  <line x1="105" y1="805" x2="655" y2="805" class="wire"/>
+  <rect x="145" y="639" width="52" height="52" rx="6" class="gate"/>
+  <rect x="145" y="779" width="52" height="52" rx="6" class="gate"/>
+  <rect x="560" y="639" width="52" height="52" rx="6" class="gate"/>
+  <rect x="560" y="779" width="52" height="52" rx="6" class="gate"/>
+  <text x="171" y="673" text-anchor="middle" class="h">H</text>
+  <text x="171" y="813" text-anchor="middle" class="h">H</text>
+  <text x="586" y="673" text-anchor="middle" class="h">H</text>
+  <text x="586" y="813" text-anchor="middle" class="h">H</text>
+  <circle cx="380" cy="665" r="24" class="z"/>
+  <circle cx="380" cy="805" r="24" class="x"/>
+  <text x="380" y="671" text-anchor="middle" class="node">Z</text>
+  <text x="380" y="811" text-anchor="middle" class="node">X</text>
+  <line x1="380" y1="689" x2="380" y2="700" class="wire"/>
+  <rect x="356" y="700" width="48" height="30" rx="5" class="gate"/>
+  <text x="380" y="722" text-anchor="middle" class="h">H</text>
+  <line x1="380" y1="730" x2="380" y2="742" class="wire"/>
+  <rect x="356" y="742" width="48" height="30" rx="5" class="gate"/>
+  <text x="380" y="764" text-anchor="middle" class="h">H</text>
+  <line x1="380" y1="772" x2="380" y2="781" class="wire"/>
+
+  <line x1="380" y1="841" x2="380" y2="876" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="868" class="rule">changer les couleurs</text>
+
+  <rect x="45" y="886" width="670" height="200" rx="16" class="panel"/>
+  <text x="70" y="919" class="head">4 · Les rôles Z et X sont échangés</text>
+  <line x1="105" y1="978" x2="655" y2="978" class="wire"/>
+  <line x1="105" y1="1048" x2="655" y2="1048" class="wire"/>
+  <circle cx="380" cy="978" r="24" class="x"/>
+  <circle cx="380" cy="1048" r="24" class="z"/>
+  <text x="380" y="984" text-anchor="middle" class="node">X</text>
+  <text x="380" y="1054" text-anchor="middle" class="node">Z</text>
+  <line x1="380" y1="1002" x2="380" y2="1024" class="wire"/>
+  <text x="650" y="948" text-anchor="end" class="label">même facteur √2</text>
+
+  <line x1="380" y1="1089" x2="380" y2="1124" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="1116" class="rule">reconnaître CNOT</text>
+
+  <rect x="45" y="1134" width="670" height="230" rx="16" class="panel"/>
+  <text x="70" y="1167" class="head">5 · Contrôle et cible sont inversés</text>
+  <line x1="105" y1="1240" x2="655" y2="1240" class="wire"/>
+  <line x1="105" y1="1310" x2="655" y2="1310" class="wire"/>
+  <circle cx="380" cy="1310" r="9" fill="#222"/>
+  <line x1="380" y1="1262" x2="380" y2="1301" class="wire"/>
+  <circle cx="380" cy="1240" r="22" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="364" y1="1240" x2="396" y2="1240" class="wire"/>
+  <line x1="380" y1="1224" x2="380" y2="1256" class="wire"/>
+  <text x="380" y="1408" text-anchor="middle" class="head">(H⊗H) CNOT(1→2) (H⊗H) = CNOT(2→1)</text>
+</svg>

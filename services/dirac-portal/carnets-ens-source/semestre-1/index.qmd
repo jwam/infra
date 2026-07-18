@@ -1,0 +1,74 @@
+---
+title: "Semestre 1"
+---
+
+[← Retour aux Carnets ENS](../index.qmd){.nav-return}
+
+Le premier semestre rassemble ici les cours L3 **Automne - Hiver** du departement de physique de l'ENS-PSL.
+Chaque cours dispose d'une page d'accueil courte : objectif, contexte, enseignant(s) et liens officiels.
+Les carnets evoluent plus vite et sont listes dans les pages de cours et dans la navigation.
+
+[Voir la liste officielle ENS-PSL](https://www.phys.ens.psl.eu/fr/cours?f%5B0%5D=diplome%3A189&f%5B1%5D=saison%3A125){target="_blank" rel="noopener"}
+
+## Cours
+
+::: {.course-list}
+::: {.course-card}
+### [Mathématiques pour physiciens](Licence_Mathematiques_pour_physiciens/index.qmd)
+
+9 ECTS · Analyse, mesure, probabilites, analyse complexe et analyse fonctionnelle.
+:::
+
+::: {.course-card}
+### [Mécanique quantique I](Licence_Mecanique_quantique_I/index.qmd)
+
+9 ECTS · Etats, observables, spin, intrication, espace de Hilbert et equation de Schrodinger.
+:::
+
+::: {.course-card}
+### [Éléments de mécanique analytique](Licence_Elements_de_mecanique_analytique/index.qmd)
+
+6 ECTS · Principe de moindre action, formulations lagrangienne et hamiltonienne.
+:::
+
+::: {.course-card}
+### [Mécanique des milieux continus](Licence_Mecanique_des_milieux_continus/index.qmd)
+
+6 ECTS · Tenseurs, ondes, instabilites et description continue de la matiere.
+:::
+
+::: {.course-card}
+### [Physique statistique des systèmes en équilibre](Licence_Physique_statistique_des_systemes_en_equilibre/index.qmd)
+
+9 ECTS · Ensembles statistiques, thermodynamique, interactions et transitions de phase.
+:::
+
+::: {.course-card}
+### [Physique expérimentale I et II](Licence_Physique_experimentale_I_et_II/index.qmd)
+
+6 ECTS · Culture experimentale, instrumentation et confrontation modele-mesure.
+:::
+
+::: {.course-card}
+### [Python pour scientifiques I](Licence_Python_pour_scientifiques_I/index.qmd)
+
+3 ECTS · Donnees, calcul numerique, ajustement, incertitudes et analyse spectrale.
+:::
+
+::: {.course-card}
+### [Immersion en laboratoire](Licence_Immersion_en_laboratoire/index.qmd)
+
+6 ECTS · Premiere experience de recherche en laboratoire.
+:::
+
+::: {.course-card}
+### [International Physicist Tournament](Licence_International_Physicist_Tournament/index.qmd)
+
+6 ECTS · Preparation collective de problemes ouverts de physique.
+:::
+:::
+
+## Methode
+
+Les pages de cours donnent les reperes stables.
+Les carnets narratifs viennent ensuite approfondir les notions qui meritent un traitement autonome.

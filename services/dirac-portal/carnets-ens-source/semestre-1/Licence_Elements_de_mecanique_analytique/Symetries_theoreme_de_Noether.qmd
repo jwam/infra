@@ -1,0 +1,43 @@
+---
+title: "Symétries et théorème de Noether"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Le theoreme de Noether relie deux idees fondamentales : a chaque symetrie continue de l'action correspond une quantite conservee.
+:::
+
+## Exemples essentiels
+
+| Symetrie | Quantite conservee |
+|---|---|
+| translation dans le temps | energie |
+| translation dans l'espace | impulsion |
+| rotation | moment cinetique |
+
+Ce tableau n'est pas une coincidence. Il exprime une structure profonde de la mecanique.
+
+## Symetrie de l'action
+
+Une transformation est une symetrie si elle laisse l'action invariante, eventuellement a un terme de bord pres.
+
+Ce n'est pas seulement une symetrie des equations finales : c'est une symetrie du principe variationnel.
+
+## Pourquoi c'est central
+
+Noether donne une methode pour trouver les constantes du mouvement sans resoudre les equations.
+
+En physique moderne, cette idee devient omnipresente : mecanique classique, champs, relativite, particules, quantique.
+
+## A retenir
+
+- Une symetrie continue donne une conservation.
+- L'action est l'objet naturel sur lequel tester la symetrie.
+- Les constantes du mouvement organisent l'espace des solutions.
+
+## Liens utiles
+
+- [Principe de moindre action](Principe_de_moindre_action.qmd)
+- [Crochets de Poisson](Crochets_de_Poisson.qmd)

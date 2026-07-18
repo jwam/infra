@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1370" viewBox="0 0 760 1370" role="img" aria-labelledby="title desc">
+  <title id="title">Préparation de l’état GHZ par fusion ZX</title>
+  <desc id="desc">Un circuit part de trois qubits zéro, applique un Hadamard et deux CNOT. Sa traduction ZX fusionne progressivement en un spider vert à trois sorties avec le facteur un sur racine de deux.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+  <style>
+    .outer{fill:#fff;stroke:#b9c2c8;stroke-width:2}
+    .panel{fill:#f8fafb;stroke:#cbd2d7;stroke-width:2}
+    .wire{stroke:#222;stroke-width:4;fill:none}
+    .gate{fill:#fff;stroke:#244d61;stroke-width:3}
+    .z{fill:#4caf68;stroke:#176b31;stroke-width:3.5}
+    .x{fill:#e4616b;stroke:#8d202b;stroke-width:3.5}
+    .title{font:700 28px system-ui,sans-serif;fill:#13242d}
+    .head{font:700 22px system-ui,sans-serif;fill:#173746}
+    .label{font:20px system-ui,sans-serif;fill:#25343b}
+    .node{font:700 17px system-ui,sans-serif;fill:#fff}
+    .math{font:22px Georgia,serif;fill:#1f2a30}
+    .small{font:18px system-ui,sans-serif;fill:#46545b}
+    .rule{font:700 19px system-ui,sans-serif;fill:#7a3d00}
+  </style>
+  <rect x="10" y="10" width="740" height="1350" rx="22" class="outer"/>
+  <text x="380" y="48" text-anchor="middle" class="title">Du circuit à la corrélation GHZ</text>
+
+  <rect x="40" y="75" width="680" height="300" rx="17" class="panel"/>
+  <text x="68" y="110" class="head">1 · Circuit de préparation</text>
+  <text x="72" y="176" class="math">|0⟩</text>
+  <text x="72" y="246" class="math">|0⟩</text>
+  <text x="72" y="316" class="math">|0⟩</text>
+  <line x1="125" y1="168" x2="660" y2="168" class="wire"/>
+  <line x1="125" y1="238" x2="660" y2="238" class="wire"/>
+  <line x1="125" y1="308" x2="660" y2="308" class="wire"/>
+  <rect x="180" y="140" width="56" height="56" rx="6" class="gate"/>
+  <text x="208" y="176" text-anchor="middle" class="head">H</text>
+  <circle cx="370" cy="168" r="9" fill="#222"/>
+  <line x1="370" y1="177" x2="370" y2="238" class="wire"/>
+  <circle cx="370" cy="238" r="22" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="354" y1="238" x2="386" y2="238" class="wire"/>
+  <line x1="370" y1="222" x2="370" y2="254" class="wire"/>
+  <circle cx="535" cy="168" r="9" fill="#222"/>
+  <line x1="535" y1="177" x2="535" y2="308" class="wire"/>
+  <circle cx="535" cy="308" r="22" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="519" y1="308" x2="551" y2="308" class="wire"/>
+  <line x1="535" y1="292" x2="535" y2="324" class="wire"/>
+
+  <line x1="380" y1="378" x2="380" y2="418" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="408" class="rule">traduire</text>
+
+  <rect x="40" y="428" width="680" height="370" rx="17" class="panel"/>
+  <text x="68" y="463" class="head">2 · États initiaux et CNOT en spiders</text>
+  <line x1="175" y1="555" x2="660" y2="555" class="wire"/>
+  <line x1="175" y1="645" x2="660" y2="645" class="wire"/>
+  <line x1="175" y1="735" x2="660" y2="735" class="wire"/>
+  <circle cx="150" cy="555" r="25" class="z"/>
+  <circle cx="150" cy="645" r="25" class="x"/>
+  <circle cx="150" cy="735" r="25" class="x"/>
+  <text x="150" y="562" text-anchor="middle" class="node">Z</text>
+  <text x="150" y="652" text-anchor="middle" class="node">X</text>
+  <text x="150" y="742" text-anchor="middle" class="node">X</text>
+  <text x="105" y="520" text-anchor="middle" class="small">|+⟩</text>
+  <text x="105" y="620" text-anchor="middle" class="small">|0⟩</text>
+  <text x="105" y="710" text-anchor="middle" class="small">|0⟩</text>
+  <circle cx="360" cy="555" r="24" class="z"/>
+  <circle cx="360" cy="645" r="24" class="x"/>
+  <text x="360" y="562" text-anchor="middle" class="node">Z</text>
+  <text x="360" y="652" text-anchor="middle" class="node">X</text>
+  <line x1="360" y1="579" x2="360" y2="621" class="wire"/>
+  <circle cx="535" cy="555" r="24" class="z"/>
+  <circle cx="535" cy="735" r="24" class="x"/>
+  <text x="535" y="562" text-anchor="middle" class="node">Z</text>
+  <text x="535" y="742" text-anchor="middle" class="node">X</text>
+  <line x1="535" y1="579" x2="535" y2="711" class="wire"/>
+  <text x="680" y="503" text-anchor="end" class="small">facteur (1/√2)³(√2)²</text>
+  <text x="380" y="778" text-anchor="middle" class="small">vert : |+⟩ et contrôles · rouge : |0⟩ et cibles</text>
+
+  <line x1="380" y1="801" x2="380" y2="841" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="831" class="rule">fusionner les rouges</text>
+
+  <rect x="40" y="851" width="680" height="250" rx="17" class="panel"/>
+  <text x="68" y="886" class="head">3 · Les cibles deviennent des fils</text>
+  <line x1="175" y1="955" x2="650" y2="955" class="wire"/>
+  <circle cx="150" cy="955" r="25" class="z"/>
+  <text x="150" y="962" text-anchor="middle" class="node">Z</text>
+  <circle cx="350" cy="955" r="25" class="z"/>
+  <circle cx="520" cy="955" r="25" class="z"/>
+  <text x="350" y="962" text-anchor="middle" class="node">Z</text>
+  <text x="520" y="962" text-anchor="middle" class="node">Z</text>
+  <path d="M350 980 C390 1015 450 1025 650 1025" class="wire"/>
+  <path d="M520 980 C550 1045 585 1070 650 1070" class="wire"/>
+  <text x="380" y="1087" text-anchor="middle" class="small">les trois spiders verts sont maintenant connectés</text>
+
+  <line x1="380" y1="1104" x2="380" y2="1144" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="400" y="1134" class="rule">fusionner les verts</text>
+
+  <rect x="40" y="1154" width="680" height="160" rx="17" class="panel"/>
+  <text x="68" y="1189" class="head">4 · Un seul spider à trois sorties</text>
+  <circle cx="330" cy="1245" r="30" class="z"/>
+  <text x="330" y="1253" text-anchor="middle" class="node">Z</text>
+  <path d="M360 1245 C430 1245 470 1208 650 1208" class="wire"/>
+  <line x1="360" y1="1245" x2="650" y2="1245" class="wire"/>
+  <path d="M360 1245 C430 1245 470 1282 650 1282" class="wire"/>
+  <text x="275" y="1300" text-anchor="middle" class="math">1/√2</text>
+  <text x="380" y="1342" text-anchor="middle" class="head">(1/√2)(|000⟩ + |111⟩)</text>
+</svg>

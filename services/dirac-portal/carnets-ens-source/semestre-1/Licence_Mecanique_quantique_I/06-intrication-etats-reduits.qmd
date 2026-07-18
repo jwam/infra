@@ -1,0 +1,1270 @@
+---
+title: "Intrication et états réduits"
+subtitle: "De la paire de Bell à la matrice densité"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 05 · Deux systèmes quantiques](05-produit-tensoriel-systemes-composes.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[07 · Le test de Bell →](07-epr-bell.qmd)
+:::
+::::
+
+# Deux sources qui se ressemblent
+
+Le carnet précédent a préparé l’état
+
+$$
+|\Phi^+\rangle
+=
+\frac{|HH\rangle+|VV\rangle}{\sqrt2}
+$$
+
+à partir de deux systèmes initialement séparés. Cet état n’est pas un produit. Pour comprendre ce que cela change, comparons-le à une source beaucoup plus ordinaire.
+
+Deux photons suivent les trajets $A$ et $B$. Chacun rencontre un analyseur de polarisation, et l’acquisition enregistre les deux résultats du même essai. Les analyseurs peuvent être réglés dans la base $H/V$ ou dans la base diagonale
+
+$$
+|D\rangle
+=
+\frac{|H\rangle+|V\rangle}{\sqrt2},
+\qquad
+|A\rangle
+=
+\frac{|H\rangle-|V\rangle}{\sqrt2}.
+$$
+
+Nous comparons deux préparations :
+
+- la **source C** émet aléatoirement $|HH\rangle$ ou $|VV\rangle$, avec probabilité $1/2$ pour chaque possibilité ;
+- la **source Q** émet à chaque essai le même état cohérent $|\Phi^+\rangle$.
+
+![](assets/two-sources-correlations.svg){fig-alt="Deux sources de paires sont comparées. La première choisit aléatoirement entre HH et VV. La seconde prépare la superposition cohérente Phi plus. Les paires sont envoyées vers deux analyseurs." fig-cap="Une corrélation statistique et une superposition cohérente peuvent donner les mêmes comptages dans une base. Il faut changer la mesure pour les distinguer." width=100%}
+
+# 1. Dans la base $H/V$, les deux sources sont indiscernables
+
+Pour la source C,
+
+$$
+P_C(HH)=P_C(VV)=\frac12,
+$$
+
+$$
+P_C(HV)=P_C(VH)=0.
+$$
+
+Pour la source Q, les amplitudes de $HH$ et $VV$ valent $1/\sqrt2$. La règle de Born donne exactement les mêmes probabilités.
+
+Deux séries idéales de $1000$ paires pourraient produire :
+
+| source | $HH$ | $HV$ | $VH$ | $VV$ |
+|---|---:|---:|---:|---:|
+| C : choix aléatoire | 506 | 0 | 0 | 494 |
+| Q : état $|\Phi^+\rangle$ | 493 | 0 | 0 | 507 |
+
+Les différences entre $506$ et $493$ sont de simples fluctuations de comptage. Dans les deux cas :
+
+- Alice obtient $H$ ou $V$ avec probabilité $1/2$ ;
+- Bob obtient $H$ ou $V$ avec probabilité $1/2$ ;
+- leurs résultats sont toujours identiques.
+
+Une corrélation parfaite dans une base ne permet donc pas de conclure à l’intrication.
+
+# 2. Tourner les analyseurs révèle la cohérence
+
+## 2.1 Ce que devient la source classique
+
+Les relations inverses sont
+
+$$
+|H\rangle
+=
+\frac{|D\rangle+|A\rangle}{\sqrt2},
+\qquad
+|V\rangle
+=
+\frac{|D\rangle-|A\rangle}{\sqrt2}.
+$$
+
+Ainsi,
+
+$$
+|HH\rangle
+=
+\frac12
+\left(
+|DD\rangle+|DA\rangle+|AD\rangle+|AA\rangle
+\right),
+$$
+
+et
+
+$$
+|VV\rangle
+=
+\frac12
+\left(
+|DD\rangle-|DA\rangle-|AD\rangle+|AA\rangle
+\right).
+$$
+
+Lorsqu’un essai de la source C contient réellement $HH$, les quatre résultats diagonaux ont chacun la probabilité $1/4$. Il en va de même pour $VV$ : les signes changent, mais les modules carrés ne changent pas.
+
+Après moyenne sur les deux préparations,
+
+$$
+\boxed{
+P_C(DD)=P_C(DA)=P_C(AD)=P_C(AA)=\frac14.
+}
+$$
+
+La corrélation observée dans la base $H/V$ a disparu.
+
+## 2.2 Ce que devient l’état cohérent
+
+Pour la source Q, les deux développements appartiennent au même ket et leurs amplitudes s’ajoutent :
+
+$$
+\begin{aligned}
+|\Phi^+\rangle
+&=
+\frac{|HH\rangle+|VV\rangle}{\sqrt2}\\[4pt]
+&=
+\frac{|DD\rangle+|AA\rangle}{\sqrt2}.
+\end{aligned}
+$$
+
+Les amplitudes de $DA$ et $AD$ s’annulent. Nous obtenons
+
+$$
+\boxed{
+P_Q(DD)=P_Q(AA)=\frac12,
+\qquad
+P_Q(DA)=P_Q(AD)=0.
+}
+$$
+
+Voici des comptages possibles :
+
+| source | $DD$ | $DA$ | $AD$ | $AA$ |
+|---|---:|---:|---:|---:|
+| C : choix aléatoire | 247 | 256 | 251 | 246 |
+| Q : état $|\Phi^+\rangle$ | 512 | 0 | 0 | 488 |
+
+Les deux sources, indiscernables dans la première base, deviennent immédiatement différentes dans la seconde.
+
+::: {.callout-important title="Corrélation classique et cohérence globale"}
+Dans la source C, $HH$ et $VV$ appartiennent à des essais différents : leurs amplitudes ne peuvent pas interférer. Dans la source Q, elles sont deux composantes du même état ; après changement de base, certaines amplitudes s’ajoutent et d’autres s’annulent.
+:::
+
+## 2.3 Une phase invisible localement
+
+Considérons
+
+$$
+|\Phi_\varphi\rangle
+=
+\frac{|HH\rangle+e^{i\varphi}|VV\rangle}{\sqrt2}.
+$$
+
+Dans la base $H/V$, toutes les valeurs de $\varphi$ donnent les mêmes probabilités. Dans la base $D/A$,
+
+$$
+\boxed{
+P(DD)=P(AA)
+=
+\frac{1+\cos\varphi}{4},
+}
+$$
+
+$$
+\boxed{
+P(DA)=P(AD)
+=
+\frac{1-\cos\varphi}{4}.
+}
+$$
+
+La phase n’est visible dans aucun des deux laboratoires pris séparément. Elle apparaît dans la manière dont leurs résultats se corrèlent.
+
+# 3. État produit et état intriqué
+
+Un état pur bipartite est **produit** s’il existe deux kets tels que
+
+$$
+|\Psi\rangle
+=
+|\psi\rangle_A\otimes|\phi\rangle_B.
+$$
+
+Sinon, il est **intriqué**.
+
+Pour deux qubits,
+
+$$
+|\Psi\rangle
+=
+c_{00}|00\rangle+c_{01}|01\rangle
++c_{10}|10\rangle+c_{11}|11\rangle
+$$
+
+est produit si et seulement si
+
+$$
+\boxed{
+c_{00}c_{11}-c_{01}c_{10}=0.
+}
+$$
+
+Ainsi,
+
+$$
+|+\rangle|+\rangle
+=
+\frac12
+\left(
+|00\rangle+|01\rangle+|10\rangle+|11\rangle
+\right)
+$$
+
+reste produit malgré ses quatre termes, tandis que
+
+$$
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2}
+$$
+
+est intriqué.
+
+Les quatre **états de Bell**
+
+$$
+|\Phi^\pm\rangle
+=
+\frac{|00\rangle\pm|11\rangle}{\sqrt2},
+$$
+
+$$
+|\Psi^\pm\rangle
+=
+\frac{|01\rangle\pm|10\rangle}{\sqrt2}
+$$
+
+forment une base orthonormée de l’espace de deux qubits. Ils possèdent des corrélations différentes, mais le même degré maximal d’intrication.
+
+::: {.callout-warning title="L’intrication n’est pas « beaucoup de corrélation »"}
+Une source classique peut être parfaitement corrélée dans une base. L’intrication est l’impossibilité de factoriser l’état pur global. Ses conséquences se révèlent en comparant plusieurs mesures incompatibles.
+:::
+
+# 4. Quel état attribuer à une seule partie ?
+
+Considérons à nouveau
+
+$$
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2}.
+$$
+
+Si Alice mesure dans la base $0/1$ sans connaître le résultat de Bob,
+
+$$
+P_A(0)=P_A(1)=\frac12.
+$$
+
+Comme
+
+$$
+|\Phi^+\rangle
+=
+\frac{|++\rangle+|--\rangle}{\sqrt2},
+$$
+
+elle obtient aussi
+
+$$
+P_A(+)=P_A(-)=\frac12.
+$$
+
+En fait, toute mesure binaire sur $A$ donne deux résultats équiprobables. Aucun axe de la sphère de Bloch n’est privilégié.
+
+Or tout ket pur d’un qubit correspond à un point de la sphère de Bloch. Il existe toujours une base dans laquelle ce ket donne un résultat certain. Aucun ket de $\mathbb C^2$ ne peut donc reproduire les statistiques locales d’Alice.
+
+::: {.callout-note title="Ce qui manque, et ce qui ne manque pas"}
+Le ket global est parfaitement connu et la mécanique quantique fournit toutes les probabilités locales. Seule échoue l’idée qu’une partie d’un état intriqué doit posséder son propre ket pur.
+:::
+
+Nous cherchons un objet qui rassemble toutes les prédictions accessibles à Alice, sans lui attribuer artificiellement un état pur.
+
+# 5. L’opérateur densité
+
+## 5.1 Réécrire les prédictions d’un ket
+
+Pour un état pur $|\psi\rangle$ et une observable $M$,
+
+$$
+\langle M\rangle_\psi
+=
+\langle\psi|M|\psi\rangle.
+$$
+
+Dans une base orthonormée $(|k\rangle)$, la trace d’un opérateur est
+
+$$
+\operatorname{Tr}(A)
+=
+\sum_k\langle k|A|k\rangle.
+$$
+
+Cette somme ne dépend pas de la base choisie. En regroupant le ket et le bra dans l’opérateur
+
+$$
+\rho_\psi
+=
+|\psi\rangle\langle\psi|,
+$$
+
+nous trouvons
+
+$$
+\begin{aligned}
+\operatorname{Tr}(\rho_\psi M)
+&=
+\sum_k
+\langle k|\psi\rangle
+\langle\psi|M|k\rangle\\[4pt]
+&=
+\langle\psi|M
+\left(
+\sum_k|k\rangle\langle k|
+\right)
+|\psi\rangle\\[4pt]
+&=
+\langle\psi|M|\psi\rangle.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\langle M\rangle_\psi
+=
+\operatorname{Tr}(\rho_\psi M).
+}
+$$
+
+De même, pour un résultat associé au projecteur $P_a$,
+
+$$
+\boxed{
+P(a)
+=
+\operatorname{Tr}(\rho_\psi P_a)
+=
+|\langle a|\psi\rangle|^2.
+}
+$$
+
+La règle de Born n’a pas changé ; elle a reçu une écriture qui pourra être généralisée.
+
+## 5.2 Une source statistique
+
+Supposons qu’une source émette $|\psi_j\rangle$ avec probabilité $p_j$. La moyenne observée est
+
+$$
+\sum_jp_j\langle\psi_j|M|\psi_j\rangle
+=
+\operatorname{Tr}
+\left[
+\left(
+\sum_jp_j|\psi_j\rangle\langle\psi_j|
+\right)M
+\right].
+$$
+
+Nous définissons donc
+
+$$
+\boxed{
+\rho
+=
+\sum_jp_j|\psi_j\rangle\langle\psi_j|.
+}
+$$
+
+Un opérateur densité vérifie
+
+$$
+\boxed{
+\rho^\dagger=\rho,
+\qquad
+\rho\geq0,
+\qquad
+\operatorname{Tr}\rho=1.
+}
+$$
+
+L’hermiticité garantit des valeurs moyennes réelles, la positivité interdit les probabilités négatives et la trace $1$ normalise la somme des probabilités.
+
+## 5.3 Superposition ou mélange
+
+Pour
+
+$$
+|+\rangle
+=
+\frac{|0\rangle+|1\rangle}{\sqrt2},
+$$
+
+l’opérateur densité est
+
+$$
+\rho_+
+=
+|+\rangle\langle+|
+=
+\frac12
+\begin{pmatrix}
+1&1\\
+1&1
+\end{pmatrix}.
+$$
+
+Une source qui choisit $|0\rangle$ ou $|1\rangle$ avec probabilité $1/2$ donne au contraire
+
+$$
+\rho_{\mathrm{mél}}
+=
+\frac12|0\rangle\langle0|
++\frac12|1\rangle\langle1|
+=
+\frac12
+\begin{pmatrix}
+1&0\\
+0&1
+\end{pmatrix}
+=
+\frac I2.
+$$
+
+Les deux sources donnent $0$ ou $1$ avec probabilité $1/2$. Mais dans la base $+/-$,
+
+$$
+P_+(+)=1,
+\qquad
+P_{\mathrm{mél}}(+)=\frac12.
+$$
+
+![](assets/density-matrix-coherence.svg){fig-alt="Une matrice densité deux par deux dont les éléments diagonaux représentent les probabilités dans la base choisie et les éléments hors diagonale les cohérences sensibles aux changements de base." fig-cap="Dans une base donnée, la diagonale donne les populations et les termes hors diagonale conservent les cohérences nécessaires aux interférences. Cette distinction dépend de la base." width=78%}
+
+## 5.4 Pureté et boule de Bloch
+
+La quantité
+
+$$
+\boxed{
+\gamma=\operatorname{Tr}(\rho^2)
+}
+$$
+
+est appelée **pureté**. En dimension deux,
+
+$$
+\frac12\leq\gamma\leq1.
+$$
+
+Un état pur vérifie $\gamma=1$ ; l’état maximalement mélangé $I/2$ vérifie $\gamma=1/2$.
+
+Tout état d’un qubit peut s’écrire
+
+$$
+\boxed{
+\rho
+=
+\frac12
+\left(
+I+\mathbf r\cdot\boldsymbol\sigma
+\right),
+\qquad
+\|\mathbf r\|\leq1.
+}
+$$
+
+Les états purs occupent la surface de la sphère de Bloch, les états mixtes son intérieur, et $I/2$ son centre.
+
+# 6. Oublier $B$ : la trace partielle
+
+## 6.1 Le cahier des charges
+
+Soit $\rho_{AB}$ l’état global. L’état local $\rho_A$ doit reproduire la valeur moyenne de toute observable accessible à Alice :
+
+$$
+\boxed{
+\operatorname{Tr}_A(\rho_A M_A)
+=
+\operatorname{Tr}_{AB}
+\left[
+\rho_{AB}(M_A\otimes I_B)
+\right].
+}
+$$
+
+Cette condition détermine $\rho_A$. On le note
+
+$$
+\boxed{
+\rho_A
+=
+\operatorname{Tr}_B(\rho_{AB}).
+}
+$$
+
+Prendre la trace partielle sur $B$ signifie sommer sur une base complète des résultats de $B$, exactement comme une probabilité marginale somme sur les résultats que l’on ne regarde pas.
+
+## 6.2 La règle de calcul
+
+Dans une base produit,
+
+$$
+\boxed{
+\operatorname{Tr}_B
+\left(
+|i\rangle\langle k|
+\otimes
+|j\rangle\langle\ell|
+\right)
+=
+\langle\ell|j\rangle
+|i\rangle\langle k|.
+}
+$$
+
+Pour une base orthonormée, $\langle\ell|j\rangle=\delta_{\ell j}$. Les termes dont les indices de $B$ diffèrent disparaissent.
+
+En composantes,
+
+$$
+\boxed{
+(\rho_A)_{ik}
+=
+\sum_j
+(\rho_{AB})_{ij,kj}.
+}
+$$
+
+![](assets/partial-trace-map.svg){fig-alt="Une matrice globale indexée par deux indices de ligne et deux indices de colonne est réduite en sommant les termes dont les deux indices du système B sont égaux." fig-cap="La trace partielle identifie les indices bra et ket du système ignoré puis les somme. Il reste un opérateur agissant sur $A$." width=92%}
+
+## 6.3 Calcul pour la paire de Bell
+
+L’opérateur global est
+
+$$
+\begin{aligned}
+\rho_{AB}
+&=
+|\Phi^+\rangle\langle\Phi^+|\\[4pt]
+&=
+\frac12
+\bigl(
+|00\rangle\langle00|
++|00\rangle\langle11|\\
+&\qquad
++|11\rangle\langle00|
++|11\rangle\langle11|
+\bigr).
+\end{aligned}
+$$
+
+Traçons sur $B$ terme par terme :
+
+$$
+\operatorname{Tr}_B(|00\rangle\langle00|)
+=
+|0\rangle\langle0|,
+$$
+
+$$
+\operatorname{Tr}_B(|00\rangle\langle11|)
+=
+\langle1|0\rangle
+|0\rangle\langle1|
+=0,
+$$
+
+$$
+\operatorname{Tr}_B(|11\rangle\langle00|)
+=0,
+$$
+
+$$
+\operatorname{Tr}_B(|11\rangle\langle11|)
+=
+|1\rangle\langle1|.
+$$
+
+Par conséquent,
+
+$$
+\boxed{
+\rho_A
+=
+\frac12
+\left(
+|0\rangle\langle0|
++|1\rangle\langle1|
+\right)
+=
+\frac I2.
+}
+$$
+
+De même,
+
+$$
+\rho_B=\frac I2.
+$$
+
+Le ket global contient des cohérences entre $|00\rangle$ et $|11\rangle$. Elles ne deviennent pas des cohérences locales, car les états correspondants de l’autre système sont orthogonaux. Elles subsistent dans les corrélations conjointes.
+
+::: {.callout-important title="Un tout pur peut avoir des parties mixtes"}
+La pureté globale vaut
+
+$$
+\operatorname{Tr}(\rho_{AB}^2)=1,
+$$
+
+alors que
+
+$$
+\operatorname{Tr}(\rho_A^2)
+=
+\operatorname{Tr}(\rho_B^2)
+=
+\frac12.
+$$
+
+Il n’y a pas contradiction : « pur » et « mixte » ne qualifient pas le même système.
+:::
+
+# 7. Le même état local peut cacher des situations globales différentes
+
+Considérons d’abord une source locale qui choisit $|0\rangle_A$ ou $|1\rangle_A$ avec probabilité $1/2$ :
+
+$$
+\rho_A^{\mathrm{source}}
+=
+\frac I2.
+$$
+
+Considérons ensuite la moitié $A$ d’une paire de Bell :
+
+$$
+\rho_A^{\mathrm{Bell}}
+=
+\operatorname{Tr}_B
+\left(
+|\Phi^+\rangle\langle\Phi^+|
+\right)
+=
+\frac I2.
+$$
+
+Aucune expérience réalisée uniquement sur $A$ ne distingue ces deux situations. Pour toute observable $M_A$,
+
+$$
+\operatorname{Tr}
+\left(
+\rho_A^{\mathrm{source}}M_A
+\right)
+=
+\operatorname{Tr}
+\left(
+\rho_A^{\mathrm{Bell}}M_A
+\right).
+$$
+
+Pourtant, les situations globales diffèrent :
+
+$$
+\rho_C
+=
+\frac12|00\rangle\langle00|
++\frac12|11\rangle\langle11|
+$$
+
+est un mélange, tandis que
+
+$$
+\rho_Q
+=
+|\Phi^+\rangle\langle\Phi^+|
+$$
+
+est pur. Les mesures conjointes dans la base $D/A$ les distinguent.
+
+::: {.callout-note title="Ce que signifie un état réduit"}
+L’état réduit contient toute l’information utilisable localement et rien de plus. Il ne permet pas, à lui seul, de reconstruire les corrélations avec un système extérieur.
+:::
+
+# 8. Résultat connu ou résultat ignoré
+
+## 8.1 Mesure sélective
+
+Alice mesure son photon dans la base $0/1$. Si elle obtient $0$, la projection de $|\Phi^+\rangle$ donne
+
+$$
+|\Phi^+\rangle
+\longrightarrow
+|00\rangle.
+$$
+
+Conditionnellement à ce résultat, Bob attribue à son photon l’état
+
+$$
+|0\rangle_B.
+$$
+
+Si Alice obtient $1$, Bob attribue $|1\rangle_B$. Chaque branche a la probabilité $1/2$.
+
+Il en va de même dans la base $+/-$ :
+
+$$
+|\Phi^+\rangle
+=
+\frac{|++\rangle+|--\rangle}{\sqrt2}.
+$$
+
+Connaître le résultat $+$ d’Alice permet de prévoir $+$ chez Bob.
+
+## 8.2 Mesure non sélective
+
+Supposons maintenant que Bob ignore quel résultat Alice a obtenu. Il doit moyenner les deux possibilités :
+
+$$
+\rho_B'
+=
+\frac12|0\rangle\langle0|
++\frac12|1\rangle\langle1|
+=
+\frac I2.
+$$
+
+C’est exactement son état avant la mesure d’Alice :
+
+$$
+\rho_B=\frac I2.
+$$
+
+![](assets/selective-nonselective.svg){fig-alt="Une mesure sur A se sépare en deux branches conditionnelles. Lorsque le résultat est connu, chaque branche donne un état pur différent à B. Lorsque le résultat est ignoré, les branches sont moyennées et l’état local de B reste inchangé." fig-cap="Un résultat connu sélectionne une branche. Sans transmission de ce résultat, Bob doit conserver la moyenne des branches et ses statistiques locales ne changent pas." width=96%}
+
+::: {.callout-important title="Corrélation ne signifie pas signal instantané"}
+Alice peut choisir sa base de mesure, mais Bob ne peut pas reconnaître ce choix à partir de ses seuls résultats : son état réduit reste $I/2$. Pour exploiter les corrélations conditionnelles, Alice doit lui communiquer son réglage et son résultat par un canal classique.
+:::
+
+# 9. La décomposition de Schmidt
+
+## 9.1 Trouver les bonnes bases locales
+
+L’écriture d’un état intriqué peut comporter de nombreux termes. Pour un état pur bipartite, il existe toujours des bases locales dans lesquelles les corrélations prennent une forme appariée :
+
+$$
+\boxed{
+|\Psi\rangle
+=
+\sum_{k=1}^{r}
+\sqrt{\lambda_k}
+|u_k\rangle_A\otimes|v_k\rangle_B,
+}
+$$
+
+avec
+
+$$
+\lambda_k>0,
+\qquad
+\sum_k\lambda_k=1,
+$$
+
+et des familles orthonormées $(|u_k\rangle)$ et $(|v_k\rangle)$.
+
+Cette écriture est la **décomposition de Schmidt**. Elle s’obtient, en dimension finie, par la décomposition en valeurs singulières de la matrice des coefficients.
+
+![](assets/schmidt-decomposition.svg){fig-alt="Un état bipartite exprimé dans des bases quelconques est réécrit comme une somme de paires de vecteurs locaux orthonormés pondérées par des coefficients de Schmidt." fig-cap="La décomposition de Schmidt choisit les bases locales dans lesquelles les corrélations d’un état pur sont appariées terme à terme." width=96%}
+
+## 9.2 Ce qu’elle révèle
+
+En traçant sur $B$,
+
+$$
+\boxed{
+\rho_A
+=
+\sum_k
+\lambda_k
+|u_k\rangle\langle u_k|.
+}
+$$
+
+De même,
+
+$$
+\rho_B
+=
+\sum_k
+\lambda_k
+|v_k\rangle\langle v_k|.
+$$
+
+Les deux états réduits possèdent donc les mêmes valeurs propres non nulles.
+
+Trois cas se lisent immédiatement :
+
+- un seul $\lambda_k$ vaut $1$ : l’état est produit ;
+- plusieurs $\lambda_k$ sont non nuls : l’état est intriqué ;
+- pour deux qubits, $\lambda_1=\lambda_2=1/2$ : l’état est maximalement intriqué.
+
+Pour la paire de Bell,
+
+$$
+|\Phi^+\rangle
+=
+\sqrt{\frac12}|00\rangle
++\sqrt{\frac12}|11\rangle.
+$$
+
+## 9.3 Quantifier l’intrication d’un état pur
+
+Pour un état global pur, l’entropie de l’un des états réduits mesure l’intrication :
+
+$$
+\boxed{
+E(|\Psi\rangle)
+=
+-\sum_k
+\lambda_k\log_2\lambda_k.
+}
+$$
+
+Un état produit donne $E=0$. Une paire de Bell donne
+
+$$
+E(|\Phi^+\rangle)=1
+$$
+
+bit d’intrication.
+
+Cette formule ne doit pas être appliquée telle quelle à un état global mixte : la quantification de son intrication demande des outils supplémentaires.
+
+# 10. Exercices
+
+## Exercice 1 — La phase d’une paire
+
+Soit
+
+$$
+|\Phi_\varphi\rangle
+=
+\frac{|00\rangle+e^{i\varphi}|11\rangle}{\sqrt2}.
+$$
+
+1. Montrer que cet état est intriqué pour toute valeur de $\varphi$.
+2. Calculer les quatre probabilités dans la base $+/-$.
+3. Interpréter les cas $\varphi=0$ et $\varphi=\pi$.
+
+::: {.callout-note collapse="true" title="Correction"}
+La matrice des coefficients est
+
+$$
+C
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1&0\\
+0&e^{i\varphi}
+\end{pmatrix},
+$$
+
+donc
+
+$$
+\det C=\frac{e^{i\varphi}}2\neq0.
+$$
+
+Dans la base $+/-$,
+
+$$
+P(++)=P(--)
+=
+\frac{1+\cos\varphi}{4},
+$$
+
+$$
+P(+-)=P(-+)
+=
+\frac{1-\cos\varphi}{4}.
+$$
+
+Pour $\varphi=0$, les résultats sont identiques. Pour $\varphi=\pi$, ils sont opposés.
+:::
+
+## Exercice 2 — Plusieurs termes ne suffisent pas
+
+Déterminer si
+
+$$
+|\Psi\rangle
+=
+\frac12
+\left(
+|00\rangle-|01\rangle+|10\rangle-|11\rangle
+\right)
+$$
+
+est produit ou intriqué.
+
+::: {.callout-note collapse="true" title="Correction"}
+La matrice des coefficients est
+
+$$
+C
+=
+\frac12
+\begin{pmatrix}
+1&-1\\
+1&-1
+\end{pmatrix}.
+$$
+
+Son déterminant est nul. On reconnaît
+
+$$
+|\Psi\rangle
+=
+\frac{|0\rangle+|1\rangle}{\sqrt2}
+\otimes
+\frac{|0\rangle-|1\rangle}{\sqrt2}
+=
+|+\rangle|-\rangle.
+$$
+:::
+
+## Exercice 3 — Une famille d’opérateurs densité
+
+On considère
+
+$$
+\rho_p
+=
+\begin{pmatrix}
+p&0\\
+0&1-p
+\end{pmatrix}.
+$$
+
+1. Pour quelles valeurs de $p$ cet opérateur est-il un état ?
+2. Calculer sa pureté.
+3. Pour quelles valeurs l’état est-il pur ?
+4. Donner son vecteur de Bloch.
+
+::: {.callout-note collapse="true" title="Correction"}
+La matrice est hermitienne et de trace $1$. Elle est positive si et seulement si
+
+$$
+0\leq p\leq1.
+$$
+
+Sa pureté vaut
+
+$$
+\operatorname{Tr}(\rho_p^2)
+=
+p^2+(1-p)^2.
+$$
+
+Elle vaut $1$ pour $p=0$ ou $p=1$ : ce sont les deux états purs $|1\rangle$ et $|0\rangle$. Elle est minimale, égale à $1/2$, pour $p=1/2$.
+
+Comme
+
+$$
+\rho_p
+=
+\frac12
+\left[
+I+(2p-1)Z
+\right],
+$$
+
+le vecteur de Bloch est
+
+$$
+\mathbf r=(0,0,2p-1).
+$$
+:::
+
+## Exercice 4 — Trace partielle d’un état général
+
+Soit
+
+$$
+|\Psi\rangle
+=
+a|00\rangle+b|01\rangle+c|10\rangle+d|11\rangle,
+$$
+
+avec
+
+$$
+|a|^2+|b|^2+|c|^2+|d|^2=1.
+$$
+
+1. Calculer $\rho_A$.
+2. Montrer que
+
+$$
+\det\rho_A=|ad-bc|^2.
+$$
+
+3. Relier ce résultat au critère de factorisation.
+
+::: {.callout-note collapse="true" title="Correction"}
+En sommant sur l’indice de $B$,
+
+$$
+\boxed{
+\rho_A
+=
+\begin{pmatrix}
+|a|^2+|b|^2&ac^*+bd^*\\
+a^*c+b^*d&|c|^2+|d|^2
+\end{pmatrix}.
+}
+$$
+
+Son déterminant se simplifie en
+
+$$
+\det\rho_A
+=
+|ad-bc|^2.
+$$
+
+Pour un état pur global, $\rho_A$ est pur si et seulement si son déterminant est nul. Nous retrouvons
+
+$$
+\rho_A\text{ pur}
+\iff
+ad-bc=0
+\iff
+|\Psi\rangle\text{ produit}.
+$$
+:::
+
+## Exercice 5 — Mesure connue ou ignorée
+
+Alice et Bob partagent
+
+$$
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2}.
+$$
+
+Alice mesure dans la base $+/-$.
+
+1. Donner les deux résultats possibles et leurs probabilités.
+2. Donner l’état conditionnel de Bob dans chaque branche.
+3. Calculer l’état de Bob lorsque le résultat d’Alice est ignoré.
+
+::: {.callout-note collapse="true" title="Correction"}
+Comme
+
+$$
+|\Phi^+\rangle
+=
+\frac{|++\rangle+|--\rangle}{\sqrt2},
+$$
+
+Alice obtient $+$ ou $-$ avec probabilité $1/2$. Conditionnellement, Bob possède respectivement $|+\rangle$ ou $|-\rangle$.
+
+Si le résultat est ignoré,
+
+$$
+\rho_B
+=
+\frac12|+\rangle\langle+|
++\frac12|-\rangle\langle-|
+=
+\frac I2.
+$$
+:::
+
+## Exercice 6 — De l’état produit à la paire de Bell
+
+Pour
+
+$$
+|\Psi(\theta)\rangle
+=
+\cos\theta|00\rangle+\sin\theta|11\rangle,
+\qquad
+0\leq\theta\leq\frac{\pi}{4},
+$$
+
+1. donner les coefficients de Schmidt ;
+2. calculer $\rho_A$ ;
+3. calculer sa pureté ;
+4. calculer l’entropie d’intrication ;
+5. interpréter $\theta=0$ et $\theta=\pi/4$.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les coefficients de Schmidt au carré sont
+
+$$
+\lambda_1=\cos^2\theta,
+\qquad
+\lambda_2=\sin^2\theta.
+$$
+
+L’état réduit est
+
+$$
+\rho_A
+=
+\cos^2\theta|0\rangle\langle0|
++\sin^2\theta|1\rangle\langle1|.
+$$
+
+Sa pureté vaut
+
+$$
+\operatorname{Tr}(\rho_A^2)
+=
+\cos^4\theta+\sin^4\theta.
+$$
+
+L’entropie d’intrication est
+
+$$
+E
+=
+-\cos^2\theta\log_2(\cos^2\theta)
+-\sin^2\theta\log_2(\sin^2\theta),
+$$
+
+avec la convention $0\log 0=0$.
+
+À $\theta=0$, l’état est produit, la pureté locale vaut $1$ et $E=0$. À $\theta=\pi/4$, l’état est une paire de Bell, la pureté locale vaut $1/2$ et $E=1$.
+:::
+
+# 11. Ce qu’il faut retenir
+
+Un état pur de deux systèmes est intriqué lorsqu’il ne se factorise pas :
+
+$$
+|\Psi\rangle
+\neq
+|\psi\rangle_A\otimes|\phi\rangle_B.
+$$
+
+L’opérateur densité décrit dans un même langage les états purs, les sources statistiques et les parties d’un système intriqué :
+
+$$
+\rho
+=
+\sum_jp_j|\psi_j\rangle\langle\psi_j|.
+$$
+
+Les prédictions s’écrivent
+
+$$
+P(a)=\operatorname{Tr}(\rho P_a),
+\qquad
+\langle M\rangle=\operatorname{Tr}(\rho M).
+$$
+
+L’état local est obtenu par trace partielle :
+
+$$
+\boxed{
+\rho_A
+=
+\operatorname{Tr}_B(\rho_{AB}).
+}
+$$
+
+Pour une paire de Bell,
+
+$$
+\rho_{AB}
+=
+|\Phi^+\rangle\langle\Phi^+|
+$$
+
+est pur, alors que
+
+$$
+\rho_A=\rho_B=\frac I2.
+$$
+
+La décomposition de Schmidt
+
+$$
+|\Psi\rangle
+=
+\sum_k\sqrt{\lambda_k}|u_k\rangle|v_k\rangle
+$$
+
+donne les valeurs propres communes des deux états réduits et mesure directement l’intrication d’un état global pur.
+
+# 12. De l’intrication au problème de Bell
+
+Le carnet suivant utilisera surtout l’état singulet
+
+$$
+\boxed{
+|\Psi^-\rangle
+=
+\frac{|01\rangle-|10\rangle}{\sqrt2}.
+}
+$$
+
+Ses deux états réduits valent encore
+
+$$
+\rho_A=\rho_B=\frac I2.
+$$
+
+Chaque laboratoire observe donc localement une suite aléatoire. Pourtant, lorsque les deux spins sont mesurés suivant la même direction, leurs résultats sont toujours opposés.
+
+Une explication classique semble d’abord possible : chaque paire aurait pu recevoir à la source deux réponses opposées. Le carnet 07 demandera si une telle explication locale peut reproduire simultanément les corrélations observées lorsque Alice et Bob choisissent entre plusieurs directions.
+
+# Références
+
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*.
+- M. A. Nielsen et I. L. Chuang, *Quantum Computation and Quantum Information*, chapitres 2 et 11.
+- J. Preskill, *Lecture Notes for Physics 229: Quantum Information and Computation*.
+- A. Peres, *Quantum Theory: Concepts and Methods*.
+- Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.

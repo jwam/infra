@@ -1,0 +1,50 @@
+---
+title: "Principe de moindre action"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Le principe de moindre action remplace l'idee "force egale masse fois acceleration" par une idee globale : parmi toutes les trajectoires possibles, la trajectoire physique rend l'action stationnaire.
+:::
+
+## L'action
+
+On definit l'action par
+
+$$
+S[q]=\int_{t_1}^{t_2} L(q,\dot q,t)\,dt.
+$$
+
+Le lagrangien $L$ depend des coordonnees generalisees, des vitesses generalisees et du temps.
+
+## Stationnaire, pas toujours minimale
+
+La trajectoire physique verifie
+
+$$
+\delta S = 0.
+$$
+
+On parle souvent de "moindre action", mais le mot important est stationnaire : l'action peut etre minimale, maximale ou seulement extremale au premier ordre.
+
+## Pourquoi c'est puissant
+
+Le principe variationnel encode directement :
+
+- les contraintes par le choix de coordonnees ;
+- les symetries du probleme ;
+- les lois de conservation ;
+- les passages vers les champs et la mecanique quantique.
+
+## A retenir
+
+- L'action est une fonctionnelle, pas une fonction ordinaire.
+- La trajectoire physique annule la variation premiere.
+- Le formalisme lagrangien rend les symetries plus visibles que le formalisme newtonien.
+
+## Liens utiles
+
+- [Equations d'Euler-Lagrange](Equations_Euler_Lagrange.qmd)
+- [Symetries et theoreme de Noether](Symetries_theoreme_de_Noether.qmd)

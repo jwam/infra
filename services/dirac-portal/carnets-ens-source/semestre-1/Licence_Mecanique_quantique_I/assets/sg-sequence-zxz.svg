@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="420" viewBox="0 0 1320 420" role="img" aria-labelledby="title desc">
+<title id="title">Séquence d’analyseurs z, x, z</title>
+<desc id="desc">Un premier analyseur z sélectionne plus z, un analyseur x sélectionne plus x, puis un dernier analyseur z donne deux sorties égales.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}.head{font-size:25px;font-weight:700}.lab{font-size:22px}.small{font-size:18px}.box{fill:#f8fafc;stroke:#334155;stroke-width:3}.beam{stroke:#2563eb;stroke-width:7;fill:none}.discard{stroke:#94a3b8;stroke-width:5;fill:none;stroke-dasharray:10 8}.select{fill:#dcfce7;stroke:#16a34a;stroke-width:3}.det{fill:#2563eb}.arrow{stroke:#334155;stroke-width:3;marker-end:url(#a)}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker></defs>
+<circle cx="55" cy="210" r="17" fill="#111827"/><text x="55" y="255" text-anchor="middle" class="small">faisceau</text>
+<path d="M75 210 L180 210" class="beam"/>
+<rect x="180" y="145" width="145" height="130" rx="14" class="box"/><text x="252" y="195" text-anchor="middle" class="lab">analyseur z</text><text x="252" y="230" text-anchor="middle" class="small">deux sorties</text>
+<path d="M325 190 L430 130" class="beam"/><path d="M325 230 L430 290" class="discard"/>
+<rect x="405" y="92" width="70" height="55" rx="10" class="select"/><text x="440" y="126" text-anchor="middle" class="lab">+z</text>
+<text x="440" y="322" text-anchor="middle" class="small">−z bloqué</text>
+<path d="M475 120 L560 120" class="beam"/>
+<rect x="560" y="55" width="145" height="130" rx="14" class="box"/><text x="632" y="105" text-anchor="middle" class="lab">analyseur x</text><text x="632" y="140" text-anchor="middle" class="small">50 % / 50 %</text>
+<path d="M705 100 L815 72" class="beam"/><path d="M705 140 L815 170" class="discard"/>
+<rect x="790" y="38" width="70" height="55" rx="10" class="select"/><text x="825" y="73" text-anchor="middle" class="lab">+x</text>
+<text x="825" y="202" text-anchor="middle" class="small">−x bloqué</text>
+<path d="M860 65 L930 65" class="beam"/>
+<rect x="930" y="28" width="145" height="130" rx="14" class="box"/><text x="1002" y="78" text-anchor="middle" class="lab">analyseur z</text><text x="1002" y="113" text-anchor="middle" class="small">50 % / 50 %</text>
+<path d="M1075 72 L1195 72" class="beam"/><path d="M1075 115 L1195 175" class="beam"/>
+<circle cx="1215" cy="72" r="15" class="det"/><circle cx="1215" cy="185" r="15" class="det"/>
+<text x="1260" y="79" class="lab">+z</text><text x="1260" y="192" class="lab">−z</text>
+<text x="650" y="385" text-anchor="middle" class="small">Après la sélection +x, l’état n’est plus un état propre de la mesure z.</text>
+</svg>

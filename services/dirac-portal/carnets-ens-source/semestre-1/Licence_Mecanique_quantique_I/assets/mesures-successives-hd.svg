@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440">
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="440" fill="white"/>
+  <text x="600" y="38" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="bold">Deux questions successives ne sont pas toujours interchangeables</text>
+  <rect x="55" y="165" width="145" height="75" rx="10" fill="#eef3f7" stroke="#333" stroke-width="2"/>
+  <text x="127" y="209" text-anchor="middle" font-family="sans-serif" font-size="22">état H</text>
+  <line x1="200" y1="202" x2="340" y2="202" stroke="#333" stroke-width="3" marker-end="url(#arrow2)"/>
+  <rect x="365" y="115" width="180" height="175" rx="8" fill="#faf4e8" stroke="#333" stroke-width="2"/>
+  <text x="455" y="153" text-anchor="middle" font-family="sans-serif" font-size="22">mesure D/A</text>
+  <text x="455" y="188" text-anchor="middle" font-family="sans-serif" font-size="18">résultat D ou A</text>
+  <text x="455" y="231" text-anchor="middle" font-family="sans-serif" font-size="18">état conditionné</text>
+  <text x="455" y="259" text-anchor="middle" font-family="sans-serif" font-size="18">D ou A</text>
+  <line x1="545" y1="202" x2="705" y2="202" stroke="#333" stroke-width="3" marker-end="url(#arrow2)"/>
+  <rect x="730" y="115" width="180" height="175" rx="8" fill="#eef7ee" stroke="#333" stroke-width="2"/>
+  <text x="820" y="153" text-anchor="middle" font-family="sans-serif" font-size="22">mesure H/V</text>
+  <text x="820" y="194" text-anchor="middle" font-family="sans-serif" font-size="18">P(H)=1/2</text>
+  <text x="820" y="224" text-anchor="middle" font-family="sans-serif" font-size="18">P(V)=1/2</text>
+  <line x1="910" y1="202" x2="1050" y2="202" stroke="#333" stroke-width="3" marker-end="url(#arrow2)"/>
+  <rect x="1065" y="150" width="95" height="105" rx="8" fill="#f7eeee" stroke="#333" stroke-width="2"/>
+  <text x="1112" y="193" text-anchor="middle" font-family="sans-serif" font-size="20">clic H</text>
+  <text x="1112" y="224" text-anchor="middle" font-family="sans-serif" font-size="20">ou V</text>
+  <text x="600" y="365" text-anchor="middle" font-family="sans-serif" font-size="21">La première mesure transforme les probabilités de la seconde.</text>
+  <text x="600" y="399" text-anchor="middle" font-family="sans-serif" font-size="19">L’ordre des mesures devient une donnée physique.</text>
+</svg>

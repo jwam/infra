@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Annexe — Il n’y a que deux types d’espaces de Hilbert – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#la-destination" id="toc-la-destination" class="nav-link active" data-scroll-target="#la-destination">La destination</a></li>
+  <li><a href="#quest-ce-quun-espace-de-hilbert" id="toc-quest-ce-quun-espace-de-hilbert" class="nav-link" data-scroll-target="#quest-ce-quun-espace-de-hilbert">1. Qu’est-ce qu’un espace de Hilbert ?</a>
+  <ul class="collapse">
+  <li><a href="#un-espace-vectoriel-complexe" id="toc-un-espace-vectoriel-complexe" class="nav-link" data-scroll-target="#un-espace-vectoriel-complexe">1.1 Un espace vectoriel complexe</a></li>
+  <li><a href="#le-produit-scalaire-complexe-est-sesquilinéaire" id="toc-le-produit-scalaire-complexe-est-sesquilinéaire" class="nav-link" data-scroll-target="#le-produit-scalaire-complexe-est-sesquilinéaire">1.2 Le produit scalaire complexe est sesquilinéaire</a></li>
+  <li><a href="#vérifier-la-définition-sur-les-produits-scalaires-usuels" id="toc-vérifier-la-définition-sur-les-produits-scalaires-usuels" class="nav-link" data-scroll-target="#vérifier-la-définition-sur-les-produits-scalaires-usuels">1.3 Vérifier la définition sur les produits scalaires usuels</a></li>
+  <li><a href="#cauchyschwarz-la-conséquence-fondamentale" id="toc-cauchyschwarz-la-conséquence-fondamentale" class="nav-link" data-scroll-target="#cauchyschwarz-la-conséquence-fondamentale">1.4 Cauchy–Schwarz : la conséquence fondamentale</a></li>
+  <li><a href="#la-complétude-autorise-les-limites-infinies" id="toc-la-complétude-autorise-les-limites-infinies" class="nav-link" data-scroll-target="#la-complétude-autorise-les-limites-infinies">1.5 La complétude autorise les limites infinies</a></li>
+  <li><a href="#de-pythagore-à-parseval" id="toc-de-pythagore-à-parseval" class="nav-link" data-scroll-target="#de-pythagore-à-parseval">1.6 De Pythagore à Parseval</a></li>
+  </ul></li>
+  <li><a href="#premier-exemple-lespace-des-fonctions-donde-l2mathbb-r" id="toc-premier-exemple-lespace-des-fonctions-donde-l2mathbb-r" class="nav-link" data-scroll-target="#premier-exemple-lespace-des-fonctions-donde-l2mathbb-r">2. Premier exemple : l’espace des fonctions d’onde <span class="math inline">\(L^2(\mathbb R)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#quels-sont-ses-vecteurs" id="toc-quels-sont-ses-vecteurs" class="nav-link" data-scroll-target="#quels-sont-ses-vecteurs">2.1 Quels sont ses vecteurs ?</a></li>
+  <li><a href="#pourquoi-est-ce-un-espace-de-hilbert" id="toc-pourquoi-est-ce-un-espace-de-hilbert" class="nav-link" data-scroll-target="#pourquoi-est-ce-un-espace-de-hilbert">2.2 Pourquoi est-ce un espace de Hilbert ?</a></li>
+  <li><a href="#pourquoi-sa-dimension-est-elle-infinie" id="toc-pourquoi-sa-dimension-est-elle-infinie" class="nav-link" data-scroll-target="#pourquoi-sa-dimension-est-elle-infinie">2.3 Pourquoi sa dimension est-elle infinie ?</a></li>
+  <li><a href="#deux-exemples-et-un-non-exemple" id="toc-deux-exemples-et-un-non-exemple" class="nav-link" data-scroll-target="#deux-exemples-et-un-non-exemple">2.4 Deux exemples et un non-exemple</a></li>
+  </ul></li>
+  <li><a href="#deuxième-exemple-lespace-des-suites-ell2mathbb-n" id="toc-deuxième-exemple-lespace-des-suites-ell2mathbb-n" class="nav-link" data-scroll-target="#deuxième-exemple-lespace-des-suites-ell2mathbb-n">3. Deuxième exemple : l’espace des suites <span class="math inline">\(\ell^2(\mathbb N)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#des-colonnes-infinies-mais-contrôlées" id="toc-des-colonnes-infinies-mais-contrôlées" class="nav-link" data-scroll-target="#des-colonnes-infinies-mais-contrôlées">3.1 Des colonnes infinies, mais contrôlées</a></li>
+  <li><a href="#pourquoi-ell2-est-il-complet-grandes-lignes" id="toc-pourquoi-ell2-est-il-complet-grandes-lignes" class="nav-link" data-scroll-target="#pourquoi-ell2-est-il-complet-grandes-lignes">3.2 Pourquoi <span class="math inline">\(\ell^2\)</span> est-il complet ? — grandes lignes</a></li>
+  <li><a href="#démontrer-que-sa-dimension-est-infinie" id="toc-démontrer-que-sa-dimension-est-infinie" class="nav-link" data-scroll-target="#démontrer-que-sa-dimension-est-infinie">3.3 Démontrer que sa dimension est infinie</a></li>
+  </ul></li>
+  <li><a href="#troisième-exemple-mathbb-c2-et-mathbb-cn" id="toc-troisième-exemple-mathbb-c2-et-mathbb-cn" class="nav-link" data-scroll-target="#troisième-exemple-mathbb-c2-et-mathbb-cn">4. Troisième exemple : <span class="math inline">\(\mathbb C^2\)</span> et <span class="math inline">\(\mathbb C^N\)</span></a>
+  <ul class="collapse">
+  <li><a href="#lespace-des-colonnes-finies" id="toc-lespace-des-colonnes-finies" class="nav-link" data-scroll-target="#lespace-des-colonnes-finies">4.1 L’espace des colonnes finies</a></li>
+  <li><a href="#pourquoi-mathbb-cn-est-il-complet-grandes-lignes" id="toc-pourquoi-mathbb-cn-est-il-complet-grandes-lignes" class="nav-link" data-scroll-target="#pourquoi-mathbb-cn-est-il-complet-grandes-lignes">4.2 Pourquoi <span class="math inline">\(\mathbb C^N\)</span> est-il complet ? — grandes lignes</a></li>
+  <li><a href="#démontrer-que-sa-dimension-vaut-n" id="toc-démontrer-que-sa-dimension-vaut-n" class="nav-link" data-scroll-target="#démontrer-que-sa-dimension-vaut-n">4.3 Démontrer que sa dimension vaut <span class="math inline">\(N\)</span></a></li>
+  <li><a href="#ce-qui-est-automatiquement-vrai-en-dimension-finie" id="toc-ce-qui-est-automatiquement-vrai-en-dimension-finie" class="nav-link" data-scroll-target="#ce-qui-est-automatiquement-vrai-en-dimension-finie">4.4 Ce qui est automatiquement vrai en dimension finie</a></li>
+  </ul></li>
+  <li><a href="#ce-que-les-trois-exemples-nous-apprennent" id="toc-ce-que-les-trois-exemples-nous-apprennent" class="nav-link" data-scroll-target="#ce-que-les-trois-exemples-nous-apprennent">5. Ce que les trois exemples nous apprennent</a></li>
+  <li><a href="#la-caricature-utile-seulement-deux-types" id="toc-la-caricature-utile-seulement-deux-types" class="nav-link" data-scroll-target="#la-caricature-utile-seulement-deux-types">6. La caricature utile : seulement deux types</a></li>
+  <li><a href="#pourquoi-tout-hilbert-fini-ressemble-à-mathbb-cn" id="toc-pourquoi-tout-hilbert-fini-ressemble-à-mathbb-cn" class="nav-link" data-scroll-target="#pourquoi-tout-hilbert-fini-ressemble-à-mathbb-cn">7. Pourquoi tout Hilbert fini ressemble à <span class="math inline">\(\mathbb C^N\)</span></a>
+  <ul class="collapse">
+  <li><a href="#de-lespace-abstrait-vers-la-colonne" id="toc-de-lespace-abstrait-vers-la-colonne" class="nav-link" data-scroll-target="#de-lespace-abstrait-vers-la-colonne">7.1 De l’espace abstrait vers la colonne</a></li>
+  <li><a href="#de-la-colonne-vers-lespace-abstrait" id="toc-de-la-colonne-vers-lespace-abstrait" class="nav-link" data-scroll-target="#de-la-colonne-vers-lespace-abstrait">7.2 De la colonne vers l’espace abstrait</a></li>
+  </ul></li>
+  <li><a href="#pourquoi-tout-hilbert-infini-usuel-ressemble-à-ell2" id="toc-pourquoi-tout-hilbert-infini-usuel-ressemble-à-ell2" class="nav-link" data-scroll-target="#pourquoi-tout-hilbert-infini-usuel-ressemble-à-ell2">8. Pourquoi tout Hilbert infini usuel ressemble à <span class="math inline">\(\ell^2\)</span></a>
+  <ul class="collapse">
+  <li><a href="#de-lespace-abstrait-vers-la-suite" id="toc-de-lespace-abstrait-vers-la-suite" class="nav-link" data-scroll-target="#de-lespace-abstrait-vers-la-suite">8.1 De l’espace abstrait vers la suite</a></li>
+  <li><a href="#de-la-suite-vers-lespace-abstrait" id="toc-de-la-suite-vers-lespace-abstrait" class="nav-link" data-scroll-target="#de-la-suite-vers-lespace-abstrait">8.2 De la suite vers l’espace abstrait</a></li>
+  </ul></li>
+  <li><a href="#la-surprise-centrale-l2mathbb-rsimeqell2mathbb-n" id="toc-la-surprise-centrale-l2mathbb-rsimeqell2mathbb-n" class="nav-link" data-scroll-target="#la-surprise-centrale-l2mathbb-rsimeqell2mathbb-n">9. La surprise centrale : <span class="math inline">\(L^2(\mathbb R)\simeq\ell^2(\mathbb N)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#une-base-explicite-les-fonctions-de-hermite" id="toc-une-base-explicite-les-fonctions-de-hermite" class="nav-link" data-scroll-target="#une-base-explicite-les-fonctions-de-hermite">9.1 Une base explicite : les fonctions de Hermite</a></li>
+  <li><a href="#fonction-vers-suite-lanalyse" id="toc-fonction-vers-suite-lanalyse" class="nav-link" data-scroll-target="#fonction-vers-suite-lanalyse">9.2 Fonction vers suite : l’analyse</a></li>
+  <li><a href="#suite-vers-fonction-la-synthèse" id="toc-suite-vers-fonction-la-synthèse" class="nav-link" data-scroll-target="#suite-vers-fonction-la-synthèse">9.3 Suite vers fonction : la synthèse</a></li>
+  <li><a href="#exemples-dans-les-deux-représentations" id="toc-exemples-dans-les-deux-représentations" class="nav-link" data-scroll-target="#exemples-dans-les-deux-représentations">9.4 Exemples dans les deux représentations</a></li>
+  </ul></li>
+  <li><a href="#ce-que-lisomorphisme-permet-de-comprendre" id="toc-ce-que-lisomorphisme-permet-de-comprendre" class="nav-link" data-scroll-target="#ce-que-lisomorphisme-permet-de-comprendre">10. Ce que l’isomorphisme permet de comprendre</a>
+  <ul class="collapse">
+  <li><a href="#une-variable-continue-ne-signifie-pas-une-base-non-dénombrable" id="toc-une-variable-continue-ne-signifie-pas-une-base-non-dénombrable" class="nav-link" data-scroll-target="#une-variable-continue-ne-signifie-pas-une-base-non-dénombrable">10.1 Une variable continue ne signifie pas une base non dénombrable</a></li>
+  <li><a href="#un-opérateur-devient-une-matrice-infinie" id="toc-un-opérateur-devient-une-matrice-infinie" class="nav-link" data-scroll-target="#un-opérateur-devient-une-matrice-infinie">10.2 Un opérateur devient une matrice infinie</a></li>
+  <li><a href="#les-calculs-numériques-tronquent-la-suite" id="toc-les-calculs-numériques-tronquent-la-suite" class="nav-link" data-scroll-target="#les-calculs-numériques-tronquent-la-suite">10.3 Les calculs numériques tronquent la suite</a></li>
+  <li><a href="#et-les-symboles-xrangle" id="toc-et-les-symboles-xrangle" class="nav-link" data-scroll-target="#et-les-symboles-xrangle">10.4 Et les symboles <span class="math inline">\(|x\rangle\)</span> ?</a></li>
+  </ul></li>
+  <li><a href="#pourquoi-ce-résultat-a-un-sens-historique" id="toc-pourquoi-ce-résultat-a-un-sens-historique" class="nav-link" data-scroll-target="#pourquoi-ce-résultat-a-un-sens-historique">11. Pourquoi ce résultat a un sens historique</a></li>
+  <li><a href="#exercices-guidés" id="toc-exercices-guidés" class="nav-link" data-scroll-target="#exercices-guidés">12. Exercices guidés</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-une-famille-orthonormée-dans-l2" id="toc-exercice-1-une-famille-orthonormée-dans-l2" class="nav-link" data-scroll-target="#exercice-1-une-famille-orthonormée-dans-l2">Exercice 1 — Une famille orthonormée dans <span class="math inline">\(L^2\)</span></a></li>
+  <li><a href="#exercice-2-appartenir-à-ell2" id="toc-exercice-2-appartenir-à-ell2" class="nav-link" data-scroll-target="#exercice-2-appartenir-à-ell2">Exercice 2 — Appartenir à <span class="math inline">\(\ell^2\)</span></a></li>
+  <li><a href="#exercice-3-vérifier-la-sesquilinéarité-dans-mathbb-c2" id="toc-exercice-3-vérifier-la-sesquilinéarité-dans-mathbb-c2" class="nav-link" data-scroll-target="#exercice-3-vérifier-la-sesquilinéarité-dans-mathbb-c2">Exercice 3 — Vérifier la sesquilinéarité dans <span class="math inline">\(\mathbb C^2\)</span></a></li>
+  <li><a href="#exercice-4-fonction-et-suite-de-coefficients" id="toc-exercice-4-fonction-et-suite-de-coefficients" class="nav-link" data-scroll-target="#exercice-4-fonction-et-suite-de-coefficients">Exercice 4 — Fonction et suite de coefficients</a></li>
+  </ul></li>
+  <li><a href="#la-carte-mentale-finale" id="toc-la-carte-mentale-finale" class="nav-link" data-scroll-target="#la-carte-mentale-finale">13. La carte mentale finale</a></li>
+  <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Annexe — Il n’y a que deux types d’espaces de Hilbert</h1>
+<p class="subtitle lead">De la fonction d’onde aux suites de coefficients</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html">← 10 · Hilbert en dimension infinie</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html">11 · Opérateurs et domaines →</a></p>
+</div>
+</div>
+<section id="la-destination" class="level1">
+<h1>La destination</h1>
+<p>Nous allons partir de la définition d’un espace de Hilbert, puis examiner trois exemples dans un ordre volontairement concret :</p>
+<p><span class="math display">\[
+L^2(\mathbb R),
+\qquad
+\ell^2(\mathbb N),
+\qquad
+\mathbb C^N.
+\]</span></p>
+<p>Le premier est familier en mécanique quantique : une fonction d’onde <span class="math inline">\(\psi(x)\)</span> appartient à <span class="math inline">\(L^2(\mathbb R)\)</span>. Le deuxième est moins visible au début des études : ses vecteurs sont des suites infinies de nombres complexes. Le troisième est celui des qubits, des spins et des matrices finies.</p>
+<p>Ces espaces paraissent très différents. Le but du carnet est de comprendre pourquoi, du seul point de vue de leur géométrie hilbertienne, ils conduisent pourtant à une conclusion presque caricaturale :</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Le résultat vers lequel nous allons">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le résultat vers lequel nous allons
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dans la mécanique quantique usuelle, il n’existe essentiellement que deux types d’espaces de Hilbert complexes :</p>
+<p><span class="math display">\[
+\boxed{
+\text{dimension finie : }\mathbb C^N
+\qquad\text{ou}\qquad
+\text{dimension infinie : }\ell^2(\mathbb N).
+}
+\]</span></p>
+<p>La conséquence surprenante sera</p>
+<p><span class="math display">\[
+\boxed{
+L^2(\mathbb R)\simeq\ell^2(\mathbb N).
+}
+\]</span></p>
+</div>
+</div>
+<p>Nous allons préciser chaque mot, démontrer les affirmations utiles et surtout comprendre ce que cet isomorphisme change — et ne change pas — dans la lecture physique d’une fonction d’onde.</p>
+</section>
+<section id="quest-ce-quun-espace-de-hilbert" class="level1">
+<h1>1. Qu’est-ce qu’un espace de Hilbert ?</h1>
+<section id="un-espace-vectoriel-complexe" class="level2">
+<h2 class="anchored" data-anchor-id="un-espace-vectoriel-complexe">1.1 Un espace vectoriel complexe</h2>
+<p>Un espace vectoriel complexe <span class="math inline">\(H\)</span> contient des objets que l’on peut additionner et multiplier par des nombres complexes. Si <span class="math inline">\(\phi,\psi\in H\)</span> et <span class="math inline">\(\alpha,\beta\in\mathbb C\)</span>, alors</p>
+<p><span class="math display">\[
+\alpha\phi+\beta\psi\in H.
+\]</span></p>
+<p>Cette structure autorise les superpositions, mais elle ne permet pas encore de parler de longueur, d’angle ou de probabilité.</p>
+</section>
+<section id="le-produit-scalaire-complexe-est-sesquilinéaire" class="level2">
+<h2 class="anchored" data-anchor-id="le-produit-scalaire-complexe-est-sesquilinéaire">1.2 Le produit scalaire complexe est sesquilinéaire</h2>
+<p>Sur un espace vectoriel réel, le produit scalaire est bilinéaire. Sur un espace complexe, une forme bilinéaire ne pourrait pas rester positive : elle donnerait</p>
+<p><span class="math display">\[
+\langle i\psi|i\psi\rangle
+=
+i^2\langle\psi|\psi\rangle
+=
+-\langle\psi|\psi\rangle.
+\]</span></p>
+<p>La conjugaison d’une des deux variables corrige ce problème. Un produit scalaire complexe est donc <strong>sesquilinéaire</strong> : linéaire par rapport à une variable et antilinéaire par rapport à l’autre.</p>
+<p>Avec la convention physique, il est linéaire dans le second argument. Pour <span class="math inline">\(\alpha,\beta\in\mathbb C\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\langle\phi|\alpha\psi+\beta\chi\rangle
+=
+\alpha\langle\phi|\psi\rangle
++
+\beta\langle\phi|\chi\rangle,
+}
+\]</span></p>
+<p>tandis que</p>
+<p><span class="math display">\[
+\boxed{
+\langle\alpha\phi+\beta\chi|\psi\rangle
+=
+\overline\alpha\langle\phi|\psi\rangle
++
+\overline\beta\langle\chi|\psi\rangle.
+}
+\]</span></p>
+<p>Il doit en outre vérifier la symétrie hermitienne</p>
+<p><span class="math display">\[
+\langle\phi|\psi\rangle
+=
+\overline{\langle\psi|\phi\rangle}
+\]</span></p>
+<p>et la positivité définie</p>
+<p><span class="math display">\[
+\langle\psi|\psi\rangle\geq0,
+\qquad
+\langle\psi|\psi\rangle=0
+\Longleftrightarrow
+\psi=0.
+\]</span></p>
+<p>Ces quatre propriétés constituent la définition du produit scalaire complexe.</p>
+</section>
+<section id="vérifier-la-définition-sur-les-produits-scalaires-usuels" class="level2">
+<h2 class="anchored" data-anchor-id="vérifier-la-définition-sur-les-produits-scalaires-usuels">1.3 Vérifier la définition sur les produits scalaires usuels</h2>
+<p>Les trois exemples du carnet utilisent tous la même structure :</p>
+<p><span class="math display">\[
+\langle\phi|\psi\rangle
+=
+\sum_k\overline{\phi_k}\psi_k
+\]</span></p>
+<p>pour des colonnes ou des suites, et</p>
+<p><span class="math display">\[
+\langle\phi|\psi\rangle
+=
+\int\overline{\phi(x)}\psi(x)\,dx
+\]</span></p>
+<p>pour des fonctions.</p>
+<p>Vérifions la sesquilinéarité dans le cas intégral. La linéarité de l’intégrale donne</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle\phi|\alpha\psi+\beta\chi\rangle
+&amp;=
+\int
+\overline{\phi(x)}
+\bigl(\alpha\psi(x)+\beta\chi(x)\bigr)\,dx\\
+&amp;=
+\alpha\langle\phi|\psi\rangle
++
+\beta\langle\phi|\chi\rangle.
+\end{aligned}
+\]</span></p>
+<p>Dans le premier argument, la conjugaison transforme les coefficients :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle\alpha\phi+\beta\chi|\psi\rangle
+&amp;=
+\int
+\overline{\alpha\phi(x)+\beta\chi(x)}
+\,\psi(x)\,dx\\
+&amp;=
+\overline\alpha\langle\phi|\psi\rangle
++
+\overline\beta\langle\chi|\psi\rangle.
+\end{aligned}
+\]</span></p>
+<p>Enfin,</p>
+<p><span class="math display">\[
+\overline{\langle\psi|\phi\rangle}
+=
+\overline{
+\int\overline{\psi(x)}\phi(x)\,dx
+}
+=
+\int\overline{\phi(x)}\psi(x)\,dx
+=
+\langle\phi|\psi\rangle,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle\psi|\psi\rangle
+=
+\int|\psi(x)|^2\,dx
+\geq0.
+\]</span></p>
+<p>Cette quantité est nulle exactement lorsque <span class="math inline">\(\psi=0\)</span> presque partout, c’est-à-dire lorsque <span class="math inline">\(\psi\)</span> est le vecteur nul de <span class="math inline">\(L^2\)</span>. La même vérification, avec une somme à la place de l’intégrale, prouve que les formules utilisées dans <span class="math inline">\(\mathbb C^N\)</span> et <span class="math inline">\(\ell^2\)</span> sont bien des produits scalaires.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Deux conventions, une même géométrie">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Deux conventions, une même géométrie
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les mathématiciens choisissent parfois la linéarité dans le premier argument. Ce choix modifie l’emplacement des conjugaisons, mais aucune propriété géométrique ni physique.</p>
+</div>
+</div>
+</section>
+<section id="cauchyschwarz-la-conséquence-fondamentale" class="level2">
+<h2 class="anchored" data-anchor-id="cauchyschwarz-la-conséquence-fondamentale">1.4 Cauchy–Schwarz : la conséquence fondamentale</h2>
+<p>Le produit scalaire satisfait</p>
+<p><span class="math display">\[
+\boxed{
+|\langle\phi|\psi\rangle|
+\leq
+\|\phi\|\,\|\psi\|.
+}
+\]</span></p>
+<p>Pour le démontrer, supposons <span class="math inline">\(\psi\neq0\)</span> et retirons à <span class="math inline">\(\phi\)</span> sa projection sur <span class="math inline">\(\psi\)</span> :</p>
+<p><span class="math display">\[
+r
+=
+\phi
+-
+\frac{\langle\psi|\phi\rangle}{\|\psi\|^2}\psi.
+\]</span></p>
+<p>Comme <span class="math inline">\(\|r\|^2\geq0\)</span>, un développement utilisant la sesquilinéarité donne</p>
+<p><span class="math display">\[
+0
+\leq
+\|r\|^2
+=
+\|\phi\|^2
+-
+\frac{|\langle\psi|\phi\rangle|^2}{\|\psi\|^2}.
+\]</span></p>
+<p>Après multiplication par <span class="math inline">\(\|\psi\|^2\)</span>,</p>
+<p><span class="math display">\[
+|\langle\psi|\phi\rangle|^2
+\leq
+\|\psi\|^2\|\phi\|^2.
+\]</span></p>
+<p>Cette inégalité garantit notamment que les produits scalaires définis par une somme ou une intégrale convergent dès que les deux vecteurs ont une norme finie.</p>
+</section>
+<section id="la-complétude-autorise-les-limites-infinies" class="level2">
+<h2 class="anchored" data-anchor-id="la-complétude-autorise-les-limites-infinies">1.5 La complétude autorise les limites infinies</h2>
+<p>En dimension infinie, un état est souvent obtenu comme limite de superpositions de plus en plus longues. Il faut donc empêcher qu’une suite d’approximations convergente « sorte » de l’espace.</p>
+<p>Une suite <span class="math inline">\((\psi_m)\)</span> est de Cauchy si ses termes finissent par être arbitrairement proches :</p>
+<p><span class="math display">\[
+\forall\varepsilon&gt;0,\quad
+\exists M,\quad
+m,n\geq M
+\Longrightarrow
+\|\psi_m-\psi_n\|&lt;\varepsilon.
+\]</span></p>
+<p>L’espace est <strong>complet</strong> si toute suite de Cauchy possède une limite dans l’espace.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Définition d’un espace de Hilbert">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Définition d’un espace de Hilbert
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un <strong>espace de Hilbert</strong> est un espace vectoriel complexe muni d’un produit scalaire et complet pour la norme associée.</p>
+</div>
+</div>
+<p>La complétude paraît technique. Son rôle est pourtant concret : si une famille d’états approchés possède une limite en norme, cette limite doit encore être un état admissible.</p>
+</section>
+<section id="de-pythagore-à-parseval" class="level2">
+<h2 class="anchored" data-anchor-id="de-pythagore-à-parseval">1.6 De Pythagore à Parseval</h2>
+<p>Soit <span class="math inline">\((e_n)\)</span> une famille orthonormée et posons</p>
+<p><span class="math display">\[
+c_n=\langle e_n|\psi\rangle,
+\qquad
+S_N=\sum_{n=0}^{N}c_ne_n.
+\]</span></p>
+<p>L’orthonormalité donne d’abord le théorème de Pythagore :</p>
+<p><span class="math display">\[
+\|S_N\|^2
+=
+\sum_{n=0}^{N}|c_n|^2.
+\]</span></p>
+<p>Le reste</p>
+<p><span class="math display">\[
+r_N=\psi-S_N
+\]</span></p>
+<p>est orthogonal à chacun des <span class="math inline">\(e_0,\ldots,e_N\)</span>, car</p>
+<p><span class="math display">\[
+\langle e_k|r_N\rangle
+=
+\langle e_k|\psi\rangle-c_k
+=
+0.
+\]</span></p>
+<p>Puisque <span class="math inline">\(\psi=S_N+r_N\)</span> avec <span class="math inline">\(S_N\perp r_N\)</span>, Pythagore donne encore</p>
+<p><span class="math display">\[
+\boxed{
+\|\psi\|^2
+=
+\sum_{n=0}^{N}|c_n|^2
++
+\|r_N\|^2.
+}
+\]</span></p>
+<p>On en déduit l’inégalité de Bessel,</p>
+<p><span class="math display">\[
+\sum_{n=0}^{N}|c_n|^2
+\leq
+\|\psi\|^2.
+\]</span></p>
+<p>Si la famille <span class="math inline">\((e_n)\)</span> est une base hilbertienne complète, alors <span class="math inline">\(S_N\to\psi\)</span> en norme, donc <span class="math inline">\(\|r_N\|\to0\)</span>. Le passage à la limite fournit enfin la formule de Parseval :</p>
+<p><span class="math display">\[
+\boxed{
+\|\psi\|^2
+=
+\sum_{n=0}^{\infty}
+|\langle e_n|\psi\rangle|^2.
+}
+\]</span></p>
+<p>Parseval n’est donc rien d’autre que Pythagore appliqué à une base orthonormée complète, avec une infinité de directions.</p>
+<p>La dimension hilbertienne est le nombre d’éléments d’une telle base. C’est cette notion de dimension — et non le nombre de points sur lesquels une fonction est définie — qui classera nos exemples.</p>
+</section>
+</section>
+<section id="premier-exemple-lespace-des-fonctions-donde-l2mathbb-r" class="level1">
+<h1>2. Premier exemple : l’espace des fonctions d’onde <span class="math inline">\(L^2(\mathbb R)\)</span></h1>
+<section id="quels-sont-ses-vecteurs" class="level2">
+<h2 class="anchored" data-anchor-id="quels-sont-ses-vecteurs">2.1 Quels sont ses vecteurs ?</h2>
+<p>L’espace <span class="math inline">\(L^2(\mathbb R)\)</span> contient les fonctions complexes de carré intégrable :</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|\psi(x)|^2\,dx&lt;\infty.
+\]</span></p>
+<p>Plus précisément, un vecteur de <span class="math inline">\(L^2\)</span> est une classe de fonctions égales presque partout. Modifier une fonction en un point, ou sur un ensemble de mesure nulle, ne modifie pas le vecteur.</p>
+<p>Le produit scalaire est</p>
+<p><span class="math display">\[
+\langle\phi|\psi\rangle
+=
+\int_{\mathbb R}
+\overline{\phi(x)}\psi(x)\,dx,
+\]</span></p>
+<p>et la norme vaut</p>
+<p><span class="math display">\[
+\|\psi\|_{L^2}^2
+=
+\int_{\mathbb R}|\psi(x)|^2\,dx.
+\]</span></p>
+<p>Pour une fonction d’onde normalisée,</p>
+<p><span class="math display">\[
+\|\psi\|_{L^2}=1.
+\]</span></p>
+<p>La probabilité de trouver la particule dans une région <span class="math inline">\(A\)</span> est alors</p>
+<p><span class="math display">\[
+P(x\in A)
+=
+\int_A|\psi(x)|^2\,dx.
+\]</span></p>
+</section>
+<section id="pourquoi-est-ce-un-espace-de-hilbert" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-est-ce-un-espace-de-hilbert">2.2 Pourquoi est-ce un espace de Hilbert ?</h2>
+<p>La stabilité par combinaison linéaire découle de l’inégalité triangulaire :</p>
+<p><span class="math display">\[
+\|\alpha\psi+\beta\phi\|_{L^2}
+\leq
+|\alpha|\,\|\psi\|_{L^2}
++
+|\beta|\,\|\phi\|_{L^2}.
+\]</span></p>
+<p>La section 1.3 a vérifié que l’intégrale définit bien un produit scalaire sesquilinéaire, hermitien et positif.</p>
+<p>Pour la complétude, nous utiliserons le théorème de Riesz–Fischer : toute suite de Cauchy pour la norme <span class="math inline">\(L^2\)</span> converge, dans cette norme, vers un élément de <span class="math inline">\(L^2\)</span>. La preuve construit une limite presque partout à partir d’une sous-suite, puis vérifie qu’elle est aussi la limite en norme. Elle relève de la théorie de l’intégration et ne sera pas détaillée ici.</p>
+<p>Ces trois faits — stabilité linéaire, produit scalaire et complétude — montrent que <span class="math inline">\(L^2(\mathbb R)\)</span> est un espace de Hilbert.</p>
+</section>
+<section id="pourquoi-sa-dimension-est-elle-infinie" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-sa-dimension-est-elle-infinie">2.3 Pourquoi sa dimension est-elle infinie ?</h2>
+<p>Considérons les fonctions indicatrices des intervalles successifs</p>
+<p><span class="math display">\[
+u_n(x)
+=
+\mathbf 1_{[n,n+1)}(x),
+\qquad
+n\in\mathbb N.
+\]</span></p>
+<p>Chaque fonction possède la norme <span class="math inline">\(1\)</span>, et deux fonctions différentes ont des supports disjoints. Par conséquent,</p>
+<p><span class="math display">\[
+\langle u_m|u_n\rangle
+=
+\delta_{mn}.
+\]</span></p>
+<p>Nous avons construit une famille orthonormée contenant une infinité de vecteurs. Aucun espace de dimension finie ne peut contenir une telle famille. Donc</p>
+<p><span class="math display">\[
+\boxed{
+\dim L^2(\mathbb R)=\infty.
+}
+\]</span></p>
+<p>Ce raisonnement ne fournit pas encore une base complète de <span class="math inline">\(L^2\)</span>, mais il suffit à exclure toute dimension finie.</p>
+</section>
+<section id="deux-exemples-et-un-non-exemple" class="level2">
+<h2 class="anchored" data-anchor-id="deux-exemples-et-un-non-exemple">2.4 Deux exemples et un non-exemple</h2>
+<p>La gaussienne</p>
+<p><span class="math display">\[
+\psi(x)
+=
+\pi^{-1/4}e^{-x^2/2}
+\]</span></p>
+<p>est normalisée dans <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<p>La fonction</p>
+<p><span class="math display">\[
+\phi(x)
+=
+\frac1{1+x^2}
+\]</span></p>
+<p>appartient aussi à <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<p>En revanche, l’onde plane</p>
+<p><span class="math display">\[
+e^{ikx}
+\]</span></p>
+<p>n’est pas dans <span class="math inline">\(L^2(\mathbb R)\)</span>, car son module vaut <span class="math inline">\(1\)</span> sur toute la droite. Elle sera traitée plus tard comme un vecteur généralisé, et non comme un état normalisable.</p>
+</section>
+</section>
+<section id="deuxième-exemple-lespace-des-suites-ell2mathbb-n" class="level1">
+<h1>3. Deuxième exemple : l’espace des suites <span class="math inline">\(\ell^2(\mathbb N)\)</span></h1>
+<section id="des-colonnes-infinies-mais-contrôlées" class="level2">
+<h2 class="anchored" data-anchor-id="des-colonnes-infinies-mais-contrôlées">3.1 Des colonnes infinies, mais contrôlées</h2>
+<p>L’espace <span class="math inline">\(\ell^2(\mathbb N)\)</span> contient les suites complexes</p>
+<p><span class="math display">\[
+c=(c_0,c_1,c_2,\ldots)
+\]</span></p>
+<p>telles que</p>
+<p><span class="math display">\[
+\boxed{
+\sum_{n=0}^{\infty}|c_n|^2&lt;\infty.
+}
+\]</span></p>
+<p>Le produit scalaire est</p>
+<p><span class="math display">\[
+\langle d|c\rangle_{\ell^2}
+=
+\sum_{n=0}^{\infty}\overline{d_n}c_n,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\|c\|_{\ell^2}^2
+=
+\sum_{n=0}^{\infty}|c_n|^2.
+\]</span></p>
+<p>Si <span class="math inline">\(c,d\in\ell^2\)</span>, alors</p>
+<p><span class="math display">\[
+\|\alpha c+\beta d\|_{\ell^2}
+\leq
+|\alpha|\,\|c\|_{\ell^2}
++
+|\beta|\,\|d\|_{\ell^2},
+\]</span></p>
+<p>donc les combinaisons linéaires restent dans <span class="math inline">\(\ell^2\)</span>.</p>
+<p>En appliquant Cauchy–Schwarz aux sommes partielles puis en passant à la limite, on obtient</p>
+<p><span class="math display">\[
+\sum_{n=0}^{\infty}|\overline{d_n}c_n|
+\leq
+\|d\|_{\ell^2}\,\|c\|_{\ell^2}.
+\]</span></p>
+<p>Le produit scalaire est donc bien défini. Sa sesquilinéarité, sa symétrie hermitienne et sa positivité se vérifient comme à la section 1.3.</p>
+<p>La suite</p>
+<p><span class="math display">\[
+c_n=\frac1{n+1}
+\]</span></p>
+<p>appartient à <span class="math inline">\(\ell^2\)</span>, car <span class="math inline">\(\sum_n(n+1)^{-2}\)</span> converge. En revanche,</p>
+<p><span class="math display">\[
+d_n=\frac1{\sqrt{n+1}}
+\]</span></p>
+<p>n’y appartient pas, car <span class="math inline">\(\sum_n|d_n|^2\)</span> est la série harmonique.</p>
+</section>
+<section id="pourquoi-ell2-est-il-complet-grandes-lignes" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-ell2-est-il-complet-grandes-lignes">3.2 Pourquoi <span class="math inline">\(\ell^2\)</span> est-il complet ? — grandes lignes</h2>
+<p>Soit <span class="math inline">\((c^{(m)})\)</span> une suite de Cauchy dans <span class="math inline">\(\ell^2\)</span>. Pour chaque indice fixé <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+|c_n^{(p)}-c_n^{(q)}|
+\leq
+\|c^{(p)}-c^{(q)}\|_{\ell^2}.
+\]</span></p>
+<p>Chaque coordonnée converge donc dans <span class="math inline">\(\mathbb C\)</span> vers un nombre <span class="math inline">\(c_n\)</span>. La borne de Cauchy, appliquée d’abord aux sommes finies puis passée à la limite, montre simultanément que <span class="math inline">\((c_n)\in\ell^2\)</span> et que</p>
+<p><span class="math display">\[
+\|c^{(m)}-c\|_{\ell^2}\longrightarrow0.
+\]</span></p>
+<p>L’idée est ainsi la même qu’en dimension finie — faire converger les coordonnées — avec un contrôle supplémentaire sur la somme infinie de leurs carrés. Cela établit la complétude de <span class="math inline">\(\ell^2\)</span>.</p>
+</section>
+<section id="démontrer-que-sa-dimension-est-infinie" class="level2">
+<h2 class="anchored" data-anchor-id="démontrer-que-sa-dimension-est-infinie">3.3 Démontrer que sa dimension est infinie</h2>
+<p>Définissons les suites canoniques</p>
+<p><span class="math display">\[
+e_0=(1,0,0,\ldots),
+\]</span></p>
+<p><span class="math display">\[
+e_1=(0,1,0,\ldots),
+\]</span></p>
+<p>et ainsi de suite. Elles vérifient</p>
+<p><span class="math display">\[
+\langle e_m|e_n\rangle=\delta_{mn}.
+\]</span></p>
+<p>La famille <span class="math inline">\((e_n)_{n\in\mathbb N}\)</span> est donc une famille orthonormée infinie. Elle est même complète, puisque tout <span class="math inline">\(c\in\ell^2\)</span> s’écrit</p>
+<p><span class="math display">\[
+c
+=
+\sum_{n=0}^{\infty}c_ne_n
+\]</span></p>
+<p>avec convergence dans <span class="math inline">\(\ell^2\)</span>.</p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+\boxed{
+\dim\ell^2(\mathbb N)=\infty.
+}
+\]</span></p>
+<p>La différence avec <span class="math inline">\(L^2\)</span> est seulement visible dans la nature des objets : ici, les coordonnées sont déjà données sous la forme d’une suite.</p>
+</section>
+</section>
+<section id="troisième-exemple-mathbb-c2-et-mathbb-cn" class="level1">
+<h1>4. Troisième exemple : <span class="math inline">\(\mathbb C^2\)</span> et <span class="math inline">\(\mathbb C^N\)</span></h1>
+<section id="lespace-des-colonnes-finies" class="level2">
+<h2 class="anchored" data-anchor-id="lespace-des-colonnes-finies">4.1 L’espace des colonnes finies</h2>
+<p>Un vecteur de <span class="math inline">\(\mathbb C^N\)</span> est une colonne</p>
+<p><span class="math display">\[
+z=
+\begin{pmatrix}
+z_1\\
+\vdots\\
+z_N
+\end{pmatrix}.
+\]</span></p>
+<p>Le produit scalaire usuel vaut</p>
+<p><span class="math display">\[
+\langle w|z\rangle
+=
+\sum_{k=1}^{N}\overline{w_k}z_k,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\|z\|^2
+=
+\sum_{k=1}^{N}|z_k|^2.
+\]</span></p>
+<p>Les sommes et multiples se calculent coordonnée par coordonnée : <span class="math inline">\(\mathbb C^N\)</span> est manifestement stable par combinaison linéaire. La vérification de la section 1.3 montre que la formule précédente définit bien un produit scalaire.</p>
+<p>Pour <span class="math inline">\(N=2\)</span>, c’est l’espace d’un qubit ou d’un spin <span class="math inline">\(1/2\)</span> :</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\alpha|0\rangle+\beta|1\rangle,
+\qquad
+|\alpha|^2+|\beta|^2=1.
+\]</span></p>
+</section>
+<section id="pourquoi-mathbb-cn-est-il-complet-grandes-lignes" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-mathbb-cn-est-il-complet-grandes-lignes">4.2 Pourquoi <span class="math inline">\(\mathbb C^N\)</span> est-il complet ? — grandes lignes</h2>
+<p>Si <span class="math inline">\((z^{(m)})\)</span> est de Cauchy dans <span class="math inline">\(\mathbb C^N\)</span>, chacune de ses <span class="math inline">\(N\)</span> coordonnées est de Cauchy dans <span class="math inline">\(\mathbb C\)</span> et possède donc une limite. Comme le nombre de coordonnées est fini, ces limites se rassemblent en un vecteur <span class="math inline">\(z\in\mathbb C^N\)</span> et</p>
+<p><span class="math display">\[
+\|z^{(m)}-z\|^2
+=
+\sum_{k=1}^{N}|z_k^{(m)}-z_k|^2
+\longrightarrow0.
+\]</span></p>
+<p>La complétude de <span class="math inline">\(\mathbb C^N\)</span> vient donc directement de celle de <span class="math inline">\(\mathbb C\)</span>.</p>
+</section>
+<section id="démontrer-que-sa-dimension-vaut-n" class="level2">
+<h2 class="anchored" data-anchor-id="démontrer-que-sa-dimension-vaut-n">4.3 Démontrer que sa dimension vaut <span class="math inline">\(N\)</span></h2>
+<p>Les vecteurs canoniques</p>
+<p><span class="math display">\[
+e_1=(1,0,\ldots,0),
+\quad\ldots,\quad
+e_N=(0,\ldots,0,1)
+\]</span></p>
+<p>sont orthonormés et engendrent tout l’espace :</p>
+<p><span class="math display">\[
+z
+=
+\sum_{k=1}^{N}z_ke_k.
+\]</span></p>
+<p>Ils forment une base contenant exactement <span class="math inline">\(N\)</span> vecteurs. Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+\dim\mathbb C^N=N.
+}
+\]</span></p>
+</section>
+<section id="ce-qui-est-automatiquement-vrai-en-dimension-finie" class="level2">
+<h2 class="anchored" data-anchor-id="ce-qui-est-automatiquement-vrai-en-dimension-finie">4.4 Ce qui est automatiquement vrai en dimension finie</h2>
+<p>Tout espace de Hilbert abstrait de dimension finie <span class="math inline">\(N\)</span> partage les propriétés suivantes :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>propriété</th>
+<th>conséquence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>il possède une base orthonormée de <span class="math inline">\(N\)</span> vecteurs</td>
+<td>chaque état est une colonne de <span class="math inline">\(N\)</span> coefficients après choix d’une base</td>
+</tr>
+<tr class="even">
+<td>il est automatiquement complet</td>
+<td>aucune difficulté nouvelle n’apparaît lors des limites</td>
+</tr>
+<tr class="odd">
+<td>tous ses sous-espaces vectoriels sont fermés</td>
+<td>les projections orthogonales sont toujours bien définies</td>
+</tr>
+<tr class="even">
+<td>toute application linéaire est continue et bornée</td>
+<td>tout opérateur est représenté par une matrice finie</td>
+</tr>
+<tr class="odd">
+<td>les ensembles fermés et bornés sont compacts</td>
+<td>toute suite bornée possède une sous-suite convergente</td>
+</tr>
+<tr class="even">
+<td>tout opérateur auto-adjoint est diagonalisable dans une base orthonormée</td>
+<td>le spectre est une liste finie de valeurs propres</td>
+</tr>
+<tr class="odd">
+<td>un opérateur agit sur tout l’espace</td>
+<td>les problèmes de domaine n’existent pas</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled" title="Ce confort disparaît en dimension infinie">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Ce confort disparaît en dimension infinie
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En dimension infinie, certains sous-espaces ne sont pas fermés, des opérateurs peuvent être non bornés, leur domaine devient essentiel, et une suite bornée ne possède pas nécessairement de sous-suite convergente en norme.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="ce-que-les-trois-exemples-nous-apprennent" class="level1">
+<h1>5. Ce que les trois exemples nous apprennent</h1>
+<p>Nous pouvons maintenant comparer les espaces sans nous laisser distraire par la forme de leurs éléments.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>espace</th>
+<th>vecteurs représentés par</th>
+<th>norme</th>
+<th>dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbb C^N\)</span></td>
+<td>colonnes finies</td>
+<td><span class="math inline">\(\sum_{k=1}^{N}|z_k|^2\)</span></td>
+<td>finie, égale à <span class="math inline">\(N\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\ell^2(\mathbb N)\)</span></td>
+<td>suites</td>
+<td><span class="math inline">\(\sum_{n=0}^{\infty}|c_n|^2\)</span></td>
+<td>infinie</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(L^2(\mathbb R)\)</span></td>
+<td>fonctions</td>
+<td><span class="math inline">\(\int_{\mathbb R}|\psi(x)|^2dx\)</span></td>
+<td>infinie</td>
+</tr>
+</tbody>
+</table>
+<p>Dans les trois cas, la norme est une somme — ou une intégrale — de modules carrés. Dans les trois cas, le produit scalaire mesure les projections. Ce qui change visiblement est le langage des coordonnées.</p>
+<p>Le pas suivant consiste à oublier provisoirement ce langage pour ne garder que la géométrie abstraite.</p>
+</section>
+<section id="la-caricature-utile-seulement-deux-types" class="level1">
+<h1>6. La caricature utile : seulement deux types</h1>
+<div class="callout callout-style-default callout-important callout-titled" title="La version à retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>La version à retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour les espaces de Hilbert complexes rencontrés habituellement en mécanique quantique :</p>
+<ol type="1">
+<li><strong>type fini</strong> : l’espace ressemble à <span class="math inline">\(\mathbb C^N\)</span> pour un certain <span class="math inline">\(N\)</span> ;</li>
+<li><strong>type infini</strong> : l’espace ressemble à <span class="math inline">\(\ell^2(\mathbb N)\)</span>.</li>
+</ol>
+</div>
+</div>
+<p>Le mot « ressemble » signifie ici <strong>est isomorphe unitairement</strong> : il existe une application linéaire bijective qui préserve le produit scalaire.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="La petite réserve de rigueur : la séparabilité">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>La petite réserve de rigueur : la séparabilité
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’énoncé précédent concerne les espaces de Hilbert séparables, c’est-à-dire ceux qui possèdent une base orthonormée finie ou dénombrable. Cette hypothèse est généralement satisfaite dans la mécanique quantique usuelle, notamment pour <span class="math inline">\(\mathbb C^N\)</span>, <span class="math inline">\(\ell^2(\mathbb N)\)</span> et les espaces <span class="math inline">\(L^2\)</span> standards.</p>
+<p>Il existe des Hilbert non séparables, mais ils ne sont pas nécessaires pour comprendre le cours présent.</p>
+</div>
+</div>
+<p>La caricature devient donc mathématiquement précise :</p>
+<p><span class="math display">\[
+\boxed{
+H\simeq\mathbb C^N
+\quad\text{ou}\quad
+H\simeq\ell^2(\mathbb N).
+}
+\]</span></p>
+<p>Puisque <span class="math inline">\(L^2(\mathbb R)\)</span> est de dimension infinie et appartient au cadre usuel, il doit être du second type. Nous pouvons déjà annoncer</p>
+<p><span class="math display">\[
+\boxed{
+L^2(\mathbb R)\simeq\ell^2(\mathbb N).
+}
+\]</span></p>
+<p>Il reste à comprendre et à démontrer cet isomorphisme.</p>
+</section>
+<section id="pourquoi-tout-hilbert-fini-ressemble-à-mathbb-cn" class="level1">
+<h1>7. Pourquoi tout Hilbert fini ressemble à <span class="math inline">\(\mathbb C^N\)</span></h1>
+<p>Soit <span class="math inline">\(H\)</span> un espace de Hilbert de dimension <span class="math inline">\(N\)</span>, et choisissons une base orthonormée</p>
+<p><span class="math display">\[
+(e_1,\ldots,e_N).
+\]</span></p>
+<section id="de-lespace-abstrait-vers-la-colonne" class="level2">
+<h2 class="anchored" data-anchor-id="de-lespace-abstrait-vers-la-colonne">7.1 De l’espace abstrait vers la colonne</h2>
+<p>Définissons</p>
+<p><span class="math display">\[
+U:H\longrightarrow\mathbb C^N
+\]</span></p>
+<p>par</p>
+<p><span class="math display">\[
+\boxed{
+U\psi
+=
+\begin{pmatrix}
+\langle e_1|\psi\rangle\\
+\vdots\\
+\langle e_N|\psi\rangle
+\end{pmatrix}.
+}
+\]</span></p>
+<p>Vérifions la linéarité, indispensable pour parler d’isomorphisme. Pour <span class="math inline">\(\alpha,\beta\in\mathbb C\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+U(\alpha\psi+\beta\phi)
+&amp;=
+\bigl(
+\langle e_k|\alpha\psi+\beta\phi\rangle
+\bigr)_{k=1}^{N}\\
+&amp;=
+\bigl(
+\alpha\langle e_k|\psi\rangle
++
+\beta\langle e_k|\phi\rangle
+\bigr)_{k=1}^{N}\\
+&amp;=
+\alpha U\psi+\beta U\phi.
+\end{aligned}
+\]</span></p>
+<p>La formule de Parseval, construite à la section 1.6, donne</p>
+<p><span class="math display">\[
+\|U\psi\|_{\mathbb C^N}^2
+=
+\sum_{k=1}^{N}
+|\langle e_k|\psi\rangle|^2
+=
+\|\psi\|_H^2.
+\]</span></p>
+<p>Plus généralement, en développant <span class="math inline">\(\phi\)</span> et <span class="math inline">\(\psi\)</span> dans la base,</p>
+<p><span class="math display">\[
+\langle U\phi|U\psi\rangle_{\mathbb C^N}
+=
+\sum_{k=1}^{N}
+\overline{\langle e_k|\phi\rangle}
+\langle e_k|\psi\rangle
+=
+\langle\phi|\psi\rangle_H.
+\]</span></p>
+<p>L’application linéaire <span class="math inline">\(U\)</span> préserve donc tout le produit scalaire.</p>
+</section>
+<section id="de-la-colonne-vers-lespace-abstrait" class="level2">
+<h2 class="anchored" data-anchor-id="de-la-colonne-vers-lespace-abstrait">7.2 De la colonne vers l’espace abstrait</h2>
+<p>Pour une colonne <span class="math inline">\(z=(z_1,\ldots,z_N)\)</span>, définissons</p>
+<p><span class="math display">\[
+Wz
+=
+\sum_{k=1}^{N}z_ke_k.
+\]</span></p>
+<p>Cette application est elle aussi linéaire :</p>
+<p><span class="math display">\[
+W(\alpha z+\beta y)
+=
+\sum_{k=1}^{N}
+(\alpha z_k+\beta y_k)e_k
+=
+\alpha Wz+\beta Wy.
+\]</span></p>
+<p>Dans un sens, la reconstruction dans la base donne</p>
+<p><span class="math display">\[
+W(U\psi)
+=
+\sum_{k=1}^{N}
+\langle e_k|\psi\rangle e_k
+=
+\psi.
+\]</span></p>
+<p>Dans l’autre, la <span class="math inline">\(j\)</span>-ième coordonnée vaut</p>
+<p><span class="math display">\[
+\begin{aligned}
+\bigl(U(Wz)\bigr)_j
+&amp;=
+\left\langle
+e_j\middle|
+\sum_{k=1}^{N}z_ke_k
+\right\rangle\\
+&amp;=
+\sum_{k=1}^{N}z_k\delta_{jk}
+=
+z_j.
+\end{aligned}
+\]</span></p>
+<p>Les deux applications sont inverses. Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+H\simeq\mathbb C^N.
+}
+\]</span></p>
+<p>L’espace abstrait n’est pas littéralement un ensemble de colonnes. Il devient un espace de colonnes dès qu’une base orthonormée a été choisie.</p>
+</section>
+</section>
+<section id="pourquoi-tout-hilbert-infini-usuel-ressemble-à-ell2" class="level1">
+<h1>8. Pourquoi tout Hilbert infini usuel ressemble à <span class="math inline">\(\ell^2\)</span></h1>
+<p>Soit maintenant <span class="math inline">\(H\)</span> un espace de Hilbert de dimension infinie possédant une base orthonormée dénombrable</p>
+<p><span class="math display">\[
+(e_0,e_1,e_2,\ldots).
+\]</span></p>
+<section id="de-lespace-abstrait-vers-la-suite" class="level2">
+<h2 class="anchored" data-anchor-id="de-lespace-abstrait-vers-la-suite">8.1 De l’espace abstrait vers la suite</h2>
+<p>Définissons</p>
+<p><span class="math display">\[
+U:H\longrightarrow\ell^2(\mathbb N)
+\]</span></p>
+<p>par</p>
+<p><span class="math display">\[
+\boxed{
+U\psi
+=
+\bigl(
+\langle e_0|\psi\rangle,
+\langle e_1|\psi\rangle,\ldots
+\bigr).
+}
+\]</span></p>
+<p>La linéarité dans le second argument du produit scalaire donne, coordonnée par coordonnée,</p>
+<p><span class="math display">\[
+\begin{aligned}
+U(\alpha\psi+\beta\phi)
+&amp;=
+\bigl(
+\langle e_n|\alpha\psi+\beta\phi\rangle
+\bigr)_{n\in\mathbb N}\\
+&amp;=
+\alpha U\psi+\beta U\phi.
+\end{aligned}
+\]</span></p>
+<p>Parseval montre simultanément que cette suite appartient à <span class="math inline">\(\ell^2\)</span> et que</p>
+<p><span class="math display">\[
+\|U\psi\|_{\ell^2}
+=
+\|\psi\|_H.
+\]</span></p>
+<p>En développant les deux vecteurs dans la base orthonormée, on obtient aussi</p>
+<p><span class="math display">\[
+\langle U\phi|U\psi\rangle_{\ell^2}
+=
+\sum_{n=0}^{\infty}
+\overline{\langle e_n|\phi\rangle}
+\langle e_n|\psi\rangle
+=
+\langle\phi|\psi\rangle_H.
+\]</span></p>
+</section>
+<section id="de-la-suite-vers-lespace-abstrait" class="level2">
+<h2 class="anchored" data-anchor-id="de-la-suite-vers-lespace-abstrait">8.2 De la suite vers l’espace abstrait</h2>
+<p>Pour toute suite <span class="math inline">\((c_n)\in\ell^2\)</span>, considérons</p>
+<p><span class="math display">\[
+W(c_n)
+=
+\sum_{n=0}^{\infty}c_ne_n.
+\]</span></p>
+<p>La synthèse est linéaire. En effet, la continuité de l’addition et de la multiplication scalaire permet de passer des sommes partielles à la limite :</p>
+<p><span class="math display">\[
+W(\alpha c+\beta d)
+=
+\sum_{n=0}^{\infty}
+(\alpha c_n+\beta d_n)e_n
+=
+\alpha Wc+\beta Wd.
+\]</span></p>
+<p>Pourquoi cette série converge-t-elle ? Pour <span class="math inline">\(M&gt;N\)</span>,</p>
+<p><span class="math display">\[
+\left\|
+\sum_{n=N+1}^{M}c_ne_n
+\right\|^2
+=
+\sum_{n=N+1}^{M}|c_n|^2.
+\]</span></p>
+<p>Le membre de droite tend vers zéro parce que <span class="math inline">\((c_n)\in\ell^2\)</span>. Les sommes partielles sont donc de Cauchy. La complétude de <span class="math inline">\(H\)</span> garantit leur convergence vers un vecteur de <span class="math inline">\(H\)</span>.</p>
+<p>Dans un sens, la complétude de la base donne</p>
+<p><span class="math display">\[
+W(U\psi)
+=
+\sum_{n=0}^{\infty}
+\langle e_n|\psi\rangle e_n
+=
+\psi.
+\]</span></p>
+<p>Dans l’autre, l’orthonormalité permet de lire chaque coordonnée. Le passage du produit scalaire à la limite est justifié par Cauchy–Schwarz :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\bigl(U(Wc)\bigr)_m
+&amp;=
+\left\langle
+e_m\middle|
+\sum_{n=0}^{\infty}c_ne_n
+\right\rangle\\
+&amp;=
+\sum_{n=0}^{\infty}c_n\delta_{mn}
+=
+c_m.
+\end{aligned}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+H\simeq\ell^2(\mathbb N).
+}
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Le mécanisme commun aux deux preuves">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Le mécanisme commun aux deux preuves
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Choisir une base orthonormée transforme un vecteur en ses coordonnées. En dimension finie, les coordonnées forment une colonne ; en dimension infinie usuelle, elles forment une suite de carré sommable.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="la-surprise-centrale-l2mathbb-rsimeqell2mathbb-n" class="level1">
+<h1>9. La surprise centrale : <span class="math inline">\(L^2(\mathbb R)\simeq\ell^2(\mathbb N)\)</span></h1>
+<p>Nous savons maintenant pourquoi l’isomorphisme doit exister. Pour le voir concrètement, il faut choisir une base orthonormée complète de <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<section id="une-base-explicite-les-fonctions-de-hermite" class="level2">
+<h2 class="anchored" data-anchor-id="une-base-explicite-les-fonctions-de-hermite">9.1 Une base explicite : les fonctions de Hermite</h2>
+<p>Les fonctions de Hermite normalisées</p>
+<p><span class="math display">\[
+h_n(x)
+=
+\frac{1}{\pi^{1/4}\sqrt{2^n n!}}
+H_n(x)e^{-x^2/2},
+\qquad
+n\geq0,
+\]</span></p>
+<p>forment une base hilbertienne de <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<p>Les premières sont</p>
+<p><span class="math display">\[
+h_0(x)=\pi^{-1/4}e^{-x^2/2},
+\]</span></p>
+<p><span class="math display">\[
+h_1(x)=\sqrt2\,x\,\pi^{-1/4}e^{-x^2/2},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+h_2(x)
+=
+\frac{2x^2-1}{\sqrt2\,\pi^{1/4}}e^{-x^2/2}.
+\]</span></p>
+<p>Nous admettons ici le théorème affirmant que cette famille est complète. Son origine physique apparaîtra avec l’oscillateur harmonique dans le <a href="../../semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html">carnet 16</a>.</p>
+<p><img src="assets/annexe-hilbert-fonction-suite.svg" class="img-fluid" style="width:96.0%" data-fig-cap="Après choix d’une base, une fonction et une suite deviennent deux systèmes de coordonnées pour le même vecteur abstrait." alt="Un même vecteur abstrait représenté par une fonction de L2 de R ou par une suite de l2 de N"></p>
+</section>
+<section id="fonction-vers-suite-lanalyse" class="level2">
+<h2 class="anchored" data-anchor-id="fonction-vers-suite-lanalyse">9.2 Fonction vers suite : l’analyse</h2>
+<p>Définissons</p>
+<p><span class="math display">\[
+U:L^2(\mathbb R)\longrightarrow\ell^2(\mathbb N)
+\]</span></p>
+<p>par</p>
+<p><span class="math display">\[
+\boxed{
+U\psi
+=
+(c_0,c_1,\ldots),
+\qquad
+c_n
+=
+\langle h_n|\psi\rangle
+=
+\int_{\mathbb R}
+\overline{h_n(x)}\psi(x)\,dx.
+}
+\]</span></p>
+<p>Cette application est linéaire. Pour chaque <span class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\bigl(U(\alpha\psi+\beta\phi)\bigr)_n
+&amp;=
+\langle h_n|\alpha\psi+\beta\phi\rangle\\
+&amp;=
+\alpha\langle h_n|\psi\rangle
++
+\beta\langle h_n|\phi\rangle\\
+&amp;=
+\bigl(\alpha U\psi+\beta U\phi\bigr)_n.
+\end{aligned}
+\]</span></p>
+<p>Parseval donne alors</p>
+<p><span class="math display">\[
+\boxed{
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\sum_{n=0}^{\infty}|c_n|^2.
+}
+\]</span></p>
+<p>La norme de la fonction est exactement la norme de la suite.</p>
+</section>
+<section id="suite-vers-fonction-la-synthèse" class="level2">
+<h2 class="anchored" data-anchor-id="suite-vers-fonction-la-synthèse">9.3 Suite vers fonction : la synthèse</h2>
+<p>Pour <span class="math inline">\((c_n)\in\ell^2\)</span>, définissons</p>
+<p><span class="math display">\[
+\boxed{
+W(c_n)
+=
+\sum_{n=0}^{\infty}c_nh_n.
+}
+\]</span></p>
+<p>La synthèse est également linéaire :</p>
+<p><span class="math display">\[
+\begin{aligned}
+W(\alpha c+\beta d)
+&amp;=
+\sum_{n=0}^{\infty}
+(\alpha c_n+\beta d_n)h_n\\
+&amp;=
+\alpha Wc+\beta Wd.
+\end{aligned}
+\]</span></p>
+<p>La série converge dans la norme <span class="math inline">\(L^2\)</span>. La complétude de la famille de Hermite donne, dans le sens fonction vers suite puis fonction,</p>
+<p><span class="math display">\[
+W(U\psi)
+=
+\sum_{n=0}^{\infty}
+\langle h_n|\psi\rangle h_n
+=
+\psi.
+\]</span></p>
+<p>Dans le sens suite vers fonction puis suite, l’orthonormalité donne le résultat suivant ; ici encore, Cauchy–Schwarz autorise le passage à la limite :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\bigl(U(Wc)\bigr)_m
+&amp;=
+\left\langle
+h_m\middle|
+\sum_{n=0}^{\infty}c_nh_n
+\right\rangle\\
+&amp;=
+\sum_{n=0}^{\infty}c_n\delta_{mn}
+=
+c_m.
+\end{aligned}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+W\circ U=I_{L^2(\mathbb R)},
+\qquad
+U\circ W=I_{\ell^2(\mathbb N)}.
+\]</span></p>
+<p>L’analyse et la synthèse sont inverses : aucune information n’est perdue.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="En passant — l’isomorphisme dépend de la base">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>En passant — l’isomorphisme dépend de la base
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les fonctions de Hermite ne sont pas l’unique base possible de <span class="math inline">\(L^2(\mathbb R)\)</span>. Une autre base produirait une autre suite de coefficients, reliée à la première par une transformation unitaire. Cette non-canonicité est importante pour choisir une représentation efficace, mais elle ne modifie pas le théorème de classification.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="La convergence est d’abord une convergence $L^2$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>La convergence est d’abord une convergence <span class="math inline">\(L^2\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’égalité <span class="math inline">\(\psi=\sum_n c_nh_n\)</span> signifie que les sommes partielles convergent vers <span class="math inline">\(\psi\)</span> pour la norme <span class="math inline">\(L^2\)</span>. Elle ne promet pas automatiquement une convergence en chaque point <span class="math inline">\(x\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="exemples-dans-les-deux-représentations" class="level2">
+<h2 class="anchored" data-anchor-id="exemples-dans-les-deux-représentations">9.4 Exemples dans les deux représentations</h2>
+<p>La gaussienne <span class="math inline">\(h_0\)</span> correspond à la première suite canonique :</p>
+<p><span class="math display">\[
+h_0(x)
+\quad\longleftrightarrow\quad
+(1,0,0,\ldots).
+\]</span></p>
+<p>Pour</p>
+<p><span class="math display">\[
+\psi(x)
+=
+\frac{h_0(x)+i\,h_2(x)}{\sqrt2},
+\]</span></p>
+<p>la suite de coefficients est</p>
+<p><span class="math display">\[
+U\psi
+=
+\left(
+\frac1{\sqrt2},
+0,
+\frac{i}{\sqrt2},
+0,\ldots
+\right).
+\]</span></p>
+<p>Les deux écritures donnent la même norme :</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\frac12+\frac12
+=
+\sum_{n=0}^{\infty}|c_n|^2
+=
+1.
+\]</span></p>
+<p>La fonction et la suite ne sont pas deux états. Elles sont deux représentations du même état.</p>
+</section>
+</section>
+<section id="ce-que-lisomorphisme-permet-de-comprendre" class="level1">
+<h1>10. Ce que l’isomorphisme permet de comprendre</h1>
+<section id="une-variable-continue-ne-signifie-pas-une-base-non-dénombrable" class="level2">
+<h2 class="anchored" data-anchor-id="une-variable-continue-ne-signifie-pas-une-base-non-dénombrable">10.1 Une variable continue ne signifie pas une base non dénombrable</h2>
+<p>La fonction <span class="math inline">\(\psi(x)\)</span> utilise un nombre réel <span class="math inline">\(x\)</span>, mais <span class="math inline">\(x\)</span> n’indexe pas une base hilbertienne de vecteurs normalisables. L’espace <span class="math inline">\(L^2(\mathbb R)\)</span> peut être entièrement décrit par la suite dénombrable de ses coefficients <span class="math inline">\((c_n)\)</span>.</p>
+<p>C’est le premier éclairage important :</p>
+<blockquote class="blockquote">
+<p>le continu appartient à la représentation en position, pas à la taille d’une base hilbertienne.</p>
+</blockquote>
+</section>
+<section id="un-opérateur-devient-une-matrice-infinie" class="level2">
+<h2 class="anchored" data-anchor-id="un-opérateur-devient-une-matrice-infinie">10.2 Un opérateur devient une matrice infinie</h2>
+<p>Dans <span class="math inline">\(L^2(\mathbb R)\)</span>, la position agit par multiplication :</p>
+<p><span class="math display">\[
+(X\psi)(x)=x\psi(x).
+\]</span></p>
+<p>Dans la base de Hermite,</p>
+<p><span class="math display">\[
+x h_n
+=
+\sqrt{\frac n2}\,h_{n-1}
++
+\sqrt{\frac{n+1}{2}}\,h_{n+1}.
+\]</span></p>
+<p>La même opération devient donc une matrice infinie tridiagonale sur <span class="math inline">\(\ell^2\)</span> :</p>
+<p><span class="math display">\[
+\bigl(UXU^{-1}c\bigr)_n
+=
+\sqrt{\frac n2}\,c_{n-1}
++
+\sqrt{\frac{n+1}{2}}\,c_{n+1},
+\]</span></p>
+<p>avec <span class="math inline">\(c_{-1}=0\)</span>.</p>
+<p>Inversement, l’Hamiltonien de l’oscillateur harmonique est diagonal dans la base de Hermite. Une représentation n’est donc pas meilleure en soi : elle rend certaines questions plus simples.</p>
+</section>
+<section id="les-calculs-numériques-tronquent-la-suite" class="level2">
+<h2 class="anchored" data-anchor-id="les-calculs-numériques-tronquent-la-suite">10.3 Les calculs numériques tronquent la suite</h2>
+<p>Si</p>
+<p><span class="math display">\[
+\psi
+=
+\sum_{n=0}^{\infty}c_nh_n,
+\]</span></p>
+<p>on peut approcher l’état par</p>
+<p><span class="math display">\[
+\psi_N
+=
+\sum_{n=0}^{N}c_nh_n.
+\]</span></p>
+<p>L’erreur vérifie</p>
+<p><span class="math display">\[
+\|\psi-\psi_N\|_{L^2}^2
+=
+\sum_{n=N+1}^{\infty}|c_n|^2.
+\]</span></p>
+<p>Cette égalité donne un contrôle direct de l’approximation. De nombreux calculs numériques de mécanique quantique consistent précisément à remplacer un problème sur <span class="math inline">\(L^2\)</span> par une grande matrice agissant sur les premiers coefficients.</p>
+</section>
+<section id="et-les-symboles-xrangle" class="level2">
+<h2 class="anchored" data-anchor-id="et-les-symboles-xrangle">10.4 Et les symboles <span class="math inline">\(|x\rangle\)</span> ?</h2>
+<p>On écrit souvent</p>
+<p><span class="math display">\[
+\psi(x)=\langle x|\psi\rangle.
+\]</span></p>
+<p>Les <span class="math inline">\(|x\rangle\)</span> ne constituent pas une base hilbertienne ordinaire de <span class="math inline">\(L^2(\mathbb R)\)</span>, car</p>
+<p><span class="math display">\[
+|x\rangle\notin L^2(\mathbb R).
+\]</span></p>
+<p>Ce sont des vecteurs généralisés associés au spectre continu de la position. Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html">carnet 14</a> donnera un sens précis à cette notation.</p>
+</section>
+</section>
+<section id="pourquoi-ce-résultat-a-un-sens-historique" class="level1">
+<h1>11. Pourquoi ce résultat a un sens historique</h1>
+<p>La mécanique ondulatoire de Schrödinger représente les états par des fonctions. La mécanique matricielle de Heisenberg, Born et Jordan les représente par des tableaux de coefficients. À première vue, ces deux formulations paraissent construire deux théories différentes.</p>
+<p>Le cadre abstrait des espaces de Hilbert, systématisé en mécanique quantique par von Neumann, sépare l’état de sa représentation. La fonction d’onde et la suite de coefficients deviennent deux manières de décrire un même vecteur ; les opérateurs sont transportés d’un langage à l’autre.</p>
+<p>L’isomorphisme</p>
+<p><span class="math display">\[
+L^2(\mathbb R)\simeq\ell^2(\mathbb N)
+\]</span></p>
+<p>est donc une version mathématique de l’unité entre mécanique ondulatoire et mécanique matricielle.</p>
+</section>
+<section id="exercices-guidés" class="level1">
+<h1>12. Exercices guidés</h1>
+<section id="exercice-1-une-famille-orthonormée-dans-l2" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-1-une-famille-orthonormée-dans-l2">Exercice 1 — Une famille orthonormée dans <span class="math inline">\(L^2\)</span></h2>
+<p>Pour</p>
+<p><span class="math display">\[
+u_n=\mathbf 1_{[n,n+1)},
+\]</span></p>
+<p>calculer <span class="math inline">\(\|u_n\|\)</span> et <span class="math inline">\(\langle u_m|u_n\rangle\)</span>. Expliquer pourquoi cette famille prouve que <span class="math inline">\(L^2(\mathbb R)\)</span> est de dimension infinie.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On a</p>
+<p><span class="math display">\[
+\|u_n\|^2
+=
+\int_n^{n+1}1\,dx
+=
+1.
+\]</span></p>
+<p>Pour <span class="math inline">\(m\neq n\)</span>, les supports sont disjoints, donc</p>
+<p><span class="math display">\[
+\langle u_m|u_n\rangle=0.
+\]</span></p>
+<p>La famille est orthonormée et infinie. Un espace de dimension finie ne peut pas contenir une famille orthonormée infinie.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-appartenir-à-ell2" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-appartenir-à-ell2">Exercice 2 — Appartenir à <span class="math inline">\(\ell^2\)</span></h2>
+<p>Parmi les suites</p>
+<p><span class="math display">\[
+a_n=\frac1{n+1},
+\qquad
+b_n=\frac1{\sqrt{n+1}},
+\qquad
+c_n=2^{-n},
+\]</span></p>
+<p>lesquelles appartiennent à <span class="math inline">\(\ell^2\)</span> ?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On examine les carrés. Les séries</p>
+<p><span class="math display">\[
+\sum_n\frac1{(n+1)^2}
+\qquad\text{et}\qquad
+\sum_n4^{-n}
+\]</span></p>
+<p>convergent : <span class="math inline">\(a,c\in\ell^2\)</span>. En revanche,</p>
+<p><span class="math display">\[
+\sum_n\frac1{n+1}
+\]</span></p>
+<p>diverge : <span class="math inline">\(b\notin\ell^2\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-3-vérifier-la-sesquilinéarité-dans-mathbb-c2" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-vérifier-la-sesquilinéarité-dans-mathbb-c2">Exercice 3 — Vérifier la sesquilinéarité dans <span class="math inline">\(\mathbb C^2\)</span></h2>
+<p>Pour</p>
+<p><span class="math display">\[
+\langle w|z\rangle
+=
+\overline{w_1}z_1+\overline{w_2}z_2,
+\]</span></p>
+<p>vérifier explicitement que</p>
+<p><span class="math display">\[
+\langle w|\alpha z+\beta y\rangle
+=
+\alpha\langle w|z\rangle
++
+\beta\langle w|y\rangle
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle\alpha w+\beta v|z\rangle
+=
+\overline\alpha\langle w|z\rangle
++
+\overline\beta\langle v|z\rangle.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dans le second argument,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle w|\alpha z+\beta y\rangle
+&amp;=
+\overline{w_1}(\alpha z_1+\beta y_1)
++
+\overline{w_2}(\alpha z_2+\beta y_2)\\
+&amp;=
+\alpha\langle w|z\rangle
++
+\beta\langle w|y\rangle.
+\end{aligned}
+\]</span></p>
+<p>Dans le premier argument, les coefficients sont conjugués :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle\alpha w+\beta v|z\rangle
+&amp;=
+\overline{\alpha w_1+\beta v_1}\,z_1
++
+\overline{\alpha w_2+\beta v_2}\,z_2\\
+&amp;=
+\overline\alpha\langle w|z\rangle
++
+\overline\beta\langle v|z\rangle.
+\end{aligned}
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-4-fonction-et-suite-de-coefficients" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-4-fonction-et-suite-de-coefficients">Exercice 4 — Fonction et suite de coefficients</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+\psi
+=
+\frac12h_0
++
+\frac{i}{2}h_1
++
+\frac1{\sqrt2}h_3.
+\]</span></p>
+<ol type="1">
+<li>Donner <span class="math inline">\(U\psi\)</span>.</li>
+<li>Vérifier la normalisation par Parseval.</li>
+<li>Écrire l’approximation obtenue en ne gardant que <span class="math inline">\(h_0\)</span> et <span class="math inline">\(h_1\)</span> et calculer l’erreur en norme.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La suite est</p>
+<p><span class="math display">\[
+U\psi
+=
+\left(
+\frac12,
+\frac{i}{2},
+0,
+\frac1{\sqrt2},
+0,\ldots
+\right).
+\]</span></p>
+<p>Sa norme vaut</p>
+<p><span class="math display">\[
+\frac14+\frac14+\frac12=1.
+\]</span></p>
+<p>L’approximation est</p>
+<p><span class="math display">\[
+\psi_1
+=
+\frac12h_0+\frac{i}{2}h_1.
+\]</span></p>
+<p>L’erreur vaut</p>
+<p><span class="math display">\[
+\|\psi-\psi_1\|^2
+=
+\frac12,
+\qquad
+\|\psi-\psi_1\|
+=
+\frac1{\sqrt2}.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="la-carte-mentale-finale" class="level1">
+<h1>13. La carte mentale finale</h1>
+<p>Un espace de Hilbert réunit trois ingrédients :</p>
+<p><span class="math display">\[
+\boxed{
+\text{espace vectoriel}
++
+\text{produit scalaire}
++
+\text{complétude}.
+}
+\]</span></p>
+<p>Les trois exemples fondamentaux sont :</p>
+<p><span class="math display">\[
+\mathbb C^N
+\quad\text{(colonnes finies)},
+\]</span></p>
+<p><span class="math display">\[
+\ell^2(\mathbb N)
+\quad\text{(suites de carré sommable)},
+\]</span></p>
+<p><span class="math display">\[
+L^2(\mathbb R)
+\quad\text{(fonctions de carré intégrable)}.
+\]</span></p>
+<p>Après choix d’une base orthonormée :</p>
+<ul>
+<li>un Hilbert de dimension finie devient <span class="math inline">\(\mathbb C^N\)</span> ;</li>
+<li>un Hilbert de dimension infinie usuel devient <span class="math inline">\(\ell^2(\mathbb N)\)</span>.</li>
+</ul>
+<p>La phrase volontairement caricaturale est donc :</p>
+<blockquote class="blockquote">
+<p><strong>Il n’y a que deux types d’espaces de Hilbert : les colonnes finies et les colonnes infinies de carré sommable.</strong></p>
+</blockquote>
+<p>Enfin, une base de fonctions de Hermite transforme toute fonction d’onde en une suite :</p>
+<p><span class="math display">\[
+\psi(x)
+\longleftrightarrow
+(c_0,c_1,c_2,\ldots),
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\sum_{n=0}^{\infty}|c_n|^2.
+\]</span></p>
+<p>C’est pourquoi</p>
+<p><span class="math display">\[
+\boxed{
+L^2(\mathbb R)\simeq\ell^2(\mathbb N).
+}
+\]</span></p>
+<p>L’espace abstrait est le même ; seule la manière de rendre les états et les observables visibles a changé.</p>
+</section>
+<section id="références" class="level1">
+<h1>Références</h1>
+<ul>
+<li>J. von Neumann, <em>Mathematical Foundations of Quantum Mechanics</em>.</li>
+<li>M. Reed et B. Simon, <em>Methods of Modern Mathematical Physics, I: Functional Analysis</em>.</li>
+<li>B. C. Hall, <em>Quantum Theory for Mathematicians</em>.</li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>.</li>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

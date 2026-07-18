@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+<title id="title">Trace partielle sur le système B</title>
+<desc id="desc">Les quatre indices de la matrice densité globale sont réduits à deux indices en sommant sur un indice commun du système B.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#1f2937}.h{font-size:28px;font-weight:700}.t{font-size:22px}.s{font-size:19px}.box{fill:#f8fafc;stroke:#334155;stroke-width:2}.a{fill:#ecfdf5;stroke:#047857;stroke-width:2}.b{fill:#eef2ff;stroke:#4338ca;stroke-width:2}.arrow{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<text x="560" y="42" text-anchor="middle" class="h">La trace partielle conserve toutes les prédictions locales</text>
+<rect x="55" y="90" width="380" height="300" rx="18" class="box"/>
+<text x="245" y="130" text-anchor="middle" class="h">État global</text>
+<text x="245" y="175" text-anchor="middle" class="t">(ρAB)ij,kℓ</text>
+<rect x="105" y="215" width="110" height="80" rx="12" class="a"/>
+<rect x="275" y="215" width="110" height="80" rx="12" class="b"/>
+<text x="160" y="248" text-anchor="middle" class="t">i, k</text>
+<text x="160" y="277" text-anchor="middle" class="s">indices de A</text>
+<text x="330" y="248" text-anchor="middle" class="t">j, ℓ</text>
+<text x="330" y="277" text-anchor="middle" class="s">indices de B</text>
+<text x="245" y="345" text-anchor="middle" class="s">matrice 4 × 4 pour deux qubits</text>
+<path d="M445 240 L665 240" class="arrow"/>
+<text x="555" y="205" text-anchor="middle" class="h">TrB</text>
+<text x="555" y="275" text-anchor="middle" class="t">poser ℓ = j</text>
+<text x="555" y="308" text-anchor="middle" class="t">puis sommer sur j</text>
+<rect x="685" y="120" width="380" height="240" rx="18" class="box"/>
+<text x="875" y="160" text-anchor="middle" class="h">État réduit de A</text>
+<text x="875" y="215" text-anchor="middle" class="t">(ρA)ik = Σj (ρAB)ij,kj</text>
+<rect x="800" y="255" width="150" height="70" rx="12" class="a"/>
+<text x="875" y="298" text-anchor="middle" class="t">indices i, k</text>
+<text x="875" y="402" text-anchor="middle" class="t">TrAB[ρAB(MA ⊗ I)] = TrA(ρA MA)</text>
+<text x="560" y="475" text-anchor="middle" class="s">Le système B n'est pas fixé à un résultat : toutes ses possibilités compatibles sont sommées.</text>
+</svg>

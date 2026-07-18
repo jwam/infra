@@ -1,0 +1,786 @@
+---
+title: "Non-clonage et téléportation"
+subtitle: "Ce que la linéarité interdit et ce que l’intrication permet"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 07 · Le test de Bell](07-epr-bell.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[09 · Simplifier un circuit quantique →](09-circuits-calcul-zx.qmd)
+:::
+::::
+
+# Un qubit inconnu à transmettre
+
+Alice possède un qubit dans l’état
+
+$$
+|\psi\rangle
+=\alpha|0\rangle+\beta|1\rangle,
+\qquad
+|\alpha|^2+|\beta|^2=1.
+$$
+
+Bob se trouve dans un autre laboratoire et doit recevoir exactement le même état. Le protocole recherché ne doit pas dépendre de $\alpha$ ni de $\beta$ : Alice peut ignorer leur valeur et ne dispose que de cet exemplaire physique.
+
+Pour une information classique, la solution serait immédiate : copier le message, conserver l’original et envoyer la copie. Essayons d’abord de faire la même chose avec un qubit. L’échec de cette tentative nous indiquera ce que la téléportation doit accomplir autrement.
+
+::: {.callout-note title="Que signifie « état inconnu » ?"}
+Cela ne signifie pas qu’un état quantique serait mystérieux par nature. Cela signifie que la machine doit fonctionner avec les mêmes réglages pour tout $|\psi\rangle$, sans recevoir une description classique de ses amplitudes.
+:::
+
+# 1. Une porte qui copie $0$ et $1$
+
+## 1.1 Copier un bit avec une CNOT
+
+La porte CNOT agit sur un qubit de contrôle et un qubit cible :
+
+$$
+|x,y\rangle
+\longmapsto
+|x,y\oplus x\rangle,
+\qquad x,y\in\{0,1\}.
+$$
+
+Si la cible est initialement dans $|0\rangle$,
+
+$$
+\operatorname{CNOT}|00\rangle=|00\rangle,
+$$
+
+$$
+\operatorname{CNOT}|10\rangle=|11\rangle.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\operatorname{CNOT}|x\rangle|0\rangle
+=|x\rangle|x\rangle,
+\qquad x=0,1.
+}
+$$
+
+La CNOT copie parfaitement les deux symboles d’une base orthonormée. Cela suffit pour copier un bit classique encodé dans cette base.
+
+## 1.2 Le test décisif : envoyer une superposition
+
+Prenons maintenant
+
+$$
+|+\rangle
+=\frac{|0\rangle+|1\rangle}{\sqrt2}.
+$$
+
+La linéarité de la CNOT impose
+
+$$
+\begin{aligned}
+\operatorname{CNOT}|+0\rangle
+&=
+\frac{\operatorname{CNOT}|00\rangle
++\operatorname{CNOT}|10\rangle}{\sqrt2}\\[3pt]
+&=
+\frac{|00\rangle+|11\rangle}{\sqrt2}\\[3pt]
+&=|\Phi^+\rangle.
+\end{aligned}
+$$
+
+Deux copies véritables seraient
+
+$$
+|+\rangle|+\rangle
+=
+\frac{|00\rangle+|01\rangle+|10\rangle+|11\rangle}{2}.
+$$
+
+Les deux sorties se distinguent expérimentalement. Dans la base $0/1$, l’état de Bell ne donne que $00$ ou $11$, tandis que deux copies de $|+\rangle$ donnent les quatre résultats avec probabilité $1/4$. De plus, chaque moitié de $|\Phi^+\rangle$ possède l’état réduit $I/2$, alors qu’une vraie copie aurait localement l’état pur $|+\rangle\langle+|$.
+
+![](assets/non-clonage-cnot.svg){fig-alt="Un qubit dans l’état alpha zéro plus beta un et un registre vierge traversent une CNOT. La sortie réelle est alpha zéro zéro plus beta un un, et non deux copies de l’état initial." fig-cap="La CNOT copie la base $|0\rangle,|1\rangle$. Sur une superposition, la linéarité produit généralement un état intriqué plutôt que deux copies." width=100%}
+
+::: {.callout-important title="Copier une base n’est pas cloner un qubit"}
+Une mesure classique suppose toujours un alphabet fixé de symboles distinguables. Un qubit peut aussi porter n’importe quelle superposition de ces symboles. C’est cette continuité des états, combinée à la linéarité, qui empêche une CNOT — et toute autre machine — de les copier tous.
+:::
+
+# 2. Pourquoi aucun cloneur universel ne peut fonctionner
+
+Supposons qu’une machine physique $U$ reçoive l’état à copier et un registre vierge $|b\rangle$. Pour cloner tous les qubits, elle devrait vérifier
+
+$$
+U\bigl(|\psi\rangle|b\rangle\bigr)
+=|\psi\rangle|\psi\rangle
+$$
+
+pour tout $|\psi\rangle$.
+
+Demandons-lui en particulier de cloner la base :
+
+$$
+U(|0\rangle|b\rangle)=|00\rangle,
+\qquad
+U(|1\rangle|b\rangle)=|11\rangle.
+$$
+
+Appliquons ensuite la même machine à
+
+$$
+|\psi\rangle
+=\alpha|0\rangle+\beta|1\rangle.
+$$
+
+Comme toute évolution quantique est linéaire,
+
+$$
+\begin{aligned}
+U(|\psi\rangle|b\rangle)
+&=
+\alpha U(|0\rangle|b\rangle)
++\beta U(|1\rangle|b\rangle)\\[3pt]
+&=\alpha|00\rangle+\beta|11\rangle.
+\end{aligned}
+$$
+
+Mais deux copies exigeraient
+
+$$
+\begin{aligned}
+|\psi\rangle|\psi\rangle
+=
+&\alpha^2|00\rangle
++\alpha\beta|01\rangle\\
+&+\alpha\beta|10\rangle
++\beta^2|11\rangle.
+\end{aligned}
+$$
+
+Ces expressions ne peuvent pas coïncider pour des coefficients arbitraires. La transformation désirée ferait apparaître les produits $\alpha^2$, $\alpha\beta$ et $\beta^2$ : elle est quadratique dans les amplitudes, alors que $U$ doit être linéaire.
+
+$$
+\boxed{
+\text{Aucune opération quantique ne clone parfaitement tous les états inconnus d’un qubit.}
+}
+$$
+
+Le théorème de non-clonage n’est donc pas une limite technologique. Il découle de la structure même de la théorie.
+
+::: {.callout-note collapse="true" title="Une preuve plus générale par le produit scalaire"}
+Supposons qu’une même évolution unitaire clone deux états $|\psi\rangle$ et $|\phi\rangle$. L’unitarité conserve le module du produit scalaire. Celui des entrées vaut
+
+$$
+|\langle\phi|\psi\rangle|,
+$$
+
+tandis que celui des deux copies vaut
+
+$$
+|\langle\phi|\psi\rangle|^2.
+$$
+
+L’égalité impose
+
+$$
+x=x^2,
+\qquad
+x=|\langle\phi|\psi\rangle|,
+$$
+
+donc $x=0$ ou $x=1$. Deux états purs physiquement distincts ne peuvent être clonés par une même machine que s’ils sont orthogonaux. Inclure une mémoire ou un environnement ne contourne pas la preuve : on les ajoute au système sur lequel agit l’évolution unitaire globale.
+
+Si l’état final de la machine dépend de l’entrée, la conservation du produit scalaire donne plus précisément
+
+$$
+x=x^2|\langle M_\phi|M_\psi\rangle|.
+$$
+
+Comme $|\langle M_\phi|M_\psi\rangle|\leq1$, cette égalité reste impossible pour $0<x<1$.
+:::
+
+# 3. Ce que le non-clonage n’interdit pas
+
+Le mot « impossible » doit rester attaché à une tâche précise : cloner **parfaitement**, avec une machine **universelle**, un exemplaire **inconnu**.
+
+Une CNOT peut copier $|0\rangle$ et $|1\rangle$, car ces états sont orthogonaux et parfaitement distinguables. Après un changement de base adapté, le même principe permet de copier n’importe quel alphabet orthonormal connu.
+
+Si Alice connaît la description classique de $|\psi\rangle$, elle peut aussi régler une source et préparer autant d’exemplaires qu’elle le souhaite. Elle ne copie pas alors un système reçu : elle répète une recette connue.
+
+Enfin, la tomographie quantique estime l’état produit par une source répétable en mesurant de nombreux exemplaires dans plusieurs bases. Elle ne détermine pas exactement un état arbitraire à partir d’un exemplaire unique.
+
+| opération | possible ? | raison |
+|---|---:|---|
+| copier un état choisi dans une base orthonormée connue | oui | les états peuvent être distingués parfaitement |
+| préparer plusieurs fois un état dont la recette est connue | oui | la description classique est disponible |
+| estimer une source à partir de nombreux exemplaires | oui, statistiquement | plusieurs mesures complémentaires sont possibles |
+| cloner parfaitement un qubit arbitraire reçu une seule fois | non | la transformation contredit la linéarité |
+
+Le théorème laisse surtout ouverte une autre possibilité : faire disparaître l’état chez Alice tout en le faisant apparaître chez Bob.
+
+# 4. Remplacer la copie par un transfert
+
+Le clonage demanderait
+
+$$
+|\psi\rangle_C|b\rangle_B
+\longmapsto
+|\psi\rangle_C|\psi\rangle_B.
+$$
+
+La téléportation vise une autre transformation :
+
+$$
+|\psi\rangle_C|\text{ressource}\rangle
+\longmapsto
+|\text{état consommé}\rangle_C|\psi\rangle_B.
+$$
+
+Trois qubits interviennent :
+
+- $C$ porte l’état inconnu à transférer ;
+- $A$ est la moitié d’une paire de Bell détenue par Alice ;
+- $B$ est l’autre moitié, déjà placée chez Bob.
+
+Nous conserverons toujours l’ordre $C,A,B$. Avant le protocole, Alice et Bob partagent
+
+$$
+|\Phi^+\rangle_{AB}
+=
+\frac{|00\rangle_{AB}+|11\rangle_{AB}}{\sqrt2}.
+$$
+
+![](assets/teleportation-protocole.svg){fig-alt="Alice possède le qubit C dans l’état psi et le qubit A d’une paire de Bell. Bob possède le qubit B. Alice mesure C et A dans la base de Bell, envoie deux bits classiques et Bob applique une correction pour obtenir psi." fig-cap="La paire intriquée est distribuée avant le protocole. Pendant celui-ci, Alice réalise une mesure de Bell, transmet deux bits classiques, puis Bob corrige son qubit." width=100%}
+
+L’état initial des trois qubits est
+
+$$
+|\Omega_0\rangle_{CAB}
+=
+|\psi\rangle_C|\Phi^+\rangle_{AB}.
+$$
+
+Bob possède initialement l’état réduit $I/2$. La paire de Bell ne contient donc pas, dans son laboratoire, une copie cachée de $|\psi\rangle$.
+
+# 5. Le calcul qui contient tout le protocole
+
+Alice ne mesurera pas séparément $C$ et $A$ dans la base $0/1$. Elle les mesurera conjointement dans la base de Bell :
+
+$$
+|\Phi^\pm\rangle
+=\frac{|00\rangle\pm|11\rangle}{\sqrt2},
+\qquad
+|\Psi^\pm\rangle
+=\frac{|01\rangle\pm|10\rangle}{\sqrt2}.
+$$
+
+Il faut donc réécrire $|\Omega_0\rangle$ dans cette base sur les deux premiers qubits.
+
+## 5.1 Développer l’état initial une seule fois
+
+Avec l’ordre $C,A,B$,
+
+$$
+\begin{aligned}
+|\Omega_0\rangle
+=\frac1{\sqrt2}\bigl(&
+\alpha|00\rangle_{CA}|0\rangle_B
++\alpha|01\rangle_{CA}|1\rangle_B\\
+&+\beta|10\rangle_{CA}|0\rangle_B
++\beta|11\rangle_{CA}|1\rangle_B
+\bigr).
+\end{aligned}
+$$
+
+Les relations inverses sont
+
+$$
+|00\rangle
+=\frac{|\Phi^+\rangle+|\Phi^-\rangle}{\sqrt2},
+\qquad
+|11\rangle
+=\frac{|\Phi^+\rangle-|\Phi^-\rangle}{\sqrt2},
+$$
+
+$$
+|01\rangle
+=\frac{|\Psi^+\rangle+|\Psi^-\rangle}{\sqrt2},
+\qquad
+|10\rangle
+=\frac{|\Psi^+\rangle-|\Psi^-\rangle}{\sqrt2}.
+$$
+
+Après substitution, on regroupe les termes portant le même état de Bell :
+
+$$
+\begin{aligned}
+|\Omega_0\rangle
+=\frac12\bigl[&
+|\Phi^+\rangle_{CA}
+(\alpha|0\rangle+\beta|1\rangle)_B\\
+&+|\Phi^-\rangle_{CA}
+(\alpha|0\rangle-\beta|1\rangle)_B\\
+&+|\Psi^+\rangle_{CA}
+(\beta|0\rangle+\alpha|1\rangle)_B\\
+&+|\Psi^-\rangle_{CA}
+(-\beta|0\rangle+\alpha|1\rangle)_B
+\bigr].
+\end{aligned}
+$$
+
+## 5.2 Reconnaître quatre versions du même état
+
+Les opérateurs de Pauli donnent
+
+$$
+Z|\psi\rangle
+=\alpha|0\rangle-\beta|1\rangle,
+$$
+
+$$
+X|\psi\rangle
+=\beta|0\rangle+\alpha|1\rangle,
+$$
+
+$$
+XZ|\psi\rangle
+=-\beta|0\rangle+\alpha|1\rangle.
+$$
+
+L’expression précédente devient l’identité de téléportation :
+
+$$
+\boxed{
+\begin{aligned}
+|\psi\rangle_C|\Phi^+\rangle_{AB}
+=\frac12\bigl(&
+|\Phi^+\rangle_{CA}|\psi\rangle_B
++|\Phi^-\rangle_{CA}Z|\psi\rangle_B\\
+&+|\Psi^+\rangle_{CA}X|\psi\rangle_B
++|\Psi^-\rangle_{CA}XZ|\psi\rangle_B
+\bigr).
+\end{aligned}
+}
+$$
+
+Cette égalité ne décrit encore aucune transmission instantanée. Elle dit que, si Alice mesure $C$ et $A$ dans la base de Bell, chacun de ses quatre résultats sélectionnera chez Bob une version connue de $|\psi\rangle$.
+
+# 6. Mesurer, compter, puis corriger
+
+Les quatre états de Bell sont orthogonaux. Chacune des quatre branches de l’identité précédente possède un coefficient $1/2$ et un état de Bob normalisé. Alice obtient donc
+
+$$
+\boxed{P(\Phi^+)=P(\Phi^-)=P(\Psi^+)=P(\Psi^-)=\frac14,}
+$$
+
+indépendamment de $\alpha$ et de $\beta$.
+
+Sur $4000$ répétitions avec le même état d’entrée, les compteurs pourraient donner :
+
+::: {.table-responsive}
+| résultat de Bell | $\Phi^+$ | $\Phi^-$ | $\Psi^+$ | $\Psi^-$ |
+|---|---:|---:|---:|---:|
+| nombre d’essais | $1008$ | $991$ | $1017$ | $984$ |
+| fréquence | $0{,}252$ | $0{,}248$ | $0{,}254$ | $0{,}246$ |
+:::
+
+Ces fréquences ne révèlent rien sur l’état téléporté : elles restent proches de $1/4$ pour tout $|\psi\rangle$.
+
+Alice associe deux bits à son résultat et les envoie à Bob. Celui-ci applique la correction indiquée :
+
+::: {.table-responsive}
+| résultat sur $CA$ | bits $m_1m_2$ | état de Bob avant correction | correction | état final |
+|---|---:|---|---|---|
+| $\Phi^+$ | $00$ | $|\psi\rangle$ | $I$ | $|\psi\rangle$ |
+| $\Psi^+$ | $01$ | $X|\psi\rangle$ | $X$ | $|\psi\rangle$ |
+| $\Phi^-$ | $10$ | $Z|\psi\rangle$ | $Z$ | $|\psi\rangle$ |
+| $\Psi^-$ | $11$ | $XZ|\psi\rangle$ | $ZX$ | $|\psi\rangle$ |
+:::
+
+De façon compacte, l’état conditionnel de Bob vaut
+
+$$
+X^{m_2}Z^{m_1}|\psi\rangle.
+$$
+
+Après réception des bits, Bob applique l’inverse
+
+$$
+Z^{m_1}X^{m_2}
+$$
+
+et retrouve $|\psi\rangle$, éventuellement à une phase globale près selon la convention utilisée pour $XZ$ et $ZX$.
+
+::: {.callout-important title="Les deux bits ne décrivent pas $|\psi\rangle$"}
+Ils ne contiennent ni $\alpha$ ni $\beta$. Ils indiquent seulement laquelle des quatre erreurs de Pauli affecte le qubit de Bob. Le même message $00$, par exemple, peut accompagner la téléportation de n’importe quel état.
+:::
+
+# 7. Comment effectuer une mesure de Bell
+
+Une mesure de Bell peut être réalisée à partir de portes déjà connues. Alice applique :
+
+1. une CNOT contrôlée par $C$ et ciblant $A$ ;
+2. une porte de Hadamard $H$ sur $C$ ;
+3. une mesure des deux qubits dans la base $0/1$.
+
+![](assets/mesure-bell-circuit.svg){fig-alt="Les qubits C et A traversent une CNOT contrôlée par C, puis C traverse une porte de Hadamard. Les deux qubits sont enfin mesurés dans la base calculatoire et donnent les bits m un et m deux." fig-cap="Le circuit transforme les quatre états de Bell en quatre vecteurs distincts de la base calculatoire. Deux mesures ordinaires suffisent alors à les distinguer." width=96%}
+
+Le circuit réalise les correspondances
+
+$$
+|\Phi^+\rangle\longmapsto|00\rangle,
+\qquad
+|\Psi^+\rangle\longmapsto|01\rangle,
+$$
+
+$$
+|\Phi^-\rangle\longmapsto|10\rangle,
+\qquad
+|\Psi^-\rangle\longmapsto|11\rangle.
+$$
+
+Par exemple,
+
+$$
+|\Phi^+\rangle
+=\frac{|00\rangle+|11\rangle}{\sqrt2}
+\xrightarrow{\mathrm{CNOT}}
+|+\rangle|0\rangle
+\xrightarrow{H\otimes I}
+|00\rangle.
+$$
+
+La mesure n’est donc pas une lecture séparée immédiate de $C$ et $A$. La CNOT convertit d’abord une information portée par leurs corrélations en deux symboles localement mesurables. Cette observation préparera le langage des circuits du carnet suivant.
+
+# 8. Pourquoi le protocole respecte toutes les interdictions
+
+## 8.1 Bob doit attendre deux bits classiques
+
+Avant de connaître le résultat d’Alice, Bob doit moyenner les quatre branches. En posant
+
+$$
+\rho=|\psi\rangle\langle\psi|,
+$$
+
+son état est
+
+$$
+\rho_B
+=\frac14
+\left(
+\rho+Z\rho Z+X\rho X+XZ\rho ZX
+\right).
+$$
+
+Écrivons l’état d’entrée sous la forme de Bloch
+
+$$
+\rho
+=\frac12
+\left(
+I+r_xX+r_yY+r_zZ
+\right).
+$$
+
+Les conjugaisons par $X$ et $Z$ changent les signes des différentes composantes du vecteur de Bloch. Dans la somme des quatre branches, chaque composante $r_x$, $r_y$ et $r_z$ apparaît deux fois avec un signe plus et deux fois avec un signe moins. Il reste
+
+$$
+\boxed{\rho_B=\frac I2.}
+$$
+
+Bob observe donc des résultats locaux complètement aléatoires, indépendants de $|\psi\rangle$ et du résultat d’Alice. Il ne peut exploiter le transfert qu’après réception des deux bits par un canal ordinaire.
+
+## 8.2 L’état initial n’existe plus chez Alice
+
+La mesure projette les qubits $C$ et $A$ sur l’un des quatre états de Bell. Le qubit $C$ n’est plus dans $|\psi\rangle$. Après correction, Bob possède l’état, mais Alice n’en conserve aucune copie.
+
+Le protocole réalise donc
+
+$$
+\text{état chez Alice}
+\longrightarrow
+\text{état chez Bob},
+$$
+
+et non
+
+$$
+\text{état chez Alice}
+\longrightarrow
+\text{état chez Alice et chez Bob}.
+$$
+
+La téléportation respecte précisément le théorème de non-clonage parce qu’elle **transfère** l’état au lieu de le dupliquer.
+
+## 8.3 La comptabilité des ressources
+
+Pour téléporter idéalement un qubit, il faut
+
+$$
+\boxed{
+1\ \text{paire de Bell}
++2\ \text{bits classiques}.
+}
+$$
+
+La paire intriquée est consommée. Aucun objet matériel, aucune énergie et aucune description classique complète de $|\psi\rangle$ ne sont transportés instantanément. C’est l’état quantique du degré de liberté qui est reconstruit chez Bob grâce à une ressource distribuée à l’avance et à un message classique ultérieur.
+
+# 9. Une téléportation réelle : mesurer la fidélité
+
+Si la paire de Bell, les portes ou les mesures sont imparfaites, Bob reçoit un opérateur densité $\rho_{\mathrm{out}}$ qui n’est plus exactement $|\psi\rangle\langle\psi|$. Pour une entrée pure, on mesure la qualité du transfert par
+
+$$
+\boxed{
+F
+=\langle\psi|\rho_{\mathrm{out}}|\psi\rangle.
+}
+$$
+
+La valeur $F=1$ correspond à une téléportation parfaite. Considérons par exemple le modèle dépolarisant
+
+$$
+\rho_{\mathrm{out}}
+=(1-p)|\psi\rangle\langle\psi|
++p\frac I2.
+$$
+
+Alors
+
+$$
+\begin{aligned}
+F
+&=(1-p)+\frac p2\\[3pt]
+&=1-\frac p2.
+\end{aligned}
+$$
+
+Cette quantité relie le protocole idéal aux données expérimentales : en préparant de nombreux états tests connus, on peut estimer à quel point le canal réalisé conserve effectivement les états d’entrée.
+
+# 10. Exercices
+
+## Exercice 1 — La CNOT et l’état $|-\rangle$
+
+On définit
+
+$$
+|-\rangle
+=\frac{|0\rangle-|1\rangle}{\sqrt2}.
+$$
+
+1. Calculer $\operatorname{CNOT}|-0\rangle$.
+2. Développer $|-\rangle|-\rangle$.
+3. Montrer que la sortie réelle n’est pas constituée de deux copies.
+
+::: {.callout-note collapse="true" title="Correction"}
+Par linéarité,
+
+$$
+\operatorname{CNOT}|-0\rangle
+=\frac{|00\rangle-|11\rangle}{\sqrt2}
+=|\Phi^-\rangle.
+$$
+
+Deux copies seraient
+
+$$
+|-\rangle|-\rangle
+=\frac12
+\left(
+|00\rangle-|01\rangle-|10\rangle+|11\rangle
+\right).
+$$
+
+Les amplitudes de $|01\rangle$ et $|10\rangle$ sont nulles dans la sortie réelle et non nulles dans deux copies. Les deux états sont donc distincts.
+:::
+
+## Exercice 2 — Deux états non orthogonaux
+
+Une machine prétend cloner à la fois $|0\rangle$ et $|+\rangle$.
+
+1. Calculer $|\langle0|+\rangle|$.
+2. Comparer le module du produit scalaire des entrées à celui des sorties clonées.
+3. Conclure.
+
+::: {.callout-note collapse="true" title="Correction"}
+On a
+
+$$
+|\langle0|+\rangle|=\frac1{\sqrt2}.
+$$
+
+Une évolution unitaire devrait conserver cette valeur. Or deux copies auraient pour recouvrement
+
+$$
+|\langle0|+\rangle|^2=\frac12.
+$$
+
+Comme $1/\sqrt2\neq1/2$, une même machine physique ne peut cloner parfaitement ces deux états non orthogonaux.
+:::
+
+## Exercice 3 — Vérifier la branche $\Psi^-$
+
+Pour
+
+$$
+|\psi\rangle
+=\alpha|0\rangle+\beta|1\rangle,
+$$
+
+calculer $XZ|\psi\rangle$, puis vérifier que la correction $ZX$ redonne exactement $|\psi\rangle$.
+
+::: {.callout-note collapse="true" title="Correction"}
+On trouve
+
+$$
+XZ|\psi\rangle
+=X(\alpha|0\rangle-\beta|1\rangle)
+=-\beta|0\rangle+\alpha|1\rangle.
+$$
+
+La correction donne
+
+$$
+ZX\,XZ|\psi\rangle
+=Z X X Z|\psi\rangle
+=Z^2|\psi\rangle
+=|\psi\rangle.
+$$
+:::
+
+## Exercice 4 — Les quatre résultats d’Alice
+
+Une série de $2000$ téléportations donne les nombres
+
+$$
+N_{\Phi^+}=493,
+\quad
+N_{\Phi^-}=512,
+\quad
+N_{\Psi^+}=501,
+\quad
+N_{\Psi^-}=494.
+$$
+
+Calculer les quatre fréquences. Sont-elles compatibles avec le protocole idéal ? Peut-on en déduire l’état téléporté ?
+
+::: {.callout-note collapse="true" title="Correction"}
+Les fréquences valent respectivement
+
+$$
+0{,}2465,
+\quad
+0{,}256,
+\quad
+0{,}2505,
+\quad
+0{,}247.
+$$
+
+Elles fluctuent autour de $1/4$ et sont compatibles avec le protocole idéal. Elles ne permettent pas de retrouver $\alpha$ ou $\beta$, puisque la distribution des résultats de Bell est uniforme pour tout état d’entrée.
+:::
+
+## Exercice 5 — Bob avant le message
+
+Supposons que l’état téléporté soit $|0\rangle$. Déterminer les quatre états conditionnels possibles de Bob avant correction, puis calculer leur mélange lorsque le résultat d’Alice est ignoré.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les quatre branches sont
+
+$$
+I|0\rangle=|0\rangle,
+\qquad
+Z|0\rangle=|0\rangle,
+$$
+
+$$
+X|0\rangle=|1\rangle,
+\qquad
+XZ|0\rangle=|1\rangle.
+$$
+
+Chaque branche a la probabilité $1/4$. Le mélange vaut donc
+
+$$
+\rho_B
+=\frac12|0\rangle\langle0|
++\frac12|1\rangle\langle1|
+=\frac I2.
+$$
+:::
+
+## Exercice 6 — Téléportation bruitée
+
+La sortie est modélisée par
+
+$$
+\rho_{\mathrm{out}}
+=(1-p)|\psi\rangle\langle\psi|
++p\frac I2.
+$$
+
+Calculer la fidélité pour $p=0{,}20$. Quelle est la probabilité de réussir un test projectif sur $|\psi\rangle$ ?
+
+::: {.callout-note collapse="true" title="Correction"}
+La fidélité vaut
+
+$$
+F=1-\frac p2=1-0{,}10=0{,}90.
+$$
+
+Par définition,
+
+$$
+F=\langle\psi|\rho_{\mathrm{out}}|\psi\rangle
+$$
+
+est précisément la probabilité d’obtenir le résultat « oui » lors du test projectif $|\psi\rangle\langle\psi|$. Cette probabilité vaut donc $90\%$.
+:::
+
+# 11. Ce qu’il faut retenir
+
+La CNOT copie les deux états d’une base orthonormée, mais elle transforme une superposition en un état généralement intriqué. Une machine universelle devrait faire apparaître des produits d’amplitudes, ce que la linéarité interdit : un état quantique arbitraire inconnu ne peut pas être cloné parfaitement.
+
+La téléportation change la tâche. Alice et Bob partagent d’abord une paire de Bell. Alice mesure conjointement le qubit inconnu et sa moitié de la paire ; son résultat, uniformément distribué parmi quatre possibilités, indique quelle transformation de Pauli affecte le qubit de Bob. Deux bits classiques permettent à Bob d’inverser cette transformation.
+
+$$
+\boxed{
+\text{un qubit téléporté}
+=
+1\ \text{paire de Bell consommée}
++2\ \text{bits classiques}.
+}
+$$
+
+Avant les deux bits, Bob possède toujours $I/2$. Après la correction, il possède $|\psi\rangle$, tandis que l’exemplaire initial n’existe plus chez Alice. Le protocole transfère donc l’état sans le copier et sans transmettre de signal instantané.
+
+# 12. Vers la réécriture des circuits
+
+Nous avons calculé l’action de la CNOT et vérifié la téléportation en développant des états dans des bases adaptées. Cette méthode reste fondamentale, mais elle devient encombrante lorsque le nombre de qubits et de portes augmente.
+
+Le [carnet 09](09-circuits-calcul-zx.qmd) partira de deux problèmes concrets : décider si deux réseaux de CNOT sont équivalents et reconnaître l’état intriqué préparé par un circuit. Le calcul ZX y sera construit progressivement à partir des opérations déjà connues, puis utilisé comme une méthode de réécriture locale.
+
+# Références
+
+- W. K. Wootters et W. H. Zurek, « A single quantum cannot be cloned », *Nature* **299**, 802 (1982).
+- D. Dieks, « Communication by EPR devices », *Physics Letters A* **92**, 271 (1982).
+- C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres et W. K. Wootters, « Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels », *Physical Review Letters* **70**, 1895 (1993).
+- M. A. Nielsen et I. L. Chuang, *Quantum Computation and Quantum Information*, chapitres 1 et 2.
+- J. Preskill, *Lecture Notes for Physics 229: Quantum Information and Computation*.
+- Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.

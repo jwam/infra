@@ -1,0 +1,583 @@
+:root {
+  --ens-ink: #16201d;
+  --ens-muted: #59665f;
+  --ens-accent: #1f6f4a;
+  --ens-accent-dark: #123b2d;
+  --ens-gold: #c28f31;
+  --ens-paper: #f7f1e3;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(194, 143, 49, 0.16), transparent 28rem),
+    linear-gradient(180deg, #fbf7ee 0%, #f4f0e5 100%);
+  color: var(--ens-ink);
+}
+
+.navbar {
+  backdrop-filter: blur(10px);
+}
+
+.hero-block {
+  margin: 1.5rem 0 2rem;
+  padding: 1.2rem 1.3rem;
+  border-left: 4px solid var(--ens-gold);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 245, 0.9);
+  box-shadow: 0 18px 44px rgba(18, 59, 45, 0.08);
+}
+
+.semester-grid,
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.semester-card,
+.course-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(22, 32, 29, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 245, 0.86);
+  box-shadow: 0 12px 30px rgba(18, 59, 45, 0.06);
+}
+
+.semester-card h3,
+.course-card h3 {
+  margin-top: 0;
+}
+
+.portal-hero {
+  padding: clamp(1.1rem, 3vw, 2rem);
+}
+
+.portal-hero p {
+  max-width: 72ch;
+}
+
+.portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.portal-primary,
+.portal-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.7rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--ens-accent);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.portal-primary {
+  background: var(--ens-accent);
+  color: #fffdf7;
+}
+
+.portal-primary:hover {
+  background: var(--ens-accent-dark);
+  color: #fffdf7;
+}
+
+.portal-secondary {
+  background: rgba(255, 252, 245, 0.9);
+  color: var(--ens-accent-dark);
+}
+
+.portal-secondary:hover {
+  background: #fffdf8;
+  color: var(--ens-accent-dark);
+}
+
+.mq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2.2rem;
+}
+
+.mq-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 13rem;
+  padding: 1.1rem;
+  border: 1px solid rgba(22, 32, 29, 0.12);
+  border-radius: 0.8rem;
+  background: rgba(255, 252, 245, 0.88);
+  box-shadow: 0 12px 30px rgba(18, 59, 45, 0.06);
+}
+
+.mq-card h4 {
+  margin: 0.65rem 0 0.55rem;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.mq-card p:last-child {
+  margin-bottom: 0;
+}
+
+.mq-number {
+  align-self: flex-start;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  background: var(--ens-accent-dark);
+  color: #fffdf7;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.carnet-sequence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.15rem 0 1.1rem;
+  padding: 0.28rem 0;
+  border-top: 1px solid rgba(22, 32, 29, 0.1);
+  border-bottom: 1px solid rgba(22, 32, 29, 0.1);
+  font-size: 0.84rem;
+}
+
+.carnet-sequence > div {
+  min-width: 0;
+}
+
+.carnet-sequence p {
+  min-width: 0;
+  margin: 0;
+}
+
+.carnet-sequence a {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 2.15rem;
+  padding: 0.22rem 0.38rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--ens-accent-dark);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.carnet-sequence a:hover,
+.carnet-sequence a:focus-visible {
+  background: rgba(18, 76, 57, 0.07);
+  color: var(--ens-accent-dark);
+}
+
+.carnet-prev,
+.carnet-next,
+.carnet-prev p,
+.carnet-next p {
+  overflow: hidden;
+}
+
+.carnet-prev a,
+.carnet-next a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.carnet-overview {
+  justify-self: center;
+}
+
+.carnet-next {
+  justify-self: end;
+  text-align: right;
+}
+
+.carnet-label-short {
+  display: none;
+}
+
+.carnet-sequence-footer {
+  margin: 3.2rem 0 0.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(22, 32, 29, 0.14);
+}
+
+.carnet-sequence-footer-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.carnet-footer-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 4.5rem;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid rgba(22, 32, 29, 0.14);
+  border-radius: 0.72rem;
+  background: rgba(255, 252, 245, 0.72);
+  color: var(--ens-accent-dark);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.carnet-footer-card:hover,
+.carnet-footer-card:focus-visible {
+  border-color: rgba(18, 76, 57, 0.3);
+  background: #fffdf8;
+  color: var(--ens-accent-dark);
+}
+
+.carnet-footer-card-next {
+  align-items: flex-end;
+  background: rgba(18, 76, 57, 0.065);
+  text-align: right;
+}
+
+.carnet-footer-direction {
+  margin-bottom: 0.2rem;
+  color: var(--ens-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.carnet-footer-title {
+  font-size: 0.94rem;
+  font-weight: 750;
+}
+
+.carnet-footer-overview {
+  display: table;
+  margin: 0.78rem auto 0;
+  padding: 0.3rem 0.55rem;
+  color: var(--ens-accent-dark);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.carnet-footer-overview:hover,
+.carnet-footer-overview:focus-visible {
+  color: var(--ens-accent);
+  text-decoration: underline;
+}
+
+.muted-card {
+  background: rgba(247, 241, 227, 0.66);
+  color: var(--ens-muted);
+}
+
+.nav-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(22, 32, 29, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.9);
+  color: var(--ens-accent-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-return:hover {
+  background: #fffdf8;
+  color: var(--ens-accent-dark);
+}
+
+.carnets-progressive-nav {
+  gap: 0.25rem;
+}
+
+.carnets-nav-details {
+  position: relative;
+}
+
+.carnets-nav-summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.carnets-nav-summary::-webkit-details-marker {
+  display: none;
+}
+
+.carnets-nav-summary::after {
+  content: "›";
+  display: inline-block;
+  margin-left: 0.45rem;
+  transition: transform 0.15s ease;
+}
+
+.carnets-nav-details[open] > .carnets-nav-summary::after {
+  transform: rotate(90deg);
+}
+
+.carnets-nav-panel {
+  margin-left: 0.65rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid rgba(22, 32, 29, 0.16);
+}
+
+.carnets-nav-link {
+  display: block;
+  padding: 0.42rem 0.65rem;
+  border-radius: 0.5rem;
+  color: var(--ens-accent-dark);
+  text-decoration: none;
+}
+
+.carnets-nav-link:hover {
+  background: rgba(31, 111, 74, 0.08);
+  color: var(--ens-accent-dark);
+}
+
+.callout {
+  border-radius: 0.75rem;
+}
+
+.parcours-selector {
+  margin: 1.4rem 0 1.6rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid rgba(31, 111, 74, 0.26);
+  border-radius: 0.85rem;
+  background: rgba(255, 252, 245, 0.94);
+  box-shadow: 0 14px 34px rgba(18, 59, 45, 0.08);
+}
+
+.parcours-selector-title {
+  margin: 0 0 0.75rem;
+  color: var(--ens-accent-dark);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.parcours-selector-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.parcours-selector button {
+  min-height: 2.55rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(31, 111, 74, 0.42);
+  border-radius: 999px;
+  background: #fffdf8;
+  color: var(--ens-accent-dark);
+  font-weight: 700;
+}
+
+.parcours-selector button:hover {
+  background: rgba(31, 111, 74, 0.09);
+}
+
+.parcours-selector button:focus-visible {
+  outline: 3px solid rgba(194, 143, 49, 0.5);
+  outline-offset: 2px;
+}
+
+.parcours-selector button[aria-pressed="true"] {
+  border-color: var(--ens-accent-dark);
+  background: var(--ens-accent-dark);
+  color: #fffdf7;
+}
+
+.parcours-selector-status {
+  margin: 0.75rem 0 0;
+  color: var(--ens-muted);
+  font-size: 0.94rem;
+}
+
+section.parcours-section[hidden] {
+  display: none;
+}
+
+.quarto-title-banner {
+  background:
+    radial-gradient(circle at left top, rgba(194, 143, 49, 0.28), transparent 18rem),
+    linear-gradient(135deg, rgba(31, 111, 74, 0.94), rgba(18, 59, 45, 0.98));
+}
+
+.quarto-title-banner .title,
+.quarto-title-banner .subtitle,
+.quarto-title-banner .quarto-categories {
+  color: #fffdf7;
+}
+
+.mermaid {
+  margin: 1.25rem 0;
+}
+
+code {
+  color: var(--ens-accent-dark);
+}
+
+a {
+  color: var(--ens-accent);
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 992px) {
+  .carnets-menu-root > .carnets-nav-details > .carnets-nav-panel {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 1050;
+    width: min(32rem, 80vw);
+    max-height: 72vh;
+    overflow: auto;
+    margin-left: 0;
+    padding: 0.75rem;
+    border: 1px solid rgba(22, 32, 29, 0.14);
+    border-radius: 0.85rem;
+    background: rgba(255, 252, 245, 0.98);
+    box-shadow: 0 18px 48px rgba(18, 59, 45, 0.16);
+  }
+
+  .carnets-menu-root > .carnets-nav-details > .carnets-nav-panel .carnets-nav-panel {
+    margin-top: 0.15rem;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero-block,
+  .semester-card,
+  .course-card,
+  .mq-card {
+    padding: 0.95rem;
+  }
+
+  .mq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mq-card {
+    min-height: 0;
+  }
+
+  .portal-actions {
+    display: grid;
+  }
+
+  .portal-primary,
+  .portal-secondary {
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .carnet-sequence {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.18rem;
+    margin-bottom: 0.9rem;
+    padding: 0.2rem 0;
+    font-size: 0.78rem;
+  }
+
+  .carnet-sequence a {
+    min-height: 2.35rem;
+    width: auto;
+    padding: 0.18rem 0.3rem;
+  }
+
+  .carnet-label-full {
+    display: none;
+  }
+
+  .carnet-label-short {
+    display: inline;
+  }
+
+  .carnet-sequence-footer {
+    margin-top: 2.6rem;
+  }
+
+  .carnet-sequence-footer-cards {
+    gap: 0.55rem;
+  }
+
+  .carnet-footer-card {
+    min-height: 4.25rem;
+    padding: 0.62rem 0.68rem;
+  }
+
+  .carnet-footer-title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 0.86rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .nav-return {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .parcours-selector-buttons {
+    display: grid;
+  }
+
+  .parcours-selector button {
+    width: 100%;
+  }
+
+  .navbar-collapse {
+    padding-top: 0.7rem;
+  }
+
+  .carnets-progressive-nav {
+    gap: 0.1rem;
+  }
+
+  .carnets-nav-summary,
+  .carnets-nav-link {
+    min-height: 2.55rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .carnets-menu-root > .carnets-nav-details > .carnets-nav-panel {
+    margin-top: 0.2rem;
+  }
+}
+
+@media print {
+  .carnet-sequence,
+  .carnet-sequence-footer,
+  .parcours-selector {
+    display: none;
+  }
+
+  section.parcours-section[hidden] {
+    display: block !important;
+  }
+}

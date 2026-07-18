@@ -1,0 +1,2124 @@
+---
+title: 'De $\mathbb C^N$ à l’espace de Hilbert infini'
+subtitle: "Que devient un état lorsque ses coordonnées sont indexées continûment ?"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← Annexe · Hilbert de dimension 2](annexe-hilbert-dimension-2.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[11 · Opérateurs, domaines et auto-adjonction →](11-operateurs-domaines-autoadjonction.qmd)
+:::
+::::
+
+# Entrée dans le carnet {.parcours-section data-parcours="commun"}
+
+> **Question directrice**
+>
+> Comment passer des amplitudes d’un système à un nombre fini de résultats à la fonction d’onde d’une particule dont la position varie continûment ?
+
+L’annexe précédente a rassemblé le dictionnaire complet de $\mathbb C^2$ : vecteurs, bases, projecteurs, observables, états mixtes et évolutions. Nous allons conserver exactement ces idées, puis examiner ce qui change lorsque la liste des coordonnées ne peut plus être finie.
+
+Les neuf premiers carnets ont travaillé dans des espaces de dimension finie. Un qubit vit dans $\mathbb C^2$ ; $n$ qubits vivent dans
+
+$$
+(\mathbb C^2)^{\otimes n}\simeq\mathbb C^{2^n}.
+$$
+
+Une base orthonormée fournit alors une liste finie de coordonnées. Tous les vecteurs sont des colonnes finies, toutes les applications linéaires sont représentables par des matrices finies et toutes les sommes comportent un nombre fini de termes.
+
+La position d’une particule sur une droite oblige à changer de cadre. Un détecteur réel possède encore une résolution finie, mais on voudrait pouvoir raffiner cette résolution et parler d’intervalles arbitrairement petits. Le modèle doit alors organiser une infinité de possibilités et conduire à une densité de probabilité
+
+$$
+x\longmapsto |\psi(x)|^2.
+$$
+
+Ce passage soulève plusieurs questions distinctes :
+
+- pourquoi les états sont-ils décrits par des fonctions de carré intégrable ?
+- pourquoi deux fonctions qui diffèrent sur un ensemble de mesure nulle représentent-elles le même état ?
+- pourquoi faut-il compléter l’espace des fonctions régulières ?
+- comment une vraie base hilbertienne reste-t-elle dénombrable ?
+- pourquoi tout Hilbert séparable infini est-il isomorphe à $\ell^2(\mathbb N)$ ?
+- comment peut-on malgré tout écrire une décomposition continue en symboles $|x\rangle$ ?
+
+La progression sera :
+
+$$
+\boxed{
+\text{détecteur à cellules}
+\longrightarrow
+\mathbb C^N
+\longrightarrow
+\text{raffinement}
+\longrightarrow
+L^2(\mathbb R)
+\longrightarrow
+\ell^2(\mathbb N)
+\longrightarrow
+\text{Hilbert séparable}
+\longrightarrow
+\text{représentation continue}.
+}
+$$
+
+::: {.callout-important title="La distinction qui guidera tout le carnet"}
+Un vecteur abstrait $|\psi\rangle$, une suite de coordonnées $(c_n)$ et une fonction $\psi(x)$ ne sont pas trois états différents.
+
+Ce sont trois descriptions possibles d’un même état, obtenues après avoir choisi une base ou une représentation.
+:::
+
+```{=html}
+<div class="parcours-selector" data-parcours-selector data-default-parcours="complet">
+  <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+  <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+    <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+    <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+    <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+  </div>
+  <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+  <noscript><p>JavaScript est désactivé : le cours complet reste affiché.</p></noscript>
+</div>
+```
+
+Le **parcours physique** privilégie la construction de $L^2$, la fonction d’onde et les notations dont le physicien a besoin. Le **parcours mathématique** conserve ce socle, puis rend précises les décompositions continues et le statut des objets $|x\rangle$. Le **cours complet** ajoute les deux mini-labs et tous les exercices.
+
+::: {.callout-note title="Un seul cours, deux profondeurs"}
+Changer de parcours ne charge pas une autre version : cela masque ou révèle les sections du même carnet. Un lien vers une section cachée réactive automatiquement le parcours qui la contient. À l’impression, le carnet complet est conservé.
+:::
+
+## Conventions
+
+Nous utilisons la convention physique : le produit scalaire
+
+$$
+\langle\phi|\psi\rangle
+$$
+
+est antilinéaire en $\phi$ et linéaire en $\psi$.
+
+Nous noterons
+
+$$
+\ell^2=\ell^2(\mathbb N)
+$$
+
+avec $\mathbb N=\{0,1,2,\ldots\}$.
+
+La notation $\delta_{x'}$ désignera la distribution de Dirac placée au point $x'$. Nous n’emploierons pas la notation qui présente cette distribution comme une fonction ordinaire d’une différence de variables.
+
+# 1. Un détecteur de position possède une résolution finie {.parcours-section data-parcours="physique mathematique"}
+
+## 1.1 Une ligne découpée en cellules
+
+Supposons que l’appareil ne distingue pas chaque réel $x$, mais seulement $N$ cellules disjointes
+
+$$
+I_1,\ldots,I_N.
+$$
+
+Un essai donne un résultat classique parmi
+
+$$
+1,2,\ldots,N.
+$$
+
+Le modèle quantique minimal associe à ces résultats une base orthonormée
+
+$$
+|1\rangle,\ldots,|N\rangle
+$$
+
+d’un espace
+
+$$
+\mathcal H_N\simeq\mathbb C^N.
+$$
+
+Un état normalisé s’écrit
+
+$$
+|\psi_N\rangle
+=
+\sum_{k=1}^N c_k|k\rangle,
+$$
+
+avec
+
+$$
+\sum_{k=1}^N|c_k|^2=1.
+$$
+
+La probabilité d’un clic dans la cellule $I_k$ est
+
+$$
+P(I_k)=|c_k|^2.
+$$
+
+La probabilité de détecter la particule dans une réunion de cellules $A$ vaut
+
+$$
+P(A)=\sum_{I_k\subset A}|c_k|^2.
+$$
+
+## 1.2 Ce que l’expérience mesure réellement
+
+À ce stade, l’expérience ne mesure pas un nombre réel exact. Elle distingue des régions spatiales de largeur finie.
+
+Le vecteur $|\psi_N\rangle$ organise les probabilités de ces résultats. Les coefficients $c_k$ sont des amplitudes **par cellule** ; ils ne sont pas encore les valeurs d’une fonction d’onde continue.
+
+> **Question intermédiaire**
+>
+> Si l’on divise chaque cellule en deux, faut-il conserver les mêmes coefficients ?
+
+Non. La probabilité auparavant attribuée à une cellule doit être redistribuée entre ses sous-cellules. Les amplitudes dépendent donc de la résolution choisie.
+
+# 2. Raffiner la grille : pourquoi apparaît $\sqrt{\Delta x}$ ? {.parcours-section data-parcours="physique mathematique"}
+
+## 2.1 Une base de fonctions par morceaux
+
+Supposons que toutes les cellules aient la même largeur $\Delta x$. Dans $L^2(\mathbb R)$, associons à chaque cellule la fonction
+
+$$
+\chi_k(x)
+=
+\frac{1}{\sqrt{\Delta x}}\mathbf 1_{I_k}(x),
+$$
+
+où $\mathbf 1_{I_k}$ est la fonction indicatrice de $I_k$.
+
+Ces fonctions sont orthonormées. En effet, si $j\neq k$, les cellules sont disjointes et
+
+$$
+\langle\chi_j,\chi_k\rangle=0.
+$$
+
+De plus,
+
+$$
+\|\chi_k\|_2^2
+=
+\int_{I_k}\frac{1}{\Delta x}\,dx
+=1.
+$$
+
+Le vecteur discret peut donc être représenté par la fonction par morceaux
+
+$$
+\psi_{\Delta x}(x)
+=
+\sum_k c_k\chi_k(x).
+$$
+
+Dans la cellule $I_k$,
+
+$$
+\psi_{\Delta x}(x)
+=
+\frac{c_k}{\sqrt{\Delta x}}.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+c_k
+=
+\psi_{\Delta x}(x)\sqrt{\Delta x}
+\quad\text{pour }x\in I_k.
+}
+$$
+
+## 2.2 La normalisation est exactement conservée
+
+Calculons la norme :
+
+$$
+\begin{aligned}
+\|\psi_{\Delta x}\|_2^2
+&=
+\int_{\mathbb R}|\psi_{\Delta x}(x)|^2\,dx
+\\[2mm]
+&=
+\sum_k\int_{I_k}\frac{|c_k|^2}{\Delta x}\,dx
+\\[2mm]
+&=
+\sum_k|c_k|^2.
+\end{aligned}
+$$
+
+Nous avons donc l’égalité exacte
+
+$$
+\boxed{
+\|\psi_{\Delta x}\|_{L^2}
+=
+\|(c_k)\|_{\ell^2}.
+}
+$$
+
+La probabilité de la cellule $I_k$ vaut également
+
+$$
+\int_{I_k}|\psi_{\Delta x}(x)|^2\,dx
+=|c_k|^2.
+$$
+
+## 2.3 Passage à une fonction régulière
+
+Si une fonction $\psi$ varie peu dans la cellule $I_k$ et si $x_k\in I_k$, alors
+
+$$
+\int_{I_k}|\psi(x)|^2\,dx
+\simeq
+|\psi(x_k)|^2\Delta x.
+$$
+
+On doit donc choisir approximativement
+
+$$
+\boxed{
+c_k\simeq\psi(x_k)\sqrt{\Delta x}.
+}
+$$
+
+La somme de normalisation devient une somme de Riemann :
+
+$$
+\sum_k|c_k|^2
+\simeq
+\sum_k|\psi(x_k)|^2\Delta x
+\longrightarrow
+\int_{\mathbb R}|\psi(x)|^2\,dx.
+$$
+
+La condition de normalisation continue est donc
+
+$$
+\boxed{
+\int_{\mathbb R}|\psi(x)|^2\,dx=1.
+}
+$$
+
+::: {.callout-note title="Dimension physique de la fonction d’onde"}
+Une probabilité est sans dimension. Comme
+
+$$
+P(X\in[x,x+dx])\simeq |\psi(x)|^2dx,
+$$
+
+la quantité $|\psi(x)|^2$ possède la dimension d’une inverse de longueur et
+
+$$
+[\psi]=L^{-1/2}.
+$$
+
+Un coefficient discret $c_k$ est sans dimension, tandis qu’une amplitude continue $\psi(x)$ ne l’est pas.
+:::
+
+# 3. Une probabilité porte sur une région {.parcours-section data-parcours="physique mathematique"}
+
+Dans le modèle continu, la densité de probabilité est
+
+$$
+\rho_\psi(x)=|\psi(x)|^2.
+$$
+
+Pour un ensemble mesurable $A\subset\mathbb R$,
+
+$$
+\boxed{
+P_\psi(X\in A)
+=
+\int_A|\psi(x)|^2\,dx.
+}
+$$
+
+Pour un état ordinaire de $L^2$, un point isolé possède une mesure nulle. Ainsi,
+
+$$
+P_\psi(X=x_0)=0.
+$$
+
+Cela ne signifie pas que l’appareil ne peut jamais produire une valeur proche de $x_0$. Cela signifie qu’une mesure continue attribue des probabilités à des intervalles ou, plus généralement, à des ensembles mesurables.
+
+Si le détecteur possède une résolution $\varepsilon$, la question physique est plutôt
+
+$$
+X\in
+\left[x_0-\frac\varepsilon2,
+      x_0+\frac\varepsilon2\right],
+$$
+
+et la probabilité vaut
+
+$$
+\int_{x_0-\varepsilon/2}^{x_0+\varepsilon/2}
+|\psi(x)|^2\,dx.
+$$
+
+# 4. Pourquoi l’espace $L^2(\mathbb R)$ ? {.parcours-section data-parcours="physique mathematique"}
+
+## 4.1 Définition
+
+On considère d’abord les fonctions mesurables telles que
+
+$$
+\int_{\mathbb R}|\psi(x)|^2\,dx<\infty.
+$$
+
+Deux fonctions qui sont égales presque partout sont ensuite identifiées. L’espace obtenu est
+
+$$
+\boxed{
+L^2(\mathbb R)
+=
+\left\{
+\text{fonctions mesurables de carré intégrable}
+\right\}\big/\text{égalité presque partout}.
+}
+$$
+
+Un élément de $L^2$ est donc une classe d’équivalence, et non une fonction possédant une valeur intrinsèque en chaque point.
+
+## 4.2 Pourquoi identifier les fonctions égales presque partout ?
+
+Considérons
+
+$$
+f(x)=0
+$$
+
+pour tout $x$, et
+
+$$
+g(x)=
+\begin{cases}
+1,&x=0,\\
+0,&x\neq0.
+\end{cases}
+$$
+
+Alors
+
+$$
+\|f-g\|_2^2
+=
+\int_{\mathbb R}|f(x)-g(x)|^2\,dx
+=0.
+$$
+
+La norme ne distingue pas $f$ et $g$. Les deux fonctions représentent donc le même vecteur de $L^2$.
+
+Cette identification est cohérente avec les probabilités : changer une densité sur un ensemble de mesure nulle ne modifie aucune intégrale de probabilité.
+
+::: {.callout-warning title="Conséquence immédiate"}
+L’expression $\psi(x_0)$ n’est pas définie pour un élément arbitraire de $L^2$.
+
+Elle ne devient légitime qu’après avoir choisi un représentant suffisamment régulier ou un espace test sur lequel l’évaluation ponctuelle est bien définie.
+:::
+
+# 5. Exemples dans $L^2(\mathbb R)$ {.parcours-section data-parcours="physique mathematique"}
+
+## 5.1 État uniforme dans une boîte
+
+Fixons $a>0$ et posons
+
+$$
+\psi_a(x)
+=
+C\mathbf 1_{[-a,a]}(x).
+$$
+
+La normalisation impose
+
+$$
+1
+=
+\int_{\mathbb R}|\psi_a(x)|^2\,dx
+=
+|C|^2\int_{-a}^{a}dx
+=2a|C|^2.
+$$
+
+En choisissant $C>0$,
+
+$$
+\boxed{
+\psi_a(x)
+=
+\frac{1}{\sqrt{2a}}\mathbf 1_{[-a,a]}(x).
+}
+$$
+
+Pour $[u,v]\subset[-a,a]$,
+
+$$
+P(X\in[u,v])
+=
+\int_u^v\frac{1}{2a}\,dx
+=
+\frac{v-u}{2a}.
+$$
+
+Par exemple,
+
+$$
+P(X\in[0,a])=\frac12.
+$$
+
+## 5.2 Paquet gaussien
+
+Considérons
+
+$$
+\psi_\sigma(x)
+=
+A\exp\left(-\frac{x^2}{4\sigma^2}\right),
+\qquad \sigma>0.
+$$
+
+Alors
+
+$$
+|\psi_\sigma(x)|^2
+=
+|A|^2
+\exp\left(-\frac{x^2}{2\sigma^2}\right).
+$$
+
+La formule gaussienne
+
+$$
+\int_{\mathbb R}
+\exp\left(-\frac{x^2}{2\sigma^2}\right)dx
+=
+\sqrt{2\pi}\,\sigma
+$$
+
+donne
+
+$$
+|A|^2\sqrt{2\pi}\,\sigma=1.
+$$
+
+En choisissant $A>0$,
+
+$$
+\boxed{
+\psi_\sigma(x)
+=
+\frac{1}{(2\pi\sigma^2)^{1/4}}
+\exp\left(-\frac{x^2}{4\sigma^2}\right).
+}
+$$
+
+Sa densité de probabilité est
+
+$$
+|\psi_\sigma(x)|^2
+=
+\frac{1}{\sqrt{2\pi}\sigma}
+\exp\left(-\frac{x^2}{2\sigma^2}\right).
+$$
+
+Elle possède une moyenne nulle et une variance $\sigma^2$.
+
+## 5.3 Une exponentielle normalisée
+
+Posons
+
+$$
+\psi(x)=Ce^{-|x|/a},
+\qquad a>0.
+$$
+
+Alors
+
+$$
+\begin{aligned}
+1
+&=
+|C|^2\int_{\mathbb R}e^{-2|x|/a}\,dx
+\\
+&=
+2|C|^2\int_0^\infty e^{-2x/a}\,dx
+\\
+&=
+2|C|^2\frac a2
+\\
+&=a|C|^2.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\psi(x)=\frac1{\sqrt a}e^{-|x|/a}.
+}
+$$
+
+## 5.4 Deux non-exemples
+
+La fonction constante
+
+$$
+\psi(x)=1
+$$
+
+n’appartient pas à $L^2(\mathbb R)$, car
+
+$$
+\int_{\mathbb R}1\,dx=\infty.
+$$
+
+L’onde plane
+
+$$
+\psi_k(x)=e^{ikx}
+$$
+
+n’appartient pas non plus à $L^2(\mathbb R)$, puisque
+
+$$
+|\psi_k(x)|^2=1.
+$$
+
+Elle deviendra plus tard un vecteur généralisé d’impulsion, et non un état normalisable pris isolément.
+
+# 6. Produit scalaire, norme et géométrie {.parcours-section data-parcours="physique mathematique"}
+
+Le produit scalaire de $L^2(\mathbb R)$ est
+
+$$
+\boxed{
+\langle\phi|\psi\rangle
+=
+\int_{\mathbb R}
+\overline{\phi(x)}\psi(x)\,dx.
+}
+$$
+
+La norme associée est
+
+$$
+\|\psi\|_2
+=
+\sqrt{\langle\psi|\psi\rangle}
+=
+\left(
+\int_{\mathbb R}|\psi(x)|^2\,dx
+\right)^{1/2}.
+$$
+
+Deux états sont orthogonaux lorsque
+
+$$
+\int_{\mathbb R}
+\overline{\phi(x)}\psi(x)\,dx=0.
+$$
+
+## Exemple : deux cellules disjointes
+
+Soient
+
+$$
+\phi(x)=\mathbf 1_{[0,1]}(x),
+\qquad
+\psi(x)=\mathbf 1_{[2,3]}(x).
+$$
+
+Leurs supports sont disjoints, donc
+
+$$
+\overline{\phi(x)}\psi(x)=0
+$$
+
+presque partout et
+
+$$
+\langle\phi|\psi\rangle=0.
+$$
+
+Cette orthogonalité ne vient pas d’une direction géométrique visible dans l’espace ordinaire. Elle vient du produit scalaire fonctionnel.
+
+# 7. Pourquoi la complétude est-elle nécessaire ? {.parcours-section data-parcours="physique mathematique"}
+
+## 7.1 Une suite d’approximations peut quitter l’espace initial
+
+Sur $[0,1]$, considérons la fonction discontinue
+
+$$
+f(x)=\mathbf 1_{[1/2,1]}(x).
+$$
+
+On peut l’approcher par des fonctions continues $f_n$ qui valent $0$ avant $1/2-1/n$, croissent linéairement sur un intervalle de largeur $2/n$, puis valent $1$ après $1/2+1/n$.
+
+La différence entre $f_n$ et $f$ n’est non nulle que sur un intervalle de longueur $2/n$, et elle est bornée par $1$. Ainsi,
+
+$$
+\|f_n-f\|_2^2
+\leq
+\frac{2}{n}
+\longrightarrow0.
+$$
+
+La suite $(f_n)$ est donc de Cauchy pour la norme $L^2$, mais sa limite n’est pas continue.
+
+L’espace des fonctions continues n’est pas complet pour la norme $L^2$.
+
+## 7.2 Définition d’un espace de Hilbert
+
+Un espace préhilbertien possède un produit scalaire. Il devient un espace de Hilbert lorsqu’il est complet pour la norme associée.
+
+La complétude signifie :
+
+$$
+\boxed{
+\text{toute suite de Cauchy converge vers un élément de l’espace.}
+}
+$$
+
+Elle garantit qu’une procédure d’approximation dont les résultats deviennent arbitrairement proches ne produit pas une limite extérieure au cadre des états admissibles.
+
+L’espace $L^2(\mathbb R)$ est complet. C’est donc un espace de Hilbert.
+
+::: {.callout-note title="Compléter ne signifie pas ajouter des valeurs ponctuelles"}
+La complétion ajoute des limites pour la norme $L^2$. Elle n’impose pas qu’un vecteur possède une valeur bien définie en chaque point.
+
+La norme contrôle des intégrales quadratiques, pas l’évaluation ponctuelle.
+:::
+
+# 8. Le cas intermédiaire : $\ell^2(\mathbb N)$ {.parcours-section data-parcours="physique mathematique"}
+
+Avant d’étudier une représentation continue, examinons une infinité dénombrable de coordonnées.
+
+## 8.1 Définition
+
+$$
+\boxed{
+\ell^2(\mathbb N)
+=
+\left\{
+(c_n)_{n\geq0}\,;\,
+\sum_{n=0}^{\infty}|c_n|^2<\infty
+\right\}.
+}
+$$
+
+Le produit scalaire est
+
+$$
+\langle d,c\rangle_{\ell^2}
+=
+\sum_{n=0}^{\infty}
+\overline{d_n}c_n,
+$$
+
+et la norme
+
+$$
+\|c\|_{\ell^2}^2
+=
+\sum_{n=0}^{\infty}|c_n|^2.
+$$
+
+L’espace $\ell^2$ est complet : c’est un espace de Hilbert.
+
+## 8.2 Exemple géométrique normalisé
+
+Soit $0<q<1$ et
+
+$$
+c_n=Cq^n.
+$$
+
+La normalisation impose
+
+$$
+1
+=
+\sum_{n=0}^{\infty}|c_n|^2
+=
+|C|^2\sum_{n=0}^{\infty}q^{2n}
+=
+\frac{|C|^2}{1-q^2}.
+$$
+
+En choisissant $C>0$,
+
+$$
+\boxed{
+c_n=\sqrt{1-q^2}\,q^n.
+}
+$$
+
+Les probabilités
+
+$$
+P(n)=|c_n|^2=(1-q^2)q^{2n}
+$$
+
+satisfont bien
+
+$$
+\sum_{n=0}^{\infty}P(n)=1.
+$$
+
+## 8.3 Exemple en $1/(n+1)$
+
+La suite
+
+$$
+u_n=\frac{C}{n+1}
+$$
+
+appartient à $\ell^2$, car
+
+$$
+\sum_{n=0}^{\infty}\frac1{(n+1)^2}
+=
+\frac{\pi^2}{6}.
+$$
+
+La normalisation donne
+
+$$
+|C|^2\frac{\pi^2}{6}=1,
+$$
+
+donc
+
+$$
+\boxed{
+u_n=\frac{\sqrt6}{\pi(n+1)}.
+}
+$$
+
+## 8.4 Une suite qui tend vers zéro sans appartenir à $\ell^2$
+
+Considérons
+
+$$
+v_n=\frac1{\sqrt{n+1}}.
+$$
+
+On a bien
+
+$$
+v_n\longrightarrow0,
+$$
+
+mais
+
+$$
+\sum_{n=0}^{\infty}|v_n|^2
+=
+\sum_{n=0}^{\infty}\frac1{n+1}
+$$
+
+diverge.
+
+Ainsi,
+
+$$
+\boxed{
+\text{tendre vers zéro ne suffit pas pour appartenir à }\ell^2.
+}
+$$
+
+# 9. Bases hilbertiennes et séries convergentes {.parcours-section data-parcours="physique mathematique"}
+
+## 9.1 Famille orthonormée complète
+
+Une famille $(e_n)_{n\in\mathbb N}$ est orthonormée si
+
+$$
+\langle e_n,e_m\rangle=\delta_{nm}.
+$$
+
+Elle est complète si le seul vecteur orthogonal à tous les $e_n$ est le vecteur nul.
+
+Dans ce cas, chaque $\psi$ possède le développement
+
+$$
+\boxed{
+\psi
+=
+\sum_{n=0}^{\infty}
+\langle e_n,\psi\rangle e_n,
+}
+$$
+
+où la convergence est une convergence en norme :
+
+$$
+\left\|
+\psi-
+\sum_{n=0}^{N}
+\langle e_n,\psi\rangle e_n
+\right\|
+\longrightarrow0.
+$$
+
+La famille $(e_n)$ est alors appelée **base hilbertienne**.
+
+## 9.2 Parseval
+
+Pour une base hilbertienne,
+
+$$
+\boxed{
+\|\psi\|^2
+=
+\sum_{n=0}^{\infty}
+|\langle e_n,\psi\rangle|^2.
+}
+$$
+
+Cette égalité montre que les coordonnées
+
+$$
+c_n=\langle e_n,\psi\rangle
+$$
+
+forment une suite de $\ell^2$.
+
+## 9.3 Base hilbertienne et base de Hamel
+
+Une base de Hamel exige qu’un vecteur soit une **combinaison linéaire finie** de vecteurs de base.
+
+Une base hilbertienne autorise une série infinie convergente en norme.
+
+En dimension infinie, cette différence est essentielle. La base canonique
+
+$$
+e_0=(1,0,0,\ldots),
+\quad
+e_1=(0,1,0,\ldots),
+\quad\ldots
+$$
+
+est une base hilbertienne de $\ell^2$, mais ce n’est pas une base de Hamel : une suite possédant une infinité de composantes non nulles n’est pas une combinaison finie des $e_n$.
+
+::: {.callout-important title="Point d'étape de la voie physique"}
+Les sections 1 à 9 suffisent pour comprendre pourquoi une fonction d'onde vit dans $L^2$, comment une probabilité porte sur une région et en quel sens une base hilbertienne reconstruit un état.
+
+Les sections 10 et 11 énoncent ensuite la surprise structurelle : tous les Hilbert séparables infinis ont la même géométrie abstraite. Comme cette idée mérite mieux qu'une parenthèse, sa construction complète est désormais proposée dans le mini-carnet [**Il n’y a que deux types d’espaces de Hilbert**](annexe-classification-espaces-hilbert.qmd).
+
+Après cette annexe, la voie physique peut lire la section 12 puis la section 13.1, avant de poursuivre avec le [carnet 13 sur position, impulsion et Fourier](13-position-impulsion-fourier.qmd). Les sections 13.2 à 16 appartiennent à la voie rigoureuse.
+:::
+
+# 10. La surprise structurelle {.parcours-section data-parcours="physique mathematique"}
+
+Nous avons rencontré trois écritures apparemment très différentes : les colonnes de $\mathbb C^N$, les suites de $\ell^2(\mathbb N)$ et les fonctions de $L^2(\mathbb R)$. La variable continue $x$ pourrait faire croire que le dernier espace possède une base orthonormée non dénombrable.
+
+La bonne quantité à compter n’est pourtant pas le nombre de points sur lesquels une représentation est écrite, mais le nombre de directions d’une base orthonormée complète.
+
+::: {.callout-important title="Le résultat qui change la lecture de la dimension infinie"}
+À isomorphisme unitaire près, un espace de Hilbert complexe séparable non nul est isomorphe à $\mathbb C^N$ en dimension finie, ou à $\ell^2(\mathbb N)$ en dimension infinie.
+
+Il s’agit de deux régimes, et non de deux espaces au sens littéral : chaque dimension finie $N$ reste différente. Sans séparabilité, d’autres cardinalités de bases orthonormées apparaissent.
+:::
+
+Cette classification affirme que tous les Hilbert séparables infinis ont la même géométrie abstraite. Elle ne dit pas que leurs représentations, leurs observables ou leurs interprétations physiques sont identiques.
+
+# 11. Le cas $L^2(\mathbb R)$ en une page {.parcours-section data-parcours="physique mathematique"}
+
+L’espace $L^2(\mathbb R)$ est séparable et de dimension infinie. Il est donc unitairement isomorphe à $\ell^2(\mathbb N)$.
+
+Pour rendre l’isomorphisme concret, choisissons une base hilbertienne orthonormée $(h_n)$ de $L^2(\mathbb R)$, par exemple les fonctions de Hermite. L’application d’analyse
+
+$$
+U\psi
+=
+\bigl(
+\langle h_0|\psi\rangle,
+\langle h_1|\psi\rangle,\ldots
+\bigr)
+$$
+
+transforme la fonction en une suite. Parseval donne
+
+$$
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\sum_{n=0}^{\infty}
+|\langle h_n|\psi\rangle|^2,
+$$
+
+donc $U$ conserve la norme. Réciproquement,
+
+$$
+(c_n)
+\longmapsto
+\sum_{n=0}^{\infty}c_nh_n
+$$
+
+reconstruit la fonction avec convergence dans $L^2$.
+
+La fonction et la suite sont ainsi deux systèmes de coordonnées pour le même vecteur. La représentation $L^2(\mathbb R)$ reste néanmoins précieuse parce qu’elle rend la position et la localisation transparentes, alors que la suite rend d’autres opérateurs plus simples.
+
+::: {.callout-tip title="Mini-carnet annexe — faire de ce résultat le sujet central"}
+Le carnet principal n’utilisera désormais que cette conclusion. Les définitions, les démonstrations pour $L^2$, $\ell^2$ et $\mathbb C^N$, les exemples, les applications et des exercices guidés sont rassemblés dans l’annexe autonome :
+
+[**Il n’y a que deux types d’espaces de Hilbert**](annexe-classification-espaces-hilbert.qmd)
+:::
+
+# 12. Objet abstrait, coordonnées discrètes et représentation en position {.parcours-section data-parcours="physique mathematique"}
+
+L’annexe sur la classification a relié explicitement une fonction et une suite. Revenons maintenant à l’état lui-même afin de distinguer trois niveaux que la notation confond facilement.
+
+Notons l’espace abstrait des états par $\mathcal H$.
+
+Une base hilbertienne $(|e_n\rangle)$ fournit la représentation discrète
+
+$$
+|\psi\rangle
+\longmapsto
+(c_n),
+\qquad
+c_n=\langle e_n|\psi\rangle.
+$$
+
+Une représentation en position fournit une fonction
+
+$$
+|\psi\rangle
+\longmapsto
+\psi(x).
+$$
+
+Ces deux représentations sont reliées par
+
+$$
+\psi(x)
+=
+\sum_{n=0}^{\infty}c_ne_n(x),
+$$
+
+où la somme converge dans $L^2$.
+
+La fonction $\psi(x)$ n’est pas une collection arbitraire de nombres indépendants. Elle est soumise à la condition
+
+$$
+\int|\psi(x)|^2dx<\infty,
+$$
+
+et elle est entièrement déterminée, au sens $L^2$, par la suite dénombrable $(c_n)$.
+
+# 13. Le paradoxe apparent de la « base continue » {.parcours-section data-parcours="commun"}
+
+On écrit pourtant couramment
+
+$$
+\psi(x)=\langle x|\psi\rangle
+$$
+
+et
+
+$$
+|\psi\rangle
+=
+\int_{\mathbb R}
+|x\rangle\langle x|\psi\rangle\,dx.
+$$
+
+La famille semble indexée par tous les réels. Comment cette écriture est-elle compatible avec
+
+$$
+\mathcal H\simeq\ell^2(\mathbb N) ?
+$$
+
+La réponse comporte trois points.
+
+## 13.1 Les symboles $|x\rangle$ ne sont pas dans $L^2$ {.parcours-section data-parcours="physique mathematique"}
+
+Une famille orthonormée d’un Hilbert séparable est nécessairement au plus dénombrable.
+
+Si les $|x\rangle$ étaient de vrais vecteurs normalisés de $L^2(\mathbb R)$ satisfaisant une orthogonalité pour $x\neq x'$, ils formeraient une famille orthonormée non dénombrable. Cela contredirait la séparabilité.
+
+La résolution est simple :
+
+$$
+\boxed{
+|x\rangle\notin L^2(\mathbb R).
+}
+$$
+
+Les $|x\rangle$ sont des vecteurs généralisés. Ils ne constituent donc pas une base hilbertienne de $L^2$.
+
+::: {.callout-tip title="Sortie de la voie physique dans ce carnet"}
+La règle de prudence indispensable est maintenant acquise : $|x\rangle$ n'est pas un vecteur normalisable de $L^2$. La formulation spectrale et la construction par espaces tests qui suivent appartiennent à la voie rigoureuse ; elles seront systématisées dans les carnets 12 et 14.
+:::
+
+## 13.2 La décomposition fondamentale est une décomposition spectrale {.parcours-section data-parcours="mathematique"}
+
+Pour un ensemble mesurable $A\subset\mathbb R$, définissons
+
+$$
+(E(A)\psi)(x)
+=
+\mathbf 1_A(x)\psi(x).
+$$
+
+L’opérateur $E(A)$ projette l’état sur la partie située dans $A$. Il vérifie notamment
+
+$$
+E(\mathbb R)=I,
+$$
+
+$$
+E(A)^2=E(A),
+$$
+
+et, pour des ensembles disjoints $A_j$,
+
+$$
+E\left(\bigcup_jA_j\right)
+=
+\sum_jE(A_j)
+$$
+
+au sens de la convergence forte.
+
+La famille $A\mapsto E(A)$ est une **mesure à valeurs projecteurs**.
+
+La probabilité de position est
+
+$$
+\boxed{
+P_\psi(X\in A)
+=
+\langle\psi|E(A)|\psi\rangle
+=
+\int_A|\psi(x)|^2\,dx.
+}
+$$
+
+La véritable résolution continue de l’identité est
+
+$$
+\boxed{
+I
+=
+\int_{\mathbb R}E(dx).
+}
+$$
+
+La notation
+
+$$
+E(dx)
+\sim
+|x\rangle\langle x|\,dx
+$$
+
+est un raccourci de Dirac. Elle ne décrit pas une intégrale ordinaire de projecteurs de rang un appartenant à $L^2$.
+
+## 13.3 L’intégrale continue est une identité faible {.parcours-section data-parcours="mathematique"}
+
+Choisissons un espace test régulier $\Phi$, par exemple
+
+$$
+\Phi=\mathcal S(\mathbb R).
+$$
+
+Pour $\psi\in\Phi$, l’écriture
+
+$$
+|\psi\rangle
+=
+\int_{\mathbb R}
+\psi(x)|x\rangle\,dx
+$$
+
+signifie que les deux côtés donnent le même résultat lorsqu’ils sont testés contre tout bra test $\langle\phi|$ avec $\phi\in\Phi$ :
+
+$$
+\boxed{
+\langle\phi|\psi\rangle
+=
+\int_{\mathbb R}
+\langle\phi|x\rangle
+\langle x|\psi\rangle\,dx.
+}
+$$
+
+Dans la représentation en position,
+
+$$
+\langle\phi|x\rangle
+=
+\overline{\phi(x)},
+$$
+
+et
+
+$$
+\langle x|\psi\rangle
+=
+\psi(x).
+$$
+
+Ainsi,
+
+$$
+\int_{\mathbb R}
+\langle\phi|x\rangle
+\langle x|\psi\rangle\,dx
+=
+\int_{\mathbb R}
+\overline{\phi(x)}\psi(x)\,dx
+=
+\langle\phi|\psi\rangle.
+$$
+
+L’intégrale reconstruit donc le vecteur au sens faible, c’est-à-dire par toutes ses amplitudes contre des vecteurs tests.
+
+::: {.callout-important title="Pourquoi il n’y a aucune contradiction avec $\ell^2$"}
+La base hilbertienne $(e_n)$ est une famille dénombrable de vrais vecteurs de $\mathcal H$ :
+
+$$
+|\psi\rangle
+=
+\sum_n c_n|e_n\rangle
+$$
+
+avec convergence en norme.
+
+La famille $(|x\rangle)_{x\in\mathbb R}$ est une famille continue de vecteurs généralisés extérieurs à $\mathcal H$ :
+
+$$
+|\psi\rangle
+=
+\int\psi(x)|x\rangle\,dx
+$$
+
+au sens faible ou spectral.
+
+Les deux écritures n’utilisent ni le même type d’objets, ni le même mode de convergence. Elles peuvent donc coexister.
+:::
+
+# 14. Où vivent le bra et le ket de position ? {.parcours-section data-parcours="mathematique"}
+
+Cette section fixe les types sans développer encore toute la théorie des bases impropres.
+
+Choisissons
+
+$$
+\Phi=\mathcal S(\mathbb R)
+\subset
+L^2(\mathbb R).
+$$
+
+## 14.1 Le bra de position
+
+Fixons $x'\in\mathbb R$. Le bra de position agit sur un ket test $\varphi\in\Phi$ par évaluation :
+
+$$
+\boxed{
+\langle x'|\varphi\rangle
+=
+\varphi(x').
+}
+$$
+
+C’est la distribution de Dirac au point $x'$ :
+
+$$
+\boxed{
+\langle x'|
+=
+\delta_{x'}
+\in\Phi'.
+}
+$$
+
+## 14.2 L’espace conjugué $\overline\Phi$
+
+À un ket test $|\varphi\rangle$ correspond le bra test $\langle\varphi|$.
+
+L’ensemble des bras tests est naturellement identifié à l’espace vectoriel conjugué
+
+$$
+\overline\Phi.
+$$
+
+Cette conjugaison permet de conserver une application linéaire malgré l’antilinearité du premier argument du produit scalaire.
+
+Un ket ordinaire $|\psi\rangle\in L^2$ définit ainsi une forme linéaire sur $\overline\Phi$ :
+
+$$
+J_\psi(\overline\varphi)
+=
+\langle\varphi|\psi\rangle.
+$$
+
+On obtient l’inclusion
+
+$$
+\Phi
+\subset
+L^2(\mathbb R)
+\subset
+(\overline\Phi)'.
+$$
+
+## 14.3 Le ket de position
+
+Le ket généralisé de position est une forme linéaire sur les bras tests :
+
+$$
+\boxed{
+|x'\rangle
+\in
+(\overline\Phi)'.
+}
+$$
+
+Son action est
+
+$$
+\boxed{
+\langle\varphi|x'\rangle
+=
+\overline{\varphi(x')}.
+}
+$$
+
+La même distribution $\delta_{x'}$ représente cette action lorsqu’elle est appliquée au représentant conjugué :
+
+$$
+\boxed{
+\langle\varphi|x'\rangle
+=
+\delta_{x'}(\overline\varphi)
+=
+\overline{\varphi(x')}.
+}
+$$
+
+Ainsi,
+
+$$
+\begin{aligned}
+\langle x'|&\in\Phi',
+&
+\langle x'|\varphi\rangle&=\varphi(x'),
+\\[2mm]
+|x'\rangle&\in(\overline\Phi)',
+&
+\langle\varphi|x'\rangle&=\overline{\varphi(x')}.
+\end{aligned}
+$$
+
+Le bra agit sur les kets tests. Le ket agit sur les bras tests conjugués.
+
+# 15. La représentation en position de $|x'\rangle$ {.parcours-section data-parcours="mathematique"}
+
+La représentation en position d’un ket ordinaire est
+
+$$
+\psi(x)=\langle x|\psi\rangle.
+$$
+
+Pour le ket généralisé $|x'\rangle$, cette représentation est une distribution en la variable $x$.
+
+On la définit par son action sur toute fonction test $\eta\in\Phi$ :
+
+$$
+\left\langle
+\langle x|x'\rangle,
+\eta
+\right\rangle
+:=
+\langle\overline\eta|x'\rangle.
+$$
+
+Par définition du ket de position,
+
+$$
+\langle\overline\eta|x'\rangle
+=
+\eta(x').
+$$
+
+Or la distribution $\delta_{x'}$ est caractérisée par
+
+$$
+\langle\delta_{x'},\eta\rangle
+=
+\eta(x').
+$$
+
+Par conséquent,
+
+$$
+\boxed{
+\langle x|x'\rangle
+=
+\delta_{x'}
+}
+$$
+
+au sens des distributions en la variable $x$.
+
+Cette identité ne représente pas un produit scalaire ordinaire entre deux vecteurs de $L^2$.
+
+::: {.callout-note title="Pont avec le carnet de mathématiques sur les bases impropres"}
+Le présent carnet établit seulement les points nécessaires à la transition vers le spectre continu :
+
+- $|x'\rangle\notin L^2$ ;
+- $\langle x'|\in\Phi'$ ;
+- $|x'\rangle\in(\overline\Phi)'$ ;
+- la représentation en position de $|x'\rangle$ est $\delta_{x'}$ ;
+- la résolution continue est faible ou spectrale.
+
+Le carnet de mathématiques **« Les bases impropres — États généralisés de position et d’impulsion »** développe le triplet de Gelfand, les actions duales, les états d’impulsion et les noyaux d’opérateurs.
+:::
+
+# 16. Vérification rigoureuse de la décomposition continue {.parcours-section data-parcours="mathematique"}
+
+Pour $\psi\in\Phi$, définissons un élément généralisé $F_\psi\in(\overline\Phi)'$ par
+
+$$
+F_\psi(\overline\varphi)
+=
+\int_{\mathbb R}
+\overline{\varphi(x)}\psi(x)\,dx.
+$$
+
+Mais le plongement du ket ordinaire $|\psi\rangle$ dans $(\overline\Phi)'$ est précisément
+
+$$
+J_\psi(\overline\varphi)
+=
+\langle\varphi|\psi\rangle
+=
+\int_{\mathbb R}
+\overline{\varphi(x)}\psi(x)\,dx.
+$$
+
+Donc
+
+$$
+F_\psi=J_\psi.
+$$
+
+L’écriture
+
+$$
+\boxed{
+|\psi\rangle
+=
+\int_{\mathbb R}
+\psi(x)|x\rangle\,dx
+}
+$$
+
+signifie exactement que, pour tout $\varphi\in\Phi$,
+
+$$
+\left\langle
+\varphi
+\left|
+\int_{\mathbb R}
+\psi(x)|x\rangle\,dx
+\right.
+\right\rangle
+=
+\int_{\mathbb R}
+\psi(x)\langle\varphi|x\rangle\,dx
+=
+\langle\varphi|\psi\rangle.
+$$
+
+La famille continue n’ajoute donc pas une seconde dimension à l’espace. Elle fournit une représentation distributionnelle de la même identité.
+
+# 17. Mini-lab Python : du détecteur discret à la densité continue {.parcours-section data-parcours="physique"}
+
+Le but du mini-lab est de vérifier numériquement
+
+$$
+|c_k|^2
+\simeq
+|\psi(x_k)|^2\Delta x
+$$
+
+et la convergence de la somme discrète vers l’intégrale.
+
+```python
+#| label: discretisation-gaussienne
+#| fig-cap: "Une densité gaussienne et les probabilités attribuées à des cellules de largeur finie."
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+sigma = 1.0
+
+def psi(x):
+    return (2 * np.pi * sigma**2) ** (-0.25) * np.exp(
+        -x**2 / (4 * sigma**2)
+    )
+
+x_dense = np.linspace(-5, 5, 4000)
+density = np.abs(psi(x_dense)) ** 2
+
+edges = np.linspace(-5, 5, 31)
+centers = 0.5 * (edges[:-1] + edges[1:])
+dx = edges[1] - edges[0]
+
+# Approximation par la valeur au centre.
+cell_prob_midpoint = np.abs(psi(centers)) ** 2 * dx
+
+plt.figure(figsize=(8, 4.5))
+plt.plot(x_dense, density, label=r"$|\psi(x)|^2$")
+plt.bar(
+    centers,
+    cell_prob_midpoint / dx,
+    width=0.9 * dx,
+    alpha=0.35,
+    label="densité par cellule",
+)
+plt.xlabel("position x")
+plt.ylabel("densité de probabilité")
+plt.legend()
+plt.show()
+
+print("Somme discrète sur [-5,5] :", cell_prob_midpoint.sum())
+print("Intégrale numérique sur [-5,5] :", np.trapz(density, x_dense))
+```
+
+## 17.1 Vérifier l’échelle en $\sqrt{\Delta x}$
+
+```python
+#| label: amplitudes-cellules
+
+for number_of_cells in [20, 50, 100, 200, 500]:
+    edges = np.linspace(-6, 6, number_of_cells + 1)
+    centers = 0.5 * (edges[:-1] + edges[1:])
+    dx = edges[1] - edges[0]
+
+    c = psi(centers) * np.sqrt(dx)
+    print(
+        f"N={number_of_cells:3d}, "
+        f"somme |c_k|^2={np.sum(np.abs(c)**2):.8f}"
+    )
+```
+
+Lorsque la grille est raffinée, la somme tend vers $1$.
+
+# 18. Mini-lab Python : exemples dans $\ell^2$ {.parcours-section data-parcours="mathematique"}
+
+```python
+#| label: suites-l2
+#| fig-cap: "Décroissance des probabilités pour une suite géométrique normalisée."
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+q = 0.75
+n = np.arange(30)
+c = np.sqrt(1 - q**2) * q**n
+probabilities = np.abs(c) ** 2
+
+print("Somme partielle des probabilités :", probabilities.sum())
+print("Masse manquante exacte :", q ** (2 * len(n)))
+
+plt.figure(figsize=(8, 4.5))
+plt.stem(n, probabilities)
+plt.xlabel("indice n")
+plt.ylabel(r"$|c_n|^2$")
+plt.show()
+```
+
+La somme affichée est inférieure à $1$ parce que le graphique est tronqué à $n=29$. La masse restante vaut exactement
+
+$$
+q^{60}.
+$$
+
+# 19. Exercices {.parcours-section data-parcours="commun"}
+
+## Exercice 1 — Suite géométrique {.parcours-section data-parcours="mathematique"}
+
+Soit $q\in\mathbb C$ avec $|q|<1$ et
+
+$$
+c_n=Cq^n.
+$$
+
+1. Déterminer $|C|$ pour que $(c_n)$ soit normalisée dans $\ell^2$.
+2. Calculer la probabilité totale des indices $n\geq N$.
+3. Que se passe-t-il lorsque $|q|\to1^-$ ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+On a
+
+$$
+\sum_{n=0}^{\infty}|c_n|^2
+=
+|C|^2\sum_{n=0}^{\infty}|q|^{2n}
+=
+\frac{|C|^2}{1-|q|^2}.
+$$
+
+La normalisation impose
+
+$$
+|C|=\sqrt{1-|q|^2}.
+$$
+
+La probabilité de la queue est
+
+$$
+\begin{aligned}
+P(n\geq N)
+&=
+(1-|q|^2)
+\sum_{n=N}^{\infty}|q|^{2n}
+\\
+&=
+(1-|q|^2)
+\frac{|q|^{2N}}{1-|q|^2}
+\\
+&=
+|q|^{2N}.
+\end{aligned}
+$$
+
+Lorsque $|q|\to1^-$, la distribution s’étale sur des indices de plus en plus grands. Pour tout indice fixé, la probabilité tend vers zéro, mais la somme totale reste égale à $1$ pour chaque $|q|<1$.
+:::
+
+## Exercice 2 — Critère pour une suite de puissances {.parcours-section data-parcours="mathematique"}
+
+Pour $\alpha>0$, étudier l’appartenance à $\ell^2$ de
+
+$$
+u_n=\frac1{(n+1)^\alpha}.
+$$
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+On calcule
+
+$$
+\sum_{n=0}^{\infty}|u_n|^2
+=
+\sum_{n=0}^{\infty}
+\frac1{(n+1)^{2\alpha}}.
+$$
+
+Une série de Riemann $\sum n^{-p}$ converge si et seulement si $p>1$. Il faut donc
+
+$$
+2\alpha>1.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+u\in\ell^2
+\quad\Longleftrightarrow\quad
+\alpha>\frac12.
+}
+$$
+
+Le cas $\alpha=1/2$ est le seuil divergent.
+:::
+
+## Exercice 3 — État triangulaire dans une boîte {.parcours-section data-parcours="physique"}
+
+Définissons
+
+$$
+\psi(x)
+=
+C(a-|x|)\mathbf 1_{[-a,a]}(x),
+\qquad a>0.
+$$
+
+1. Déterminer $C>0$ pour normaliser l’état.
+2. Calculer $P(X\geq0)$.
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+Par symétrie,
+
+$$
+\begin{aligned}
+1
+&=
+2C^2\int_0^a(a-x)^2dx
+\\
+&=
+2C^2\left[\frac{(a-x)^3}{-3}\right]_0^a
+\\
+&=
+2C^2\frac{a^3}{3}.
+\end{aligned}
+$$
+
+Donc
+
+$$
+C=\sqrt{\frac{3}{2a^3}}.
+$$
+
+La densité est paire. La moitié de la probabilité se trouve sur chaque demi-axe :
+
+$$
+P(X\geq0)=\frac12.
+$$
+:::
+
+## Exercice 4 — Deux représentants du même état {.parcours-section data-parcours="physique mathematique"}
+
+Soit $f\in L^2(\mathbb R)$ et définissons
+
+$$
+g(x)=
+\begin{cases}
+f(x),&x\neq0,\\
+10^6,&x=0.
+\end{cases}
+$$
+
+Montrer que $f$ et $g$ représentent le même élément de $L^2$. Peut-on en déduire que l’évaluation en $0$ est bien définie sur $L^2$ ?
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+Les deux fonctions diffèrent seulement sur l’ensemble $\{0\}$, de mesure nulle. Par conséquent,
+
+$$
+\|f-g\|_2^2
+=
+\int_{\mathbb R}|f-g|^2dx
+=0.
+$$
+
+Elles représentent le même vecteur de $L^2$.
+
+Mais leurs valeurs au point $0$ peuvent être différentes. L’expression « valeur du vecteur $L^2$ en $0$ » dépend donc du représentant choisi et n’est pas bien définie.
+:::
+
+## Exercice 5 — Base de cellules {.parcours-section data-parcours="physique"}
+
+Soient des intervalles disjoints $I_k$ de même longueur $\Delta x$ et
+
+$$
+\chi_k
+=
+\frac1{\sqrt{\Delta x}}\mathbf 1_{I_k}.
+$$
+
+1. Vérifier que les $\chi_k$ sont orthonormées.
+2. Pour $\psi=\sum_kc_k\chi_k$, vérifier que
+
+$$
+\|\psi\|_2^2=\sum_k|c_k|^2.
+$$
+
+3. Calculer la probabilité de la cellule $I_j$.
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+Pour $j\neq k$, les supports sont disjoints, donc
+
+$$
+\langle\chi_j,\chi_k\rangle=0.
+$$
+
+Pour $j=k$,
+
+$$
+\|\chi_k\|_2^2
+=
+\frac1{\Delta x}\int_{I_k}dx
+=1.
+$$
+
+L’orthonormalité donne ensuite
+
+$$
+\left\|\sum_kc_k\chi_k\right\|_2^2
+=
+\sum_k|c_k|^2.
+$$
+
+Dans $I_j$, seule la fonction $\chi_j$ contribue. Ainsi,
+
+$$
+P(I_j)
+=
+\int_{I_j}|\psi(x)|^2dx
+=|c_j|^2.
+$$
+:::
+
+## Exercice 6 — Isomorphisme avec $\ell^2$ {.parcours-section data-parcours="mathematique"}
+
+Soit $H$ un Hilbert séparable infini et $(e_n)$ une base hilbertienne. Montrer que
+
+$$
+U\psi=(\langle e_n,\psi\rangle)_n
+$$
+
+est un isomorphisme unitaire de $H$ sur $\ell^2$.
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+La linéarité vient de la linéarité du second argument du produit scalaire.
+
+Parseval donne
+
+$$
+\|U\psi\|_{\ell^2}^2
+=
+\sum_n|\langle e_n,\psi\rangle|^2
+=
+\|\psi\|_H^2.
+$$
+
+Donc $U$ est isométrique et injective.
+
+Pour $(c_n)\in\ell^2$, les sommes partielles
+
+$$
+S_N=\sum_{n=0}^{N}c_ne_n
+$$
+
+sont de Cauchy puisque
+
+$$
+\|S_M-S_N\|^2
+=
+\sum_{n=N+1}^{M}|c_n|^2.
+$$
+
+La complétude de $H$ fournit une limite $\psi$. Par continuité du produit scalaire,
+
+$$
+\langle e_n,\psi\rangle=c_n.
+$$
+
+Donc $U$ est surjective et unitaire.
+:::
+
+## Exercice 7 — Pourquoi la famille $|x\rangle$ n’est-elle pas une base hilbertienne ? {.parcours-section data-parcours="physique mathematique"}
+
+Donner trois raisons précises pour lesquelles la famille
+
+$$
+(|x\rangle)_{x\in\mathbb R}
+$$
+
+n’est pas une base hilbertienne de $L^2(\mathbb R)$.
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+Trois raisons suffisent :
+
+1. $|x\rangle$ n’appartient pas à $L^2(\mathbb R)$ ;
+2. la famille est indexée par un ensemble non dénombrable, alors que $L^2(\mathbb R)$ est séparable ;
+3. la reconstruction est une intégrale faible ou spectrale, et non une série convergente en norme sur des vecteurs de $L^2$.
+
+On peut ajouter que la représentation $\langle x|x'\rangle=\delta_{x'}$ est distributionnelle, et non un produit scalaire fini.
+:::
+
+## Exercice 8 — Décomposition continue et test faible {.parcours-section data-parcours="mathematique"}
+
+Soient $\phi,\psi\in\mathcal S(\mathbb R)$. Vérifier que l’écriture
+
+$$
+|\psi\rangle
+=
+\int\psi(x)|x\rangle dx
+$$
+
+reproduit l’amplitude $\langle\phi|\psi\rangle$.
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+On teste le membre de droite contre $\langle\phi|$ :
+
+$$
+\begin{aligned}
+\left\langle
+\phi
+\left|
+\int\psi(x)|x\rangle dx
+\right.
+\right\rangle
+&=
+\int\psi(x)\langle\phi|x\rangle dx
+\\
+&=
+\int\psi(x)\overline{\phi(x)}dx
+\\
+&=
+\langle\phi|\psi\rangle.
+\end{aligned}
+$$
+
+Comme cette égalité vaut pour tout vecteur test $\phi$, l’intégrale représente bien $|\psi\rangle$ au sens faible.
+:::
+
+## Exercice 9 — Bra et ket de position {.parcours-section data-parcours="mathematique"}
+
+Pour $x'\in\mathbb R$ et $\varphi\in\Phi$, compléter et interpréter :
+
+$$
+\langle x'|\varphi\rangle=\cdots,
+$$
+
+$$
+\langle\varphi|x'\rangle=\cdots,
+$$
+
+$$
+\langle x'|\in\cdots,
+$$
+
+$$
+|x'\rangle\in\cdots.
+$$
+
+::: {.callout-tip title="Corrigé" collapse="true"}
+On a
+
+$$
+\langle x'|\varphi\rangle
+=
+\varphi(x'),
+$$
+
+et
+
+$$
+\langle\varphi|x'\rangle
+=
+\overline{\varphi(x')}.
+$$
+
+Le bra est une forme linéaire sur les kets tests :
+
+$$
+\langle x'|\in\Phi'.
+$$
+
+Le ket généralisé est une forme linéaire sur les bras tests, identifiés à $\overline\Phi$ :
+
+$$
+|x'\rangle\in(\overline\Phi)'.
+$$
+:::
+
+# 20. Questions orales {.parcours-section data-parcours="commun"}
+
+## Question 1 — Pourquoi $\sqrt{\Delta x}$ ? {.parcours-section data-parcours="physique"}
+
+Présenter en trois minutes le passage
+
+$$
+c_k\simeq\psi(x_k)\sqrt{\Delta x}.
+$$
+
+Le raisonnement doit partir de la probabilité d’une cellule et aboutir à la normalisation continue.
+
+## Question 2 — Classifier les Hilbert séparables {.parcours-section data-parcours="mathematique"}
+
+Énoncer et démontrer le résultat
+
+$$
+H\simeq\mathbb C^N
+\quad\text{ou}\quad
+H\simeq\ell^2(\mathbb N).
+$$
+
+Préciser le rôle de la séparabilité, de la base hilbertienne, de Parseval et de la complétude.
+
+## Question 3 — Base continue et séparabilité {.parcours-section data-parcours="mathematique"}
+
+Expliquer pourquoi
+
+$$
+L^2(\mathbb R)\simeq\ell^2(\mathbb N)
+$$
+
+est compatible avec
+
+$$
+|\psi\rangle
+=
+\int\psi(x)|x\rangle dx.
+$$
+
+Il faut distinguer :
+
+- base hilbertienne ;
+- mesure spectrale ;
+- vecteur généralisé ;
+- convergence en norme ;
+- identité faible.
+
+# 21. Ce qui a été acquis {.parcours-section data-parcours="commun"}
+
+Un détecteur de position de résolution finie fournit d’abord un modèle dans $\mathbb C^N$ :
+
+$$
+|\psi_N\rangle
+=
+\sum_kc_k|k\rangle.
+$$
+
+Lorsque les cellules ont une largeur $\Delta x$, les amplitudes discrètes et la fonction d’onde sont reliées par
+
+$$
+c_k\simeq\psi(x_k)\sqrt{\Delta x}.
+$$
+
+La normalisation devient
+
+$$
+\int_{\mathbb R}|\psi(x)|^2dx=1,
+$$
+
+et conduit à l’espace de Hilbert $L^2(\mathbb R)$.
+
+Un élément de $L^2$ est une classe de fonctions égales presque partout. Sa norme contrôle une intégrale quadratique, non ses valeurs ponctuelles.
+
+L’espace $\ell^2(\mathbb N)$ décrit une infinité dénombrable de coordonnées. Toute base hilbertienne permet d’associer à un vecteur une suite de coefficients de carré sommable.
+
+Tout espace de Hilbert complexe séparable est, à isomorphisme unitaire près,
+
+$$
+\mathbb C^N
+$$
+
+en dimension finie, ou
+
+$$
+\ell^2(\mathbb N)
+$$
+
+en dimension infinie.
+
+En particulier,
+
+$$
+L^2(\mathbb R)\simeq\ell^2(\mathbb N).
+$$
+
+Cette classification n’interdit pas la représentation continue en position. La famille $|x\rangle$ n’est pas une base hilbertienne : ses éléments sont des vecteurs généralisés extérieurs à $L^2$. La résolution continue est une identité faible ou spectrale :
+
+$$
+I=\int_{\mathbb R}E(dx),
+$$
+
+et la notation de Dirac
+
+$$
+|\psi\rangle
+=
+\int\psi(x)|x\rangle dx
+$$
+
+reconstruit le vecteur lorsqu’elle est testée contre tout bra régulier.
+
+Enfin, pour $\Phi=\mathcal S(\mathbb R)$,
+
+$$
+\langle x'|\in\Phi',
+\qquad
+|x'\rangle\in(\overline\Phi)',
+$$
+
+et
+
+$$
+\langle x|x'\rangle=\delta_{x'}
+$$
+
+au sens des distributions en la variable $x$.
+
+# 22. Vers le carnet 11 {.parcours-section data-parcours="commun"}
+
+Nous avons construit l’espace des états, mais nous n’avons pas encore défini correctement les observables de position et d’impulsion comme opérateurs.
+
+Écrire
+
+$$
+(X\psi)(x)=x\psi(x)
+$$
+
+ou
+
+$$
+(P\psi)(x)=-i\hbar\psi'(x)
+$$
+
+ne suffit pas. Ces expressions ne sont pas définies sur tout $L^2(\mathbb R)$ et les opérateurs correspondants ne sont pas bornés.
+
+Il faudra donc préciser :
+
+- leur domaine ;
+- le domaine de leur adjoint ;
+- la différence entre opérateur symétrique et opérateur auto-adjoint ;
+- le rôle des conditions aux bords ;
+- la manière dont le spectre dépend de la réalisation opératorielle.
+
+Le carnet suivant sera donc consacré à la question :
+
+> **Une formule différentielle suffit-elle à définir une observable ?**
+
+# Repères terminologiques français–anglais {.parcours-section data-parcours="commun"}
+
+| Français | English |
+|---|---|
+| espace de Hilbert | Hilbert space |
+| espace séparable | separable space |
+| base hilbertienne | Hilbert basis / complete orthonormal set |
+| base de Hamel | Hamel basis |
+| carré sommable | square-summable |
+| carré intégrable | square-integrable |
+| égalité presque partout | equality almost everywhere |
+| complétude | completeness |
+| suite de Cauchy | Cauchy sequence |
+| densité de probabilité | probability density |
+| mesure à valeurs projecteurs | projection-valued measure |
+| spectre continu | continuous spectrum |
+| vecteur généralisé | generalized vector |
+| base impropre | generalized / improper basis |
+| espace conjugué | conjugate vector space |
+| distribution de Dirac au point $x'$ | Dirac distribution at $x'$ |
+| convergence faible | weak convergence |
+| résolution de l’identité | resolution of the identity |
+
+# Sources et prolongements {.parcours-section data-parcours="commun"}
+
+- J. von Neumann, *Mathematical Foundations of Quantum Mechanics*, Princeton University Press.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, vol. I: Functional Analysis*, Academic Press.
+- B. C. Hall, *Quantum Theory for Mathematicians*, Springer.
+- J. B. Conway, *A Course in Functional Analysis*, Springer.
+- W. Rudin, *Real and Complex Analysis*, McGraw–Hill.
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*.
+- A. Bohm et M. Gadella, *Dirac Kets, Gamow Vectors and Gelfand Triplets*, Springer.
+- Le carnet de mathématiques **« Les bases impropres — États généralisés de position et d’impulsion »**, pour le triplet de Gelfand et les distributions associées aux kets de position et d’impulsion.

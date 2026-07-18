@@ -1,0 +1,94 @@
+---
+title: "Éléments de mécanique analytique"
+---
+
+[← Retour au Semestre 1](../index.qmd){.nav-return}
+
+Ce cours installe le langage variationnel de la mecanique : action, lagrangien, hamiltonien, espace des phases.
+Il est central pour comprendre ensuite les ponts avec la thermodynamique, la mecanique quantique et la physique statistique.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Automne - Hiver
+- **Langue** : français
+- **Enseignant** : [Guilhem Semerjian](https://www.phys.ens.psl.eu/fr/annuaire/40/guilhem-semerjian){target="_blank" rel="noopener"}
+- **Page ENS** : [Éléments de mécanique analytique](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/elements-de-mecanique-analytique-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Comprendre le principe de moindre action comme principe organisateur.
+- Passer du formalisme newtonien au formalisme lagrangien.
+- Voir pourquoi la transformee de Legendre relie naturellement mecanique et thermodynamique.
+- Introduire hamiltonien, crochets de Poisson, espace des phases et theoreme de Liouville.
+
+## Carnets disponibles
+
+::: {.course-list}
+::: {.course-card}
+### [Principe de moindre action](Principe_de_moindre_action.qmd)
+
+L'action comme fonctionnelle et la trajectoire physique comme point stationnaire.
+:::
+::: {.course-card}
+### [Equations d'Euler-Lagrange](Equations_Euler_Lagrange.qmd)
+
+La traduction locale du principe variationnel en equations du mouvement.
+:::
+::: {.course-card}
+### [Coordonnees generalisees et contraintes](Coordonnees_generalisees_contraintes.qmd)
+
+Choisir les bons degres de liberte et traiter proprement les contraintes.
+:::
+::: {.course-card}
+### [Transformee de Legendre](Transformee_de_Legendre.qmd)
+
+Passer des vitesses aux moments conjugues, et du lagrangien au hamiltonien.
+:::
+::: {.course-card}
+### [Formalisme hamiltonien](Formalisme_hamiltonien.qmd)
+
+Les equations de Hamilton et la dynamique comme flot dans l'espace des phases.
+:::
+::: {.course-card}
+### [Espace des phases](Espace_des_phases.qmd)
+
+Pourquoi un etat classique complet est un point $(q,p)$.
+:::
+::: {.course-card}
+### [Crochets de Poisson](Crochets_de_Poisson.qmd)
+
+Le langage algebrique des observables classiques et le pont vers les commutateurs.
+:::
+::: {.course-card}
+### [Symetries et theoreme de Noether](Symetries_theoreme_de_Noether.qmd)
+
+Le lien profond entre symetries continues et quantites conservees.
+:::
+::: {.course-card}
+### [Theoreme de Liouville](Theoreme_de_Liouville.qmd)
+
+La conservation du volume de phase et son lien avec la physique statistique.
+:::
+::: {.course-card}
+### [Transformations canoniques](Transformations_canoniques.qmd)
+
+Changer de variables sans casser la structure hamiltonienne.
+:::
+::: {.course-card}
+### [Hamilton-Jacobi](Hamilton_Jacobi.qmd)
+
+La dynamique encodee dans une fonction generatrice, entre mecanique, optique et quantique.
+:::
+::: {.course-card}
+### [Petites oscillations et modes normaux](Petites_oscillations_modes_normaux.qmd)
+
+Linearisations autour d'un equilibre stable et diagonalisation en modes.
+:::
+::: {.course-card}
+### [Variables action-angle](Variables_action_angle.qmd)
+
+La forme simple des systemes integrables : actions constantes et angles tournants.
+:::
+:::

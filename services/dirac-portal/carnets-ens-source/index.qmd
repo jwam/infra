@@ -1,0 +1,192 @@
+---
+title: "Carnets ENS"
+subtitle: "Mécanique quantique — un parcours complet en 16 carnets"
+format:
+  html:
+    toc: false
+    number-sections: false
+---
+
+::: {.hero-block .portal-hero}
+Les **Carnets ENS** relient le cours, le calcul et l’expérimentation numérique dans un récit autonome. La série de mécanique quantique forme désormais un premier cycle complet, du carnet **01** au carnet **16** : elle part des amplitudes et des mesures, traverse l’intrication, puis construit les outils de la dimension infinie avant d’aborder Schrödinger et les perturbations.
+
+Ce parcours s’adresse en priorité aux étudiantes et étudiants de niveau L3, ainsi qu’à toute personne souhaitant consolider les idées derrière le formalisme et les calculs.
+
+::: {.portal-actions}
+[Commencer par le carnet 01](semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.qmd){.portal-primary}
+[Voir la vue d’ensemble](semestre-1/Licence_Mecanique_quantique_I/index.qmd){.portal-secondary}
+:::
+:::
+
+## Le parcours de mécanique quantique
+
+Les regroupements ci-dessous reprennent les trois mouvements explicitement définis par la collection. La lecture linéaire suit leur ordre, de 01 à 16.
+
+### Mouvement I — Deux états et contrôle cohérent
+
+Les quatre premiers carnets font naître la grammaire quantique dans des expériences de dimension deux, puis la rassemblent dans un cadre commun.
+
+:::: {.mq-grid}
+::: {.mq-card}
+<span class="mq-number">01</span>
+
+#### [Polarisation d’un photon](semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.qmd)
+
+La polarisation fait émerger probabilités, amplitudes complexes, règle de Born et interférences de phase.
+:::
+
+::: {.mq-card}
+<span class="mq-number">02</span>
+
+#### [Le spin 1/2](semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.qmd)
+
+Stern–Gerlach associe deux traces aux valeurs $\pm\hbar/2$ et fait apparaître naturellement les observables, les matrices de Pauli et la sphère de Bloch.
+:::
+
+::: {.mq-card}
+<span class="mq-number">03</span>
+
+#### [L’ammoniac, système à deux états](semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.qmd)
+
+Le doublet d’inversion relie effet tunnel, énergie, évolution temporelle, oscillations de Rabi, Ramsey et maser.
+:::
+
+::: {.mq-card}
+<span class="mq-number">04</span>
+
+#### [Mesures et évolution en dimension finie](semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.qmd)
+
+Les trois expériences précédentes se rassemblent en une théorie commune des observables, des projecteurs, des transformations unitaires et du Hamiltonien.
+:::
+::::
+
+### Mouvement II — Systèmes composés et information quantique
+
+La composition fait apparaître des états du tout qui ne se réduisent pas à ceux de leurs parties.
+
+:::: {.mq-grid}
+::: {.mq-card}
+<span class="mq-number">05</span>
+
+#### [Deux systèmes quantiques](semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.qmd)
+
+Deux photons et quatre résultats font apparaître naturellement le produit tensoriel, les opérations locales et les interactions.
+:::
+
+::: {.mq-card}
+<span class="mq-number">06</span>
+
+#### [Intrication et états réduits](semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.qmd)
+
+Une paire de Bell fait émerger l’intrication, la matrice densité, la trace partielle et les prédictions locales.
+:::
+
+::: {.mq-card}
+<span class="mq-number">07</span>
+
+#### [Le test de Bell](semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.qmd)
+
+Des tables de coïncidences conduisent à la borne CHSH, puis à sa violation par les corrélations du singulet.
+:::
+
+::: {.mq-card}
+<span class="mq-number">08</span>
+
+#### [Non-clonage et téléportation](semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.qmd)
+
+La linéarité interdit la copie universelle, tandis que mesure de Bell, intrication et deux bits classiques permettent le transfert.
+:::
+
+::: {.mq-card}
+<span class="mq-number">09</span>
+
+#### [Simplifier un circuit quantique](semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.qmd)
+
+À partir de problèmes sur les CNOT et l’état GHZ, le calcul ZX devient une méthode concrète pour réécrire et comparer des circuits.
+:::
+
+::: {.mq-card}
+<span class="mq-number">A</span>
+
+#### [L’espace de Hilbert de dimension 2](semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.qmd)
+
+États, rayons, bases, matrices de Pauli, mesures, sphère de Bloch et dynamique sont réunis dans un dictionnaire entre structure abstraite et systèmes physiques.
+:::
+::::
+
+### Mouvement III — Dimension infinie et représentations
+
+Les sept derniers carnets passent de listes d’amplitudes aux fonctions d’onde, puis des fondations analytiques aux modèles dynamiques.
+
+:::: {.mq-grid}
+::: {.mq-card}
+<span class="mq-number">10</span>
+
+#### [De $\mathbb C^N$ à l’espace de Hilbert infini](semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.qmd)
+
+$L^2$, égalité presque partout et complétude préparent une description rigoureuse des amplitudes indexées continûment.
+:::
+
+::: {.mq-card}
+<span class="mq-number">11</span>
+
+#### [Opérateurs, domaines et auto-adjonction](semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.qmd)
+
+Domaines, adjoints et conditions aux bords déterminent ce que désignent réellement les observables non bornées.
+:::
+
+::: {.mq-card}
+<span class="mq-number">12</span>
+
+#### [Théorème spectral et mesures quantiques](semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.qmd)
+
+Mesures à valeurs projecteurs, intégrale spectrale et calcul fonctionnel remplacent la simple diagonalisation finie.
+:::
+
+::: {.mq-card}
+<span class="mq-number">13</span>
+
+#### [Position, impulsion et transformée de Fourier](semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.qmd)
+
+Fourier relie deux représentations d’un même état, les translations, l’incertitude et la propagation des paquets d’ondes.
+:::
+
+::: {.mq-card}
+<span class="mq-number">14</span>
+
+#### [Bases impropres $|x\rangle$ et $|p\rangle$](semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.qmd)
+
+Schwartz, distributions tempérées et triplet de Gelfand donnent un sens précis aux kets du spectre continu.
+:::
+
+::: {.mq-card}
+<span class="mq-number">15</span>
+
+#### [Équation de Schrödinger et potentiels unidimensionnels](semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.qmd)
+
+Puits, marches et barrières relient courant de probabilité, états liés, diffusion, réflexion et effet tunnel.
+:::
+
+::: {.mq-card}
+<span class="mq-number">16</span>
+
+#### [Oscillateur harmonique et théorie des perturbations](semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.qmd)
+
+Opérateurs d’échelle, états cohérents et perturbations prolongent un modèle exactement soluble vers les systèmes réels.
+:::
+::::
+
+::: {.callout-tip title="Plusieurs façons de travailler"}
+- **Lire dans l’ordre**, de 01 à 16, pour suivre la construction conceptuelle.
+- **Reprendre un concept précis** à partir de la carte ci-dessus ou de la recherche du site.
+- **Exécuter les mini-labs et calculs** pour confronter les formules à des cas concrets.
+- **Travailler sur papier en parallèle**, en refaisant les démonstrations et les étapes intermédiaires.
+:::
+
+::: {.callout-note title="État de la collection"}
+Le premier cycle de mécanique quantique est complet : il comprend exactement les carnets **01 à 16**. Le dernier carnet est [Oscillateur harmonique et théorie des perturbations](semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.qmd).
+:::
+
+## Les autres parcours
+
+Les pages [Semestre 1](semestre-1/index.qmd) et [Semestre 2](semestre-2/index.qmd) donnent accès aux autres cours et carnets du portail.

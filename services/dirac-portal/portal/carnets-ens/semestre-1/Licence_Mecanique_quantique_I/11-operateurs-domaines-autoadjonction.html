@@ -1,0 +1,3610 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Opérateurs, domaines et auto-adjonction – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#entrée-dans-le-carnet" id="toc-entrée-dans-le-carnet" class="nav-link active" data-scroll-target="#entrée-dans-le-carnet">Entrée dans le carnet</a>
+  <ul class="collapse">
+  <li><a href="#conventions" id="toc-conventions" class="nav-link" data-scroll-target="#conventions">Conventions</a></li>
+  </ul></li>
+  <li><a href="#pourquoi-limpulsion-sécrit-elle-comme-une-dérivée" id="toc-pourquoi-limpulsion-sécrit-elle-comme-une-dérivée" class="nav-link" data-scroll-target="#pourquoi-limpulsion-sécrit-elle-comme-une-dérivée">1. Pourquoi l’impulsion s’écrit-elle comme une dérivée ?</a>
+  <ul class="collapse">
+  <li><a href="#déplacer-un-état-vers-la-droite" id="toc-déplacer-un-état-vers-la-droite" class="nav-link" data-scroll-target="#déplacer-un-état-vers-la-droite">1.1 Déplacer un état vers la droite</a></li>
+  <li><a href="#une-petite-translation-fait-apparaître-la-dérivée" id="toc-une-petite-translation-fait-apparaître-la-dérivée" class="nav-link" data-scroll-target="#une-petite-translation-fait-apparaître-la-dérivée">1.2 Une petite translation fait apparaître la dérivée</a></li>
+  <li><a href="#un-groupe-unitaire-continu-possède-un-générateur" id="toc-un-groupe-unitaire-continu-possède-un-générateur" class="nav-link" data-scroll-target="#un-groupe-unitaire-continu-possède-un-générateur">1.3 Un groupe unitaire continu possède un générateur</a></li>
+  <li><a href="#vérification-sur-une-onde-plane" id="toc-vérification-sur-une-onde-plane" class="nav-link" data-scroll-target="#vérification-sur-une-onde-plane">1.4 Vérification sur une onde plane</a></li>
+  <li><a href="#le-commutateur-position-impulsion-vient-aussi-des-translations" id="toc-le-commutateur-position-impulsion-vient-aussi-des-translations" class="nav-link" data-scroll-target="#le-commutateur-position-impulsion-vient-aussi-des-translations">1.5 Le commutateur position-impulsion vient aussi des translations</a></li>
+  </ul></li>
+  <li><a href="#de-la-grille-finie-à-une-dérivée-non-bornée" id="toc-de-la-grille-finie-à-une-dérivée-non-bornée" class="nav-link" data-scroll-target="#de-la-grille-finie-à-une-dérivée-non-bornée">2. De la grille finie à une dérivée non bornée</a>
+  <ul class="collapse">
+  <li><a href="#dérivée-sur-une-grille-périodique" id="toc-dérivée-sur-une-grille-périodique" class="nav-link" data-scroll-target="#dérivée-sur-une-grille-périodique">2.1 Dérivée sur une grille périodique</a></li>
+  </ul></li>
+  <li><a href="#une-dérivée-nagit-pas-sur-tout-l2" id="toc-une-dérivée-nagit-pas-sur-tout-l2" class="nav-link" data-scroll-target="#une-dérivée-nagit-pas-sur-tout-l2">3. Une dérivée n’agit pas sur tout <span class="math inline">\(L^2\)</span></a>
+  <ul class="collapse">
+  <li><a href="#une-gaussienne-aucun-problème" id="toc-une-gaussienne-aucun-problème" class="nav-link" data-scroll-target="#une-gaussienne-aucun-problème">3.1 Une gaussienne : aucun problème</a></li>
+  <li><a href="#une-fonction-triangulaire-un-coin-nest-pas-fatal" id="toc-une-fonction-triangulaire-un-coin-nest-pas-fatal" class="nav-link" data-scroll-target="#une-fonction-triangulaire-un-coin-nest-pas-fatal">3.2 Une fonction triangulaire : un coin n’est pas fatal</a></li>
+  <li><a href="#une-fonction-indicatrice-le-saut-produit-une-distribution" id="toc-une-fonction-indicatrice-le-saut-produit-une-distribution" class="nav-link" data-scroll-target="#une-fonction-indicatrice-le-saut-produit-une-distribution">3.3 Une fonction indicatrice : le saut produit une distribution</a></li>
+  <li><a href="#une-fonction-continue-dont-la-dérivée-est-trop-singulière" id="toc-une-fonction-continue-dont-la-dérivée-est-trop-singulière" class="nav-link" data-scroll-target="#une-fonction-continue-dont-la-dérivée-est-trop-singulière">3.4 Une fonction continue dont la dérivée est trop singulière</a></li>
+  </ul></li>
+  <li><a href="#le-domaine-naturel-de-limpulsion" id="toc-le-domaine-naturel-de-limpulsion" class="nav-link" data-scroll-target="#le-domaine-naturel-de-limpulsion">4. Le domaine naturel de l’impulsion</a>
+  <ul class="collapse">
+  <li><a href="#dérivée-faible" id="toc-dérivée-faible" class="nav-link" data-scroll-target="#dérivée-faible">4.1 Dérivée faible</a></li>
+  <li><a href="#un-opérateur-est-une-action-munie-dun-domaine" id="toc-un-opérateur-est-une-action-munie-dun-domaine" class="nav-link" data-scroll-target="#un-opérateur-est-une-action-munie-dun-domaine">4.2 Un opérateur est une action munie d’un domaine</a></li>
+  </ul></li>
+  <li><a href="#opérateurs-bornés-et-non-bornés" id="toc-opérateurs-bornés-et-non-bornés" class="nav-link" data-scroll-target="#opérateurs-bornés-et-non-bornés">5. Opérateurs bornés et non bornés</a>
+  <ul class="collapse">
+  <li><a href="#exemple-borné-multiplication-par-une-fonction-bornée" id="toc-exemple-borné-multiplication-par-une-fonction-bornée" class="nav-link" data-scroll-target="#exemple-borné-multiplication-par-une-fonction-bornée">5.1 Exemple borné : multiplication par une fonction bornée</a></li>
+  <li><a href="#la-position-est-non-bornée" id="toc-la-position-est-non-bornée" class="nav-link" data-scroll-target="#la-position-est-non-bornée">5.2 La position est non bornée</a></li>
+  <li><a href="#limpulsion-est-non-bornée" id="toc-limpulsion-est-non-bornée" class="nav-link" data-scroll-target="#limpulsion-est-non-bornée">5.3 L’impulsion est non bornée</a></li>
+  <li><a href="#le-domaine-maximal-de-la-position" id="toc-le-domaine-maximal-de-la-position" class="nav-link" data-scroll-target="#le-domaine-maximal-de-la-position">5.4 Le domaine maximal de la position</a></li>
+  </ul></li>
+  <li><a href="#pourquoi-le-domaine-doit-être-dense" id="toc-pourquoi-le-domaine-doit-être-dense" class="nav-link" data-scroll-target="#pourquoi-le-domaine-doit-être-dense">6. Pourquoi le domaine doit être dense</a></li>
+  <li><a href="#ladjoint-en-dimension-infinie" id="toc-ladjoint-en-dimension-infinie" class="nav-link" data-scroll-target="#ladjoint-en-dimension-infinie">7. L’adjoint en dimension infinie</a>
+  <ul class="collapse">
+  <li><a href="#rappel-en-dimension-finie" id="toc-rappel-en-dimension-finie" class="nav-link" data-scroll-target="#rappel-en-dimension-finie">7.1 Rappel en dimension finie</a></li>
+  <li><a href="#définition-pour-un-opérateur-non-borné" id="toc-définition-pour-un-opérateur-non-borné" class="nav-link" data-scroll-target="#définition-pour-un-opérateur-non-borné">7.2 Définition pour un opérateur non borné</a></li>
+  </ul></li>
+  <li><a href="#le-terme-de-bord-pour-limpulsion" id="toc-le-terme-de-bord-pour-limpulsion" class="nav-link" data-scroll-target="#le-terme-de-bord-pour-limpulsion">8. Le terme de bord pour l’impulsion</a></li>
+  <li><a href="#symétrique-nest-pas-auto-adjoint" id="toc-symétrique-nest-pas-auto-adjoint" class="nav-link" data-scroll-target="#symétrique-nest-pas-auto-adjoint">9. Symétrique n’est pas auto-adjoint</a>
+  <ul class="collapse">
+  <li><a href="#opérateur-symétrique" id="toc-opérateur-symétrique" class="nav-link" data-scroll-target="#opérateur-symétrique">9.1 Opérateur symétrique</a></li>
+  <li><a href="#opérateur-auto-adjoint" id="toc-opérateur-auto-adjoint" class="nav-link" data-scroll-target="#opérateur-auto-adjoint">9.2 Opérateur auto-adjoint</a></li>
+  </ul></li>
+  <li><a href="#premier-calcul-dadjoint-fonctions-nulles-aux-deux-bords" id="toc-premier-calcul-dadjoint-fonctions-nulles-aux-deux-bords" class="nav-link" data-scroll-target="#premier-calcul-dadjoint-fonctions-nulles-aux-deux-bords">10. Premier calcul d’adjoint : fonctions nulles aux deux bords</a>
+  <ul class="collapse">
+  <li><a href="#p_0-est-symétrique" id="toc-p_0-est-symétrique" class="nav-link" data-scroll-target="#p_0-est-symétrique">10.1 <span class="math inline">\(P_0\)</span> est symétrique</a></li>
+  <li><a href="#calcul-de-son-adjoint" id="toc-calcul-de-son-adjoint" class="nav-link" data-scroll-target="#calcul-de-son-adjoint">10.2 Calcul de son adjoint</a></li>
+  </ul></li>
+  <li><a href="#les-extensions-auto-adjointes-de-limpulsion" id="toc-les-extensions-auto-adjointes-de-limpulsion" class="nav-link" data-scroll-target="#les-extensions-auto-adjointes-de-limpulsion">11. Les extensions auto-adjointes de l’impulsion</a>
+  <ul class="collapse">
+  <li><a href="#symétrie" id="toc-symétrie" class="nav-link" data-scroll-target="#symétrie">11.1 Symétrie</a></li>
+  <li><a href="#domaine-de-ladjoint" id="toc-domaine-de-ladjoint" class="nav-link" data-scroll-target="#domaine-de-ladjoint">11.2 Domaine de l’adjoint</a></li>
+  </ul></li>
+  <li><a href="#calcul-complet-du-spectre-de-p_theta" id="toc-calcul-complet-du-spectre-de-p_theta" class="nav-link" data-scroll-target="#calcul-complet-du-spectre-de-p_theta">12. Calcul complet du spectre de <span class="math inline">\(P_\theta\)</span></a>
+  <ul class="collapse">
+  <li><a href="#résolution-de-léquation-différentielle" id="toc-résolution-de-léquation-différentielle" class="nav-link" data-scroll-target="#résolution-de-léquation-différentielle">12.1 Résolution de l’équation différentielle</a></li>
+  <li><a href="#condition-au-bord" id="toc-condition-au-bord" class="nav-link" data-scroll-target="#condition-au-bord">12.2 Condition au bord</a></li>
+  <li><a href="#normalisation-des-fonctions-propres" id="toc-normalisation-des-fonctions-propres" class="nav-link" data-scroll-target="#normalisation-des-fonctions-propres">12.3 Normalisation des fonctions propres</a></li>
+  <li><a href="#orthogonalité" id="toc-orthogonalité" class="nav-link" data-scroll-target="#orthogonalité">12.4 Orthogonalité</a></li>
+  <li><a href="#interprétation-physique" id="toc-interprétation-physique" class="nav-link" data-scroll-target="#interprétation-physique">12.5 Interprétation physique</a></li>
+  </ul></li>
+  <li><a href="#droite-anneau-et-segment-trois-situations-différentes" id="toc-droite-anneau-et-segment-trois-situations-différentes" class="nav-link" data-scroll-target="#droite-anneau-et-segment-trois-situations-différentes">13. Droite, anneau et segment : trois situations différentes</a>
+  <ul class="collapse">
+  <li><a href="#sur-la-droite-entière" id="toc-sur-la-droite-entière" class="nav-link" data-scroll-target="#sur-la-droite-entière">13.1 Sur la droite entière</a></li>
+  <li><a href="#sur-un-anneau" id="toc-sur-un-anneau" class="nav-link" data-scroll-target="#sur-un-anneau">13.2 Sur un anneau</a></li>
+  <li><a href="#sur-un-segment-avec-parois" id="toc-sur-un-segment-avec-parois" class="nav-link" data-scroll-target="#sur-un-segment-avec-parois">13.3 Sur un segment avec parois</a></li>
+  </ul></li>
+  <li><a href="#lénergie-cinétique-et-la-forme-de-bord-du-laplacien" id="toc-lénergie-cinétique-et-la-forme-de-bord-du-laplacien" class="nav-link" data-scroll-target="#lénergie-cinétique-et-la-forme-de-bord-du-laplacien">14. L’énergie cinétique et la forme de bord du Laplacien</a></li>
+  <li><a href="#trois-réalisations-auto-adjointes-de-lénergie-cinétique" id="toc-trois-réalisations-auto-adjointes-de-lénergie-cinétique" class="nav-link" data-scroll-target="#trois-réalisations-auto-adjointes-de-lénergie-cinétique">15. Trois réalisations auto-adjointes de l’énergie cinétique</a>
+  <ul class="collapse">
+  <li><a href="#conditions-de-dirichlet" id="toc-conditions-de-dirichlet" class="nav-link" data-scroll-target="#conditions-de-dirichlet">15.1 Conditions de Dirichlet</a></li>
+  <li><a href="#conditions-de-neumann" id="toc-conditions-de-neumann" class="nav-link" data-scroll-target="#conditions-de-neumann">15.2 Conditions de Neumann</a></li>
+  <li><a href="#conditions-périodiques" id="toc-conditions-périodiques" class="nav-link" data-scroll-target="#conditions-périodiques">15.3 Conditions périodiques</a></li>
+  <li><a href="#ce-que-montre-la-comparaison" id="toc-ce-que-montre-la-comparaison" class="nav-link" data-scroll-target="#ce-que-montre-la-comparaison">15.4 Ce que montre la comparaison</a></li>
+  </ul></li>
+  <li><a href="#opérateur-fermé-et-norme-du-graphe" id="toc-opérateur-fermé-et-norme-du-graphe" class="nav-link" data-scroll-target="#opérateur-fermé-et-norme-du-graphe">16. Opérateur fermé et norme du graphe</a></li>
+  <li><a href="#extensions-et-auto-adjonction-essentielle" id="toc-extensions-et-auto-adjonction-essentielle" class="nav-link" data-scroll-target="#extensions-et-auto-adjonction-essentielle">17. Extensions et auto-adjonction essentielle</a>
+  <ul class="collapse">
+  <li><a href="#extension" id="toc-extension" class="nav-link" data-scroll-target="#extension">17.1 Extension</a></li>
+  <li><a href="#indices-de-déficience-de-limpulsion-sur-un-intervalle" id="toc-indices-de-déficience-de-limpulsion-sur-un-intervalle" class="nav-link" data-scroll-target="#indices-de-déficience-de-limpulsion-sur-un-intervalle">17.2 Indices de déficience de l’impulsion sur un intervalle</a>
+  <ul class="collapse">
+  <li><a href="#calcul-de-mathcal-n_" id="toc-calcul-de-mathcal-n_" class="nav-link" data-scroll-target="#calcul-de-mathcal-n_">Calcul de <span class="math inline">\(\mathcal N_+\)</span></a></li>
+  <li><a href="#calcul-de-mathcal-n_-" id="toc-calcul-de-mathcal-n_-" class="nav-link" data-scroll-target="#calcul-de-mathcal-n_-">Calcul de <span class="math inline">\(\mathcal N_-\)</span></a></li>
+  </ul></li>
+  <li><a href="#sur-la-droite-entière-1" id="toc-sur-la-droite-entière-1" class="nav-link" data-scroll-target="#sur-la-droite-entière-1">17.3 Sur la droite entière</a></li>
+  </ul></li>
+  <li><a href="#pourquoi-une-observable-doit-être-auto-adjointe" id="toc-pourquoi-une-observable-doit-être-auto-adjointe" class="nav-link" data-scroll-target="#pourquoi-une-observable-doit-être-auto-adjointe">18. Pourquoi une observable doit être auto-adjointe</a>
+  <ul class="collapse">
+  <li><a href="#valeurs-spectrales-réelles" id="toc-valeurs-spectrales-réelles" class="nav-link" data-scroll-target="#valeurs-spectrales-réelles">18.1 Valeurs spectrales réelles</a></li>
+  <li><a href="#mesure-spectrale" id="toc-mesure-spectrale" class="nav-link" data-scroll-target="#mesure-spectrale">18.2 Mesure spectrale</a></li>
+  <li><a href="#générateur-dune-évolution-unitaire" id="toc-générateur-dune-évolution-unitaire" class="nav-link" data-scroll-target="#générateur-dune-évolution-unitaire">18.3 Générateur d’une évolution unitaire</a></li>
+  </ul></li>
+  <li><a href="#mini-labs-numériques" id="toc-mini-labs-numériques" class="nav-link" data-scroll-target="#mini-labs-numériques">19. Mini-labs numériques</a>
+  <ul class="collapse">
+  <li><a href="#croissance-de-la-norme-dune-matrice-de-dérivation" id="toc-croissance-de-la-norme-dune-matrice-de-dérivation" class="nav-link" data-scroll-target="#croissance-de-la-norme-dune-matrice-de-dérivation">19.1 Croissance de la norme d’une matrice de dérivation</a></li>
+  <li><a href="#spectre-de-limpulsion-quasi-périodique" id="toc-spectre-de-limpulsion-quasi-périodique" class="nav-link" data-scroll-target="#spectre-de-limpulsion-quasi-périodique">19.2 Spectre de l’impulsion quasi périodique</a></li>
+  <li><a href="#vérification-numérique-dun-terme-de-bord" id="toc-vérification-numérique-dun-terme-de-bord" class="nav-link" data-scroll-target="#vérification-numérique-dun-terme-de-bord">19.3 Vérification numérique d’un terme de bord</a></li>
+  </ul></li>
+  <li><a href="#exercices-progressifs-corrigés" id="toc-exercices-progressifs-corrigés" class="nav-link" data-scroll-target="#exercices-progressifs-corrigés">20. Exercices progressifs corrigés</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-multiplication-bornée" id="toc-exercice-1-multiplication-bornée" class="nav-link" data-scroll-target="#exercice-1-multiplication-bornée">Exercice 1 — Multiplication bornée</a></li>
+  <li><a href="#exercice-2-domaine-de-la-position" id="toc-exercice-2-domaine-de-la-position" class="nav-link" data-scroll-target="#exercice-2-domaine-de-la-position">Exercice 2 — Domaine de la position</a></li>
+  <li><a href="#exercice-3-pourquoi-sqrtx-nest-pas-dans-h1" id="toc-exercice-3-pourquoi-sqrtx-nest-pas-dans-h1" class="nav-link" data-scroll-target="#exercice-3-pourquoi-sqrtx-nest-pas-dans-h1">Exercice 3 — Pourquoi <span class="math inline">\(\sqrt{x}\)</span> n’est pas dans <span class="math inline">\(H^1\)</span></a></li>
+  <li><a href="#exercice-4-adjoint-de-limpulsion-minimale" id="toc-exercice-4-adjoint-de-limpulsion-minimale" class="nav-link" data-scroll-target="#exercice-4-adjoint-de-limpulsion-minimale">Exercice 4 — Adjoint de l’impulsion minimale</a></li>
+  <li><a href="#exercice-5-condition-quasi-périodique" id="toc-exercice-5-condition-quasi-périodique" class="nav-link" data-scroll-target="#exercice-5-condition-quasi-périodique">Exercice 5 — Condition quasi périodique</a></li>
+  <li><a href="#exercice-6-espacement-du-spectre-de-limpulsion" id="toc-exercice-6-espacement-du-spectre-de-limpulsion" class="nav-link" data-scroll-target="#exercice-6-espacement-du-spectre-de-limpulsion">Exercice 6 — Espacement du spectre de l’impulsion</a></li>
+  <li><a href="#exercice-7-laplacien-avec-conditions-mixtes" id="toc-exercice-7-laplacien-avec-conditions-mixtes" class="nav-link" data-scroll-target="#exercice-7-laplacien-avec-conditions-mixtes">Exercice 7 — Laplacien avec conditions mixtes</a></li>
+  <li><a href="#exercice-8-symétrie-et-espérance-réelle" id="toc-exercice-8-symétrie-et-espérance-réelle" class="nav-link" data-scroll-target="#exercice-8-symétrie-et-espérance-réelle">Exercice 8 — Symétrie et espérance réelle</a></li>
+  </ul></li>
+  <li><a href="#ce-qui-a-été-acquis" id="toc-ce-qui-a-été-acquis" class="nav-link" data-scroll-target="#ce-qui-a-été-acquis">21. Ce qui a été acquis</a></li>
+  <li><a href="#vers-le-carnet-12" id="toc-vers-le-carnet-12" class="nav-link" data-scroll-target="#vers-le-carnet-12">22. Vers le carnet 12</a></li>
+  <li><a href="#repères-terminologiques-françaisanglais" id="toc-repères-terminologiques-françaisanglais" class="nav-link" data-scroll-target="#repères-terminologiques-françaisanglais">Repères terminologiques français–anglais</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Opérateurs, domaines et auto-adjonction</h1>
+<p class="subtitle lead">Une formule différentielle suffit-elle à définir une observable ?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html">← 10 · De C^N à l’espace de Hilbert infini</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html">12 · Théorème spectral et mesures quantiques →</a></p>
+</div>
+</div>
+<section id="entrée-dans-le-carnet" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">Entrée dans le carnet</h1>
+<blockquote class="blockquote">
+<p><strong>Question directrice</strong></p>
+<p>Une formule comme <span class="math display">\[
+-i\hbar\frac{d}{dx}
+\]</span> suffit-elle à définir l’observable impulsion ?</p>
+</blockquote>
+<p>Le carnet précédent a construit l’espace des états d’une particule sur une droite :</p>
+<p><span class="math display">\[
+\mathcal H=L^2(\mathbb R).
+\]</span></p>
+<p>Il a aussi distingué trois objets qu’il ne faut pas confondre :</p>
+<ul>
+<li>le vecteur abstrait <span class="math inline">\(|\psi\rangle\)</span> ;</li>
+<li>sa représentation en position <span class="math inline">\(\psi(x)\)</span> ;</li>
+<li>les symboles généralisés <span class="math inline">\(|x\rangle\)</span>, qui ne sont pas des vecteurs ordinaires de <span class="math inline">\(L^2\)</span>.</li>
+</ul>
+<p>Nous voulons maintenant définir correctement les observables de position, d’impulsion et d’énergie. En dimension finie, une matrice agit sur toutes les colonnes de l’espace. Sur <span class="math inline">\(L^2\)</span>, cette simplicité disparaît.</p>
+<p>La formule</p>
+<p><span class="math display">\[
+(P\psi)(x)=-i\hbar\psi'(x)
+\]</span></p>
+<p>soulève immédiatement trois questions :</p>
+<ol type="1">
+<li>toute fonction de <span class="math inline">\(L^2\)</span> possède-t-elle une dérivée ?</li>
+<li>lorsque la dérivée existe, appartient-elle encore à <span class="math inline">\(L^2\)</span> ?</li>
+<li>sur un intervalle, que faut-il imposer aux extrémités ?</li>
+</ol>
+<p>Ces questions ne sont pas des raffinements secondaires. Elles déterminent l’opérateur, son adjoint, son spectre et la physique qu’il décrit.</p>
+<p>La progression sera :</p>
+<p><span class="math display">\[
+\boxed{
+\text{translations}
+\longrightarrow
+\text{impulsion comme dérivée}
+\longrightarrow
+\text{non-bornitude}
+\longrightarrow
+\text{domaine}
+\longrightarrow
+\text{adjoint}
+\longrightarrow
+\text{terme de bord}
+\longrightarrow
+\text{auto-adjonction}
+\longrightarrow
+\text{spectre}.
+}
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="L'idée centrale">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>L’idée centrale
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un opérateur non borné n’est pas seulement une formule. C’est un triplet :</p>
+<p><span class="math display">\[
+\boxed{
+\text{espace de Hilbert}
++
+\text{domaine}
++
+\text{règle d'action}.
+}
+\]</span></p>
+<p>Deux opérateurs peuvent avoir la même expression différentielle et néanmoins être différents parce que leurs domaines ne sont pas les mêmes.</p>
+</div>
+</div>
+<div class="parcours-selector" data-parcours-selector="" data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+<p>Le <strong>parcours physique</strong> retient pourquoi les domaines et l’auto-adjonction changent les prédictions. Le <strong>parcours mathématique</strong> construit les adjoints, extensions et conditions aux bords. Le <strong>cours complet</strong> ajoute tous les calculs spectraux et exercices.</p>
+<section id="conventions" class="level2">
+<h2 class="anchored" data-anchor-id="conventions">Conventions</h2>
+<p>Nous utilisons la convention physique :</p>
+<p><span class="math display">\[
+\langle\phi|\psi\rangle
+=
+\int \overline{\phi(x)}\psi(x)\,dx
+\]</span></p>
+<p>est antilinéaire en <span class="math inline">\(\phi\)</span> et linéaire en <span class="math inline">\(\psi\)</span>.</p>
+<p>Sur un intervalle <span class="math inline">\([0,L]\)</span>, <span class="math inline">\(H^1(0,L)\)</span> désigne l’espace des fonctions de <span class="math inline">\(L^2(0,L)\)</span> dont la dérivée faible appartient à <span class="math inline">\(L^2(0,L)\)</span>. Ces fonctions possèdent des valeurs aux bords bien définies au sens des traces.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/11-trois-geometries.png" class="img-fluid figure-img" style="width:95.0%" alt="Trois schémas : une droite entière sans bord, un anneau dont les extrémités sont identifiées et un segment avec deux bords. Sous les trois schémas apparaît l'expression moins i h barre d sur dx."></p>
+<figcaption>La même expression locale peut agir sur la droite, un anneau ou un segment. Les conditions globales ne sont pas les mêmes.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="pourquoi-limpulsion-sécrit-elle-comme-une-dérivée" class="level1">
+<h1>1. Pourquoi l’impulsion s’écrit-elle comme une dérivée ?</h1>
+<p>La formule</p>
+<p><span class="math display">\[
+P=-i\hbar\frac{d}{dx}
+\]</span></p>
+<p>ne doit pas être introduite comme une convention arbitraire. Elle résulte du rôle physique de l’impulsion : <strong>l’impulsion est le générateur des translations spatiales</strong>.</p>
+<section id="déplacer-un-état-vers-la-droite" class="level2">
+<h2 class="anchored" data-anchor-id="déplacer-un-état-vers-la-droite">1.1 Déplacer un état vers la droite</h2>
+<p>Soit <span class="math inline">\(\psi(x)\)</span> la représentation en position d’un état. Déplacer tout le paquet d’une distance <span class="math inline">\(a&gt;0\)</span> vers la droite produit la fonction</p>
+<p><span class="math display">\[
+(T(a)\psi)(x)=\psi(x-a).
+\]</span></p>
+<p>Le signe peut être vérifié sur un paquet centré en <span class="math inline">\(x=0\)</span>. Si <span class="math inline">\(\psi\)</span> est maximale en <span class="math inline">\(0\)</span>, alors <span class="math inline">\(T(a)\psi\)</span> est maximale lorsque</p>
+<p><span class="math display">\[
+x-a=0,
+\]</span></p>
+<p>c’est-à-dire en <span class="math inline">\(x=a\)</span>.</p>
+<p>L’opérateur <span class="math inline">\(T(a)\)</span> est unitaire. En effet,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|T(a)\psi\|_2^2
+&amp;=
+\int_{\mathbb R}|\psi(x-a)|^2\,dx.
+\end{aligned}
+\]</span></p>
+<p>En posant <span class="math inline">\(u=x-a\)</span>, donc <span class="math inline">\(du=dx\)</span>,</p>
+<p><span class="math display">\[
+\|T(a)\psi\|_2^2
+=
+\int_{\mathbb R}|\psi(u)|^2\,du
+=
+\|\psi\|_2^2.
+\]</span></p>
+<p>Une translation conserve donc la normalisation et les produits scalaires.</p>
+</section>
+<section id="une-petite-translation-fait-apparaître-la-dérivée" class="level2">
+<h2 class="anchored" data-anchor-id="une-petite-translation-fait-apparaître-la-dérivée">1.2 Une petite translation fait apparaître la dérivée</h2>
+<p>Supposons <span class="math inline">\(\psi\)</span> suffisamment régulière. Pour un petit déplacement <span class="math inline">\(a\)</span>,</p>
+<p><span class="math display">\[
+\psi(x-a)
+=
+\psi(x)-a\psi'(x)+O(a^2).
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+T(a)
+=
+I-a\frac{d}{dx}+O(a^2).
+\]</span></p>
+<p>La dérivée apparaît parce qu’elle mesure la variation infinitésimale de la fonction lorsque son argument est déplacé.</p>
+</section>
+<section id="un-groupe-unitaire-continu-possède-un-générateur" class="level2">
+<h2 class="anchored" data-anchor-id="un-groupe-unitaire-continu-possède-un-générateur">1.3 Un groupe unitaire continu possède un générateur</h2>
+<p>Les translations satisfont</p>
+<p><span class="math display">\[
+T(a)T(b)=T(a+b),
+\qquad
+T(0)=I,
+\qquad
+T(a)^{-1}=T(-a).
+\]</span></p>
+<p>Elles forment un groupe unitaire continu. Comme pour l’évolution temporelle</p>
+<p><span class="math display">\[
+U(t)=e^{-iHt/\hbar},
+\]</span></p>
+<p>on écrit un groupe de translations sous la forme</p>
+<p><span class="math display">\[
+\boxed{
+T(a)=e^{-iaP/\hbar},
+}
+\]</span></p>
+<p>où <span class="math inline">\(P\)</span> est son générateur auto-adjoint.</p>
+<p>Pour <span class="math inline">\(a\)</span> petit,</p>
+<p><span class="math display">\[
+T(a)
+=
+I-\frac{ia}{\hbar}P+O(a^2).
+\]</span></p>
+<p>Comparons avec le développement obtenu directement :</p>
+<p><span class="math display">\[
+I-\frac{ia}{\hbar}P
+=
+I-a\frac{d}{dx}.
+\]</span></p>
+<p>Après simplification par <span class="math inline">\(-a\)</span>,</p>
+<p><span class="math display">\[
+\frac{i}{\hbar}P
+=
+\frac{d}{dx}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+P=-i\hbar\frac{d}{dx}.
+}
+\]</span></p>
+<p>Le facteur <span class="math inline">\(-i\)</span> transforme un générateur anti-hermitien de déplacement en un opérateur auto-adjoint. Le facteur <span class="math inline">\(\hbar\)</span> donne à l’opérateur la dimension d’une impulsion.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Ce raisonnement utilise déjà une idée profonde">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ce raisonnement utilise déjà une idée profonde
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’identification rigoureuse du générateur d’un groupe unitaire continu est donnée par le théorème de Stone. Nous n’en avons pas encore besoin sous sa forme générale. Ici, le calcul infinitésimal suffit à expliquer pourquoi la dérivée apparaît.</p>
+</div>
+</div>
+</section>
+<section id="vérification-sur-une-onde-plane" class="level2">
+<h2 class="anchored" data-anchor-id="vérification-sur-une-onde-plane">1.4 Vérification sur une onde plane</h2>
+<p>Considérons formellement</p>
+<p><span class="math display">\[
+\psi_k(x)=e^{ikx}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\frac{d}{dx}e^{ikx}=ik e^{ikx},
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+P\psi_k
+=
+-i\hbar(ik)e^{ikx}
+=
+\hbar k\,e^{ikx}.
+\]</span></p>
+<p>L’onde plane est donc un état généralisé d’impulsion</p>
+<p><span class="math display">\[
+\boxed{p=\hbar k.}
+\]</span></p>
+<p>Cette relation est la relation de de Broglie. Sur la droite entière, <span class="math inline">\(e^{ikx}\)</span> n’est pas normalisable dans <span class="math inline">\(L^2(\mathbb R)\)</span> ; elle ne constitue donc pas un état ordinaire pris isolément. Le calcul indique néanmoins correctement la valeur spectrale associée au nombre d’onde <span class="math inline">\(k\)</span>.</p>
+</section>
+<section id="le-commutateur-position-impulsion-vient-aussi-des-translations" class="level2">
+<h2 class="anchored" data-anchor-id="le-commutateur-position-impulsion-vient-aussi-des-translations">1.5 Le commutateur position-impulsion vient aussi des translations</h2>
+<p>Soit <span class="math inline">\(X\)</span> l’opérateur de position :</p>
+<p><span class="math display">\[
+(X\psi)(x)=x\psi(x).
+\]</span></p>
+<p>Une translation vers la droite doit transformer la position moyenne en position moyenne plus <span class="math inline">\(a\)</span>. Au niveau des opérateurs,</p>
+<p><span class="math display">\[
+T(a)^\dagger X T(a)=X+aI.
+\]</span></p>
+<p>Vérifions-le directement. Comme <span class="math inline">\(T(a)^\dagger=T(-a)\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+(T(a)^\dagger XT(a)\psi)(x)
+&amp;=
+T(-a)\big[x\psi(x-a)\big](x)
+\\
+&amp;=
+(x+a)\psi(x)
+\\
+&amp;=
+((X+aI)\psi)(x).
+\end{aligned}
+\]</span></p>
+<p>Développons maintenant à l’ordre un en <span class="math inline">\(a\)</span> :</p>
+<p><span class="math display">\[
+T(a)=I-\frac{ia}{\hbar}P+O(a^2),
+\]</span></p>
+<p><span class="math display">\[
+T(a)^\dagger=I+\frac{ia}{\hbar}P+O(a^2).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\begin{aligned}
+T(a)^\dagger XT(a)
+&amp;=
+\left(I+\frac{ia}{\hbar}P\right)
+X
+\left(I-\frac{ia}{\hbar}P\right)
++O(a^2)
+\\
+&amp;=
+X+\frac{ia}{\hbar}(PX-XP)+O(a^2)
+\\
+&amp;=
+X+\frac{ia}{\hbar}[P,X]+O(a^2).
+\end{aligned}
+\]</span></p>
+<p>En comparant avec <span class="math inline">\(X+aI\)</span>, on obtient</p>
+<p><span class="math display">\[
+\frac{i}{\hbar}[P,X]=I,
+\]</span></p>
+<p>soit</p>
+<p><span class="math display">\[
+\boxed{[X,P]=i\hbar I.}
+\]</span></p>
+<p>L’expression différentielle de l’impulsion, la relation de de Broglie et le commutateur canonique décrivent donc trois aspects cohérents de la même structure de translation.</p>
+</section>
+</section>
+<section id="de-la-grille-finie-à-une-dérivée-non-bornée" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">2. De la grille finie à une dérivée non bornée</h1>
+<p>Le carnet 10 est parti d’un détecteur découpé en cellules. Reprenons cette idée, mais appliquons-la maintenant à une dérivée.</p>
+<section id="dérivée-sur-une-grille-périodique" class="level2">
+<h2 class="anchored" data-anchor-id="dérivée-sur-une-grille-périodique">2.1 Dérivée sur une grille périodique</h2>
+<p>Considérons <span class="math inline">\(N\)</span> points espacés de</p>
+<p><span class="math display">\[
+\Delta x=\frac{L}{N}
+\]</span></p>
+<p>sur un anneau de longueur <span class="math inline">\(L\)</span>. Une approximation centrée de la dérivée est</p>
+<p><span class="math display">\[
+(D_{\Delta x}\psi)_j
+=
+\frac{\psi_{j+1}-\psi_{j-1}}{2\Delta x},
+\]</span></p>
+<p>avec indices pris modulo <span class="math inline">\(N\)</span>.</p>
+<p>Pour chaque <span class="math inline">\(N\)</span> fixé, <span class="math inline">\(D_{\Delta x}\)</span> est une matrice <span class="math inline">\(N\times N\)</span>. Elle est donc bornée.</p>
+<p>Prenons un mode discret</p>
+<p><span class="math display">\[
+\psi_j^{(m)}=e^{ik_mx_j},
+\qquad
+k_m=\frac{2\pi m}{L}.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\begin{aligned}
+(D_{\Delta x}\psi^{(m)})_j
+&amp;=
+\frac{e^{ik_m(x_j+\Delta x)}-e^{ik_m(x_j-\Delta x)}}{2\Delta x}
+\\
+&amp;=
+e^{ik_mx_j}
+\frac{e^{ik_m\Delta x}-e^{-ik_m\Delta x}}{2\Delta x}
+\\
+&amp;=
+e^{ik_mx_j}
+\frac{2i\sin(k_m\Delta x)}{2\Delta x}
+\\
+&amp;=
+\frac{i\sin(k_m\Delta x)}{\Delta x}\psi_j^{(m)}.
+\end{aligned}
+\]</span></p>
+<p>Les valeurs propres de la matrice de dérivation sont donc</p>
+<p><span class="math display">\[
+\lambda_m
+=
+\frac{i\sin(k_m\Delta x)}{\Delta x}.
+\]</span></p>
+<p>Leur module est majoré par</p>
+<p><span class="math display">\[
+|\lambda_m|\leq \frac{1}{\Delta x}.
+\]</span></p>
+<p>Lorsque la grille est raffinée,</p>
+<p><span class="math display">\[
+\Delta x\longrightarrow0,
+\]</span></p>
+<p>la meilleure borne possible croît comme</p>
+<p><span class="math display">\[
+\frac1{\Delta x}\longrightarrow\infty.
+\]</span></p>
+<p>Chaque matrice finie est bornée, mais la famille n’est pas uniformément bornée lorsque nous tendons vers le continuum. C’est ainsi qu’un opérateur différentiel non borné apparaît comme limite de matrices de plus en plus grandes.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Ce que signifie non borné">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Ce que signifie non borné
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cela ne signifie pas que <span class="math inline">\(P\psi\)</span> est infini pour tout état <span class="math inline">\(\psi\)</span>.</p>
+<p>Cela signifie qu’il n’existe aucune constante <span class="math inline">\(C\)</span> telle que</p>
+<p><span class="math display">\[
+\|P\psi\|\leq C\|\psi\|
+\]</span></p>
+<p>pour tous les états du domaine.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="une-dérivée-nagit-pas-sur-tout-l2" class="level1">
+<h1>3. Une dérivée n’agit pas sur tout <span class="math inline">\(L^2\)</span></h1>
+<p>L’espace <span class="math inline">\(L^2\)</span> a été choisi parce que la norme</p>
+<p><span class="math display">\[
+\|\psi\|_2^2=\int|\psi(x)|^2dx
+\]</span></p>
+<p>contrôle les probabilités. Cette norme ne contrôle pas automatiquement les variations rapides, les sauts ni les singularités des fonctions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/11-regularite-domaines.png" class="img-fluid figure-img" style="width:95.0%" alt="Quatre graphiques : une gaussienne régulière, une fonction triangulaire avec un coin, une fonction indicatrice avec deux sauts, puis racine de x et sa dérivée divergente près de zéro."></p>
+<figcaption>Quatre exemples illustrent que la régularité pertinente pour la dérivation n’est pas la simple appartenance à <span class="math inline">\(L^2\)</span>.</figcaption>
+</figure>
+</div>
+<section id="une-gaussienne-aucun-problème" class="level2">
+<h2 class="anchored" data-anchor-id="une-gaussienne-aucun-problème">3.1 Une gaussienne : aucun problème</h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+\psi(x)=e^{-x^2}.
+\]</span></p>
+<p>Elle appartient à <span class="math inline">\(L^2(\mathbb R)\)</span> car</p>
+<p><span class="math display">\[
+\int_{\mathbb R}e^{-2x^2}\,dx&lt;\infty.
+\]</span></p>
+<p>Sa dérivée est</p>
+<p><span class="math display">\[
+\psi'(x)=-2xe^{-x^2}.
+\]</span></p>
+<p>Elle appartient elle aussi à <span class="math inline">\(L^2\)</span> puisque</p>
+<p><span class="math display">\[
+\int_{\mathbb R}4x^2e^{-2x^2}\,dx&lt;\infty.
+\]</span></p>
+<p>Cette fonction appartient donc au domaine naturel de l’impulsion.</p>
+</section>
+<section id="une-fonction-triangulaire-un-coin-nest-pas-fatal" class="level2">
+<h2 class="anchored" data-anchor-id="une-fonction-triangulaire-un-coin-nest-pas-fatal">3.2 Une fonction triangulaire : un coin n’est pas fatal</h2>
+<p>Sur <span class="math inline">\([-1,1]\)</span>, posons</p>
+<p><span class="math display">\[
+\psi(x)=1-|x|.
+\]</span></p>
+<p>La fonction est continue, mais elle n’est pas dérivable classiquement en <span class="math inline">\(x=0\)</span>. Sa dérivée presque partout vaut</p>
+<p><span class="math display">\[
+\psi'(x)=
+\begin{cases}
+1,&amp;-1&lt;x&lt;0,\\
+-1,&amp;0&lt;x&lt;1.
+\end{cases}
+\]</span></p>
+<p>Cette dérivée appartient à <span class="math inline">\(L^2(-1,1)\)</span> :</p>
+<p><span class="math display">\[
+\int_{-1}^1|\psi'(x)|^2dx
+=
+\int_{-1}^1 1\,dx
+=2.
+\]</span></p>
+<p>Le coin en un point ne pose pas de problème pour la dérivée faible. La fonction appartient à <span class="math inline">\(H^1(-1,1)\)</span>.</p>
+</section>
+<section id="une-fonction-indicatrice-le-saut-produit-une-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="une-fonction-indicatrice-le-saut-produit-une-distribution">3.3 Une fonction indicatrice : le saut produit une distribution</h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+\psi(x)=\mathbf 1_{[0,1]}(x).
+\]</span></p>
+<p>Cette fonction appartient à <span class="math inline">\(L^2(\mathbb R)\)</span>, avec</p>
+<p><span class="math display">\[
+\|\psi\|_2^2=1.
+\]</span></p>
+<p>Mais sa dérivée au sens des distributions est</p>
+<p><span class="math display">\[
+\psi'=\delta_0-\delta_1.
+\]</span></p>
+<p>Cette dérivée n’est pas une fonction de <span class="math inline">\(L^2\)</span>. L’indicatrice n’appartient donc pas à <span class="math inline">\(H^1(\mathbb R)\)</span>.</p>
+<p>Le fait qu’elle soit un état admissible de <span class="math inline">\(L^2\)</span> ne signifie pas que l’impulsion peut agir sur elle comme un opérateur de <span class="math inline">\(L^2\)</span> vers <span class="math inline">\(L^2\)</span>.</p>
+</section>
+<section id="une-fonction-continue-dont-la-dérivée-est-trop-singulière" class="level2">
+<h2 class="anchored" data-anchor-id="une-fonction-continue-dont-la-dérivée-est-trop-singulière">3.4 Une fonction continue dont la dérivée est trop singulière</h2>
+<p>Sur <span class="math inline">\((0,1)\)</span>, posons</p>
+<p><span class="math display">\[
+\psi(x)=\sqrt{x}.
+\]</span></p>
+<p>Elle appartient à <span class="math inline">\(L^2(0,1)\)</span>, car</p>
+<p><span class="math display">\[
+\int_0^1|\psi(x)|^2dx
+=
+\int_0^1x\,dx
+=
+\frac12.
+\]</span></p>
+<p>Sa dérivée classique pour <span class="math inline">\(x&gt;0\)</span> est</p>
+<p><span class="math display">\[
+\psi'(x)=\frac{1}{2\sqrt{x}}.
+\]</span></p>
+<p>Mais</p>
+<p><span class="math display">\[
+\int_0^1|\psi'(x)|^2dx
+=
+\frac14\int_0^1\frac{dx}{x}
+=
+\infty.
+\]</span></p>
+<p>La fonction est donc dans <span class="math inline">\(L^2\)</span> mais pas dans <span class="math inline">\(H^1\)</span>.</p>
+</section>
+</section>
+<section id="le-domaine-naturel-de-limpulsion" class="level1">
+<h1>4. Le domaine naturel de l’impulsion</h1>
+<section id="dérivée-faible" class="level2">
+<h2 class="anchored" data-anchor-id="dérivée-faible">4.1 Dérivée faible</h2>
+<p>Une fonction <span class="math inline">\(\psi\in L^2(0,L)\)</span> possède une dérivée faible <span class="math inline">\(g\in L^2(0,L)\)</span> si</p>
+<p><span class="math display">\[
+\int_0^L\psi(x)\eta'(x)\,dx
+=
+-\int_0^Lg(x)\eta(x)\,dx
+\]</span></p>
+<p>pour toute fonction test <span class="math inline">\(\eta\in C_c^\infty(0,L)\)</span>.</p>
+<p>On écrit alors</p>
+<p><span class="math display">\[
+g=\psi'.
+\]</span></p>
+<p>L’espace</p>
+<p><span class="math display">\[
+\boxed{
+H^1(0,L)
+=
+\{\psi\in L^2(0,L):\psi'\in L^2(0,L)\}
+}
+\]</span></p>
+<p>fournit un premier domaine naturel pour la dérivation.</p>
+</section>
+<section id="un-opérateur-est-une-action-munie-dun-domaine" class="level2">
+<h2 class="anchored" data-anchor-id="un-opérateur-est-une-action-munie-dun-domaine">4.2 Un opérateur est une action munie d’un domaine</h2>
+<p>Nous devons désormais écrire</p>
+<p><span class="math display">\[
+P:D(P)\subset L^2(0,L)\longrightarrow L^2(0,L),
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+(P\psi)(x)=-i\hbar\psi'(x).
+\]</span></p>
+<p>Le choix de <span class="math inline">\(D(P)\)</span> doit préciser :</p>
+<ul>
+<li>la régularité de <span class="math inline">\(\psi\)</span> ;</li>
+<li>les éventuelles conditions aux bords ;</li>
+<li>les propriétés souhaitées de l’opérateur.</li>
+</ul>
+<p>Par exemple, les trois domaines suivants ne définissent pas le même opérateur :</p>
+<p><span class="math display">\[
+D_0
+=
+\{\psi\in H^1(0,L):\psi(0)=\psi(L)=0\},
+\]</span></p>
+<p><span class="math display">\[
+D_{\mathrm{per}}
+=
+\{\psi\in H^1(0,L):\psi(L)=\psi(0)\},
+\]</span></p>
+<p><span class="math display">\[
+D_\theta
+=
+\{\psi\in H^1(0,L):\psi(L)=e^{i\theta}\psi(0)\}.
+\]</span></p>
+<p>La formule locale est identique. La manière dont une fonction se referme globalement ne l’est pas.</p>
+</section>
+</section>
+<section id="opérateurs-bornés-et-non-bornés" class="level1">
+<h1>5. Opérateurs bornés et non bornés</h1>
+<section id="exemple-borné-multiplication-par-une-fonction-bornée" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-borné-multiplication-par-une-fonction-bornée">5.1 Exemple borné : multiplication par une fonction bornée</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+m(x)=\tanh x.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+|\tanh x|\leq1,
+\]</span></p>
+<p>l’opérateur</p>
+<p><span class="math display">\[
+(M_m\psi)(x)=m(x)\psi(x)
+\]</span></p>
+<p>est défini sur tout <span class="math inline">\(L^2(\mathbb R)\)</span>. Calculons :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|M_m\psi\|_2^2
+&amp;=
+\int_{\mathbb R}|m(x)|^2|\psi(x)|^2dx
+\\
+&amp;\leq
+\int_{\mathbb R}|\psi(x)|^2dx
+\\
+&amp;=
+\|\psi\|_2^2.
+\end{aligned}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\|M_m\psi\|_2\leq\|\psi\|_2.
+\]</span></p>
+<p>L’opérateur est borné et</p>
+<p><span class="math display">\[
+\|M_m\|=1.
+\]</span></p>
+</section>
+<section id="la-position-est-non-bornée" class="level2">
+<h2 class="anchored" data-anchor-id="la-position-est-non-bornée">5.2 La position est non bornée</h2>
+<p>Sur <span class="math inline">\(L^2(\mathbb R)\)</span>, définissons formellement</p>
+<p><span class="math display">\[
+(X\psi)(x)=x\psi(x).
+\]</span></p>
+<p>Prenons la fonction normalisée</p>
+<p><span class="math display">\[
+\psi_n(x)=\mathbf 1_{[n,n+1]}(x).
+\]</span></p>
+<p>Sa norme vaut</p>
+<p><span class="math display">\[
+\|\psi_n\|_2^2
+=
+\int_n^{n+1}1\,dx
+=1.
+\]</span></p>
+<p>Calculons la norme de <span class="math inline">\(X\psi_n\)</span> :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|X\psi_n\|_2^2
+&amp;=
+\int_n^{n+1}x^2dx
+\\
+&amp;=
+\left[\frac{x^3}{3}\right]_n^{n+1}
+\\
+&amp;=
+\frac{(n+1)^3-n^3}{3}
+\\
+&amp;=
+n^2+n+\frac13.
+\end{aligned}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\|X\psi_n\|_2
+=
+\sqrt{n^2+n+\frac13}
+\longrightarrow\infty,
+\]</span></p>
+<p>tandis que <span class="math inline">\(\|\psi_n\|_2=1\)</span> pour tout <span class="math inline">\(n\)</span>.</p>
+<p>Il n’existe donc aucune constante <span class="math inline">\(C\)</span> telle que</p>
+<p><span class="math display">\[
+\|X\psi\|_2\leq C\|\psi\|_2.
+\]</span></p>
+</section>
+<section id="limpulsion-est-non-bornée" class="level2">
+<h2 class="anchored" data-anchor-id="limpulsion-est-non-bornée">5.3 L’impulsion est non bornée</h2>
+<p>Sur un anneau de longueur <span class="math inline">\(L\)</span>, considérons les états normalisés</p>
+<p><span class="math display">\[
+\psi_n(x)=\frac1{\sqrt L}e^{2\pi inx/L},
+\qquad n\in\mathbb Z.
+\]</span></p>
+<p>La normalisation est immédiate :</p>
+<p><span class="math display">\[
+\int_0^L|\psi_n(x)|^2dx
+=
+\int_0^L\frac1Ldx
+=1.
+\]</span></p>
+<p>Appliquons l’impulsion :</p>
+<p><span class="math display">\[
+\begin{aligned}
+P\psi_n
+&amp;=
+-i\hbar\frac{d}{dx}
+\left(
+\frac1{\sqrt L}e^{2\pi inx/L}
+\right)
+\\
+&amp;=
+-i\hbar
+\frac{2\pi in}{L}
+\frac1{\sqrt L}e^{2\pi inx/L}
+\\
+&amp;=
+\frac{2\pi\hbar n}{L}\psi_n.
+\end{aligned}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\|P\psi_n\|_2
+=
+\frac{2\pi\hbar|n|}{L}.
+\]</span></p>
+<p>Cette quantité tend vers l’infini lorsque <span class="math inline">\(|n|\to\infty\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/11-non-bornitude.png" class="img-fluid figure-img" style="width:95.0%" alt="À gauche, plusieurs densités de paquets identiques déplacés vers des positions croissantes. À droite, plusieurs cosinus dont la fréquence augmente."></p>
+<figcaption>La position devient grande sur des paquets translatés ; l’impulsion devient grande sur des fonctions de plus en plus oscillantes.</figcaption>
+</figure>
+</div>
+</section>
+<section id="le-domaine-maximal-de-la-position" class="level2">
+<h2 class="anchored" data-anchor-id="le-domaine-maximal-de-la-position">5.4 Le domaine maximal de la position</h2>
+<p>La bonne définition est</p>
+<p><span class="math display">\[
+\boxed{
+D(X)
+=
+\{\psi\in L^2(\mathbb R):x\psi(x)\in L^2(\mathbb R)\}.
+}
+\]</span></p>
+<p>Tous les états de <span class="math inline">\(L^2\)</span> ne satisfont pas cette condition.</p>
+<p>Considérons</p>
+<p><span class="math display">\[
+\psi(x)=\frac{1}{\sqrt2(1+|x|)}.
+\]</span></p>
+<p>Vérifions la normalisation :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|\psi\|_2^2
+&amp;=
+\frac12\int_{\mathbb R}\frac{dx}{(1+|x|)^2}
+\\
+&amp;=
+\int_0^\infty\frac{dx}{(1+x)^2}
+\\
+&amp;=
+\left[-\frac1{1+x}\right]_0^\infty
+\\
+&amp;=1.
+\end{aligned}
+\]</span></p>
+<p>Mais</p>
+<p><span class="math display">\[
+|x\psi(x)|^2
+=
+\frac{x^2}{2(1+|x|)^2}
+\longrightarrow\frac12
+\]</span></p>
+<p>lorsque <span class="math inline">\(|x|\to\infty\)</span>. Par conséquent,</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|x\psi(x)|^2dx=\infty.
+\]</span></p>
+<p>Cet état est dans <span class="math inline">\(L^2\)</span> mais pas dans <span class="math inline">\(D(X)\)</span>.</p>
+</section>
+</section>
+<section id="pourquoi-le-domaine-doit-être-dense" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">6. Pourquoi le domaine doit être dense</h1>
+<p>Pour définir l’adjoint d’un opérateur, nous devons pouvoir tester son action contre suffisamment de vecteurs.</p>
+<p>Un sous-espace <span class="math inline">\(D(A)\subset\mathcal H\)</span> est dense si toute fonction de <span class="math inline">\(\mathcal H\)</span> peut être approchée, dans la norme de <span class="math inline">\(\mathcal H\)</span>, par des fonctions de <span class="math inline">\(D(A)\)</span>.</p>
+<p>Par exemple,</p>
+<p><span class="math display">\[
+C_c^\infty(0,L)
+\]</span></p>
+<p>est dense dans <span class="math inline">\(L^2(0,L)\)</span>.</p>
+<p>Si <span class="math inline">\(D(A)\)</span> n’était pas dense, un vecteur orthogonal à tout <span class="math inline">\(D(A)\)</span> pourrait être ajouté à un candidat pour <span class="math inline">\(A^\dagger\phi\)</span> sans modifier les produits scalaires avec les éléments du domaine. L’adjoint ne serait pas déterminé de manière unique.</p>
+<p>Nous supposerons donc désormais les opérateurs densément définis.</p>
+</section>
+<section id="ladjoint-en-dimension-infinie" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">7. L’adjoint en dimension infinie</h1>
+<section id="rappel-en-dimension-finie" class="level2">
+<h2 class="anchored" data-anchor-id="rappel-en-dimension-finie">7.1 Rappel en dimension finie</h2>
+<p>Pour une matrice <span class="math inline">\(A\)</span> sur <span class="math inline">\(\mathbb C^N\)</span>, l’adjoint <span class="math inline">\(A^\dagger\)</span> est la transposée conjuguée et satisfait</p>
+<p><span class="math display">\[
+\langle\phi|A\psi\rangle
+=
+\langle A^\dagger\phi|\psi\rangle
+\]</span></p>
+<p>pour tous <span class="math inline">\(\phi,\psi\in\mathbb C^N\)</span>.</p>
+<p>Tous les vecteurs sont admissibles. Il n’y a donc aucun domaine à calculer.</p>
+</section>
+<section id="définition-pour-un-opérateur-non-borné" class="level2">
+<h2 class="anchored" data-anchor-id="définition-pour-un-opérateur-non-borné">7.2 Définition pour un opérateur non borné</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+A:D(A)\subset\mathcal H\to\mathcal H
+\]</span></p>
+<p>densément défini.</p>
+<p>Un vecteur <span class="math inline">\(\phi\in\mathcal H\)</span> appartient à <span class="math inline">\(D(A^\dagger)\)</span> s’il existe un vecteur <span class="math inline">\(\eta\in\mathcal H\)</span> tel que</p>
+<p><span class="math display">\[
+\langle\phi|A\psi\rangle
+=
+\langle\eta|\psi\rangle
+\]</span></p>
+<p>pour tout <span class="math inline">\(\psi\in D(A)\)</span>.</p>
+<p>On définit alors</p>
+<p><span class="math display">\[
+A^\dagger\phi=\eta.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+D(A^\dagger)
+=
+\left\{
+\phi\in\mathcal H:
+\exists\eta\in\mathcal H,
+\ \langle\phi|A\psi\rangle
+=
+\langle\eta|\psi\rangle
+\ \forall\psi\in D(A)
+\right\}.
+}
+\]</span></p>
+<p>Le domaine de l’adjoint est donc une partie de sa définition, et il dépend du domaine initial de <span class="math inline">\(A\)</span>.</p>
+</section>
+</section>
+<section id="le-terme-de-bord-pour-limpulsion" class="level1">
+<h1>8. Le terme de bord pour l’impulsion</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+P=-i\hbar\frac{d}{dx}
+\]</span></p>
+<p>sur <span class="math inline">\(L^2(0,L)\)</span>. Pour <span class="math inline">\(\phi,\psi\in H^1(0,L)\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle\phi|P\psi\rangle
+&amp;=
+\int_0^L\overline{\phi(x)}
+\left(-i\hbar\psi'(x)\right)dx
+\\
+&amp;=
+-i\hbar\int_0^L\overline{\phi(x)}\psi'(x)dx.
+\end{aligned}
+\]</span></p>
+<p>Intégrons par parties :</p>
+<p><span class="math display">\[
+\int_0^L\overline\phi\,\psi'\,dx
+=
+\left[\overline\phi\,\psi\right]_0^L
+-
+\int_0^L\overline{\phi'}\,\psi\,dx.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle\phi|P\psi\rangle
+&amp;=
+-i\hbar
+\left[\overline\phi\,\psi\right]_0^L
++i\hbar\int_0^L\overline{\phi'}\psi\,dx.
+\end{aligned}
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+P\phi=-i\hbar\phi',
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\overline{P\phi}=i\hbar\overline{\phi'}.
+\]</span></p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+\langle P\phi|\psi\rangle
+=
+i\hbar\int_0^L\overline{\phi'}\psi\,dx.
+\]</span></p>
+<p>Nous obtenons la formule fondamentale :</p>
+<p><span class="math display">\[
+\boxed{
+\langle\phi|P\psi\rangle
+-
+\langle P\phi|\psi\rangle
+=
+-i\hbar
+\left[
+\overline{\phi(x)}\psi(x)
+\right]_0^L.
+}
+\]</span></p>
+<p>Autrement dit,</p>
+<p><span class="math display">\[
+\boxed{
+\langle\phi|P\psi\rangle
+-
+\langle P\phi|\psi\rangle
+=
+-i\hbar
+\big(
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)
+\big).
+}
+\]</span></p>
+<p>Le problème de l’adjonction est donc entièrement concentré dans les valeurs aux extrémités.</p>
+</section>
+<section id="symétrique-nest-pas-auto-adjoint" class="level1">
+<h1>9. Symétrique n’est pas auto-adjoint</h1>
+<section id="opérateur-symétrique" class="level2">
+<h2 class="anchored" data-anchor-id="opérateur-symétrique">9.1 Opérateur symétrique</h2>
+<p>Un opérateur <span class="math inline">\(A\)</span> est symétrique si</p>
+<p><span class="math display">\[
+\langle\phi|A\psi\rangle
+=
+\langle A\phi|\psi\rangle
+\]</span></p>
+<p>pour tous <span class="math inline">\(\phi,\psi\in D(A)\)</span>.</p>
+<p>Cela équivaut à</p>
+<p><span class="math display">\[
+A\subset A^\dagger,
+\]</span></p>
+<p>c’est-à-dire :</p>
+<p><span class="math display">\[
+D(A)\subset D(A^\dagger)
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+A^\dagger\psi=A\psi
+\]</span></p>
+<p>pour tout <span class="math inline">\(\psi\in D(A)\)</span>.</p>
+<p>Pour un opérateur symétrique, l’espérance est réelle. En effet,</p>
+<p><span class="math display">\[
+\langle\psi|A\psi\rangle
+=
+\langle A\psi|\psi\rangle
+=
+\overline{\langle\psi|A\psi\rangle}.
+\]</span></p>
+</section>
+<section id="opérateur-auto-adjoint" class="level2">
+<h2 class="anchored" data-anchor-id="opérateur-auto-adjoint">9.2 Opérateur auto-adjoint</h2>
+<p>Un opérateur est auto-adjoint si</p>
+<p><span class="math display">\[
+\boxed{A=A^\dagger.}
+\]</span></p>
+<p>Cette égalité signifie simultanément :</p>
+<p><span class="math display">\[
+A\psi=A^\dagger\psi
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{D(A)=D(A^\dagger).}
+\]</span></p>
+<p>La différence entre symétrie et auto-adjonction est donc une différence de domaine.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Pourquoi la distinction compte">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pourquoi la distinction compte
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La symétrie garantit des espérances réelles sur le domaine choisi.</p>
+<p>L’auto-adjonction garantit en plus une théorie spectrale complète et, pour un générateur, une évolution unitaire définie pour tous les paramètres réels.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="premier-calcul-dadjoint-fonctions-nulles-aux-deux-bords" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">10. Premier calcul d’adjoint : fonctions nulles aux deux bords</h1>
+<p>Définissons l’opérateur minimal</p>
+<p><span class="math display">\[
+P_0=-i\hbar\frac{d}{dx}
+\]</span></p>
+<p>sur</p>
+<p><span class="math display">\[
+D(P_0)=H_0^1(0,L)
+=
+\{\psi\in H^1(0,L):\psi(0)=\psi(L)=0\}.
+\]</span></p>
+<section id="p_0-est-symétrique" class="level2">
+<h2 class="anchored" data-anchor-id="p_0-est-symétrique">10.1 <span class="math inline">\(P_0\)</span> est symétrique</h2>
+<p>Pour <span class="math inline">\(\phi,\psi\in D(P_0)\)</span>,</p>
+<p><span class="math display">\[
+\phi(0)=\phi(L)=\psi(0)=\psi(L)=0.
+\]</span></p>
+<p>Le terme de bord vaut donc zéro :</p>
+<p><span class="math display">\[
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)
+=0.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\langle\phi|P_0\psi\rangle
+=
+\langle P_0\phi|\psi\rangle.
+\]</span></p>
+<p>L’opérateur est symétrique.</p>
+</section>
+<section id="calcul-de-son-adjoint" class="level2">
+<h2 class="anchored" data-anchor-id="calcul-de-son-adjoint">10.2 Calcul de son adjoint</h2>
+<p>Prenons maintenant <span class="math inline">\(\phi\in H^1(0,L)\)</span> sans imposer de condition aux bords. Pour tout <span class="math inline">\(\psi\in D(P_0)\)</span>, les valeurs de <span class="math inline">\(\psi\)</span> aux bords sont nulles. Le terme de bord disparaît donc encore :</p>
+<p><span class="math display">\[
+\langle\phi|P_0\psi\rangle
+=
+\langle -i\hbar\phi'|\psi\rangle.
+\]</span></p>
+<p>Ainsi, tout <span class="math inline">\(\phi\in H^1(0,L)\)</span> appartient au domaine de l’adjoint, et</p>
+<p><span class="math display">\[
+P_0^\dagger\phi=-i\hbar\phi'.
+\]</span></p>
+<p>On obtient</p>
+<p><span class="math display">\[
+\boxed{D(P_0^\dagger)=H^1(0,L).}
+\]</span></p>
+<p>Mais</p>
+<p><span class="math display">\[
+H_0^1(0,L)\neq H^1(0,L).
+\]</span></p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+\boxed{P_0\text{ est symétrique mais pas auto-adjoint}.}
+\]</span></p>
+<p>C’est un exemple complet où l’expression différentielle de <span class="math inline">\(P_0\)</span> et de <span class="math inline">\(P_0^\dagger\)</span> est la même, mais où les opérateurs sont différents parce que leurs domaines diffèrent.</p>
+</section>
+</section>
+<section id="les-extensions-auto-adjointes-de-limpulsion" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">11. Les extensions auto-adjointes de l’impulsion</h1>
+<p>Cherchons maintenant un domaine pour lequel l’opérateur coïncide avec son adjoint.</p>
+<p>Fixons un angle</p>
+<p><span class="math display">\[
+\theta\in[0,2\pi)
+\]</span></p>
+<p>et définissons</p>
+<p><span class="math display">\[
+D(P_\theta)
+=
+\{\psi\in H^1(0,L):\psi(L)=e^{i\theta}\psi(0)\}.
+\]</span></p>
+<p>L’opérateur agit par</p>
+<p><span class="math display">\[
+P_\theta\psi=-i\hbar\psi'.
+\]</span></p>
+<section id="symétrie" class="level2">
+<h2 class="anchored" data-anchor-id="symétrie">11.1 Symétrie</h2>
+<p>Pour <span class="math inline">\(\phi,\psi\in D(P_\theta)\)</span>,</p>
+<p><span class="math display">\[
+\psi(L)=e^{i\theta}\psi(0),
+\qquad
+\phi(L)=e^{i\theta}\phi(0).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\overline{\phi(L)}
+=
+e^{-i\theta}\overline{\phi(0)}.
+\]</span></p>
+<p>Calculons le terme de bord :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)
+&amp;=
+\left(e^{-i\theta}\overline{\phi(0)}\right)
+\left(e^{i\theta}\psi(0)\right)
+-
+\overline{\phi(0)}\psi(0)
+\\
+&amp;=
+\overline{\phi(0)}\psi(0)
+-
+\overline{\phi(0)}\psi(0)
+\\
+&amp;=0.
+\end{aligned}
+\]</span></p>
+<p>Ainsi, <span class="math inline">\(P_\theta\)</span> est symétrique.</p>
+</section>
+<section id="domaine-de-ladjoint" class="level2">
+<h2 class="anchored" data-anchor-id="domaine-de-ladjoint">11.2 Domaine de l’adjoint</h2>
+<p>Pour déterminer <span class="math inline">\(D(P_\theta^\dagger)\)</span>, prenons <span class="math inline">\(\phi\in H^1(0,L)\)</span> et exigeons que le terme de bord s’annule pour tout <span class="math inline">\(\psi\in D(P_\theta)\)</span> :</p>
+<p><span class="math display">\[
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)=0.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\psi(L)=e^{i\theta}\psi(0),
+\]</span></p>
+<p>nous obtenons</p>
+<p><span class="math display">\[
+\left(
+\overline{\phi(L)}e^{i\theta}
+-
+\overline{\phi(0)}
+\right)\psi(0)=0.
+\]</span></p>
+<p>La valeur <span class="math inline">\(\psi(0)\)</span> peut être choisie arbitrairement. Il faut donc</p>
+<p><span class="math display">\[
+\overline{\phi(L)}e^{i\theta}
+=
+\overline{\phi(0)}.
+\]</span></p>
+<p>En conjuguant,</p>
+<p><span class="math display">\[
+\phi(L)e^{-i\theta}
+=
+\phi(0),
+\]</span></p>
+<p>soit</p>
+<p><span class="math display">\[
+\boxed{\phi(L)=e^{i\theta}\phi(0).}
+\]</span></p>
+<p>La condition obtenue pour le domaine de l’adjoint est exactement la condition initiale. Par conséquent,</p>
+<p><span class="math display">\[
+D(P_\theta^\dagger)=D(P_\theta)
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{P_\theta=P_\theta^\dagger.}
+\]</span></p>
+<p>L’opérateur est auto-adjoint.</p>
+</section>
+</section>
+<section id="calcul-complet-du-spectre-de-p_theta" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">12. Calcul complet du spectre de <span class="math inline">\(P_\theta\)</span></h1>
+<p>Résolvons l’équation propre</p>
+<p><span class="math display">\[
+P_\theta\psi=p\psi.
+\]</span></p>
+<p>Elle s’écrit</p>
+<p><span class="math display">\[
+-i\hbar\psi'(x)=p\psi(x).
+\]</span></p>
+<section id="résolution-de-léquation-différentielle" class="level2">
+<h2 class="anchored" data-anchor-id="résolution-de-léquation-différentielle">12.1 Résolution de l’équation différentielle</h2>
+<p>Divisons par <span class="math inline">\(-i\hbar\)</span> :</p>
+<p><span class="math display">\[
+\psi'(x)=\frac{ip}{\hbar}\psi(x).
+\]</span></p>
+<p>La solution générale est</p>
+<p><span class="math display">\[
+\psi(x)=Ce^{ipx/\hbar}.
+\]</span></p>
+</section>
+<section id="condition-au-bord" class="level2">
+<h2 class="anchored" data-anchor-id="condition-au-bord">12.2 Condition au bord</h2>
+<p>Imposons</p>
+<p><span class="math display">\[
+\psi(L)=e^{i\theta}\psi(0).
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\psi(L)=Ce^{ipL/\hbar},
+\qquad
+\psi(0)=C.
+\]</span></p>
+<p>Pour une solution non nulle, <span class="math inline">\(C\neq0\)</span>, donc</p>
+<p><span class="math display">\[
+e^{ipL/\hbar}=e^{i\theta}.
+\]</span></p>
+<p>Deux phases complexes sont égales si leurs arguments diffèrent d’un multiple de <span class="math inline">\(2\pi\)</span> :</p>
+<p><span class="math display">\[
+\frac{pL}{\hbar}=\theta+2\pi n,
+\qquad n\in\mathbb Z.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+p_n(\theta)
+=
+\frac{\hbar}{L}(2\pi n+\theta),
+\qquad n\in\mathbb Z.
+}
+\]</span></p>
+</section>
+<section id="normalisation-des-fonctions-propres" class="level2">
+<h2 class="anchored" data-anchor-id="normalisation-des-fonctions-propres">12.3 Normalisation des fonctions propres</h2>
+<p>La fonction propre correspondante est</p>
+<p><span class="math display">\[
+\psi_n^{(\theta)}(x)
+=
+C e^{i(2\pi n+\theta)x/L}.
+\]</span></p>
+<p>Comme son module vaut <span class="math inline">\(|C|\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+1
+&amp;=
+\int_0^L|\psi_n^{(\theta)}(x)|^2dx
+\\
+&amp;=
+|C|^2L.
+\end{aligned}
+\]</span></p>
+<p>Nous choisissons</p>
+<p><span class="math display">\[
+C=\frac1{\sqrt L}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\psi_n^{(\theta)}(x)
+=
+\frac1{\sqrt L}
+e^{i(2\pi n+\theta)x/L}.
+}
+\]</span></p>
+</section>
+<section id="orthogonalité" class="level2">
+<h2 class="anchored" data-anchor-id="orthogonalité">12.4 Orthogonalité</h2>
+<p>Pour <span class="math inline">\(m\neq n\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle\psi_m^{(\theta)}|\psi_n^{(\theta)}\rangle
+&amp;=
+\frac1L
+\int_0^L
+e^{-i(2\pi m+\theta)x/L}
+e^{i(2\pi n+\theta)x/L}dx
+\\
+&amp;=
+\frac1L
+\int_0^L
+e^{2\pi i(n-m)x/L}dx
+\\
+&amp;=
+\frac1L
+\left[
+\frac{L}{2\pi i(n-m)}
+e^{2\pi i(n-m)x/L}
+\right]_0^L
+\\
+&amp;=
+0.
+\end{aligned}
+\]</span></p>
+<p>La phase <span class="math inline">\(\theta\)</span> disparaît dans le produit scalaire. Les fonctions propres forment une base orthonormée décalée de la base de Fourier périodique.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/11-spectre-impulsion-theta.png" class="img-fluid figure-img" style="width:88.0%" alt="Trois colonnes de niveaux d'impulsion pour theta égal zéro, pi sur deux et pi. Les niveaux sont régulièrement espacés mais décalés verticalement."></p>
+<figcaption>Lorsque la phase de raccordement change, toute l’échelle des impulsions admissibles est décalée.</figcaption>
+</figure>
+</div>
+</section>
+<section id="interprétation-physique" class="level2">
+<h2 class="anchored" data-anchor-id="interprétation-physique">12.5 Interprétation physique</h2>
+<ul>
+<li><p><span class="math inline">\(\theta=0\)</span> correspond à des fonctions périodiques : <span class="math display">\[
+\psi(L)=\psi(0).
+\]</span></p></li>
+<li><p><span class="math inline">\(\theta=\pi\)</span> correspond à des fonctions antipériodiques : <span class="math display">\[
+\psi(L)=-\psi(0).
+\]</span></p></li>
+<li><p>une valeur générale de <span class="math inline">\(\theta\)</span> représente une phase acquise lors d’un tour complet.</p></li>
+</ul>
+<p>Sur un anneau traversé par un flux magnétique, cette phase peut coder l’effet global du potentiel vecteur. Le domaine n’est donc pas seulement une contrainte analytique : il peut enregistrer une information physique sur la topologie et le couplage du système.</p>
+</section>
+</section>
+<section id="droite-anneau-et-segment-trois-situations-différentes" class="level1">
+<h1>13. Droite, anneau et segment : trois situations différentes</h1>
+<section id="sur-la-droite-entière" class="level2">
+<h2 class="anchored" data-anchor-id="sur-la-droite-entière">13.1 Sur la droite entière</h2>
+<p>Sur <span class="math inline">\(L^2(\mathbb R)\)</span>, l’impulsion est définie sur</p>
+<p><span class="math display">\[
+D(P)=H^1(\mathbb R)
+\]</span></p>
+<p>par</p>
+<p><span class="math display">\[
+P\psi=-i\hbar\psi'.
+\]</span></p>
+<p>Il n’y a pas de bord fini. Pour des fonctions de <span class="math inline">\(H^1(\mathbb R)\)</span>, les termes de bord à l’infini disparaissent dans le sens approprié. L’opérateur est auto-adjoint.</p>
+<p>Son spectre est continu et égal à <span class="math inline">\(\mathbb R\)</span>. Les solutions formelles</p>
+<p><span class="math display">\[
+e^{ipx/\hbar}
+\]</span></p>
+<p>ne sont pas dans <span class="math inline">\(L^2(\mathbb R)\)</span> ; elles seront traitées comme vecteurs généralisés dans les carnets suivants.</p>
+</section>
+<section id="sur-un-anneau" class="level2">
+<h2 class="anchored" data-anchor-id="sur-un-anneau">13.2 Sur un anneau</h2>
+<p>L’espace de configuration est compact et sans bord. Une coordonnée <span class="math inline">\(x\in[0,L]\)</span> est utilisée, mais les points <span class="math inline">\(0\)</span> et <span class="math inline">\(L\)</span> représentent le même point physique.</p>
+<p>Les conditions quasi périodiques</p>
+<p><span class="math display">\[
+\psi(L)=e^{i\theta}\psi(0)
+\]</span></p>
+<p>donnent des impulsions discrètes</p>
+<p><span class="math display">\[
+p_n=\frac{\hbar}{L}(2\pi n+\theta).
+\]</span></p>
+</section>
+<section id="sur-un-segment-avec-parois" class="level2">
+<h2 class="anchored" data-anchor-id="sur-un-segment-avec-parois">13.3 Sur un segment avec parois</h2>
+<p>Un segment <span class="math inline">\([0,L]\)</span> possède deux bords distincts. Imposer</p>
+<p><span class="math display">\[
+\psi(0)=\psi(L)=0
+\]</span></p>
+<p>rend l’expression de l’impulsion symétrique, mais pas auto-adjointe. Une particule strictement enfermée entre deux parois n’admet donc pas automatiquement l’impulsion usuelle comme observable auto-adjointe indépendante.</p>
+<p>En revanche, son énergie cinétique, qui dépend de la dérivée seconde, possède une réalisation auto-adjointe naturelle avec conditions de Dirichlet. Cette différence sera calculée ci-dessous.</p>
+</section>
+</section>
+<section id="lénergie-cinétique-et-la-forme-de-bord-du-laplacien" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">14. L’énergie cinétique et la forme de bord du Laplacien</h1>
+<p>Considérons</p>
+<p><span class="math display">\[
+H_0
+=
+-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}
+\]</span></p>
+<p>sur <span class="math inline">\(L^2(0,L)\)</span>.</p>
+<p>Pour <span class="math inline">\(\phi,\psi\in H^2(0,L)\)</span>,</p>
+<p><span class="math display">\[
+\langle\phi|H_0\psi\rangle
+=
+-\frac{\hbar^2}{2m}
+\int_0^L\overline\phi\,\psi''dx.
+\]</span></p>
+<p>Intégrons deux fois par parties :</p>
+<p><span class="math display">\[
+\int_0^L\overline\phi\,\psi''dx
+=
+\left[\overline\phi\,\psi'\right]_0^L
+-
+\int_0^L\overline{\phi'}\psi'dx,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\int_0^L\overline{\phi'}\psi'dx
+=
+\left[\overline{\phi'}\psi\right]_0^L
+-
+\int_0^L\overline{\phi''}\psi dx.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\int_0^L\overline\phi\,\psi''dx
+=
+\left[
+\overline\phi\,\psi'
+-
+\overline{\phi'}\psi
+\right]_0^L
++
+\int_0^L\overline{\phi''}\psi dx.
+\]</span></p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+\boxed{
+\langle\phi|H_0\psi\rangle
+-
+\langle H_0\phi|\psi\rangle
+=
+-\frac{\hbar^2}{2m}
+\left[
+\overline\phi\,\psi'
+-
+\overline{\phi'}\psi
+\right]_0^L.
+}
+\]</span></p>
+<p>La dérivée seconde produit une forme de bord qui dépend à la fois des valeurs de la fonction et de celles de sa dérivée.</p>
+</section>
+<section id="trois-réalisations-auto-adjointes-de-lénergie-cinétique" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">15. Trois réalisations auto-adjointes de l’énergie cinétique</h1>
+<section id="conditions-de-dirichlet" class="level2">
+<h2 class="anchored" data-anchor-id="conditions-de-dirichlet">15.1 Conditions de Dirichlet</h2>
+<p>Le domaine est</p>
+<p><span class="math display">\[
+D(H_D)
+=
+\{\psi\in H^2(0,L):\psi(0)=\psi(L)=0\}.
+\]</span></p>
+<p>Le terme de bord s’annule car <span class="math inline">\(\phi\)</span> et <span class="math inline">\(\psi\)</span> sont nulles aux extrémités.</p>
+<p>Résolvons</p>
+<p><span class="math display">\[
+-\frac{\hbar^2}{2m}\psi''=E\psi.
+\]</span></p>
+<p>Pour <span class="math inline">\(E&gt;0\)</span>, posons</p>
+<p><span class="math display">\[
+k^2=\frac{2mE}{\hbar^2}.
+\]</span></p>
+<p>L’équation devient</p>
+<p><span class="math display">\[
+\psi''+k^2\psi=0,
+\]</span></p>
+<p>dont la solution générale est</p>
+<p><span class="math display">\[
+\psi(x)=A\sin(kx)+B\cos(kx).
+\]</span></p>
+<p>La condition <span class="math inline">\(\psi(0)=0\)</span> donne</p>
+<p><span class="math display">\[
+B=0.
+\]</span></p>
+<p>La condition <span class="math inline">\(\psi(L)=0\)</span> donne</p>
+<p><span class="math display">\[
+A\sin(kL)=0.
+\]</span></p>
+<p>Pour une solution non nulle, <span class="math inline">\(A\neq0\)</span>, donc</p>
+<p><span class="math display">\[
+kL=n\pi,
+\qquad n=1,2,3,\ldots
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+k_n=\frac{n\pi}{L}}
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\boxed{
+E_n^{(D)}
+=
+\frac{\hbar^2\pi^2n^2}{2mL^2},
+\qquad n\geq1.
+}
+\]</span></p>
+<p>La normalisation utilise</p>
+<p><span class="math display">\[
+\int_0^L\sin^2\left(\frac{n\pi x}{L}\right)dx
+=
+\frac L2.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\psi_n^{(D)}(x)
+=
+\sqrt{\frac2L}
+\sin\left(\frac{n\pi x}{L}\right).
+}
+\]</span></p>
+<p>Il n’existe pas de niveau d’énergie nulle : une fonction constante ne satisfait pas les conditions de Dirichlet, sauf si elle est nulle.</p>
+</section>
+<section id="conditions-de-neumann" class="level2">
+<h2 class="anchored" data-anchor-id="conditions-de-neumann">15.2 Conditions de Neumann</h2>
+<p>Le domaine est</p>
+<p><span class="math display">\[
+D(H_N)
+=
+\{\psi\in H^2(0,L):\psi'(0)=\psi'(L)=0\}.
+\]</span></p>
+<p>La solution générale reste</p>
+<p><span class="math display">\[
+\psi(x)=A\sin(kx)+B\cos(kx).
+\]</span></p>
+<p>Sa dérivée est</p>
+<p><span class="math display">\[
+\psi'(x)=Ak\cos(kx)-Bk\sin(kx).
+\]</span></p>
+<p>La condition <span class="math inline">\(\psi'(0)=0\)</span> donne</p>
+<p><span class="math display">\[
+Ak=0.
+\]</span></p>
+<p>Pour <span class="math inline">\(k&gt;0\)</span>, on obtient <span class="math inline">\(A=0\)</span>. La seconde condition devient</p>
+<p><span class="math display">\[
+-Bk\sin(kL)=0.
+\]</span></p>
+<p>Pour une solution non nulle,</p>
+<p><span class="math display">\[
+kL=n\pi,
+\qquad n=1,2,\ldots
+\]</span></p>
+<p>Les états excités sont donc</p>
+<p><span class="math display">\[
+\psi_n^{(N)}(x)
+=
+\sqrt{\frac2L}
+\cos\left(\frac{n\pi x}{L}\right),
+\qquad n\geq1,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+E_n^{(N)}
+=
+\frac{\hbar^2\pi^2n^2}{2mL^2}.
+\]</span></p>
+<p>Mais il existe aussi le cas <span class="math inline">\(k=0\)</span>. L’équation devient</p>
+<p><span class="math display">\[
+\psi''=0,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\psi(x)=Ax+B.
+\]</span></p>
+<p>Les conditions de Neumann imposent <span class="math inline">\(A=0\)</span>. La fonction constante normalisée</p>
+<p><span class="math display">\[
+\boxed{
+\psi_0^{(N)}(x)=\frac1{\sqrt L}
+}
+\]</span></p>
+<p>possède l’énergie</p>
+<p><span class="math display">\[
+\boxed{E_0^{(N)}=0.}
+\]</span></p>
+</section>
+<section id="conditions-périodiques" class="level2">
+<h2 class="anchored" data-anchor-id="conditions-périodiques">15.3 Conditions périodiques</h2>
+<p>Le domaine est</p>
+<p><span class="math display">\[
+D(H_{\mathrm{per}})
+=
+\left\{
+\psi\in H^2(0,L):
+\psi(L)=\psi(0),
+\ \psi'(L)=\psi'(0)
+\right\}.
+\]</span></p>
+<p>Les modes complexes</p>
+<p><span class="math display">\[
+\psi_n^{(\mathrm{per})}(x)
+=
+\frac1{\sqrt L}e^{2\pi inx/L},
+\qquad n\in\mathbb Z,
+\]</span></p>
+<p>satisfont les deux conditions.</p>
+<p>Comme</p>
+<p><span class="math display">\[
+\frac{d^2}{dx^2}e^{2\pi inx/L}
+=
+-\left(\frac{2\pi n}{L}\right)^2
+e^{2\pi inx/L},
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\boxed{
+E_n^{(\mathrm{per})}
+=
+\frac{\hbar^2}{2m}
+\left(\frac{2\pi n}{L}\right)^2,
+\qquad n\in\mathbb Z.
+}
+\]</span></p>
+<p>Le niveau <span class="math inline">\(n=0\)</span> est nul. Pour <span class="math inline">\(n\neq0\)</span>, les niveaux <span class="math inline">\(n\)</span> et <span class="math inline">\(-n\)</span> ont la même énergie : ils correspondent à deux sens de circulation opposés.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/11-spectres-laplacien.png" class="img-fluid figure-img" style="width:88.0%" alt="Trois colonnes de niveaux d'énergie pour les conditions de Dirichlet, Neumann et périodiques. Neumann et périodique possèdent un niveau zéro, Dirichlet non."></p>
+<figcaption>Les conditions de Dirichlet, de Neumann et périodiques donnent des spectres différents pour la même expression différentielle.</figcaption>
+</figure>
+</div>
+</section>
+<section id="ce-que-montre-la-comparaison" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-montre-la-comparaison">15.4 Ce que montre la comparaison</h2>
+<p>La formule</p>
+<p><span class="math display">\[
+-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}
+\]</span></p>
+<p>ne détermine pas à elle seule les niveaux d’énergie.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Domaine</th>
+<th style="text-align: right;">État fondamental</th>
+<th style="text-align: right;">Énergie fondamentale</th>
+<th style="text-align: right;">Dégénérescence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dirichlet</td>
+<td style="text-align: right;"><span class="math inline">\(\sin(\pi x/L)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\hbar^2\pi^2/(2mL^2)\)</span></td>
+<td style="text-align: right;">non</td>
+</tr>
+<tr class="even">
+<td>Neumann</td>
+<td style="text-align: right;">constante</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">non</td>
+</tr>
+<tr class="odd">
+<td>périodique</td>
+<td style="text-align: right;">constante</td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">niveaux <span class="math inline">\(n\neq0\)</span> doublés</td>
+</tr>
+</tbody>
+</table>
+<p>Les conditions aux bords font partie du modèle physique.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Approfondissement d'analyse fonctionnelle">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Approfondissement d’analyse fonctionnelle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les sections 16 et 17 donnent les outils qui contrôlent les limites d’opérateurs et la classification des extensions auto-adjointes. Elles sont essentielles à la formulation complète, mais ne sont pas requises pour conserver le fil physique vers le théorème spectral et les potentiels unidimensionnels.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="opérateur-fermé-et-norme-du-graphe" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">16. Opérateur fermé et norme du graphe</h1>
+<p>Pour un opérateur non borné, la convergence de <span class="math inline">\(\psi_n\)</span> ne suffit pas à contrôler la convergence de <span class="math inline">\(A\psi_n\)</span>.</p>
+<p>Le graphe de <span class="math inline">\(A\)</span> est</p>
+<p><span class="math display">\[
+\mathcal G(A)
+=
+\{(\psi,A\psi):\psi\in D(A)\}
+\subset\mathcal H\times\mathcal H.
+\]</span></p>
+<p>L’opérateur est fermé si</p>
+<p><span class="math display">\[
+\psi_n\to\psi
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+A\psi_n\to\eta
+\]</span></p>
+<p>impliquent</p>
+<p><span class="math display">\[
+\psi\in D(A)
+\quad\text{et}\quad
+A\psi=\eta.
+\]</span></p>
+<p>Sur <span class="math inline">\(D(A)\)</span>, on introduit la norme du graphe</p>
+<p><span class="math display">\[
+\boxed{
+\|\psi\|_A^2
+=
+\|\psi\|^2+\|A\psi\|^2.
+}
+\]</span></p>
+<p>Cette norme contrôle simultanément l’état et son image par l’opérateur. Un opérateur est fermé si et seulement si son domaine est complet pour cette norme.</p>
+<p>Pour l’impulsion,</p>
+<p><span class="math display">\[
+\|\psi\|_P^2
+=
+\|\psi\|_2^2
++
+\hbar^2\|\psi'\|_2^2.
+\]</span></p>
+<p>À un facteur près, c’est précisément la norme de <span class="math inline">\(H^1\)</span>.</p>
+</section>
+<section id="extensions-et-auto-adjonction-essentielle" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">17. Extensions et auto-adjonction essentielle</h1>
+<section id="extension" class="level2">
+<h2 class="anchored" data-anchor-id="extension">17.1 Extension</h2>
+<p>Un opérateur <span class="math inline">\(B\)</span> étend un opérateur <span class="math inline">\(A\)</span> si</p>
+<p><span class="math display">\[
+D(A)\subset D(B)
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+B\psi=A\psi
+\]</span></p>
+<p>pour tout <span class="math inline">\(\psi\in D(A)\)</span>.</p>
+<p>On note</p>
+<p><span class="math display">\[
+A\subset B.
+\]</span></p>
+<p>L’opérateur <span class="math inline">\(P_\theta\)</span> est une extension de l’opérateur défini initialement sur <span class="math inline">\(C_c^\infty(0,L)\)</span>.</p>
+</section>
+<section id="indices-de-déficience-de-limpulsion-sur-un-intervalle" class="level2">
+<h2 class="anchored" data-anchor-id="indices-de-déficience-de-limpulsion-sur-un-intervalle">17.2 Indices de déficience de l’impulsion sur un intervalle</h2>
+<p>Cette partie peut être lue comme un premier aperçu de la théorie de von Neumann.</p>
+<p>Partons de</p>
+<p><span class="math display">\[
+P_0=-i\hbar\frac{d}{dx}
+\]</span></p>
+<p>sur <span class="math inline">\(H_0^1(0,L)\)</span>. Nous avons trouvé</p>
+<p><span class="math display">\[
+P_0^\dagger=-i\hbar\frac{d}{dx}
+\]</span></p>
+<p>sur <span class="math inline">\(H^1(0,L)\)</span>.</p>
+<p>Fixons un paramètre <span class="math inline">\(\mu&gt;0\)</span> ayant la dimension d’une impulsion. Les espaces de déficience sont</p>
+<p><span class="math display">\[
+\mathcal N_+
+=
+\ker(P_0^\dagger-i\mu I),
+\]</span></p>
+<p><span class="math display">\[
+\mathcal N_-
+=
+\ker(P_0^\dagger+i\mu I).
+\]</span></p>
+<section id="calcul-de-mathcal-n_" class="level3">
+<h3 class="anchored" data-anchor-id="calcul-de-mathcal-n_">Calcul de <span class="math inline">\(\mathcal N_+\)</span></h3>
+<p>L’équation est</p>
+<p><span class="math display">\[
+-i\hbar\phi'=i\mu\phi.
+\]</span></p>
+<p>En divisant par <span class="math inline">\(-i\hbar\)</span>,</p>
+<p><span class="math display">\[
+\phi'=-\frac\mu\hbar\phi.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\phi_+(x)=Ce^{-\mu x/\hbar}.
+\]</span></p>
+<p>Sur un intervalle fini, cette fonction est dans <span class="math inline">\(L^2(0,L)\)</span>. Ainsi,</p>
+<p><span class="math display">\[
+\dim\mathcal N_+=1.
+\]</span></p>
+</section>
+<section id="calcul-de-mathcal-n_-" class="level3">
+<h3 class="anchored" data-anchor-id="calcul-de-mathcal-n_-">Calcul de <span class="math inline">\(\mathcal N_-\)</span></h3>
+<p>L’équation est</p>
+<p><span class="math display">\[
+-i\hbar\phi'=-i\mu\phi,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\phi'=\frac\mu\hbar\phi.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\phi_-(x)=Ce^{\mu x/\hbar},
+\]</span></p>
+<p>qui appartient également à <span class="math inline">\(L^2(0,L)\)</span> puisque l’intervalle est fini. Donc</p>
+<p><span class="math display">\[
+\dim\mathcal N_-=1.
+\]</span></p>
+<p>Les indices de déficience sont</p>
+<p><span class="math display">\[
+\boxed{(n_+,n_-)=(1,1).}
+\]</span></p>
+<p>L’égalité des deux indices permet des extensions auto-adjointes. Le choix d’une application unitaire entre deux espaces de dimension un est un choix de phase <span class="math inline">\(e^{i\theta}\)</span>, ce qui explique la famille</p>
+<p><span class="math display">\[
+\psi(L)=e^{i\theta}\psi(0).
+\]</span></p>
+</section>
+</section>
+<section id="sur-la-droite-entière-1" class="level2">
+<h2 class="anchored" data-anchor-id="sur-la-droite-entière-1">17.3 Sur la droite entière</h2>
+<p>Sur <span class="math inline">\(\mathbb R\)</span>, les mêmes solutions exponentielles ne sont pas dans <span class="math inline">\(L^2(\mathbb R)\)</span> :</p>
+<ul>
+<li><span class="math inline">\(e^{-\mu x/\hbar}\)</span> diverge lorsque <span class="math inline">\(x\to-\infty\)</span> ;</li>
+<li><span class="math inline">\(e^{\mu x/\hbar}\)</span> diverge lorsque <span class="math inline">\(x\to+\infty\)</span>.</li>
+</ul>
+<p>Les deux espaces de déficience sont donc nuls. L’impulsion définie initialement sur <span class="math inline">\(C_c^\infty(\mathbb R)\)</span> est essentiellement auto-adjointe : sa fermeture fournit une unique réalisation auto-adjointe.</p>
+</section>
+</section>
+<section id="pourquoi-une-observable-doit-être-auto-adjointe" class="level1">
+<h1>18. Pourquoi une observable doit être auto-adjointe</h1>
+<section id="valeurs-spectrales-réelles" class="level2">
+<h2 class="anchored" data-anchor-id="valeurs-spectrales-réelles">18.1 Valeurs spectrales réelles</h2>
+<p>Un opérateur auto-adjoint possède un spectre contenu dans <span class="math inline">\(\mathbb R\)</span>. Les résultats possibles d’une grandeur physique peuvent donc être associés à des nombres réels.</p>
+</section>
+<section id="mesure-spectrale" class="level2">
+<h2 class="anchored" data-anchor-id="mesure-spectrale">18.2 Mesure spectrale</h2>
+<p>L’auto-adjonction permet de construire une mesure à valeurs projecteurs</p>
+<p><span class="math display">\[
+E_A(\Delta)
+\]</span></p>
+<p>pour les ensembles mesurables <span class="math inline">\(\Delta\subset\mathbb R\)</span>. La probabilité d’obtenir une valeur dans <span class="math inline">\(\Delta\)</span> est</p>
+<p><span class="math display">\[
+\mathbb P_\psi(A\in\Delta)
+=
+\langle\psi|E_A(\Delta)|\psi\rangle.
+\]</span></p>
+<p>Cette construction sera le sujet du carnet 12.</p>
+</section>
+<section id="générateur-dune-évolution-unitaire" class="level2">
+<h2 class="anchored" data-anchor-id="générateur-dune-évolution-unitaire">18.3 Générateur d’une évolution unitaire</h2>
+<p>Si <span class="math inline">\(A\)</span> est auto-adjoint, alors</p>
+<p><span class="math display">\[
+U(t)=e^{-itA}
+\]</span></p>
+<p>est un groupe unitaire. Pour un Hamiltonien,</p>
+<p><span class="math display">\[
+U(t)=e^{-iHt/\hbar}
+\]</span></p>
+<p>conserve la norme de l’état.</p>
+<p>Une simple symétrie formelle ne suffit pas toujours à garantir que cette évolution existe pour tout temps et soit unique.</p>
+</section>
+</section>
+<section id="mini-labs-numériques" class="level1">
+<h1>19. Mini-labs numériques</h1>
+<p>Les mini-labs suivants illustrent les résultats sans remplacer les démonstrations.</p>
+<section id="croissance-de-la-norme-dune-matrice-de-dérivation" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="croissance-de-la-norme-dune-matrice-de-dérivation">19.1 Croissance de la norme d’une matrice de dérivation</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>Ns <span class="op">=</span> np.array([<span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>, <span class="dv">128</span>, <span class="dv">256</span>, <span class="dv">512</span>])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>normes <span class="op">=</span> []</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> N <span class="kw">in</span> Ns:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    dx <span class="op">=</span> L <span class="op">/</span> N</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Valeurs propres de la différence centrée périodique.</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> np.arange(N)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> m <span class="op">/</span> L</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    valeurs <span class="op">=</span> np.sin(k <span class="op">*</span> dx) <span class="op">/</span> dx</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    normes.append(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(valeurs)))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">7.5</span>, <span class="fl">4.5</span>))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>plt.loglog(Ns, normes, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"norme spectrale"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>plt.loglog(Ns, Ns <span class="op">/</span> L, <span class="st">"--"</span>, label<span class="op">=</span><span class="vs">r"croissance </span><span class="dv">$</span><span class="vs">1/</span><span class="dv">\D</span><span class="vs">elta x=N/L</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"nombre de points N"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"norme de la dérivation discrète"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La norme de chaque matrice est finie, mais elle diverge lorsque <span class="math inline">\(N\)</span> augmente.</p>
+</section>
+<section id="spectre-de-limpulsion-quasi-périodique" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="spectre-de-limpulsion-quasi-périodique">19.2 Spectre de l’impulsion quasi périodique</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>hbar <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.pi <span class="op">/</span> <span class="dv">3</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">6</span>, <span class="dv">7</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> hbar <span class="op">*</span> (<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> n <span class="op">+</span> theta) <span class="op">/</span> L</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">3.8</span>))</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>plt.stem(n, p)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"indice n"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="vs">p_n</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="vs">rf"Spectre pour </span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta=</span><span class="sc">{</span>theta<span class="sc">:.2f}</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.25</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Modifier <span class="math inline">\(\theta\)</span> translate tous les niveaux sans changer leur espacement</p>
+<p><span class="math display">\[
+\Delta p=\frac{2\pi\hbar}{L}.
+\]</span></p>
+</section>
+<section id="vérification-numérique-dun-terme-de-bord" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="vérification-numérique-dun-terme-de-bord">19.3 Vérification numérique d’un terme de bord</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>hbar <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">200_001</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, L, N)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>phi <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> x <span class="op">+</span> <span class="ot">1j</span> <span class="op">*</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>psi <span class="op">=</span> <span class="dv">2</span> <span class="op">-</span> x <span class="op">+</span> <span class="ot">0.5j</span> <span class="op">*</span> x</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>phi_prime <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> <span class="ot">2j</span> <span class="op">*</span> x</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>psi_prime <span class="op">=</span> <span class="op">-</span><span class="dv">1</span> <span class="op">+</span> <span class="ot">0.5j</span> <span class="op">*</span> np.ones_like(x)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>inner_phi_Ppsi <span class="op">=</span> np.trapezoid(np.conj(phi) <span class="op">*</span> (<span class="op">-</span><span class="ot">1j</span> <span class="op">*</span> hbar <span class="op">*</span> psi_prime), x)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>inner_Pphi_psi <span class="op">=</span> np.trapezoid(np.conj(<span class="op">-</span><span class="ot">1j</span> <span class="op">*</span> hbar <span class="op">*</span> phi_prime) <span class="op">*</span> psi, x)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>boundary <span class="op">=</span> <span class="op">-</span><span class="ot">1j</span> <span class="op">*</span> hbar <span class="op">*</span> (</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    np.conj(phi[<span class="op">-</span><span class="dv">1</span>]) <span class="op">*</span> psi[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span> np.conj(phi[<span class="dv">0</span>]) <span class="op">*</span> psi[<span class="dv">0</span>]</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"différence des produits scalaires :"</span>, inner_phi_Ppsi <span class="op">-</span> inner_Pphi_psi)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"terme de bord                 :"</span>, boundary)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Les deux nombres doivent coïncider à l’erreur numérique près.</p>
+</section>
+</section>
+<section id="exercices-progressifs-corrigés" class="level1">
+<h1>20. Exercices progressifs corrigés</h1>
+<section id="exercice-1-multiplication-bornée" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-1-multiplication-bornée">Exercice 1 — Multiplication bornée</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+(M\psi)(x)=\frac{x}{1+|x|}\psi(x)
+\]</span></p>
+<p>sur <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<ol type="1">
+<li>Montrer que <span class="math inline">\(M\)</span> est borné.</li>
+<li>Déterminer sa norme.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pour tout <span class="math inline">\(x\)</span>,</p>
+<p><span class="math display">\[
+\left|\frac{x}{1+|x|}\right|&lt;1.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|M\psi\|_2^2
+&amp;=
+\int_{\mathbb R}
+\frac{x^2}{(1+|x|)^2}|\psi(x)|^2dx
+\\
+&amp;\leq
+\int_{\mathbb R}|\psi(x)|^2dx
+\\
+&amp;=
+\|\psi\|_2^2.
+\end{aligned}
+\]</span></p>
+<p>Ainsi <span class="math inline">\(\|M\|\leq1\)</span>.</p>
+<p>La borne est optimale car</p>
+<p><span class="math display">\[
+\frac{|x|}{1+|x|}\longrightarrow1
+\]</span></p>
+<p>lorsque <span class="math inline">\(|x|\to\infty\)</span>. En choisissant des fonctions normalisées concentrées très loin de l’origine, le rapport</p>
+<p><span class="math display">\[
+\frac{\|M\psi\|}{\|\psi\|}
+\]</span></p>
+<p>peut être rendu arbitrairement proche de <span class="math inline">\(1\)</span>. Donc</p>
+<p><span class="math display">\[
+\boxed{\|M\|=1.}
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-domaine-de-la-position" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-2-domaine-de-la-position">Exercice 2 — Domaine de la position</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+\psi_\alpha(x)=\frac{C_\alpha}{(1+|x|)^\alpha},
+\]</span></p>
+<p>déterminer les valeurs de <span class="math inline">\(\alpha\)</span> pour lesquelles :</p>
+<ol type="1">
+<li><span class="math inline">\(\psi_\alpha\in L^2(\mathbb R)\)</span> ;</li>
+<li><span class="math inline">\(\psi_\alpha\in D(X)\)</span>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>À l’infini,</p>
+<p><span class="math display">\[
+|\psi_\alpha(x)|^2
+\sim
+\frac{|C_\alpha|^2}{|x|^{2\alpha}}.
+\]</span></p>
+<p>L’intégrale</p>
+<p><span class="math display">\[
+\int_1^\infty x^{-2\alpha}dx
+\]</span></p>
+<p>converge si et seulement si</p>
+<p><span class="math display">\[
+2\alpha&gt;1,
+\]</span></p>
+<p>soit</p>
+<p><span class="math display">\[
+\boxed{\alpha&gt;\frac12.}
+\]</span></p>
+<p>Pour appartenir à <span class="math inline">\(D(X)\)</span>, il faut aussi</p>
+<p><span class="math display">\[
+x\psi_\alpha\in L^2.
+\]</span></p>
+<p>À l’infini,</p>
+<p><span class="math display">\[
+|x\psi_\alpha(x)|^2
+\sim
+x^{2-2\alpha}.
+\]</span></p>
+<p>L’intégrale</p>
+<p><span class="math display">\[
+\int_1^\infty x^{2-2\alpha}dx
+\]</span></p>
+<p>converge si et seulement si</p>
+<p><span class="math display">\[
+2-2\alpha&lt;-1,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\boxed{\alpha&gt;\frac32.}
+\]</span></p>
+<p>Ainsi, pour</p>
+<p><span class="math display">\[
+\frac12&lt;\alpha\leq\frac32,
+\]</span></p>
+<p>la fonction est un état de <span class="math inline">\(L^2\)</span> mais n’appartient pas au domaine de la position.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-3-pourquoi-sqrtx-nest-pas-dans-h1" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-3-pourquoi-sqrtx-nest-pas-dans-h1">Exercice 3 — Pourquoi <span class="math inline">\(\sqrt{x}\)</span> n’est pas dans <span class="math inline">\(H^1\)</span></h2>
+<p>Normaliser</p>
+<p><span class="math display">\[
+\psi(x)=C\sqrt{x}
+\]</span></p>
+<p>sur <span class="math inline">\((0,1)\)</span>, puis calculer formellement <span class="math inline">\(\langle P^2\rangle\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La normalisation impose</p>
+<p><span class="math display">\[
+1
+=
+|C|^2\int_0^1x\,dx
+=
+\frac{|C|^2}{2}.
+\]</span></p>
+<p>On peut choisir</p>
+<p><span class="math display">\[
+C=\sqrt2.
+\]</span></p>
+<p>La dérivée vaut</p>
+<p><span class="math display">\[
+\psi'(x)=\frac{1}{\sqrt{2x}}.
+\]</span></p>
+<p>La norme de <span class="math inline">\(P\psi\)</span> serait</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|P\psi\|_2^2
+&amp;=
+\hbar^2\int_0^1|\psi'(x)|^2dx
+\\
+&amp;=
+\frac{\hbar^2}{2}\int_0^1\frac{dx}{x}
+\\
+&amp;=\infty.
+\end{aligned}
+\]</span></p>
+<p>La fonction n’appartient pas au domaine de <span class="math inline">\(P\)</span>. L’écriture formelle de l’espérance de <span class="math inline">\(P^2\)</span> diverge ; elle ne définit pas un moment fini de la distribution d’impulsion.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-4-adjoint-de-limpulsion-minimale" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-4-adjoint-de-limpulsion-minimale">Exercice 4 — Adjoint de l’impulsion minimale</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+P_0=-i\hbar\frac{d}{dx}
+\]</span></p>
+<p>sur</p>
+<p><span class="math display">\[
+D(P_0)=H_0^1(0,L).
+\]</span></p>
+<p>Retrouver <span class="math inline">\(D(P_0^\dagger)\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pour <span class="math inline">\(\phi\in H^1(0,L)\)</span> et <span class="math inline">\(\psi\in H_0^1(0,L)\)</span>,</p>
+<p><span class="math display">\[
+\langle\phi|P_0\psi\rangle
+-
+\langle P\phi|\psi\rangle
+=
+-i\hbar
+\left[
+\overline\phi\psi
+\right]_0^L.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\psi(0)=\psi(L)=0,
+\]</span></p>
+<p>le terme de bord est nul sans imposer aucune condition à <span class="math inline">\(\phi\)</span>. Donc tout <span class="math inline">\(\phi\in H^1(0,L)\)</span> appartient au domaine de l’adjoint et</p>
+<p><span class="math display">\[
+P_0^\dagger\phi=-i\hbar\phi'.
+\]</span></p>
+<p>Réciproquement, la condition définissant l’adjoint impose précisément une dérivée faible dans <span class="math inline">\(L^2\)</span>. Ainsi,</p>
+<p><span class="math display">\[
+\boxed{D(P_0^\dagger)=H^1(0,L).}
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-5-condition-quasi-périodique" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-5-condition-quasi-périodique">Exercice 5 — Condition quasi périodique</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+D(P_\theta)
+=
+\{\psi\in H^1(0,L):\psi(L)=e^{i\theta}\psi(0)\},
+\]</span></p>
+<p>montrer directement que <span class="math inline">\(D(P_\theta^\dagger)=D(P_\theta)\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pour <span class="math inline">\(\phi\in D(P_\theta^\dagger)\)</span>, le terme de bord doit s’annuler pour tout <span class="math inline">\(\psi\in D(P_\theta)\)</span> :</p>
+<p><span class="math display">\[
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)=0.
+\]</span></p>
+<p>En remplaçant <span class="math inline">\(\psi(L)\)</span> par <span class="math inline">\(e^{i\theta}\psi(0)\)</span>,</p>
+<p><span class="math display">\[
+\left[
+\overline{\phi(L)}e^{i\theta}
+-
+\overline{\phi(0)}
+\right]\psi(0)=0.
+\]</span></p>
+<p>Comme <span class="math inline">\(\psi(0)\)</span> est arbitraire,</p>
+<p><span class="math display">\[
+\overline{\phi(L)}e^{i\theta}
+=
+\overline{\phi(0)}.
+\]</span></p>
+<p>Après conjugaison,</p>
+<p><span class="math display">\[
+\phi(L)=e^{i\theta}\phi(0).
+\]</span></p>
+<p>Le domaine de l’adjoint est donc le même :</p>
+<p><span class="math display">\[
+\boxed{D(P_\theta^\dagger)=D(P_\theta).}
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-6-espacement-du-spectre-de-limpulsion" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-6-espacement-du-spectre-de-limpulsion">Exercice 6 — Espacement du spectre de l’impulsion</h2>
+<p>À partir de</p>
+<p><span class="math display">\[
+p_n=\frac\hbar L(2\pi n+\theta),
+\]</span></p>
+<p>calculer <span class="math inline">\(p_{n+1}-p_n\)</span> et commenter le rôle de <span class="math inline">\(L\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On a</p>
+<p><span class="math display">\[
+\begin{aligned}
+p_{n+1}-p_n
+&amp;=
+\frac\hbar L
+\left[
+2\pi(n+1)+\theta-(2\pi n+\theta)
+\right]
+\\
+&amp;=
+\frac{2\pi\hbar}{L}.
+\end{aligned}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{\Delta p=\frac{2\pi\hbar}{L}.}
+\]</span></p>
+<p>Plus l’anneau est grand, plus les valeurs d’impulsion sont rapprochées. Dans la limite formelle <span class="math inline">\(L\to\infty\)</span>, l’espacement tend vers zéro et le spectre discret se rapproche d’un continuum.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-7-laplacien-avec-conditions-mixtes" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-7-laplacien-avec-conditions-mixtes">Exercice 7 — Laplacien avec conditions mixtes</h2>
+<p>Résoudre</p>
+<p><span class="math display">\[
+-\psi''=k^2\psi
+\]</span></p>
+<p>sur <span class="math inline">\([0,L]\)</span> avec</p>
+<p><span class="math display">\[
+\psi(0)=0,
+\qquad
+\psi'(L)=0.
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La solution générale est</p>
+<p><span class="math display">\[
+\psi(x)=A\sin(kx)+B\cos(kx).
+\]</span></p>
+<p>La condition <span class="math inline">\(\psi(0)=0\)</span> impose</p>
+<p><span class="math display">\[
+B=0.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\psi(x)=A\sin(kx).
+\]</span></p>
+<p>Sa dérivée est</p>
+<p><span class="math display">\[
+\psi'(x)=Ak\cos(kx).
+\]</span></p>
+<p>La condition <span class="math inline">\(\psi'(L)=0\)</span> donne</p>
+<p><span class="math display">\[
+Ak\cos(kL)=0.
+\]</span></p>
+<p>Pour une solution non nulle et <span class="math inline">\(k&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\cos(kL)=0.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+kL=\left(n+\frac12\right)\pi,
+\qquad n=0,1,2,\ldots
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+k_n=\frac{(n+1/2)\pi}{L}.}
+\]</span></p>
+<p>Pour l’énergie cinétique,</p>
+<p><span class="math display">\[
+\boxed{
+E_n
+=
+\frac{\hbar^2\pi^2}{2mL^2}
+\left(n+\frac12\right)^2.
+}
+\]</span></p>
+<p>La normalisation donne</p>
+<p><span class="math display">\[
+\psi_n(x)
+=
+\sqrt{\frac2L}
+\sin\left(
+\frac{(n+1/2)\pi x}{L}
+\right).
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-8-symétrie-et-espérance-réelle" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-8-symétrie-et-espérance-réelle">Exercice 8 — Symétrie et espérance réelle</h2>
+<p>Montrer qu’un opérateur symétrique possède une espérance réelle sur son domaine.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pour <span class="math inline">\(\psi\in D(A)\)</span>, la symétrie donne</p>
+<p><span class="math display">\[
+\langle\psi|A\psi\rangle
+=
+\langle A\psi|\psi\rangle.
+\]</span></p>
+<p>Par conjugaison du produit scalaire,</p>
+<p><span class="math display">\[
+\langle A\psi|\psi\rangle
+=
+\overline{\langle\psi|A\psi\rangle}.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\langle\psi|A\psi\rangle
+=
+\overline{\langle\psi|A\psi\rangle}.
+\]</span></p>
+<p>Un nombre complexe égal à son conjugué est réel. Donc</p>
+<p><span class="math display">\[
+\boxed{
+\langle\psi|A\psi\rangle\in\mathbb R.
+}
+\]</span></p>
+<p>Cette propriété ne suffit toutefois pas à prouver l’auto-adjonction, car elle ne compare pas les domaines de <span class="math inline">\(A\)</span> et de <span class="math inline">\(A^\dagger\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ce-qui-a-été-acquis" class="level1">
+<h1>21. Ce qui a été acquis</h1>
+<p>L’impulsion s’écrit comme une dérivée parce qu’elle engendre les translations spatiales :</p>
+<p><span class="math display">\[
+T(a)=e^{-iaP/\hbar},
+\qquad
+(T(a)\psi)(x)=\psi(x-a),
+\]</span></p>
+<p>ce qui impose</p>
+<p><span class="math display">\[
+\boxed{P=-i\hbar\frac{d}{dx}.}
+\]</span></p>
+<p>Mais cette expression ne définit pas encore un opérateur. Il faut préciser</p>
+<p><span class="math display">\[
+P:D(P)\subset\mathcal H\to\mathcal H.
+\]</span></p>
+<p>Les principaux résultats sont :</p>
+<ul>
+<li>une dérivée n’agit pas sur tout <span class="math inline">\(L^2\)</span> ;</li>
+<li>les opérateurs de position et d’impulsion sont non bornés ;</li>
+<li>le domaine d’un opérateur fait partie de sa définition ;</li>
+<li>l’adjoint possède son propre domaine ;</li>
+<li>l’intégration par parties fait apparaître une forme de bord ;</li>
+<li>un opérateur symétrique peut ne pas être auto-adjoint ;</li>
+<li>les conditions <span class="math display">\[
+\psi(L)=e^{i\theta}\psi(0)
+\]</span> définissent une famille d’impulsions auto-adjointes ;</li>
+<li>leur spectre est <span class="math display">\[
+p_n=\frac\hbar L(2\pi n+\theta) ;
+\]</span></li>
+<li>la même expression du Laplacien produit des spectres différents avec Dirichlet, Neumann ou périodicité.</li>
+</ul>
+<p>La leçon générale est :</p>
+<p><span class="math display">\[
+\boxed{
+\text{une formule différentielle}
+\neq
+\text{un opérateur complet}.
+}
+\]</span></p>
+</section>
+<section id="vers-le-carnet-12" class="level1">
+<h1>22. Vers le carnet 12</h1>
+<p>Nous savons maintenant ce qu’est une observable auto-adjointe en dimension infinie. Il reste à comprendre comment la « diagonaliser » lorsque ses valeurs propres ne forment pas une simple liste de vecteurs normalisables.</p>
+<p>En dimension finie,</p>
+<p><span class="math display">\[
+A=\sum_n a_n|a_n\rangle\langle a_n|.
+\]</span></p>
+<p>Pour la position ou l’impulsion sur la droite, le spectre est continu et les symboles <span class="math inline">\(|x\rangle\)</span> ou <span class="math inline">\(|p\rangle\)</span> ne sont pas des vecteurs ordinaires de <span class="math inline">\(L^2\)</span>.</p>
+<p>Le carnet suivant construira la bonne généralisation :</p>
+<p><span class="math display">\[
+\boxed{
+A
+=
+\int_{\mathbb R}\lambda\,dE_A(\lambda),
+}
+\]</span></p>
+<p>où <span class="math inline">\(E_A\)</span> est une mesure à valeurs projecteurs. Cette formulation donnera directement les probabilités de mesure avant toute utilisation des bases impropres.</p>
+</section>
+<section id="repères-terminologiques-françaisanglais" class="level1">
+<h1>Repères terminologiques français–anglais</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>opérateur borné</td>
+<td>bounded operator</td>
+</tr>
+<tr class="even">
+<td>opérateur non borné</td>
+<td>unbounded operator</td>
+</tr>
+<tr class="odd">
+<td>domaine</td>
+<td>domain</td>
+</tr>
+<tr class="even">
+<td>domaine dense</td>
+<td>dense domain</td>
+</tr>
+<tr class="odd">
+<td>dérivée faible</td>
+<td>weak derivative</td>
+</tr>
+<tr class="even">
+<td>espace de Sobolev</td>
+<td>Sobolev space</td>
+</tr>
+<tr class="odd">
+<td>adjoint</td>
+<td>adjoint</td>
+</tr>
+<tr class="even">
+<td>opérateur symétrique</td>
+<td>symmetric operator</td>
+</tr>
+<tr class="odd">
+<td>opérateur auto-adjoint</td>
+<td>self-adjoint operator</td>
+</tr>
+<tr class="even">
+<td>essentiellement auto-adjoint</td>
+<td>essentially self-adjoint</td>
+</tr>
+<tr class="odd">
+<td>extension auto-adjointe</td>
+<td>self-adjoint extension</td>
+</tr>
+<tr class="even">
+<td>terme / forme de bord</td>
+<td>boundary term / boundary form</td>
+</tr>
+<tr class="odd">
+<td>condition de Dirichlet</td>
+<td>Dirichlet boundary condition</td>
+</tr>
+<tr class="even">
+<td>condition de Neumann</td>
+<td>Neumann boundary condition</td>
+</tr>
+<tr class="odd">
+<td>condition périodique</td>
+<td>periodic boundary condition</td>
+</tr>
+<tr class="even">
+<td>condition quasi périodique</td>
+<td>quasi-periodic boundary condition</td>
+</tr>
+<tr class="odd">
+<td>graphe d’un opérateur</td>
+<td>graph of an operator</td>
+</tr>
+<tr class="even">
+<td>opérateur fermé</td>
+<td>closed operator</td>
+</tr>
+<tr class="odd">
+<td>norme du graphe</td>
+<td>graph norm</td>
+</tr>
+<tr class="even">
+<td>indice de déficience</td>
+<td>deficiency index</td>
+</tr>
+<tr class="odd">
+<td>générateur des translations</td>
+<td>generator of translations</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I, chapitres sur les observables, la représentation position et les translations.</li>
+<li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>, sections sur les translations et les générateurs.</li>
+<li>B. C. Hall, <em>Quantum Theory for Mathematicians</em>, chapitres sur les opérateurs non bornés et le théorème spectral.</li>
+<li>M. Reed et B. Simon, <em>Methods of Modern Mathematical Physics, vol.&nbsp;I: Functional Analysis</em>, chapitres VIII et suivants.</li>
+<li>J. von Neumann, <em>Mathematical Foundations of Quantum Mechanics</em>.</li>
+<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>.</li>
+<li>M. Bonneau, J. Faraut et G. Valent, « Self-adjoint extensions of operators and the teaching of quantum mechanics », <em>American Journal of Physics</em> 69, 322–331 (2001).</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

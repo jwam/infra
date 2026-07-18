@@ -1,0 +1,790 @@
+---
+title: "Passer à la limite"
+subtitle: "Convergences, concentrations et permissions de calcul"
+description: "Pourquoi la notation f_n → f ne suffit pas, et comment choisir une notion de convergence adaptée à l'opération physique que l'on veut préserver."
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Une approximation peut reproduire très fidèlement une quantité totale, tout en donnant une mauvaise valeur maximale ou des variations locales entièrement fausses.
+
+La vraie question n’est donc pas simplement
+
+$$
+f_n \longrightarrow f\,?
+$$
+
+mais plutôt :
+
+> **Quelle opération voulons-nous effectuer sur la limite, et quelle notion de convergence rend cette opération légitime ?**
+:::
+
+# Le problème vient avant la définition
+
+Une grandeur physique n’est jamais connue avec une précision infinie. La température le long d’une tige est relevée par un nombre fini de capteurs. Une densité est reconstruite à partir de cellules de mesure. Une trajectoire numérique est calculée avec un pas de temps non nul.
+
+Lorsque l’on augmente le nombre de capteurs, que l’on raffine le maillage ou que l’on diminue le pas de temps, on obtient une suite d’approximations
+
+$$
+f_1,f_2,\ldots,f_n,\ldots
+$$
+
+que l’on espère voir se rapprocher d’un objet limite $f$.
+
+Mais « se rapprocher » n’a pas un sens unique.
+
+Imaginons par exemple que $u_n(x)$ soit une approximation de la température d’une tige sur l’intervalle $[0,L]$. Selon le problème étudié, nous pouvons vouloir :
+
+- connaître la température en un point fixé $x_0$ ;
+- garantir que l’erreur est petite partout sur la tige ;
+- calculer l’énergie thermique totale ;
+- repérer le point le plus chaud ;
+- estimer le flux de chaleur, qui dépend des variations spatiales de la température.
+
+Une même suite peut être excellente pour l’une de ces opérations et insuffisante pour une autre. Une erreur très grande, mais confinée dans une région minuscule, peut ne presque rien changer à l’énergie totale tout en faussant complètement la température maximale. Inversement, de petites oscillations très rapides peuvent être invisibles sur le profil lui-même et devenir importantes lorsqu’on dérive.
+
+Le passage à la limite n’est donc pas une opération isolée. Il faut toujours demander ce que l’on compte faire **après** avoir pris cette limite.
+
+C’est ici que commence l’analyse moderne : **on ne choisit pas une notion de convergence dans l’absolu ; on la choisit en fonction des opérations que l’on veut rendre continues.**
+
+::: {.callout-note title="Le fil directeur de cette fiche"}
+Nous allons partir de deux échecs très simples :
+
+1. une suite de fonctions continues peut converger vers une fonction discontinue ;
+2. une suite peut tendre vers zéro en presque tout point tout en conservant une intégrale égale à $1$.
+
+Ces deux échecs forcent l’apparition de plusieurs notions de convergence, puis des théorèmes qui autorisent — ou interdisent — le passage à la limite.
+:::
+
+# Premier obstacle : une limite peut perdre la continuité
+
+Considérons sur l’intervalle $[0,1]$ la suite
+
+$$
+f_n(x)=x^n.
+$$
+
+Pour chaque $x<1$, on a $x^n\to0$. En revanche,
+
+$$
+f_n(1)=1
+$$
+
+pour tout $n$. La limite point par point est donc
+
+$$
+f(x)=
+\begin{cases}
+0,&0\leq x<1,\\
+1,&x=1.
+\end{cases}
+$$
+
+Toutes les fonctions $f_n$ sont continues, mais leur limite ne l’est pas.
+
+La surprise ne vient pas d’un calcul compliqué. Elle vient de l’ordre des quantificateurs.
+
+Pour chaque point fixé $x<1$ et chaque précision $\varepsilon>0$, il existe bien un rang $N$ à partir duquel
+
+$$
+|x^n|<\varepsilon.
+$$
+
+Mais ce rang dépend de $x$. Plus $x$ est proche de $1$, plus il faut attendre longtemps. Il n’existe pas de rang unique qui rende l’erreur petite partout à la fois.
+
+On peut le voir explicitement. Résoudre
+
+$$
+x^n<\varepsilon
+$$
+
+donne
+
+$$
+n>
+\frac{\log \varepsilon}{\log x}.
+$$
+
+Lorsque $x\to1^-$, le dénominateur $\log x$ tend vers $0$ et le rang nécessaire diverge. Une mince région proche de $x=1$ résiste toujours à l’approximation.
+
+Cette région est un prototype de **couche limite**. En mécanique des fluides, en théorie des perturbations singulières ou dans les transitions de phase, une quantité peut sembler converger partout tout en conservant une structure très fine dans une zone dont l’épaisseur tend vers zéro.
+
+## Le changement de point de vue
+
+La convergence point par point demande :
+
+> Pour chaque point, l’approximation finit-elle par être bonne ?
+
+La convergence uniforme demande une chose plus forte :
+
+> Existe-t-il un même rang à partir duquel l’approximation est bonne simultanément en tout point ?
+
+C’est cette seconde propriété qui empêche une couche d’erreur de se déplacer ou de se resserrer sans jamais disparaître globalement.
+
+# Plusieurs convergences pour plusieurs questions
+
+Nous pouvons maintenant donner les définitions. Elles ne sont pas des raffinements gratuits : chacune encode une manière différente de tester une approximation.
+
+## Convergence simple : observer chaque point séparément
+
+Une suite de fonctions $(f_n)$ converge **simplement** vers $f$ sur un ensemble $X$ si
+
+$$
+\forall x\in X,
+\qquad
+f_n(x)\longrightarrow f(x).
+$$
+
+En déroulant les quantificateurs :
+
+$$
+\forall x\in X,
+\quad
+\forall\varepsilon>0,
+\quad
+\exists N=N(x,\varepsilon),
+\quad
+n\geq N
+\Longrightarrow
+|f_n(x)-f(x)|<\varepsilon.
+$$
+
+Le rang $N$ peut dépendre du point observé.
+
+Cette convergence convient lorsque l’on veut seulement connaître la limite d’une observable locale à position fixée. Elle est souvent trop faible pour échanger une limite avec une intégrale, une dérivée ou un maximum.
+
+## Convergence uniforme : contrôler la pire erreur
+
+La suite $(f_n)$ converge **uniformément** vers $f$ sur $X$ si
+
+$$
+\sup_{x\in X}|f_n(x)-f(x)|
+\longrightarrow 0.
+$$
+
+Autrement dit,
+
+$$
+\forall\varepsilon>0,
+\quad
+\exists N=N(\varepsilon),
+\quad
+\forall x\in X,
+\quad
+n\geq N
+\Longrightarrow
+|f_n(x)-f(x)|<\varepsilon.
+$$
+
+Le rang ne dépend plus de $x$.
+
+C’est exactement la convergence associée à la norme
+
+$$
+\|f\|_\infty
+=
+\sup_{x\in X}|f(x)|.
+$$
+
+Pour la suite $f_n(x)=x^n$, la convergence vers la limite discontinue n’est pas uniforme. En effet, pour $x<1$ très proche de $1$, $x^n$ reste arbitrairement proche de $1$, tandis que $f(x)=0$. Ainsi
+
+$$
+\sup_{x\in[0,1]}|f_n(x)-f(x)|=1.
+$$
+
+La pire erreur ne diminue jamais.
+
+::: {.callout-tip title="Ce que la convergence uniforme achète"}
+Sur un compact, une limite uniforme de fonctions continues est continue. Plus généralement, la convergence uniforme rend continue l’opération « prendre la limite » pour la norme $\|\cdot\|_\infty$.
+
+Elle permet également de passer à la limite sous une intégrale sur un intervalle borné :
+
+$$
+\left|
+\int_a^b f_n-
+\int_a^b f
+\right|
+\leq
+(b-a)\|f_n-f\|_\infty.
+$$
+:::
+
+## Convergence dans $L^p$ : contrôler une erreur moyenne
+
+En physique, la pire erreur n’est pas toujours la quantité pertinente. Une erreur importante sur une région minuscule peut avoir un effet négligeable sur une énergie totale ou sur une probabilité intégrée.
+
+Pour $1\leq p<\infty$, on dit que
+
+$$
+f_n\longrightarrow f
+\quad\text{dans }L^p
+$$
+
+si
+
+$$
+\|f_n-f\|_p
+=
+\left(
+\int_X |f_n-f|^p\,d\mu
+\right)^{1/p}
+\longrightarrow0.
+$$
+
+La norme $L^p$ mesure une erreur globale. Le paramètre $p$ règle la sensibilité aux grandes amplitudes : plus $p$ est grand, plus les écarts importants sont pénalisés.
+
+Reprenons $f_n(x)=x^n$ sur $[0,1]$. Dans les espaces $L^p$, la valeur au point $x=1$ ne compte pas, car un point isolé est de mesure nulle. On peut donc comparer $f_n$ au représentant nul :
+
+$$
+\|f_n\|_p^p
+=
+\int_0^1x^{np}\,dx
+=
+\frac{1}{np+1}.
+$$
+
+Ainsi
+
+$$
+\|f_n\|_p
+=
+(np+1)^{-1/p}
+\longrightarrow0.
+$$
+
+La même suite ne converge pas uniformément vers zéro, mais elle converge vers zéro dans tout $L^p$ fini.
+
+Ce n’est pas une contradiction. Les deux normes répondent à deux questions différentes :
+
+- $\|f_n\|_\infty$ demande si une grande erreur subsiste quelque part ;
+- $\|f_n\|_p$ demande si l’erreur totale, pondérée par le volume où elle vit, devient petite.
+
+## Convergence presque partout : tolérer les ensembles invisibles à l’intégrale
+
+On dit que $f_n\to f$ **presque partout** si la convergence simple a lieu en dehors d’un ensemble de mesure nulle.
+
+Cette notion apparaît naturellement dès que deux fonctions qui ne diffèrent que sur un ensemble de mesure nulle sont considérées comme le même élément de $L^p$.
+
+Elle est plus adaptée à l’intégration que la convergence point par point stricte, mais elle ne contrôle toujours pas la quantité totale transportée par la suite. Le second exemple montrera pourquoi.
+
+## Convergence faible : tester sans exiger la proximité en norme
+
+Dans un espace de Hilbert $H$, on dit que $f_n$ converge **faiblement** vers $f$, et l’on écrit
+
+$$
+f_n\rightharpoonup f,
+$$
+
+si
+
+$$
+\langle g,f_n\rangle
+\longrightarrow
+\langle g,f\rangle
+\qquad
+\text{pour tout }g\in H.
+$$
+
+On ne demande pas que $f_n$ soit proche de $f$ en norme. On demande que toute mesure linéaire continue donne asymptotiquement le même résultat.
+
+Un exemple fondamental est fourni par la base orthonormée $(e_n)$ de $\ell^2$. On a
+
+$$
+\|e_n\|=1,
+$$
+
+donc $e_n$ ne converge pas fortement vers zéro. Pourtant, pour tout $g=(g_k)\in\ell^2$,
+
+$$
+\langle g,e_n\rangle
+=
+\overline{g_n}
+\longrightarrow0.
+$$
+
+Ainsi
+
+$$
+e_n\rightharpoonup0.
+$$
+
+La norme n’a pas disparu ; elle s’est déplacée vers des coordonnées de plus en plus lointaines. Cette idée d’« échappement » sera centrale en analyse fonctionnelle, en équations aux dérivées partielles et en mécanique quantique.
+
+# Une carte des implications — et de leurs absences
+
+Sur un espace de mesure de volume fini, on peut retenir le schéma suivant :
+
+```{mermaid}
+flowchart TD
+  U[Convergence uniforme] --> P[Convergence presque partout]
+  U --> LP[Convergence dans Lp]
+  LP --> W[Convergence faible dans Lp]
+  LP --> SUB[Une sous-suite converge presque partout]
+  P -. avec domination .-> LP
+  P -. sans contrôle supplémentaire .-> FAIL[Pas de convergence des intégrales]
+```
+
+Ce diagramme doit être lu avec ses hypothèses :
+
+- la convergence uniforme implique la convergence $L^p$ si la mesure de l’espace est finie ;
+- la convergence forte dans $L^p$ implique la convergence faible ;
+- la convergence $L^p$ permet d’extraire une sous-suite convergeant presque partout ;
+- la convergence presque partout n’implique pas à elle seule la convergence $L^p$ ;
+- la convergence faible ne donne pas la convergence des normes.
+
+Il n’existe donc pas une hiérarchie totale allant d’une « mauvaise » à une « bonne » convergence. Il existe un réseau de notions adaptées à des opérations distinctes.
+
+# Deuxième obstacle : une masse peut se concentrer
+
+Considérons maintenant, sur $[0,1]$,
+
+$$
+\rho_n(x)
+=
+n\,\mathbf 1_{[0,1/n]}(x),
+$$
+
+où $\mathbf 1_A$ désigne la fonction indicatrice de l’ensemble $A$.
+
+Pour tout $x>0$ fixé, il existe un rang à partir duquel $x>1/n$, donc
+
+$$
+\rho_n(x)=0.
+$$
+
+Ainsi
+
+$$
+\rho_n(x)\longrightarrow0
+$$
+
+pour presque tout $x\in[0,1]$.
+
+Mais l’intégrale vaut toujours
+
+$$
+\int_0^1\rho_n(x)\,dx
+=
+n\times\frac1n
+=1.
+$$
+
+Nous obtenons donc
+
+$$
+\int_0^1\lim_{n\to\infty}\rho_n(x)\,dx
+=0,
+$$
+
+alors que
+
+$$
+\lim_{n\to\infty}
+\int_0^1\rho_n(x)\,dx
+=1.
+$$
+
+La limite et l’intégrale ne commutent pas.
+
+## Où est passée la masse ?
+
+Elle n’a pas disparu. Elle s’est concentrée dans un intervalle dont la largeur tend vers zéro tandis que la hauteur tend vers l’infini.
+
+Pour voir ce que la suite devient réellement, il faut cesser de l’observer point par point et la tester contre une fonction régulière $\varphi$ :
+
+$$
+\int_0^1\rho_n(x)\varphi(x)\,dx
+=
+n\int_0^{1/n}\varphi(x)\,dx.
+$$
+
+En posant $x=y/n$, on trouve
+
+$$
+n\int_0^{1/n}\varphi(x)\,dx
+=
+\int_0^1\varphi\left(\frac yn\right)dy.
+$$
+
+Si $\varphi$ est continue en $0$, alors
+
+$$
+\varphi\left(\frac yn\right)
+\longrightarrow
+\varphi(0)
+$$
+
+uniformément pour $y\in[0,1]$. Par conséquent,
+
+$$
+\int_0^1\rho_n(x)\varphi(x)\,dx
+\longrightarrow
+\varphi(0).
+$$
+
+La suite ne converge donc pas vers zéro dans le sens pertinent pour les intégrales. Elle converge vers l’objet qui associe à toute fonction test sa valeur en zéro :
+
+$$
+\varphi\longmapsto\varphi(0).
+$$
+
+Cet objet est la distribution de Dirac $\delta_0$.
+
+La concentration fournit ainsi un pont naturel vers les distributions : une limite peut sortir de l’espace des fonctions ordinaires tout en continuant à exister lorsqu’on l’observe par son action sur des fonctions tests.
+
+::: {.callout-important title="Leçon physique"}
+Une quantité peut disparaître en chaque point fixe sans disparaître globalement.
+
+C’est ce qui se produit pour une charge ponctuelle, une impulsion mécanique très brève, une couche de matière de plus en plus mince ou une densité de probabilité qui se concentre autour d’une valeur classique.
+:::
+
+# Les théorèmes de convergence sont des permis de calcul
+
+Une grande partie de l’analyse consiste à reconnaître l’hypothèse qui autorise une opération. Les théorèmes ne sont pas seulement des résultats à mémoriser ; ils disent **quel mécanisme pathologique a été exclu**.
+
+## Convergence monotone : aucune annulation cachée
+
+Si
+
+$$
+0\leq f_1\leq f_2\leq\cdots
+$$
+
+et si $f_n(x)\to f(x)$ presque partout, alors
+
+$$
+\int f_n\,d\mu
+\longrightarrow
+\int f\,d\mu,
+$$
+
+éventuellement avec une valeur infinie.
+
+La monotonie empêche la masse de se créer et de se détruire par compensation entre parties positives et négatives. On construit l’objet limite par accumulation.
+
+## Lemme de Fatou : une inégalité quand l’égalité est trop ambitieuse
+
+Pour une suite de fonctions mesurables positives,
+
+$$
+\int \liminf_{n\to\infty}f_n\,d\mu
+\leq
+\liminf_{n\to\infty}
+\int f_n\,d\mu.
+$$
+
+Fatou dit qu’une quantité positive peut se perdre à la limite, par exemple en s’échappant vers l’infini, mais qu’elle ne peut pas apparaître gratuitement.
+
+Cette semi-continuité est souvent exactement ce dont on a besoin dans un problème variationnel : une suite minimisante peut ne converger que faiblement, mais l’énergie de la limite ne dépasse pas la limite inférieure des énergies.
+
+## Convergence dominée : empêcher concentration et fuite
+
+Supposons que
+
+$$
+f_n(x)\longrightarrow f(x)
+$$
+
+presque partout et qu’il existe une fonction intégrable $g$ telle que
+
+$$
+|f_n(x)|\leq g(x)
+$$
+
+pour tout $n$ et presque tout $x$. Alors
+
+$$
+\int f_n\,d\mu
+\longrightarrow
+\int f\,d\mu.
+$$
+
+La fonction dominante doit être la même pour toute la suite. C’est ce point qui exclut l’exemple de concentration précédent : aucune fonction $g\in L^1([0,1])$ ne peut dominer simultanément toutes les pointes $\rho_n$.
+
+La convergence dominée formalise une intuition très physique : la forme locale peut changer avec $n$, mais il faut disposer d’une enveloppe intégrable qui empêche une amplitude infinie ou une queue lointaine d’emporter une quantité finie.
+
+## Intégrer une limite uniforme
+
+Si $f_n\to f$ uniformément sur un intervalle borné $[a,b]$, alors
+
+$$
+\int_a^b f_n(x)\,dx
+\longrightarrow
+\int_a^b f(x)\,dx.
+$$
+
+La preuve tient en une ligne :
+
+$$
+\left|
+\int_a^b(f_n-f)
+\right|
+\leq
+\int_a^b|f_n-f|
+\leq
+(b-a)\|f_n-f\|_\infty.
+$$
+
+Ici, la norme choisie rend l’intégration continue.
+
+## Dériver une limite : une exigence plus forte
+
+Même une convergence uniforme de $f_n$ vers $f$ ne suffit pas pour garantir
+
+$$
+f_n'\longrightarrow f'.
+$$
+
+La dérivation amplifie les variations rapides. Par exemple,
+
+$$
+f_n(x)=\frac{\sin(nx)}{n}
+$$
+
+converge uniformément vers zéro, car
+
+$$
+\|f_n\|_\infty\leq\frac1n.
+$$
+
+Mais
+
+$$
+f_n'(x)=\cos(nx)
+$$
+
+ne converge pas point par point pour la plupart des valeurs de $x$.
+
+Un théorème utile affirme que si les dérivées $f_n'$ convergent uniformément sur un intervalle et si $(f_n(x_0))$ converge en un point $x_0$, alors les fonctions $f_n$ convergent uniformément vers une fonction $f$ dérivable et
+
+$$
+f'=\lim_{n\to\infty}f_n'.
+$$
+
+La morale est importante : **pour préserver une dérivée, il faut contrôler les dérivées**, pas seulement les fonctions.
+
+# Une troisième image : une quantité peut devenir invisible à tout test fixé
+
+La concentration n’est pas le seul comportement que la convergence forte peut manquer. Une quantité peut aussi se déplacer vers des degrés de liberté de plus en plus lointains.
+
+Imaginons une suite infinie de canaux de mesure et notons $e_n$ l’état dans lequel toute l’intensité se trouve dans le $n$-ième canal :
+
+$$
+e_n=(0,\ldots,0,1,0,\ldots).
+$$
+
+Dans l’espace $\ell^2$, chaque état possède la même norme :
+
+$$
+\|e_n\|_{\ell^2}=1.
+$$
+
+La quantité totale ne diminue donc jamais. Pourtant, si l’on observe un canal fixé $k$, on finit toujours par mesurer zéro, puisque l’intensité se trouve dans un canal d’indice de plus en plus grand.
+
+Plus généralement, une sonde linéaire est représentée par une suite
+
+$$
+g=(g_1,g_2,\ldots)\in\ell^2.
+$$
+
+Son résultat sur l’état $e_n$ vaut
+
+$$
+\langle g,e_n\rangle=\overline{g_n}.
+$$
+
+Or toute suite de carré sommable vérifie $g_n\to0$. Ainsi,
+
+$$
+\langle g,e_n\rangle\longrightarrow0
+\qquad
+\text{pour toute sonde fixée }g\in\ell^2,
+$$
+
+et donc
+
+$$
+e_n\rightharpoonup0.
+$$
+
+La suite devient invisible à chaque test fixé, bien que sa norme reste égale à $1$. L’information n’a pas été détruite : elle s’est déplacée hors de la portée de tout nombre fini de coordonnées observées.
+
+Cette image prépare la convergence faible en analyse fonctionnelle. Elle apparaîtra lorsqu’une suite d’états conserve une énergie bornée, sans pour autant converger fortement vers un profil déterminé.
+
+# Pourquoi ces distinctions sont apparues historiquement
+
+## Cauchy : faire de la limite un objet mathématique
+
+Au début du XIXe siècle, le calcul infinitésimal permet déjà de résoudre de nombreux problèmes de mécanique et de géométrie. Mais les raisonnements reposent encore souvent sur des quantités « infiniment petites » manipulées de manière intuitive.
+
+Dans son *Cours d’analyse* de 1821, Augustin-Louis Cauchy place les notions de limite, de continuité et de convergence au centre de l’analyse. L’objectif est décisif : remplacer l’idée vague d’une approximation qui « finit par devenir exacte » par des conditions que l’on peut vérifier.
+
+Cette clarification laisse toutefois ouverte une question nouvelle. Lorsqu’une suite entière de fonctions converge, les propriétés de chaque fonction sont-elles automatiquement conservées par la limite ?
+
+L’exemple
+
+$$
+f_n(x)=x^n
+$$
+
+montre que non. Chaque $f_n$ est continue, mais la limite simple ne l’est pas. Il ne suffit donc pas de contrôler séparément chaque point.
+
+## Le XIXe siècle : contrôler une approximation partout à la fois
+
+Les analystes comprennent progressivement que l’ordre des quantificateurs est essentiel.
+
+La convergence simple autorise le rang à partir duquel l’approximation devient bonne à dépendre du point observé. La convergence uniforme exige au contraire un même rang pour tout le domaine.
+
+Cette distinction n’est pas une subtilité de vocabulaire. Elle explique pourquoi certaines démonstrations fonctionnent et d’autres non. Pour préserver la continuité, contrôler une intégrale par la pire erreur ou échanger certaines limites, il faut empêcher qu’une zone de mauvaise approximation se déplace ou se resserre indéfiniment.
+
+La convergence uniforme donne ainsi un premier modèle général : choisir une notion de proximité qui rende continue l’opération que l’on souhaite effectuer.
+
+## Lebesgue : construire une intégrale compatible avec les limites
+
+L’intégrale de Riemann est bien adaptée aux fonctions régulières sur des intervalles. Elle devient moins souple lorsque l’on étudie des suites dont les limites possèdent des discontinuités nombreuses, ou lorsque des phénomènes se concentrent sur des ensembles de plus en plus petits.
+
+Dans sa thèse de 1902, Henri Lebesgue réorganise la théorie de l’intégration autour de la mesure des ensembles. Ce changement rend naturelles deux idées essentielles :
+
+- deux fonctions qui ne diffèrent que sur un ensemble négligeable doivent avoir la même intégrale ;
+- la convergence point par point doit être accompagnée d’un contrôle empêchant la masse de se concentrer ou de s’échapper.
+
+Les théorèmes de convergence monotone, de Fatou et de convergence dominée répondent précisément à cette exigence. Ils ne disent pas seulement que l’on peut échanger une limite et une intégrale : ils identifient le mécanisme qui rend cet échange sûr.
+
+## Hilbert et Banach : converger dans un espace de fonctions
+
+Au tournant du XXe siècle, les fonctions cessent progressivement d’être considérées seulement une à une. Elles deviennent les points d’espaces géométriques de dimension infinie.
+
+Dans un espace muni d’une norme, converger signifie que la distance à la limite tend vers zéro. Dans un espace muni d’un produit scalaire, on peut aussi demander seulement que toutes les projections observables convergent : c’est la convergence faible.
+
+Cette évolution, développée notamment dans les travaux de Hilbert puis systématisée par l’analyse fonctionnelle de Banach, répond aux besoins des équations intégrales, des équations aux dérivées partielles et, bientôt, de la mécanique quantique.
+
+La convergence devient alors une propriété de l’espace choisi. Changer d’espace ou de norme, c’est changer les défauts que l’on accepte et les opérations que l’on peut contrôler.
+
+::: {.callout-note title="Repères historiques"}
+- A.-L. Cauchy, *Cours d’analyse de l’École royale polytechnique* (1821).
+- H. Lebesgue, *Intégrale, longueur, aire* (thèse, 1902).
+- D. Hilbert, travaux sur les équations intégrales et les espaces quadratiques au début du XXe siècle.
+- S. Banach, *Théorie des opérations linéaires* (1932).
+
+Ces repères montrent une progression conceptuelle : formaliser la limite, distinguer les modes de convergence, rendre l’intégration stable, puis penser les fonctions comme les points d’un espace.
+:::
+
+# Pièges fréquents
+
+::: {.callout-warning title="1. Écrire $f_n\to f$ sans préciser le sens"}
+La notation est incomplète dès que plusieurs topologies sont possibles. Il faut préciser : simplement, uniformément, dans $L^p$, presque partout, faiblement, au sens des distributions, etc.
+:::
+
+::: {.callout-warning title="2. Croire que la convergence presque partout suffit pour intégrer la limite"}
+La suite $n\mathbf 1_{[0,1/n]}$ converge presque partout vers zéro, mais son intégrale reste égale à $1$. Il faut une hypothèse supplémentaire : monotonie, domination, uniformité d’intégrabilité, ou autre mécanisme de contrôle.
+:::
+
+::: {.callout-warning title="3. Utiliser une domination qui dépend de $n$"}
+Dire $|f_n|\leq g_n$ ne permet pas d’appliquer le théorème de convergence dominée. Il faut une seule fonction $g\in L^1$ qui domine toute la suite.
+:::
+
+::: {.callout-warning title="4. Confondre convergence faible et perte de norme"}
+La convergence faible $f_n\rightharpoonup0$ ne signifie pas que $\|f_n\|\to0$. Les vecteurs peuvent conserver leur norme tout en devenant invisibles à chaque test fixé.
+:::
+
+::: {.callout-warning title="5. Dériver une série parce qu’elle converge bien"}
+La dérivation accentue les variations à petite échelle. Une convergence uniforme des fonctions ne contrôle pas leurs dérivées. Il faut étudier séparément la série dérivée ou travailler dans un espace dont la norme contrôle les dérivées, comme un espace de Sobolev, que nous construirons plus tard.
+:::
+
+# Mini-lab : voir une couche limite et une concentration
+
+Ce mini-lab est facultatif. Il ne remplace pas les calculs précédents ; il permet seulement de rendre visibles deux mécanismes que les graphes ordinaires peuvent masquer.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0.0, 1.0, 2000)
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+
+for n in [1, 2, 5, 10, 30, 100]:
+    axes[0].plot(x, x**n, label=f"n={n}")
+
+axes[0].set_xlabel("x")
+axes[0].set_ylabel(r"$x^n$")
+axes[0].set_title("Couche limite")
+axes[0].legend()
+
+for n in [2, 5, 10, 30]:
+    rho = np.where(x <= 1.0 / n, n, 0.0)
+    axes[1].plot(x, rho, label=f"n={n}")
+
+axes[1].set_xlabel("x")
+axes[1].set_ylabel(r"$\rho_n(x)$")
+axes[1].set_title("Concentration de masse")
+axes[1].legend()
+
+plt.tight_layout()
+plt.show()
+```
+
+Deux observations doivent accompagner le dessin :
+
+1. pour $x^n$, la hauteur reste bornée mais la zone de variation se resserre près de $1$ ;
+2. pour $\rho_n$, l’aire reste égale à $1$ alors que la largeur tend vers zéro et la hauteur vers l’infini.
+
+Le second graphe devient vite trompeur, car l’échelle verticale change. L’intégrale est ici un meilleur invariant visuel que la hauteur du pic.
+
+# Ce qu’il faut retenir
+
+La notation
+
+$$
+f_n\longrightarrow f
+$$
+
+n’a de sens complet qu’après avoir précisé **comment les fonctions sont comparées**.
+
+- La convergence simple contrôle chaque point séparément.
+- La convergence uniforme contrôle la pire erreur et préserve la continuité.
+- La convergence dans $L^p$ contrôle une erreur intégrée.
+- La convergence presque partout ignore les ensembles de mesure nulle.
+- La convergence faible décrit ce que voit toute observable linéaire continue.
+- La convergence au sens des distributions permet de conserver des limites concentrées ou singulières.
+
+Le choix dépend de l’opération que l’on veut effectuer. Une intégrale, une dérivée, une norme, un maximum et une mesure expérimentale ne sont pas sensibles aux mêmes défauts.
+
+> **Un théorème de convergence est une règle de passage : il précise quelles hypothèses empêchent une quantité de se concentrer, de s’échapper ou d’osciller de manière invisible.**
+
+# Vers les autres fiches
+
+Cette fiche constitue un nœud central du cours. Elle mène naturellement vers :
+
+- [Mesurer avant d’intégrer](Mesure_et_integration.qmd), pour comprendre pourquoi « presque partout » et $L^p$ nécessitent une théorie de la taille des ensembles ;
+- **Les espaces $L^p$**, pour transformer les notions de convergence intégrée en géométries complètes ;
+- **Les distributions**, pour donner un sens précis à la limite $\rho_n\to\delta_0$ ;
+- **Fourier et les modes**, où convergence, oscillation et dérivation terme à terme deviennent centrales ;
+- **Opérateurs et domaines**, où la continuité d’une opération dépend du choix de l’espace et de la norme ;
+- **Dérivées faibles et Sobolev**, où l’on choisit une convergence capable de survivre à la dérivation.
+
+::: {.callout-tip title="Question à emporter"}
+Lorsqu’un calcul physique fait apparaître une limite, ne demandez pas d’abord « est-ce que cela converge ? ». Demandez :
+
+> **Quelle quantité veux-je conserver pendant le passage à la limite ?**
+
+La bonne notion de convergence est souvent déjà contenue dans la réponse.
+:::
+
+# Sources et prolongements
+
+- [Page officielle du cours « Mathématiques pour physiciens » — ENS-PSL](https://www.phys.ens.psl.eu/fr/cours/mathematiques-pour-physiciens)
+- Augustin-Louis Cauchy, *Cours d’analyse de l’École royale polytechnique*, 1821.
+- Henri Lebesgue, *Intégrale, longueur, aire*, 1902.
+- Stefan Banach, *Théorie des opérations linéaires*, 1932.
+- Walter Rudin, *Real and Complex Analysis*, pour une présentation moderne des convergences et de l’intégration.

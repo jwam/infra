@@ -1,0 +1,45 @@
+---
+title: "Coordonnées généralisées et contraintes"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Le choix des coordonnees est une partie du probleme physique. Une bonne coordonnee peut faire disparaitre une force de contrainte et simplifier l'equation du mouvement.
+:::
+
+## Coordonnees generalisees
+
+Les coordonnees generalisees $q_i$ decrivent les degres de liberte reels du systeme. Pour un pendule simple, l'angle $\theta$ est plus naturel que les coordonnees cartesiennes du point materiel.
+
+## Contraintes holonomes
+
+Une contrainte holonome s'ecrit comme une relation entre coordonnees :
+
+$$
+f(q_1,\dots,q_n,t)=0.
+$$
+
+Si elle est bien traitee, elle reduit le nombre de variables independantes.
+
+## Multiplicateurs de Lagrange
+
+Quand on ne veut pas eliminer explicitement la contrainte, on peut introduire un multiplicateur $\lambda$ :
+
+$$
+L_{\mathrm{eff}} = L + \lambda f.
+$$
+
+Le multiplicateur encode alors la force de contrainte associee.
+
+## A retenir
+
+- Les coordonnees generalisees decrivent les vrais degres de liberte.
+- Les contraintes peuvent etre eliminees ou imposees par multiplicateurs.
+- Le formalisme lagrangien separe mieux dynamique et geometrie du mouvement.
+
+## Liens utiles
+
+- [Equations d'Euler-Lagrange](Equations_Euler_Lagrange.qmd)
+- [Principe de moindre action](Principe_de_moindre_action.qmd)

@@ -1,0 +1,1019 @@
+---
+title: "Polarisation d’un photon"
+subtitle: "Préparer, mesurer et prévoir"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← Accueil des Carnets ENS](../../index.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[02 · Le spin 1/2 →](02-spin-un-demi.qmd)
+:::
+::::
+
+Nous allons étudier un seul système physique : la polarisation d’un photon. Une préparation fixe la polarisation incidente ; un analyseur possède deux sorties et fournit l’un des deux résultats possibles.
+
+Nous commencerons par calibrer ce dispositif dans des situations où le résultat est certain. Nous tournerons ensuite l’analyseur et répéterons chaque mesure un grand nombre de fois. Les résultats individuels deviendront alors imprévisibles, mais leurs fréquences suivront une loi précise.
+
+Nous verrons enfin que ces probabilités ne suffisent pas à décrire la préparation du photon. Les expériences imposeront progressivement des amplitudes signées, puis complexes. La notation de Dirac sera introduite à la fin pour condenser ce que nous aurons déjà calculé.
+
+# 1. Le dispositif expérimental
+
+## 1.1 Préparer puis mesurer
+
+Le banc comporte quatre éléments.
+
+1. Une **source** émet un photon par essai.
+2. Un **préparateur** $P(\varphi)$ fixe une polarisation linéaire faisant l’angle $\varphi$ avec l’horizontale.
+3. Un **analyseur** $A(\theta)$, réalisé avec un cube séparateur polarisant (PBS), possède deux axes orthogonaux $\theta$ et $\theta_\perp=\theta+90^\circ$.
+4. Deux détecteurs $C_\theta$ et $C_{\theta_\perp}$ comptent les photons dans les deux sorties.
+
+![](assets/montage-photon-pbs.svg){fig-alt="Une source émet un photon vers un préparateur P(phi), puis vers un analyseur A(theta) à deux sorties orthogonales, chacune reliée à un détecteur-compteur" fig-cap="Le préparateur fixe ce qui est envoyé ; l’analyseur fixe la question posée. Lors d’un essai idéal, un seul des deux compteurs augmente d’une unité." width=100%}
+
+Les deux angles jouent des rôles différents : $\varphi$ décrit la **préparation** et $\theta$ le **réglage de la mesure**. Dans la plupart des expériences, nous fixerons l’un et ferons varier l’autre.
+
+Un **essai** consiste à préparer un photon, à l’envoyer dans l’analyseur et à noter lequel des deux détecteurs répond. Après $N$ essais, les compteurs affichent $N_\theta$ et $N_{\theta_\perp}$. Dans le modèle idéal,
+
+$$
+N_\theta+N_{\theta_\perp}=N.
+$$
+
+::: {.callout-note collapse="true" title="Ce que nous idéalisons"}
+Une source réelle peut parfois ne rien émettre ; un détecteur peut manquer un photon ou produire un faux signal. Nous écartons ici ces imperfections et ne conservons que les essais où un photon est émis et un unique clic enregistré. Elles devront être réintroduites pour analyser une expérience réelle.
+:::
+
+## 1.2 Les directions de référence
+
+Nous choisissons l’horizontale comme origine des angles :
+
+$$
+H\equiv0^\circ,
+\qquad
+V\equiv90^\circ.
+$$
+
+Lorsque l’analyseur est réglé à $\theta=0^\circ$, ses deux sorties sont donc appelées $H$ et $V$. Lorsqu’il est réglé à $45^\circ$, elles sont appelées
+
+$$
+D\equiv+45^\circ,
+\qquad
+A\equiv-45^\circ.
+$$
+
+Une direction de polarisation linéaire est définie modulo $180^\circ$ : la direction $135^\circ$, seconde sortie d’un analyseur réglé à $45^\circ$, est donc la même que $-45^\circ$.
+
+Les lettres $H,V,D,A$ désigneront suivant le contexte un réglage de préparation ou un résultat de mesure. La notation conditionnelle évitera toute ambiguïté : dans $P(H\mid D)$, $D$ est la préparation et $H$ le résultat recherché.
+
+# 2. Expérience 1 — calibrer l’analyseur $H/V$
+
+Fixons l’analyseur à $\theta=0^\circ$ et réalisons deux séries de mille essais.
+
+- Première série : le préparateur est réglé à $\varphi=0^\circ$.
+- Deuxième série : il est réglé à $\varphi=90^\circ$.
+
+Le relevé idéal est
+
+| préparation | $N_H$ | $N_V$ |
+|---|---:|---:|
+| $\varphi=0^\circ$ | $1000$ | $0$ |
+| $\varphi=90^\circ$ | $0$ | $1000$ |
+
+Nous appelons **préparation $H$** celle qui donne toujours la sortie $H$, et **préparation $V$** celle qui donne toujours la sortie $V$. Les deux préparations sont parfaitement distinguées par cet analyseur :
+
+$$
+P(H\mid H)=1,
+\qquad
+P(V\mid H)=0,
+$$
+
+$$
+P(H\mid V)=0,
+\qquad
+P(V\mid V)=1.
+$$
+
+À ce stade, rien ne paraît aléatoire. Dans ces deux configurations alignées, une même préparation donne toujours le même résultat. Cette calibration fixe à la fois notre vocabulaire et les deux situations de référence auxquelles nous comparerons les expériences suivantes.
+
+Que se passe-t-il si la préparation et l’analyseur ne sont ni alignés ni perpendiculaires ?
+
+# 3. Expérience 2 — tourner l’analyseur
+
+## 3.1 Des résultats individuels aux fréquences
+
+Préparons toujours $H$, puis tournons l’analyseur jusqu’à $\theta=45^\circ$. Ses deux sorties sont maintenant $D$ et $A$.
+
+Les dix premiers résultats pourraient être
+
+$$
+D,\ A,\ D,\ D,\ A,\ D,\ A,\ A,\ D,\ D.
+$$
+
+Chaque photon donne un résultat entier : jamais une demi-détection dans chaque voie. En revanche, le prochain résultat n’est pas déterminé par la préparation $H$. Il faut répéter l’expérience et compter.
+
+| nombre d’essais $N$ | $N_D$ | $N_A$ | fréquence $f_D=N_D/N$ |
+|---:|---:|---:|---:|
+| $10$ | $6$ | $4$ | $0{,}600$ |
+| $100$ | $53$ | $47$ | $0{,}530$ |
+| $1\,000$ | $503$ | $497$ | $0{,}503$ |
+| $10\,000$ | $5\,007$ | $4\,993$ | $0{,}5007$ |
+
+La **fréquence** $f_D$ est un nombre calculé à partir d’une série finie. Elle varie d’une série à l’autre. Les relevés suggèrent néanmoins une valeur stable autour de laquelle elle fluctue :
+
+$$
+P(D\mid H)=\frac12,
+\qquad
+P(A\mid H)=\frac12.
+$$
+
+La **probabilité** appartient au modèle de l’expérience. Dire que $P(D\mid H)=1/2$ ne promet pas exactement cinq cents clics $D$ dans chaque série de mille ; cela signifie que les fréquences de longues séries se concentrent près de $1/2$.
+
+::: {.callout-important title="Fréquence mesurée et probabilité modélisée"}
+Une expérience finie fournit $N_D$ et $f_D=N_D/N$. La probabilité $P(D\mid H)$ est la valeur que l’on infère en répétant la même préparation et la même mesure. L’accord s’améliore statistiquement lorsque $N$ augmente, sans devenir une égalité exacte pour toute série finie.
+:::
+
+## 3.2 La loi de Malus au niveau d’un photon
+
+Recommençons pour plusieurs orientations de l’analyseur, avec mille photons préparés en $H$ à chaque angle.
+
+| $\theta$ | clics $N_\theta$ | $f_\theta$ | $\cos^2\theta$ |
+|---:|---:|---:|---:|
+| $0^\circ$ | $1000$ | $1$ | $1$ |
+| $22{,}5^\circ$ | $851$ | $0{,}851$ | $0{,}854$ |
+| $45^\circ$ | $497$ | $0{,}497$ | $0{,}500$ |
+| $67{,}5^\circ$ | $142$ | $0{,}142$ | $0{,}146$ |
+| $90^\circ$ | $0$ | $0$ | $0$ |
+
+Les fréquences suivent la loi de Malus :
+
+$$
+P(\theta\mid H)=\cos^2\theta,
+\qquad
+P(\theta_\perp\mid H)=\sin^2\theta.
+$$
+
+Plus généralement, pour une préparation d’angle $\varphi$,
+
+$$
+\boxed{
+P(\theta\mid\varphi)=\cos^2(\theta-\varphi)
+}
+$$
+
+et
+
+$$
+P(\theta_\perp\mid\varphi)=\sin^2(\theta-\varphi).
+$$
+
+Avec un faisceau lumineux intense, la même loi décrit la répartition de l’intensité entre les deux sorties. Ici, le faisceau est réduit au niveau d’événements individuels : un seul détecteur répond à chaque essai, et la courbe règle la fréquence de ces réponses.
+
+Nous rencontrons ainsi le premier trait quantique du carnet. La théorie ne prédit pas toujours le résultat du prochain essai, même lorsque la préparation et l’appareil sont fixés. Elle prédit en revanche la loi des résultats possibles.
+
+# 4. Expérience 3 — mesurer dans deux bases
+
+La loi de Malus permet de prévoir les résultats si l’on connaît l’angle de la polarisation linéaire. Mais peut-on décrire une préparation par les deux seules probabilités observées dans la base $H/V$ ?
+
+Préparons d’abord $D$, puis $A$. Pour chacune, réalisons mille mesures en base $H/V$ et mille mesures en base $D/A$.
+
+| préparation | analyse $H/V$ | analyse $D/A$ |
+|---|---|---|
+| $D$ | $502\ H$ ; $498\ V$ | $1000\ D$ ; $0\ A$ |
+| $A$ | $499\ H$ ; $501\ V$ | $0\ D$ ; $1000\ A$ |
+
+Dans la base $H/V$, les deux préparations ont la même loi :
+
+$$
+P(H\mid D)=P(V\mid D)=\frac12,
+$$
+
+$$
+P(H\mid A)=P(V\mid A)=\frac12.
+$$
+
+Si nous ne regardions que ces deux nombres, $D$ et $A$ paraîtraient identiques. Pourtant, l’analyse $D/A$ les distingue sans erreur :
+
+$$
+P(D\mid D)=1,
+\qquad
+P(D\mid A)=0.
+$$
+
+Une paire de probabilités répond donc à une question particulière — ici la mesure $H/V$ — mais elle ne suffit pas à prévoir les résultats de toutes les autres mesures. L’état devra contenir davantage d’information que les fréquences observées dans une seule base.
+
+::: {.callout-note title="Coordonnées dans une base et probabilités de mesure"}
+En dimension $2$, connaître les **deux coordonnées** d’un vecteur dans une base détermine bien ce vecteur. Mais l’analyseur $H/V$ ne donne pas ces coordonnées : après de nombreux essais, il donne seulement les **carrés de leurs modules**.
+
+Deux coordonnées peuvent différer par un signe — et plus généralement par une phase relative — tout en ayant les mêmes modules. C’est exactement ce qui arrive ici : $D$ et $A$ possèdent les mêmes poids selon $H$ et $V$, mais une relation opposée entre ces deux composantes.
+
+La dimension $2$ n’est donc pas en cause. Ce qui manque est l’information perdue lorsque les coordonnées sont transformées en probabilités. La section suivante introduit ces coordonnées signées sous le nom d’**amplitudes**.
+:::
+
+# 5. Représenter la préparation par un vecteur
+
+## 5.1 Pourquoi introduire des amplitudes ?
+
+La loi de Malus contient déjà l’indice essentiel : la probabilité est le carré d’un cosinus,
+
+$$
+P(\theta\mid\varphi)
+=
+\bigl[\cos(\theta-\varphi)\bigr]^2.
+$$
+
+Le nombre $\cos(\theta-\varphi)$ n’est pas une probabilité : il peut être négatif. Nous l’appellerons une **amplitude**. Son signe disparaît lorsque nous la mettons au carré dans une mesure donnée, mais il pourra agir lorsque plusieurs composantes seront recombinées.
+
+Représentons les préparations de référence par deux vecteurs orthonormés :
+
+$$
+h=
+\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+v=
+\begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
+Une polarisation linéaire d’angle $\varphi$ est représentée par
+
+$$
+s_\varphi
+=
+\begin{pmatrix}
+\cos\varphi\\
+\sin\varphi
+\end{pmatrix}.
+$$
+
+Le vecteur est normalisé :
+
+$$
+s_\varphi\cdot s_\varphi
+=
+\cos^2\varphi+\sin^2\varphi
+=1.
+$$
+
+La première sortie d’un analyseur orienté selon $\theta$ est associée au vecteur
+
+$$
+u_\theta
+=
+\begin{pmatrix}
+\cos\theta\\
+\sin\theta
+\end{pmatrix}.
+$$
+
+Le produit scalaire fournit l’amplitude de cette sortie :
+
+$$
+u_\theta\cdot s_\varphi
+=
+\cos(\theta-\varphi).
+$$
+
+La probabilité est son carré :
+
+$$
+P(\theta\mid\varphi)
+=
+\left|u_\theta\cdot s_\varphi\right|^2
+=
+\cos^2(\theta-\varphi).
+$$
+
+Le modèle vectoriel retrouve donc la loi mesurée. Surtout, il conserve le signe que les probabilités d’une seule base avaient effacé.
+
+## 5.2 Le signe qui distingue $D$ de $A$
+
+Dans la base $(h,v)$,
+
+$$
+d=\frac{h+v}{\sqrt2}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix},
+$$
+
+$$
+a=\frac{h-v}{\sqrt2}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+
+Les composantes ont les mêmes carrés dans les deux vecteurs. C’est pourquoi $D$ et $A$ donnent tous deux moitié $H$, moitié $V$. Mais leur signe relatif est opposé. En mesurant dans la base $D/A$,
+
+$$
+d\cdot d=1,
+\qquad
+d\cdot a=0.
+$$
+
+Le signe qui était invisible dans la base $H/V$ produit maintenant une certitude opposée. L’état vectoriel n’est donc pas un simple emballage pour deux probabilités : il permet de prévoir plusieurs mesures incompatibles avec une seule description.
+
+Nous disposons maintenant des quantités signées qui manquaient aux comptages. Utilisons-les pour comparer une mesure directe et une séquence comportant un appareil intermédiaire.
+
+# 6. Expérience 4 — insérer un analyseur intermédiaire
+
+## 6.1 Sélectionner la sortie $D$
+
+Un photon préparé en $H$ et mesuré directement en base $H/V$ donne toujours $H$. La sortie $V$ reste noire :
+
+$$
+P(V\mid H)=0.
+$$
+
+Insérons maintenant un analyseur $D/A$ et ne conservons que sa sortie $D$ avant l’analyse finale $H/V$ :
+
+$$
+H
+\longrightarrow
+D/A
+\longrightarrow
+\text{sélection de }D
+\longrightarrow
+H/V.
+$$
+
+![](assets/sequence-selection.svg){fig-alt="Un photon préparé en H entre dans un analyseur D/A ; seule la sortie D est conservée puis mesurée par un analyseur H/V" fig-cap="L’analyse intermédiaire sélectionne la sortie D. Les photons conservés donnent ensuite autant de résultats H que de résultats V." width=94%}
+
+Sur deux mille photons incidents, les comptages idéaux sont
+
+| événement | nombre de clics | fréquence par photon incident |
+|---|---:|---:|
+| résultat intermédiaire $D$ | $1000$ | $1/2$ |
+| $D$ puis $H$ | $500$ | $1/4$ |
+| $D$ puis $V$ | $500$ | $1/4$ |
+
+La séquence $H\to D\to V$ a donc la probabilité
+
+$$
+P(D\text{ puis }V\mid H)
+=
+P(D\mid H)P(V\mid D)
+=
+\frac12\times\frac12
+=
+\frac14.
+$$
+
+L’appareil intermédiaire ne se contente pas de retirer la moitié des photons. Conditionnellement au résultat $D$, il fournit pour la suite la préparation $D$. Un second analyseur $D/A$ redonnerait alors $D$ avec certitude ; l’analyseur $H/V$ donne deux résultats équiprobables.
+
+## 6.2 Pourquoi la mesure directe donne zéro
+
+Le modèle vectoriel permet maintenant de comprendre pourquoi la mesure directe $H\to V$ ne donne jamais de clic $V$. Écrivons les mêmes états dans la base $D/A$ :
+
+$$
+h=\frac{d+a}{\sqrt2},
+\qquad
+v=\frac{d-a}{\sqrt2}.
+$$
+
+La première égalité se lit ainsi : la composante $D$ de $H$ a pour amplitude $+1/\sqrt2$, et sa composante $A$ possède la même amplitude. La seconde indique comment ces composantes contribuent au résultat $V$ : avec le signe $+$ pour $D$, mais avec le signe $-$ pour $A$.
+
+Pour nommer les deux termes, nous écrirons $H\to D\to V$ et $H\to A\to V$. À ce stade, ces flèches ne représentent pas des appareils successifs : elles servent seulement à suivre les deux composantes dans le calcul.
+
+Les deux contributions à l’amplitude du résultat $V$ sont
+
+$$
+\mathcal A(H\to D\to V)
+=
+\underbrace{\frac1{\sqrt2}}_{H\to D}
+\times
+\underbrace{\frac1{\sqrt2}}_{D\to V}
+=\frac12,
+$$
+
+et
+
+$$
+\mathcal A(H\to A\to V)
+=
+\underbrace{\frac1{\sqrt2}}_{H\to A}
+\times
+\underbrace{\left(-\frac1{\sqrt2}\right)}_{A\to V}
+=-\frac12.
+$$
+
+Dans la mesure directe, aucun appareil ne distingue une composante $D$ d’une composante $A$. Il faut donc additionner ces deux amplitudes avant de calculer la probabilité :
+
+$$
+\mathcal A(H\to V)
+=
+\mathcal A(H\to D\to V)
++\mathcal A(H\to A\to V)
+=
+\frac12-\frac12
+=0.
+$$
+
+Par conséquent,
+
+$$
+P(V\mid H)=|\mathcal A(H\to V)|^2=0.
+$$
+
+Les signes opposés provoquent une annulation : c’est une interférence destructive.
+
+## 6.3 Ce que change une mesure intermédiaire
+
+Plaçons maintenant un véritable analyseur $D/A$ et dirigeons chacune de ses sorties vers un analyseur $H/V$. L’appareil produit alors deux branches physiquement distinctes. Un clic final provenant de la branche $D$ et un clic provenant de la branche $A$ appartiennent à deux séquences exclusives.
+
+Les signes des amplitudes ne peuvent plus produire d’annulation entre ces deux relevés. Ce sont les probabilités des séquences qui s’ajoutent :
+
+$$
+P(V)
+=
+P(D\mid H)P(V\mid D)
++P(A\mid H)P(V\mid A)
+=
+\frac14+\frac14
+=\frac12.
+$$
+
+Nous comparons donc deux expériences différentes :
+
+- **sans analyseur intermédiaire**, $D$ et $A$ ne sont que deux composantes d’un même calcul ; les amplitudes $+1/2$ et $-1/2$ s’annulent ;
+- **avec un analyseur intermédiaire**, les résultats $D$ et $A$ sont physiquement distingués ; les probabilités $1/4$ et $1/4$ s’ajoutent.
+
+Il n’est pas nécessaire qu’une personne lise le résultat intermédiaire. C’est l’appareil capable de distinguer les branches qui change les statistiques. Jusqu’ici, les seules phases rencontrées étaient les signes $+$ et $-$. Une lame optique va maintenant permettre de faire varier cette phase de façon continue.
+
+# 7. Expérience 5 — ajouter une phase
+
+## 7.1 Une transformation sans détection
+
+Préparons $D$, puis plaçons une lame optique avant l’analyseur final. Cette lame ne possède ni sortie ni détecteur : elle ne mesure rien. Elle retarde seulement la composante $V$ d’une phase $\delta$ par rapport à la composante $H$.
+
+![](assets/evolution-lame-phase.svg){fig-alt="Une source prépare D ; une lame ajoute une phase delta à la composante V sans produire de résultat ; un analyseur D/A convertit cette phase en probabilités" fig-cap="La lame modifie l’état sans produire de clic. L’analyse D/A transforme ensuite la phase relative en une différence de fréquences." width=96%}
+
+Une mesure $H/V$ effectuée après la lame donne, pour toute valeur de $\delta$,
+
+$$
+P(H)=P(V)=\frac12.
+$$
+
+Les compteurs $H/V$ ne voient donc aucun changement. Pourtant, si nous mesurons en base $D/A$, les fréquences varient avec le réglage de la lame :
+
+| phase $\delta$ | clics $D$ sur $1000$ | clics $A$ sur $1000$ |
+|---:|---:|---:|
+| $0$ | environ $1000$ | environ $0$ |
+| $\pi/2$ | environ $500$ | environ $500$ |
+| $\pi$ | environ $0$ | environ $1000$ |
+
+Deux nombres réels ne suffisent plus à décrire cette famille d’états. Il faut conserver une phase relative quelconque.
+
+## 7.2 Pourquoi les amplitudes deviennent complexes
+
+Introduisons le nombre $i$, défini par $i^2=-1$. Après la lame, l’état est représenté par
+
+$$
+s_\delta
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1\\e^{i\delta}
+\end{pmatrix}.
+$$
+
+Les deux composantes ont toujours le même module, ce qui explique les probabilités $1/2,1/2$ en base $H/V$. Pour calculer l’amplitude de $D$, il faut utiliser le produit scalaire complexe, qui conjugue le premier vecteur :
+
+$$
+\mathcal A(D\mid s_\delta)
+=
+d^\dagger s_\delta
+=
+\frac{1+e^{i\delta}}2.
+$$
+
+La règle expérimentale reste la même : la probabilité est le module carré de l’amplitude. Ainsi,
+
+$$
+P(D\mid s_\delta)
+=
+\left|\frac{1+e^{i\delta}}2\right|^2
+=
+\frac{1+\cos\delta}{2}
+=
+\cos^2\frac\delta2,
+$$
+
+et
+
+$$
+P(A\mid s_\delta)
+=
+\sin^2\frac\delta2.
+$$
+
+En développant la première probabilité,
+
+$$
+P(D)
+=
+\underbrace{\frac14+\frac14}_{\text{modules des deux composantes}}
++
+\underbrace{\frac12\cos\delta}_{\text{interférence}}.
+$$
+
+Le dernier terme transforme la phase relative en une différence de fréquences mesurable. C’est précisément l’information que la seule base $H/V$ ne pouvait pas révéler.
+
+Pour $\delta=0$, nous retrouvons $D$ ; pour $\delta=\pi$, nous obtenons $A$. Les valeurs $\delta=\pm\pi/2$ correspondent aux deux polarisations circulaires. Elles illustrent que l’espace réel utilisé jusque-là n’était qu’une partie de l’espace des états de polarisation.
+
+::: {.callout-note title="Analogue classique : une lame biréfringente"}
+Cette expérience possède un analogue classique exact. Une onde lumineuse polarisée à $45^\circ$ possède deux composantes du champ électrique, $H$ et $V$, de même amplitude. Une lame biréfringente retarde l’une par rapport à l’autre. Les intensités restent égales dans les sorties $H/V$, tandis qu’un analyseur $D/A$ donne
+
+$$
+I_D=I_0\cos^2\frac\delta2,
+\qquad
+I_A=I_0\sin^2\frac\delta2.
+$$
+
+C’est le calcul classique de Jones, avec la même géométrie complexe. L’oscillation avec la phase n’est donc pas, à elle seule, exclusivement quantique. La lecture quantique apparaît au niveau des événements : chaque photon produit un seul clic indivisible, et les fractions d’intensité classiques deviennent les probabilités qui règlent les fréquences de ces clics.
+:::
+
+Une dernière distinction est nécessaire. Multiplier tout le vecteur par la même phase $e^{i\gamma}$ ne modifie aucune probabilité :
+
+$$
+|u^\dagger e^{i\gamma}s|^2
+=
+|u^\dagger s|^2.
+$$
+
+Cette **phase globale** ne décrit pas un nouvel état physique. Seule une phase **relative** entre les composantes peut produire une interférence observable.
+
+# 8. La notation de Dirac
+
+Les expériences nous ont conduits à des vecteurs complexes normalisés, à des produits scalaires et à des projections. La notation de Dirac donne maintenant des noms compacts à ces objets ; elle n’ajoute pas une nouvelle hypothèse.
+
+## 8.1 Kets, bras et bases
+
+L’espace des états de polarisation est
+
+$$
+\mathcal H_{\mathrm{pol}}=\mathbb C^2.
+$$
+
+Un vecteur d’état est noté par un **ket** $|\psi\rangle$. Dans la base $H/V$,
+
+$$
+|H\rangle=
+\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+|V\rangle=
+\begin{pmatrix}0\\1\end{pmatrix},
+$$
+
+et un état général s’écrit
+
+$$
+|\psi\rangle
+=
+\alpha|H\rangle+\beta|V\rangle,
+\qquad
+|\alpha|^2+|\beta|^2=1.
+$$
+
+Le **bra** $\langle\psi|$ est le transposé conjugué du ket. Le produit scalaire $\langle u|\psi\rangle$ est l’amplitude du résultat $u$ dans l’état $|\psi\rangle$.
+
+Les deux bases utilisées dans le carnet sont reliées par
+
+$$
+|D\rangle
+=
+\frac{|H\rangle+|V\rangle}{\sqrt2},
+\qquad
+|A\rangle
+=
+\frac{|H\rangle-|V\rangle}{\sqrt2}.
+$$
+
+## 8.2 La règle de Born
+
+La probabilité d’obtenir le résultat représenté par le ket normalisé $|u\rangle$ est
+
+$$
+\boxed{
+P(u\mid\psi)=|\langle u|\psi\rangle|^2.
+}
+$$
+
+Pour $|\psi\rangle=\alpha|H\rangle+\beta|V\rangle$, les deux mesures principales donnent
+
+| mesure | première probabilité | seconde probabilité |
+|---|---|---|
+| $H/V$ | $P(H)=|\alpha|^2$ | $P(V)=|\beta|^2$ |
+| $D/A$ | $P(D)=\frac12|\alpha+\beta|^2$ | $P(A)=\frac12|\alpha-\beta|^2$ |
+
+La première ligne lit séparément le module des deux composantes. La seconde les additionne ou les soustrait avant de prendre le module carré ; elle est donc sensible à leur phase relative.
+
+## 8.3 Projecteurs et mesures successives
+
+Le produit scalaire $\langle u|\psi\rangle$ donne la composante de $|\psi\rangle$ dans la direction $|u\rangle$. Construisons maintenant l’opération qui **garde cette composante et supprime toutes les autres** :
+
+$$
+P_u=|u\rangle\langle u|.
+$$
+
+Ce produit d’un ket et d’un bra est un opérateur. Appliqué à l’état $|\psi\rangle$, il agit de droite à gauche :
+
+$$
+\boxed{
+P_u|\psi\rangle
+=
+|u\rangle\underbrace{\langle u|\psi\rangle}_{\text{amplitude selon }u}
+=
+\langle u|\psi\rangle\,|u\rangle.
+}
+$$
+
+Le vecteur obtenu est donc parallèle à $|u\rangle$ et sa longueur est $|\langle u|\psi\rangle|$. C’est la projection orthogonale de $|\psi\rangle$ sur cette direction.
+
+Par exemple, si $|\psi\rangle=\alpha|H\rangle+\beta|V\rangle$,
+
+$$
+P_H|\psi\rangle
+=|H\rangle\langle H|\psi\rangle
+=\alpha|H\rangle.
+$$
+
+La composante verticale a disparu et la composante horizontale a été conservée.
+
+On l’appelle **projecteur** parce qu’une seconde application ne change plus rien : une composante déjà placée dans la direction $|u\rangle$ y reste,
+
+$$
+P_u^2=P_u.
+$$
+
+La probabilité de cette branche reste celle donnée par la règle de Born. Elle possède deux écritures exactement équivalentes :
+
+$$
+\boxed{
+P(u\mid\psi)
+=|\langle u|\psi\rangle|^2
+=\langle\psi|P_u|\psi\rangle.
+}
+$$
+
+::: {.callout-note collapse="true" title="Lire la formule avec le projecteur"}
+À première vue, l’expression
+
+$$
+\langle\psi|P_u|\psi\rangle
+$$
+
+peut sembler incorrecte : la même lettre $\psi$ apparaît à gauche et à droite de $P_u$, comme si l’on multipliait trois objets identiques. Écrire simplement « $\psi P_u\psi$ » serait effectivement trompeur. Les chevrons de Dirac indiquent au contraire trois objets de types différents :
+
+$$
+\underbrace{\langle\psi|}_{\text{forme linéaire}}
+\;\underbrace{P_u}_{\text{opérateur}}\;
+\underbrace{|\psi\rangle}_{\text{vecteur}}.
+$$
+
+La formule se lit de droite à gauche.
+
+1. $|\psi\rangle$ est le vecteur préparé.
+2. $P_u$ agit sur ce vecteur et produit un nouveau vecteur $P_u|\psi\rangle$.
+3. $\langle\psi|$ agit sur ce dernier vecteur et produit un nombre.
+
+Les parenthèses invisibles sont donc
+
+$$
+\langle\psi|\bigl(P_u|\psi\rangle\bigr).
+$$
+
+Regardons maintenant ce que vaut ce nombre. Puisque
+
+$$
+P_u=|u\rangle\langle u|,
+$$
+
+le projecteur extrait d’abord la composante de $|\psi\rangle$ selon $|u\rangle$ :
+
+$$
+P_u|\psi\rangle
+=
+\langle u|\psi\rangle\,|u\rangle.
+$$
+
+Le bra de gauche évalue ensuite ce vecteur :
+
+$$
+\begin{aligned}
+\langle\psi|P_u|\psi\rangle
+&=\langle u|\psi\rangle\,\langle\psi|u\rangle\\
+&=\langle u|\psi\rangle\,
+\overline{\langle u|\psi\rangle}\\
+&=|\langle u|\psi\rangle|^2.
+\end{aligned}
+$$
+
+On retrouve exactement la probabilité donnée par la règle de Born. Le projecteur n’a pas introduit une nouvelle formule : il a rendu explicite l’opération qui sélectionne la branche $u$.
+
+Pourquoi employer la même lettre $\psi$ des deux côtés ? L’espace dual $\mathcal H^*$, formé des formes linéaires, existe indépendamment de $\mathcal H$. Une fois le produit hermitien fixé, il associe au vecteur $|\psi\rangle\in\mathcal H$ une forme linéaire $f_\psi\in\mathcal H^*$ définie par
+
+$$
+f_\psi(|\varphi\rangle)
+=
+\langle\psi|\varphi\rangle.
+$$
+
+Le vecteur $|\psi\rangle$ et la forme $f_\psi$, obtenue en passant par l’espace conjugué, portent alors la même information sans être le même objet. Dirac note simplement $f_\psi$ par $\langle\psi|$. L’écriture complètement typée de notre formule est donc
+
+$$
+\boxed{
+\langle\psi|P_u|\psi\rangle
+=
+f_\psi\bigl(P_u|\psi\rangle\bigr).
+}
+$$
+
+La même grammaire vaut pour tout opérateur $A$ :
+
+$$
+\langle\psi|A|\psi\rangle
+=
+f_\psi\bigl(A|\psi\rangle\bigr).
+$$
+
+Si $A$ est une observable de décomposition spectrale $A=\sum_a aP_a$, cette évaluation devient
+
+$$
+\langle\psi|A|\psi\rangle
+=
+\sum_a a\,\langle\psi|P_a|\psi\rangle
+=
+\sum_a a\,P(a\mid\psi).
+$$
+
+Elle donne alors la moyenne statistique des valeurs possibles de $A$ ; aucune mesure individuelle ne fournit nécessairement cette moyenne.
+:::
+
+La première met en évidence l’amplitude de la sortie $u$. La seconde désigne cette sortie par l’opérateur qui en extrait la composante. Pour une mesure $H/V$, les deux projecteurs vérifient
+
+$$
+P_H+P_V=I,
+\qquad
+P_HP_V=0.
+$$
+
+Si le résultat $u$ est effectivement obtenu et sélectionné, l’état utilisé pour prévoir la mesure suivante est
+
+$$
+|\psi\rangle
+\longmapsto
+\frac{P_u|\psi\rangle}
+{\sqrt{\langle\psi|P_u|\psi\rangle}}.
+$$
+
+Le dénominateur n’est pas ajouté arbitrairement :
+
+$$
+\left\|P_u|\psi\rangle\right\|^2
+=
+\langle\psi|P_u|\psi\rangle.
+$$
+
+Il normalise la composante sélectionnée pour en faire le nouvel état.
+
+Dans l’expérience intermédiaire, sélectionner $D$ transforme ainsi l’état incident en $|D\rangle$, quelle que soit l’amplitude non nulle avec laquelle cette branche a été obtenue.
+
+La lame de phase, au contraire, ne sélectionne aucun résultat. Elle agit par la matrice
+
+$$
+U_\delta
+=
+\begin{pmatrix}
+1&0\\
+0&e^{i\delta}
+\end{pmatrix},
+$$
+
+qui conserve la norme du vecteur. Nous avons ainsi distingué deux opérations physiques : transformer un état sans le mesurer, ou produire un résultat et conditionner l’état suivant.
+
+# 9. Exercices
+
+## Exercice 1 — comptages et loi de Malus
+
+Des photons sont préparés en $H$ et analysés à $30^\circ$.
+
+1. Calculer les probabilités des deux sorties.
+2. Donner les nombres moyens de clics attendus sur $N=1200$ essais.
+3. Une série donne $N_{30^\circ}=887$. Calculer la fréquence observée et la comparer à la probabilité.
+
+::: {.callout-note collapse="true" title="Correction"}
+La loi de Malus donne
+
+$$
+P(30^\circ\mid H)=\cos^230^\circ=\frac34,
+\qquad
+P(120^\circ\mid H)=\frac14.
+$$
+
+On attend donc en moyenne $900$ clics dans la première sortie et $300$ dans la seconde. La fréquence observée vaut
+
+$$
+f_{30^\circ}=\frac{887}{1200}\simeq0{,}739.
+$$
+
+Elle diffère légèrement de $0{,}75$, comme toute fréquence obtenue sur une série finie.
+:::
+
+## Exercice 2 — mêmes probabilités en base $H/V$
+
+On considère
+
+$$
+|\psi_+\rangle
+=
+\frac{|H\rangle+|V\rangle}{\sqrt2},
+\qquad
+|\psi_-\rangle
+=
+\frac{|H\rangle-|V\rangle}{\sqrt2}.
+$$
+
+Calculer les probabilités des mesures $H/V$, puis $D/A$, pour chacun des deux états.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les modules des composantes $H$ et $V$ valent $1/\sqrt2$ dans les deux cas. La mesure $H/V$ donne donc toujours $(1/2,1/2)$.
+
+Mais $|\psi_+\rangle=|D\rangle$ et $|\psi_-\rangle=|A\rangle$. La mesure $D/A$ donne respectivement $(1,0)$ et $(0,1)$. Le signe relatif, invisible en base $H/V$, est révélé par la seconde base.
+:::
+
+## Exercice 3 — trois orientations successives
+
+Un photon préparé en $H$ traverse un polariseur qui sélectionne la direction $\alpha$, puis un polariseur qui sélectionne $V$.
+
+1. Montrer que la probabilité de transmission complète vaut
+
+$$
+P(H\to\alpha\to V)
+=
+\cos^2\alpha\,\sin^2\alpha.
+$$
+
+2. Pour quel angle cette probabilité est-elle maximale ?
+
+::: {.callout-note collapse="true" title="Correction"}
+La première sélection a la probabilité $\cos^2\alpha$. Après cette sélection, l’état est polarisé selon $\alpha$ ; la probabilité d’obtenir ensuite $V$ vaut $\sin^2\alpha$. Les probabilités conditionnelles se multiplient.
+
+Comme
+
+$$
+\cos^2\alpha\sin^2\alpha
+=
+\frac14\sin^2(2\alpha),
+$$
+
+le maximum vaut $1/4$ et est atteint pour $\alpha=45^\circ$.
+:::
+
+## Exercice 4 — rendre une phase visible
+
+On prépare
+
+$$
+|\psi\rangle
+=
+\frac{|H\rangle+e^{i\pi/3}|V\rangle}{\sqrt2}.
+$$
+
+1. Calculer les probabilités de la mesure $H/V$.
+2. Calculer celles de la mesure $D/A$.
+3. Expliquer pourquoi la première mesure ne révèle pas la phase.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les deux composantes ont le même module, donc
+
+$$
+P(H)=P(V)=\frac12.
+$$
+
+Dans la base $D/A$,
+
+$$
+P(D)=\frac{1+\cos(\pi/3)}2=\frac34,
+\qquad
+P(A)=\frac14.
+$$
+
+La mesure $H/V$ examine séparément les modules. La mesure $D/A$ recombine les deux composantes et transforme leur phase relative en un déséquilibre de probabilités.
+:::
+
+# 10. Les postulats rencontrés dans ce carnet
+
+Les cinq expériences peuvent maintenant être condensées en quatre règles. Elles ne sont pas démontrées par la seule polarisation : ce sont les principes d’une théorie dont les conséquences sont confrontées à l’expérience. Mais chaque objet de leur formulation possède désormais un sens concret.
+
+## Postulat 1 — l’état
+
+À un système quantique est associé un espace de Hilbert complexe $\mathcal H$. Un état pur est représenté par un **rayon**, c’est-à-dire l’ensemble des multiples complexes non nuls d’un même vecteur :
+
+$$
+\mathcal R_\psi
+=
+\{\lambda|\psi\rangle\,;\ \lambda\in\mathbb C,\ \lambda\neq0\}.
+$$
+
+Tous ces vecteurs indiquent la même direction dans l’espace de Hilbert. On choisit ensuite, pour calculer simplement les probabilités, un représentant normalisé de ce rayon :
+
+$$
+\langle\psi|\psi\rangle=1.
+$$
+
+Si $|\psi\rangle$ est normalisé, le multiple $\lambda|\psi\rangle$ reste normalisé seulement lorsque $|\lambda|=1$. On peut alors écrire $\lambda=e^{i\gamma}$. Ainsi :
+
+- avant d’imposer la normalisation, **tout multiple complexe non nul** appartient au même rayon ;
+- parmi les représentants normalisés, ils ne diffèrent plus que par un **nombre de module $1$**, appelé phase globale.
+
+En effet, normaliser un multiple quelconque élimine son module :
+
+$$
+\frac{\lambda|\psi\rangle}{\|\lambda|\psi\rangle\|}
+=
+\frac{\lambda}{|\lambda|}|\psi\rangle.
+$$
+
+Il ne reste que le facteur $\lambda/|\lambda|$, de module $1$, dont la section 7 a montré qu’il ne change aucune probabilité.
+
+Deux kets normalisés reliés par
+
+$$
+|\psi'\rangle=e^{i\gamma}|\psi\rangle
+$$
+
+représentent donc le même état physique. Le vecteur nul est exclu : il ne définit aucune direction et ne peut pas être normalisé.
+
+Pour la polarisation d’un photon, $\mathcal H=\mathbb C^2$.
+
+## Postulat 2 — les transformations sans mesure
+
+Entre deux mesures, l’état d’un système fermé est transformé par un opérateur unitaire $U$ :
+
+$$
+|\psi\rangle\longmapsto U|\psi\rangle,
+\qquad
+U^\dagger U=I.
+$$
+
+L’unitarité conserve les produits scalaires et la normalisation. La lame de phase $U_\delta$ en est notre premier exemple.
+
+## Postulat 3 — les résultats et la règle de Born
+
+Une mesure projective est décrite par des projecteurs orthogonaux $P_u$ associés aux résultats possibles et vérifiant
+
+$$
+\sum_u P_u=I.
+$$
+
+Dans l’état $|\psi\rangle$, la probabilité du résultat $u$ est
+
+$$
+\boxed{
+P(u\mid\psi)=\langle\psi|P_u|\psi\rangle.
+}
+$$
+
+Pour un résultat de dimension un, $P_u=|u\rangle\langle u|$ et cette expression devient $|\langle u|\psi\rangle|^2$.
+
+## Postulat 4 — l’état conditionné par un résultat
+
+Si la mesure donne effectivement le résultat $u$, l’état à utiliser pour prévoir la suite est
+
+$$
+\boxed{
+|\psi\rangle
+\longmapsto
+\frac{P_u|\psi\rangle}
+{\sqrt{\langle\psi|P_u|\psi\rangle}}.
+}
+$$
+
+Cette règle formalise ce que montrait l’analyseur intermédiaire : le résultat sélectionné devient la nouvelle préparation pour les mesures suivantes.
+
+Ces quatre règles suffisent pour toutes les expériences du carnet. Le suivant, [Le spin $1/2$](02-spin-un-demi.qmd), partira de l’expérience de Stern–Gerlach : les deux sorties y seront associées à de véritables valeurs physiques, $\pm\hbar/2$, ce qui fera apparaître naturellement la notion d’observable. L’ammoniac introduira ensuite l’énergie et l’évolution temporelle, avant que le carnet 04 ne rassemble le formalisme général.
+
+# Références
+
+- R. P. Feynman, R. B. Leighton et M. Sands, *The Feynman Lectures on Physics*, volume III.
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.
+- R. Loudon, *The Quantum Theory of Light*.
+- C. Gerry et P. Knight, *Introductory Quantum Optics*.

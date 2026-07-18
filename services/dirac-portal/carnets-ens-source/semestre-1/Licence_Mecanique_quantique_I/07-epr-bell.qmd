@@ -1,0 +1,893 @@
+---
+title: "Le test de Bell"
+subtitle: "Des coïncidences à l’inégalité CHSH"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 06 · Intrication et états réduits](06-intrication-etats-reduits.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[08 · Non-clonage et téléportation →](08-non-clonage-teleportation.qmd)
+:::
+::::
+
+# Une source, deux choix de chaque côté
+
+Une source placée entre deux laboratoires émet des paires de spins $1/2$ dans l’état singulet
+
+$$
+|\Psi^-\rangle
+=
+\frac{|01\rangle-|10\rangle}{\sqrt2}.
+$$
+
+Un spin part vers Alice, l’autre vers Bob. À chaque essai, chacun choisit l’orientation de son analyseur et obtient l’un des deux résultats $+1$ ou $-1$. Les deux laboratoires conservent leurs données séparément ; ils ne les comparent qu’après la série d’essais.
+
+![](assets/epr-chsh-setup.svg){fig-alt="Une source centrale émet deux spins vers deux laboratoires éloignés. Alice choisit entre les orientations a et a prime, Bob entre b et b prime. Chaque analyseur donne le résultat plus un ou moins un." fig-cap="Le dispositif CHSH. Un essai produit deux choix d’orientation et deux résultats binaires. La physique se lit dans les statistiques conjointes, après comparaison des deux fichiers de données." width=100%}
+
+Le carnet précédent a montré que chaque spin possède localement l’état réduit $I/2$ : Alice et Bob voient donc chacun une suite imprévisible de signes. Nous allons maintenant compter les coïncidences, construire une explication classique plausible, puis vérifier si cette explication peut reproduire simultanément quatre séries de mesures.
+
+# 1. Ce que l’expérience enregistre
+
+## 1.1 Un essai ne donne que deux signes
+
+Alice dispose de deux orientations, notées $a$ et $a'$. Bob dispose de $b$ et $b'$. Pour un essai donné, les réglages choisis pourraient être $(a,b')$ et la ligne enregistrée serait par exemple
+
+$$
+(a,+1\,;\,b',-1).
+$$
+
+Alice n’obtient pas en même temps le résultat qui aurait correspondu à $a'$, pas plus que Bob ne mesure simultanément suivant $b$ et $b'$. Un essai appartient donc à une seule des quatre catégories
+
+$$
+(a,b),\qquad(a,b'),\qquad(a',b),\qquad(a',b').
+$$
+
+Après de nombreux essais, on regroupe les lignes qui possèdent la même paire de réglages. C’est dans chacun de ces quatre groupes que l’on compte les résultats conjoints.
+
+## 1.2 Des coïncidences à une corrélation
+
+Fixons d’abord les réglages $(a,b)$. Quatre résultats sont possibles :
+
+| résultat d’Alice | résultat de Bob | notation du compteur |
+|---:|---:|---:|
+| $+1$ | $+1$ | $N_{++}$ |
+| $+1$ | $-1$ | $N_{+-}$ |
+| $-1$ | $+1$ | $N_{-+}$ |
+| $-1$ | $-1$ | $N_{--}$ |
+
+Le produit $AB$ vaut $+1$ lorsque les signes sont identiques et $-1$ lorsqu’ils sont opposés. Sa moyenne expérimentale est donc
+
+$$
+\boxed{
+\widehat E(a,b)
+=
+\frac{N_{++}+N_{--}-N_{+-}-N_{-+}}
+{N_{++}+N_{+-}+N_{-+}+N_{--}}.
+}
+$$
+
+Considérons ce premier tableau de $1000$ essais :
+
+| $N_{++}$ | $N_{+-}$ | $N_{-+}$ | $N_{--}$ |
+|---:|---:|---:|---:|
+| $75$ | $424$ | $429$ | $72$ |
+
+Il contient $147$ paires de signes identiques et $853$ paires de signes opposés. Ainsi,
+
+$$
+\widehat E(a,b)
+=\frac{147-853}{1000}
+=-0{,}706.
+$$
+
+Le nombre $-0{,}706$ n’est le résultat d’aucune paire particulière : chaque paire donne toujours $AB=+1$ ou $AB=-1$. Il résume la dissymétrie entre les deux types de coïncidences.
+
+Les mêmes données donnent aussi les fréquences locales. Alice obtient $+1$ lors de
+
+$$
+75+424=499
+$$
+
+essais, tandis que Bob l’obtient lors de
+
+$$
+75+429=504
+$$
+
+essais. Les deux fréquences sont proches de $1/2$, bien que les résultats conjoints soient fortement anticorrélés.
+
+::: {.callout-note title="Pourquoi coder les sorties par $\pm1$ ?"}
+Ce codage transforme immédiatement une table de quatre compteurs en la moyenne du produit $AB$. On obtient $E=+1$ si les signes sont toujours identiques, $E=-1$ s’ils sont toujours opposés et $E=0$ si les deux cas sont également fréquents.
+:::
+
+# 2. L’anticorrélation parfaite possède une explication classique
+
+Réglons maintenant les deux analyseurs suivant la même direction $u$. Pour le singulet, une série idéale pourrait donner
+
+| réglages | $N_{++}$ | $N_{+-}$ | $N_{-+}$ | $N_{--}$ |
+|---|---:|---:|---:|---:|
+| $(u,u)$ | $0$ | $503$ | $497$ | $0$ |
+
+Chaque laboratoire voit presque autant de $+1$ que de $-1$, mais les deux signes sont toujours opposés :
+
+$$
+E(u,u)=-1.
+$$
+
+Ce résultat est spectaculaire, mais pas encore spécifiquement quantique. La source pourrait préparer deux fiches opposées avant le départ des particules :
+
+| fiche d’Alice pour $u$ | fiche de Bob pour $u$ |
+|---:|---:|
+| $+1$ | $-1$ |
+
+ou, avec la même fréquence,
+
+| fiche d’Alice pour $u$ | fiche de Bob pour $u$ |
+|---:|---:|
+| $-1$ | $+1$ |
+
+Les analyseurs ne feraient alors que lire une instruction déjà présente. Le hasard local proviendrait de notre ignorance de la fiche émise ; l’anticorrélation proviendrait de leur préparation commune.
+
+::: {.callout-important title="Une corrélation parfaite ne suffit pas"}
+Des objets classiques peuvent être parfaitement corrélés ou anticorrélés parce qu’ils possèdent une histoire commune. Pour mettre en difficulté cette explication, il faut permettre plusieurs mesures possibles de chaque côté et demander si une seule collection de fiches reste compatible avec toutes les données.
+:::
+
+## L’idée d’EPR, dans la version de Bohm
+
+En 1935, Einstein, Podolsky et Rosen demandent si la mécanique quantique fournit une description complète de la réalité. Bohm reformule ensuite leur raisonnement avec deux spins. Si Alice peut prédire avec certitude le résultat de Bob sans qu’aucune influence ne puisse l’atteindre à temps, il paraît naturel de supposer que ce résultat était déjà fixé.
+
+Cette conclusion motive les fiches d’instructions, mais elle ne tranche rien à elle seule. Bell va transformer cette possibilité en une contrainte numérique que l’expérience peut contredire.
+
+# 3. Quatre réglages mettent les fiches à l’épreuve
+
+Imaginons que la source émette avec chaque paire une donnée commune $\lambda$. Pour expliquer les quatre expériences possibles, une stratégie déterministe doit indiquer quatre réponses :
+
+| fiche $\lambda$ | $A(a)$ | $A(a')$ | $B(b)$ | $B(b')$ |
+|---|---:|---:|---:|---:|
+| 1 | $+1$ | $+1$ | $-1$ | $+1$ |
+| 2 | $-1$ | $+1$ | $+1$ | $+1$ |
+| 3 | $+1$ | $-1$ | $-1$ | $-1$ |
+
+Une paire n’expose qu’une case du côté d’Alice et une case du côté de Bob, selon les réglages effectivement choisis. Le tableau ne prétend pas que la mécanique quantique attribue ces quatre valeurs au spin. Il décrit la classe d’explications locales que l’on veut tester.
+
+Le mot **local** a ici un sens précis :
+
+$$
+A=A(a,\lambda),
+\qquad
+B=B(b,\lambda).
+$$
+
+La réponse d’Alice peut dépendre de son réglage et de la cause commune $\lambda$, mais pas du réglage choisi au même instant par Bob. Réciproquement, la réponse de Bob ne dépend pas du réglage d’Alice.
+
+Il faut également que la source ne choisisse pas ses fiches en fonction des réglages futurs. On écrit cette indépendance des réglages
+
+$$
+\rho(\lambda|a,b)=\rho(\lambda).
+$$
+
+::: {.callout-note title="Pourquoi une seule paire de réglages ne suffit jamais"}
+Pour une paire $(a,b)$ fixée, toute valeur $-1\leq E(a,b)\leq1$ peut être reproduite en mélangeant des fiches donnant des signes identiques et des fiches donnant des signes opposés. La contrainte apparaît lorsque les mêmes réglages locaux reviennent dans quatre contextes : $a$ est associé tantôt à $b$, tantôt à $b'$, et ainsi de suite.
+:::
+
+# 4. La borne CHSH des modèles locaux
+
+À partir des quatre groupes de données, on forme
+
+$$
+\boxed{
+S
+=E(a,b)+E(a,b')+E(a',b)-E(a',b').
+}
+$$
+
+Voyons ce que peut produire une seule fiche $\lambda$. Pour alléger l’écriture, notons ses quatre signes
+
+$$
+A_a,\quad A_{a'},\quad B_b,\quad B_{b'}.
+$$
+
+La combinaison correspondante vaut
+
+$$
+\begin{aligned}
+C(\lambda)
+&=A_aB_b+A_aB_{b'}+A_{a'}B_b-A_{a'}B_{b'}\\[3pt]
+&=A_a(B_b+B_{b'})+A_{a'}(B_b-B_{b'}).
+\end{aligned}
+$$
+
+Comme $B_b$ et $B_{b'}$ valent $\pm1$, deux cas seulement existent :
+
+- s’ils sont égaux, $B_b-B_{b'}=0$ et $B_b+B_{b'}=\pm2$ ;
+- s’ils sont opposés, $B_b+B_{b'}=0$ et $B_b-B_{b'}=\pm2$.
+
+Dans les deux cas, un terme s’annule et l’autre vaut $\pm2$. Toute fiche vérifie donc
+
+$$
+|C(\lambda)|=2.
+$$
+
+Une source réelle peut mélanger autant de fiches qu’elle le souhaite. Mais une moyenne de nombres compris entre $-2$ et $+2$ reste dans le même intervalle :
+
+$$
+\begin{aligned}
+|S|
+&=
+\left|
+\int d\lambda\,\rho(\lambda)C(\lambda)
+\right|\\[3pt]
+&\leq
+\int d\lambda\,\rho(\lambda)|C(\lambda)|
+=2.
+\end{aligned}
+$$
+
+Nous obtenons l’inégalité CHSH :
+
+$$
+\boxed{|S|\leq2\qquad\text{pour tout modèle local de ce type}.}
+$$
+
+::: {.callout-warning title="Les quatre réponses ne sont pas mesurées simultanément"}
+La preuve ne suppose pas qu’un appareil quantique révèle à la fois $A(a)$ et $A(a')$. Elle pose une question conditionnelle : *si* les quatre séries de données proviennent d’une même cause commune locale, quelles réponses cette explication doit-elle prévoir pour chaque choix possible ? CHSH montre que toute explication satisfaisant cette condition est bornée par $2$.
+:::
+
+::: {.callout-note collapse="true" title="Et si les fiches répondent elles-mêmes au hasard ?"}
+Une stratégie locale probabiliste vérifie
+
+$$
+P(A,B|a,b,\lambda)
+=
+P(A|a,\lambda)P(B|b,\lambda).
+$$
+
+On peut inclure les tirages aléatoires locaux dans une variable $\lambda$ plus détaillée. La stratégie devient alors un mélange de fiches déterministes. Comme chacune donne $|C|=2$, le mélange vérifie encore $|S|\leq2$. Le déterminisme n’est donc pas l’hypothèse décisive ; c’est la factorisation locale qui impose la borne.
+:::
+
+# 5. Ce que prévoit le singulet
+
+Pour une direction unitaire $\mathbf a=(a_x,a_y,a_z)$, l’analyseur de spin mesure l’observable binaire
+
+$$
+\sigma_{\mathbf a}
+=\mathbf a\cdot\boldsymbol\sigma
+=a_x\sigma_x+a_y\sigma_y+a_z\sigma_z.
+$$
+
+Alice mesure $\sigma_{\mathbf a}\otimes I$, Bob mesure $I\otimes\sigma_{\mathbf b}$, et le produit de leurs résultats a pour moyenne
+
+$$
+E_Q(\mathbf a,\mathbf b)
+=
+\langle\Psi^-|
+\sigma_{\mathbf a}\otimes\sigma_{\mathbf b}
+|\Psi^-\rangle.
+$$
+
+## 5.1 La propriété utile du singulet
+
+Dans la base propre de $\sigma_z$,
+
+$$
+|\Psi^-\rangle
+=\frac{|01\rangle-|10\rangle}{\sqrt2}.
+$$
+
+L’opérateur $\sigma_z\otimes\sigma_z$ donne le signe $-1$ aux deux composantes $|01\rangle$ et $|10\rangle$. Ainsi,
+
+$$
+(\sigma_z\otimes\sigma_z)|\Psi^-\rangle
+=-|\Psi^-\rangle.
+$$
+
+Pour $x$, chaque $\sigma_x$ échange $|0\rangle$ et $|1\rangle$. Les deux composantes du singulet sont donc échangées, ce qui fournit encore un signe moins :
+
+$$
+(\sigma_x\otimes\sigma_x)|\Psi^-\rangle
+=-|\Psi^-\rangle.
+$$
+
+Le même résultat vaut suivant $y$. En revanche, un terme croisé comme $\sigma_x\otimes\sigma_z$ envoie le singulet sur un état orthogonal. Ces calculs se résument par
+
+$$
+\boxed{
+\langle\Psi^-|
+\sigma_i\otimes\sigma_j
+|\Psi^-\rangle
+=-\delta_{ij}.
+}
+$$
+
+## 5.2 De l’algèbre à la géométrie
+
+En développant les deux observables,
+
+$$
+\begin{aligned}
+E_Q(\mathbf a,\mathbf b)
+&=
+\sum_{i,j}a_i b_j
+\langle\sigma_i\otimes\sigma_j\rangle\\[3pt]
+&=-\sum_i a_i b_i\\[3pt]
+&=-\mathbf a\cdot\mathbf b.
+\end{aligned}
+$$
+
+Si $\theta$ est l’angle entre les deux directions,
+
+$$
+\boxed{E_Q(\theta)=-\cos\theta.}
+$$
+
+Cette formule relie directement la géométrie du dispositif aux fréquences observées. Lorsque les directions coïncident, $E=-1$ ; lorsqu’elles sont perpendiculaires, $E=0$ ; lorsqu’elles sont opposées, $E=+1$.
+
+## 5.3 Retrouver les quatre probabilités
+
+Dans le singulet, les résultats locaux restent équilibrés. Pour $r,s\in\{-1,+1\}$,
+
+$$
+\boxed{
+P(r,s|\mathbf a,\mathbf b)
+=
+\frac14\left(1-rs\cos\theta\right).
+}
+$$
+
+On en déduit
+
+$$
+P(++)=P(--)=\frac{1-\cos\theta}{4},
+$$
+
+$$
+P(+-)=P(-+)=\frac{1+\cos\theta}{4}.
+$$
+
+| angle relatif | $E_Q$ | fréquence des signes identiques | fréquence des signes opposés |
+|---:|---:|---:|---:|
+| $0^\circ$ | $-1$ | $0$ | $1$ |
+| $45^\circ$ | $-1/\sqrt2$ | $0{,}146$ | $0{,}854$ |
+| $90^\circ$ | $0$ | $0{,}500$ | $0{,}500$ |
+| $135^\circ$ | $+1/\sqrt2$ | $0{,}854$ | $0{,}146$ |
+
+# 6. La mécanique quantique dépasse la borne locale
+
+Choisissons quatre directions coplanaires :
+
+$$
+\theta_a=0^\circ,
+\qquad
+\theta_{a'}=90^\circ,
+\qquad
+\theta_b=45^\circ,
+\qquad
+\theta_{b'}=-45^\circ.
+$$
+
+![](assets/chsh-directions.svg){fig-alt="Quatre directions coplanaires. a est à zéro degré, a prime à quatre-vingt-dix degrés, b à quarante-cinq degrés et b prime à moins quarante-cinq degrés." fig-cap="Les quatre orientations optimales pour le singulet. Trois paires sont séparées de $45^\circ$ ; la dernière est séparée de $135^\circ$." width=78%}
+
+La loi $E_Q=-\cos\theta$ donne :
+
+| paire de réglages | angle relatif | corrélation quantique |
+|---|---:|---:|
+| $(a,b)$ | $45^\circ$ | $-1/\sqrt2$ |
+| $(a,b')$ | $45^\circ$ | $-1/\sqrt2$ |
+| $(a',b)$ | $45^\circ$ | $-1/\sqrt2$ |
+| $(a',b')$ | $135^\circ$ | $+1/\sqrt2$ |
+
+Par conséquent,
+
+$$
+\begin{aligned}
+S_Q
+&=E(a,b)+E(a,b')+E(a',b)-E(a',b')\\[3pt]
+&=-\frac1{\sqrt2}-\frac1{\sqrt2}-\frac1{\sqrt2}-\frac1{\sqrt2}\\[3pt]
+&=-2\sqrt2.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{|S_Q|=2\sqrt2>2.}
+$$
+
+## 6.1 Ce que donneraient de vrais compteurs
+
+Le tableau suivant est un jeu de données simulé, avec $1000$ essais dans chacun des quatre groupes. Il contient de petites fluctuations autour des probabilités quantiques idéales.
+
+::: {.table-responsive}
+| réglages | $N_{++}$ | $N_{+-}$ | $N_{-+}$ | $N_{--}$ | $\widehat E$ |
+|---|---:|---:|---:|---:|---:|
+| $(a,b)$ | $75$ | $424$ | $429$ | $72$ | $-0{,}706$ |
+| $(a,b')$ | $70$ | $431$ | $425$ | $74$ | $-0{,}712$ |
+| $(a',b)$ | $74$ | $426$ | $428$ | $72$ | $-0{,}708$ |
+| $(a',b')$ | $425$ | $75$ | $72$ | $428$ | $+0{,}706$ |
+:::
+
+La combinaison expérimentale vaut
+
+$$
+\begin{aligned}
+\widehat S
+&=-0{,}706-0{,}712-0{,}708-(+0{,}706)\\[3pt]
+&=-2{,}832.
+\end{aligned}
+$$
+
+Elle se trouve hors de l’intervalle local $[-2,2]$.
+
+::: {.callout-important title="Où se trouve l’étrangeté ?"}
+Chaque ligne du tableau, prise isolément, peut être imitée par un mélange classique de signes. Ce qui est impossible localement est de reproduire les **quatre lignes ensemble** avec une même distribution de causes communes indépendante des réglages.
+:::
+
+::: {.callout-note collapse="true" title="Approfondissement — pourquoi la mécanique quantique s’arrête à $2\sqrt2$"}
+Pour quatre observables binaires $\widehat A,\widehat A',\widehat B,\widehat B'$, l’opérateur de Bell est
+
+$$
+\mathcal B
+=
+\widehat A\otimes(\widehat B+\widehat B')
++\widehat A'\otimes(\widehat B-\widehat B').
+$$
+
+En utilisant $\widehat A^2=\widehat A'^2=\widehat B^2=\widehat B'^2=I$, on obtient
+
+$$
+\mathcal B^2
+=4I-[\widehat A,\widehat A']\otimes[\widehat B,\widehat B'].
+$$
+
+La norme de chaque commutateur est au plus $2$, donc $\|\mathcal B^2\|\leq8$ et
+
+$$
+|\langle\mathcal B\rangle|\leq2\sqrt2.
+$$
+
+Cette borne de Tsirelson montre aussi pourquoi des mesures incompatibles sont nécessaires : si les deux observables d’un côté commutent, le terme de commutateur disparaît et la borne retombe à $2$.
+:::
+
+# 7. La même expérience avec des photons
+
+Les tests de Bell utilisent souvent la polarisation de photons. L’état antisymétrique est alors
+
+$$
+|\Psi^-\rangle_{\mathrm{pol}}
+=
+\frac{|HV\rangle-|VH\rangle}{\sqrt2}.
+$$
+
+Un analyseur orienté d’un angle $\alpha$ sépare les polarisations
+
+$$
+|\alpha\rangle
+=\cos\alpha|H\rangle+\sin\alpha|V\rangle
+$$
+
+et $|\alpha_\perp\rangle$. En attribuant $+1$ au premier port et $-1$ au second, l’observable vaut
+
+$$
+\begin{aligned}
+M(\alpha)
+&=|\alpha\rangle\langle\alpha|
+-|\alpha_\perp\rangle\langle\alpha_\perp|\\[3pt]
+&=\cos(2\alpha)\,\sigma_z+\sin(2\alpha)\,\sigma_x.
+\end{aligned}
+$$
+
+Une rotation physique de l’analyseur de polarisation d’un angle $\alpha$ correspond donc à une rotation de $2\alpha$ dans l’espace du qubit. La corrélation devient
+
+$$
+\boxed{
+E_Q(\alpha,\beta)
+=-\cos\bigl(2(\alpha-\beta)\bigr).
+}
+$$
+
+Les réglages optimaux des polariseurs sont ainsi
+
+$$
+\alpha=0^\circ,
+\qquad
+\alpha'=45^\circ,
+\qquad
+\beta=22{,}5^\circ,
+\qquad
+\beta'=-22{,}5^\circ.
+$$
+
+Ils donnent eux aussi $|S|=2\sqrt2$.
+
+::: {.callout-warning title="Spin et polarisation : ne pas mélanger les angles"}
+Pour deux directions de spin séparées de $\theta$, $E=-\cos\theta$. Pour deux polariseurs séparés de $\alpha-\beta$, $E=-\cos 2(\alpha-\beta)$. L’inégalité CHSH est la même ; seule la traduction entre l’orientation physique et l’observable du qubit change.
+:::
+
+# 8. Une expérience réelle n’atteint jamais exactement $2\sqrt2$
+
+## 8.1 Les fréquences fluctuent
+
+Pour une paire de réglages fixée, chaque variable
+
+$$
+X_k=A_kB_k
+$$
+
+vaut $\pm1$. Si sa moyenne est $E$, sa variance vaut $1-E^2$. Sur $N$ essais indépendants, l’incertitude statistique de la moyenne est donc approximativement
+
+$$
+\boxed{
+\sigma_{\widehat E}
+=\sqrt{\frac{1-E^2}{N}}.
+}
+$$
+
+Près des angles optimaux, $E^2=1/2$. Avec $N=1000$ essais par réglage,
+
+$$
+\sigma_{\widehat E}\simeq0{,}022.
+$$
+
+Si les quatre groupes sont indépendants, leurs variances s’ajoutent et donnent ici
+
+$$
+\sigma_{\widehat S}\simeq0{,}045.
+$$
+
+Une expérience sérieuse ne demande donc pas seulement si $|\widehat S|$ dépasse $2$ : elle évalue la taille de ce dépassement par rapport aux fluctuations et aux incertitudes systématiques.
+
+## 8.2 La visibilité résume les imperfections
+
+Le bruit de fond, les erreurs d’orientation et les événements mal appariés réduisent souvent l’amplitude de la corrélation. Un modèle simple écrit
+
+$$
+E_{\mathrm{exp}}(\theta)
+=-V\cos\theta,
+\qquad 0\leq V\leq1,
+$$
+
+où $V$ est la visibilité. Aux angles optimaux,
+
+$$
+|S|=2\sqrt2\,V.
+$$
+
+Une violation exige donc
+
+$$
+\boxed{
+V>\frac1{\sqrt2}\simeq0{,}707.
+}
+$$
+
+Un état intriqué peut ainsi ne produire aucune violation observable si la préparation et la détection sont trop imparfaites.
+
+## 8.3 Ce que les expériences doivent contrôler
+
+Bell publie son théorème en 1964 ; Clauser, Horne, Shimony et Holt proposent en 1969 la forme expérimentale utilisée ici. Les expériences photoniques des décennies suivantes observent la violation, puis plusieurs dispositifs ferment simultanément en 2015 les principales échappatoires techniques.
+
+::: {.table-responsive}
+| difficulté | risque | réponse expérimentale |
+|---|---|---|
+| détection incomplète | les événements détectés pourraient former un sous-échantillon biaisé | augmenter l’efficacité et définir les essais sans supposer un échantillonnage équitable |
+| séparation insuffisante | un choix pourrait influencer l’autre aile par un signal ordinaire | choisir rapidement les réglages et séparer les événements de type espace |
+| réglages corrélés à la source | $\lambda$ pourrait dépendre des choix expérimentaux | utiliser des générateurs indépendants et tardifs |
+| appariement ou mémoire | la sélection des coïncidences ou les essais précédents pourraient biaiser l’analyse | définir le protocole à l’avance et employer des tests statistiques adaptés |
+:::
+
+Une expérience dite « sans échappatoire majeure » ne supprime pas toute hypothèse logique imaginable. Elle contrôle simultanément les mécanismes expérimentaux connus qui permettraient autrement à un modèle local de fabriquer une violation apparente.
+
+# 9. Ce que Bell exclut — et ce qu’il laisse intact
+
+La forme probabiliste de la causalité locale testée par Bell est
+
+$$
+\boxed{
+P(A,B|a,b,\lambda)
+=P(A|a,\lambda)P(B|b,\lambda),
+}
+$$
+
+avec une distribution de $\lambda$ indépendante des réglages. Les données qui violent CHSH sont incompatibles avec l’ensemble de ces hypothèses.
+
+La conclusion exacte n’est donc pas « toute cause est impossible » ni « un message instantané a été observé ». Elle est plus précise : aucune description fondée sur des causes communes **localement factorisées**, indépendantes des choix de mesure, ne reproduit toutes les corrélations observées.
+
+## 9.1 La violation ne permet pas de transmettre un message
+
+À partir de la distribution quantique
+
+$$
+P(r,s|\mathbf a,\mathbf b)
+=\frac14(1-rs\,\mathbf a\cdot\mathbf b),
+$$
+
+Alice doit sommer sur le résultat de Bob lorsqu’elle ne possède pas son fichier :
+
+$$
+\begin{aligned}
+P_A(r|\mathbf a,\mathbf b)
+&=\sum_{s=\pm1}P(r,s|\mathbf a,\mathbf b)\\[3pt]
+&=\frac12.
+\end{aligned}
+$$
+
+Le réglage $\mathbf b$ disparaît. La suite locale d’Alice reste une suite équilibrée, quel que soit le choix de Bob. Comme dans le [carnet 06](06-intrication-etats-reduits.qmd), les corrélations ne deviennent visibles qu’après échange classique des réglages et des résultats.
+
+| Bell établit | Bell n’établit pas |
+|---|---|
+| l’échec de la factorisation locale avec indépendance des réglages | la possibilité de communiquer plus vite que la lumière |
+| une contrainte expérimentale sur toute théorie reproduisant les corrélations | l’impossibilité de toute variable supplémentaire |
+| l’incompatibilité entre les données et les fiches locales | le choix automatique d’une interprétation unique de la mécanique quantique |
+
+La mécanique quantique viole donc les inégalités de Bell tout en respectant le non-signalement.
+
+# 10. Exercices
+
+## Exercice 1 — Lire une table de coïncidences
+
+Pour $800$ essais réalisés avec les mêmes réglages, on mesure
+
+$$
+N_{++}=92,
+\quad
+N_{+-}=310,
+\quad
+N_{-+}=298,
+\quad
+N_{--}=100.
+$$
+
+1. Calculer $\widehat E$.
+2. Calculer les fréquences locales $f_A(+)$ et $f_B(+)$.
+3. Expliquer pourquoi des marginales presque équilibrées n’impliquent pas $\widehat E\simeq0$.
+
+::: {.callout-note collapse="true" title="Correction"}
+Il y a $192$ signes identiques et $608$ signes opposés, donc
+
+$$
+\widehat E
+=\frac{192-608}{800}
+=-0{,}52.
+$$
+
+Pour Alice,
+
+$$
+f_A(+)=\frac{92+310}{800}=0{,}5025.
+$$
+
+Pour Bob,
+
+$$
+f_B(+)=\frac{92+298}{800}=0{,}4875.
+$$
+
+Les marginales décrivent chaque colonne de données séparément ; $E$ décrit l’appariement des deux signes essai par essai. Deux suites équilibrées peuvent être fortement corrélées ou anticorrélées.
+:::
+
+## Exercice 2 — Tester une fiche CHSH
+
+Une fiche porte les instructions
+
+$$
+A_a=+1,
+\qquad
+A_{a'}=-1,
+\qquad
+B_b=-1,
+\qquad
+B_{b'}=+1.
+$$
+
+Calculer
+
+$$
+C=A_aB_b+A_aB_{b'}+A_{a'}B_b-A_{a'}B_{b'}.
+$$
+
+Pourquoi aucune autre fiche ne peut-elle donner $C=4$ ?
+
+::: {.callout-note collapse="true" title="Correction"}
+On trouve
+
+$$
+C=(-1)+(+1)+(+1)-(-1)=2.
+$$
+
+Pour obtenir $C=4$, il faudrait que les quatre produits successifs aient les signes $+,+,+,-$. Or leur produit vaut alors $-1$, tandis que pour toute fiche réelle
+
+$$
+(A_aB_b)(A_aB_{b'})(A_{a'}B_b)(A_{a'}B_{b'})=+1.
+$$
+
+Les quatre souhaits sont donc incompatibles.
+:::
+
+## Exercice 3 — Deux spins séparés de $60^\circ$
+
+Pour un singulet, les directions d’Alice et de Bob forment un angle de $60^\circ$.
+
+1. Calculer $E_Q$.
+2. Calculer la probabilité totale d’obtenir des signes identiques.
+3. Donner les quatre probabilités $P_{++}$, $P_{+-}$, $P_{-+}$ et $P_{--}$.
+
+::: {.callout-note collapse="true" title="Correction"}
+Comme $\cos60^\circ=1/2$,
+
+$$
+E_Q=-\frac12.
+$$
+
+Or $E=P_{\mathrm{même}}-P_{\mathrm{opposé}}$ et les deux probabilités somment à $1$. Ainsi,
+
+$$
+P_{\mathrm{même}}=\frac{1+E}{2}=\frac14,
+\qquad
+P_{\mathrm{opposé}}=\frac34.
+$$
+
+Par symétrie,
+
+$$
+P_{++}=P_{--}=\frac18,
+\qquad
+P_{+-}=P_{-+}=\frac38.
+$$
+:::
+
+## Exercice 4 — Réglages photoniques
+
+Pour l’état $|\Psi^-\rangle_{\mathrm{pol}}$, utiliser
+
+$$
+\alpha=0^\circ,
+\quad
+\alpha'=45^\circ,
+\quad
+\beta=22{,}5^\circ,
+\quad
+\beta'=-22{,}5^\circ
+$$
+
+et $E(\alpha,\beta)=-\cos2(\alpha-\beta)$ pour calculer les quatre corrélations, puis $S$.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les trois premières différences doublées valent, en valeur absolue, $45^\circ$. La dernière vaut $135^\circ$. On obtient donc
+
+$$
+E(\alpha,\beta)
+=E(\alpha,\beta')
+=E(\alpha',\beta)
+=-\frac1{\sqrt2},
+$$
+
+$$
+E(\alpha',\beta')=+\frac1{\sqrt2}.
+$$
+
+Avec la convention du carnet,
+
+$$
+S=-2\sqrt2.
+$$
+:::
+
+## Exercice 5 — Seuil de visibilité
+
+Une expérience possède une visibilité $V=0{,}80$ et utilise les angles optimaux.
+
+1. Quelle valeur de $|S|$ prévoit le modèle $E_{\mathrm{exp}}=V E_Q$ ?
+2. La borne locale est-elle violée ?
+3. Quelle visibilité minimale faut-il atteindre ?
+
+::: {.callout-note collapse="true" title="Correction"}
+On prévoit
+
+$$
+|S|=2\sqrt2\times0{,}80\simeq2{,}26.
+$$
+
+Cette valeur dépasse $2$. Le seuil est obtenu par
+
+$$
+2\sqrt2\,V>2,
+$$
+
+soit
+
+$$
+V>\frac1{\sqrt2}\simeq0{,}707.
+$$
+:::
+
+## Exercice 6 — Corrélation sans signal
+
+Partir de
+
+$$
+P(r,s|\mathbf a,\mathbf b)
+=\frac14(1-rs\,\mathbf a\cdot\mathbf b)
+$$
+
+et calculer explicitement $P_A(r|\mathbf a,\mathbf b)$ en sommant sur $s=\pm1$. Pourquoi ce calcul interdit-il à Bob d’envoyer un bit en choisissant son orientation ?
+
+::: {.callout-note collapse="true" title="Correction"}
+On a
+
+$$
+\begin{aligned}
+P_A(r|\mathbf a,\mathbf b)
+&=\frac14(1-r\,\mathbf a\cdot\mathbf b)
++\frac14(1+r\,\mathbf a\cdot\mathbf b)\\[3pt]
+&=\frac12.
+\end{aligned}
+$$
+
+La distribution locale d’Alice ne contient aucune dépendance en $\mathbf b$. Bob peut modifier les corrélations qui apparaîtront lors de la comparaison ultérieure, mais pas les fréquences qu’Alice observe seule.
+:::
+
+# 11. Ce qu’il faut retenir
+
+Le test de Bell commence par quatre tables de coïncidences. Pour chaque paire de réglages, les signes individuels sont transformés en une corrélation
+
+$$
+E=\langle AB\rangle.
+$$
+
+Une cause commune locale peut reproduire une corrélation isolée, même parfaite. Mais lorsque chaque laboratoire choisit entre deux mesures, toutes les fiches locales vérifient
+
+$$
+|S|\leq2.
+$$
+
+Pour le singulet,
+
+$$
+E_Q(\mathbf a,\mathbf b)=-\mathbf a\cdot\mathbf b,
+$$
+
+et des directions séparées de $45^\circ$ et $135^\circ$ donnent
+
+$$
+|S_Q|=2\sqrt2.
+$$
+
+La violation n’apparaît dans aucun événement isolé : elle appartient à l’organisation statistique des quatre expériences. Elle exclut les modèles à factorisation locale et réglages indépendants, sans permettre pour autant de transmettre un signal instantané.
+
+# 12. Vers le carnet suivant
+
+L’intrication possède donc des corrélations qu’aucune ressource classique locale ne peut reproduire. Le [carnet 08](08-non-clonage-teleportation.qmd) posera une autre question : que peut-on faire de cette ressource ?
+
+Nous verrons d’abord que la linéarité interdit de copier un état quantique inconnu. Puis nous utiliserons une paire intriquée, une mesure conjointe et deux bits classiques pour transférer cet état sans le cloner : c’est le protocole de téléportation quantique.
+
+# Références
+
+- A. Einstein, B. Podolsky et N. Rosen, « Can Quantum-Mechanical Description of Physical Reality Be Considered Complete? », *Physical Review* **47**, 777 (1935).
+- D. Bohm, *Quantum Theory*, Prentice-Hall (1951).
+- J. S. Bell, « On the Einstein Podolsky Rosen Paradox », *Physics Physique Физика* **1**, 195 (1964).
+- J. F. Clauser, M. A. Horne, A. Shimony et R. A. Holt, « Proposed Experiment to Test Local Hidden-Variable Theories », *Physical Review Letters* **23**, 880 (1969).
+- A. Aspect, J. Dalibard et G. Roger, « Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers », *Physical Review Letters* **49**, 1804 (1982).
+- B. Hensen *et al.*, « Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres », *Nature* **526**, 682 (2015).
+- M. Giustina *et al.*, « Significant-Loophole-Free Test of Bell’s Theorem with Entangled Photons », *Physical Review Letters* **115**, 250401 (2015).
+- L. K. Shalm *et al.*, « Strong Loophole-Free Test of Local Realism », *Physical Review Letters* **115**, 250402 (2015).
+- Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.

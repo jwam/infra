@@ -1,0 +1,54 @@
+---
+title: "Hamilton-Jacobi"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Hamilton-Jacobi transforme la dynamique en une equation pour une fonction generatrice. C'est l'un des ponts les plus profonds entre mecanique classique, optique geometrique et mecanique quantique.
+:::
+
+## Equation
+
+On cherche une fonction $S(q,t)$ telle que
+
+$$
+\frac{\partial S}{\partial t}
++
+H\left(q,\frac{\partial S}{\partial q},t\right)
+=0.
+$$
+
+Le moment est obtenu comme gradient de l'action :
+
+$$
+p=\frac{\partial S}{\partial q}.
+$$
+
+## Changement de regard
+
+Au lieu de suivre directement une trajectoire, on cherche une fonction dont les derivees reconstruisent les trajectoires.
+
+Cette idee ressemble a l'optique geometrique : les rayons sont orthogonaux aux fronts de phase.
+
+## Pont vers la quantique
+
+Dans l'approximation semi-classique, on ecrit souvent
+
+$$
+\psi(q)\sim A(q)e^{iS(q)/\hbar}.
+$$
+
+La phase quantique contient alors une action classique.
+
+## A retenir
+
+- Hamilton-Jacobi encode la dynamique dans une fonction generatrice.
+- Le moment est le gradient de l'action.
+- C'est un pont naturel vers optique, WKB et quantique.
+
+## Liens utiles
+
+- [Transformations canoniques](Transformations_canoniques.qmd)
+- [Principe de moindre action](Principe_de_moindre_action.qmd)
