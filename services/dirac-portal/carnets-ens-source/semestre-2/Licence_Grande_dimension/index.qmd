@@ -1,0 +1,23 @@
+---
+title: "Grande dimension"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce cours specifique a la filiere Physique/maths sert de passerelle vers les phenomenes de grande dimension : concentration, hasard, complexite et comportements collectifs.
+
+## Repere officiel
+
+- **Parcours** : L3, filiere Physique/maths
+- **ECTS** : 12
+- **Saison** : Printemps - Eté
+- **Langue** : français
+- **Enseignant** : [Giulio Biroli](https://www.phys.ens.psl.eu/fr/annuaire/200/giulio-biroli){target="_blank" rel="noopener"}
+- **Page ENS** : [Grande dimension](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/cours-specifique-la-filiere-maths-physique-grande-dimension){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Comprendre pourquoi la grande dimension change l'intuition geometrique.
+- Relier probabilites, statistiques et physique des systemes complexes.
+- Se preparer a des outils utiles en physique statistique, information et donnees.
+

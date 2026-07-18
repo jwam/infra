@@ -1,0 +1,43 @@
+---
+title: "Variables action-angle"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Pour les systemes integrables, les variables action-angle transforment la dynamique en mouvement uniforme sur des tores.
+:::
+
+## Idee
+
+Dans un systeme integrable, on cherche des variables $(I,\theta)$ telles que le hamiltonien ne depende que des actions :
+
+$$
+H=H(I).
+$$
+
+Alors
+
+$$
+\dot I=0,
+\qquad
+\dot \theta=\omega(I).
+$$
+
+Les actions sont constantes, les angles tournent regulierement.
+
+## Pourquoi c'est subtil
+
+Cette description suppose une organisation globale de l'espace des phases. Tous les systemes ne sont pas integrables, et de petites perturbations peuvent produire des comportements complexes.
+
+## A retenir
+
+- Les actions sont des invariants.
+- Les angles evoluent lineairement dans le temps.
+- Ces variables donnent une forme simple aux systemes integrables.
+
+## Liens utiles
+
+- [Transformations canoniques](Transformations_canoniques.qmd)
+- [Hamilton-Jacobi](Hamilton_Jacobi.qmd)

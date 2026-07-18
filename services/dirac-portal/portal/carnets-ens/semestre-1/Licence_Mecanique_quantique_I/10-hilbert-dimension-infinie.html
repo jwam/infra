@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>De \mathbb C^N à l’espace de Hilbert infini – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#entrée-dans-le-carnet" id="toc-entrée-dans-le-carnet" class="nav-link active" data-scroll-target="#entrée-dans-le-carnet">Entrée dans le carnet</a>
+  <ul class="collapse">
+  <li><a href="#conventions" id="toc-conventions" class="nav-link" data-scroll-target="#conventions">Conventions</a></li>
+  </ul></li>
+  <li><a href="#un-détecteur-de-position-possède-une-résolution-finie" id="toc-un-détecteur-de-position-possède-une-résolution-finie" class="nav-link" data-scroll-target="#un-détecteur-de-position-possède-une-résolution-finie">1. Un détecteur de position possède une résolution finie</a>
+  <ul class="collapse">
+  <li><a href="#une-ligne-découpée-en-cellules" id="toc-une-ligne-découpée-en-cellules" class="nav-link" data-scroll-target="#une-ligne-découpée-en-cellules">1.1 Une ligne découpée en cellules</a></li>
+  <li><a href="#ce-que-lexpérience-mesure-réellement" id="toc-ce-que-lexpérience-mesure-réellement" class="nav-link" data-scroll-target="#ce-que-lexpérience-mesure-réellement">1.2 Ce que l’expérience mesure réellement</a></li>
+  </ul></li>
+  <li><a href="#raffiner-la-grille-pourquoi-apparaît-sqrtdelta-x" id="toc-raffiner-la-grille-pourquoi-apparaît-sqrtdelta-x" class="nav-link" data-scroll-target="#raffiner-la-grille-pourquoi-apparaît-sqrtdelta-x">2. Raffiner la grille : pourquoi apparaît <span class="math inline">\(\sqrt{\Delta x}\)</span> ?</a>
+  <ul class="collapse">
+  <li><a href="#une-base-de-fonctions-par-morceaux" id="toc-une-base-de-fonctions-par-morceaux" class="nav-link" data-scroll-target="#une-base-de-fonctions-par-morceaux">2.1 Une base de fonctions par morceaux</a></li>
+  <li><a href="#la-normalisation-est-exactement-conservée" id="toc-la-normalisation-est-exactement-conservée" class="nav-link" data-scroll-target="#la-normalisation-est-exactement-conservée">2.2 La normalisation est exactement conservée</a></li>
+  <li><a href="#passage-à-une-fonction-régulière" id="toc-passage-à-une-fonction-régulière" class="nav-link" data-scroll-target="#passage-à-une-fonction-régulière">2.3 Passage à une fonction régulière</a></li>
+  </ul></li>
+  <li><a href="#une-probabilité-porte-sur-une-région" id="toc-une-probabilité-porte-sur-une-région" class="nav-link" data-scroll-target="#une-probabilité-porte-sur-une-région">3. Une probabilité porte sur une région</a></li>
+  <li><a href="#pourquoi-lespace-l2mathbb-r" id="toc-pourquoi-lespace-l2mathbb-r" class="nav-link" data-scroll-target="#pourquoi-lespace-l2mathbb-r">4. Pourquoi l’espace <span class="math inline">\(L^2(\mathbb R)\)</span> ?</a>
+  <ul class="collapse">
+  <li><a href="#définition" id="toc-définition" class="nav-link" data-scroll-target="#définition">4.1 Définition</a></li>
+  <li><a href="#pourquoi-identifier-les-fonctions-égales-presque-partout" id="toc-pourquoi-identifier-les-fonctions-égales-presque-partout" class="nav-link" data-scroll-target="#pourquoi-identifier-les-fonctions-égales-presque-partout">4.2 Pourquoi identifier les fonctions égales presque partout ?</a></li>
+  </ul></li>
+  <li><a href="#exemples-dans-l2mathbb-r" id="toc-exemples-dans-l2mathbb-r" class="nav-link" data-scroll-target="#exemples-dans-l2mathbb-r">5. Exemples dans <span class="math inline">\(L^2(\mathbb R)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#état-uniforme-dans-une-boîte" id="toc-état-uniforme-dans-une-boîte" class="nav-link" data-scroll-target="#état-uniforme-dans-une-boîte">5.1 État uniforme dans une boîte</a></li>
+  <li><a href="#paquet-gaussien" id="toc-paquet-gaussien" class="nav-link" data-scroll-target="#paquet-gaussien">5.2 Paquet gaussien</a></li>
+  <li><a href="#une-exponentielle-normalisée" id="toc-une-exponentielle-normalisée" class="nav-link" data-scroll-target="#une-exponentielle-normalisée">5.3 Une exponentielle normalisée</a></li>
+  <li><a href="#deux-non-exemples" id="toc-deux-non-exemples" class="nav-link" data-scroll-target="#deux-non-exemples">5.4 Deux non-exemples</a></li>
+  </ul></li>
+  <li><a href="#produit-scalaire-norme-et-géométrie" id="toc-produit-scalaire-norme-et-géométrie" class="nav-link" data-scroll-target="#produit-scalaire-norme-et-géométrie">6. Produit scalaire, norme et géométrie</a>
+  <ul class="collapse">
+  <li><a href="#exemple-deux-cellules-disjointes" id="toc-exemple-deux-cellules-disjointes" class="nav-link" data-scroll-target="#exemple-deux-cellules-disjointes">Exemple : deux cellules disjointes</a></li>
+  </ul></li>
+  <li><a href="#pourquoi-la-complétude-est-elle-nécessaire" id="toc-pourquoi-la-complétude-est-elle-nécessaire" class="nav-link" data-scroll-target="#pourquoi-la-complétude-est-elle-nécessaire">7. Pourquoi la complétude est-elle nécessaire ?</a>
+  <ul class="collapse">
+  <li><a href="#une-suite-dapproximations-peut-quitter-lespace-initial" id="toc-une-suite-dapproximations-peut-quitter-lespace-initial" class="nav-link" data-scroll-target="#une-suite-dapproximations-peut-quitter-lespace-initial">7.1 Une suite d’approximations peut quitter l’espace initial</a></li>
+  <li><a href="#définition-dun-espace-de-hilbert" id="toc-définition-dun-espace-de-hilbert" class="nav-link" data-scroll-target="#définition-dun-espace-de-hilbert">7.2 Définition d’un espace de Hilbert</a></li>
+  </ul></li>
+  <li><a href="#le-cas-intermédiaire-ell2mathbb-n" id="toc-le-cas-intermédiaire-ell2mathbb-n" class="nav-link" data-scroll-target="#le-cas-intermédiaire-ell2mathbb-n">8. Le cas intermédiaire : <span class="math inline">\(\ell^2(\mathbb N)\)</span></a>
+  <ul class="collapse">
+  <li><a href="#définition-1" id="toc-définition-1" class="nav-link" data-scroll-target="#définition-1">8.1 Définition</a></li>
+  <li><a href="#exemple-géométrique-normalisé" id="toc-exemple-géométrique-normalisé" class="nav-link" data-scroll-target="#exemple-géométrique-normalisé">8.2 Exemple géométrique normalisé</a></li>
+  <li><a href="#exemple-en-1n1" id="toc-exemple-en-1n1" class="nav-link" data-scroll-target="#exemple-en-1n1">8.3 Exemple en <span class="math inline">\(1/(n+1)\)</span></a></li>
+  <li><a href="#une-suite-qui-tend-vers-zéro-sans-appartenir-à-ell2" id="toc-une-suite-qui-tend-vers-zéro-sans-appartenir-à-ell2" class="nav-link" data-scroll-target="#une-suite-qui-tend-vers-zéro-sans-appartenir-à-ell2">8.4 Une suite qui tend vers zéro sans appartenir à <span class="math inline">\(\ell^2\)</span></a></li>
+  </ul></li>
+  <li><a href="#bases-hilbertiennes-et-séries-convergentes" id="toc-bases-hilbertiennes-et-séries-convergentes" class="nav-link" data-scroll-target="#bases-hilbertiennes-et-séries-convergentes">9. Bases hilbertiennes et séries convergentes</a>
+  <ul class="collapse">
+  <li><a href="#famille-orthonormée-complète" id="toc-famille-orthonormée-complète" class="nav-link" data-scroll-target="#famille-orthonormée-complète">9.1 Famille orthonormée complète</a></li>
+  <li><a href="#parseval" id="toc-parseval" class="nav-link" data-scroll-target="#parseval">9.2 Parseval</a></li>
+  <li><a href="#base-hilbertienne-et-base-de-hamel" id="toc-base-hilbertienne-et-base-de-hamel" class="nav-link" data-scroll-target="#base-hilbertienne-et-base-de-hamel">9.3 Base hilbertienne et base de Hamel</a></li>
+  </ul></li>
+  <li><a href="#la-surprise-structurelle" id="toc-la-surprise-structurelle" class="nav-link" data-scroll-target="#la-surprise-structurelle">10. La surprise structurelle</a></li>
+  <li><a href="#le-cas-l2mathbb-r-en-une-page" id="toc-le-cas-l2mathbb-r-en-une-page" class="nav-link" data-scroll-target="#le-cas-l2mathbb-r-en-une-page">11. Le cas <span class="math inline">\(L^2(\mathbb R)\)</span> en une page</a></li>
+  <li><a href="#objet-abstrait-coordonnées-discrètes-et-représentation-en-position" id="toc-objet-abstrait-coordonnées-discrètes-et-représentation-en-position" class="nav-link" data-scroll-target="#objet-abstrait-coordonnées-discrètes-et-représentation-en-position">12. Objet abstrait, coordonnées discrètes et représentation en position</a></li>
+  <li><a href="#le-paradoxe-apparent-de-la-base-continue" id="toc-le-paradoxe-apparent-de-la-base-continue" class="nav-link" data-scroll-target="#le-paradoxe-apparent-de-la-base-continue">13. Le paradoxe apparent de la « base continue »</a>
+  <ul class="collapse">
+  <li><a href="#les-symboles-xrangle-ne-sont-pas-dans-l2" id="toc-les-symboles-xrangle-ne-sont-pas-dans-l2" class="nav-link" data-scroll-target="#les-symboles-xrangle-ne-sont-pas-dans-l2">13.1 Les symboles <span class="math inline">\(|x\rangle\)</span> ne sont pas dans <span class="math inline">\(L^2\)</span></a></li>
+  <li><a href="#la-décomposition-fondamentale-est-une-décomposition-spectrale" id="toc-la-décomposition-fondamentale-est-une-décomposition-spectrale" class="nav-link" data-scroll-target="#la-décomposition-fondamentale-est-une-décomposition-spectrale">13.2 La décomposition fondamentale est une décomposition spectrale</a></li>
+  <li><a href="#lintégrale-continue-est-une-identité-faible" id="toc-lintégrale-continue-est-une-identité-faible" class="nav-link" data-scroll-target="#lintégrale-continue-est-une-identité-faible">13.3 L’intégrale continue est une identité faible</a></li>
+  </ul></li>
+  <li><a href="#où-vivent-le-bra-et-le-ket-de-position" id="toc-où-vivent-le-bra-et-le-ket-de-position" class="nav-link" data-scroll-target="#où-vivent-le-bra-et-le-ket-de-position">14. Où vivent le bra et le ket de position ?</a>
+  <ul class="collapse">
+  <li><a href="#le-bra-de-position" id="toc-le-bra-de-position" class="nav-link" data-scroll-target="#le-bra-de-position">14.1 Le bra de position</a></li>
+  <li><a href="#lespace-conjugué-overlinephi" id="toc-lespace-conjugué-overlinephi" class="nav-link" data-scroll-target="#lespace-conjugué-overlinephi">14.2 L’espace conjugué <span class="math inline">\(\overline\Phi\)</span></a></li>
+  <li><a href="#le-ket-de-position" id="toc-le-ket-de-position" class="nav-link" data-scroll-target="#le-ket-de-position">14.3 Le ket de position</a></li>
+  </ul></li>
+  <li><a href="#la-représentation-en-position-de-xrangle" id="toc-la-représentation-en-position-de-xrangle" class="nav-link" data-scroll-target="#la-représentation-en-position-de-xrangle">15. La représentation en position de <span class="math inline">\(|x'\rangle\)</span></a></li>
+  <li><a href="#vérification-rigoureuse-de-la-décomposition-continue" id="toc-vérification-rigoureuse-de-la-décomposition-continue" class="nav-link" data-scroll-target="#vérification-rigoureuse-de-la-décomposition-continue">16. Vérification rigoureuse de la décomposition continue</a></li>
+  <li><a href="#mini-lab-python-du-détecteur-discret-à-la-densité-continue" id="toc-mini-lab-python-du-détecteur-discret-à-la-densité-continue" class="nav-link" data-scroll-target="#mini-lab-python-du-détecteur-discret-à-la-densité-continue">17. Mini-lab Python : du détecteur discret à la densité continue</a>
+  <ul class="collapse">
+  <li><a href="#vérifier-léchelle-en-sqrtdelta-x" id="toc-vérifier-léchelle-en-sqrtdelta-x" class="nav-link" data-scroll-target="#vérifier-léchelle-en-sqrtdelta-x">17.1 Vérifier l’échelle en <span class="math inline">\(\sqrt{\Delta x}\)</span></a></li>
+  </ul></li>
+  <li><a href="#mini-lab-python-exemples-dans-ell2" id="toc-mini-lab-python-exemples-dans-ell2" class="nav-link" data-scroll-target="#mini-lab-python-exemples-dans-ell2">18. Mini-lab Python : exemples dans <span class="math inline">\(\ell^2\)</span></a></li>
+  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">19. Exercices</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-suite-géométrique" id="toc-exercice-1-suite-géométrique" class="nav-link" data-scroll-target="#exercice-1-suite-géométrique">Exercice 1 — Suite géométrique</a></li>
+  <li><a href="#exercice-2-critère-pour-une-suite-de-puissances" id="toc-exercice-2-critère-pour-une-suite-de-puissances" class="nav-link" data-scroll-target="#exercice-2-critère-pour-une-suite-de-puissances">Exercice 2 — Critère pour une suite de puissances</a></li>
+  <li><a href="#exercice-3-état-triangulaire-dans-une-boîte" id="toc-exercice-3-état-triangulaire-dans-une-boîte" class="nav-link" data-scroll-target="#exercice-3-état-triangulaire-dans-une-boîte">Exercice 3 — État triangulaire dans une boîte</a></li>
+  <li><a href="#exercice-4-deux-représentants-du-même-état" id="toc-exercice-4-deux-représentants-du-même-état" class="nav-link" data-scroll-target="#exercice-4-deux-représentants-du-même-état">Exercice 4 — Deux représentants du même état</a></li>
+  <li><a href="#exercice-5-base-de-cellules" id="toc-exercice-5-base-de-cellules" class="nav-link" data-scroll-target="#exercice-5-base-de-cellules">Exercice 5 — Base de cellules</a></li>
+  <li><a href="#exercice-6-isomorphisme-avec-ell2" id="toc-exercice-6-isomorphisme-avec-ell2" class="nav-link" data-scroll-target="#exercice-6-isomorphisme-avec-ell2">Exercice 6 — Isomorphisme avec <span class="math inline">\(\ell^2\)</span></a></li>
+  <li><a href="#exercice-7-pourquoi-la-famille-xrangle-nest-elle-pas-une-base-hilbertienne" id="toc-exercice-7-pourquoi-la-famille-xrangle-nest-elle-pas-une-base-hilbertienne" class="nav-link" data-scroll-target="#exercice-7-pourquoi-la-famille-xrangle-nest-elle-pas-une-base-hilbertienne">Exercice 7 — Pourquoi la famille <span class="math inline">\(|x\rangle\)</span> n’est-elle pas une base hilbertienne ?</a></li>
+  <li><a href="#exercice-8-décomposition-continue-et-test-faible" id="toc-exercice-8-décomposition-continue-et-test-faible" class="nav-link" data-scroll-target="#exercice-8-décomposition-continue-et-test-faible">Exercice 8 — Décomposition continue et test faible</a></li>
+  <li><a href="#exercice-9-bra-et-ket-de-position" id="toc-exercice-9-bra-et-ket-de-position" class="nav-link" data-scroll-target="#exercice-9-bra-et-ket-de-position">Exercice 9 — Bra et ket de position</a></li>
+  </ul></li>
+  <li><a href="#questions-orales" id="toc-questions-orales" class="nav-link" data-scroll-target="#questions-orales">20. Questions orales</a>
+  <ul class="collapse">
+  <li><a href="#question-1-pourquoi-sqrtdelta-x" id="toc-question-1-pourquoi-sqrtdelta-x" class="nav-link" data-scroll-target="#question-1-pourquoi-sqrtdelta-x">Question 1 — Pourquoi <span class="math inline">\(\sqrt{\Delta x}\)</span> ?</a></li>
+  <li><a href="#question-2-classifier-les-hilbert-séparables" id="toc-question-2-classifier-les-hilbert-séparables" class="nav-link" data-scroll-target="#question-2-classifier-les-hilbert-séparables">Question 2 — Classifier les Hilbert séparables</a></li>
+  <li><a href="#question-3-base-continue-et-séparabilité" id="toc-question-3-base-continue-et-séparabilité" class="nav-link" data-scroll-target="#question-3-base-continue-et-séparabilité">Question 3 — Base continue et séparabilité</a></li>
+  </ul></li>
+  <li><a href="#ce-qui-a-été-acquis" id="toc-ce-qui-a-été-acquis" class="nav-link" data-scroll-target="#ce-qui-a-été-acquis">21. Ce qui a été acquis</a></li>
+  <li><a href="#vers-le-carnet-11" id="toc-vers-le-carnet-11" class="nav-link" data-scroll-target="#vers-le-carnet-11">22. Vers le carnet 11</a></li>
+  <li><a href="#repères-terminologiques-françaisanglais" id="toc-repères-terminologiques-françaisanglais" class="nav-link" data-scroll-target="#repères-terminologiques-françaisanglais">Repères terminologiques français–anglais</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">De <span class="math inline">\(\mathbb C^N\)</span> à l’espace de Hilbert infini</h1>
+<p class="subtitle lead">Que devient un état lorsque ses coordonnées sont indexées continûment ?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html">← Annexe · Hilbert de dimension 2</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html">11 · Opérateurs, domaines et auto-adjonction →</a></p>
+</div>
+</div>
+<section id="entrée-dans-le-carnet" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">Entrée dans le carnet</h1>
+<blockquote class="blockquote">
+<p><strong>Question directrice</strong></p>
+<p>Comment passer des amplitudes d’un système à un nombre fini de résultats à la fonction d’onde d’une particule dont la position varie continûment ?</p>
+</blockquote>
+<p>L’annexe précédente a rassemblé le dictionnaire complet de <span class="math inline">\(\mathbb C^2\)</span> : vecteurs, bases, projecteurs, observables, états mixtes et évolutions. Nous allons conserver exactement ces idées, puis examiner ce qui change lorsque la liste des coordonnées ne peut plus être finie.</p>
+<p>Les neuf premiers carnets ont travaillé dans des espaces de dimension finie. Un qubit vit dans <span class="math inline">\(\mathbb C^2\)</span> ; <span class="math inline">\(n\)</span> qubits vivent dans</p>
+<p><span class="math display">\[
+(\mathbb C^2)^{\otimes n}\simeq\mathbb C^{2^n}.
+\]</span></p>
+<p>Une base orthonormée fournit alors une liste finie de coordonnées. Tous les vecteurs sont des colonnes finies, toutes les applications linéaires sont représentables par des matrices finies et toutes les sommes comportent un nombre fini de termes.</p>
+<p>La position d’une particule sur une droite oblige à changer de cadre. Un détecteur réel possède encore une résolution finie, mais on voudrait pouvoir raffiner cette résolution et parler d’intervalles arbitrairement petits. Le modèle doit alors organiser une infinité de possibilités et conduire à une densité de probabilité</p>
+<p><span class="math display">\[
+x\longmapsto |\psi(x)|^2.
+\]</span></p>
+<p>Ce passage soulève plusieurs questions distinctes :</p>
+<ul>
+<li>pourquoi les états sont-ils décrits par des fonctions de carré intégrable ?</li>
+<li>pourquoi deux fonctions qui diffèrent sur un ensemble de mesure nulle représentent-elles le même état ?</li>
+<li>pourquoi faut-il compléter l’espace des fonctions régulières ?</li>
+<li>comment une vraie base hilbertienne reste-t-elle dénombrable ?</li>
+<li>pourquoi tout Hilbert séparable infini est-il isomorphe à <span class="math inline">\(\ell^2(\mathbb N)\)</span> ?</li>
+<li>comment peut-on malgré tout écrire une décomposition continue en symboles <span class="math inline">\(|x\rangle\)</span> ?</li>
+</ul>
+<p>La progression sera :</p>
+<p><span class="math display">\[
+\boxed{
+\text{détecteur à cellules}
+\longrightarrow
+\mathbb C^N
+\longrightarrow
+\text{raffinement}
+\longrightarrow
+L^2(\mathbb R)
+\longrightarrow
+\ell^2(\mathbb N)
+\longrightarrow
+\text{Hilbert séparable}
+\longrightarrow
+\text{représentation continue}.
+}
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="La distinction qui guidera tout le carnet">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>La distinction qui guidera tout le carnet
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un vecteur abstrait <span class="math inline">\(|\psi\rangle\)</span>, une suite de coordonnées <span class="math inline">\((c_n)\)</span> et une fonction <span class="math inline">\(\psi(x)\)</span> ne sont pas trois états différents.</p>
+<p>Ce sont trois descriptions possibles d’un même état, obtenues après avoir choisi une base ou une représentation.</p>
+</div>
+</div>
+<div class="parcours-selector" data-parcours-selector="" data-default-parcours="complet">
+  <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+  <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+    <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+    <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+    <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+  </div>
+  <p class="parcours-selector-status" data-parcours-status="" aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+  <noscript><p>JavaScript est désactivé : le cours complet reste affiché.</p></noscript>
+</div>
+<p>Le <strong>parcours physique</strong> privilégie la construction de <span class="math inline">\(L^2\)</span>, la fonction d’onde et les notations dont le physicien a besoin. Le <strong>parcours mathématique</strong> conserve ce socle, puis rend précises les décompositions continues et le statut des objets <span class="math inline">\(|x\rangle\)</span>. Le <strong>cours complet</strong> ajoute les deux mini-labs et tous les exercices.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Un seul cours, deux profondeurs">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Un seul cours, deux profondeurs
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Changer de parcours ne charge pas une autre version : cela masque ou révèle les sections du même carnet. Un lien vers une section cachée réactive automatiquement le parcours qui la contient. À l’impression, le carnet complet est conservé.</p>
+</div>
+</div>
+<section id="conventions" class="level2">
+<h2 class="anchored" data-anchor-id="conventions">Conventions</h2>
+<p>Nous utilisons la convention physique : le produit scalaire</p>
+<p><span class="math display">\[
+\langle\phi|\psi\rangle
+\]</span></p>
+<p>est antilinéaire en <span class="math inline">\(\phi\)</span> et linéaire en <span class="math inline">\(\psi\)</span>.</p>
+<p>Nous noterons</p>
+<p><span class="math display">\[
+\ell^2=\ell^2(\mathbb N)
+\]</span></p>
+<p>avec <span class="math inline">\(\mathbb N=\{0,1,2,\ldots\}\)</span>.</p>
+<p>La notation <span class="math inline">\(\delta_{x'}\)</span> désignera la distribution de Dirac placée au point <span class="math inline">\(x'\)</span>. Nous n’emploierons pas la notation qui présente cette distribution comme une fonction ordinaire d’une différence de variables.</p>
+</section>
+</section>
+<section id="un-détecteur-de-position-possède-une-résolution-finie" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">1. Un détecteur de position possède une résolution finie</h1>
+<section id="une-ligne-découpée-en-cellules" class="level2">
+<h2 class="anchored" data-anchor-id="une-ligne-découpée-en-cellules">1.1 Une ligne découpée en cellules</h2>
+<p>Supposons que l’appareil ne distingue pas chaque réel <span class="math inline">\(x\)</span>, mais seulement <span class="math inline">\(N\)</span> cellules disjointes</p>
+<p><span class="math display">\[
+I_1,\ldots,I_N.
+\]</span></p>
+<p>Un essai donne un résultat classique parmi</p>
+<p><span class="math display">\[
+1,2,\ldots,N.
+\]</span></p>
+<p>Le modèle quantique minimal associe à ces résultats une base orthonormée</p>
+<p><span class="math display">\[
+|1\rangle,\ldots,|N\rangle
+\]</span></p>
+<p>d’un espace</p>
+<p><span class="math display">\[
+\mathcal H_N\simeq\mathbb C^N.
+\]</span></p>
+<p>Un état normalisé s’écrit</p>
+<p><span class="math display">\[
+|\psi_N\rangle
+=
+\sum_{k=1}^N c_k|k\rangle,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+\sum_{k=1}^N|c_k|^2=1.
+\]</span></p>
+<p>La probabilité d’un clic dans la cellule <span class="math inline">\(I_k\)</span> est</p>
+<p><span class="math display">\[
+P(I_k)=|c_k|^2.
+\]</span></p>
+<p>La probabilité de détecter la particule dans une réunion de cellules <span class="math inline">\(A\)</span> vaut</p>
+<p><span class="math display">\[
+P(A)=\sum_{I_k\subset A}|c_k|^2.
+\]</span></p>
+</section>
+<section id="ce-que-lexpérience-mesure-réellement" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-lexpérience-mesure-réellement">1.2 Ce que l’expérience mesure réellement</h2>
+<p>À ce stade, l’expérience ne mesure pas un nombre réel exact. Elle distingue des régions spatiales de largeur finie.</p>
+<p>Le vecteur <span class="math inline">\(|\psi_N\rangle\)</span> organise les probabilités de ces résultats. Les coefficients <span class="math inline">\(c_k\)</span> sont des amplitudes <strong>par cellule</strong> ; ils ne sont pas encore les valeurs d’une fonction d’onde continue.</p>
+<blockquote class="blockquote">
+<p><strong>Question intermédiaire</strong></p>
+<p>Si l’on divise chaque cellule en deux, faut-il conserver les mêmes coefficients ?</p>
+</blockquote>
+<p>Non. La probabilité auparavant attribuée à une cellule doit être redistribuée entre ses sous-cellules. Les amplitudes dépendent donc de la résolution choisie.</p>
+</section>
+</section>
+<section id="raffiner-la-grille-pourquoi-apparaît-sqrtdelta-x" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">2. Raffiner la grille : pourquoi apparaît <span class="math inline">\(\sqrt{\Delta x}\)</span> ?</h1>
+<section id="une-base-de-fonctions-par-morceaux" class="level2">
+<h2 class="anchored" data-anchor-id="une-base-de-fonctions-par-morceaux">2.1 Une base de fonctions par morceaux</h2>
+<p>Supposons que toutes les cellules aient la même largeur <span class="math inline">\(\Delta x\)</span>. Dans <span class="math inline">\(L^2(\mathbb R)\)</span>, associons à chaque cellule la fonction</p>
+<p><span class="math display">\[
+\chi_k(x)
+=
+\frac{1}{\sqrt{\Delta x}}\mathbf 1_{I_k}(x),
+\]</span></p>
+<p>où <span class="math inline">\(\mathbf 1_{I_k}\)</span> est la fonction indicatrice de <span class="math inline">\(I_k\)</span>.</p>
+<p>Ces fonctions sont orthonormées. En effet, si <span class="math inline">\(j\neq k\)</span>, les cellules sont disjointes et</p>
+<p><span class="math display">\[
+\langle\chi_j,\chi_k\rangle=0.
+\]</span></p>
+<p>De plus,</p>
+<p><span class="math display">\[
+\|\chi_k\|_2^2
+=
+\int_{I_k}\frac{1}{\Delta x}\,dx
+=1.
+\]</span></p>
+<p>Le vecteur discret peut donc être représenté par la fonction par morceaux</p>
+<p><span class="math display">\[
+\psi_{\Delta x}(x)
+=
+\sum_k c_k\chi_k(x).
+\]</span></p>
+<p>Dans la cellule <span class="math inline">\(I_k\)</span>,</p>
+<p><span class="math display">\[
+\psi_{\Delta x}(x)
+=
+\frac{c_k}{\sqrt{\Delta x}}.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+c_k
+=
+\psi_{\Delta x}(x)\sqrt{\Delta x}
+\quad\text{pour }x\in I_k.
+}
+\]</span></p>
+</section>
+<section id="la-normalisation-est-exactement-conservée" class="level2">
+<h2 class="anchored" data-anchor-id="la-normalisation-est-exactement-conservée">2.2 La normalisation est exactement conservée</h2>
+<p>Calculons la norme :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\|\psi_{\Delta x}\|_2^2
+&amp;=
+\int_{\mathbb R}|\psi_{\Delta x}(x)|^2\,dx
+\\[2mm]
+&amp;=
+\sum_k\int_{I_k}\frac{|c_k|^2}{\Delta x}\,dx
+\\[2mm]
+&amp;=
+\sum_k|c_k|^2.
+\end{aligned}
+\]</span></p>
+<p>Nous avons donc l’égalité exacte</p>
+<p><span class="math display">\[
+\boxed{
+\|\psi_{\Delta x}\|_{L^2}
+=
+\|(c_k)\|_{\ell^2}.
+}
+\]</span></p>
+<p>La probabilité de la cellule <span class="math inline">\(I_k\)</span> vaut également</p>
+<p><span class="math display">\[
+\int_{I_k}|\psi_{\Delta x}(x)|^2\,dx
+=|c_k|^2.
+\]</span></p>
+</section>
+<section id="passage-à-une-fonction-régulière" class="level2">
+<h2 class="anchored" data-anchor-id="passage-à-une-fonction-régulière">2.3 Passage à une fonction régulière</h2>
+<p>Si une fonction <span class="math inline">\(\psi\)</span> varie peu dans la cellule <span class="math inline">\(I_k\)</span> et si <span class="math inline">\(x_k\in I_k\)</span>, alors</p>
+<p><span class="math display">\[
+\int_{I_k}|\psi(x)|^2\,dx
+\simeq
+|\psi(x_k)|^2\Delta x.
+\]</span></p>
+<p>On doit donc choisir approximativement</p>
+<p><span class="math display">\[
+\boxed{
+c_k\simeq\psi(x_k)\sqrt{\Delta x}.
+}
+\]</span></p>
+<p>La somme de normalisation devient une somme de Riemann :</p>
+<p><span class="math display">\[
+\sum_k|c_k|^2
+\simeq
+\sum_k|\psi(x_k)|^2\Delta x
+\longrightarrow
+\int_{\mathbb R}|\psi(x)|^2\,dx.
+\]</span></p>
+<p>La condition de normalisation continue est donc</p>
+<p><span class="math display">\[
+\boxed{
+\int_{\mathbb R}|\psi(x)|^2\,dx=1.
+}
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Dimension physique de la fonction d’onde">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Dimension physique de la fonction d’onde
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une probabilité est sans dimension. Comme</p>
+<p><span class="math display">\[
+P(X\in[x,x+dx])\simeq |\psi(x)|^2dx,
+\]</span></p>
+<p>la quantité <span class="math inline">\(|\psi(x)|^2\)</span> possède la dimension d’une inverse de longueur et</p>
+<p><span class="math display">\[
+[\psi]=L^{-1/2}.
+\]</span></p>
+<p>Un coefficient discret <span class="math inline">\(c_k\)</span> est sans dimension, tandis qu’une amplitude continue <span class="math inline">\(\psi(x)\)</span> ne l’est pas.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="une-probabilité-porte-sur-une-région" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">3. Une probabilité porte sur une région</h1>
+<p>Dans le modèle continu, la densité de probabilité est</p>
+<p><span class="math display">\[
+\rho_\psi(x)=|\psi(x)|^2.
+\]</span></p>
+<p>Pour un ensemble mesurable <span class="math inline">\(A\subset\mathbb R\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+P_\psi(X\in A)
+=
+\int_A|\psi(x)|^2\,dx.
+}
+\]</span></p>
+<p>Pour un état ordinaire de <span class="math inline">\(L^2\)</span>, un point isolé possède une mesure nulle. Ainsi,</p>
+<p><span class="math display">\[
+P_\psi(X=x_0)=0.
+\]</span></p>
+<p>Cela ne signifie pas que l’appareil ne peut jamais produire une valeur proche de <span class="math inline">\(x_0\)</span>. Cela signifie qu’une mesure continue attribue des probabilités à des intervalles ou, plus généralement, à des ensembles mesurables.</p>
+<p>Si le détecteur possède une résolution <span class="math inline">\(\varepsilon\)</span>, la question physique est plutôt</p>
+<p><span class="math display">\[
+X\in
+\left[x_0-\frac\varepsilon2,
+      x_0+\frac\varepsilon2\right],
+\]</span></p>
+<p>et la probabilité vaut</p>
+<p><span class="math display">\[
+\int_{x_0-\varepsilon/2}^{x_0+\varepsilon/2}
+|\psi(x)|^2\,dx.
+\]</span></p>
+</section>
+<section id="pourquoi-lespace-l2mathbb-r" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">4. Pourquoi l’espace <span class="math inline">\(L^2(\mathbb R)\)</span> ?</h1>
+<section id="définition" class="level2">
+<h2 class="anchored" data-anchor-id="définition">4.1 Définition</h2>
+<p>On considère d’abord les fonctions mesurables telles que</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|\psi(x)|^2\,dx&lt;\infty.
+\]</span></p>
+<p>Deux fonctions qui sont égales presque partout sont ensuite identifiées. L’espace obtenu est</p>
+<p><span class="math display">\[
+\boxed{
+L^2(\mathbb R)
+=
+\left\{
+\text{fonctions mesurables de carré intégrable}
+\right\}\big/\text{égalité presque partout}.
+}
+\]</span></p>
+<p>Un élément de <span class="math inline">\(L^2\)</span> est donc une classe d’équivalence, et non une fonction possédant une valeur intrinsèque en chaque point.</p>
+</section>
+<section id="pourquoi-identifier-les-fonctions-égales-presque-partout" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-identifier-les-fonctions-égales-presque-partout">4.2 Pourquoi identifier les fonctions égales presque partout ?</h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+f(x)=0
+\]</span></p>
+<p>pour tout <span class="math inline">\(x\)</span>, et</p>
+<p><span class="math display">\[
+g(x)=
+\begin{cases}
+1,&amp;x=0,\\
+0,&amp;x\neq0.
+\end{cases}
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\|f-g\|_2^2
+=
+\int_{\mathbb R}|f(x)-g(x)|^2\,dx
+=0.
+\]</span></p>
+<p>La norme ne distingue pas <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span>. Les deux fonctions représentent donc le même vecteur de <span class="math inline">\(L^2\)</span>.</p>
+<p>Cette identification est cohérente avec les probabilités : changer une densité sur un ensemble de mesure nulle ne modifie aucune intégrale de probabilité.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Conséquence immédiate">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Conséquence immédiate
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’expression <span class="math inline">\(\psi(x_0)\)</span> n’est pas définie pour un élément arbitraire de <span class="math inline">\(L^2\)</span>.</p>
+<p>Elle ne devient légitime qu’après avoir choisi un représentant suffisamment régulier ou un espace test sur lequel l’évaluation ponctuelle est bien définie.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="exemples-dans-l2mathbb-r" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">5. Exemples dans <span class="math inline">\(L^2(\mathbb R)\)</span></h1>
+<section id="état-uniforme-dans-une-boîte" class="level2">
+<h2 class="anchored" data-anchor-id="état-uniforme-dans-une-boîte">5.1 État uniforme dans une boîte</h2>
+<p>Fixons <span class="math inline">\(a&gt;0\)</span> et posons</p>
+<p><span class="math display">\[
+\psi_a(x)
+=
+C\mathbf 1_{[-a,a]}(x).
+\]</span></p>
+<p>La normalisation impose</p>
+<p><span class="math display">\[
+1
+=
+\int_{\mathbb R}|\psi_a(x)|^2\,dx
+=
+|C|^2\int_{-a}^{a}dx
+=2a|C|^2.
+\]</span></p>
+<p>En choisissant <span class="math inline">\(C&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\psi_a(x)
+=
+\frac{1}{\sqrt{2a}}\mathbf 1_{[-a,a]}(x).
+}
+\]</span></p>
+<p>Pour <span class="math inline">\([u,v]\subset[-a,a]\)</span>,</p>
+<p><span class="math display">\[
+P(X\in[u,v])
+=
+\int_u^v\frac{1}{2a}\,dx
+=
+\frac{v-u}{2a}.
+\]</span></p>
+<p>Par exemple,</p>
+<p><span class="math display">\[
+P(X\in[0,a])=\frac12.
+\]</span></p>
+</section>
+<section id="paquet-gaussien" class="level2">
+<h2 class="anchored" data-anchor-id="paquet-gaussien">5.2 Paquet gaussien</h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+\psi_\sigma(x)
+=
+A\exp\left(-\frac{x^2}{4\sigma^2}\right),
+\qquad \sigma&gt;0.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+|\psi_\sigma(x)|^2
+=
+|A|^2
+\exp\left(-\frac{x^2}{2\sigma^2}\right).
+\]</span></p>
+<p>La formule gaussienne</p>
+<p><span class="math display">\[
+\int_{\mathbb R}
+\exp\left(-\frac{x^2}{2\sigma^2}\right)dx
+=
+\sqrt{2\pi}\,\sigma
+\]</span></p>
+<p>donne</p>
+<p><span class="math display">\[
+|A|^2\sqrt{2\pi}\,\sigma=1.
+\]</span></p>
+<p>En choisissant <span class="math inline">\(A&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\psi_\sigma(x)
+=
+\frac{1}{(2\pi\sigma^2)^{1/4}}
+\exp\left(-\frac{x^2}{4\sigma^2}\right).
+}
+\]</span></p>
+<p>Sa densité de probabilité est</p>
+<p><span class="math display">\[
+|\psi_\sigma(x)|^2
+=
+\frac{1}{\sqrt{2\pi}\sigma}
+\exp\left(-\frac{x^2}{2\sigma^2}\right).
+\]</span></p>
+<p>Elle possède une moyenne nulle et une variance <span class="math inline">\(\sigma^2\)</span>.</p>
+</section>
+<section id="une-exponentielle-normalisée" class="level2">
+<h2 class="anchored" data-anchor-id="une-exponentielle-normalisée">5.3 Une exponentielle normalisée</h2>
+<p>Posons</p>
+<p><span class="math display">\[
+\psi(x)=Ce^{-|x|/a},
+\qquad a&gt;0.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\begin{aligned}
+1
+&amp;=
+|C|^2\int_{\mathbb R}e^{-2|x|/a}\,dx
+\\
+&amp;=
+2|C|^2\int_0^\infty e^{-2x/a}\,dx
+\\
+&amp;=
+2|C|^2\frac a2
+\\
+&amp;=a|C|^2.
+\end{aligned}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\boxed{
+\psi(x)=\frac1{\sqrt a}e^{-|x|/a}.
+}
+\]</span></p>
+</section>
+<section id="deux-non-exemples" class="level2">
+<h2 class="anchored" data-anchor-id="deux-non-exemples">5.4 Deux non-exemples</h2>
+<p>La fonction constante</p>
+<p><span class="math display">\[
+\psi(x)=1
+\]</span></p>
+<p>n’appartient pas à <span class="math inline">\(L^2(\mathbb R)\)</span>, car</p>
+<p><span class="math display">\[
+\int_{\mathbb R}1\,dx=\infty.
+\]</span></p>
+<p>L’onde plane</p>
+<p><span class="math display">\[
+\psi_k(x)=e^{ikx}
+\]</span></p>
+<p>n’appartient pas non plus à <span class="math inline">\(L^2(\mathbb R)\)</span>, puisque</p>
+<p><span class="math display">\[
+|\psi_k(x)|^2=1.
+\]</span></p>
+<p>Elle deviendra plus tard un vecteur généralisé d’impulsion, et non un état normalisable pris isolément.</p>
+</section>
+</section>
+<section id="produit-scalaire-norme-et-géométrie" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">6. Produit scalaire, norme et géométrie</h1>
+<p>Le produit scalaire de <span class="math inline">\(L^2(\mathbb R)\)</span> est</p>
+<p><span class="math display">\[
+\boxed{
+\langle\phi|\psi\rangle
+=
+\int_{\mathbb R}
+\overline{\phi(x)}\psi(x)\,dx.
+}
+\]</span></p>
+<p>La norme associée est</p>
+<p><span class="math display">\[
+\|\psi\|_2
+=
+\sqrt{\langle\psi|\psi\rangle}
+=
+\left(
+\int_{\mathbb R}|\psi(x)|^2\,dx
+\right)^{1/2}.
+\]</span></p>
+<p>Deux états sont orthogonaux lorsque</p>
+<p><span class="math display">\[
+\int_{\mathbb R}
+\overline{\phi(x)}\psi(x)\,dx=0.
+\]</span></p>
+<section id="exemple-deux-cellules-disjointes" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-deux-cellules-disjointes">Exemple : deux cellules disjointes</h2>
+<p>Soient</p>
+<p><span class="math display">\[
+\phi(x)=\mathbf 1_{[0,1]}(x),
+\qquad
+\psi(x)=\mathbf 1_{[2,3]}(x).
+\]</span></p>
+<p>Leurs supports sont disjoints, donc</p>
+<p><span class="math display">\[
+\overline{\phi(x)}\psi(x)=0
+\]</span></p>
+<p>presque partout et</p>
+<p><span class="math display">\[
+\langle\phi|\psi\rangle=0.
+\]</span></p>
+<p>Cette orthogonalité ne vient pas d’une direction géométrique visible dans l’espace ordinaire. Elle vient du produit scalaire fonctionnel.</p>
+</section>
+</section>
+<section id="pourquoi-la-complétude-est-elle-nécessaire" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">7. Pourquoi la complétude est-elle nécessaire ?</h1>
+<section id="une-suite-dapproximations-peut-quitter-lespace-initial" class="level2">
+<h2 class="anchored" data-anchor-id="une-suite-dapproximations-peut-quitter-lespace-initial">7.1 Une suite d’approximations peut quitter l’espace initial</h2>
+<p>Sur <span class="math inline">\([0,1]\)</span>, considérons la fonction discontinue</p>
+<p><span class="math display">\[
+f(x)=\mathbf 1_{[1/2,1]}(x).
+\]</span></p>
+<p>On peut l’approcher par des fonctions continues <span class="math inline">\(f_n\)</span> qui valent <span class="math inline">\(0\)</span> avant <span class="math inline">\(1/2-1/n\)</span>, croissent linéairement sur un intervalle de largeur <span class="math inline">\(2/n\)</span>, puis valent <span class="math inline">\(1\)</span> après <span class="math inline">\(1/2+1/n\)</span>.</p>
+<p>La différence entre <span class="math inline">\(f_n\)</span> et <span class="math inline">\(f\)</span> n’est non nulle que sur un intervalle de longueur <span class="math inline">\(2/n\)</span>, et elle est bornée par <span class="math inline">\(1\)</span>. Ainsi,</p>
+<p><span class="math display">\[
+\|f_n-f\|_2^2
+\leq
+\frac{2}{n}
+\longrightarrow0.
+\]</span></p>
+<p>La suite <span class="math inline">\((f_n)\)</span> est donc de Cauchy pour la norme <span class="math inline">\(L^2\)</span>, mais sa limite n’est pas continue.</p>
+<p>L’espace des fonctions continues n’est pas complet pour la norme <span class="math inline">\(L^2\)</span>.</p>
+</section>
+<section id="définition-dun-espace-de-hilbert" class="level2">
+<h2 class="anchored" data-anchor-id="définition-dun-espace-de-hilbert">7.2 Définition d’un espace de Hilbert</h2>
+<p>Un espace préhilbertien possède un produit scalaire. Il devient un espace de Hilbert lorsqu’il est complet pour la norme associée.</p>
+<p>La complétude signifie :</p>
+<p><span class="math display">\[
+\boxed{
+\text{toute suite de Cauchy converge vers un élément de l’espace.}
+}
+\]</span></p>
+<p>Elle garantit qu’une procédure d’approximation dont les résultats deviennent arbitrairement proches ne produit pas une limite extérieure au cadre des états admissibles.</p>
+<p>L’espace <span class="math inline">\(L^2(\mathbb R)\)</span> est complet. C’est donc un espace de Hilbert.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Compléter ne signifie pas ajouter des valeurs ponctuelles">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Compléter ne signifie pas ajouter des valeurs ponctuelles
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La complétion ajoute des limites pour la norme <span class="math inline">\(L^2\)</span>. Elle n’impose pas qu’un vecteur possède une valeur bien définie en chaque point.</p>
+<p>La norme contrôle des intégrales quadratiques, pas l’évaluation ponctuelle.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="le-cas-intermédiaire-ell2mathbb-n" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">8. Le cas intermédiaire : <span class="math inline">\(\ell^2(\mathbb N)\)</span></h1>
+<p>Avant d’étudier une représentation continue, examinons une infinité dénombrable de coordonnées.</p>
+<section id="définition-1" class="level2">
+<h2 class="anchored" data-anchor-id="définition-1">8.1 Définition</h2>
+<p><span class="math display">\[
+\boxed{
+\ell^2(\mathbb N)
+=
+\left\{
+(c_n)_{n\geq0}\,;\,
+\sum_{n=0}^{\infty}|c_n|^2&lt;\infty
+\right\}.
+}
+\]</span></p>
+<p>Le produit scalaire est</p>
+<p><span class="math display">\[
+\langle d,c\rangle_{\ell^2}
+=
+\sum_{n=0}^{\infty}
+\overline{d_n}c_n,
+\]</span></p>
+<p>et la norme</p>
+<p><span class="math display">\[
+\|c\|_{\ell^2}^2
+=
+\sum_{n=0}^{\infty}|c_n|^2.
+\]</span></p>
+<p>L’espace <span class="math inline">\(\ell^2\)</span> est complet : c’est un espace de Hilbert.</p>
+</section>
+<section id="exemple-géométrique-normalisé" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-géométrique-normalisé">8.2 Exemple géométrique normalisé</h2>
+<p>Soit <span class="math inline">\(0&lt;q&lt;1\)</span> et</p>
+<p><span class="math display">\[
+c_n=Cq^n.
+\]</span></p>
+<p>La normalisation impose</p>
+<p><span class="math display">\[
+1
+=
+\sum_{n=0}^{\infty}|c_n|^2
+=
+|C|^2\sum_{n=0}^{\infty}q^{2n}
+=
+\frac{|C|^2}{1-q^2}.
+\]</span></p>
+<p>En choisissant <span class="math inline">\(C&gt;0\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+c_n=\sqrt{1-q^2}\,q^n.
+}
+\]</span></p>
+<p>Les probabilités</p>
+<p><span class="math display">\[
+P(n)=|c_n|^2=(1-q^2)q^{2n}
+\]</span></p>
+<p>satisfont bien</p>
+<p><span class="math display">\[
+\sum_{n=0}^{\infty}P(n)=1.
+\]</span></p>
+</section>
+<section id="exemple-en-1n1" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-en-1n1">8.3 Exemple en <span class="math inline">\(1/(n+1)\)</span></h2>
+<p>La suite</p>
+<p><span class="math display">\[
+u_n=\frac{C}{n+1}
+\]</span></p>
+<p>appartient à <span class="math inline">\(\ell^2\)</span>, car</p>
+<p><span class="math display">\[
+\sum_{n=0}^{\infty}\frac1{(n+1)^2}
+=
+\frac{\pi^2}{6}.
+\]</span></p>
+<p>La normalisation donne</p>
+<p><span class="math display">\[
+|C|^2\frac{\pi^2}{6}=1,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\boxed{
+u_n=\frac{\sqrt6}{\pi(n+1)}.
+}
+\]</span></p>
+</section>
+<section id="une-suite-qui-tend-vers-zéro-sans-appartenir-à-ell2" class="level2">
+<h2 class="anchored" data-anchor-id="une-suite-qui-tend-vers-zéro-sans-appartenir-à-ell2">8.4 Une suite qui tend vers zéro sans appartenir à <span class="math inline">\(\ell^2\)</span></h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+v_n=\frac1{\sqrt{n+1}}.
+\]</span></p>
+<p>On a bien</p>
+<p><span class="math display">\[
+v_n\longrightarrow0,
+\]</span></p>
+<p>mais</p>
+<p><span class="math display">\[
+\sum_{n=0}^{\infty}|v_n|^2
+=
+\sum_{n=0}^{\infty}\frac1{n+1}
+\]</span></p>
+<p>diverge.</p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+\text{tendre vers zéro ne suffit pas pour appartenir à }\ell^2.
+}
+\]</span></p>
+</section>
+</section>
+<section id="bases-hilbertiennes-et-séries-convergentes" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">9. Bases hilbertiennes et séries convergentes</h1>
+<section id="famille-orthonormée-complète" class="level2">
+<h2 class="anchored" data-anchor-id="famille-orthonormée-complète">9.1 Famille orthonormée complète</h2>
+<p>Une famille <span class="math inline">\((e_n)_{n\in\mathbb N}\)</span> est orthonormée si</p>
+<p><span class="math display">\[
+\langle e_n,e_m\rangle=\delta_{nm}.
+\]</span></p>
+<p>Elle est complète si le seul vecteur orthogonal à tous les <span class="math inline">\(e_n\)</span> est le vecteur nul.</p>
+<p>Dans ce cas, chaque <span class="math inline">\(\psi\)</span> possède le développement</p>
+<p><span class="math display">\[
+\boxed{
+\psi
+=
+\sum_{n=0}^{\infty}
+\langle e_n,\psi\rangle e_n,
+}
+\]</span></p>
+<p>où la convergence est une convergence en norme :</p>
+<p><span class="math display">\[
+\left\|
+\psi-
+\sum_{n=0}^{N}
+\langle e_n,\psi\rangle e_n
+\right\|
+\longrightarrow0.
+\]</span></p>
+<p>La famille <span class="math inline">\((e_n)\)</span> est alors appelée <strong>base hilbertienne</strong>.</p>
+</section>
+<section id="parseval" class="level2">
+<h2 class="anchored" data-anchor-id="parseval">9.2 Parseval</h2>
+<p>Pour une base hilbertienne,</p>
+<p><span class="math display">\[
+\boxed{
+\|\psi\|^2
+=
+\sum_{n=0}^{\infty}
+|\langle e_n,\psi\rangle|^2.
+}
+\]</span></p>
+<p>Cette égalité montre que les coordonnées</p>
+<p><span class="math display">\[
+c_n=\langle e_n,\psi\rangle
+\]</span></p>
+<p>forment une suite de <span class="math inline">\(\ell^2\)</span>.</p>
+</section>
+<section id="base-hilbertienne-et-base-de-hamel" class="level2">
+<h2 class="anchored" data-anchor-id="base-hilbertienne-et-base-de-hamel">9.3 Base hilbertienne et base de Hamel</h2>
+<p>Une base de Hamel exige qu’un vecteur soit une <strong>combinaison linéaire finie</strong> de vecteurs de base.</p>
+<p>Une base hilbertienne autorise une série infinie convergente en norme.</p>
+<p>En dimension infinie, cette différence est essentielle. La base canonique</p>
+<p><span class="math display">\[
+e_0=(1,0,0,\ldots),
+\quad
+e_1=(0,1,0,\ldots),
+\quad\ldots
+\]</span></p>
+<p>est une base hilbertienne de <span class="math inline">\(\ell^2\)</span>, mais ce n’est pas une base de Hamel : une suite possédant une infinité de composantes non nulles n’est pas une combinaison finie des <span class="math inline">\(e_n\)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Point d'étape de la voie physique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Point d’étape de la voie physique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les sections 1 à 9 suffisent pour comprendre pourquoi une fonction d’onde vit dans <span class="math inline">\(L^2\)</span>, comment une probabilité porte sur une région et en quel sens une base hilbertienne reconstruit un état.</p>
+<p>Les sections 10 et 11 énoncent ensuite la surprise structurelle : tous les Hilbert séparables infinis ont la même géométrie abstraite. Comme cette idée mérite mieux qu’une parenthèse, sa construction complète est désormais proposée dans le mini-carnet <a href="../../semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html"><strong>Il n’y a que deux types d’espaces de Hilbert</strong></a>.</p>
+<p>Après cette annexe, la voie physique peut lire la section 12 puis la section 13.1, avant de poursuivre avec le <a href="../../semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html">carnet 13 sur position, impulsion et Fourier</a>. Les sections 13.2 à 16 appartiennent à la voie rigoureuse.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="la-surprise-structurelle" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">10. La surprise structurelle</h1>
+<p>Nous avons rencontré trois écritures apparemment très différentes : les colonnes de <span class="math inline">\(\mathbb C^N\)</span>, les suites de <span class="math inline">\(\ell^2(\mathbb N)\)</span> et les fonctions de <span class="math inline">\(L^2(\mathbb R)\)</span>. La variable continue <span class="math inline">\(x\)</span> pourrait faire croire que le dernier espace possède une base orthonormée non dénombrable.</p>
+<p>La bonne quantité à compter n’est pourtant pas le nombre de points sur lesquels une représentation est écrite, mais le nombre de directions d’une base orthonormée complète.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Le résultat qui change la lecture de la dimension infinie">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Le résultat qui change la lecture de la dimension infinie
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>À isomorphisme unitaire près, un espace de Hilbert complexe séparable non nul est isomorphe à <span class="math inline">\(\mathbb C^N\)</span> en dimension finie, ou à <span class="math inline">\(\ell^2(\mathbb N)\)</span> en dimension infinie.</p>
+<p>Il s’agit de deux régimes, et non de deux espaces au sens littéral : chaque dimension finie <span class="math inline">\(N\)</span> reste différente. Sans séparabilité, d’autres cardinalités de bases orthonormées apparaissent.</p>
+</div>
+</div>
+<p>Cette classification affirme que tous les Hilbert séparables infinis ont la même géométrie abstraite. Elle ne dit pas que leurs représentations, leurs observables ou leurs interprétations physiques sont identiques.</p>
+</section>
+<section id="le-cas-l2mathbb-r-en-une-page" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">11. Le cas <span class="math inline">\(L^2(\mathbb R)\)</span> en une page</h1>
+<p>L’espace <span class="math inline">\(L^2(\mathbb R)\)</span> est séparable et de dimension infinie. Il est donc unitairement isomorphe à <span class="math inline">\(\ell^2(\mathbb N)\)</span>.</p>
+<p>Pour rendre l’isomorphisme concret, choisissons une base hilbertienne orthonormée <span class="math inline">\((h_n)\)</span> de <span class="math inline">\(L^2(\mathbb R)\)</span>, par exemple les fonctions de Hermite. L’application d’analyse</p>
+<p><span class="math display">\[
+U\psi
+=
+\bigl(
+\langle h_0|\psi\rangle,
+\langle h_1|\psi\rangle,\ldots
+\bigr)
+\]</span></p>
+<p>transforme la fonction en une suite. Parseval donne</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\sum_{n=0}^{\infty}
+|\langle h_n|\psi\rangle|^2,
+\]</span></p>
+<p>donc <span class="math inline">\(U\)</span> conserve la norme. Réciproquement,</p>
+<p><span class="math display">\[
+(c_n)
+\longmapsto
+\sum_{n=0}^{\infty}c_nh_n
+\]</span></p>
+<p>reconstruit la fonction avec convergence dans <span class="math inline">\(L^2\)</span>.</p>
+<p>La fonction et la suite sont ainsi deux systèmes de coordonnées pour le même vecteur. La représentation <span class="math inline">\(L^2(\mathbb R)\)</span> reste néanmoins précieuse parce qu’elle rend la position et la localisation transparentes, alors que la suite rend d’autres opérateurs plus simples.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Mini-carnet annexe — faire de ce résultat le sujet central">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Mini-carnet annexe — faire de ce résultat le sujet central
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le carnet principal n’utilisera désormais que cette conclusion. Les définitions, les démonstrations pour <span class="math inline">\(L^2\)</span>, <span class="math inline">\(\ell^2\)</span> et <span class="math inline">\(\mathbb C^N\)</span>, les exemples, les applications et des exercices guidés sont rassemblés dans l’annexe autonome :</p>
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html"><strong>Il n’y a que deux types d’espaces de Hilbert</strong></a></p>
+</div>
+</div>
+</section>
+<section id="objet-abstrait-coordonnées-discrètes-et-représentation-en-position" class="level1 parcours-section" data-parcours="physique mathematique">
+<h1 class="parcours-section" data-parcours="physique mathematique">12. Objet abstrait, coordonnées discrètes et représentation en position</h1>
+<p>L’annexe sur la classification a relié explicitement une fonction et une suite. Revenons maintenant à l’état lui-même afin de distinguer trois niveaux que la notation confond facilement.</p>
+<p>Notons l’espace abstrait des états par <span class="math inline">\(\mathcal H\)</span>.</p>
+<p>Une base hilbertienne <span class="math inline">\((|e_n\rangle)\)</span> fournit la représentation discrète</p>
+<p><span class="math display">\[
+|\psi\rangle
+\longmapsto
+(c_n),
+\qquad
+c_n=\langle e_n|\psi\rangle.
+\]</span></p>
+<p>Une représentation en position fournit une fonction</p>
+<p><span class="math display">\[
+|\psi\rangle
+\longmapsto
+\psi(x).
+\]</span></p>
+<p>Ces deux représentations sont reliées par</p>
+<p><span class="math display">\[
+\psi(x)
+=
+\sum_{n=0}^{\infty}c_ne_n(x),
+\]</span></p>
+<p>où la somme converge dans <span class="math inline">\(L^2\)</span>.</p>
+<p>La fonction <span class="math inline">\(\psi(x)\)</span> n’est pas une collection arbitraire de nombres indépendants. Elle est soumise à la condition</p>
+<p><span class="math display">\[
+\int|\psi(x)|^2dx&lt;\infty,
+\]</span></p>
+<p>et elle est entièrement déterminée, au sens <span class="math inline">\(L^2\)</span>, par la suite dénombrable <span class="math inline">\((c_n)\)</span>.</p>
+</section>
+<section id="le-paradoxe-apparent-de-la-base-continue" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">13. Le paradoxe apparent de la « base continue »</h1>
+<p>On écrit pourtant couramment</p>
+<p><span class="math display">\[
+\psi(x)=\langle x|\psi\rangle
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int_{\mathbb R}
+|x\rangle\langle x|\psi\rangle\,dx.
+\]</span></p>
+<p>La famille semble indexée par tous les réels. Comment cette écriture est-elle compatible avec</p>
+<p><span class="math display">\[
+\mathcal H\simeq\ell^2(\mathbb N) ?
+\]</span></p>
+<p>La réponse comporte trois points.</p>
+<section id="les-symboles-xrangle-ne-sont-pas-dans-l2" class="level2 parcours-section" data-parcours="physique mathematique">
+<h2 class="parcours-section anchored" data-parcours="physique mathematique" data-anchor-id="les-symboles-xrangle-ne-sont-pas-dans-l2">13.1 Les symboles <span class="math inline">\(|x\rangle\)</span> ne sont pas dans <span class="math inline">\(L^2\)</span></h2>
+<p>Une famille orthonormée d’un Hilbert séparable est nécessairement au plus dénombrable.</p>
+<p>Si les <span class="math inline">\(|x\rangle\)</span> étaient de vrais vecteurs normalisés de <span class="math inline">\(L^2(\mathbb R)\)</span> satisfaisant une orthogonalité pour <span class="math inline">\(x\neq x'\)</span>, ils formeraient une famille orthonormée non dénombrable. Cela contredirait la séparabilité.</p>
+<p>La résolution est simple :</p>
+<p><span class="math display">\[
+\boxed{
+|x\rangle\notin L^2(\mathbb R).
+}
+\]</span></p>
+<p>Les <span class="math inline">\(|x\rangle\)</span> sont des vecteurs généralisés. Ils ne constituent donc pas une base hilbertienne de <span class="math inline">\(L^2\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Sortie de la voie physique dans ce carnet">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Sortie de la voie physique dans ce carnet
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La règle de prudence indispensable est maintenant acquise : <span class="math inline">\(|x\rangle\)</span> n’est pas un vecteur normalisable de <span class="math inline">\(L^2\)</span>. La formulation spectrale et la construction par espaces tests qui suivent appartiennent à la voie rigoureuse ; elles seront systématisées dans les carnets 12 et 14.</p>
+</div>
+</div>
+</section>
+<section id="la-décomposition-fondamentale-est-une-décomposition-spectrale" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="la-décomposition-fondamentale-est-une-décomposition-spectrale">13.2 La décomposition fondamentale est une décomposition spectrale</h2>
+<p>Pour un ensemble mesurable <span class="math inline">\(A\subset\mathbb R\)</span>, définissons</p>
+<p><span class="math display">\[
+(E(A)\psi)(x)
+=
+\mathbf 1_A(x)\psi(x).
+\]</span></p>
+<p>L’opérateur <span class="math inline">\(E(A)\)</span> projette l’état sur la partie située dans <span class="math inline">\(A\)</span>. Il vérifie notamment</p>
+<p><span class="math display">\[
+E(\mathbb R)=I,
+\]</span></p>
+<p><span class="math display">\[
+E(A)^2=E(A),
+\]</span></p>
+<p>et, pour des ensembles disjoints <span class="math inline">\(A_j\)</span>,</p>
+<p><span class="math display">\[
+E\left(\bigcup_jA_j\right)
+=
+\sum_jE(A_j)
+\]</span></p>
+<p>au sens de la convergence forte.</p>
+<p>La famille <span class="math inline">\(A\mapsto E(A)\)</span> est une <strong>mesure à valeurs projecteurs</strong>.</p>
+<p>La probabilité de position est</p>
+<p><span class="math display">\[
+\boxed{
+P_\psi(X\in A)
+=
+\langle\psi|E(A)|\psi\rangle
+=
+\int_A|\psi(x)|^2\,dx.
+}
+\]</span></p>
+<p>La véritable résolution continue de l’identité est</p>
+<p><span class="math display">\[
+\boxed{
+I
+=
+\int_{\mathbb R}E(dx).
+}
+\]</span></p>
+<p>La notation</p>
+<p><span class="math display">\[
+E(dx)
+\sim
+|x\rangle\langle x|\,dx
+\]</span></p>
+<p>est un raccourci de Dirac. Elle ne décrit pas une intégrale ordinaire de projecteurs de rang un appartenant à <span class="math inline">\(L^2\)</span>.</p>
+</section>
+<section id="lintégrale-continue-est-une-identité-faible" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="lintégrale-continue-est-une-identité-faible">13.3 L’intégrale continue est une identité faible</h2>
+<p>Choisissons un espace test régulier <span class="math inline">\(\Phi\)</span>, par exemple</p>
+<p><span class="math display">\[
+\Phi=\mathcal S(\mathbb R).
+\]</span></p>
+<p>Pour <span class="math inline">\(\psi\in\Phi\)</span>, l’écriture</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int_{\mathbb R}
+\psi(x)|x\rangle\,dx
+\]</span></p>
+<p>signifie que les deux côtés donnent le même résultat lorsqu’ils sont testés contre tout bra test <span class="math inline">\(\langle\phi|\)</span> avec <span class="math inline">\(\phi\in\Phi\)</span> :</p>
+<p><span class="math display">\[
+\boxed{
+\langle\phi|\psi\rangle
+=
+\int_{\mathbb R}
+\langle\phi|x\rangle
+\langle x|\psi\rangle\,dx.
+}
+\]</span></p>
+<p>Dans la représentation en position,</p>
+<p><span class="math display">\[
+\langle\phi|x\rangle
+=
+\overline{\phi(x)},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle x|\psi\rangle
+=
+\psi(x).
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\int_{\mathbb R}
+\langle\phi|x\rangle
+\langle x|\psi\rangle\,dx
+=
+\int_{\mathbb R}
+\overline{\phi(x)}\psi(x)\,dx
+=
+\langle\phi|\psi\rangle.
+\]</span></p>
+<p>L’intégrale reconstruit donc le vecteur au sens faible, c’est-à-dire par toutes ses amplitudes contre des vecteurs tests.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Pourquoi il n’y a aucune contradiction avec $\ell^2$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pourquoi il n’y a aucune contradiction avec <span class="math inline">\(\ell^2\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La base hilbertienne <span class="math inline">\((e_n)\)</span> est une famille dénombrable de vrais vecteurs de <span class="math inline">\(\mathcal H\)</span> :</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\sum_n c_n|e_n\rangle
+\]</span></p>
+<p>avec convergence en norme.</p>
+<p>La famille <span class="math inline">\((|x\rangle)_{x\in\mathbb R}\)</span> est une famille continue de vecteurs généralisés extérieurs à <span class="math inline">\(\mathcal H\)</span> :</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int\psi(x)|x\rangle\,dx
+\]</span></p>
+<p>au sens faible ou spectral.</p>
+<p>Les deux écritures n’utilisent ni le même type d’objets, ni le même mode de convergence. Elles peuvent donc coexister.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="où-vivent-le-bra-et-le-ket-de-position" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">14. Où vivent le bra et le ket de position ?</h1>
+<p>Cette section fixe les types sans développer encore toute la théorie des bases impropres.</p>
+<p>Choisissons</p>
+<p><span class="math display">\[
+\Phi=\mathcal S(\mathbb R)
+\subset
+L^2(\mathbb R).
+\]</span></p>
+<section id="le-bra-de-position" class="level2">
+<h2 class="anchored" data-anchor-id="le-bra-de-position">14.1 Le bra de position</h2>
+<p>Fixons <span class="math inline">\(x'\in\mathbb R\)</span>. Le bra de position agit sur un ket test <span class="math inline">\(\varphi\in\Phi\)</span> par évaluation :</p>
+<p><span class="math display">\[
+\boxed{
+\langle x'|\varphi\rangle
+=
+\varphi(x').
+}
+\]</span></p>
+<p>C’est la distribution de Dirac au point <span class="math inline">\(x'\)</span> :</p>
+<p><span class="math display">\[
+\boxed{
+\langle x'|
+=
+\delta_{x'}
+\in\Phi'.
+}
+\]</span></p>
+</section>
+<section id="lespace-conjugué-overlinephi" class="level2">
+<h2 class="anchored" data-anchor-id="lespace-conjugué-overlinephi">14.2 L’espace conjugué <span class="math inline">\(\overline\Phi\)</span></h2>
+<p>À un ket test <span class="math inline">\(|\varphi\rangle\)</span> correspond le bra test <span class="math inline">\(\langle\varphi|\)</span>.</p>
+<p>L’ensemble des bras tests est naturellement identifié à l’espace vectoriel conjugué</p>
+<p><span class="math display">\[
+\overline\Phi.
+\]</span></p>
+<p>Cette conjugaison permet de conserver une application linéaire malgré l’antilinearité du premier argument du produit scalaire.</p>
+<p>Un ket ordinaire <span class="math inline">\(|\psi\rangle\in L^2\)</span> définit ainsi une forme linéaire sur <span class="math inline">\(\overline\Phi\)</span> :</p>
+<p><span class="math display">\[
+J_\psi(\overline\varphi)
+=
+\langle\varphi|\psi\rangle.
+\]</span></p>
+<p>On obtient l’inclusion</p>
+<p><span class="math display">\[
+\Phi
+\subset
+L^2(\mathbb R)
+\subset
+(\overline\Phi)'.
+\]</span></p>
+</section>
+<section id="le-ket-de-position" class="level2">
+<h2 class="anchored" data-anchor-id="le-ket-de-position">14.3 Le ket de position</h2>
+<p>Le ket généralisé de position est une forme linéaire sur les bras tests :</p>
+<p><span class="math display">\[
+\boxed{
+|x'\rangle
+\in
+(\overline\Phi)'.
+}
+\]</span></p>
+<p>Son action est</p>
+<p><span class="math display">\[
+\boxed{
+\langle\varphi|x'\rangle
+=
+\overline{\varphi(x')}.
+}
+\]</span></p>
+<p>La même distribution <span class="math inline">\(\delta_{x'}\)</span> représente cette action lorsqu’elle est appliquée au représentant conjugué :</p>
+<p><span class="math display">\[
+\boxed{
+\langle\varphi|x'\rangle
+=
+\delta_{x'}(\overline\varphi)
+=
+\overline{\varphi(x')}.
+}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle x'|&amp;\in\Phi',
+&amp;
+\langle x'|\varphi\rangle&amp;=\varphi(x'),
+\\[2mm]
+|x'\rangle&amp;\in(\overline\Phi)',
+&amp;
+\langle\varphi|x'\rangle&amp;=\overline{\varphi(x')}.
+\end{aligned}
+\]</span></p>
+<p>Le bra agit sur les kets tests. Le ket agit sur les bras tests conjugués.</p>
+</section>
+</section>
+<section id="la-représentation-en-position-de-xrangle" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">15. La représentation en position de <span class="math inline">\(|x'\rangle\)</span></h1>
+<p>La représentation en position d’un ket ordinaire est</p>
+<p><span class="math display">\[
+\psi(x)=\langle x|\psi\rangle.
+\]</span></p>
+<p>Pour le ket généralisé <span class="math inline">\(|x'\rangle\)</span>, cette représentation est une distribution en la variable <span class="math inline">\(x\)</span>.</p>
+<p>On la définit par son action sur toute fonction test <span class="math inline">\(\eta\in\Phi\)</span> :</p>
+<p><span class="math display">\[
+\left\langle
+\langle x|x'\rangle,
+\eta
+\right\rangle
+:=
+\langle\overline\eta|x'\rangle.
+\]</span></p>
+<p>Par définition du ket de position,</p>
+<p><span class="math display">\[
+\langle\overline\eta|x'\rangle
+=
+\eta(x').
+\]</span></p>
+<p>Or la distribution <span class="math inline">\(\delta_{x'}\)</span> est caractérisée par</p>
+<p><span class="math display">\[
+\langle\delta_{x'},\eta\rangle
+=
+\eta(x').
+\]</span></p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+\boxed{
+\langle x|x'\rangle
+=
+\delta_{x'}
+}
+\]</span></p>
+<p>au sens des distributions en la variable <span class="math inline">\(x\)</span>.</p>
+<p>Cette identité ne représente pas un produit scalaire ordinaire entre deux vecteurs de <span class="math inline">\(L^2\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Pont avec le carnet de mathématiques sur les bases impropres">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pont avec le carnet de mathématiques sur les bases impropres
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le présent carnet établit seulement les points nécessaires à la transition vers le spectre continu :</p>
+<ul>
+<li><span class="math inline">\(|x'\rangle\notin L^2\)</span> ;</li>
+<li><span class="math inline">\(\langle x'|\in\Phi'\)</span> ;</li>
+<li><span class="math inline">\(|x'\rangle\in(\overline\Phi)'\)</span> ;</li>
+<li>la représentation en position de <span class="math inline">\(|x'\rangle\)</span> est <span class="math inline">\(\delta_{x'}\)</span> ;</li>
+<li>la résolution continue est faible ou spectrale.</li>
+</ul>
+<p>Le carnet de mathématiques <strong>« Les bases impropres — États généralisés de position et d’impulsion »</strong> développe le triplet de Gelfand, les actions duales, les états d’impulsion et les noyaux d’opérateurs.</p>
+</div>
+</div>
+</section>
+<section id="vérification-rigoureuse-de-la-décomposition-continue" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">16. Vérification rigoureuse de la décomposition continue</h1>
+<p>Pour <span class="math inline">\(\psi\in\Phi\)</span>, définissons un élément généralisé <span class="math inline">\(F_\psi\in(\overline\Phi)'\)</span> par</p>
+<p><span class="math display">\[
+F_\psi(\overline\varphi)
+=
+\int_{\mathbb R}
+\overline{\varphi(x)}\psi(x)\,dx.
+\]</span></p>
+<p>Mais le plongement du ket ordinaire <span class="math inline">\(|\psi\rangle\)</span> dans <span class="math inline">\((\overline\Phi)'\)</span> est précisément</p>
+<p><span class="math display">\[
+J_\psi(\overline\varphi)
+=
+\langle\varphi|\psi\rangle
+=
+\int_{\mathbb R}
+\overline{\varphi(x)}\psi(x)\,dx.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+F_\psi=J_\psi.
+\]</span></p>
+<p>L’écriture</p>
+<p><span class="math display">\[
+\boxed{
+|\psi\rangle
+=
+\int_{\mathbb R}
+\psi(x)|x\rangle\,dx
+}
+\]</span></p>
+<p>signifie exactement que, pour tout <span class="math inline">\(\varphi\in\Phi\)</span>,</p>
+<p><span class="math display">\[
+\left\langle
+\varphi
+\left|
+\int_{\mathbb R}
+\psi(x)|x\rangle\,dx
+\right.
+\right\rangle
+=
+\int_{\mathbb R}
+\psi(x)\langle\varphi|x\rangle\,dx
+=
+\langle\varphi|\psi\rangle.
+\]</span></p>
+<p>La famille continue n’ajoute donc pas une seconde dimension à l’espace. Elle fournit une représentation distributionnelle de la même identité.</p>
+</section>
+<section id="mini-lab-python-du-détecteur-discret-à-la-densité-continue" class="level1 parcours-section" data-parcours="physique">
+<h1 class="parcours-section" data-parcours="physique">17. Mini-lab Python : du détecteur discret à la densité continue</h1>
+<p>Le but du mini-lab est de vérifier numériquement</p>
+<p><span class="math display">\[
+|c_k|^2
+\simeq
+|\psi(x_k)|^2\Delta x
+\]</span></p>
+<p>et la convergence de la somme discrète vers l’intégrale.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: discretisation-gaussienne</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Une densité gaussienne et les probabilités attribuées à des cellules de largeur finie."</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> psi(x):</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="dv">2</span> <span class="op">*</span> np.pi <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span>) <span class="op">**</span> (<span class="op">-</span><span class="fl">0.25</span>) <span class="op">*</span> np.exp(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">-</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">4</span> <span class="op">*</span> sigma<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>x_dense <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">4000</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>density <span class="op">=</span> np.<span class="bu">abs</span>(psi(x_dense)) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>edges <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">31</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>centers <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (edges[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> edges[<span class="dv">1</span>:])</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>dx <span class="op">=</span> edges[<span class="dv">1</span>] <span class="op">-</span> edges[<span class="dv">0</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Approximation par la valeur au centre.</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>cell_prob_midpoint <span class="op">=</span> np.<span class="bu">abs</span>(psi(centers)) <span class="op">**</span> <span class="dv">2</span> <span class="op">*</span> dx</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>plt.plot(x_dense, density, label<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="cf">|</span><span class="er">\</span><span class="vs">psi</span><span class="kw">(</span><span class="vs">x</span><span class="kw">)</span><span class="cf">|</span><span class="dv">^</span><span class="vs">2</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>plt.bar(</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    centers,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    cell_prob_midpoint <span class="op">/</span> dx,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    width<span class="op">=</span><span class="fl">0.9</span> <span class="op">*</span> dx,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    alpha<span class="op">=</span><span class="fl">0.35</span>,</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"densité par cellule"</span>,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"position x"</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"densité de probabilité"</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Somme discrète sur [-5,5] :"</span>, cell_prob_midpoint.<span class="bu">sum</span>())</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Intégrale numérique sur [-5,5] :"</span>, np.trapz(density, x_dense))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="vérifier-léchelle-en-sqrtdelta-x" class="level2">
+<h2 class="anchored" data-anchor-id="vérifier-léchelle-en-sqrtdelta-x">17.1 Vérifier l’échelle en <span class="math inline">\(\sqrt{\Delta x}\)</span></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: amplitudes-cellules</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number_of_cells <span class="kw">in</span> [<span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">500</span>]:</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    edges <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">6</span>, <span class="dv">6</span>, number_of_cells <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    centers <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (edges[:<span class="op">-</span><span class="dv">1</span>] <span class="op">+</span> edges[<span class="dv">1</span>:])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    dx <span class="op">=</span> edges[<span class="dv">1</span>] <span class="op">-</span> edges[<span class="dv">0</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> psi(centers) <span class="op">*</span> np.sqrt(dx)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"N=</span><span class="sc">{</span>number_of_cells<span class="sc">:3d}</span><span class="ss">, "</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f"somme |c_k|^2=</span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">sum</span>(np.<span class="bu">abs</span>(c)<span class="op">**</span><span class="dv">2</span>)<span class="sc">:.8f}</span><span class="ss">"</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lorsque la grille est raffinée, la somme tend vers <span class="math inline">\(1\)</span>.</p>
+</section>
+</section>
+<section id="mini-lab-python-exemples-dans-ell2" class="level1 parcours-section" data-parcours="mathematique">
+<h1 class="parcours-section" data-parcours="mathematique">18. Mini-lab Python : exemples dans <span class="math inline">\(\ell^2\)</span></h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: suites-l2</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Décroissance des probabilités pour une suite géométrique normalisée."</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="fl">0.75</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.arange(<span class="dv">30</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> np.sqrt(<span class="dv">1</span> <span class="op">-</span> q<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> q<span class="op">**</span>n</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>probabilities <span class="op">=</span> np.<span class="bu">abs</span>(c) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Somme partielle des probabilités :"</span>, probabilities.<span class="bu">sum</span>())</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Masse manquante exacte :"</span>, q <span class="op">**</span> (<span class="dv">2</span> <span class="op">*</span> <span class="bu">len</span>(n)))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>plt.stem(n, probabilities)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"indice n"</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="cf">|</span><span class="vs">c_n</span><span class="cf">|</span><span class="dv">^</span><span class="vs">2</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La somme affichée est inférieure à <span class="math inline">\(1\)</span> parce que le graphique est tronqué à <span class="math inline">\(n=29\)</span>. La masse restante vaut exactement</p>
+<p><span class="math display">\[
+q^{60}.
+\]</span></p>
+</section>
+<section id="exercices" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">19. Exercices</h1>
+<section id="exercice-1-suite-géométrique" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-1-suite-géométrique">Exercice 1 — Suite géométrique</h2>
+<p>Soit <span class="math inline">\(q\in\mathbb C\)</span> avec <span class="math inline">\(|q|&lt;1\)</span> et</p>
+<p><span class="math display">\[
+c_n=Cq^n.
+\]</span></p>
+<ol type="1">
+<li>Déterminer <span class="math inline">\(|C|\)</span> pour que <span class="math inline">\((c_n)\)</span> soit normalisée dans <span class="math inline">\(\ell^2\)</span>.</li>
+<li>Calculer la probabilité totale des indices <span class="math inline">\(n\geq N\)</span>.</li>
+<li>Que se passe-t-il lorsque <span class="math inline">\(|q|\to1^-\)</span> ?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On a</p>
+<p><span class="math display">\[
+\sum_{n=0}^{\infty}|c_n|^2
+=
+|C|^2\sum_{n=0}^{\infty}|q|^{2n}
+=
+\frac{|C|^2}{1-|q|^2}.
+\]</span></p>
+<p>La normalisation impose</p>
+<p><span class="math display">\[
+|C|=\sqrt{1-|q|^2}.
+\]</span></p>
+<p>La probabilité de la queue est</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(n\geq N)
+&amp;=
+(1-|q|^2)
+\sum_{n=N}^{\infty}|q|^{2n}
+\\
+&amp;=
+(1-|q|^2)
+\frac{|q|^{2N}}{1-|q|^2}
+\\
+&amp;=
+|q|^{2N}.
+\end{aligned}
+\]</span></p>
+<p>Lorsque <span class="math inline">\(|q|\to1^-\)</span>, la distribution s’étale sur des indices de plus en plus grands. Pour tout indice fixé, la probabilité tend vers zéro, mais la somme totale reste égale à <span class="math inline">\(1\)</span> pour chaque <span class="math inline">\(|q|&lt;1\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-critère-pour-une-suite-de-puissances" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-2-critère-pour-une-suite-de-puissances">Exercice 2 — Critère pour une suite de puissances</h2>
+<p>Pour <span class="math inline">\(\alpha&gt;0\)</span>, étudier l’appartenance à <span class="math inline">\(\ell^2\)</span> de</p>
+<p><span class="math display">\[
+u_n=\frac1{(n+1)^\alpha}.
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On calcule</p>
+<p><span class="math display">\[
+\sum_{n=0}^{\infty}|u_n|^2
+=
+\sum_{n=0}^{\infty}
+\frac1{(n+1)^{2\alpha}}.
+\]</span></p>
+<p>Une série de Riemann <span class="math inline">\(\sum n^{-p}\)</span> converge si et seulement si <span class="math inline">\(p&gt;1\)</span>. Il faut donc</p>
+<p><span class="math display">\[
+2\alpha&gt;1.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+u\in\ell^2
+\quad\Longleftrightarrow\quad
+\alpha&gt;\frac12.
+}
+\]</span></p>
+<p>Le cas <span class="math inline">\(\alpha=1/2\)</span> est le seuil divergent.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-3-état-triangulaire-dans-une-boîte" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-3-état-triangulaire-dans-une-boîte">Exercice 3 — État triangulaire dans une boîte</h2>
+<p>Définissons</p>
+<p><span class="math display">\[
+\psi(x)
+=
+C(a-|x|)\mathbf 1_{[-a,a]}(x),
+\qquad a&gt;0.
+\]</span></p>
+<ol type="1">
+<li>Déterminer <span class="math inline">\(C&gt;0\)</span> pour normaliser l’état.</li>
+<li>Calculer <span class="math inline">\(P(X\geq0)\)</span>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Par symétrie,</p>
+<p><span class="math display">\[
+\begin{aligned}
+1
+&amp;=
+2C^2\int_0^a(a-x)^2dx
+\\
+&amp;=
+2C^2\left[\frac{(a-x)^3}{-3}\right]_0^a
+\\
+&amp;=
+2C^2\frac{a^3}{3}.
+\end{aligned}
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+C=\sqrt{\frac{3}{2a^3}}.
+\]</span></p>
+<p>La densité est paire. La moitié de la probabilité se trouve sur chaque demi-axe :</p>
+<p><span class="math display">\[
+P(X\geq0)=\frac12.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-4-deux-représentants-du-même-état" class="level2 parcours-section" data-parcours="physique mathematique">
+<h2 class="parcours-section anchored" data-parcours="physique mathematique" data-anchor-id="exercice-4-deux-représentants-du-même-état">Exercice 4 — Deux représentants du même état</h2>
+<p>Soit <span class="math inline">\(f\in L^2(\mathbb R)\)</span> et définissons</p>
+<p><span class="math display">\[
+g(x)=
+\begin{cases}
+f(x),&amp;x\neq0,\\
+10^6,&amp;x=0.
+\end{cases}
+\]</span></p>
+<p>Montrer que <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> représentent le même élément de <span class="math inline">\(L^2\)</span>. Peut-on en déduire que l’évaluation en <span class="math inline">\(0\)</span> est bien définie sur <span class="math inline">\(L^2\)</span> ?</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Les deux fonctions diffèrent seulement sur l’ensemble <span class="math inline">\(\{0\}\)</span>, de mesure nulle. Par conséquent,</p>
+<p><span class="math display">\[
+\|f-g\|_2^2
+=
+\int_{\mathbb R}|f-g|^2dx
+=0.
+\]</span></p>
+<p>Elles représentent le même vecteur de <span class="math inline">\(L^2\)</span>.</p>
+<p>Mais leurs valeurs au point <span class="math inline">\(0\)</span> peuvent être différentes. L’expression « valeur du vecteur <span class="math inline">\(L^2\)</span> en <span class="math inline">\(0\)</span> » dépend donc du représentant choisi et n’est pas bien définie.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-5-base-de-cellules" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="exercice-5-base-de-cellules">Exercice 5 — Base de cellules</h2>
+<p>Soient des intervalles disjoints <span class="math inline">\(I_k\)</span> de même longueur <span class="math inline">\(\Delta x\)</span> et</p>
+<p><span class="math display">\[
+\chi_k
+=
+\frac1{\sqrt{\Delta x}}\mathbf 1_{I_k}.
+\]</span></p>
+<ol type="1">
+<li>Vérifier que les <span class="math inline">\(\chi_k\)</span> sont orthonormées.</li>
+<li>Pour <span class="math inline">\(\psi=\sum_kc_k\chi_k\)</span>, vérifier que</li>
+</ol>
+<p><span class="math display">\[
+\|\psi\|_2^2=\sum_k|c_k|^2.
+\]</span></p>
+<ol start="3" type="1">
+<li>Calculer la probabilité de la cellule <span class="math inline">\(I_j\)</span>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pour <span class="math inline">\(j\neq k\)</span>, les supports sont disjoints, donc</p>
+<p><span class="math display">\[
+\langle\chi_j,\chi_k\rangle=0.
+\]</span></p>
+<p>Pour <span class="math inline">\(j=k\)</span>,</p>
+<p><span class="math display">\[
+\|\chi_k\|_2^2
+=
+\frac1{\Delta x}\int_{I_k}dx
+=1.
+\]</span></p>
+<p>L’orthonormalité donne ensuite</p>
+<p><span class="math display">\[
+\left\|\sum_kc_k\chi_k\right\|_2^2
+=
+\sum_k|c_k|^2.
+\]</span></p>
+<p>Dans <span class="math inline">\(I_j\)</span>, seule la fonction <span class="math inline">\(\chi_j\)</span> contribue. Ainsi,</p>
+<p><span class="math display">\[
+P(I_j)
+=
+\int_{I_j}|\psi(x)|^2dx
+=|c_j|^2.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-6-isomorphisme-avec-ell2" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-6-isomorphisme-avec-ell2">Exercice 6 — Isomorphisme avec <span class="math inline">\(\ell^2\)</span></h2>
+<p>Soit <span class="math inline">\(H\)</span> un Hilbert séparable infini et <span class="math inline">\((e_n)\)</span> une base hilbertienne. Montrer que</p>
+<p><span class="math display">\[
+U\psi=(\langle e_n,\psi\rangle)_n
+\]</span></p>
+<p>est un isomorphisme unitaire de <span class="math inline">\(H\)</span> sur <span class="math inline">\(\ell^2\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La linéarité vient de la linéarité du second argument du produit scalaire.</p>
+<p>Parseval donne</p>
+<p><span class="math display">\[
+\|U\psi\|_{\ell^2}^2
+=
+\sum_n|\langle e_n,\psi\rangle|^2
+=
+\|\psi\|_H^2.
+\]</span></p>
+<p>Donc <span class="math inline">\(U\)</span> est isométrique et injective.</p>
+<p>Pour <span class="math inline">\((c_n)\in\ell^2\)</span>, les sommes partielles</p>
+<p><span class="math display">\[
+S_N=\sum_{n=0}^{N}c_ne_n
+\]</span></p>
+<p>sont de Cauchy puisque</p>
+<p><span class="math display">\[
+\|S_M-S_N\|^2
+=
+\sum_{n=N+1}^{M}|c_n|^2.
+\]</span></p>
+<p>La complétude de <span class="math inline">\(H\)</span> fournit une limite <span class="math inline">\(\psi\)</span>. Par continuité du produit scalaire,</p>
+<p><span class="math display">\[
+\langle e_n,\psi\rangle=c_n.
+\]</span></p>
+<p>Donc <span class="math inline">\(U\)</span> est surjective et unitaire.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-7-pourquoi-la-famille-xrangle-nest-elle-pas-une-base-hilbertienne" class="level2 parcours-section" data-parcours="physique mathematique">
+<h2 class="parcours-section anchored" data-parcours="physique mathematique" data-anchor-id="exercice-7-pourquoi-la-famille-xrangle-nest-elle-pas-une-base-hilbertienne">Exercice 7 — Pourquoi la famille <span class="math inline">\(|x\rangle\)</span> n’est-elle pas une base hilbertienne ?</h2>
+<p>Donner trois raisons précises pour lesquelles la famille</p>
+<p><span class="math display">\[
+(|x\rangle)_{x\in\mathbb R}
+\]</span></p>
+<p>n’est pas une base hilbertienne de <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Trois raisons suffisent :</p>
+<ol type="1">
+<li><span class="math inline">\(|x\rangle\)</span> n’appartient pas à <span class="math inline">\(L^2(\mathbb R)\)</span> ;</li>
+<li>la famille est indexée par un ensemble non dénombrable, alors que <span class="math inline">\(L^2(\mathbb R)\)</span> est séparable ;</li>
+<li>la reconstruction est une intégrale faible ou spectrale, et non une série convergente en norme sur des vecteurs de <span class="math inline">\(L^2\)</span>.</li>
+</ol>
+<p>On peut ajouter que la représentation <span class="math inline">\(\langle x|x'\rangle=\delta_{x'}\)</span> est distributionnelle, et non un produit scalaire fini.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-8-décomposition-continue-et-test-faible" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-8-décomposition-continue-et-test-faible">Exercice 8 — Décomposition continue et test faible</h2>
+<p>Soient <span class="math inline">\(\phi,\psi\in\mathcal S(\mathbb R)\)</span>. Vérifier que l’écriture</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int\psi(x)|x\rangle dx
+\]</span></p>
+<p>reproduit l’amplitude <span class="math inline">\(\langle\phi|\psi\rangle\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On teste le membre de droite contre <span class="math inline">\(\langle\phi|\)</span> :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\left\langle
+\phi
+\left|
+\int\psi(x)|x\rangle dx
+\right.
+\right\rangle
+&amp;=
+\int\psi(x)\langle\phi|x\rangle dx
+\\
+&amp;=
+\int\psi(x)\overline{\phi(x)}dx
+\\
+&amp;=
+\langle\phi|\psi\rangle.
+\end{aligned}
+\]</span></p>
+<p>Comme cette égalité vaut pour tout vecteur test <span class="math inline">\(\phi\)</span>, l’intégrale représente bien <span class="math inline">\(|\psi\rangle\)</span> au sens faible.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-9-bra-et-ket-de-position" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="exercice-9-bra-et-ket-de-position">Exercice 9 — Bra et ket de position</h2>
+<p>Pour <span class="math inline">\(x'\in\mathbb R\)</span> et <span class="math inline">\(\varphi\in\Phi\)</span>, compléter et interpréter :</p>
+<p><span class="math display">\[
+\langle x'|\varphi\rangle=\cdots,
+\]</span></p>
+<p><span class="math display">\[
+\langle\varphi|x'\rangle=\cdots,
+\]</span></p>
+<p><span class="math display">\[
+\langle x'|\in\cdots,
+\]</span></p>
+<p><span class="math display">\[
+|x'\rangle\in\cdots.
+\]</span></p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Corrigé">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Corrigé
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On a</p>
+<p><span class="math display">\[
+\langle x'|\varphi\rangle
+=
+\varphi(x'),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle\varphi|x'\rangle
+=
+\overline{\varphi(x')}.
+\]</span></p>
+<p>Le bra est une forme linéaire sur les kets tests :</p>
+<p><span class="math display">\[
+\langle x'|\in\Phi'.
+\]</span></p>
+<p>Le ket généralisé est une forme linéaire sur les bras tests, identifiés à <span class="math inline">\(\overline\Phi\)</span> :</p>
+<p><span class="math display">\[
+|x'\rangle\in(\overline\Phi)'.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="questions-orales" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">20. Questions orales</h1>
+<section id="question-1-pourquoi-sqrtdelta-x" class="level2 parcours-section" data-parcours="physique">
+<h2 class="parcours-section anchored" data-parcours="physique" data-anchor-id="question-1-pourquoi-sqrtdelta-x">Question 1 — Pourquoi <span class="math inline">\(\sqrt{\Delta x}\)</span> ?</h2>
+<p>Présenter en trois minutes le passage</p>
+<p><span class="math display">\[
+c_k\simeq\psi(x_k)\sqrt{\Delta x}.
+\]</span></p>
+<p>Le raisonnement doit partir de la probabilité d’une cellule et aboutir à la normalisation continue.</p>
+</section>
+<section id="question-2-classifier-les-hilbert-séparables" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="question-2-classifier-les-hilbert-séparables">Question 2 — Classifier les Hilbert séparables</h2>
+<p>Énoncer et démontrer le résultat</p>
+<p><span class="math display">\[
+H\simeq\mathbb C^N
+\quad\text{ou}\quad
+H\simeq\ell^2(\mathbb N).
+\]</span></p>
+<p>Préciser le rôle de la séparabilité, de la base hilbertienne, de Parseval et de la complétude.</p>
+</section>
+<section id="question-3-base-continue-et-séparabilité" class="level2 parcours-section" data-parcours="mathematique">
+<h2 class="parcours-section anchored" data-parcours="mathematique" data-anchor-id="question-3-base-continue-et-séparabilité">Question 3 — Base continue et séparabilité</h2>
+<p>Expliquer pourquoi</p>
+<p><span class="math display">\[
+L^2(\mathbb R)\simeq\ell^2(\mathbb N)
+\]</span></p>
+<p>est compatible avec</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int\psi(x)|x\rangle dx.
+\]</span></p>
+<p>Il faut distinguer :</p>
+<ul>
+<li>base hilbertienne ;</li>
+<li>mesure spectrale ;</li>
+<li>vecteur généralisé ;</li>
+<li>convergence en norme ;</li>
+<li>identité faible.</li>
+</ul>
+</section>
+</section>
+<section id="ce-qui-a-été-acquis" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">21. Ce qui a été acquis</h1>
+<p>Un détecteur de position de résolution finie fournit d’abord un modèle dans <span class="math inline">\(\mathbb C^N\)</span> :</p>
+<p><span class="math display">\[
+|\psi_N\rangle
+=
+\sum_kc_k|k\rangle.
+\]</span></p>
+<p>Lorsque les cellules ont une largeur <span class="math inline">\(\Delta x\)</span>, les amplitudes discrètes et la fonction d’onde sont reliées par</p>
+<p><span class="math display">\[
+c_k\simeq\psi(x_k)\sqrt{\Delta x}.
+\]</span></p>
+<p>La normalisation devient</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|\psi(x)|^2dx=1,
+\]</span></p>
+<p>et conduit à l’espace de Hilbert <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<p>Un élément de <span class="math inline">\(L^2\)</span> est une classe de fonctions égales presque partout. Sa norme contrôle une intégrale quadratique, non ses valeurs ponctuelles.</p>
+<p>L’espace <span class="math inline">\(\ell^2(\mathbb N)\)</span> décrit une infinité dénombrable de coordonnées. Toute base hilbertienne permet d’associer à un vecteur une suite de coefficients de carré sommable.</p>
+<p>Tout espace de Hilbert complexe séparable est, à isomorphisme unitaire près,</p>
+<p><span class="math display">\[
+\mathbb C^N
+\]</span></p>
+<p>en dimension finie, ou</p>
+<p><span class="math display">\[
+\ell^2(\mathbb N)
+\]</span></p>
+<p>en dimension infinie.</p>
+<p>En particulier,</p>
+<p><span class="math display">\[
+L^2(\mathbb R)\simeq\ell^2(\mathbb N).
+\]</span></p>
+<p>Cette classification n’interdit pas la représentation continue en position. La famille <span class="math inline">\(|x\rangle\)</span> n’est pas une base hilbertienne : ses éléments sont des vecteurs généralisés extérieurs à <span class="math inline">\(L^2\)</span>. La résolution continue est une identité faible ou spectrale :</p>
+<p><span class="math display">\[
+I=\int_{\mathbb R}E(dx),
+\]</span></p>
+<p>et la notation de Dirac</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int\psi(x)|x\rangle dx
+\]</span></p>
+<p>reconstruit le vecteur lorsqu’elle est testée contre tout bra régulier.</p>
+<p>Enfin, pour <span class="math inline">\(\Phi=\mathcal S(\mathbb R)\)</span>,</p>
+<p><span class="math display">\[
+\langle x'|\in\Phi',
+\qquad
+|x'\rangle\in(\overline\Phi)',
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle x|x'\rangle=\delta_{x'}
+\]</span></p>
+<p>au sens des distributions en la variable <span class="math inline">\(x\)</span>.</p>
+</section>
+<section id="vers-le-carnet-11" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">22. Vers le carnet 11</h1>
+<p>Nous avons construit l’espace des états, mais nous n’avons pas encore défini correctement les observables de position et d’impulsion comme opérateurs.</p>
+<p>Écrire</p>
+<p><span class="math display">\[
+(X\psi)(x)=x\psi(x)
+\]</span></p>
+<p>ou</p>
+<p><span class="math display">\[
+(P\psi)(x)=-i\hbar\psi'(x)
+\]</span></p>
+<p>ne suffit pas. Ces expressions ne sont pas définies sur tout <span class="math inline">\(L^2(\mathbb R)\)</span> et les opérateurs correspondants ne sont pas bornés.</p>
+<p>Il faudra donc préciser :</p>
+<ul>
+<li>leur domaine ;</li>
+<li>le domaine de leur adjoint ;</li>
+<li>la différence entre opérateur symétrique et opérateur auto-adjoint ;</li>
+<li>le rôle des conditions aux bords ;</li>
+<li>la manière dont le spectre dépend de la réalisation opératorielle.</li>
+</ul>
+<p>Le carnet suivant sera donc consacré à la question :</p>
+<blockquote class="blockquote">
+<p><strong>Une formule différentielle suffit-elle à définir une observable ?</strong></p>
+</blockquote>
+</section>
+<section id="repères-terminologiques-françaisanglais" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">Repères terminologiques français–anglais</h1>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Français</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>espace de Hilbert</td>
+<td>Hilbert space</td>
+</tr>
+<tr class="even">
+<td>espace séparable</td>
+<td>separable space</td>
+</tr>
+<tr class="odd">
+<td>base hilbertienne</td>
+<td>Hilbert basis / complete orthonormal set</td>
+</tr>
+<tr class="even">
+<td>base de Hamel</td>
+<td>Hamel basis</td>
+</tr>
+<tr class="odd">
+<td>carré sommable</td>
+<td>square-summable</td>
+</tr>
+<tr class="even">
+<td>carré intégrable</td>
+<td>square-integrable</td>
+</tr>
+<tr class="odd">
+<td>égalité presque partout</td>
+<td>equality almost everywhere</td>
+</tr>
+<tr class="even">
+<td>complétude</td>
+<td>completeness</td>
+</tr>
+<tr class="odd">
+<td>suite de Cauchy</td>
+<td>Cauchy sequence</td>
+</tr>
+<tr class="even">
+<td>densité de probabilité</td>
+<td>probability density</td>
+</tr>
+<tr class="odd">
+<td>mesure à valeurs projecteurs</td>
+<td>projection-valued measure</td>
+</tr>
+<tr class="even">
+<td>spectre continu</td>
+<td>continuous spectrum</td>
+</tr>
+<tr class="odd">
+<td>vecteur généralisé</td>
+<td>generalized vector</td>
+</tr>
+<tr class="even">
+<td>base impropre</td>
+<td>generalized / improper basis</td>
+</tr>
+<tr class="odd">
+<td>espace conjugué</td>
+<td>conjugate vector space</td>
+</tr>
+<tr class="even">
+<td>distribution de Dirac au point <span class="math inline">\(x'\)</span></td>
+<td>Dirac distribution at <span class="math inline">\(x'\)</span></td>
+</tr>
+<tr class="odd">
+<td>convergence faible</td>
+<td>weak convergence</td>
+</tr>
+<tr class="even">
+<td>résolution de l’identité</td>
+<td>resolution of the identity</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sources-et-prolongements" class="level1 parcours-section" data-parcours="commun">
+<h1 class="parcours-section" data-parcours="commun">Sources et prolongements</h1>
+<ul>
+<li>J. von Neumann, <em>Mathematical Foundations of Quantum Mechanics</em>, Princeton University Press.</li>
+<li>M. Reed et B. Simon, <em>Methods of Modern Mathematical Physics, vol.&nbsp;I: Functional Analysis</em>, Academic Press.</li>
+<li>B. C. Hall, <em>Quantum Theory for Mathematicians</em>, Springer.</li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>, Springer.</li>
+<li>W. Rudin, <em>Real and Complex Analysis</em>, McGraw–Hill.</li>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I.</li>
+<li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>.</li>
+<li>A. Bohm et M. Gadella, <em>Dirac Kets, Gamow Vectors and Gelfand Triplets</em>, Springer.</li>
+<li>Le carnet de mathématiques <strong>« Les bases impropres — États généralisés de position et d’impulsion »</strong>, pour le triplet de Gelfand et les distributions associées aux kets de position et d’impulsion.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

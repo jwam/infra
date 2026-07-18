@@ -1,0 +1,86 @@
+---
+title: "Semestre 2"
+---
+
+[← Retour aux Carnets ENS](../index.qmd){.nav-return}
+
+Le second semestre reprend les cours **Printemps - Eté** du departement de physique de l'ENS-PSL.
+Chaque cours dispose d'une page d'accueil courte : objectif, contexte, enseignant(s), liens officiels et carnets associes.
+
+[Voir la liste officielle ENS-PSL](https://www.phys.ens.psl.eu/fr/cours?f%5B0%5D=diplome%3A189&f%5B1%5D=saison%3A124){target="_blank" rel="noopener"}
+
+## Cours
+
+::: {.course-list}
+::: {.course-card}
+### [Grande dimension](Licence_Grande_dimension/index.qmd)
+
+12 ECTS · Filiere Physique/maths · Outils probabilistes et statistiques de grande dimension.
+:::
+
+::: {.course-card}
+### [Hydrodynamique](Licence_Hydrodynamique/index.qmd)
+
+9 ECTS · Fluides, instabilites, lois de conservation et phenomenes collectifs.
+:::
+
+::: {.course-card}
+### [Immersion en laboratoire](Licence_Immersion_en_laboratoire/index.qmd)
+
+6 ECTS · Experience reguliere dans une equipe de recherche.
+:::
+
+::: {.course-card}
+### [Introduction à l'astrophysique](Licence_Introduction_a_l_astrophysique/index.qmd)
+
+6 ECTS · Observation, etoiles, milieu interstellaire, formation stellaire et cosmologie.
+:::
+
+::: {.course-card}
+### [Mécanique quantique II](Licence_Mecanique_quantique_II/index.qmd)
+
+6 ECTS · Suite du cours de mecanique quantique, notamment systemes 3D et moment cinetique.
+:::
+
+::: {.course-card}
+### [Optique](Licence_Optique/index.qmd)
+
+6 ECTS · Optique moderne, lasers, spectroscopie, interferometrie et applications.
+:::
+
+::: {.course-card}
+### [Physique des particules](Licence_Physique_des_particules/index.qmd)
+
+6 ECTS · Introduction au Modele Standard et aux interactions fondamentales.
+:::
+
+::: {.course-card}
+### [Physique du solide](Licence_Physique_du_solide/index.qmd)
+
+9 ECTS · Electrons, cristaux, magnetisme, equilibre et hors-equilibre.
+:::
+
+::: {.course-card}
+### [Physique du vivant](Licence_Physique_du_vivant/index.qmd)
+
+6 ECTS · Systemes biologiques vus comme objets physiques complexes et actifs.
+:::
+
+::: {.course-card}
+### [Projet de physique expérimentale](Licence_Projet_de_physique_experimentale/index.qmd)
+
+3 ECTS · Projets experimentaux en binome, mesures et rapports.
+:::
+
+::: {.course-card}
+### [Relativité et électromagnétisme](Licence_Relativite_et_electromagnetisme/index.qmd)
+
+9 ECTS · Approfondissement de l'electromagnetisme classique et de sa formulation relativiste.
+:::
+
+::: {.course-card}
+### [Séminaire de la FIP](Licence_Seminaire_de_la_FIP/index.qmd)
+
+3 ECTS · Seminaire de culture scientifique et ouverture vers la recherche.
+:::
+:::

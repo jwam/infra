@@ -1,0 +1,1497 @@
+---
+title: "Pourquoi $L^2$ est un espace de Hilbert"
+subtitle: "De la mesure d’erreur à la géométrie des fonctions"
+description: "Pourquoi la norme quadratique permet de définir angles, orthogonalité, projections et meilleures approximations, contrairement à la géométrie de L1."
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Une norme permet de dire qu’une fonction est petite ou qu’une approximation est bonne.
+
+Mais une norme ne permet pas toujours de parler d’angle, d’orthogonalité ou de projection.
+
+Dans $L^2$, une propriété supplémentaire apparaît : la norme vient d’un produit scalaire. Une question d’optimisation devient alors une question de géométrie.
+
+> **Parmi toutes les approximations autorisées, pourquoi la meilleure est-elle celle dont l’erreur est orthogonale aux directions disponibles ?**
+:::
+
+# Le problème vient avant la définition
+
+Supposons que l’on veuille remplacer une fonction compliquée $f$ par un modèle plus simple.
+
+Le modèle peut être :
+
+- une constante ;
+- une fonction affine ;
+- une combinaison de quelques profils élémentaires ;
+- un élément d’un sous-espace choisi à l’avance.
+
+On cherche alors un objet $v$ dans un ensemble admissible $V$ tel que l’erreur
+
+$$
+f-v
+$$
+
+soit aussi petite que possible.
+
+Mais « aussi petite que possible » dépend de la manière dont on mesure l’erreur.
+
+Si l’on choisit la norme $L^1$, on minimise
+
+$$
+\int_X |f-v|\,d\mu.
+$$
+
+Si l’on choisit la norme $L^2$, on minimise
+
+$$
+\int_X |f-v|^2\,d\mu.
+$$
+
+Ces deux problèmes ne conduisent pas au même résultat. Ils ne possèdent pas non plus la même géométrie.
+
+Le passage de $L^1$ à $L^2$ ne consiste donc pas seulement à changer un exposant. Il fait apparaître une structure nouvelle : le produit scalaire.
+
+::: {.callout-note title="Le fil directeur de cette fiche"}
+Nous allons suivre quatre étapes :
+
+1. comparer les meilleures approximations en $L^1$ et en $L^2$ ;
+2. découvrir ce que le produit scalaire apporte de plus qu’une norme ;
+3. transformer un problème de minimisation en une condition d’orthogonalité ;
+4. comprendre pourquoi la complétude rend cette géométrie utilisable en dimension infinie.
+:::
+
+# Avant $L^2$ : ce que mesure $L^1$
+
+La norme
+
+$$
+\|f\|_1
+=
+\int_X |f|\,d\mu
+$$
+
+mesure une quantité totale.
+
+Elle est naturelle lorsqu’on veut contrôler :
+
+- une masse totale ;
+- une erreur cumulée ;
+- une variation absolue ;
+- une densité de probabilité ;
+- une approximation robuste aux valeurs extrêmes.
+
+La norme $L^1$ est parfaitement légitime. L’espace $L^1$ est même complet : c’est un espace de Banach.
+
+Mais sa norme ne vient pas d’un produit scalaire. On ne dispose donc pas d’une notion canonique d’angle ou de projection orthogonale.
+
+Cette absence se voit déjà dans le problème le plus simple possible : approcher une fonction par une constante.
+
+# Première comparaison : moyenne ou médiane ?
+
+Soit $f\in L^1([0,1])$. On cherche une constante $c$ qui représente au mieux le profil $f$.
+
+## En norme $L^1$ : la médiane
+
+On considère
+
+$$
+J_1(c)
+=
+\int_0^1 |f(x)-c|\,dx.
+$$
+
+Une valeur $m$ minimise $J_1$ si elle est une médiane de $f$, c’est-à-dire si les ensembles
+
+$$
+\{x:f(x)\leq m\}
+$$
+
+et
+
+$$
+\{x:f(x)\geq m\}
+$$
+
+ont chacun une mesure au moins égale à $1/2$.
+
+La médiane équilibre les masses situées de part et d’autre de $m$.
+
+Elle est peu sensible à une valeur très grande sur une région très petite. C’est pourquoi les méthodes fondées sur la norme $L^1$ sont souvent qualifiées de robustes.
+
+## En norme $L^2$ : la moyenne
+
+Supposons maintenant $f\in L^2([0,1])$ et considérons
+
+$$
+J_2(c)
+=
+\int_0^1 |f(x)-c|^2\,dx.
+$$
+
+Développons :
+
+$$
+J_2(c)
+=
+\int_0^1 |f(x)|^2\,dx
+-
+2c\int_0^1 f(x)\,dx
++
+c^2.
+$$
+
+C’est un polynôme du second degré en $c$. Sa dérivée vaut
+
+$$
+J_2'(c)
+=
+-2\int_0^1 f(x)\,dx
++
+2c.
+$$
+
+Le minimum est atteint pour
+
+$$
+\boxed{
+c
+=
+\int_0^1 f(x)\,dx.
+}
+$$
+
+Sur un domaine $X$ de mesure finie, la meilleure constante vaut plus généralement
+
+$$
+c
+=
+\frac{1}{\mu(X)}
+\int_X f\,d\mu.
+$$
+
+La moyenne apparaît donc comme la meilleure approximation constante au sens quadratique.
+
+## Pourquoi les deux réponses diffèrent-elles ?
+
+La norme $L^1$ additionne les écarts absolus :
+
+$$
+|f-c|.
+$$
+
+La norme $L^2$ additionne les carrés :
+
+$$
+|f-c|^2.
+$$
+
+Le carré pénalise plus fortement les grands écarts. Une valeur extrême influence donc davantage la moyenne que la médiane.
+
+::: {.callout-important title="Un choix de norme est un choix de modèle d’erreur"}
+- En $L^1$, la meilleure constante est une médiane.
+- En $L^2$, la meilleure constante est une moyenne.
+
+La notion de « meilleur modèle » dépend de la géométrie utilisée.
+:::
+
+# Un exemple travaillé : une valeur extrême rare
+
+Considérons
+
+$$
+f(x)
+=
+\begin{cases}
+0,
+&0\leq x<0{,}99,\\[4pt]
+100,
+&0{,}99\leq x\leq1.
+\end{cases}
+$$
+
+La médiane vaut $0$, car $f=0$ sur $99\,\%$ du domaine.
+
+La moyenne vaut
+
+$$
+\int_0^1 f(x)\,dx
+=
+100\times0{,}01
+=
+1.
+$$
+
+Ainsi :
+
+- la meilleure constante en $L^1$ est $0$ ;
+- la meilleure constante en $L^2$ est $1$.
+
+Le choix $c=0$ ignore la valeur extrême rare. Le choix $c=1$ se déplace pour réduire son coût quadratique.
+
+Aucun des deux résultats n’est universellement meilleur. Ils répondent à deux critères différents.
+
+# Pourquoi $L^2$ possède une géométrie supplémentaire
+
+Dans $L^2(X,\mu)$, on peut définir
+
+$$
+\langle f,g\rangle
+=
+\int_X \overline{f(x)}\,g(x)\,d\mu(x).
+$$
+
+Pour des fonctions réelles, la conjugaison complexe disparaît :
+
+$$
+\langle f,g\rangle
+=
+\int_X f(x)g(x)\,d\mu(x).
+$$
+
+Ce produit vérifie les propriétés attendues :
+
+- linéarité dans une variable ;
+- antilinéarité dans l’autre dans le cas complexe ;
+- symétrie hermitienne ;
+- positivité ;
+- séparation des points.
+
+En particulier,
+
+$$
+\langle f,f\rangle
+=
+\int_X |f|^2\,d\mu
+=
+\|f\|_2^2.
+$$
+
+La norme $L^2$ vient donc d’un produit scalaire.
+
+## Cauchy–Schwarz rend le produit scalaire continu
+
+L’inégalité de Cauchy–Schwarz affirme que
+
+$$
+|\langle f,g\rangle|
+\leq
+\|f\|_2\|g\|_2.
+$$
+
+Elle garantit que le produit scalaire est bien défini et stable par approximation.
+
+Si $f_n\to f$ dans $L^2$, alors pour tout $g\in L^2$,
+
+$$
+|\langle f_n-f,g\rangle|
+\leq
+\|f_n-f\|_2\|g\|_2
+\longrightarrow0.
+$$
+
+Ainsi,
+
+$$
+\langle f_n,g\rangle
+\longrightarrow
+\langle f,g\rangle.
+$$
+
+Les « composantes » mesurées par produit scalaire varient continûment avec le vecteur.
+
+# Orthogonalité : quand deux directions ne se mélangent pas
+
+Deux fonctions $f$ et $g$ sont dites orthogonales si
+
+$$
+\langle f,g\rangle=0.
+$$
+
+On écrit
+
+$$
+f\perp g.
+$$
+
+L’orthogonalité ne signifie pas que les fonctions ne se recouvrent pas spatialement. Elles peuvent être non nulles aux mêmes points.
+
+Elle signifie que leur produit intégré s’annule.
+
+## Exemple élémentaire
+
+Sur l’intervalle $[-1,1]$, la fonction constante $1$ et la fonction $x$ sont orthogonales :
+
+$$
+\langle 1,x\rangle
+=
+\int_{-1}^{1}x\,dx
+=
+0.
+$$
+
+Cette annulation vient de la symétrie : les contributions positives et négatives se compensent.
+
+## Pythagore dans $L^2$
+
+Si $f\perp g$, alors
+
+$$
+\|f+g\|_2^2
+=
+\langle f+g,f+g\rangle.
+$$
+
+En développant,
+
+$$
+\|f+g\|_2^2
+=
+\|f\|_2^2
++
+\|g\|_2^2
++
+\langle f,g\rangle
++
+\langle g,f\rangle.
+$$
+
+Les termes croisés s’annulent, donc
+
+$$
+\boxed{
+\|f+g\|_2^2
+=
+\|f\|_2^2+\|g\|_2^2.
+}
+$$
+
+C’est le théorème de Pythagore pour les fonctions.
+
+Dans de nombreux problèmes physiques, la quantité
+
+$$
+\|f\|_2^2
+$$
+
+représente une énergie. L’orthogonalité signifie alors que les contributions énergétiques s’ajoutent sans terme d’interférence.
+
+# Pourquoi cette géométrie n’existe pas dans $L^1$
+
+Une norme provient d’un produit scalaire si et seulement si elle satisfait l’identité du parallélogramme :
+
+$$
+\|f+g\|^2+\|f-g\|^2
+=
+2\|f\|^2+2\|g\|^2.
+$$
+
+Considérons dans $\mathbb R^2$
+
+$$
+e_1=(1,0),
+\qquad
+e_2=(0,1).
+$$
+
+Pour la norme $\ell^1$,
+
+$$
+\|e_1+e_2\|_1=2,
+\qquad
+\|e_1-e_2\|_1=2.
+$$
+
+Le membre de gauche vaut donc
+
+$$
+2^2+2^2=8.
+$$
+
+Le membre de droite vaut
+
+$$
+2\|e_1\|_1^2+2\|e_2\|_1^2
+=
+2+2
+=
+4.
+$$
+
+L’identité du parallélogramme échoue.
+
+La norme $L^1$ ne peut donc pas provenir d’un produit scalaire.
+
+::: {.callout-note title="Ce que $L^1$ possède — et ce qu’il ne possède pas"}
+$L^1$ possède :
+
+- une norme ;
+- une distance ;
+- une structure vectorielle ;
+- la complétude.
+
+Mais il ne possède pas, de manière canonique :
+
+- d’angle ;
+- d’orthogonalité ;
+- de projection orthogonale ;
+- d’identité de Pythagore.
+:::
+
+# Le problème fondamental : projeter sur une droite
+
+Soit $H$ un espace muni d’un produit scalaire, et soit $u\in H$ un vecteur non nul.
+
+On veut approcher $f\in H$ par un multiple de $u$ :
+
+$$
+\lambda u.
+$$
+
+Il faut donc minimiser
+
+$$
+\|f-\lambda u\|^2.
+$$
+
+## Calcul direct
+
+Développons :
+
+$$
+\|f-\lambda u\|^2
+=
+\langle f-\lambda u,f-\lambda u\rangle.
+$$
+
+Dans le cas réel,
+
+$$
+\|f-\lambda u\|^2
+=
+\|f\|^2
+-
+2\lambda\langle u,f\rangle
++
+\lambda^2\|u\|^2.
+$$
+
+Le minimum est atteint pour
+
+$$
+\boxed{
+\lambda
+=
+\frac{\langle u,f\rangle}{\|u\|^2}.
+}
+$$
+
+La meilleure approximation de $f$ sur la droite engendrée par $u$ est donc
+
+$$
+\boxed{
+P_u f
+=
+\frac{\langle u,f\rangle}{\|u\|^2}u.
+}
+$$
+
+Si $u$ est normalisé,
+
+$$
+\|u\|=1,
+$$
+
+alors
+
+$$
+P_u f
+=
+\langle u,f\rangle u.
+$$
+
+## Le changement de point de vue
+
+Posons
+
+$$
+r=f-P_u f.
+$$
+
+Alors
+
+$$
+\langle u,r\rangle
+=
+\langle u,f\rangle
+-
+\frac{\langle u,f\rangle}{\|u\|^2}
+\langle u,u\rangle
+=
+0.
+$$
+
+L’erreur résiduelle est orthogonale à la direction disponible :
+
+$$
+r\perp u.
+$$
+
+La condition de minimisation est devenue une condition géométrique.
+
+> **La meilleure approximation est celle dont l’erreur ne contient plus aucune composante dans les directions autorisées.**
+
+# Projection sur un sous-espace de dimension finie
+
+Soit
+
+$$
+V=\operatorname{span}(e_1,\ldots,e_N),
+$$
+
+où la famille $(e_1,\ldots,e_N)$ est orthonormée :
+
+$$
+\langle e_j,e_k\rangle
+=
+\delta_{jk}.
+$$
+
+On cherche le meilleur $v\in V$ approchant $f$.
+
+Tout élément de $V$ s’écrit
+
+$$
+v=\sum_{k=1}^{N}c_k e_k.
+$$
+
+La condition géométrique est
+
+$$
+f-v\perp V.
+$$
+
+Elle équivaut à
+
+$$
+\langle e_j,f-v\rangle=0
+$$
+
+pour tout $j$.
+
+On obtient
+
+$$
+\langle e_j,f\rangle-c_j=0,
+$$
+
+donc
+
+$$
+c_j=\langle e_j,f\rangle.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+P_Vf
+=
+\sum_{k=1}^{N}
+\langle e_k,f\rangle e_k.
+}
+$$
+
+## Décomposition de Pythagore
+
+Comme
+
+$$
+f=P_Vf+(f-P_Vf)
+$$
+
+et que les deux termes sont orthogonaux,
+
+$$
+\|f\|^2
+=
+\|P_Vf\|^2
++
+\|f-P_Vf\|^2.
+$$
+
+Par conséquent,
+
+$$
+\|f-v\|^2
+=
+\|f-P_Vf\|^2
++
+\|P_Vf-v\|^2
+$$
+
+pour tout $v\in V$.
+
+Le premier terme est indépendant de $v$. Il est donc minimal lorsque
+
+$$
+v=P_Vf.
+$$
+
+Cette identité explique l’unicité de la meilleure approximation.
+
+# Exemple travaillé : la moyenne comme projection
+
+Considérons dans $L^2([0,1])$ le sous-espace des fonctions constantes :
+
+$$
+V=\operatorname{span}(1).
+$$
+
+La fonction constante $1$ est normalisée, car
+
+$$
+\|1\|_2^2
+=
+\int_0^1 1\,dx
+=
+1.
+$$
+
+La projection de $f$ sur $V$ vaut donc
+
+$$
+P_Vf
+=
+\langle 1,f\rangle\,1.
+$$
+
+Or
+
+$$
+\langle 1,f\rangle
+=
+\int_0^1 f(x)\,dx.
+$$
+
+Ainsi,
+
+$$
+P_Vf
+=
+\left(
+\int_0^1 f(x)\,dx
+\right)1.
+$$
+
+La moyenne n’est plus seulement obtenue en dérivant un polynôme en $c$. Elle apparaît comme une projection orthogonale.
+
+L’erreur
+
+$$
+f-\int_0^1f
+$$
+
+est orthogonale aux constantes, car
+
+$$
+\int_0^1
+\left(
+f(x)-\int_0^1f
+\right)dx
+=
+0.
+$$
+
+Cette formule exprime simplement que la fluctuation autour de la moyenne a une moyenne nulle.
+
+# Exemple travaillé : meilleure approximation affine
+
+Cherchons maintenant à approcher $f\in L^2([0,1])$ par une fonction affine
+
+$$
+v(x)=a+bx.
+$$
+
+Le sous-espace admissible est
+
+$$
+V=\operatorname{span}(1,x).
+$$
+
+La meilleure approximation vérifie
+
+$$
+f-v\perp V.
+$$
+
+Il faut donc imposer
+
+$$
+\langle 1,f-a-bx\rangle=0,
+$$
+
+et
+
+$$
+\langle x,f-a-bx\rangle=0.
+$$
+
+Cela donne les équations normales :
+
+$$
+\int_0^1f(x)\,dx
+-
+a
+-
+\frac b2
+=
+0,
+$$
+
+et
+
+$$
+\int_0^1x f(x)\,dx
+-
+\frac a2
+-
+\frac b3
+=
+0.
+$$
+
+Sous forme matricielle,
+
+$$
+\begin{pmatrix}
+1 & \frac12\\[4pt]
+\frac12 & \frac13
+\end{pmatrix}
+\begin{pmatrix}
+a\\[4pt]
+b
+\end{pmatrix}
+=
+\begin{pmatrix}
+\int_0^1f(x)\,dx\\[6pt]
+\int_0^1x f(x)\,dx
+\end{pmatrix}.
+$$
+
+La matrice de gauche est la matrice de Gram de la famille $(1,x)$ :
+
+$$
+G_{jk}
+=
+\langle e_j,e_k\rangle.
+$$
+
+La géométrie de $L^2$ conduit donc directement aux équations des moindres carrés.
+
+## Cas particulier : approcher $f(x)=x^2$
+
+On cherche
+
+$$
+v(x)=a+bx
+$$
+
+minimisant
+
+$$
+\int_0^1|x^2-a-bx|^2\,dx.
+$$
+
+Les équations normales deviennent
+
+$$
+a+\frac b2=\frac13,
+$$
+
+$$
+\frac a2+\frac b3=\frac14.
+$$
+
+La résolution donne
+
+$$
+b=1,
+\qquad
+a=-\frac16.
+$$
+
+La meilleure approximation affine est donc
+
+$$
+\boxed{
+P_V(x^2)
+=
+x-\frac16.
+}
+$$
+
+L’erreur
+
+$$
+x^2-x+\frac16
+$$
+
+est orthogonale à $1$ et à $x$.
+
+# Pourquoi le sous-espace doit être fermé
+
+En dimension finie, tout sous-espace est fermé. En dimension infinie, ce n’est plus automatique.
+
+Supposons qu’un sous-espace $V$ soit dense dans $H$ sans être égal à $H$.
+
+Pour un élément
+
+$$
+f\in H\setminus V,
+$$
+
+on peut trouver une suite $(v_n)$ dans $V$ telle que
+
+$$
+v_n\longrightarrow f.
+$$
+
+Ainsi,
+
+$$
+\inf_{v\in V}\|f-v\|=0.
+$$
+
+Mais aucun élément de $V$ n’atteint cette distance, puisque $f\notin V$.
+
+Il existe donc un infimum, mais pas de meilleur approximant.
+
+Le mot **fermé** garantit que les limites de suites d’éléments de $V$ appartiennent encore à $V$.
+
+# Le théorème de projection
+
+Nous pouvons maintenant énoncer le résultat central.
+
+::: {.callout-important title="Théorème de projection orthogonale"}
+Soit $H$ un espace de Hilbert et soit $V\subset H$ un sous-espace vectoriel fermé.
+
+Pour tout $f\in H$, il existe un unique élément $P_Vf\in V$ tel que
+
+$$
+\|f-P_Vf\|
+=
+\inf_{v\in V}\|f-v\|.
+$$
+
+Il est caractérisé par
+
+$$
+f-P_Vf\perp V.
+$$
+
+On obtient la décomposition unique
+
+$$
+H
+=
+V\oplus V^\perp.
+$$
+:::
+
+## Où la complétude intervient-elle ?
+
+Pour construire le minimiseur, on choisit une suite $(v_n)$ dans $V$ telle que
+
+$$
+\|f-v_n\|
+\longrightarrow
+d,
+$$
+
+où
+
+$$
+d=\inf_{v\in V}\|f-v\|.
+$$
+
+L’identité du parallélogramme permet de montrer que $(v_n)$ est de Cauchy.
+
+La complétude de $H$ garantit alors l’existence d’une limite $v$ dans $H$.
+
+Comme $V$ est fermé,
+
+$$
+v\in V.
+$$
+
+La géométrie produit donc une suite minimisante ; la complétude et la fermeture empêchent sa limite de sortir de l’espace admissible.
+
+# Espace préhilbertien et espace de Hilbert
+
+Un espace vectoriel muni d’un produit scalaire est appelé **espace préhilbertien**.
+
+La norme associée est
+
+$$
+\|f\|=\sqrt{\langle f,f\rangle}.
+$$
+
+Si cet espace est complet pour cette norme, on l’appelle **espace de Hilbert**.
+
+Ainsi, un espace de Hilbert combine deux structures :
+
+1. une géométrie, grâce au produit scalaire ;
+2. une stabilité des limites, grâce à la complétude.
+
+L’espace $L^2(X,\mu)$ est complet. C’est donc un espace de Hilbert.
+
+## Dimension finie et dimension infinie
+
+En dimension finie, tout espace préhilbertien est automatiquement complet.
+
+En dimension infinie, ce n’est plus vrai.
+
+Par exemple, l’espace des fonctions continues sur $[0,1]$, muni du produit scalaire
+
+$$
+\langle f,g\rangle
+=
+\int_0^1\overline f g\,dx,
+$$
+
+n’est pas complet pour la norme $L^2$.
+
+Une suite de fonctions continues peut converger dans $L^2$ vers une fonction discontinue.
+
+Sa complétion est $L^2([0,1])$.
+
+::: {.callout-note title="Pourquoi les fonctions de $L^2$ semblent moins régulières"}
+$L^2$ contient des objets plus irréguliers que les fonctions continues parce qu’il a été complété.
+
+Cette perte de régularité n’est pas une faiblesse. Elle est le prix nécessaire pour que toutes les suites de Cauchy possèdent une limite.
+:::
+
+# Familles orthonormées
+
+Une famille $(e_n)_{n\in I}$ est orthonormée si
+
+$$
+\langle e_n,e_m\rangle
+=
+\delta_{nm}.
+$$
+
+Pour toute combinaison finie
+
+$$
+v
+=
+\sum_{k=1}^{N}c_ke_k,
+$$
+
+Pythagore donne
+
+$$
+\|v\|^2
+=
+\sum_{k=1}^{N}|c_k|^2.
+$$
+
+Les coefficients se comportent comme les coordonnées d’un vecteur euclidien.
+
+Pour $f\in H$, la projection sur
+
+$$
+V_N=\operatorname{span}(e_1,\ldots,e_N)
+$$
+
+est
+
+$$
+P_{V_N}f
+=
+\sum_{k=1}^{N}
+\langle e_k,f\rangle e_k.
+$$
+
+# L’inégalité de Bessel
+
+Pythagore donne
+
+$$
+\|f\|^2
+=
+\|P_{V_N}f\|^2
++
+\|f-P_{V_N}f\|^2.
+$$
+
+Comme le dernier terme est positif,
+
+$$
+\|P_{V_N}f\|^2
+\leq
+\|f\|^2.
+$$
+
+Or
+
+$$
+\|P_{V_N}f\|^2
+=
+\sum_{k=1}^{N}
+|\langle e_k,f\rangle|^2.
+$$
+
+Donc
+
+$$
+\sum_{k=1}^{N}
+|\langle e_k,f\rangle|^2
+\leq
+\|f\|^2.
+$$
+
+En laissant $N$ augmenter,
+
+$$
+\boxed{
+\sum_{k=1}^{\infty}
+|\langle e_k,f\rangle|^2
+\leq
+\|f\|^2.
+}
+$$
+
+C’est l’inégalité de Bessel.
+
+Elle affirme que la somme des contributions mesurées dans des directions orthogonales ne peut pas dépasser la taille totale du vecteur.
+
+# Quand une famille orthonormée devient-elle une base ?
+
+En dimension finie, une famille orthonormée maximale est automatiquement une base algébrique.
+
+En dimension infinie, les mots doivent être choisis avec soin.
+
+Une famille orthonormée $(e_n)$ est dite **totale** si le seul vecteur orthogonal à tous les $e_n$ est le vecteur nul :
+
+$$
+\langle e_n,f\rangle=0
+\quad\text{pour tout }n
+\quad\Longrightarrow\quad
+f=0.
+$$
+
+Cela équivaut à dire que l’adhérence de l’espace engendré est tout $H$ :
+
+$$
+\overline{\operatorname{span}\{e_n\}}
+=
+H.
+$$
+
+On parle alors de base hilbertienne ou de base orthonormée complète.
+
+Pour tout $f\in H$,
+
+$$
+f
+=
+\sum_{n=1}^{\infty}
+\langle e_n,f\rangle e_n,
+$$
+
+où la série converge dans la norme de $H$.
+
+Cette égalité ne signifie pas nécessairement une convergence point par point lorsqu’il s’agit de fonctions. Elle signifie
+
+$$
+\left\|
+f
+-
+\sum_{n=1}^{N}
+\langle e_n,f\rangle e_n
+\right\|
+\longrightarrow0.
+$$
+
+## Identité de Parseval
+
+Pour une base hilbertienne,
+
+$$
+\boxed{
+\|f\|^2
+=
+\sum_{n=1}^{\infty}
+|\langle e_n,f\rangle|^2.
+}
+$$
+
+L’inégalité de Bessel devient une égalité.
+
+La norme du vecteur est entièrement reconstruite à partir de ses composantes dans la base.
+
+# Base algébrique et base hilbertienne
+
+La distinction est importante.
+
+## Base algébrique
+
+Une base algébrique exige que tout vecteur s’écrive comme une combinaison **finie** de vecteurs de base.
+
+Dans un espace vectoriel de dimension infinie, une telle base existe en théorie, mais elle est souvent immense et peu exploitable analytiquement.
+
+## Base hilbertienne
+
+Une base hilbertienne permet une combinaison **infinie**, convergente en norme :
+
+$$
+f
+=
+\sum_{n=1}^{\infty}c_ne_n.
+$$
+
+Les coefficients sont imposés par le produit scalaire :
+
+$$
+c_n=\langle e_n,f\rangle.
+$$
+
+La structure topologique — la notion de limite — fait donc partie de la définition.
+
+> **En dimension infinie, une base utile ne décrit pas seulement comment combiner des vecteurs ; elle précise aussi dans quel sens la combinaison infinie converge.**
+
+# Séparabilité : disposer d’une famille dénombrable de directions
+
+Un espace de Hilbert est dit séparable s’il possède une partie dénombrable dense.
+
+Dans ce cas, il admet une base hilbertienne dénombrable :
+
+$$
+(e_1,e_2,\ldots).
+$$
+
+De nombreux espaces rencontrés en physique, notamment les espaces $L^2$ usuels, sont séparables.
+
+Cette propriété permet de décrire les vecteurs par une suite de coefficients :
+
+$$
+f
+\longleftrightarrow
+\bigl(
+\langle e_1,f\rangle,
+\langle e_2,f\rangle,
+\ldots
+\bigr).
+$$
+
+L’espace abstrait devient alors isométriquement comparable à l’espace des suites de carré sommable
+
+$$
+\ell^2
+=
+\left\{
+(c_n):
+\sum_{n=1}^{\infty}|c_n|^2<\infty
+\right\}.
+$$
+
+Tous les espaces de Hilbert séparables de dimension infinie sont isométriquement isomorphes à $\ell^2$.
+
+Cela ne signifie pas qu’ils décrivent les mêmes objets physiques, mais que leur géométrie abstraite est la même.
+
+# Premier pont vers la mécanique quantique
+
+La mécanique quantique utilise précisément cette géométrie.
+
+Sans encore introduire tout son formalisme, on peut déjà reconnaître les correspondances suivantes :
+
+- un état est représenté par un vecteur d’un espace de Hilbert ;
+- le produit scalaire compare deux états ;
+- une famille orthonormée représente des résultats mutuellement exclusifs ;
+- les coefficients dans une base sont obtenus par projection ;
+- le module carré de ces coefficients intervient dans les probabilités ;
+- un sous-espace fermé représente une famille de possibilités ;
+- la projection orthogonale isole la composante de l’état appartenant à ce sous-espace.
+
+La structure hilbertienne n’a donc pas été choisie uniquement parce qu’elle est élégante.
+
+Elle permet de transformer des questions de mesure, de probabilité et de décomposition en opérations géométriques cohérentes.
+
+::: {.callout-warning title="Ce que nous ne faisons pas encore"}
+À ce stade, nous ne parlons pas encore :
+
+- des opérateurs non bornés ;
+- des états propres généralisés ;
+- des bases continues ;
+- des distributions ;
+- des notations de bras et de kets.
+
+Ces notions demanderont d’abord une étude du dual, des opérateurs et des objets généralisés.
+:::
+
+# Pourquoi cette structure est apparue historiquement
+
+## Les moindres carrés : la géométrie avant le langage abstrait
+
+Au début du XIXe siècle, Legendre et Gauss systématisent la méthode des moindres carrés pour ajuster des données expérimentales.
+
+On cherche à minimiser une somme
+
+$$
+\sum_{k=1}^{N}|y_k-y_k^{\mathrm{modèle}}|^2.
+$$
+
+Dans un langage moderne, on projette un vecteur de données sur un sous-espace de modèles.
+
+Les équations normales sont donc des équations de projection, même si le vocabulaire des espaces de Hilbert n’existe pas encore.
+
+## Les fonctions deviennent des vecteurs
+
+À la fin du XIXe siècle, les fonctions commencent à être étudiées comme des objets appartenant à des espaces dotés d’une géométrie.
+
+Les intégrales de produits jouent le rôle de produits scalaires, et les problèmes d’approximation prennent la forme de projections.
+
+La frontière entre algèbre, géométrie et analyse devient plus perméable.
+
+## Hilbert : la géométrie passe en dimension infinie
+
+David Hilbert développe au tournant du XXe siècle une théorie où les suites de coefficients et les fonctions sont traitées comme des vecteurs d’espaces de dimension infinie.
+
+L’objectif n’est pas de généraliser la géométrie pour elle-même. Il s’agit de résoudre des équations intégrales, d’étudier des formes quadratiques et de comprendre des problèmes spectraux.
+
+## Riesz et Fischer : la complétude de $L^2$
+
+Les théorèmes de Riesz et Fischer établissent le lien profond entre les fonctions de carré intégrable et les suites de coefficients de carré sommable.
+
+L’espace $L^2$ n’est pas seulement muni d’un produit scalaire : il est complet. Les développements orthogonaux peuvent donc converger vers de véritables éléments de l’espace.
+
+## De l’analyse à la mécanique quantique
+
+Dans les années 1920, la mécanique quantique fait de l’espace de Hilbert le cadre naturel de la théorie.
+
+Les états, les amplitudes et les projections prennent une signification physique directe.
+
+Une structure élaborée pour l’analyse devient le langage de base d’une théorie physique.
+
+::: {.callout-note title="Le mouvement historique"}
+La progression réelle a été :
+
+$$
+\text{ajuster des observations}
+\longrightarrow
+\text{minimiser une erreur quadratique}
+\longrightarrow
+\text{projeter}
+\longrightarrow
+\text{géométriser les fonctions}
+\longrightarrow
+\text{formuler la mécanique quantique}.
+$$
+:::
+
+# Pièges fréquents
+
+::: {.callout-warning title="1. Croire que toute norme définit un angle"}
+Une norme définit une distance, mais elle ne vient pas toujours d’un produit scalaire.
+
+L’identité du parallélogramme permet de reconnaître les normes hilbertiennes.
+:::
+
+::: {.callout-warning title="2. Confondre moyenne et médiane"}
+La moyenne minimise une erreur quadratique.
+
+La médiane minimise une erreur absolue.
+
+Le résultat dépend donc de la norme choisie.
+:::
+
+::: {.callout-warning title="3. Oublier la conjugaison complexe"}
+Dans un espace complexe,
+
+$$
+\langle f,g\rangle
+=
+\int\overline f\,g\,d\mu.
+$$
+
+Sans conjugaison, on pourrait avoir
+
+$$
+\langle f,f\rangle
+$$
+
+non réel ou non positif.
+:::
+
+::: {.callout-warning title="4. Croire que deux fonctions orthogonales ont des supports disjoints"}
+Des supports disjoints impliquent souvent l’orthogonalité, mais la réciproque est fausse.
+
+L’orthogonalité peut venir d’une compensation dans l’intégrale.
+:::
+
+::: {.callout-warning title="5. Projeter sur un sous-espace non fermé"}
+Si le sous-espace n’est pas fermé, la distance minimale peut ne pas être atteinte.
+
+Le théorème de projection exige un sous-espace fermé.
+:::
+
+::: {.callout-warning title="6. Confondre base algébrique et base hilbertienne"}
+Une base algébrique utilise des combinaisons finies.
+
+Une base hilbertienne utilise des séries convergentes en norme.
+:::
+
+::: {.callout-warning title="7. Interpréter une série hilbertienne point par point"}
+L’égalité
+
+$$
+f
+=
+\sum_n\langle e_n,f\rangle e_n
+$$
+
+signifie d’abord une convergence dans la norme de l’espace.
+
+Une convergence ponctuelle exige des hypothèses supplémentaires.
+:::
+
+::: {.callout-warning title="8. Croire que tout sous-espace de dimension infinie est fermé"}
+En dimension finie, les sous-espaces sont fermés.
+
+En dimension infinie, un sous-espace peut être dense sans être fermé.
+:::
+
+# Mini-lab : moyenne, médiane et projection
+
+Le premier mini-lab compare la meilleure constante en $L^1$ et en $L^2$ pour un échantillon contenant une valeur extrême.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+valeurs = np.array([0.0] * 99 + [100.0])
+
+c = np.linspace(-2.0, 5.0, 800)
+
+cout_l1 = np.array([np.mean(np.abs(valeurs - ci)) for ci in c])
+cout_l2 = np.array([np.mean((valeurs - ci) ** 2) for ci in c])
+
+moyenne = np.mean(valeurs)
+mediane = np.median(valeurs)
+
+plt.figure(figsize=(9, 4))
+plt.plot(c, cout_l1 / np.max(cout_l1), label="coût L1 normalisé")
+plt.plot(c, cout_l2 / np.max(cout_l2), label="coût L2 normalisé")
+plt.axvline(mediane, linestyle="--", label=f"médiane = {mediane:.1f}")
+plt.axvline(moyenne, linestyle=":", label=f"moyenne = {moyenne:.1f}")
+plt.xlabel("constante c")
+plt.ylabel("coût normalisé")
+plt.title("Deux géométries de l’erreur")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+Le second mini-lab projette la fonction
+
+$$
+f(x)=x^2
+$$
+
+sur les fonctions affines.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0.0, 1.0, 1000)
+
+f = x**2
+projection = x - 1.0 / 6.0
+erreur = f - projection
+
+plt.figure(figsize=(8, 4))
+plt.plot(x, f, label=r"$f(x)=x^2$")
+plt.plot(x, projection, label=r"$P_V f(x)=x-\frac16$")
+plt.plot(x, erreur, label="erreur orthogonale")
+plt.xlabel("x")
+plt.ylabel("valeur")
+plt.title("Meilleure approximation affine dans L2")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+On peut vérifier numériquement les conditions d’orthogonalité :
+
+```python
+integrale_erreur = np.trapz(erreur, x)
+integrale_x_erreur = np.trapz(x * erreur, x)
+
+print("⟨1, erreur⟩ ≈", integrale_erreur)
+print("⟨x, erreur⟩ ≈", integrale_x_erreur)
+```
+
+Les deux valeurs doivent être proches de zéro.
+
+# Ce qu’il faut retenir
+
+$L^1$ et $L^2$ sont deux espaces de Banach, mais ils n’ont pas la même géométrie.
+
+- $L^1$ mesure une erreur totale et conduit naturellement à la médiane.
+- $L^2$ mesure une erreur quadratique et conduit naturellement à la moyenne.
+- La norme de $L^2$ provient d’un produit scalaire.
+- Le produit scalaire permet de définir l’orthogonalité.
+- L’orthogonalité transforme les problèmes de meilleure approximation en problèmes de projection.
+- Un sous-espace fermé d’un espace de Hilbert possède une projection orthogonale.
+- Une famille orthonormée permet de décomposer un vecteur en composantes indépendantes.
+- La complétude garantit que les suites d’approximations convergent dans l’espace.
+- En dimension infinie, une base hilbertienne décrit les vecteurs par des séries convergentes en norme.
+
+> **Un espace de Hilbert est un espace où la géométrie euclidienne survit au passage à la dimension infinie, sans perdre les limites nécessaires à l’analyse.**
+
+# Vers les autres fiches
+
+Cette fiche prolonge directement :
+
+- [Passer à la limite](Convergences_en_analyse.qmd) ;
+- [Mesurer avant d’intégrer](Mesure_et_integration.qmd) ;
+- [Mesurer l’écart : les espaces $L^p$](Espaces_Lp.qmd).
+
+Elle mène naturellement vers :
+
+- [Le dual et les formes linéaires](Dualite.qmd), pour comprendre comment un vecteur peut définir une mesure linéaire sur tous les autres ;
+- [Les distributions](Distributions.qmd), qui élargissent la notion de fonction en conservant leur action sur des tests ;
+- **Opérateurs et domaines**, où la géométrie hilbertienne rencontre les transformations physiques ;
+- **Méthodes variationnelles**, où les projections deviennent des principes de minimisation ;
+- les futurs carnets de mécanique quantique, où produits scalaires, projections et bases prennent une interprétation probabiliste.
+
+::: {.callout-tip title="Question à emporter"}
+Lorsque vous cherchez la meilleure approximation d’un objet, demandez :
+
+> **La norme choisie transforme-t-elle ce problème en une projection géométrique ?**
+
+Dans $L^2$, la réponse est oui.
+:::
+
+# Sources et prolongements
+
+- H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*.
+- J. B. Conway, *A Course in Functional Analysis*.
+- E. Kreyszig, *Introductory Functional Analysis with Applications*.
+- F. Riesz et B. Sz.-Nagy, *Functional Analysis*.
+- J. von Neumann, *Mathematical Foundations of Quantum Mechanics*.

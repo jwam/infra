@@ -1,0 +1,755 @@
+---
+title: 'Probabilités comme théorie de la mesure'
+subtitle: 'Mesurer l’incertain'
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+
+> **Idée directrice.** Une probabilité n’est pas d’abord une fréquence observée ni une densité. C’est une mesure de masse totale $1$ sur un espace d’issues. Une variable aléatoire est une application mesurable qui transporte cette mesure vers un espace de valeurs.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Nous voudrions attribuer des nombres cohérents à des événements, calculer des moyennes et étudier des limites aléatoires. Le danger est de manipuler des « probabilités infinitésimales », des densités ou des conditionnements comme s’il s’agissait toujours de fonctions ordinaires.
+
+La structure qui rend ces opérations légitimes est la théorie de la mesure construite dans les carnets 02 et 03.
+:::
+
+# De l’incertitude à un espace mesuré
+
+## Les trois ingrédients
+
+Un espace probabilisé est un triplet
+
+$$
+(\Omega,\mathcal F,\mathbb P),
+$$
+
+où :
+
+- $\Omega$ est l’ensemble des issues possibles ;
+- $\mathcal F$ est une tribu d’événements ;
+- $\mathbb P$ est une mesure positive telle que
+
+$$
+\mathbb P(\Omega)=1.
+$$
+
+La normalisation distingue une probabilité d’une mesure positive quelconque.
+
+## Pourquoi une tribu ?
+
+Nous voulons pouvoir former :
+
+- le complémentaire d’un événement ;
+- l’union dénombrable d’événements ;
+- l’intersection dénombrable, par passage au complémentaire.
+
+La tribu est exactement la collection minimale stable sous ces opérations.
+
+::: {.callout-note title="Un point conceptuel"}
+L’espace $\Omega$ peut être gigantesque : toutes les trajectoires possibles d’une particule, toutes les configurations d’un gaz, toutes les réalisations d’un bruit. La théorie ne demande pas que chaque sous-ensemble de $\Omega$ soit mesurable.
+:::
+
+# Premiers exemples
+
+## Dé équilibré
+
+Pour un dé,
+
+$$
+\Omega=\{1,2,3,4,5,6\},
+$$
+
+et, dans le modèle idéal,
+
+$$
+\mathbb P(\{k\})=\frac16.
+$$
+
+Pour
+
+$$
+A=\{2,4,6\},
+$$
+
+on a
+
+$$
+\mathbb P(A)=\frac36=\frac12.
+$$
+
+## Choix uniforme sur un intervalle
+
+Sur
+
+$$
+\Omega=[0,1],
+$$
+
+on prend la mesure de Lebesgue normalisée :
+
+$$
+\mathbb P([a,b])=b-a.
+$$
+
+La probabilité d’un point isolé est nulle :
+
+$$
+\mathbb P(\{x\})=0.
+$$
+
+Cela ne signifie pas que l’issue $x$ est impossible au sens logique. Cela signifie seulement qu’elle porte une masse probabiliste nulle.
+
+## Une loi avec atome et partie continue
+
+Considérons une mesure sur $\mathbb R$ :
+
+$$
+\mu=\frac13\delta_0+\frac23\rho(x)\,dx,
+$$
+
+où $\rho\geq0$ et
+
+$$
+\int_{\mathbb R}\rho(x)\,dx=1.
+$$
+
+Cette loi possède un atome en $0$ et une partie continue. Elle ne peut pas être décrite par une densité ordinaire seule.
+
+::: {.callout-warning title="Une loi n’est pas toujours une densité"}
+Les mesures de Dirac, les lois discrètes et les mélanges discret-continu sont des probabilités parfaitement légitimes. La densité est un cas particulier, pas la définition générale.
+:::
+
+# Variables aléatoires : des applications mesurables
+
+## Définition
+
+Une variable aléatoire réelle est une application mesurable
+
+$$
+X:(\Omega,\mathcal F)\to(\mathbb R,\mathcal B(\mathbb R)).
+$$
+
+La mesurabilité signifie que pour tout borélien $B\subset\mathbb R$,
+
+$$
+X^{-1}(B)\in\mathcal F.
+$$
+
+Ainsi, l’événement
+
+$$
+\{X\in B\}
+$$
+
+est mesurable et possède une probabilité.
+
+## La loi comme image de la mesure
+
+La loi de $X$ est la mesure image
+
+$$
+\mu_X=X_\#\mathbb P,
+$$
+
+définie par
+
+$$
+\boxed{
+\mu_X(B)=\mathbb P(X\in B)
+=\mathbb P(X^{-1}(B)).
+}
+$$
+
+L’espace d’origine peut être compliqué ; la loi résume tout ce qui concerne les valeurs prises par $X$.
+
+## Fonction de répartition
+
+La fonction de répartition est
+
+$$
+F_X(x)=\mathbb P(X\leq x).
+$$
+
+Elle est croissante, continue à droite, avec
+
+$$
+\lim_{x\to-\infty}F_X(x)=0,
+\qquad
+\lim_{x\to+\infty}F_X(x)=1.
+$$
+
+Un saut de taille $a$ en $x_0$ correspond à un atome :
+
+$$
+\mathbb P(X=x_0)=a.
+$$
+
+# Espérance : une intégrale de Lebesgue
+
+## Définition
+
+Pour une variable aléatoire intégrable,
+
+$$
+\boxed{
+\mathbb E[X]=\int_\Omega X(\omega)\,d\mathbb P(\omega).
+}
+$$
+
+Équivalemment, en intégrant contre sa loi,
+
+$$
+\boxed{
+\mathbb E[X]=\int_{\mathbb R}x\,d\mu_X(x).
+}
+$$
+
+Plus généralement, pour une fonction mesurable $g$,
+
+$$
+\mathbb E[g(X)]
+=
+\int_{\mathbb R}g(x)\,d\mu_X(x).
+$$
+
+## Cas discret
+
+Si $X$ prend les valeurs $x_k$ avec probabilités $p_k$,
+
+$$
+\mathbb E[X]=\sum_kx_kp_k.
+$$
+
+## Cas à densité
+
+Si
+
+$$
+d\mu_X(x)=\rho_X(x)\,dx,
+$$
+
+alors
+
+$$
+\mathbb E[X]
+=
+\int_{\mathbb R}x\rho_X(x)\,dx.
+$$
+
+Ces deux formules sont des manifestations d’une même intégrale abstraite.
+
+# Moments et espaces $L^p$
+
+Une variable aléatoire appartient à $L^p(\Omega)$ si
+
+$$
+\mathbb E[|X|^p]<\infty.
+$$
+
+La norme est
+
+$$
+\|X\|_p
+=
+\left(\mathbb E[|X|^p]\right)^{1/p}.
+$$
+
+Le carnet 03 s’applique donc directement.
+
+## Moyenne et variance
+
+Si $X\in L^1$,
+
+$$
+\mu=\mathbb E[X].
+$$
+
+Si $X\in L^2$,
+
+$$
+\operatorname{Var}(X)
+=
+\mathbb E[(X-\mu)^2].
+$$
+
+En développant,
+
+$$
+\boxed{
+\operatorname{Var}(X)
+=
+\mathbb E[X^2]-\mathbb E[X]^2.
+}
+$$
+
+L’écart-type est
+
+$$
+\sigma_X=\sqrt{\operatorname{Var}(X)}.
+$$
+
+## Covariance
+
+Pour $X,Y\in L^2$,
+
+$$
+\operatorname{Cov}(X,Y)
+=
+\mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])].
+$$
+
+Par Cauchy-Schwarz,
+
+$$
+|\operatorname{Cov}(X,Y)|
+\leq\sigma_X\sigma_Y.
+$$
+
+# Indépendance
+
+## Événements indépendants
+
+Deux événements $A$ et $B$ sont indépendants si
+
+$$
+\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B).
+$$
+
+## Variables aléatoires indépendantes
+
+$X$ et $Y$ sont indépendantes si, pour tous boréliens $A,B$,
+
+$$
+\mathbb P(X\in A,Y\in B)
+=
+\mathbb P(X\in A)\mathbb P(Y\in B).
+$$
+
+Cela signifie que la loi jointe se factorise :
+
+$$
+\mu_{(X,Y)}=\mu_X\otimes\mu_Y.
+$$
+
+Si les lois possèdent des densités,
+
+$$
+\rho_{X,Y}(x,y)=\rho_X(x)\rho_Y(y).
+$$
+
+## Factorisation des espérances
+
+Sous des hypothèses d’intégrabilité,
+
+$$
+\mathbb E[f(X)g(Y)]
+=
+\mathbb E[f(X)]\mathbb E[g(Y)].
+$$
+
+En particulier,
+
+$$
+\mathbb E[XY]=\mathbb E[X]\mathbb E[Y],
+$$
+
+et donc
+
+$$
+\operatorname{Cov}(X,Y)=0.
+$$
+
+La réciproque est fausse : une covariance nulle ne garantit pas l’indépendance.
+
+# Sommes de variables et convolution
+
+Si $X$ et $Y$ sont indépendantes, la loi de
+
+$$
+S=X+Y
+$$
+
+est la convolution
+
+$$
+\boxed{
+\mu_S=\mu_X*\mu_Y.
+}
+$$
+
+Dans le cas de densités,
+
+$$
+\rho_S(s)
+=
+\int_{\mathbb R}ho_X(x)\rho_Y(s-x)\,dx.
+$$
+
+Cette formule prépare le carnet 12 : les fonctions caractéristiques transformeront la convolution en produit.
+
+## Exemple : somme de deux uniformes
+
+Si $X,Y$ sont indépendantes et uniformes sur $[0,1]$, alors
+
+$$
+\rho_S(s)
+=
+\int\mathbf1_{[0,1]}(x)\mathbf1_{[0,1]}(s-x)\,dx.
+$$
+
+La longueur de l’intersection pertinente donne
+
+$$
+\rho_S(s)
+=
+\begin{cases}
+s,&0\leq s\leq1,\\
+2-s,&1\leq s\leq2,\\
+0,&\text{sinon}.
+\end{cases}
+$$
+
+La convolution de deux portes produit une fonction triangle, comme dans le carnet 08.
+
+# Probabilités conditionnelles
+
+## Conditionnement par un événement
+
+Si $\mathbb P(B)>0$,
+
+$$
+\mathbb P(A\mid B)
+=
+\frac{\mathbb P(A\cap B)}{\mathbb P(B)}.
+$$
+
+Le théorème de Bayes s’obtient en écrivant de deux façons la probabilité de l’intersection :
+
+$$
+\mathbb P(A\mid B)
+=
+\frac{\mathbb P(B\mid A)\mathbb P(A)}{\mathbb P(B)}.
+$$
+
+## Pourquoi le conditionnement par $X=x$ est délicat
+
+Pour une variable continue,
+
+$$
+\mathbb P(X=x)=0.
+$$
+
+La formule élémentaire par quotient devient donc inutilisable. Le conditionnement rigoureux requiert des probabilités conditionnelles régulières ou l’espérance conditionnelle.
+
+::: {.callout-warning title="Ne pas diviser par zéro"}
+Les expressions comme $\mathbb P(Y\in A\mid X=x)$ sont souvent légitimes, mais leur justification ne vient pas du quotient naïf par $\mathbb P(X=x)$.
+:::
+
+## Espérance conditionnelle : idée
+
+Pour une sous-tribu $\mathcal G\subset\mathcal F$, l’espérance conditionnelle
+
+$$
+\mathbb E[X\mid\mathcal G]
+$$
+
+est une variable $\mathcal G$-mesurable telle que
+
+$$
+\int_G\mathbb E[X\mid\mathcal G]d\mathbb P
+=
+\int_GX\,d\mathbb P
+$$
+
+pour tout $G\in\mathcal G$.
+
+C’est une projection de $X$ sur l’information contenue dans $\mathcal G$. Dans $L^2$, cette projection est orthogonale.
+
+# Inégalités fondamentales
+
+## Markov
+
+Pour $X\geq0$ et $a>0$,
+
+$$
+\boxed{
+\mathbb P(X\geq a)
+\leq
+\frac{\mathbb E[X]}{a}.
+}
+$$
+
+En effet,
+
+$$
+X\geq a\mathbf1_{\{X\geq a\}}.
+$$
+
+En intégrant,
+
+$$
+\mathbb E[X]
+\geq
+a\mathbb P(X\geq a).
+$$
+
+## Bienaymé-Tchebychev
+
+Pour $X\in L^2$ et $\varepsilon>0$,
+
+$$
+\boxed{
+\mathbb P(|X-\mathbb E[X]|\geq\varepsilon)
+\leq
+\frac{\operatorname{Var}(X)}{\varepsilon^2}.
+}
+$$
+
+Il suffit d’appliquer Markov à $(X-\mathbb E[X])^2$.
+
+## Jensen
+
+Si $\varphi$ est convexe,
+
+$$
+\varphi(\mathbb E[X])
+\leq
+\mathbb E[\varphi(X)].
+$$
+
+Cette inégalité exprime que la convexité pénalise les fluctuations.
+
+# Les différentes convergences probabilistes
+
+Les notions du carnet 01 réapparaissent sous une forme probabiliste.
+
+## Convergence presque sûre
+
+$$
+X_n\to X\quad\text{p.s.}
+$$
+
+si
+
+$$
+\mathbb P\left(\{\omega:X_n(\omega)\to X(\omega)\}\right)=1.
+$$
+
+## Convergence en probabilité
+
+$$
+X_n\to X\quad\text{en probabilité}
+$$
+
+si, pour tout $\varepsilon>0$,
+
+$$
+\mathbb P(|X_n-X|>\varepsilon)\to0.
+$$
+
+## Convergence dans $L^p$
+
+$$
+X_n\to X\quad\text{dans }L^p
+$$
+
+si
+
+$$
+\mathbb E[|X_n-X|^p]\to0.
+$$
+
+## Convergence en loi
+
+$$
+X_n\Rightarrow X
+$$
+
+si
+
+$$
+\mathbb E[f(X_n)]\to\mathbb E[f(X)]
+$$
+
+pour toute fonction continue bornée $f$.
+
+## Relations
+
+On a notamment :
+
+$$
+L^p\Longrightarrow\text{probabilité}\Longrightarrow\text{loi},
+$$
+
+et
+
+$$
+\text{presque sûre}\Longrightarrow\text{probabilité}.
+$$
+
+Les réciproques sont généralement fausses.
+
+# Exemple de convergence
+
+Soit $U$ uniforme sur $[0,1]$ et
+
+$$
+X_n=n\mathbf1_{[0,1/n]}(U).
+$$
+
+Pour presque tout $U>0$, on a finalement $U>1/n$, donc
+
+$$
+X_n\to0\quad\text{presque sûrement}.
+$$
+
+Mais
+
+$$
+\mathbb E[X_n]
+=n\cdot\frac1n=1.
+$$
+
+Il n’y a donc pas convergence dans $L^1$ vers zéro.
+
+Ce contre-exemple rappelle pourquoi une domination intégrable est nécessaire pour permuter limite et espérance.
+
+# Physique : trois interprétations
+
+## Mécanique statistique
+
+Une microconfiguration $\omega$ appartient à un espace de phase $\Omega$. Une observable macroscopique est une variable aléatoire
+
+$$
+A:\Omega\to\mathbb R.
+$$
+
+L’ensemble canonique attribue une mesure
+
+$$
+d\mathbb P(\omega)
+=
+\frac1Z e^{-\beta H(\omega)}d\omega.
+$$
+
+L’espérance
+
+$$
+\langle A\rangle
+=
+\int_\Omega A(\omega)d\mathbb P(\omega)
+$$
+
+est une moyenne d’ensemble.
+
+## Bruit de mesure
+
+Une mesure expérimentale peut s’écrire
+
+$$
+Y=s+N,
+$$
+
+où $s$ est le signal et $N$ un bruit aléatoire. La convolution décrit alors la loi de la somme et la variance quantifie la dispersion.
+
+## Mécanique quantique
+
+Pour un état normalisé $\psi$, la quantité
+
+$$
+|\psi(x)|^2dx
+$$
+
+est une mesure de probabilité de position. La densité n’est pas l’état lui-même : elle est obtenue par la règle de Born.
+
+# Mini-lab : loi empirique et loi théorique
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2026)
+n = 50_000
+x = rng.uniform(0, 1, n)
+y = rng.uniform(0, 1, n)
+s = x + y
+
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.hist(s, bins=80, density=True, alpha=0.6)
+
+grid = np.linspace(0, 2, 400)
+theory = np.where(grid <= 1, grid, 2-grid)
+theory = np.maximum(theory, 0)
+ax.plot(grid, theory, linewidth=2)
+ax.set_xlabel("s")
+ax.set_ylabel("densité")
+ax.set_title("Somme de deux lois uniformes : convolution et loi empirique")
+plt.show()
+```
+
+# Synthèse
+
+::: {.callout-important title="À retenir"}
+- Une probabilité est une mesure de masse totale $1$.
+- Une variable aléatoire est une application mesurable.
+- Sa loi est la mesure image de $\mathbb P$.
+- L’espérance est une intégrale de Lebesgue.
+- Une loi n’a pas nécessairement de densité.
+- L’indépendance correspond à une factorisation de la loi jointe.
+- La somme de variables indépendantes produit une convolution.
+- Les convergences presque sûre, en probabilité, dans $L^p$ et en loi sont distinctes.
+:::
+
+# Vers le carnet suivant
+
+[Lire le carnet suivant : Gaussienne, lois limites et fonctions caractéristiques](Gaussienne_lois_limites_fonctions_caracteristiques.qmd).
+
+Les sommes de variables indépendantes conduisent à des convolutions répétées. Le carnet 08 nous a appris que Fourier transforme les convolutions en produits. En probabilités, la transformée de Fourier d’une loi est sa **fonction caractéristique**.
+
+Le prochain carnet expliquera pourquoi la gaussienne est stable par convolution, pourquoi elle apparaît dans les lois limites et comment les fonctions caractéristiques transforment le théorème central limite en un problème de convergence de fonctions.
+
+# Exercices guidés
+
+## Exercice 1 — Loi image
+
+Si $U$ est uniforme sur $[0,1]$ et $X=U^2$, déterminer la fonction de répartition et la densité de $X$.
+
+## Exercice 2 — Mélange
+
+Soit
+
+$$
+\mu=p\delta_0+(1-p)\mathcal N(0,1).
+$$
+
+Calculer la moyenne et la variance.
+
+## Exercice 3 — Indépendance et covariance
+
+Construire deux variables non indépendantes mais de covariance nulle.
+
+## Exercice 4 — Markov et Tchebychev
+
+Comparer les deux bornes pour une variable positive de moyenne $2$ et de variance $1$.
+
+## Exercice 5 — Modes de convergence
+
+Étudier les convergences de
+
+$$
+X_n=\mathbf1_{[0,1/n]}(U)
+$$
+
+dans les différents sens.

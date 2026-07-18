@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Pourquoi les kets de position et d’impulsion ne sont pas des vecteurs ordinaires de L², comment le triplet de Gelfand les rend rigoureux, et dans quel sens les résolutions continues de l’identité sont valides.">
+
+<title>Les bases impropres – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#le-point-de-départ-une-vraie-base-orthonormée" id="toc-le-point-de-départ-une-vraie-base-orthonormée" class="nav-link active" data-scroll-target="#le-point-de-départ-une-vraie-base-orthonormée">Le point de départ : une vraie base orthonormée</a></li>
+  <li><a href="#pourquoi-veut-on-une-base-de-position" id="toc-pourquoi-veut-on-une-base-de-position" class="nav-link" data-scroll-target="#pourquoi-veut-on-une-base-de-position">Pourquoi veut-on une base de position ?</a></li>
+  <li><a href="#lévaluation-ponctuelle-nexiste-pas-sur-l2" id="toc-lévaluation-ponctuelle-nexiste-pas-sur-l2" class="nav-link" data-scroll-target="#lévaluation-ponctuelle-nexiste-pas-sur-l2">L’évaluation ponctuelle n’existe pas sur <span class="math inline">\(L^2\)</span></a>
+  <ul class="collapse">
+  <li><a href="#une-suite-de-pointes" id="toc-une-suite-de-pointes" class="nav-link" data-scroll-target="#une-suite-de-pointes">Une suite de pointes</a></li>
+  </ul></li>
+  <li><a href="#le-triplet-de-gelfand" id="toc-le-triplet-de-gelfand" class="nav-link" data-scroll-target="#le-triplet-de-gelfand">Le triplet de Gelfand</a></li>
+  <li><a href="#où-vivent-le-bra-et-le-ket-de-position" id="toc-où-vivent-le-bra-et-le-ket-de-position" class="nav-link" data-scroll-target="#où-vivent-le-bra-et-le-ket-de-position">Où vivent le bra et le ket de position ?</a>
+  <ul class="collapse">
+  <li><a href="#le-bra-de-position" id="toc-le-bra-de-position" class="nav-link" data-scroll-target="#le-bra-de-position">Le bra de position</a></li>
+  <li><a href="#le-ket-de-position" id="toc-le-ket-de-position" class="nav-link" data-scroll-target="#le-ket-de-position">Le ket de position</a></li>
+  </ul></li>
+  <li><a href="#la-distribution-delta_x_0-associée-au-ket-de-position" id="toc-la-distribution-delta_x_0-associée-au-ket-de-position" class="nav-link" data-scroll-target="#la-distribution-delta_x_0-associée-au-ket-de-position">La distribution <span class="math inline">\(\delta_{x_0}\)</span> associée au ket de position</a></li>
+  <li><a href="#la-représentation-en-position-de-x_0rangle" id="toc-la-représentation-en-position-de-x_0rangle" class="nav-link" data-scroll-target="#la-représentation-en-position-de-x_0rangle">La représentation en position de <span class="math inline">\(|x_0\rangle\)</span></a></li>
+  <li><a href="#lopérateur-position" id="toc-lopérateur-position" class="nav-link" data-scroll-target="#lopérateur-position">L’opérateur position</a></li>
+  <li><a href="#pourquoi-parle-t-on-de-valeur-propre-généralisée" id="toc-pourquoi-parle-t-on-de-valeur-propre-généralisée" class="nav-link" data-scroll-target="#pourquoi-parle-t-on-de-valeur-propre-généralisée">Pourquoi parle-t-on de valeur propre généralisée ?</a></li>
+  <li><a href="#du-symbole-de-kronecker-à-la-distribution-de-dirac" id="toc-du-symbole-de-kronecker-à-la-distribution-de-dirac" class="nav-link" data-scroll-target="#du-symbole-de-kronecker-à-la-distribution-de-dirac">Du symbole de Kronecker à la distribution de Dirac</a></li>
+  <li><a href="#résolution-continue-de-lidentité" id="toc-résolution-continue-de-lidentité" class="nav-link" data-scroll-target="#résolution-continue-de-lidentité">Résolution continue de l’identité</a>
+  <ul class="collapse">
+  <li><a href="#vérification-faible" id="toc-vérification-faible" class="nav-link" data-scroll-target="#vérification-faible">Vérification faible</a></li>
+  </ul></li>
+  <li><a href="#une-base-impropre-nest-pas-une-base-hilbertienne" id="toc-une-base-impropre-nest-pas-une-base-hilbertienne" class="nav-link" data-scroll-target="#une-base-impropre-nest-pas-une-base-hilbertienne">Une base impropre n’est pas une base hilbertienne</a></li>
+  <li><a href="#lopérateur-quantité-de-mouvement" id="toc-lopérateur-quantité-de-mouvement" class="nav-link" data-scroll-target="#lopérateur-quantité-de-mouvement">L’opérateur quantité de mouvement</a></li>
+  <li><a href="#le-ket-généralisé-dimpulsion" id="toc-le-ket-généralisé-dimpulsion" class="nav-link" data-scroll-target="#le-ket-généralisé-dimpulsion">Le ket généralisé d’impulsion</a></li>
+  <li><a href="#normalisation-des-états-dimpulsion" id="toc-normalisation-des-états-dimpulsion" class="nav-link" data-scroll-target="#normalisation-des-états-dimpulsion">Normalisation des états d’impulsion</a></li>
+  <li><a href="#résolution-de-lidentité-en-impulsion" id="toc-résolution-de-lidentité-en-impulsion" class="nav-link" data-scroll-target="#résolution-de-lidentité-en-impulsion">Résolution de l’identité en impulsion</a></li>
+  <li><a href="#passage-entre-représentations" id="toc-passage-entre-représentations" class="nav-link" data-scroll-target="#passage-entre-représentations">Passage entre représentations</a></li>
+  <li><a href="#spectre-discret-et-spectre-continu" id="toc-spectre-discret-et-spectre-continu" class="nav-link" data-scroll-target="#spectre-discret-et-spectre-continu">Spectre discret et spectre continu</a>
+  <ul class="collapse">
+  <li><a href="#spectre-discret" id="toc-spectre-discret" class="nav-link" data-scroll-target="#spectre-discret">Spectre discret</a></li>
+  <li><a href="#spectre-continu" id="toc-spectre-continu" class="nav-link" data-scroll-target="#spectre-continu">Spectre continu</a></li>
+  <li><a href="#spectre-mixte" id="toc-spectre-mixte" class="nav-link" data-scroll-target="#spectre-mixte">Spectre mixte</a></li>
+  </ul></li>
+  <li><a href="#exemple-physique-particule-libre" id="toc-exemple-physique-particule-libre" class="nav-link" data-scroll-target="#exemple-physique-particule-libre">Exemple physique : particule libre</a></li>
+  <li><a href="#exemple-mathématique-paquet-gaussien" id="toc-exemple-mathématique-paquet-gaussien" class="nav-link" data-scroll-target="#exemple-mathématique-paquet-gaussien">Exemple mathématique : paquet gaussien</a></li>
+  <li><a href="#une-boîte-comment-le-continu-redevient-discret" id="toc-une-boîte-comment-le-continu-redevient-discret" class="nav-link" data-scroll-target="#une-boîte-comment-le-continu-redevient-discret">Une boîte : comment le continu redevient discret</a></li>
+  <li><a href="#ce-que-signifie-réellement-compléter-une-base-continue" id="toc-ce-que-signifie-réellement-compléter-une-base-continue" class="nav-link" data-scroll-target="#ce-que-signifie-réellement-compléter-une-base-continue">Ce que signifie réellement « compléter une base continue »</a></li>
+  <li><a href="#les-noyaux-dopérateurs" id="toc-les-noyaux-dopérateurs" class="nav-link" data-scroll-target="#les-noyaux-dopérateurs">Les noyaux d’opérateurs</a>
+  <ul class="collapse">
+  <li><a href="#exemple-lidentité" id="toc-exemple-lidentité" class="nav-link" data-scroll-target="#exemple-lidentité">Exemple : l’identité</a></li>
+  <li><a href="#exemple-lopérateur-position" id="toc-exemple-lopérateur-position" class="nav-link" data-scroll-target="#exemple-lopérateur-position">Exemple : l’opérateur position</a></li>
+  <li><a href="#exemple-lopérateur-impulsion" id="toc-exemple-lopérateur-impulsion" class="nav-link" data-scroll-target="#exemple-lopérateur-impulsion">Exemple : l’opérateur impulsion</a></li>
+  </ul></li>
+  <li><a href="#les-erreurs-que-la-notation-de-dirac-peut-masquer" id="toc-les-erreurs-que-la-notation-de-dirac-peut-masquer" class="nav-link" data-scroll-target="#les-erreurs-que-la-notation-de-dirac-peut-masquer">Les erreurs que la notation de Dirac peut masquer</a></li>
+  <li><a href="#mini-lab-une-base-discrète-qui-approche-le-continu" id="toc-mini-lab-une-base-discrète-qui-approche-le-continu" class="nav-link" data-scroll-target="#mini-lab-une-base-discrète-qui-approche-le-continu">Mini-lab : une base discrète qui approche le continu</a></li>
+  <li><a href="#mini-lab-paquet-gaussien-en-impulsion" id="toc-mini-lab-paquet-gaussien-en-impulsion" class="nav-link" data-scroll-target="#mini-lab-paquet-gaussien-en-impulsion">Mini-lab : paquet gaussien en impulsion</a></li>
+  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">Ce qu’il faut retenir</a></li>
+  <li><a href="#vers-les-autres-fiches" id="toc-vers-les-autres-fiches" class="nav-link" data-scroll-target="#vers-les-autres-fiches">Vers les autres fiches</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Les bases impropres</h1>
+<p class="subtitle lead">États généralisés de position et d’impulsion</p>
+</div>
+
+<div>
+  <div class="description">
+    Pourquoi les kets de position et d’impulsion ne sont pas des vecteurs ordinaires de L², comment le triplet de Gelfand les rend rigoureux, et dans quel sens les résolutions continues de l’identité sont valides.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/index.html" class="nav-return">← Retour au cours</a></p>
+<div class="hero-block">
+<p>En mécanique quantique, on écrit</p>
+<p><span class="math display">\[
+\psi(x)=\langle x|\psi\rangle,
+\]</span></p>
+<p>puis</p>
+<p><span class="math display">\[
+\int_{\mathbb R}|x\rangle\langle x|\,dx=I.
+\]</span></p>
+<p>Ces formules sont extraordinairement efficaces — mais elles ne peuvent pas être comprises dans le seul espace <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<p>Le ket <span class="math inline">\(|x\rangle\)</span> n’est pas un vecteur normalisable. L’onde plane <span class="math inline">\(|p\rangle\)</span> non plus. Ce sont des vecteurs généralisés appartenant à un dual plus large.</p>
+<blockquote class="blockquote">
+<p><strong>Le formalisme de Dirac devient rigoureux lorsque l’on distingue clairement l’espace de Hilbert, un espace de vecteurs très réguliers, et son dual de distributions.</strong></p>
+</blockquote>
+</div>
+<section id="le-point-de-départ-une-vraie-base-orthonormée" class="level1">
+<h1>Le point de départ : une vraie base orthonormée</h1>
+<p>Commençons par le cas le plus simple.</p>
+<p>Soit <span class="math inline">\(H\)</span> un espace de Hilbert séparable et</p>
+<p><span class="math display">\[
+(e_n)_{n\in\mathbb N}
+\]</span></p>
+<p>une base hilbertienne orthonormée.</p>
+<p>Chaque vecteur</p>
+<p><span class="math display">\[
+\psi\in H
+\]</span></p>
+<p>possède un développement</p>
+<p><span class="math display">\[
+\psi
+=
+\sum_{n=0}^{\infty}
+\langle e_n,\psi\rangle e_n,
+\]</span></p>
+<p>où la série converge dans la norme de <span class="math inline">\(H\)</span>.</p>
+<p>En notation de Dirac,</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\sum_n
+|e_n\rangle
+\langle e_n|\psi\rangle.
+\]</span></p>
+<p>La famille vérifie</p>
+<p><span class="math display">\[
+\langle e_n|e_m\rangle
+=
+\delta_{nm},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\sum_n
+|e_n\rangle\langle e_n|
+=
+I.
+\]</span></p>
+<p>Ici, tout est parfaitement classique :</p>
+<ul>
+<li>chaque <span class="math inline">\(|e_n\rangle\)</span> appartient à <span class="math inline">\(H\)</span> ;</li>
+<li>chaque vecteur possède une norme finie ;</li>
+<li>chaque coefficient <span class="math inline">\(\langle e_n|\psi\rangle\)</span> est un produit scalaire ordinaire ;</li>
+<li>la résolution de l’identité est une somme convergente au sens approprié.</li>
+</ul>
+</section>
+<section id="pourquoi-veut-on-une-base-de-position" class="level1">
+<h1>Pourquoi veut-on une base de position ?</h1>
+<p>En mécanique quantique sur la droite, un état est représenté par</p>
+<p><span class="math display">\[
+\psi\in L^2(\mathbb R).
+\]</span></p>
+<p>On aimerait associer à cet état sa fonction d’onde en position :</p>
+<p><span class="math display">\[
+x\longmapsto\psi(x).
+\]</span></p>
+<p>La notation de Dirac écrit</p>
+<p><span class="math display">\[
+\psi(x)
+=
+\langle x|\psi\rangle.
+\]</span></p>
+<p>Cette écriture suggère que, pour chaque <span class="math inline">\(x\)</span>, il existe un bra</p>
+<p><span class="math display">\[
+\langle x|
+\]</span></p>
+<p>qui extrait la valeur de <span class="math inline">\(\psi\)</span> au point <span class="math inline">\(x\)</span>.</p>
+<p>Mais un problème apparaît immédiatement.</p>
+</section>
+<section id="lévaluation-ponctuelle-nexiste-pas-sur-l2" class="level1">
+<h1>L’évaluation ponctuelle n’existe pas sur <span class="math inline">\(L^2\)</span></h1>
+<p>Un élément de <span class="math inline">\(L^2(\mathbb R)\)</span> n’est pas une fonction particulière.</p>
+<p>C’est une classe d’équivalence de fonctions égales presque partout.</p>
+<p>Deux représentants d’un même élément peuvent différer en un point.</p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+\psi\longmapsto\psi(x_0)
+\]</span></p>
+<p>n’est pas bien définie sur <span class="math inline">\(L^2\)</span>.</p>
+<p>Même si l’on se restreint provisoirement à des fonctions continues, l’évaluation n’est pas continue pour la norme <span class="math inline">\(L^2\)</span>.</p>
+<section id="une-suite-de-pointes" class="level2">
+<h2 class="anchored" data-anchor-id="une-suite-de-pointes">Une suite de pointes</h2>
+<p>Fixons <span class="math inline">\(x_0=0\)</span> et choisissons une fonction lisse <span class="math inline">\(\eta\)</span> telle que</p>
+<p><span class="math display">\[
+\eta(0)=1
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\operatorname{supp}\eta\subset[-1,1].
+\]</span></p>
+<p>Définissons</p>
+<p><span class="math display">\[
+\eta_n(x)
+=
+n^{1/2}\eta(nx).
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\eta_n(0)
+=
+n^{1/2}.
+\]</span></p>
+<p>Mais</p>
+<p><span class="math display">\[
+\|\eta_n\|_2^2
+=
+\int_{\mathbb R}
+n|\eta(nx)|^2\,dx.
+\]</span></p>
+<p>Avec le changement de variable</p>
+<p><span class="math display">\[
+u=nx,
+\qquad
+dx=\frac{du}{n},
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\|\eta_n\|_2^2
+=
+\int_{\mathbb R}
+|\eta(u)|^2\,du.
+\]</span></p>
+<p>La norme <span class="math inline">\(L^2\)</span> reste constante, tandis que</p>
+<p><span class="math display">\[
+|\eta_n(0)|
+\longrightarrow\infty.
+\]</span></p>
+<p>Il n’existe donc pas de constante <span class="math inline">\(C\)</span> telle que</p>
+<p><span class="math display">\[
+|\psi(0)|
+\leq
+C\|\psi\|_2.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\delta_0
+\notin
+(L^2)^*.
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Première conclusion">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Première conclusion
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le bra <span class="math inline">\(\langle x|\)</span> ne peut pas être une forme linéaire continue sur tout <span class="math inline">\(L^2\)</span>.</p>
+<p>Il faut choisir un espace de départ plus régulier.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="le-triplet-de-gelfand" class="level1">
+<h1>Le triplet de Gelfand</h1>
+<p>Pour donner un sens rigoureux aux états de position, on choisit un espace test plus régulier que <span class="math inline">\(L^2\)</span> :</p>
+<p><span class="math display">\[
+\Phi=\mathcal S(\mathbb R).
+\]</span></p>
+<p>Il est dense dans</p>
+<p><span class="math display">\[
+H=L^2(\mathbb R)
+\]</span></p>
+<p>et stable par les opérations de position, de dérivation et, plus tard, de Fourier.</p>
+<p>Du côté des kets, on agrandit alors <span class="math inline">\(H\)</span> vers le dual de l’espace conjugué :</p>
+<p><span class="math display">\[
+\boxed{
+\Phi
+\subset
+H
+\subset
+(\overline\Phi)'.
+}
+\]</span></p>
+<p>Cet espace élargi est souvent noté</p>
+<p><span class="math display">\[
+\Phi^\times\simeq(\overline\Phi)'.
+\]</span></p>
+<p>Il contient :</p>
+<ul>
+<li>les kets ordinaires de <span class="math inline">\(L^2\)</span> ;</li>
+<li>les kets de position <span class="math inline">\(|x\rangle\)</span> ;</li>
+<li>les kets d’impulsion <span class="math inline">\(|p\rangle\)</span> ;</li>
+<li>plus généralement, les vecteurs propres généralisés associés au spectre continu.</li>
+</ul>
+<p>Le point essentiel est que les kets généralisés ne sont pas placés dans le dual ordinaire <span class="math inline">\(\Phi'\)</span> des fonctions tests, mais dans le dual de leur espace conjugué.</p>
+</section>
+<section id="où-vivent-le-bra-et-le-ket-de-position" class="level1">
+<h1>Où vivent le bra et le ket de position ?</h1>
+<p>Fixons</p>
+<p><span class="math display">\[
+x_0\in\mathbb R.
+\]</span></p>
+<p>Il faut distinguer deux objets.</p>
+<section id="le-bra-de-position" class="level2">
+<h2 class="anchored" data-anchor-id="le-bra-de-position">Le bra de position</h2>
+<p>Le bra agit sur un ket test</p>
+<p><span class="math display">\[
+\varphi\in\Phi.
+\]</span></p>
+<p>Il est défini par</p>
+<p><span class="math display">\[
+\boxed{
+\langle x_0|\varphi\rangle
+=
+\varphi(x_0).
+}
+\]</span></p>
+<p>Il s’agit de la distribution de Dirac au point <span class="math inline">\(x_0\)</span> :</p>
+<p><span class="math display">\[
+\langle x_0|
+=
+\delta_{x_0}
+\in
+\Phi'.
+\]</span></p>
+<p>Ainsi, le bra de position appartient au dual ordinaire de l’espace test :</p>
+<p><span class="math display">\[
+\boxed{
+\langle x_0|\in\Phi'.
+}
+\]</span></p>
+</section>
+<section id="le-ket-de-position" class="level2">
+<h2 class="anchored" data-anchor-id="le-ket-de-position">Le ket de position</h2>
+<p>À chaque fonction test <span class="math inline">\(\varphi\)</span>, le produit hermitien associe un bra test</p>
+<p><span class="math display">\[
+\langle\varphi|.
+\]</span></p>
+<p>L’ensemble de ces bras tests est naturellement identifié à l’espace conjugué</p>
+<p><span class="math display">\[
+\overline\Phi.
+\]</span></p>
+<p>Le ket de position est une forme linéaire sur cet espace de bras tests :</p>
+<p><span class="math display">\[
+\boxed{
+|x_0\rangle
+\in
+(\overline\Phi)'.
+}
+\]</span></p>
+<p>Son action est</p>
+<p><span class="math display">\[
+\boxed{
+\langle\varphi|x_0\rangle
+=
+\overline{\varphi(x_0)}.
+}
+\]</span></p>
+<p>Cette écriture se lit littéralement de gauche à droite :</p>
+<p><span class="math display">\[
+\langle\varphi|
+\longmapsto
+\langle\varphi|x_0\rangle.
+\]</span></p>
+<p>Le ket <span class="math inline">\(|x_0\rangle\)</span> agit donc sur le <strong>bra test</strong> <span class="math inline">\(\langle\varphi|\)</span>, et non directement sur un ket test.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="La notation devient cohérente">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>La notation devient cohérente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[
+\boxed{
+\begin{aligned}
+\langle x_0|&amp;\in\Phi',
+&amp;
+\langle x_0|\varphi\rangle&amp;=\varphi(x_0),
+\\[2mm]
+|x_0\rangle&amp;\in(\overline\Phi)',
+&amp;
+\langle\varphi|x_0\rangle&amp;=\overline{\varphi(x_0)}.
+\end{aligned}
+}
+\]</span></p>
+<p>Le bra agit sur les kets tests ; le ket agit sur les bras tests conjugués.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="la-distribution-delta_x_0-associée-au-ket-de-position" class="level1">
+<h1>La distribution <span class="math inline">\(\delta_{x_0}\)</span> associée au ket de position</h1>
+<p>Nous savons déjà ce qu’est le ket généralisé de position :</p>
+<p><span class="math display">\[
+|x_0\rangle
+\in
+(\overline\Phi)'.
+\]</span></p>
+<p>Il est entièrement déterminé par son action sur les bras tests :</p>
+<p><span class="math display">\[
+\boxed{
+\langle\varphi|x_0\rangle
+=
+\overline{\varphi(x_0)}.
+}
+\]</span></p>
+<p>Cette action est représentée par la distribution de Dirac au point <span class="math inline">\(x_0\)</span>, notée</p>
+<p><span class="math display">\[
+\boxed{
+\delta_{x_0}.
+}
+\]</span></p>
+<p>La notation <span class="math inline">\(\delta_{x_0}\)</span> désigne la distribution elle-même.</p>
+<p>Elle est caractérisée par</p>
+<p><span class="math display">\[
+\delta_{x_0}(\varphi)
+=
+\varphi(x_0)
+\]</span></p>
+<p>pour toute fonction test <span class="math inline">\(\varphi\)</span>.</p>
+<p>Du côté du ket, elle agit sur le bras test conjugué selon</p>
+<p><span class="math display">\[
+\boxed{
+\langle\varphi|x_0\rangle
+=
+\delta_{x_0}(\overline\varphi)
+=
+\overline{\varphi(x_0)}.
+}
+\]</span></p>
+<p>Ainsi, le ket généralisé <span class="math inline">\(|x_0\rangle\)</span> est représenté, dans la variable de position, par la distribution</p>
+<p><span class="math display">\[
+\delta_{x_0}.
+\]</span></p>
+</section>
+<section id="la-représentation-en-position-de-x_0rangle" class="level1">
+<h1>La représentation en position de <span class="math inline">\(|x_0\rangle\)</span></h1>
+<p>Pour un ket ordinaire <span class="math inline">\(|\psi\rangle\)</span>, la quantité</p>
+<p><span class="math display">\[
+\langle x|\psi\rangle
+\]</span></p>
+<p>est sa représentation en position.</p>
+<p>On prolonge cette idée aux kets généralisés : leur représentation en position n’est plus nécessairement une fonction, mais peut être une distribution.</p>
+<p>Pour le ket <span class="math inline">\(|x_0\rangle\)</span>, on définit donc la distribution <span class="math inline">\(\langle x|x_0\rangle\)</span> par son action sur toute fonction test <span class="math inline">\(\eta\)</span> :</p>
+<p><span class="math display">\[
+\boxed{
+\left\langle
+\langle x|x_0\rangle,\eta
+\right\rangle
+:=
+\langle\overline\eta|x_0\rangle.
+}
+\]</span></p>
+<p>Or, par définition du ket de position,</p>
+<p><span class="math display">\[
+\langle\overline\eta|x_0\rangle
+=
+\eta(x_0).
+\]</span></p>
+<p>Mais la distribution de Dirac <span class="math inline">\(\delta_{x_0}\)</span> est précisément caractérisée par</p>
+<p><span class="math display">\[
+\langle\delta_{x_0},\eta\rangle
+=
+\eta(x_0).
+\]</span></p>
+<p>Les deux distributions ont donc la même action sur toute fonction test :</p>
+<p><span class="math display">\[
+\boxed{
+\langle x|x_0\rangle
+=
+\delta_{x_0}
+}
+\]</span></p>
+<p>au sens des distributions en la variable <span class="math inline">\(x\)</span>.</p>
+<p>Sous une intégrale, cette identité s’écrit traditionnellement</p>
+<p><span class="math display">\[
+\boxed{
+\langle x|x_0\rangle
+=
+\delta(x-x_0).
+}
+\]</span></p>
+<p>Cela signifie simplement que, pour toute fonction test <span class="math inline">\(\eta\)</span>,</p>
+<p><span class="math display">\[
+\int_{\mathbb R}
+\eta(x)\,
+\langle x|x_0\rangle\,dx
+=
+\eta(x_0).
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="Une identité distributionnelle">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Une identité distributionnelle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’expression</p>
+<p><span class="math display">\[
+\langle x|x_0\rangle
+\]</span></p>
+<p>n’est pas un nombre complexe obtenu par un produit scalaire ordinaire.</p>
+<p>Elle désigne la distribution qui représente le ket <span class="math inline">\(|x_0\rangle\)</span> dans la variable de position <span class="math inline">\(x\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="lopérateur-position" class="level1">
+<h1>L’opérateur position</h1>
+<p>Sur un domaine convenable de <span class="math inline">\(L^2\)</span>, l’opérateur position est défini par</p>
+<p><span class="math display">\[
+(X\psi)(x)
+=
+x\psi(x).
+\]</span></p>
+<p>L’espace de Schwartz est stable sous cette opération :</p>
+<p><span class="math display">\[
+X:\mathcal S\to\mathcal S.
+\]</span></p>
+<p>On peut donc définir son action duale</p>
+<p><span class="math display">\[
+X^\times:\mathcal S^\times\to\mathcal S^\times.
+\]</span></p>
+<p>Pour un vecteur généralisé <span class="math inline">\(F\)</span>, on pose</p>
+<p><span class="math display">\[
+\langle X^\times F,\varphi\rangle
+=
+\langle F,X\varphi\rangle.
+\]</span></p>
+<p>Appliquons cette définition à <span class="math inline">\(|x_0\rangle\)</span> :</p>
+<p><span class="math display">\[
+\langle X^\times x_0,\varphi\rangle
+=
+\langle x_0,X\varphi\rangle.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+(X\varphi)(x_0)
+=
+x_0\varphi(x_0).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\langle X^\times x_0,\varphi\rangle
+=
+x_0\langle x_0,\varphi\rangle.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+X^\times|x_0\rangle
+=
+x_0|x_0\rangle.
+}
+\]</span></p>
+<p>Le ket <span class="math inline">\(|x_0\rangle\)</span> est un vecteur propre généralisé de l’opérateur position.</p>
+<p>Il n’est pas un vecteur propre dans <span class="math inline">\(L^2\)</span>, car aucune fonction non nulle de <span class="math inline">\(L^2\)</span> ne peut être supportée sur un unique point.</p>
+</section>
+<section id="pourquoi-parle-t-on-de-valeur-propre-généralisée" class="level1">
+<h1>Pourquoi parle-t-on de valeur propre généralisée ?</h1>
+<p>Dans un espace de Hilbert ordinaire, une valeur propre <span class="math inline">\(\lambda\)</span> d’un opérateur <span class="math inline">\(A\)</span> est associée à un vecteur non nul</p>
+<p><span class="math display">\[
+\psi\in H
+\]</span></p>
+<p>tel que</p>
+<p><span class="math display">\[
+A\psi=\lambda\psi.
+\]</span></p>
+<p>Pour l’opérateur position sur <span class="math inline">\(L^2(\mathbb R)\)</span>, aucun vecteur non nul de <span class="math inline">\(L^2\)</span> ne vérifie</p>
+<p><span class="math display">\[
+X\psi=x_0\psi.
+\]</span></p>
+<p>En effet,</p>
+<p><span class="math display">\[
+(x-x_0)\psi(x)=0
+\]</span></p>
+<p>presque partout.</p>
+<p>Donc <span class="math inline">\(\psi\)</span> doit être nulle presque partout hors de <span class="math inline">\(\{x_0\}\)</span>.</p>
+<p>Comme ce point est de mesure nulle,</p>
+<p><span class="math display">\[
+\psi=0
+\]</span></p>
+<p>dans <span class="math inline">\(L^2\)</span>.</p>
+<p>Le spectre de <span class="math inline">\(X\)</span> est pourtant tout <span class="math inline">\(\mathbb R\)</span>.</p>
+<p>Les objets <span class="math inline">\(|x_0\rangle\)</span> permettent de représenter ce spectre continu dans le dual élargi.</p>
+</section>
+<section id="du-symbole-de-kronecker-à-la-distribution-de-dirac" class="level1">
+<h1>Du symbole de Kronecker à la distribution de Dirac</h1>
+<p>Dans une base discrète,</p>
+<p><span class="math display">\[
+\langle e_n|e_m\rangle
+=
+\delta_{nm}.
+\]</span></p>
+<p>Le symbole de Kronecker possède la propriété</p>
+<p><span class="math display">\[
+\sum_m
+\delta_{nm}c_m
+=
+c_n.
+\]</span></p>
+<p>Dans une famille continue, la somme devient une intégrale et le symbole de Kronecker devient une Dirac :</p>
+<p><span class="math display">\[
+\int_{\mathbb R}
+\delta(x-x')f(x)\,dx
+=
+f(x').
+\]</span></p>
+<p>La correspondance formelle est donc</p>
+<p><span class="math display">\[
+\sum_n
+\longleftrightarrow
+\int dx,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\delta_{nm}
+\longleftrightarrow
+\delta(x-x').
+\]</span></p>
+<p>Cette analogie est exacte au niveau de la propriété de reproduction.</p>
+<p>Elle ne signifie pas qu’une Dirac est un nombre infini placé sur la diagonale.</p>
+</section>
+<section id="résolution-continue-de-lidentité" class="level1">
+<h1>Résolution continue de l’identité</h1>
+<p>La notation de Dirac écrit</p>
+<p><span class="math display">\[
+\boxed{
+\int_{\mathbb R}
+|x\rangle\langle x|\,dx
+=
+I.
+}
+\]</span></p>
+<p>Cette formule ne doit pas être comprise comme une intégrale d’opérateurs bornés au sens ordinaire.</p>
+<p>Elle doit être comprise par son action sur des vecteurs tests.</p>
+<p>Soit</p>
+<p><span class="math display">\[
+\psi\in\mathcal S.
+\]</span></p>
+<p>On écrit formellement</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int_{\mathbb R}
+|x\rangle
+\langle x|\psi\rangle
+\,dx.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+\langle x|\psi\rangle
+=
+\psi(x),
+\]</span></p>
+<p>cela devient</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int_{\mathbb R}
+\psi(x)|x\rangle\,dx.
+\]</span></p>
+<section id="vérification-faible" class="level2">
+<h2 class="anchored" data-anchor-id="vérification-faible">Vérification faible</h2>
+<p>Contractons avec <span class="math inline">\(\langle x'|\)</span> :</p>
+<p><span class="math display">\[
+\left\langle
+x'
+\left|
+\int
+\psi(x)|x\rangle\,dx
+\right.
+\right\rangle
+=
+\int
+\psi(x)
+\langle x'|x\rangle
+\,dx.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\langle x'|x\rangle
+=
+\delta(x'-x).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\int
+\psi(x)
+\delta(x'-x)
+\,dx
+=
+\psi(x').
+\]</span></p>
+<p>On retrouve</p>
+<p><span class="math display">\[
+\langle x'|\psi\rangle.
+\]</span></p>
+<p>La résolution de l’identité est donc valide au sens faible.</p>
+</section>
+</section>
+<section id="une-base-impropre-nest-pas-une-base-hilbertienne" class="level1">
+<h1>Une base impropre n’est pas une base hilbertienne</h1>
+<p>La famille</p>
+<p><span class="math display">\[
+(|x\rangle)_{x\in\mathbb R}
+\]</span></p>
+<p>n’est pas une base orthonormée de <span class="math inline">\(L^2\)</span> au sens strict.</p>
+<p>En effet :</p>
+<ul>
+<li><span class="math inline">\(|x\rangle\notin L^2\)</span> ;</li>
+<li>sa norme n’est pas finie ;</li>
+<li>la famille est indexée continûment ;</li>
+<li>l’orthogonalité est exprimée par une distribution ;</li>
+<li>les développements sont des intégrales faibles.</li>
+</ul>
+<p>On parle de <strong>base impropre</strong>, de <strong>base continue</strong> ou de <strong>famille complète de vecteurs propres généralisés</strong>.</p>
+<p>Cette famille permet néanmoins :</p>
+<ul>
+<li>de représenter les états ;</li>
+<li>de diagonaliser formellement l’opérateur position ;</li>
+<li>d’écrire une résolution continue de l’identité ;</li>
+<li>de calculer des amplitudes.</li>
+</ul>
+</section>
+<section id="lopérateur-quantité-de-mouvement" class="level1">
+<h1>L’opérateur quantité de mouvement</h1>
+<p>Sur l’espace de Schwartz, l’opérateur quantité de mouvement est défini par</p>
+<p><span class="math display">\[
+(P\psi)(x)
+=
+-i\hbar
+\frac{d\psi}{dx}(x).
+\]</span></p>
+<p>L’espace <span class="math inline">\(\mathcal S\)</span> est stable par dérivation, donc</p>
+<p><span class="math display">\[
+P:\mathcal S\to\mathcal S.
+\]</span></p>
+<p>Cherchons formellement une solution de</p>
+<p><span class="math display">\[
+P\psi=p\psi.
+\]</span></p>
+<p>L’équation différentielle est</p>
+<p><span class="math display">\[
+-i\hbar\psi'(x)
+=
+p\psi(x).
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\psi'(x)
+=
+\frac{ip}{\hbar}\psi(x).
+\]</span></p>
+<p>La solution générale est</p>
+<p><span class="math display">\[
+\psi(x)
+=
+C e^{ipx/\hbar}.
+\]</span></p>
+<p>L’onde plane n’est pas dans <span class="math inline">\(L^2(\mathbb R)\)</span>, car</p>
+<p><span class="math display">\[
+|\psi(x)|=|C|
+\]</span></p>
+<p>est constant.</p>
+<p>Mais elle définit une distribution tempérée.</p>
+</section>
+<section id="le-ket-généralisé-dimpulsion" class="level1">
+<h1>Le ket généralisé d’impulsion</h1>
+<p>On choisit la convention de normalisation</p>
+<p><span class="math display">\[
+\boxed{
+\langle x|p\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{ipx/\hbar}.
+}
+\]</span></p>
+<p>Le ket <span class="math inline">\(|p\rangle\)</span> est un vecteur généralisé de <span class="math inline">\(\mathcal S^\times\)</span>.</p>
+<p>Vérifions l’équation propre dans la représentation de position :</p>
+<p><span class="math display">\[
+-i\hbar
+\frac{d}{dx}
+\langle x|p\rangle
+=
+-i\hbar
+\frac{d}{dx}
+\left(
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{ipx/\hbar}
+\right).
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+\frac{d}{dx}
+e^{ipx/\hbar}
+=
+\frac{ip}{\hbar}
+e^{ipx/\hbar}.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+-i\hbar
+\frac{d}{dx}
+\langle x|p\rangle
+=
+p\langle x|p\rangle.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+P^\times|p\rangle
+=
+p|p\rangle.
+}
+\]</span></p>
+</section>
+<section id="normalisation-des-états-dimpulsion" class="level1">
+<h1>Normalisation des états d’impulsion</h1>
+<p>On veut obtenir</p>
+<p><span class="math display">\[
+\langle p|p'\rangle
+=
+\delta(p-p').
+\]</span></p>
+<p>Avec la convention choisie,</p>
+<p><span class="math display">\[
+\langle p|x\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{-ipx/\hbar}.
+\]</span></p>
+<p>Insérons formellement la résolution de l’identité en position :</p>
+<p><span class="math display">\[
+\langle p|p'\rangle
+=
+\int_{\mathbb R}
+\langle p|x\rangle
+\langle x|p'\rangle
+\,dx.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\langle p|p'\rangle
+=
+\frac{1}{2\pi\hbar}
+\int_{\mathbb R}
+e^{-ipx/\hbar}
+e^{ip'x/\hbar}
+\,dx.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\langle p|p'\rangle
+=
+\frac{1}{2\pi\hbar}
+\int_{\mathbb R}
+e^{i(p'-p)x/\hbar}
+\,dx.
+\]</span></p>
+<p>Cette intégrale n’est pas convergente au sens ordinaire.</p>
+<p>Elle représente la distribution</p>
+<p><span class="math display">\[
+\boxed{
+\frac{1}{2\pi\hbar}
+\int_{\mathbb R}
+e^{i(p'-p)x/\hbar}
+\,dx
+=
+\delta(p'-p).
+}
+\]</span></p>
+<p>Le calcul est donc distributionnel.</p>
+</section>
+<section id="résolution-de-lidentité-en-impulsion" class="level1">
+<h1>Résolution de l’identité en impulsion</h1>
+<p>La famille généralisée <span class="math inline">\(|p\rangle\)</span> vérifie formellement</p>
+<p><span class="math display">\[
+\boxed{
+\int_{\mathbb R}
+|p\rangle\langle p|\,dp
+=
+I.
+}
+\]</span></p>
+<p>Pour un état <span class="math inline">\(\psi\)</span>,</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int_{\mathbb R}
+|p\rangle
+\langle p|\psi\rangle
+\,dp.
+\]</span></p>
+<p>On définit</p>
+<p><span class="math display">\[
+\widetilde\psi(p)
+=
+\langle p|\psi\rangle.
+\]</span></p>
+<p>La fonction <span class="math inline">\(\widetilde\psi\)</span> est la représentation de l’état dans la base d’impulsion.</p>
+</section>
+<section id="passage-entre-représentations" class="level1">
+<h1>Passage entre représentations</h1>
+<p>En insérant la résolution de l’identité en position,</p>
+<p><span class="math display">\[
+\widetilde\psi(p)
+=
+\langle p|\psi\rangle
+=
+\int_{\mathbb R}
+\langle p|x\rangle
+\langle x|\psi\rangle
+\,dx.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+\widetilde\psi(p)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}
+\psi(x)\,dx.
+\]</span></p>
+<p>Réciproquement,</p>
+<p><span class="math display">\[
+\psi(x)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{ipx/\hbar}
+\widetilde\psi(p)\,dp.
+\]</span></p>
+<p>Ces deux formules annoncent la transformation de Fourier.</p>
+<p>Le prochain carnet développera cette transformation pour elle-même, dans plusieurs espaces fonctionnels.</p>
+</section>
+<section id="spectre-discret-et-spectre-continu" class="level1">
+<h1>Spectre discret et spectre continu</h1>
+<p>Considérons un opérateur auto-adjoint <span class="math inline">\(A\)</span>.</p>
+<section id="spectre-discret" class="level2">
+<h2 class="anchored" data-anchor-id="spectre-discret">Spectre discret</h2>
+<p>Dans le cas discret, on possède des vecteurs propres normalisables</p>
+<p><span class="math display">\[
+|n\rangle\in H
+\]</span></p>
+<p>tels que</p>
+<p><span class="math display">\[
+A|n\rangle
+=
+a_n|n\rangle.
+\]</span></p>
+<p>La résolution de l’identité prend la forme</p>
+<p><span class="math display">\[
+I
+=
+\sum_n
+|n\rangle\langle n|.
+\]</span></p>
+</section>
+<section id="spectre-continu" class="level2">
+<h2 class="anchored" data-anchor-id="spectre-continu">Spectre continu</h2>
+<p>Dans le cas continu, les vecteurs propres généralisés</p>
+<p><span class="math display">\[
+|\lambda\rangle
+\]</span></p>
+<p>ne sont généralement pas dans <span class="math inline">\(H\)</span>.</p>
+<p>Ils vérifient dans le dual élargi</p>
+<p><span class="math display">\[
+A^\times|\lambda\rangle
+=
+\lambda|\lambda\rangle.
+\]</span></p>
+<p>La résolution de l’identité devient</p>
+<p><span class="math display">\[
+I
+=
+\int
+|\lambda\rangle\langle\lambda|
+\,d\mu(\lambda).
+\]</span></p>
+<p>La mesure <span class="math inline">\(d\mu(\lambda)\)</span> dépend de l’opérateur et de la normalisation choisie.</p>
+</section>
+<section id="spectre-mixte" class="level2">
+<h2 class="anchored" data-anchor-id="spectre-mixte">Spectre mixte</h2>
+<p>Un opérateur peut posséder simultanément :</p>
+<ul>
+<li>une partie discrète ;</li>
+<li>une partie continue.</li>
+</ul>
+<p>La résolution spectrale combine alors une somme et une intégrale :</p>
+<p><span class="math display">\[
+I
+=
+\sum_n
+|n\rangle\langle n|
++
+\int
+|\lambda\rangle\langle\lambda|
+\,d\mu(\lambda).
+\]</span></p>
+</section>
+</section>
+<section id="exemple-physique-particule-libre" class="level1">
+<h1>Exemple physique : particule libre</h1>
+<p>Pour une particule libre en dimension un,</p>
+<p><span class="math display">\[
+H
+=
+\frac{P^2}{2m}.
+\]</span></p>
+<p>Les états généralisés d’impulsion vérifient</p>
+<p><span class="math display">\[
+P|p\rangle
+=
+p|p\rangle.
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+H|p\rangle
+=
+\frac{p^2}{2m}|p\rangle.
+\]</span></p>
+<p>L’énergie appartient au spectre continu :</p>
+<p><span class="math display">\[
+E=\frac{p^2}{2m}.
+\]</span></p>
+<p>Les ondes planes</p>
+<p><span class="math display">\[
+\langle x|p\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{ipx/\hbar}
+\]</span></p>
+<p>ne sont pas normalisables.</p>
+<p>Un état physique normalisable est construit par superposition :</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int
+\widetilde\psi(p)|p\rangle\,dp,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+\widetilde\psi\in L^2(\mathbb R).
+\]</span></p>
+<p>Le paquet d’ondes est normalisable, même si ses constituants généralisés ne le sont pas.</p>
+</section>
+<section id="exemple-mathématique-paquet-gaussien" class="level1">
+<h1>Exemple mathématique : paquet gaussien</h1>
+<p>Prenons en impulsion</p>
+<p><span class="math display">\[
+\widetilde\psi(p)
+=
+\frac{1}{(2\pi\sigma_p^2)^{1/4}}
+\exp\left(
+-\frac{(p-p_0)^2}{4\sigma_p^2}
+\right).
+\]</span></p>
+<p>Cette fonction appartient à <span class="math inline">\(L^2(\mathbb R)\)</span>.</p>
+<p>L’état est</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\int_{\mathbb R}
+\widetilde\psi(p)|p\rangle\,dp.
+\]</span></p>
+<p>Dans la représentation de position,</p>
+<p><span class="math display">\[
+\psi(x)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{ipx/\hbar}
+\widetilde\psi(p)\,dp.
+\]</span></p>
+<p>L’intégrale produit une gaussienne modulée par une onde plane.</p>
+<p>Le paquet possède :</p>
+<ul>
+<li>une position non parfaitement déterminée ;</li>
+<li>une impulsion centrée en <span class="math inline">\(p_0\)</span> ;</li>
+<li>une norme finie ;</li>
+<li>une largeur spatiale inversement liée à <span class="math inline">\(\sigma_p\)</span>.</li>
+</ul>
+<p>Les états propres généralisés constituent donc des briques de décomposition, non des états physiques normalisables pris isolément.</p>
+</section>
+<section id="une-boîte-comment-le-continu-redevient-discret" class="level1">
+<h1>Une boîte : comment le continu redevient discret</h1>
+<p>Considérons une particule confinée dans une boîte de longueur <span class="math inline">\(L\)</span> avec conditions périodiques.</p>
+<p>Les impulsions permises sont</p>
+<p><span class="math display">\[
+p_n
+=
+\frac{2\pi\hbar n}{L}.
+\]</span></p>
+<p>Les fonctions propres sont</p>
+<p><span class="math display">\[
+\psi_n(x)
+=
+\frac{1}{\sqrt L}
+e^{2\pi i n x/L}.
+\]</span></p>
+<p>Cette fois,</p>
+<p><span class="math display">\[
+\psi_n\in L^2([0,L]).
+\]</span></p>
+<p>Elles vérifient</p>
+<p><span class="math display">\[
+\langle p_n|p_m\rangle
+=
+\delta_{nm}.
+\]</span></p>
+<p>Lorsque <span class="math inline">\(L\to\infty\)</span>, l’écart entre deux impulsions successives vaut</p>
+<p><span class="math display">\[
+\Delta p
+=
+\frac{2\pi\hbar}{L}
+\longrightarrow0.
+\]</span></p>
+<p>La somme discrète devient progressivement une intégrale.</p>
+<p>Ce passage donne une intuition concrète de la correspondance</p>
+<p><span class="math display">\[
+\delta_{nm}
+\longrightarrow
+\delta(p-p').
+\]</span></p>
+</section>
+<section id="ce-que-signifie-réellement-compléter-une-base-continue" class="level1">
+<h1>Ce que signifie réellement « compléter une base continue »</h1>
+<p>Dans une base discrète, la complétude signifie</p>
+<p><span class="math display">\[
+\psi
+=
+\sum_n
+\langle e_n|\psi\rangle e_n.
+\]</span></p>
+<p>Dans une base continue, elle signifie</p>
+<p><span class="math display">\[
+\psi
+=
+\int
+\langle\lambda|\psi\rangle
+|\lambda\rangle
+\,d\mu(\lambda),
+\]</span></p>
+<p>au sens faible ou spectral approprié.</p>
+<p>La complétude n’est donc pas l’affirmation que les <span class="math inline">\(|\lambda\rangle\)</span> forment une base algébrique.</p>
+<p>Elle signifie que les coefficients généralisés</p>
+<p><span class="math display">\[
+\langle\lambda|\psi\rangle
+\]</span></p>
+<p>permettent de reconstruire l’état.</p>
+</section>
+<section id="les-noyaux-dopérateurs" class="level1">
+<h1>Les noyaux d’opérateurs</h1>
+<p>La notation des bases impropres permet de représenter un opérateur par un noyau.</p>
+<p>Pour un opérateur <span class="math inline">\(A\)</span>, on définit formellement</p>
+<p><span class="math display">\[
+A(x,x')
+=
+\langle x|A|x'\rangle.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+(A\psi)(x)
+=
+\int_{\mathbb R}
+A(x,x')
+\psi(x')
+\,dx'.
+\]</span></p>
+<section id="exemple-lidentité" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-lidentité">Exemple : l’identité</h2>
+<p>Pour <span class="math inline">\(A=I\)</span>,</p>
+<p><span class="math display">\[
+I(x,x')
+=
+\langle x|x'\rangle
+=
+\delta(x-x').
+\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[
+(I\psi)(x)
+=
+\int
+\delta(x-x')
+\psi(x')
+\,dx'
+=
+\psi(x).
+\]</span></p>
+</section>
+<section id="exemple-lopérateur-position" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-lopérateur-position">Exemple : l’opérateur position</h2>
+<p>Pour <span class="math inline">\(X\)</span>,</p>
+<p><span class="math display">\[
+\langle x|X|x'\rangle
+=
+x'\delta(x-x').
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+x'\delta(x-x')
+=
+x\delta(x-x')
+\]</span></p>
+<p>au sens des distributions, on peut aussi écrire</p>
+<p><span class="math display">\[
+\langle x|X|x'\rangle
+=
+x\delta(x-x').
+\]</span></p>
+</section>
+<section id="exemple-lopérateur-impulsion" class="level2">
+<h2 class="anchored" data-anchor-id="exemple-lopérateur-impulsion">Exemple : l’opérateur impulsion</h2>
+<p>Pour <span class="math inline">\(P=-i\hbar\partial_x\)</span>,</p>
+<p><span class="math display">\[
+\langle x|P|x'\rangle
+=
+-i\hbar
+\frac{\partial}{\partial x}
+\delta(x-x').
+\]</span></p>
+<p>Cette formule doit être comprise par son action sur une fonction test.</p>
+</section>
+</section>
+<section id="les-erreurs-que-la-notation-de-dirac-peut-masquer" class="level1">
+<h1>Les erreurs que la notation de Dirac peut masquer</h1>
+<div class="callout callout-style-default callout-warning callout-titled" title="1. Croire que $|x\rangle\in L^2$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Croire que <span class="math inline">\(|x\rangle\in L^2\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le ket <span class="math inline">\(|x\rangle\)</span> est un vecteur généralisé du dual riggé.</p>
+<p>Il n’a pas de norme finie dans <span class="math inline">\(L^2\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="2. Écrire $\delta(0)$ comme un nombre">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Écrire <span class="math inline">\(\delta(0)\)</span> comme un nombre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’expression</p>
+<p><span class="math display">\[
+\langle x|x\rangle=\delta(0)
+\]</span></p>
+<p>n’est pas une égalité numérique.</p>
+<p>La Dirac n’a pas de valeur ponctuelle ordinaire.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="3. Confondre $\langle x|$ et $\langle x|\psi\rangle$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Confondre <span class="math inline">\(\langle x|\)</span> et <span class="math inline">\(\langle x|\psi\rangle\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le premier est un covecteur généralisé.</p>
+<p>Le second est le scalaire obtenu par contraction :</p>
+<p><span class="math display">\[
+\langle x|\psi\rangle=\psi(x).
+\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="4. Croire que l’intégrale des projecteurs est une intégrale ordinaire">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Croire que l’intégrale des projecteurs est une intégrale ordinaire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La formule</p>
+<p><span class="math display">\[
+\int|x\rangle\langle x|\,dx=I
+\]</span></p>
+<p>est une identité faible ou spectrale.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="5. Traiter une onde plane comme un état normalisé">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Traiter une onde plane comme un état normalisé
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une onde plane est un vecteur propre généralisé.</p>
+<p>Un état physique normalisable est un paquet d’ondes.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="6. Oublier les conventions de normalisation">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Oublier les conventions de normalisation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les facteurs</p>
+<p><span class="math display">\[
+2\pi,
+\qquad
+\hbar,
+\qquad
+\sqrt{2\pi\hbar}
+\]</span></p>
+<p>dépendent de la convention de Fourier choisie.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="7. Identifier trop vite bra et ket">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Identifier trop vite bra et ket
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le passage du ket au bra est antilinéaire dans un espace complexe.</p>
+<p>Dans le cadre riggé, il faut distinguer dual et anti-dual.</p>
+</div>
+</div>
+</section>
+<section id="mini-lab-une-base-discrète-qui-approche-le-continu" class="level1">
+<h1>Mini-lab : une base discrète qui approche le continu</h1>
+<p>Le mini-lab suivant montre comment les impulsions d’une boîte deviennent de plus en plus denses lorsque <span class="math inline">\(L\)</span> augmente.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>hbar <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">8</span>, <span class="dv">9</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j, L <span class="kw">in</span> <span class="bu">enumerate</span>([<span class="fl">5.0</span>, <span class="fl">10.0</span>, <span class="fl">25.0</span>]):</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> np.pi <span class="op">*</span> hbar <span class="op">*</span> n <span class="op">/</span> L</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> np.full_like(p, j, dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    plt.scatter(p, y, label<span class="op">=</span><span class="ss">f"L=</span><span class="sc">{</span>L<span class="sc">:g}</span><span class="ss">"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>plt.yticks([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>], [<span class="st">"L=5"</span>, <span class="st">"L=10"</span>, <span class="st">"L=25"</span>])</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"p"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Du spectre discret au spectre quasi continu"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="mini-lab-paquet-gaussien-en-impulsion" class="level1">
+<h1>Mini-lab : paquet gaussien en impulsion</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>p0 <span class="op">=</span> <span class="fl">5.0</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>sigma_p <span class="op">=</span> <span class="fl">0.8</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">11.0</span>, <span class="dv">2000</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>psi_p <span class="op">=</span> (<span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">2.0</span> <span class="op">*</span> np.pi <span class="op">*</span> sigma_p<span class="op">**</span><span class="dv">2</span>))<span class="op">**</span><span class="fl">0.25</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>psi_p <span class="op">*=</span> np.exp(<span class="op">-</span>(p <span class="op">-</span> p0)<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="fl">4.0</span> <span class="op">*</span> sigma_p<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>plt.plot(p, np.<span class="bu">abs</span>(psi_p)<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"p"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="vs">r"</span><span class="dv">$</span><span class="cf">|</span><span class="dv">\w</span><span class="vs">idetilde</span><span class="er">\</span><span class="vs">psi</span><span class="kw">(</span><span class="vs">p</span><span class="kw">)</span><span class="cf">|</span><span class="dv">^</span><span class="vs">2</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Distribution d’impulsion d’un paquet gaussien"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="ce-quil-faut-retenir" class="level1">
+<h1>Ce qu’il faut retenir</h1>
+<ul>
+<li><p>Une base hilbertienne discrète est constituée de vrais vecteurs de <span class="math inline">\(L^2\)</span>.</p></li>
+<li><p>L’évaluation ponctuelle n’est pas continue sur <span class="math inline">\(L^2\)</span>.</p></li>
+<li><p>Le triplet</p>
+<p><span class="math display">\[
+\mathcal S
+\subset
+L^2
+\subset
+\mathcal S^\times
+\]</span></p>
+<p>élargit l’espace de manière contrôlée.</p></li>
+<li><p>Le bra <span class="math inline">\(\langle x|\)</span> est l’évaluation <span class="math inline">\(\delta_x\)</span> sur <span class="math inline">\(\mathcal S\)</span>.</p></li>
+<li><p>Le ket <span class="math inline">\(|x\rangle\)</span> est un vecteur propre généralisé de l’opérateur position.</p></li>
+<li><p>L’onde plane <span class="math inline">\(|p\rangle\)</span> est un vecteur propre généralisé de l’opérateur impulsion.</p></li>
+<li><p>Les relations</p>
+<p><span class="math display">\[
+\langle x|x'\rangle
+=
+\delta(x-x')
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle p|p'\rangle
+=
+\delta(p-p')
+\]</span></p>
+<p>sont des identités distributionnelles.</p></li>
+<li><p>Les résolutions continues de l’identité sont valides au sens faible ou spectral.</p></li>
+<li><p>Un état physique normalisable est une superposition de vecteurs propres généralisés.</p></li>
+<li><p>Le passage entre représentations position et impulsion annonce la transformée de Fourier.</p></li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Les bases impropres ne sont pas de mauvaises bases de <span class="math inline">\(L^2\)</span>. Ce sont des familles de vecteurs propres généralisés vivant dans un dual adapté au spectre continu.</strong></p>
+</blockquote>
+</section>
+<section id="vers-les-autres-fiches" class="level1">
+<h1>Vers les autres fiches</h1>
+<p>Cette fiche prolonge directement :</p>
+<ul>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html">Pourquoi <span class="math inline">\(L^2\)</span> est un espace de Hilbert</a> ;</li>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html">Le dual</a> ;</li>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html">Les distributions</a>.</li>
+</ul>
+<p>Elle prépare :</p>
+<ul>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html">Fourier</a>, où les représentations position et impulsion seront reliées systématiquement ;</li>
+<li><strong>Opérateurs et domaines</strong>, où les notions de spectre, d’adjoint et d’auto-adjonction seront développées rigoureusement.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Question à emporter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Question à emporter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lorsque vous rencontrez une relation comme</p>
+<p><span class="math display">\[
+A|\lambda\rangle=\lambda|\lambda\rangle,
+\]</span></p>
+<p>demandez toujours :</p>
+<blockquote class="blockquote">
+<p><strong>Dans quel espace vit réellement <span class="math inline">\(|\lambda\rangle\)</span> : dans le Hilbert ou dans son dual riggé ?</strong></p>
+</blockquote>
+</div>
+</div>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li>I. M. Gel’fand et N. Ya. Vilenkin, <em>Generalized Functions</em>.</li>
+<li>M. Reed et B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I</em>.</li>
+<li>J. von Neumann, <em>Mathematical Foundations of Quantum Mechanics</em>.</li>
+<li>P. A. M. Dirac, <em>The Principles of Quantum Mechanics</em>.</li>
+<li>A. Bohm, <em>Quantum Mechanics: Foundations and Applications</em>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

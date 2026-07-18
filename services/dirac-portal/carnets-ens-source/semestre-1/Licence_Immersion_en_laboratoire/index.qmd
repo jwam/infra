@@ -1,0 +1,24 @@
+---
+title: "Immersion en laboratoire"
+---
+
+[← Retour au Semestre 1](../index.qmd){.nav-return}
+
+Cette unite permet une premiere immersion dans un laboratoire, des la premiere annee, pour les etudiantes et etudiants qui souhaitent decouvrir la recherche de l'interieur.
+Elle est moins un cours magistral qu'une experience de contact avec une equipe, une question ouverte et une pratique concrete.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Automne - Hiver
+- **Langue** : français
+- **Enseignant** : [Pierre-François Cohadon](https://www.phys.ens.psl.eu/fr/annuaire/49/pierre-francois-cohadon){target="_blank" rel="noopener"}
+- **Page ENS** : [Immersion en laboratoire](https://www.phys.ens.psl.eu/fr/cours/immersion-en-laboratoire-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Comprendre comment une question de recherche se formule concretement.
+- Observer le quotidien d'une equipe experimentale ou theorique.
+- Produire un rapport ecrit ou une courte soutenance.
+- Identifier des questions de recherche qui peuvent ensuite nourrir une lecture personnelle.

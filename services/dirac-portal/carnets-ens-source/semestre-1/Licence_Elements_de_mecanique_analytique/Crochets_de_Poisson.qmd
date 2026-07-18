@@ -1,0 +1,62 @@
+---
+title: "Crochets de Poisson"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Le crochet de Poisson donne une maniere compacte de calculer l'evolution des observables classiques. Il annonce aussi la structure des commutateurs quantiques.
+:::
+
+## Definition
+
+Pour deux fonctions $f(q,p)$ et $g(q,p)$,
+
+$$
+\{f,g\}
+=
+\sum_i
+\left(
+\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i}
+-
+\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}
+\right).
+$$
+
+## Evolution d'une observable
+
+Si $A(q,p,t)$ est une observable classique,
+
+$$
+\frac{dA}{dt}
+=
+\frac{\partial A}{\partial t}
++
+\{A,H\}.
+$$
+
+Si $A$ ne depend pas explicitement du temps et commute au sens de Poisson avec $H$, alors $A$ est conservee.
+
+## Parenté avec la quantique
+
+La quantification remplace schematiquement
+
+$$
+\{A,B\}
+\quad \leadsto \quad
+\frac{1}{i\hbar}[\hat A,\hat B].
+$$
+
+Ce n'est pas une recette sans subtilite, mais c'est un pont conceptuel fondamental.
+
+## A retenir
+
+- Le crochet de Poisson mesure la variation d'une observable le long d'un flot.
+- Les quantites conservees ont un crochet nul avec le hamiltonien.
+- La structure prepare le passage vers les commutateurs quantiques.
+
+## Liens utiles
+
+- [Formalisme hamiltonien](Formalisme_hamiltonien.qmd)
+- [Symetries et theoreme de Noether](Symetries_theoreme_de_Noether.qmd)

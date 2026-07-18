@@ -1,0 +1,23 @@
+---
+title: "Optique"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce cours propose un panorama de l'optique moderne, de ses fondements lies a l'electromagnetisme et a la physique quantique jusqu'a ses applications.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Printemps - Eté
+- **Langue** : français
+- **Enseignant** : [Gabriel Hétet](https://www.phys.ens.psl.eu/fr/annuaire/153/gabriel-hetet){target="_blank" rel="noopener"}
+- **Page ENS** : [Optique](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/optique){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Relier propagation, interference, coherence et diffraction.
+- Comprendre lasers, spectroscopie et fibres optiques.
+- Voir comment l'optique intervient en physique fondamentale, astrophysique, biophysique et optoelectronique.
+

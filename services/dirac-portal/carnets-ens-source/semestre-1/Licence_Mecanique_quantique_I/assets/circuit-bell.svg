@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">Circuit de création d'une paire de Bell</title>
+  <desc id="desc">Deux qubits initialement dans zéro. Hadamard sur le premier puis CNOT contrôlée par le premier.</desc>
+  <rect width="1000" height="330" fill="white"/>
+  <style>text{font-family:Arial,sans-serif;fill:#111}.label{font-size:25px}.wire{stroke:#222;stroke-width:4}.box{fill:#f3f3f3;stroke:#222;stroke-width:3}.control{fill:#222}.target{fill:white;stroke:#222;stroke-width:4}</style>
+  <text x="40" y="48" class="label">Création de |Φ⁺⟩ à partir de |00⟩</text>
+  <text x="55" y="130" class="label">|0⟩</text>
+  <text x="55" y="240" class="label">|0⟩</text>
+  <line x1="130" y1="120" x2="920" y2="120" class="wire"/>
+  <line x1="130" y1="230" x2="920" y2="230" class="wire"/>
+  <rect x="310" y="80" width="80" height="80" class="box"/>
+  <text x="338" y="132" class="label">H</text>
+  <circle cx="620" cy="120" r="11" class="control"/>
+  <line x1="620" y1="120" x2="620" y2="230" class="wire"/>
+  <circle cx="620" cy="230" r="30" class="target"/>
+  <line x1="590" y1="230" x2="650" y2="230" class="wire"/>
+  <line x1="620" y1="200" x2="620" y2="260" class="wire"/>
+  <text x="735" y="185" class="label">(|00⟩ + |11⟩)/√2</text>
+</svg>

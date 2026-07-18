@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Polarisation d’un photon – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#le-dispositif-expérimental" id="toc-le-dispositif-expérimental" class="nav-link active" data-scroll-target="#le-dispositif-expérimental">1. Le dispositif expérimental</a>
+  <ul class="collapse">
+  <li><a href="#préparer-puis-mesurer" id="toc-préparer-puis-mesurer" class="nav-link" data-scroll-target="#préparer-puis-mesurer">1.1 Préparer puis mesurer</a></li>
+  <li><a href="#les-directions-de-référence" id="toc-les-directions-de-référence" class="nav-link" data-scroll-target="#les-directions-de-référence">1.2 Les directions de référence</a></li>
+  </ul></li>
+  <li><a href="#expérience-1-calibrer-lanalyseur-hv" id="toc-expérience-1-calibrer-lanalyseur-hv" class="nav-link" data-scroll-target="#expérience-1-calibrer-lanalyseur-hv">2. Expérience 1 — calibrer l’analyseur <span class="math inline">\(H/V\)</span></a></li>
+  <li><a href="#expérience-2-tourner-lanalyseur" id="toc-expérience-2-tourner-lanalyseur" class="nav-link" data-scroll-target="#expérience-2-tourner-lanalyseur">3. Expérience 2 — tourner l’analyseur</a>
+  <ul class="collapse">
+  <li><a href="#des-résultats-individuels-aux-fréquences" id="toc-des-résultats-individuels-aux-fréquences" class="nav-link" data-scroll-target="#des-résultats-individuels-aux-fréquences">3.1 Des résultats individuels aux fréquences</a></li>
+  <li><a href="#la-loi-de-malus-au-niveau-dun-photon" id="toc-la-loi-de-malus-au-niveau-dun-photon" class="nav-link" data-scroll-target="#la-loi-de-malus-au-niveau-dun-photon">3.2 La loi de Malus au niveau d’un photon</a></li>
+  </ul></li>
+  <li><a href="#expérience-3-mesurer-dans-deux-bases" id="toc-expérience-3-mesurer-dans-deux-bases" class="nav-link" data-scroll-target="#expérience-3-mesurer-dans-deux-bases">4. Expérience 3 — mesurer dans deux bases</a></li>
+  <li><a href="#représenter-la-préparation-par-un-vecteur" id="toc-représenter-la-préparation-par-un-vecteur" class="nav-link" data-scroll-target="#représenter-la-préparation-par-un-vecteur">5. Représenter la préparation par un vecteur</a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-introduire-des-amplitudes" id="toc-pourquoi-introduire-des-amplitudes" class="nav-link" data-scroll-target="#pourquoi-introduire-des-amplitudes">5.1 Pourquoi introduire des amplitudes ?</a></li>
+  <li><a href="#le-signe-qui-distingue-d-de-a" id="toc-le-signe-qui-distingue-d-de-a" class="nav-link" data-scroll-target="#le-signe-qui-distingue-d-de-a">5.2 Le signe qui distingue <span class="math inline">\(D\)</span> de <span class="math inline">\(A\)</span></a></li>
+  </ul></li>
+  <li><a href="#expérience-4-insérer-un-analyseur-intermédiaire" id="toc-expérience-4-insérer-un-analyseur-intermédiaire" class="nav-link" data-scroll-target="#expérience-4-insérer-un-analyseur-intermédiaire">6. Expérience 4 — insérer un analyseur intermédiaire</a>
+  <ul class="collapse">
+  <li><a href="#sélectionner-la-sortie-d" id="toc-sélectionner-la-sortie-d" class="nav-link" data-scroll-target="#sélectionner-la-sortie-d">6.1 Sélectionner la sortie <span class="math inline">\(D\)</span></a></li>
+  <li><a href="#pourquoi-la-mesure-directe-donne-zéro" id="toc-pourquoi-la-mesure-directe-donne-zéro" class="nav-link" data-scroll-target="#pourquoi-la-mesure-directe-donne-zéro">6.2 Pourquoi la mesure directe donne zéro</a></li>
+  <li><a href="#ce-que-change-une-mesure-intermédiaire" id="toc-ce-que-change-une-mesure-intermédiaire" class="nav-link" data-scroll-target="#ce-que-change-une-mesure-intermédiaire">6.3 Ce que change une mesure intermédiaire</a></li>
+  </ul></li>
+  <li><a href="#expérience-5-ajouter-une-phase" id="toc-expérience-5-ajouter-une-phase" class="nav-link" data-scroll-target="#expérience-5-ajouter-une-phase">7. Expérience 5 — ajouter une phase</a>
+  <ul class="collapse">
+  <li><a href="#une-transformation-sans-détection" id="toc-une-transformation-sans-détection" class="nav-link" data-scroll-target="#une-transformation-sans-détection">7.1 Une transformation sans détection</a></li>
+  <li><a href="#pourquoi-les-amplitudes-deviennent-complexes" id="toc-pourquoi-les-amplitudes-deviennent-complexes" class="nav-link" data-scroll-target="#pourquoi-les-amplitudes-deviennent-complexes">7.2 Pourquoi les amplitudes deviennent complexes</a></li>
+  </ul></li>
+  <li><a href="#la-notation-de-dirac" id="toc-la-notation-de-dirac" class="nav-link" data-scroll-target="#la-notation-de-dirac">8. La notation de Dirac</a>
+  <ul class="collapse">
+  <li><a href="#kets-bras-et-bases" id="toc-kets-bras-et-bases" class="nav-link" data-scroll-target="#kets-bras-et-bases">8.1 Kets, bras et bases</a></li>
+  <li><a href="#la-règle-de-born" id="toc-la-règle-de-born" class="nav-link" data-scroll-target="#la-règle-de-born">8.2 La règle de Born</a></li>
+  <li><a href="#projecteurs-et-mesures-successives" id="toc-projecteurs-et-mesures-successives" class="nav-link" data-scroll-target="#projecteurs-et-mesures-successives">8.3 Projecteurs et mesures successives</a></li>
+  </ul></li>
+  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">9. Exercices</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-comptages-et-loi-de-malus" id="toc-exercice-1-comptages-et-loi-de-malus" class="nav-link" data-scroll-target="#exercice-1-comptages-et-loi-de-malus">Exercice 1 — comptages et loi de Malus</a></li>
+  <li><a href="#exercice-2-mêmes-probabilités-en-base-hv" id="toc-exercice-2-mêmes-probabilités-en-base-hv" class="nav-link" data-scroll-target="#exercice-2-mêmes-probabilités-en-base-hv">Exercice 2 — mêmes probabilités en base <span class="math inline">\(H/V\)</span></a></li>
+  <li><a href="#exercice-3-trois-orientations-successives" id="toc-exercice-3-trois-orientations-successives" class="nav-link" data-scroll-target="#exercice-3-trois-orientations-successives">Exercice 3 — trois orientations successives</a></li>
+  <li><a href="#exercice-4-rendre-une-phase-visible" id="toc-exercice-4-rendre-une-phase-visible" class="nav-link" data-scroll-target="#exercice-4-rendre-une-phase-visible">Exercice 4 — rendre une phase visible</a></li>
+  </ul></li>
+  <li><a href="#les-postulats-rencontrés-dans-ce-carnet" id="toc-les-postulats-rencontrés-dans-ce-carnet" class="nav-link" data-scroll-target="#les-postulats-rencontrés-dans-ce-carnet">10. Les postulats rencontrés dans ce carnet</a>
+  <ul class="collapse">
+  <li><a href="#postulat-1-létat" id="toc-postulat-1-létat" class="nav-link" data-scroll-target="#postulat-1-létat">Postulat 1 — l’état</a></li>
+  <li><a href="#postulat-2-les-transformations-sans-mesure" id="toc-postulat-2-les-transformations-sans-mesure" class="nav-link" data-scroll-target="#postulat-2-les-transformations-sans-mesure">Postulat 2 — les transformations sans mesure</a></li>
+  <li><a href="#postulat-3-les-résultats-et-la-règle-de-born" id="toc-postulat-3-les-résultats-et-la-règle-de-born" class="nav-link" data-scroll-target="#postulat-3-les-résultats-et-la-règle-de-born">Postulat 3 — les résultats et la règle de Born</a></li>
+  <li><a href="#postulat-4-létat-conditionné-par-un-résultat" id="toc-postulat-4-létat-conditionné-par-un-résultat" class="nav-link" data-scroll-target="#postulat-4-létat-conditionné-par-un-résultat">Postulat 4 — l’état conditionné par un résultat</a></li>
+  </ul></li>
+  <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Polarisation d’un photon</h1>
+<p class="subtitle lead">Préparer, mesurer et prévoir</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../index.html">← Accueil des Carnets ENS</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html">02 · Le spin 1/2 →</a></p>
+</div>
+</div>
+<p>Nous allons étudier un seul système physique : la polarisation d’un photon. Une préparation fixe la polarisation incidente ; un analyseur possède deux sorties et fournit l’un des deux résultats possibles.</p>
+<p>Nous commencerons par calibrer ce dispositif dans des situations où le résultat est certain. Nous tournerons ensuite l’analyseur et répéterons chaque mesure un grand nombre de fois. Les résultats individuels deviendront alors imprévisibles, mais leurs fréquences suivront une loi précise.</p>
+<p>Nous verrons enfin que ces probabilités ne suffisent pas à décrire la préparation du photon. Les expériences imposeront progressivement des amplitudes signées, puis complexes. La notation de Dirac sera introduite à la fin pour condenser ce que nous aurons déjà calculé.</p>
+<section id="le-dispositif-expérimental" class="level1">
+<h1>1. Le dispositif expérimental</h1>
+<section id="préparer-puis-mesurer" class="level2">
+<h2 class="anchored" data-anchor-id="préparer-puis-mesurer">1.1 Préparer puis mesurer</h2>
+<p>Le banc comporte quatre éléments.</p>
+<ol type="1">
+<li>Une <strong>source</strong> émet un photon par essai.</li>
+<li>Un <strong>préparateur</strong> <span class="math inline">\(P(\varphi)\)</span> fixe une polarisation linéaire faisant l’angle <span class="math inline">\(\varphi\)</span> avec l’horizontale.</li>
+<li>Un <strong>analyseur</strong> <span class="math inline">\(A(\theta)\)</span>, réalisé avec un cube séparateur polarisant (PBS), possède deux axes orthogonaux <span class="math inline">\(\theta\)</span> et <span class="math inline">\(\theta_\perp=\theta+90^\circ\)</span>.</li>
+<li>Deux détecteurs <span class="math inline">\(C_\theta\)</span> et <span class="math inline">\(C_{\theta_\perp}\)</span> comptent les photons dans les deux sorties.</li>
+</ol>
+<p><img src="assets/montage-photon-pbs.svg" class="img-fluid" style="width:100.0%" data-fig-cap="Le préparateur fixe ce qui est envoyé ; l’analyseur fixe la question posée. Lors d’un essai idéal, un seul des deux compteurs augmente d’une unité." alt="Une source émet un photon vers un préparateur P(phi), puis vers un analyseur A(theta) à deux sorties orthogonales, chacune reliée à un détecteur-compteur"></p>
+<p>Les deux angles jouent des rôles différents : <span class="math inline">\(\varphi\)</span> décrit la <strong>préparation</strong> et <span class="math inline">\(\theta\)</span> le <strong>réglage de la mesure</strong>. Dans la plupart des expériences, nous fixerons l’un et ferons varier l’autre.</p>
+<p>Un <strong>essai</strong> consiste à préparer un photon, à l’envoyer dans l’analyseur et à noter lequel des deux détecteurs répond. Après <span class="math inline">\(N\)</span> essais, les compteurs affichent <span class="math inline">\(N_\theta\)</span> et <span class="math inline">\(N_{\theta_\perp}\)</span>. Dans le modèle idéal,</p>
+<p><span class="math display">\[
+N_\theta+N_{\theta_\perp}=N.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Ce que nous idéalisons">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ce que nous idéalisons
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Une source réelle peut parfois ne rien émettre ; un détecteur peut manquer un photon ou produire un faux signal. Nous écartons ici ces imperfections et ne conservons que les essais où un photon est émis et un unique clic enregistré. Elles devront être réintroduites pour analyser une expérience réelle.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="les-directions-de-référence" class="level2">
+<h2 class="anchored" data-anchor-id="les-directions-de-référence">1.2 Les directions de référence</h2>
+<p>Nous choisissons l’horizontale comme origine des angles :</p>
+<p><span class="math display">\[
+H\equiv0^\circ,
+\qquad
+V\equiv90^\circ.
+\]</span></p>
+<p>Lorsque l’analyseur est réglé à <span class="math inline">\(\theta=0^\circ\)</span>, ses deux sorties sont donc appelées <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span>. Lorsqu’il est réglé à <span class="math inline">\(45^\circ\)</span>, elles sont appelées</p>
+<p><span class="math display">\[
+D\equiv+45^\circ,
+\qquad
+A\equiv-45^\circ.
+\]</span></p>
+<p>Une direction de polarisation linéaire est définie modulo <span class="math inline">\(180^\circ\)</span> : la direction <span class="math inline">\(135^\circ\)</span>, seconde sortie d’un analyseur réglé à <span class="math inline">\(45^\circ\)</span>, est donc la même que <span class="math inline">\(-45^\circ\)</span>.</p>
+<p>Les lettres <span class="math inline">\(H,V,D,A\)</span> désigneront suivant le contexte un réglage de préparation ou un résultat de mesure. La notation conditionnelle évitera toute ambiguïté : dans <span class="math inline">\(P(H\mid D)\)</span>, <span class="math inline">\(D\)</span> est la préparation et <span class="math inline">\(H\)</span> le résultat recherché.</p>
+</section>
+</section>
+<section id="expérience-1-calibrer-lanalyseur-hv" class="level1">
+<h1>2. Expérience 1 — calibrer l’analyseur <span class="math inline">\(H/V\)</span></h1>
+<p>Fixons l’analyseur à <span class="math inline">\(\theta=0^\circ\)</span> et réalisons deux séries de mille essais.</p>
+<ul>
+<li>Première série : le préparateur est réglé à <span class="math inline">\(\varphi=0^\circ\)</span>.</li>
+<li>Deuxième série : il est réglé à <span class="math inline">\(\varphi=90^\circ\)</span>.</li>
+</ul>
+<p>Le relevé idéal est</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>préparation</th>
+<th style="text-align: right;"><span class="math inline">\(N_H\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N_V\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\varphi=0^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\varphi=90^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Nous appelons <strong>préparation <span class="math inline">\(H\)</span></strong> celle qui donne toujours la sortie <span class="math inline">\(H\)</span>, et <strong>préparation <span class="math inline">\(V\)</span></strong> celle qui donne toujours la sortie <span class="math inline">\(V\)</span>. Les deux préparations sont parfaitement distinguées par cet analyseur :</p>
+<p><span class="math display">\[
+P(H\mid H)=1,
+\qquad
+P(V\mid H)=0,
+\]</span></p>
+<p><span class="math display">\[
+P(H\mid V)=0,
+\qquad
+P(V\mid V)=1.
+\]</span></p>
+<p>À ce stade, rien ne paraît aléatoire. Dans ces deux configurations alignées, une même préparation donne toujours le même résultat. Cette calibration fixe à la fois notre vocabulaire et les deux situations de référence auxquelles nous comparerons les expériences suivantes.</p>
+<p>Que se passe-t-il si la préparation et l’analyseur ne sont ni alignés ni perpendiculaires ?</p>
+</section>
+<section id="expérience-2-tourner-lanalyseur" class="level1">
+<h1>3. Expérience 2 — tourner l’analyseur</h1>
+<section id="des-résultats-individuels-aux-fréquences" class="level2">
+<h2 class="anchored" data-anchor-id="des-résultats-individuels-aux-fréquences">3.1 Des résultats individuels aux fréquences</h2>
+<p>Préparons toujours <span class="math inline">\(H\)</span>, puis tournons l’analyseur jusqu’à <span class="math inline">\(\theta=45^\circ\)</span>. Ses deux sorties sont maintenant <span class="math inline">\(D\)</span> et <span class="math inline">\(A\)</span>.</p>
+<p>Les dix premiers résultats pourraient être</p>
+<p><span class="math display">\[
+D,\ A,\ D,\ D,\ A,\ D,\ A,\ A,\ D,\ D.
+\]</span></p>
+<p>Chaque photon donne un résultat entier : jamais une demi-détection dans chaque voie. En revanche, le prochain résultat n’est pas déterminé par la préparation <span class="math inline">\(H\)</span>. Il faut répéter l’expérience et compter.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">nombre d’essais <span class="math inline">\(N\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N_D\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(N_A\)</span></th>
+<th style="text-align: right;">fréquence <span class="math inline">\(f_D=N_D/N\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}600\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(100\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(53\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(47\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}530\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(1\,000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(503\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(497\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}503\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(10\,000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\,007\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4\,993\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}5007\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>fréquence</strong> <span class="math inline">\(f_D\)</span> est un nombre calculé à partir d’une série finie. Elle varie d’une série à l’autre. Les relevés suggèrent néanmoins une valeur stable autour de laquelle elle fluctue :</p>
+<p><span class="math display">\[
+P(D\mid H)=\frac12,
+\qquad
+P(A\mid H)=\frac12.
+\]</span></p>
+<p>La <strong>probabilité</strong> appartient au modèle de l’expérience. Dire que <span class="math inline">\(P(D\mid H)=1/2\)</span> ne promet pas exactement cinq cents clics <span class="math inline">\(D\)</span> dans chaque série de mille ; cela signifie que les fréquences de longues séries se concentrent près de <span class="math inline">\(1/2\)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Fréquence mesurée et probabilité modélisée">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Fréquence mesurée et probabilité modélisée
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une expérience finie fournit <span class="math inline">\(N_D\)</span> et <span class="math inline">\(f_D=N_D/N\)</span>. La probabilité <span class="math inline">\(P(D\mid H)\)</span> est la valeur que l’on infère en répétant la même préparation et la même mesure. L’accord s’améliore statistiquement lorsque <span class="math inline">\(N\)</span> augmente, sans devenir une égalité exacte pour toute série finie.</p>
+</div>
+</div>
+</section>
+<section id="la-loi-de-malus-au-niveau-dun-photon" class="level2">
+<h2 class="anchored" data-anchor-id="la-loi-de-malus-au-niveau-dun-photon">3.2 La loi de Malus au niveau d’un photon</h2>
+<p>Recommençons pour plusieurs orientations de l’analyseur, avec mille photons préparés en <span class="math inline">\(H\)</span> à chaque angle.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(\theta\)</span></th>
+<th style="text-align: right;">clics <span class="math inline">\(N_\theta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(f_\theta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\cos^2\theta\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(0^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(22{,}5^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(851\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}851\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}854\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(45^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(497\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}497\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}500\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(67{,}5^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(142\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}142\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0{,}146\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(90^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Les fréquences suivent la loi de Malus :</p>
+<p><span class="math display">\[
+P(\theta\mid H)=\cos^2\theta,
+\qquad
+P(\theta_\perp\mid H)=\sin^2\theta.
+\]</span></p>
+<p>Plus généralement, pour une préparation d’angle <span class="math inline">\(\varphi\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+P(\theta\mid\varphi)=\cos^2(\theta-\varphi)
+}
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+P(\theta_\perp\mid\varphi)=\sin^2(\theta-\varphi).
+\]</span></p>
+<p>Avec un faisceau lumineux intense, la même loi décrit la répartition de l’intensité entre les deux sorties. Ici, le faisceau est réduit au niveau d’événements individuels : un seul détecteur répond à chaque essai, et la courbe règle la fréquence de ces réponses.</p>
+<p>Nous rencontrons ainsi le premier trait quantique du carnet. La théorie ne prédit pas toujours le résultat du prochain essai, même lorsque la préparation et l’appareil sont fixés. Elle prédit en revanche la loi des résultats possibles.</p>
+</section>
+</section>
+<section id="expérience-3-mesurer-dans-deux-bases" class="level1">
+<h1>4. Expérience 3 — mesurer dans deux bases</h1>
+<p>La loi de Malus permet de prévoir les résultats si l’on connaît l’angle de la polarisation linéaire. Mais peut-on décrire une préparation par les deux seules probabilités observées dans la base <span class="math inline">\(H/V\)</span> ?</p>
+<p>Préparons d’abord <span class="math inline">\(D\)</span>, puis <span class="math inline">\(A\)</span>. Pour chacune, réalisons mille mesures en base <span class="math inline">\(H/V\)</span> et mille mesures en base <span class="math inline">\(D/A\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>préparation</th>
+<th>analyse <span class="math inline">\(H/V\)</span></th>
+<th>analyse <span class="math inline">\(D/A\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(D\)</span></td>
+<td><span class="math inline">\(502\ H\)</span> ; <span class="math inline">\(498\ V\)</span></td>
+<td><span class="math inline">\(1000\ D\)</span> ; <span class="math inline">\(0\ A\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(A\)</span></td>
+<td><span class="math inline">\(499\ H\)</span> ; <span class="math inline">\(501\ V\)</span></td>
+<td><span class="math inline">\(0\ D\)</span> ; <span class="math inline">\(1000\ A\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Dans la base <span class="math inline">\(H/V\)</span>, les deux préparations ont la même loi :</p>
+<p><span class="math display">\[
+P(H\mid D)=P(V\mid D)=\frac12,
+\]</span></p>
+<p><span class="math display">\[
+P(H\mid A)=P(V\mid A)=\frac12.
+\]</span></p>
+<p>Si nous ne regardions que ces deux nombres, <span class="math inline">\(D\)</span> et <span class="math inline">\(A\)</span> paraîtraient identiques. Pourtant, l’analyse <span class="math inline">\(D/A\)</span> les distingue sans erreur :</p>
+<p><span class="math display">\[
+P(D\mid D)=1,
+\qquad
+P(D\mid A)=0.
+\]</span></p>
+<p>Une paire de probabilités répond donc à une question particulière — ici la mesure <span class="math inline">\(H/V\)</span> — mais elle ne suffit pas à prévoir les résultats de toutes les autres mesures. L’état devra contenir davantage d’information que les fréquences observées dans une seule base.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Coordonnées dans une base et probabilités de mesure">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Coordonnées dans une base et probabilités de mesure
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En dimension <span class="math inline">\(2\)</span>, connaître les <strong>deux coordonnées</strong> d’un vecteur dans une base détermine bien ce vecteur. Mais l’analyseur <span class="math inline">\(H/V\)</span> ne donne pas ces coordonnées : après de nombreux essais, il donne seulement les <strong>carrés de leurs modules</strong>.</p>
+<p>Deux coordonnées peuvent différer par un signe — et plus généralement par une phase relative — tout en ayant les mêmes modules. C’est exactement ce qui arrive ici : <span class="math inline">\(D\)</span> et <span class="math inline">\(A\)</span> possèdent les mêmes poids selon <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span>, mais une relation opposée entre ces deux composantes.</p>
+<p>La dimension <span class="math inline">\(2\)</span> n’est donc pas en cause. Ce qui manque est l’information perdue lorsque les coordonnées sont transformées en probabilités. La section suivante introduit ces coordonnées signées sous le nom d’<strong>amplitudes</strong>.</p>
+</div>
+</div>
+</section>
+<section id="représenter-la-préparation-par-un-vecteur" class="level1">
+<h1>5. Représenter la préparation par un vecteur</h1>
+<section id="pourquoi-introduire-des-amplitudes" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-introduire-des-amplitudes">5.1 Pourquoi introduire des amplitudes ?</h2>
+<p>La loi de Malus contient déjà l’indice essentiel : la probabilité est le carré d’un cosinus,</p>
+<p><span class="math display">\[
+P(\theta\mid\varphi)
+=
+\bigl[\cos(\theta-\varphi)\bigr]^2.
+\]</span></p>
+<p>Le nombre <span class="math inline">\(\cos(\theta-\varphi)\)</span> n’est pas une probabilité : il peut être négatif. Nous l’appellerons une <strong>amplitude</strong>. Son signe disparaît lorsque nous la mettons au carré dans une mesure donnée, mais il pourra agir lorsque plusieurs composantes seront recombinées.</p>
+<p>Représentons les préparations de référence par deux vecteurs orthonormés :</p>
+<p><span class="math display">\[
+h=
+\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+v=
+\begin{pmatrix}0\\1\end{pmatrix}.
+\]</span></p>
+<p>Une polarisation linéaire d’angle <span class="math inline">\(\varphi\)</span> est représentée par</p>
+<p><span class="math display">\[
+s_\varphi
+=
+\begin{pmatrix}
+\cos\varphi\\
+\sin\varphi
+\end{pmatrix}.
+\]</span></p>
+<p>Le vecteur est normalisé :</p>
+<p><span class="math display">\[
+s_\varphi\cdot s_\varphi
+=
+\cos^2\varphi+\sin^2\varphi
+=1.
+\]</span></p>
+<p>La première sortie d’un analyseur orienté selon <span class="math inline">\(\theta\)</span> est associée au vecteur</p>
+<p><span class="math display">\[
+u_\theta
+=
+\begin{pmatrix}
+\cos\theta\\
+\sin\theta
+\end{pmatrix}.
+\]</span></p>
+<p>Le produit scalaire fournit l’amplitude de cette sortie :</p>
+<p><span class="math display">\[
+u_\theta\cdot s_\varphi
+=
+\cos(\theta-\varphi).
+\]</span></p>
+<p>La probabilité est son carré :</p>
+<p><span class="math display">\[
+P(\theta\mid\varphi)
+=
+\left|u_\theta\cdot s_\varphi\right|^2
+=
+\cos^2(\theta-\varphi).
+\]</span></p>
+<p>Le modèle vectoriel retrouve donc la loi mesurée. Surtout, il conserve le signe que les probabilités d’une seule base avaient effacé.</p>
+</section>
+<section id="le-signe-qui-distingue-d-de-a" class="level2">
+<h2 class="anchored" data-anchor-id="le-signe-qui-distingue-d-de-a">5.2 Le signe qui distingue <span class="math inline">\(D\)</span> de <span class="math inline">\(A\)</span></h2>
+<p>Dans la base <span class="math inline">\((h,v)\)</span>,</p>
+<p><span class="math display">\[
+d=\frac{h+v}{\sqrt2}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix},
+\]</span></p>
+<p><span class="math display">\[
+a=\frac{h-v}{\sqrt2}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\-1\end{pmatrix}.
+\]</span></p>
+<p>Les composantes ont les mêmes carrés dans les deux vecteurs. C’est pourquoi <span class="math inline">\(D\)</span> et <span class="math inline">\(A\)</span> donnent tous deux moitié <span class="math inline">\(H\)</span>, moitié <span class="math inline">\(V\)</span>. Mais leur signe relatif est opposé. En mesurant dans la base <span class="math inline">\(D/A\)</span>,</p>
+<p><span class="math display">\[
+d\cdot d=1,
+\qquad
+d\cdot a=0.
+\]</span></p>
+<p>Le signe qui était invisible dans la base <span class="math inline">\(H/V\)</span> produit maintenant une certitude opposée. L’état vectoriel n’est donc pas un simple emballage pour deux probabilités : il permet de prévoir plusieurs mesures incompatibles avec une seule description.</p>
+<p>Nous disposons maintenant des quantités signées qui manquaient aux comptages. Utilisons-les pour comparer une mesure directe et une séquence comportant un appareil intermédiaire.</p>
+</section>
+</section>
+<section id="expérience-4-insérer-un-analyseur-intermédiaire" class="level1">
+<h1>6. Expérience 4 — insérer un analyseur intermédiaire</h1>
+<section id="sélectionner-la-sortie-d" class="level2">
+<h2 class="anchored" data-anchor-id="sélectionner-la-sortie-d">6.1 Sélectionner la sortie <span class="math inline">\(D\)</span></h2>
+<p>Un photon préparé en <span class="math inline">\(H\)</span> et mesuré directement en base <span class="math inline">\(H/V\)</span> donne toujours <span class="math inline">\(H\)</span>. La sortie <span class="math inline">\(V\)</span> reste noire :</p>
+<p><span class="math display">\[
+P(V\mid H)=0.
+\]</span></p>
+<p>Insérons maintenant un analyseur <span class="math inline">\(D/A\)</span> et ne conservons que sa sortie <span class="math inline">\(D\)</span> avant l’analyse finale <span class="math inline">\(H/V\)</span> :</p>
+<p><span class="math display">\[
+H
+\longrightarrow
+D/A
+\longrightarrow
+\text{sélection de }D
+\longrightarrow
+H/V.
+\]</span></p>
+<p><img src="assets/sequence-selection.svg" class="img-fluid" style="width:94.0%" data-fig-cap="L’analyse intermédiaire sélectionne la sortie D. Les photons conservés donnent ensuite autant de résultats H que de résultats V." alt="Un photon préparé en H entre dans un analyseur D/A ; seule la sortie D est conservée puis mesurée par un analyseur H/V"></p>
+<p>Sur deux mille photons incidents, les comptages idéaux sont</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>événement</th>
+<th style="text-align: right;">nombre de clics</th>
+<th style="text-align: right;">fréquence par photon incident</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>résultat intermédiaire <span class="math inline">\(D\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1000\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D\)</span> puis <span class="math inline">\(H\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/4\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(D\)</span> puis <span class="math inline">\(V\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(500\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/4\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>La séquence <span class="math inline">\(H\to D\to V\)</span> a donc la probabilité</p>
+<p><span class="math display">\[
+P(D\text{ puis }V\mid H)
+=
+P(D\mid H)P(V\mid D)
+=
+\frac12\times\frac12
+=
+\frac14.
+\]</span></p>
+<p>L’appareil intermédiaire ne se contente pas de retirer la moitié des photons. Conditionnellement au résultat <span class="math inline">\(D\)</span>, il fournit pour la suite la préparation <span class="math inline">\(D\)</span>. Un second analyseur <span class="math inline">\(D/A\)</span> redonnerait alors <span class="math inline">\(D\)</span> avec certitude ; l’analyseur <span class="math inline">\(H/V\)</span> donne deux résultats équiprobables.</p>
+</section>
+<section id="pourquoi-la-mesure-directe-donne-zéro" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-la-mesure-directe-donne-zéro">6.2 Pourquoi la mesure directe donne zéro</h2>
+<p>Le modèle vectoriel permet maintenant de comprendre pourquoi la mesure directe <span class="math inline">\(H\to V\)</span> ne donne jamais de clic <span class="math inline">\(V\)</span>. Écrivons les mêmes états dans la base <span class="math inline">\(D/A\)</span> :</p>
+<p><span class="math display">\[
+h=\frac{d+a}{\sqrt2},
+\qquad
+v=\frac{d-a}{\sqrt2}.
+\]</span></p>
+<p>La première égalité se lit ainsi : la composante <span class="math inline">\(D\)</span> de <span class="math inline">\(H\)</span> a pour amplitude <span class="math inline">\(+1/\sqrt2\)</span>, et sa composante <span class="math inline">\(A\)</span> possède la même amplitude. La seconde indique comment ces composantes contribuent au résultat <span class="math inline">\(V\)</span> : avec le signe <span class="math inline">\(+\)</span> pour <span class="math inline">\(D\)</span>, mais avec le signe <span class="math inline">\(-\)</span> pour <span class="math inline">\(A\)</span>.</p>
+<p>Pour nommer les deux termes, nous écrirons <span class="math inline">\(H\to D\to V\)</span> et <span class="math inline">\(H\to A\to V\)</span>. À ce stade, ces flèches ne représentent pas des appareils successifs : elles servent seulement à suivre les deux composantes dans le calcul.</p>
+<p>Les deux contributions à l’amplitude du résultat <span class="math inline">\(V\)</span> sont</p>
+<p><span class="math display">\[
+\mathcal A(H\to D\to V)
+=
+\underbrace{\frac1{\sqrt2}}_{H\to D}
+\times
+\underbrace{\frac1{\sqrt2}}_{D\to V}
+=\frac12,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\mathcal A(H\to A\to V)
+=
+\underbrace{\frac1{\sqrt2}}_{H\to A}
+\times
+\underbrace{\left(-\frac1{\sqrt2}\right)}_{A\to V}
+=-\frac12.
+\]</span></p>
+<p>Dans la mesure directe, aucun appareil ne distingue une composante <span class="math inline">\(D\)</span> d’une composante <span class="math inline">\(A\)</span>. Il faut donc additionner ces deux amplitudes avant de calculer la probabilité :</p>
+<p><span class="math display">\[
+\mathcal A(H\to V)
+=
+\mathcal A(H\to D\to V)
++\mathcal A(H\to A\to V)
+=
+\frac12-\frac12
+=0.
+\]</span></p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+P(V\mid H)=|\mathcal A(H\to V)|^2=0.
+\]</span></p>
+<p>Les signes opposés provoquent une annulation : c’est une interférence destructive.</p>
+</section>
+<section id="ce-que-change-une-mesure-intermédiaire" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-change-une-mesure-intermédiaire">6.3 Ce que change une mesure intermédiaire</h2>
+<p>Plaçons maintenant un véritable analyseur <span class="math inline">\(D/A\)</span> et dirigeons chacune de ses sorties vers un analyseur <span class="math inline">\(H/V\)</span>. L’appareil produit alors deux branches physiquement distinctes. Un clic final provenant de la branche <span class="math inline">\(D\)</span> et un clic provenant de la branche <span class="math inline">\(A\)</span> appartiennent à deux séquences exclusives.</p>
+<p>Les signes des amplitudes ne peuvent plus produire d’annulation entre ces deux relevés. Ce sont les probabilités des séquences qui s’ajoutent :</p>
+<p><span class="math display">\[
+P(V)
+=
+P(D\mid H)P(V\mid D)
++P(A\mid H)P(V\mid A)
+=
+\frac14+\frac14
+=\frac12.
+\]</span></p>
+<p>Nous comparons donc deux expériences différentes :</p>
+<ul>
+<li><strong>sans analyseur intermédiaire</strong>, <span class="math inline">\(D\)</span> et <span class="math inline">\(A\)</span> ne sont que deux composantes d’un même calcul ; les amplitudes <span class="math inline">\(+1/2\)</span> et <span class="math inline">\(-1/2\)</span> s’annulent ;</li>
+<li><strong>avec un analyseur intermédiaire</strong>, les résultats <span class="math inline">\(D\)</span> et <span class="math inline">\(A\)</span> sont physiquement distingués ; les probabilités <span class="math inline">\(1/4\)</span> et <span class="math inline">\(1/4\)</span> s’ajoutent.</li>
+</ul>
+<p>Il n’est pas nécessaire qu’une personne lise le résultat intermédiaire. C’est l’appareil capable de distinguer les branches qui change les statistiques. Jusqu’ici, les seules phases rencontrées étaient les signes <span class="math inline">\(+\)</span> et <span class="math inline">\(-\)</span>. Une lame optique va maintenant permettre de faire varier cette phase de façon continue.</p>
+</section>
+</section>
+<section id="expérience-5-ajouter-une-phase" class="level1">
+<h1>7. Expérience 5 — ajouter une phase</h1>
+<section id="une-transformation-sans-détection" class="level2">
+<h2 class="anchored" data-anchor-id="une-transformation-sans-détection">7.1 Une transformation sans détection</h2>
+<p>Préparons <span class="math inline">\(D\)</span>, puis plaçons une lame optique avant l’analyseur final. Cette lame ne possède ni sortie ni détecteur : elle ne mesure rien. Elle retarde seulement la composante <span class="math inline">\(V\)</span> d’une phase <span class="math inline">\(\delta\)</span> par rapport à la composante <span class="math inline">\(H\)</span>.</p>
+<p><img src="assets/evolution-lame-phase.svg" class="img-fluid" style="width:96.0%" data-fig-cap="La lame modifie l’état sans produire de clic. L’analyse D/A transforme ensuite la phase relative en une différence de fréquences." alt="Une source prépare D ; une lame ajoute une phase delta à la composante V sans produire de résultat ; un analyseur D/A convertit cette phase en probabilités"></p>
+<p>Une mesure <span class="math inline">\(H/V\)</span> effectuée après la lame donne, pour toute valeur de <span class="math inline">\(\delta\)</span>,</p>
+<p><span class="math display">\[
+P(H)=P(V)=\frac12.
+\]</span></p>
+<p>Les compteurs <span class="math inline">\(H/V\)</span> ne voient donc aucun changement. Pourtant, si nous mesurons en base <span class="math inline">\(D/A\)</span>, les fréquences varient avec le réglage de la lame :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">phase <span class="math inline">\(\delta\)</span></th>
+<th style="text-align: right;">clics <span class="math inline">\(D\)</span> sur <span class="math inline">\(1000\)</span></th>
+<th style="text-align: right;">clics <span class="math inline">\(A\)</span> sur <span class="math inline">\(1000\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">environ <span class="math inline">\(1000\)</span></td>
+<td style="text-align: right;">environ <span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(\pi/2\)</span></td>
+<td style="text-align: right;">environ <span class="math inline">\(500\)</span></td>
+<td style="text-align: right;">environ <span class="math inline">\(500\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(\pi\)</span></td>
+<td style="text-align: right;">environ <span class="math inline">\(0\)</span></td>
+<td style="text-align: right;">environ <span class="math inline">\(1000\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Deux nombres réels ne suffisent plus à décrire cette famille d’états. Il faut conserver une phase relative quelconque.</p>
+</section>
+<section id="pourquoi-les-amplitudes-deviennent-complexes" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-les-amplitudes-deviennent-complexes">7.2 Pourquoi les amplitudes deviennent complexes</h2>
+<p>Introduisons le nombre <span class="math inline">\(i\)</span>, défini par <span class="math inline">\(i^2=-1\)</span>. Après la lame, l’état est représenté par</p>
+<p><span class="math display">\[
+s_\delta
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1\\e^{i\delta}
+\end{pmatrix}.
+\]</span></p>
+<p>Les deux composantes ont toujours le même module, ce qui explique les probabilités <span class="math inline">\(1/2,1/2\)</span> en base <span class="math inline">\(H/V\)</span>. Pour calculer l’amplitude de <span class="math inline">\(D\)</span>, il faut utiliser le produit scalaire complexe, qui conjugue le premier vecteur :</p>
+<p><span class="math display">\[
+\mathcal A(D\mid s_\delta)
+=
+d^\dagger s_\delta
+=
+\frac{1+e^{i\delta}}2.
+\]</span></p>
+<p>La règle expérimentale reste la même : la probabilité est le module carré de l’amplitude. Ainsi,</p>
+<p><span class="math display">\[
+P(D\mid s_\delta)
+=
+\left|\frac{1+e^{i\delta}}2\right|^2
+=
+\frac{1+\cos\delta}{2}
+=
+\cos^2\frac\delta2,
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+P(A\mid s_\delta)
+=
+\sin^2\frac\delta2.
+\]</span></p>
+<p>En développant la première probabilité,</p>
+<p><span class="math display">\[
+P(D)
+=
+\underbrace{\frac14+\frac14}_{\text{modules des deux composantes}}
++
+\underbrace{\frac12\cos\delta}_{\text{interférence}}.
+\]</span></p>
+<p>Le dernier terme transforme la phase relative en une différence de fréquences mesurable. C’est précisément l’information que la seule base <span class="math inline">\(H/V\)</span> ne pouvait pas révéler.</p>
+<p>Pour <span class="math inline">\(\delta=0\)</span>, nous retrouvons <span class="math inline">\(D\)</span> ; pour <span class="math inline">\(\delta=\pi\)</span>, nous obtenons <span class="math inline">\(A\)</span>. Les valeurs <span class="math inline">\(\delta=\pm\pi/2\)</span> correspondent aux deux polarisations circulaires. Elles illustrent que l’espace réel utilisé jusque-là n’était qu’une partie de l’espace des états de polarisation.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Analogue classique : une lame biréfringente">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Analogue classique : une lame biréfringente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cette expérience possède un analogue classique exact. Une onde lumineuse polarisée à <span class="math inline">\(45^\circ\)</span> possède deux composantes du champ électrique, <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span>, de même amplitude. Une lame biréfringente retarde l’une par rapport à l’autre. Les intensités restent égales dans les sorties <span class="math inline">\(H/V\)</span>, tandis qu’un analyseur <span class="math inline">\(D/A\)</span> donne</p>
+<p><span class="math display">\[
+I_D=I_0\cos^2\frac\delta2,
+\qquad
+I_A=I_0\sin^2\frac\delta2.
+\]</span></p>
+<p>C’est le calcul classique de Jones, avec la même géométrie complexe. L’oscillation avec la phase n’est donc pas, à elle seule, exclusivement quantique. La lecture quantique apparaît au niveau des événements : chaque photon produit un seul clic indivisible, et les fractions d’intensité classiques deviennent les probabilités qui règlent les fréquences de ces clics.</p>
+</div>
+</div>
+<p>Une dernière distinction est nécessaire. Multiplier tout le vecteur par la même phase <span class="math inline">\(e^{i\gamma}\)</span> ne modifie aucune probabilité :</p>
+<p><span class="math display">\[
+|u^\dagger e^{i\gamma}s|^2
+=
+|u^\dagger s|^2.
+\]</span></p>
+<p>Cette <strong>phase globale</strong> ne décrit pas un nouvel état physique. Seule une phase <strong>relative</strong> entre les composantes peut produire une interférence observable.</p>
+</section>
+</section>
+<section id="la-notation-de-dirac" class="level1">
+<h1>8. La notation de Dirac</h1>
+<p>Les expériences nous ont conduits à des vecteurs complexes normalisés, à des produits scalaires et à des projections. La notation de Dirac donne maintenant des noms compacts à ces objets ; elle n’ajoute pas une nouvelle hypothèse.</p>
+<section id="kets-bras-et-bases" class="level2">
+<h2 class="anchored" data-anchor-id="kets-bras-et-bases">8.1 Kets, bras et bases</h2>
+<p>L’espace des états de polarisation est</p>
+<p><span class="math display">\[
+\mathcal H_{\mathrm{pol}}=\mathbb C^2.
+\]</span></p>
+<p>Un vecteur d’état est noté par un <strong>ket</strong> <span class="math inline">\(|\psi\rangle\)</span>. Dans la base <span class="math inline">\(H/V\)</span>,</p>
+<p><span class="math display">\[
+|H\rangle=
+\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+|V\rangle=
+\begin{pmatrix}0\\1\end{pmatrix},
+\]</span></p>
+<p>et un état général s’écrit</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\alpha|H\rangle+\beta|V\rangle,
+\qquad
+|\alpha|^2+|\beta|^2=1.
+\]</span></p>
+<p>Le <strong>bra</strong> <span class="math inline">\(\langle\psi|\)</span> est le transposé conjugué du ket. Le produit scalaire <span class="math inline">\(\langle u|\psi\rangle\)</span> est l’amplitude du résultat <span class="math inline">\(u\)</span> dans l’état <span class="math inline">\(|\psi\rangle\)</span>.</p>
+<p>Les deux bases utilisées dans le carnet sont reliées par</p>
+<p><span class="math display">\[
+|D\rangle
+=
+\frac{|H\rangle+|V\rangle}{\sqrt2},
+\qquad
+|A\rangle
+=
+\frac{|H\rangle-|V\rangle}{\sqrt2}.
+\]</span></p>
+</section>
+<section id="la-règle-de-born" class="level2">
+<h2 class="anchored" data-anchor-id="la-règle-de-born">8.2 La règle de Born</h2>
+<p>La probabilité d’obtenir le résultat représenté par le ket normalisé <span class="math inline">\(|u\rangle\)</span> est</p>
+<p><span class="math display">\[
+\boxed{
+P(u\mid\psi)=|\langle u|\psi\rangle|^2.
+}
+\]</span></p>
+<p>Pour <span class="math inline">\(|\psi\rangle=\alpha|H\rangle+\beta|V\rangle\)</span>, les deux mesures principales donnent</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>mesure</th>
+<th>première probabilité</th>
+<th>seconde probabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(H/V\)</span></td>
+<td><span class="math inline">\(P(H)=|\alpha|^2\)</span></td>
+<td><span class="math inline">\(P(V)=|\beta|^2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D/A\)</span></td>
+<td><span class="math inline">\(P(D)=\frac12|\alpha+\beta|^2\)</span></td>
+<td><span class="math inline">\(P(A)=\frac12|\alpha-\beta|^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>La première ligne lit séparément le module des deux composantes. La seconde les additionne ou les soustrait avant de prendre le module carré ; elle est donc sensible à leur phase relative.</p>
+</section>
+<section id="projecteurs-et-mesures-successives" class="level2">
+<h2 class="anchored" data-anchor-id="projecteurs-et-mesures-successives">8.3 Projecteurs et mesures successives</h2>
+<p>Le produit scalaire <span class="math inline">\(\langle u|\psi\rangle\)</span> donne la composante de <span class="math inline">\(|\psi\rangle\)</span> dans la direction <span class="math inline">\(|u\rangle\)</span>. Construisons maintenant l’opération qui <strong>garde cette composante et supprime toutes les autres</strong> :</p>
+<p><span class="math display">\[
+P_u=|u\rangle\langle u|.
+\]</span></p>
+<p>Ce produit d’un ket et d’un bra est un opérateur. Appliqué à l’état <span class="math inline">\(|\psi\rangle\)</span>, il agit de droite à gauche :</p>
+<p><span class="math display">\[
+\boxed{
+P_u|\psi\rangle
+=
+|u\rangle\underbrace{\langle u|\psi\rangle}_{\text{amplitude selon }u}
+=
+\langle u|\psi\rangle\,|u\rangle.
+}
+\]</span></p>
+<p>Le vecteur obtenu est donc parallèle à <span class="math inline">\(|u\rangle\)</span> et sa longueur est <span class="math inline">\(|\langle u|\psi\rangle|\)</span>. C’est la projection orthogonale de <span class="math inline">\(|\psi\rangle\)</span> sur cette direction.</p>
+<p>Par exemple, si <span class="math inline">\(|\psi\rangle=\alpha|H\rangle+\beta|V\rangle\)</span>,</p>
+<p><span class="math display">\[
+P_H|\psi\rangle
+=|H\rangle\langle H|\psi\rangle
+=\alpha|H\rangle.
+\]</span></p>
+<p>La composante verticale a disparu et la composante horizontale a été conservée.</p>
+<p>On l’appelle <strong>projecteur</strong> parce qu’une seconde application ne change plus rien : une composante déjà placée dans la direction <span class="math inline">\(|u\rangle\)</span> y reste,</p>
+<p><span class="math display">\[
+P_u^2=P_u.
+\]</span></p>
+<p>La probabilité de cette branche reste celle donnée par la règle de Born. Elle possède deux écritures exactement équivalentes :</p>
+<p><span class="math display">\[
+\boxed{
+P(u\mid\psi)
+=|\langle u|\psi\rangle|^2
+=\langle\psi|P_u|\psi\rangle.
+}
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Lire la formule avec le projecteur">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Lire la formule avec le projecteur
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>À première vue, l’expression</p>
+<p><span class="math display">\[
+\langle\psi|P_u|\psi\rangle
+\]</span></p>
+<p>peut sembler incorrecte : la même lettre <span class="math inline">\(\psi\)</span> apparaît à gauche et à droite de <span class="math inline">\(P_u\)</span>, comme si l’on multipliait trois objets identiques. Écrire simplement « <span class="math inline">\(\psi P_u\psi\)</span> » serait effectivement trompeur. Les chevrons de Dirac indiquent au contraire trois objets de types différents :</p>
+<p><span class="math display">\[
+\underbrace{\langle\psi|}_{\text{forme linéaire}}
+\;\underbrace{P_u}_{\text{opérateur}}\;
+\underbrace{|\psi\rangle}_{\text{vecteur}}.
+\]</span></p>
+<p>La formule se lit de droite à gauche.</p>
+<ol type="1">
+<li><span class="math inline">\(|\psi\rangle\)</span> est le vecteur préparé.</li>
+<li><span class="math inline">\(P_u\)</span> agit sur ce vecteur et produit un nouveau vecteur <span class="math inline">\(P_u|\psi\rangle\)</span>.</li>
+<li><span class="math inline">\(\langle\psi|\)</span> agit sur ce dernier vecteur et produit un nombre.</li>
+</ol>
+<p>Les parenthèses invisibles sont donc</p>
+<p><span class="math display">\[
+\langle\psi|\bigl(P_u|\psi\rangle\bigr).
+\]</span></p>
+<p>Regardons maintenant ce que vaut ce nombre. Puisque</p>
+<p><span class="math display">\[
+P_u=|u\rangle\langle u|,
+\]</span></p>
+<p>le projecteur extrait d’abord la composante de <span class="math inline">\(|\psi\rangle\)</span> selon <span class="math inline">\(|u\rangle\)</span> :</p>
+<p><span class="math display">\[
+P_u|\psi\rangle
+=
+\langle u|\psi\rangle\,|u\rangle.
+\]</span></p>
+<p>Le bra de gauche évalue ensuite ce vecteur :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle\psi|P_u|\psi\rangle
+&amp;=\langle u|\psi\rangle\,\langle\psi|u\rangle\\
+&amp;=\langle u|\psi\rangle\,
+\overline{\langle u|\psi\rangle}\\
+&amp;=|\langle u|\psi\rangle|^2.
+\end{aligned}
+\]</span></p>
+<p>On retrouve exactement la probabilité donnée par la règle de Born. Le projecteur n’a pas introduit une nouvelle formule : il a rendu explicite l’opération qui sélectionne la branche <span class="math inline">\(u\)</span>.</p>
+<p>Pourquoi employer la même lettre <span class="math inline">\(\psi\)</span> des deux côtés ? L’espace dual <span class="math inline">\(\mathcal H^*\)</span>, formé des formes linéaires, existe indépendamment de <span class="math inline">\(\mathcal H\)</span>. Une fois le produit hermitien fixé, il associe au vecteur <span class="math inline">\(|\psi\rangle\in\mathcal H\)</span> une forme linéaire <span class="math inline">\(f_\psi\in\mathcal H^*\)</span> définie par</p>
+<p><span class="math display">\[
+f_\psi(|\varphi\rangle)
+=
+\langle\psi|\varphi\rangle.
+\]</span></p>
+<p>Le vecteur <span class="math inline">\(|\psi\rangle\)</span> et la forme <span class="math inline">\(f_\psi\)</span>, obtenue en passant par l’espace conjugué, portent alors la même information sans être le même objet. Dirac note simplement <span class="math inline">\(f_\psi\)</span> par <span class="math inline">\(\langle\psi|\)</span>. L’écriture complètement typée de notre formule est donc</p>
+<p><span class="math display">\[
+\boxed{
+\langle\psi|P_u|\psi\rangle
+=
+f_\psi\bigl(P_u|\psi\rangle\bigr).
+}
+\]</span></p>
+<p>La même grammaire vaut pour tout opérateur <span class="math inline">\(A\)</span> :</p>
+<p><span class="math display">\[
+\langle\psi|A|\psi\rangle
+=
+f_\psi\bigl(A|\psi\rangle\bigr).
+\]</span></p>
+<p>Si <span class="math inline">\(A\)</span> est une observable de décomposition spectrale <span class="math inline">\(A=\sum_a aP_a\)</span>, cette évaluation devient</p>
+<p><span class="math display">\[
+\langle\psi|A|\psi\rangle
+=
+\sum_a a\,\langle\psi|P_a|\psi\rangle
+=
+\sum_a a\,P(a\mid\psi).
+\]</span></p>
+<p>Elle donne alors la moyenne statistique des valeurs possibles de <span class="math inline">\(A\)</span> ; aucune mesure individuelle ne fournit nécessairement cette moyenne.</p>
+</div>
+</div>
+</div>
+<p>La première met en évidence l’amplitude de la sortie <span class="math inline">\(u\)</span>. La seconde désigne cette sortie par l’opérateur qui en extrait la composante. Pour une mesure <span class="math inline">\(H/V\)</span>, les deux projecteurs vérifient</p>
+<p><span class="math display">\[
+P_H+P_V=I,
+\qquad
+P_HP_V=0.
+\]</span></p>
+<p>Si le résultat <span class="math inline">\(u\)</span> est effectivement obtenu et sélectionné, l’état utilisé pour prévoir la mesure suivante est</p>
+<p><span class="math display">\[
+|\psi\rangle
+\longmapsto
+\frac{P_u|\psi\rangle}
+{\sqrt{\langle\psi|P_u|\psi\rangle}}.
+\]</span></p>
+<p>Le dénominateur n’est pas ajouté arbitrairement :</p>
+<p><span class="math display">\[
+\left\|P_u|\psi\rangle\right\|^2
+=
+\langle\psi|P_u|\psi\rangle.
+\]</span></p>
+<p>Il normalise la composante sélectionnée pour en faire le nouvel état.</p>
+<p>Dans l’expérience intermédiaire, sélectionner <span class="math inline">\(D\)</span> transforme ainsi l’état incident en <span class="math inline">\(|D\rangle\)</span>, quelle que soit l’amplitude non nulle avec laquelle cette branche a été obtenue.</p>
+<p>La lame de phase, au contraire, ne sélectionne aucun résultat. Elle agit par la matrice</p>
+<p><span class="math display">\[
+U_\delta
+=
+\begin{pmatrix}
+1&amp;0\\
+0&amp;e^{i\delta}
+\end{pmatrix},
+\]</span></p>
+<p>qui conserve la norme du vecteur. Nous avons ainsi distingué deux opérations physiques : transformer un état sans le mesurer, ou produire un résultat et conditionner l’état suivant.</p>
+</section>
+</section>
+<section id="exercices" class="level1">
+<h1>9. Exercices</h1>
+<section id="exercice-1-comptages-et-loi-de-malus" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-1-comptages-et-loi-de-malus">Exercice 1 — comptages et loi de Malus</h2>
+<p>Des photons sont préparés en <span class="math inline">\(H\)</span> et analysés à <span class="math inline">\(30^\circ\)</span>.</p>
+<ol type="1">
+<li>Calculer les probabilités des deux sorties.</li>
+<li>Donner les nombres moyens de clics attendus sur <span class="math inline">\(N=1200\)</span> essais.</li>
+<li>Une série donne <span class="math inline">\(N_{30^\circ}=887\)</span>. Calculer la fréquence observée et la comparer à la probabilité.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La loi de Malus donne</p>
+<p><span class="math display">\[
+P(30^\circ\mid H)=\cos^230^\circ=\frac34,
+\qquad
+P(120^\circ\mid H)=\frac14.
+\]</span></p>
+<p>On attend donc en moyenne <span class="math inline">\(900\)</span> clics dans la première sortie et <span class="math inline">\(300\)</span> dans la seconde. La fréquence observée vaut</p>
+<p><span class="math display">\[
+f_{30^\circ}=\frac{887}{1200}\simeq0{,}739.
+\]</span></p>
+<p>Elle diffère légèrement de <span class="math inline">\(0{,}75\)</span>, comme toute fréquence obtenue sur une série finie.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-mêmes-probabilités-en-base-hv" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-mêmes-probabilités-en-base-hv">Exercice 2 — mêmes probabilités en base <span class="math inline">\(H/V\)</span></h2>
+<p>On considère</p>
+<p><span class="math display">\[
+|\psi_+\rangle
+=
+\frac{|H\rangle+|V\rangle}{\sqrt2},
+\qquad
+|\psi_-\rangle
+=
+\frac{|H\rangle-|V\rangle}{\sqrt2}.
+\]</span></p>
+<p>Calculer les probabilités des mesures <span class="math inline">\(H/V\)</span>, puis <span class="math inline">\(D/A\)</span>, pour chacun des deux états.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Les modules des composantes <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> valent <span class="math inline">\(1/\sqrt2\)</span> dans les deux cas. La mesure <span class="math inline">\(H/V\)</span> donne donc toujours <span class="math inline">\((1/2,1/2)\)</span>.</p>
+<p>Mais <span class="math inline">\(|\psi_+\rangle=|D\rangle\)</span> et <span class="math inline">\(|\psi_-\rangle=|A\rangle\)</span>. La mesure <span class="math inline">\(D/A\)</span> donne respectivement <span class="math inline">\((1,0)\)</span> et <span class="math inline">\((0,1)\)</span>. Le signe relatif, invisible en base <span class="math inline">\(H/V\)</span>, est révélé par la seconde base.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-3-trois-orientations-successives" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-trois-orientations-successives">Exercice 3 — trois orientations successives</h2>
+<p>Un photon préparé en <span class="math inline">\(H\)</span> traverse un polariseur qui sélectionne la direction <span class="math inline">\(\alpha\)</span>, puis un polariseur qui sélectionne <span class="math inline">\(V\)</span>.</p>
+<ol type="1">
+<li>Montrer que la probabilité de transmission complète vaut</li>
+</ol>
+<p><span class="math display">\[
+P(H\to\alpha\to V)
+=
+\cos^2\alpha\,\sin^2\alpha.
+\]</span></p>
+<ol start="2" type="1">
+<li>Pour quel angle cette probabilité est-elle maximale ?</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La première sélection a la probabilité <span class="math inline">\(\cos^2\alpha\)</span>. Après cette sélection, l’état est polarisé selon <span class="math inline">\(\alpha\)</span> ; la probabilité d’obtenir ensuite <span class="math inline">\(V\)</span> vaut <span class="math inline">\(\sin^2\alpha\)</span>. Les probabilités conditionnelles se multiplient.</p>
+<p>Comme</p>
+<p><span class="math display">\[
+\cos^2\alpha\sin^2\alpha
+=
+\frac14\sin^2(2\alpha),
+\]</span></p>
+<p>le maximum vaut <span class="math inline">\(1/4\)</span> et est atteint pour <span class="math inline">\(\alpha=45^\circ\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-4-rendre-une-phase-visible" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-4-rendre-une-phase-visible">Exercice 4 — rendre une phase visible</h2>
+<p>On prépare</p>
+<p><span class="math display">\[
+|\psi\rangle
+=
+\frac{|H\rangle+e^{i\pi/3}|V\rangle}{\sqrt2}.
+\]</span></p>
+<ol type="1">
+<li>Calculer les probabilités de la mesure <span class="math inline">\(H/V\)</span>.</li>
+<li>Calculer celles de la mesure <span class="math inline">\(D/A\)</span>.</li>
+<li>Expliquer pourquoi la première mesure ne révèle pas la phase.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Les deux composantes ont le même module, donc</p>
+<p><span class="math display">\[
+P(H)=P(V)=\frac12.
+\]</span></p>
+<p>Dans la base <span class="math inline">\(D/A\)</span>,</p>
+<p><span class="math display">\[
+P(D)=\frac{1+\cos(\pi/3)}2=\frac34,
+\qquad
+P(A)=\frac14.
+\]</span></p>
+<p>La mesure <span class="math inline">\(H/V\)</span> examine séparément les modules. La mesure <span class="math inline">\(D/A\)</span> recombine les deux composantes et transforme leur phase relative en un déséquilibre de probabilités.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="les-postulats-rencontrés-dans-ce-carnet" class="level1">
+<h1>10. Les postulats rencontrés dans ce carnet</h1>
+<p>Les cinq expériences peuvent maintenant être condensées en quatre règles. Elles ne sont pas démontrées par la seule polarisation : ce sont les principes d’une théorie dont les conséquences sont confrontées à l’expérience. Mais chaque objet de leur formulation possède désormais un sens concret.</p>
+<section id="postulat-1-létat" class="level2">
+<h2 class="anchored" data-anchor-id="postulat-1-létat">Postulat 1 — l’état</h2>
+<p>À un système quantique est associé un espace de Hilbert complexe <span class="math inline">\(\mathcal H\)</span>. Un état pur est représenté par un <strong>rayon</strong>, c’est-à-dire l’ensemble des multiples complexes non nuls d’un même vecteur :</p>
+<p><span class="math display">\[
+\mathcal R_\psi
+=
+\{\lambda|\psi\rangle\,;\ \lambda\in\mathbb C,\ \lambda\neq0\}.
+\]</span></p>
+<p>Tous ces vecteurs indiquent la même direction dans l’espace de Hilbert. On choisit ensuite, pour calculer simplement les probabilités, un représentant normalisé de ce rayon :</p>
+<p><span class="math display">\[
+\langle\psi|\psi\rangle=1.
+\]</span></p>
+<p>Si <span class="math inline">\(|\psi\rangle\)</span> est normalisé, le multiple <span class="math inline">\(\lambda|\psi\rangle\)</span> reste normalisé seulement lorsque <span class="math inline">\(|\lambda|=1\)</span>. On peut alors écrire <span class="math inline">\(\lambda=e^{i\gamma}\)</span>. Ainsi :</p>
+<ul>
+<li>avant d’imposer la normalisation, <strong>tout multiple complexe non nul</strong> appartient au même rayon ;</li>
+<li>parmi les représentants normalisés, ils ne diffèrent plus que par un <strong>nombre de module <span class="math inline">\(1\)</span></strong>, appelé phase globale.</li>
+</ul>
+<p>En effet, normaliser un multiple quelconque élimine son module :</p>
+<p><span class="math display">\[
+\frac{\lambda|\psi\rangle}{\|\lambda|\psi\rangle\|}
+=
+\frac{\lambda}{|\lambda|}|\psi\rangle.
+\]</span></p>
+<p>Il ne reste que le facteur <span class="math inline">\(\lambda/|\lambda|\)</span>, de module <span class="math inline">\(1\)</span>, dont la section 7 a montré qu’il ne change aucune probabilité.</p>
+<p>Deux kets normalisés reliés par</p>
+<p><span class="math display">\[
+|\psi'\rangle=e^{i\gamma}|\psi\rangle
+\]</span></p>
+<p>représentent donc le même état physique. Le vecteur nul est exclu : il ne définit aucune direction et ne peut pas être normalisé.</p>
+<p>Pour la polarisation d’un photon, <span class="math inline">\(\mathcal H=\mathbb C^2\)</span>.</p>
+</section>
+<section id="postulat-2-les-transformations-sans-mesure" class="level2">
+<h2 class="anchored" data-anchor-id="postulat-2-les-transformations-sans-mesure">Postulat 2 — les transformations sans mesure</h2>
+<p>Entre deux mesures, l’état d’un système fermé est transformé par un opérateur unitaire <span class="math inline">\(U\)</span> :</p>
+<p><span class="math display">\[
+|\psi\rangle\longmapsto U|\psi\rangle,
+\qquad
+U^\dagger U=I.
+\]</span></p>
+<p>L’unitarité conserve les produits scalaires et la normalisation. La lame de phase <span class="math inline">\(U_\delta\)</span> en est notre premier exemple.</p>
+</section>
+<section id="postulat-3-les-résultats-et-la-règle-de-born" class="level2">
+<h2 class="anchored" data-anchor-id="postulat-3-les-résultats-et-la-règle-de-born">Postulat 3 — les résultats et la règle de Born</h2>
+<p>Une mesure projective est décrite par des projecteurs orthogonaux <span class="math inline">\(P_u\)</span> associés aux résultats possibles et vérifiant</p>
+<p><span class="math display">\[
+\sum_u P_u=I.
+\]</span></p>
+<p>Dans l’état <span class="math inline">\(|\psi\rangle\)</span>, la probabilité du résultat <span class="math inline">\(u\)</span> est</p>
+<p><span class="math display">\[
+\boxed{
+P(u\mid\psi)=\langle\psi|P_u|\psi\rangle.
+}
+\]</span></p>
+<p>Pour un résultat de dimension un, <span class="math inline">\(P_u=|u\rangle\langle u|\)</span> et cette expression devient <span class="math inline">\(|\langle u|\psi\rangle|^2\)</span>.</p>
+</section>
+<section id="postulat-4-létat-conditionné-par-un-résultat" class="level2">
+<h2 class="anchored" data-anchor-id="postulat-4-létat-conditionné-par-un-résultat">Postulat 4 — l’état conditionné par un résultat</h2>
+<p>Si la mesure donne effectivement le résultat <span class="math inline">\(u\)</span>, l’état à utiliser pour prévoir la suite est</p>
+<p><span class="math display">\[
+\boxed{
+|\psi\rangle
+\longmapsto
+\frac{P_u|\psi\rangle}
+{\sqrt{\langle\psi|P_u|\psi\rangle}}.
+}
+\]</span></p>
+<p>Cette règle formalise ce que montrait l’analyseur intermédiaire : le résultat sélectionné devient la nouvelle préparation pour les mesures suivantes.</p>
+<p>Ces quatre règles suffisent pour toutes les expériences du carnet. Le suivant, <a href="../../semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html">Le spin <span class="math inline">\(1/2\)</span></a>, partira de l’expérience de Stern–Gerlach : les deux sorties y seront associées à de véritables valeurs physiques, <span class="math inline">\(\pm\hbar/2\)</span>, ce qui fera apparaître naturellement la notion d’observable. L’ammoniac introduira ensuite l’énergie et l’évolution temporelle, avant que le carnet 04 ne rassemble le formalisme général.</p>
+</section>
+</section>
+<section id="références" class="level1">
+<h1>Références</h1>
+<ul>
+<li>R. P. Feynman, R. B. Leighton et M. Sands, <em>The Feynman Lectures on Physics</em>, volume III.</li>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I.</li>
+<li>R. Loudon, <em>The Quantum Theory of Light</em>.</li>
+<li>C. Gerry et P. Knight, <em>Introductory Quantum Optics</em>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

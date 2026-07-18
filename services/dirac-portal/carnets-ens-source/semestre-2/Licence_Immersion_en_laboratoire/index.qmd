@@ -1,0 +1,23 @@
+---
+title: "Immersion en laboratoire"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Cette unite poursuit la logique d'immersion : participer regulierement a l'activite d'une equipe de recherche, avec un encadrement scientifique et une restitution.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Printemps - Eté
+- **Langue** : français
+- **Enseignant** : [Pierre-François Cohadon](https://www.phys.ens.psl.eu/fr/annuaire/49/pierre-francois-cohadon){target="_blank" rel="noopener"}
+- **Page ENS** : [Immersion en laboratoire](https://www.phys.ens.psl.eu/fr/cours/immersion-en-laboratoire){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Decouvrir la recherche comme pratique quotidienne.
+- Suivre une question ouverte dans une equipe.
+- Apprendre a rendre compte d'une experience de recherche par ecrit ou oralement.
+

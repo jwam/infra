@@ -1,0 +1,3593 @@
+---
+title: "Théorème spectral et mesures quantiques"
+subtitle: "Comment diagonaliser lorsqu'une liste de vecteurs propres ne suffit plus ?"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 11 · Opérateurs, domaines et auto-adjonction](11-operateurs-domaines-autoadjonction.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[13 · Position, impulsion et transformée de Fourier →](13-position-impulsion-fourier.qmd)
+:::
+::::
+
+# Entrée dans le carnet {.parcours-section data-parcours="commun"}
+
+> **Question directrice**
+>
+> Comment décomposer une observable lorsque ses résultats possibles ne forment plus une liste de valeurs propres associées à des vecteurs normalisables ?
+
+Dans un espace de dimension finie, une observable auto-adjointe possède une base orthonormée de vecteurs propres. On peut écrire
+
+$$
+A=\sum_j a_jP_j,
+$$
+
+où les $a_j$ sont les valeurs propres distinctes et les $P_j$ les projecteurs sur les sous-espaces propres correspondants.
+
+Cette formule accomplit plusieurs tâches à la fois :
+
+- elle donne les résultats possibles d'une mesure ;
+- elle regroupe correctement les valeurs propres dégénérées ;
+- elle fournit les probabilités par la règle de Born ;
+- elle permet de calculer $A^2$, $e^{-itA/\hbar}$ ou toute autre fonction de $A$.
+
+Le carnet précédent a montré qu'en dimension infinie il faut d'abord définir correctement l'opérateur et son domaine. Supposons maintenant que $A$ soit auto-adjoint. Une difficulté nouvelle apparaît pour la position sur la droite :
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Pour tout $x_0\in\mathbb R$, l'équation
+
+$$
+X\psi=x_0\psi
+$$
+
+n'admet aucune solution non nulle dans $L^2(\mathbb R)$. Pourtant un appareil peut parfaitement poser la question :
+
+$$
+\text{« la position appartient-elle à l'intervalle }\Delta\text{ ? »}
+$$
+
+La liste de vecteurs propres ordinaires ne suffit donc plus. Il faut remplacer les projecteurs indexés par des valeurs isolées par une règle qui associe un projecteur à **chaque ensemble mesurable de valeurs**.
+
+Cette règle est une **mesure à valeurs projecteurs**, ou **PVM** (*projection-valued measure*).
+
+La progression sera :
+
+$$
+\boxed{
+\text{diagonalisation finie}
+\longrightarrow
+\text{projecteurs spectraux}
+\longrightarrow
+\text{questions sur des ensembles}
+\longrightarrow
+\text{PVM}
+\longrightarrow
+\text{mesure de Born}
+\longrightarrow
+\text{intégrale spectrale}
+\longrightarrow
+\text{calcul fonctionnel}.
+}
+$$
+
+::: {.callout-important title="La distinction centrale"}
+Trois objets doivent rester distincts :
+
+1. $E_A$, la mesure à valeurs projecteurs attachée à l'observable $A$ ;
+2. $\mu_\psi^A$, la mesure de probabilité scalaire obtenue après choix d'un état $|\psi\rangle$ ;
+3. les notations formelles $|\lambda\rangle$, qui seront étudiées plus tard comme des vecteurs généralisés.
+
+La PVM dépend de l'observable. La mesure de probabilité dépend à la fois de l'observable et de l'état.
+:::
+
+```{=html}
+<div class="parcours-selector" data-parcours-selector data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+```
+
+Le **parcours physique** va des ensembles de résultats à la PVM, aux probabilités et aux mesures à résolution finie. Le **parcours mathématique** construit l’intégrale et le calcul fonctionnel spectraux. Le **cours complet** conserve preuves, domaines et exercices.
+
+## Conventions
+
+Nous utilisons la convention physique :
+
+$$
+\langle\phi|\psi\rangle
+$$
+
+est antilinéaire en $\phi$ et linéaire en $\psi$.
+
+Pour un ensemble borélien $\Delta\subset\mathbb R$, $E_A(\Delta)$ désignera le projecteur spectral de $A$ associé à la question
+
+$$
+A\in\Delta\,?
+$$
+
+Pour un état normalisé $|\psi\rangle$, nous noterons
+
+$$
+\mu_\psi^A(\Delta)
+=
+\langle\psi|E_A(\Delta)|\psi\rangle.
+$$
+
+![Dans le cas fini, la mesure spectrale est une somme de masses ponctuelles. Dans le cas continu, les probabilités portent naturellement sur des ensembles de valeurs.](assets/12-somme-vers-mesure.png){fig-alt="En haut, trois valeurs spectrales discrètes portent des masses de probabilité. En bas, une densité continue est découpée en intervalles mesurables." width="95%"}
+
+# 1. Repartir d'une observable finie non diagonale {.parcours-section data-parcours="mathematique"}
+
+Considérons l'espace
+
+$$
+\mathcal H=\mathbb C^3
+$$
+
+muni de sa base canonique $(e_1,e_2,e_3)$, et l'observable
+
+$$
+A=
+\begin{pmatrix}
+2&0&1\\
+0&3&0\\
+1&0&2
+\end{pmatrix}.
+$$
+
+La matrice est hermitienne. Le théorème spectral fini garantit qu'elle possède des valeurs propres réelles et une décomposition orthogonale en sous-espaces propres. Calculons tout explicitement.
+
+## 1.1 Polynôme caractéristique
+
+Nous cherchons
+
+$$
+\det(A-\lambda I).
+$$
+
+On obtient
+
+$$
+A-\lambda I
+=
+\begin{pmatrix}
+2-\lambda&0&1\\
+0&3-\lambda&0\\
+1&0&2-\lambda
+\end{pmatrix}.
+$$
+
+En développant suivant la deuxième ligne,
+
+$$
+\begin{aligned}
+\det(A-\lambda I)
+&=
+(3-\lambda)
+\det
+\begin{pmatrix}
+2-\lambda&1\\
+1&2-\lambda
+\end{pmatrix}
+\\[1mm]
+&=
+(3-\lambda)
+\left[(2-\lambda)^2-1\right]
+\\[1mm]
+&=
+(3-\lambda)
+(1-\lambda)(3-\lambda).
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\operatorname{Sp}(A)=\{1,3\}.
+}
+$$
+
+La valeur propre $3$ est double.
+
+## 1.2 Sous-espace propre associé à $1$
+
+Résolvons
+
+$$
+(A-I)v=0.
+$$
+
+On a
+
+$$
+A-I=
+\begin{pmatrix}
+1&0&1\\
+0&2&0\\
+1&0&1
+\end{pmatrix}.
+$$
+
+Pour $v=(x,y,z)^T$, les équations sont
+
+$$
+x+z=0,
+\qquad
+2y=0.
+$$
+
+Ainsi
+
+$$
+y=0,
+\qquad
+z=-x.
+$$
+
+Un vecteur propre normalisé est
+
+$$
+|u_1\rangle
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1\\0\\-1
+\end{pmatrix}.
+$$
+
+Le projecteur sur cet espace propre est
+
+$$
+P_1
+=|u_1\rangle\langle u_1|
+=
+\frac12
+\begin{pmatrix}
+1&0&-1\\
+0&0&0\\
+-1&0&1
+\end{pmatrix}.
+$$
+
+Vérifions qu'il s'agit bien d'un projecteur :
+
+$$
+P_1^2=P_1,
+\qquad
+P_1^\dagger=P_1.
+$$
+
+## 1.3 Sous-espace propre associé à $3$
+
+Résolvons
+
+$$
+(A-3I)v=0.
+$$
+
+Or
+
+$$
+A-3I=
+\begin{pmatrix}
+-1&0&1\\
+0&0&0\\
+1&0&-1
+\end{pmatrix}.
+$$
+
+La seule contrainte est
+
+$$
+z=x.
+$$
+
+Le paramètre $y$ reste libre. Une base orthonormée du sous-espace propre est
+
+$$
+|u_{3,1}\rangle
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1\\0\\1
+\end{pmatrix},
+\qquad
+|u_{3,2}\rangle
+=
+\begin{pmatrix}
+0\\1\\0
+\end{pmatrix}.
+$$
+
+Le projecteur spectral associé à la valeur $3$ est la somme des projecteurs de rang un :
+
+$$
+\begin{aligned}
+P_3
+&=
+|u_{3,1}\rangle\langle u_{3,1}|
++
+|u_{3,2}\rangle\langle u_{3,2}|
+\\[1mm]
+&=
+\begin{pmatrix}
+1/2&0&1/2\\
+0&1&0\\
+1/2&0&1/2
+\end{pmatrix}.
+\end{aligned}
+$$
+
+On vérifie
+
+$$
+P_3^2=P_3,
+\qquad
+P_3^\dagger=P_3,
+\qquad
+P_1P_3=0,
+\qquad
+P_1+P_3=I.
+$$
+
+## 1.4 Décomposition spectrale
+
+La matrice s'écrit maintenant
+
+$$
+\boxed{
+A=1\,P_1+3\,P_3.
+}
+$$
+
+Vérification directe :
+
+$$
+\begin{aligned}
+P_1+3P_3
+&=
+\frac12
+\begin{pmatrix}
+1&0&-1\\
+0&0&0\\
+-1&0&1
+\end{pmatrix}
++
+3
+\begin{pmatrix}
+1/2&0&1/2\\
+0&1&0\\
+1/2&0&1/2
+\end{pmatrix}
+\\[1mm]
+&=
+\begin{pmatrix}
+2&0&1\\
+0&3&0\\
+1&0&2
+\end{pmatrix}.
+\end{aligned}
+$$
+
+::: {.callout-note title="Pourquoi employer les projecteurs plutôt qu'une base propre ?"}
+Dans le sous-espace propre de valeur $3$, le choix de $|u_{3,1}\rangle$ et $|u_{3,2}\rangle$ n'est pas unique. Toute autre base orthonormée du même plan convient.
+
+Le projecteur $P_3$, lui, ne dépend pas de ce choix. La décomposition
+
+$$
+A=\sum_j a_jP_j
+$$
+
+est donc plus intrinsèque qu'une liste particulière de vecteurs propres.
+:::
+
+## 1.5 Probabilités pour un état concret
+
+Prenons
+
+$$
+|\psi\rangle
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1\\ i\\0
+\end{pmatrix}.
+$$
+
+Sa norme vaut
+
+$$
+\|\psi\|^2
+=
+\frac12(1+|i|^2)=1.
+$$
+
+La probabilité du résultat $1$ est
+
+$$
+\begin{aligned}
+p(1)
+&=
+\langle\psi|P_1|\psi\rangle
+\\[1mm]
+&=
+\|P_1\psi\|^2.
+\end{aligned}
+$$
+
+Calculons
+
+$$
+P_1|\psi\rangle
+=
+\frac1{2\sqrt2}
+\begin{pmatrix}
+1\\0\\-1
+\end{pmatrix}.
+$$
+
+Donc
+
+$$
+\begin{aligned}
+p(1)
+&=
+\frac1{8}(1+1)
+\\
+&=
+\boxed{\frac14}.
+\end{aligned}
+$$
+
+La probabilité du résultat $3$ vaut
+
+$$
+p(3)
+=
+1-p(1)
+=
+\boxed{\frac34}.
+$$
+
+L'espérance est alors
+
+$$
+\begin{aligned}
+\langle A\rangle_\psi
+&=
+1\times\frac14
++3\times\frac34
+\\
+&=
+\boxed{\frac52}.
+\end{aligned}
+$$
+
+Le calcul matriciel direct donne le même résultat :
+
+$$
+\langle\psi|A|\psi\rangle=\frac52.
+$$
+
+# 2. Le théorème spectral en dimension finie {.parcours-section data-parcours="mathematique"}
+
+Soit $A$ un opérateur auto-adjoint sur un espace de Hilbert complexe de dimension finie.
+
+Le théorème spectral affirme qu'il existe des valeurs réelles distinctes $a_1,\ldots,a_r$ et des projecteurs orthogonaux $P_1,\ldots,P_r$ tels que
+
+$$
+\boxed{
+A=\sum_{j=1}^r a_jP_j,
+}
+$$
+
+avec
+
+$$
+P_jP_k=\delta_{jk}P_j,
+\qquad
+\sum_{j=1}^rP_j=I.
+$$
+
+Chaque $P_j$ projette sur
+
+$$
+\ker(A-a_jI).
+$$
+
+## 2.1 Pourquoi les valeurs propres sont réelles
+
+Supposons
+
+$$
+Av=\lambda v,
+\qquad
+v\neq0.
+$$
+
+Alors
+
+$$
+\langle v|Av\rangle
+=
+\lambda\langle v|v\rangle.
+$$
+
+Comme $A=A^\dagger$,
+
+$$
+\langle v|Av\rangle
+=
+\langle Av|v\rangle
+=
+\overline{\lambda}\langle v|v\rangle.
+$$
+
+Puisque $\|v\|^2>0$,
+
+$$
+\lambda=\overline\lambda.
+$$
+
+Donc
+
+$$
+\boxed{\lambda\in\mathbb R.}
+$$
+
+## 2.2 Pourquoi les espaces propres distincts sont orthogonaux
+
+Soient
+
+$$
+Av=\lambda v,
+\qquad
+Aw=\mu w,
+\qquad
+\lambda\neq\mu.
+$$
+
+Alors
+
+$$
+\langle v|Aw\rangle
+=
+\mu\langle v|w\rangle.
+$$
+
+Mais aussi
+
+$$
+\langle v|Aw\rangle
+=
+\langle Av|w\rangle
+=
+\lambda\langle v|w\rangle,
+$$
+
+car $\lambda$ est réel. Ainsi
+
+$$
+(\mu-\lambda)\langle v|w\rangle=0.
+$$
+
+Comme $\mu\neq\lambda$,
+
+$$
+\boxed{\langle v|w\rangle=0.}
+$$
+
+## 2.3 Pourquoi les vecteurs propres remplissent l’espace
+
+Le polynôme caractéristique d’une matrice complexe possède au moins une racine. L’opérateur $A$ possède donc au moins un vecteur propre normalisé $u_1$.
+
+Considérons son orthogonal
+
+$$
+\mathcal H_1=u_1^\perp.
+$$
+
+Cet espace est stable par $A$. En effet, si $v\in\mathcal H_1$, alors
+
+$$
+\begin{aligned}
+\langle u_1|Av\rangle
+&=\langle Au_1|v\rangle
+\\
+&=a_1\langle u_1|v\rangle
+\\
+&=0.
+\end{aligned}
+$$
+
+Donc $Av\in\mathcal H_1$. La restriction de $A$ à $\mathcal H_1$ est encore auto-adjointe. On recommence le raisonnement dans cet espace de dimension inférieure.
+
+Par récurrence sur la dimension, on obtient une base orthonormée complète de vecteurs propres. C’est cette étape qui échoue pour certains opérateurs en dimension infinie : l’orthogonal d’un vecteur propre peut être stable, mais il peut ne pas y avoir assez de vecteurs propres pour engendrer tout l’espace.
+
+## 2.4 Ce que le théorème rend possible
+
+Une fois les projecteurs spectraux connus, on peut :
+
+- calculer les probabilités de mesure ;
+- regrouper plusieurs valeurs dans un même événement ;
+- définir des fonctions de l'opérateur ;
+- séparer les questions physiques du choix arbitraire d'une base dans un sous-espace dégénéré.
+
+La bonne généralisation à la dimension infinie devra conserver ces propriétés, même lorsqu'aucune base de vecteurs propres ordinaires n'existe.
+
+# 3. Des valeurs aux ensembles de valeurs
+
+En dimension finie, une mesure ne doit pas nécessairement distinguer chaque valeur propre séparément. Un appareil peut seulement répondre à une question plus grossière :
+
+$$
+\text{« le résultat appartient-il à }\Delta\text{ ? »}
+$$
+
+Pour un ensemble $\Delta\subset\mathbb R$, définissons
+
+$$
+\boxed{
+E_A(\Delta)
+=
+\sum_{a_j\in\Delta}P_j.
+}
+$$
+
+Cette règle transforme un ensemble de résultats possibles en un projecteur.
+
+## 3.1 Exemple avec l'observable précédente
+
+Le spectre est
+
+$$
+\{1,3\}.
+$$
+
+Alors
+
+$$
+E_A(\{1\})=P_1,
+\qquad
+E_A(\{3\})=P_3,
+$$
+
+$$
+E_A(\{1,3\})=I,
+\qquad
+E_A(\varnothing)=0.
+$$
+
+Pour l'intervalle
+
+$$
+\Delta=[2,4],
+$$
+
+seule la valeur $3$ est incluse, donc
+
+$$
+E_A([2,4])=P_3.
+$$
+
+La probabilité de l'événement $A\in[2,4]$ dans l'état $|\psi\rangle$ calculé plus haut est
+
+$$
+\langle\psi|E_A([2,4])|\psi\rangle
+=
+\frac34.
+$$
+
+## 3.2 Propriétés en dimension finie
+
+La règle $\Delta\mapsto E_A(\Delta)$ vérifie :
+
+$$
+E_A(\varnothing)=0,
+\qquad
+E_A(\mathbb R)=I,
+$$
+
+$$
+E_A(\Delta)^2=E_A(\Delta),
+\qquad
+E_A(\Delta)^\dagger=E_A(\Delta),
+$$
+
+et
+
+$$
+E_A(\Delta\cap\Gamma)
+=
+E_A(\Delta)E_A(\Gamma).
+$$
+
+Si $\Delta$ et $\Gamma$ sont disjoints,
+
+$$
+E_A(\Delta)E_A(\Gamma)=0
+$$
+
+et
+
+$$
+E_A(\Delta\cup\Gamma)
+=
+E_A(\Delta)+E_A(\Gamma).
+$$
+
+Ces relations annoncent déjà une mesure, mais une mesure dont les valeurs ne sont pas des nombres : ce sont des projecteurs.
+
+# 4. Le calcul fonctionnel en dimension finie {.parcours-section data-parcours="mathematique"}
+
+La décomposition spectrale permet de définir une fonction de l'opérateur sans développer laborieusement des puissances de matrices.
+
+Si
+
+$$
+A=\sum_j a_jP_j,
+$$
+
+on pose
+
+$$
+\boxed{
+f(A)=\sum_j f(a_j)P_j.
+}
+$$
+
+Les projecteurs ne changent pas. Seules les valeurs spectrales sont transformées par $f$.
+
+![Le calcul fonctionnel transforme les valeurs spectrales par la fonction choisie, sans modifier les sous-espaces spectraux.](assets/12-calcul-fonctionnel.png){fig-alt="À gauche, trois valeurs du spectre de A. À droite, leurs images par la fonction lambda carré moins un." width="88%"}
+
+## 4.1 Calcul de $A^2$
+
+Pour l'exemple précédent,
+
+$$
+A=P_1+3P_3.
+$$
+
+Comme
+
+$$
+P_1P_3=0,
+\qquad
+P_1^2=P_1,
+\qquad
+P_3^2=P_3,
+$$
+
+on obtient
+
+$$
+\boxed{
+A^2=P_1+9P_3.
+}
+$$
+
+Le calcul direct donne
+
+$$
+A^2
+=
+\begin{pmatrix}
+5&0&4\\
+0&9&0\\
+4&0&5
+\end{pmatrix}.
+$$
+
+## 4.2 Exponentielle d'un Hamiltonien
+
+Si $A$ joue le rôle d'un Hamiltonien, l'évolution est
+
+$$
+U(t)=e^{-itA/\hbar}.
+$$
+
+Le calcul fonctionnel donne immédiatement
+
+$$
+\boxed{
+U(t)
+=
+e^{-it/\hbar}P_1
++
+e^{-3it/\hbar}P_3.
+}
+$$
+
+Chaque sous-espace spectral acquiert sa propre phase.
+
+L'unitarité est immédiate :
+
+$$
+\begin{aligned}
+U(t)^\dagger U(t)
+&=
+P_1+P_3
+\\
+&=I.
+\end{aligned}
+$$
+
+## 4.3 Les projecteurs sont eux-mêmes des fonctions de $A$
+
+Prenons la fonction indicatrice de l'ensemble $\Delta$ :
+
+$$
+\mathbf 1_\Delta(\lambda)
+=
+\begin{cases}
+1,&\lambda\in\Delta,\\
+0,&\lambda\notin\Delta.
+\end{cases}
+$$
+
+Alors
+
+$$
+\mathbf 1_\Delta(A)
+=
+\sum_j\mathbf 1_\Delta(a_j)P_j
+=
+E_A(\Delta).
+$$
+
+Ainsi,
+
+$$
+\boxed{
+E_A(\Delta)=\mathbf 1_\Delta(A).
+}
+$$
+
+Cette identité sera fondamentale en dimension infinie.
+
+# 5. L'obstacle : la position n'a pas de vecteur propre dans $L^2$
+
+Considérons
+
+$$
+\mathcal H=L^2(\mathbb R)
+$$
+
+et l'opérateur de position
+
+$$
+(X\psi)(x)=x\psi(x),
+$$
+
+avec le domaine
+
+$$
+D(X)
+=
+\{\psi\in L^2(\mathbb R):x\psi(x)\in L^2(\mathbb R)\}.
+$$
+
+Cherchons un vecteur propre associé à $x_0\in\mathbb R$ :
+
+$$
+X\psi=x_0\psi.
+$$
+
+Cela signifie
+
+$$
+x\psi(x)=x_0\psi(x)
+$$
+
+presque partout, donc
+
+$$
+(x-x_0)\psi(x)=0
+$$
+
+presque partout.
+
+Pour presque tout $x\neq x_0$,
+
+$$
+\psi(x)=0.
+$$
+
+La fonction peut éventuellement être non nulle au seul point $x_0$, mais un point possède une mesure de Lebesgue nulle. Elle représente donc le vecteur nul dans $L^2$.
+
+Ainsi,
+
+$$
+\boxed{
+X\psi=x_0\psi
+\quad\Longrightarrow\quad
+\psi=0
+\text{ dans }L^2(\mathbb R).
+}
+$$
+
+La position n'a aucun vecteur propre ordinaire dans $L^2(\mathbb R)$.
+
+::: {.callout-warning title="Absence de vecteur propre ne signifie pas absence de spectre"}
+Le spectre d'un opérateur en dimension infinie ne se réduit pas à ses valeurs propres.
+
+Pour $X$, chaque réel appartient au spectre, même si aucun réel n'est une valeur propre dans $L^2(\mathbb R)$.
+:::
+
+# 6. Des vecteurs propres approchés pour la position {.parcours-section data-parcours="mathematique"}
+
+Fixons $x_0\in\mathbb R$ et $\varepsilon>0$. Définissons
+
+$$
+\psi_\varepsilon(x)
+=
+\frac1{\sqrt{2\varepsilon}}
+\mathbf 1_{[x_0-\varepsilon,x_0+\varepsilon]}(x).
+$$
+
+## 6.1 Normalisation
+
+On a
+
+$$
+\begin{aligned}
+\|\psi_\varepsilon\|^2
+&=
+\frac1{2\varepsilon}
+\int_{x_0-\varepsilon}^{x_0+\varepsilon}dx
+\\
+&=
+1.
+\end{aligned}
+$$
+
+## 6.2 Erreur dans l'équation propre
+
+Calculons
+
+$$
+\|(X-x_0I)\psi_\varepsilon\|^2.
+$$
+
+On obtient
+
+$$
+\begin{aligned}
+\|(X-x_0I)\psi_\varepsilon\|^2
+&=
+\frac1{2\varepsilon}
+\int_{x_0-\varepsilon}^{x_0+\varepsilon}
+(x-x_0)^2dx.
+\end{aligned}
+$$
+
+Posons
+
+$$
+u=x-x_0.
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\|(X-x_0I)\psi_\varepsilon\|^2
+&=
+\frac1{2\varepsilon}
+\int_{-\varepsilon}^{\varepsilon}u^2du
+\\
+&=
+\frac1{2\varepsilon}
+\left[
+\frac{u^3}{3}
+\right]_{-\varepsilon}^{\varepsilon}
+\\
+&=
+\frac1{2\varepsilon}
+\frac{2\varepsilon^3}{3}
+\\
+&=
+\frac{\varepsilon^2}{3}.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\|(X-x_0I)\psi_\varepsilon\|
+=
+\frac{\varepsilon}{\sqrt3}
+\longrightarrow0.
+}
+$$
+
+Les états $\psi_\varepsilon$ ne sont pas des vecteurs propres exacts, mais ils deviennent arbitrairement proches d'un état localisé en $x_0$ au sens de l'équation propre.
+
+![À mesure que l'intervalle se resserre autour de $x_0$, l'erreur dans l'équation propre tend vers zéro, tandis que la hauteur de la fonction normalisée augmente.](assets/12-vecteurs-propres-approches.png){fig-alt="Trois fonctions rectangulaires normalisées de largeurs décroissantes, toutes centrées autour du même point x zéro." width="90%"}
+
+## 6.3 Calcul complet du spectre de $X$
+
+Le calcul précédent montre que chaque $x_0\in\mathbb R$ appartient au spectre : si $X-x_0I$ possédait un inverse borné, alors
+
+$$
+1
+=
+\|\psi_\varepsilon\|
+\leq
+\|(X-x_0I)^{-1}\|
+\,\|(X-x_0I)\psi_\varepsilon\|,
+$$
+
+ce qui deviendrait impossible lorsque $\varepsilon\to0$.
+
+Réciproquement, soit
+
+$$
+z=a+ib,
+\qquad
+b\neq0.
+$$
+
+Pour tout réel $x$,
+
+$$
+|x-z|^2
+=(x-a)^2+b^2
+\geq b^2.
+$$
+
+Ainsi,
+
+$$
+\left|\frac1{x-z}\right|
+\leq
+\frac1{|b|}.
+$$
+
+L'opérateur
+
+$$
+(R_zf)(x)
+=
+\frac{f(x)}{x-z}
+$$
+
+est borné sur $L^2$, et
+
+$$
+\|R_z\|
+\leq
+\frac1{|\operatorname{Im}z|}.
+$$
+
+Il est l'inverse de $X-zI$. Donc tout $z\notin\mathbb R$ appartient à l'ensemble résolvant.
+
+Nous avons établi
+
+$$
+\boxed{
+\sigma(X)=\mathbb R,
+}
+$$
+
+mais
+
+$$
+\boxed{
+\sigma_{\mathrm p}(X)=\varnothing.
+}
+$$
+
+Le spectre est continu.
+
+# 7. La PVM de position
+
+L'appareil ne doit pas nécessairement répondre à la question impossible « la position vaut-elle exactement $x_0$ ? ». Il peut répondre à :
+
+$$
+X\in\Delta\,?
+$$
+
+pour un ensemble mesurable $\Delta\subset\mathbb R$.
+
+Définissons
+
+$$
+\boxed{
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x).
+}
+$$
+
+L'opérateur $E_X(\Delta)$ conserve la partie de la fonction d'onde située dans $\Delta$ et annule le reste.
+
+## 7.1 C'est un projecteur orthogonal
+
+Calculons
+
+$$
+E_X(\Delta)^2\psi.
+$$
+
+On a
+
+$$
+\begin{aligned}
+(E_X(\Delta)^2\psi)(x)
+&=
+\mathbf 1_\Delta(x)
+\left[
+\mathbf 1_\Delta(x)\psi(x)
+\right]
+\\
+&=
+\mathbf 1_\Delta(x)^2\psi(x)
+\\
+&=
+\mathbf 1_\Delta(x)\psi(x).
+\end{aligned}
+$$
+
+Donc
+
+$$
+E_X(\Delta)^2=E_X(\Delta).
+$$
+
+De plus, pour $\phi,\psi\in L^2$,
+
+$$
+\begin{aligned}
+\langle\phi|E_X(\Delta)\psi\rangle
+&=
+\int_{\mathbb R}
+\overline{\phi(x)}
+\mathbf 1_\Delta(x)\psi(x)\,dx
+\\
+&=
+\int_{\mathbb R}
+\overline{\mathbf 1_\Delta(x)\phi(x)}
+\psi(x)\,dx
+\\
+&=
+\langle E_X(\Delta)\phi|\psi\rangle.
+\end{aligned}
+$$
+
+Ainsi
+
+$$
+E_X(\Delta)^\dagger=E_X(\Delta).
+$$
+
+## 7.2 Intersection et produit de projecteurs
+
+Puisque
+
+$$
+\mathbf 1_\Delta\mathbf 1_\Gamma
+=
+\mathbf 1_{\Delta\cap\Gamma},
+$$
+
+on obtient
+
+$$
+\boxed{
+E_X(\Delta)E_X(\Gamma)
+=
+E_X(\Delta\cap\Gamma).
+}
+$$
+
+En particulier, si $\Delta\cap\Gamma=\varnothing$,
+
+$$
+E_X(\Delta)E_X(\Gamma)=0.
+$$
+
+## 7.3 Additivité pour des ensembles disjoints
+
+Soient $(\Delta_n)_{n\geq1}$ des ensembles mesurables deux à deux disjoints. Alors
+
+$$
+\mathbf 1_{\cup_n\Delta_n}(x)
+=
+\sum_{n=1}^{\infty}\mathbf 1_{\Delta_n}(x)
+$$
+
+presque partout.
+
+Pour tout $\psi\in L^2$,
+
+$$
+E_X\left(\bigcup_n\Delta_n\right)\psi
+=
+\sum_{n=1}^{\infty}E_X(\Delta_n)\psi,
+$$
+
+où la série converge dans la norme de $L^2$.
+
+En effet, si
+
+$$
+S_N=\sum_{n=1}^NE_X(\Delta_n),
+$$
+
+alors
+
+$$
+\begin{aligned}
+\left\|
+E_X\left(\bigcup_n\Delta_n\right)\psi
+-S_N\psi
+\right\|^2
+&=
+\int_{\cup_{n>N}\Delta_n}|\psi(x)|^2dx
+\\
+&\longrightarrow0
+\end{aligned}
+$$
+
+par convergence monotone des intégrales.
+
+Cette convergence pour chaque vecteur est appelée **convergence forte des opérateurs**.
+
+## 7.4 Un singleton donne le projecteur nul
+
+Pour un point $x_0$,
+
+$$
+(E_X(\{x_0\})\psi)(x)
+=
+\mathbf 1_{\{x_0\}}(x)\psi(x).
+$$
+
+Or la fonction indicatrice d'un singleton est nulle presque partout. Donc
+
+$$
+\boxed{
+E_X(\{x_0\})=0.
+}
+$$
+
+Cette égalité est compatible avec
+
+$$
+x_0\in\sigma(X).
+$$
+
+Un point peut appartenir au spectre sans porter un projecteur propre non nul.
+
+> **Question intermédiaire**
+>
+> Si $E_X(\{x\})=0$ pour tout réel $x$, pourquoi n’obtient-on pas $E_X(\mathbb R)=0$ en réunissant tous les points ?
+
+Parce qu’une mesure est **dénombrablement** additive, et non additive sur une famille arbitrairement non dénombrable. La droite est une réunion non dénombrable de singletons :
+
+$$
+\mathbb R=\bigcup_{x\in\mathbb R}\{x\}.
+$$
+
+On ne peut donc pas écrire
+
+$$
+E_X(\mathbb R)=\sum_{x\in\mathbb R}E_X(\{x\}).
+$$
+
+Le même phénomène existe en probabilités ordinaires : une variable aléatoire continue attribue une probabilité nulle à chaque valeur exacte, tout en attribuant la probabilité $1$ à l’ensemble de toutes les valeurs possibles.
+
+::: {.callout-important title="Le cœur du spectre continu"}
+Dans le spectre discret, un point spectral peut porter une masse et un projecteur non nul :
+
+$$
+E_A(\{a_j\})=P_j.
+$$
+
+Pour la position sur la droite,
+
+$$
+E_X(\{x_0\})=0
+$$
+
+pour chaque point, mais
+
+$$
+E_X([a,b])\neq0
+$$
+
+pour tout intervalle de longueur positive.
+:::
+
+# 8. Définition d'une mesure à valeurs projecteurs {.parcours-section data-parcours="mathematique"}
+
+Une **mesure à valeurs projecteurs** sur $\mathbb R$ est une application
+
+$$
+E:\mathcal B(\mathbb R)
+\longrightarrow
+\{\text{projecteurs orthogonaux sur }\mathcal H\},
+$$
+
+où $\mathcal B(\mathbb R)$ est la tribu borélienne, telle que :
+
+1. **normalisation**
+   $$
+   E(\varnothing)=0,
+   \qquad
+   E(\mathbb R)=I ;
+   $$
+
+2. **multiplicativité**
+   $$
+   E(\Delta\cap\Gamma)
+   =
+   E(\Delta)E(\Gamma) ;
+   $$
+
+3. **additivité dénombrable forte** : pour des ensembles disjoints $(\Delta_n)$,
+   $$
+   E\left(\bigcup_n\Delta_n\right)\psi
+   =
+   \sum_nE(\Delta_n)\psi
+   $$
+   pour tout $\psi\in\mathcal H$, avec convergence dans la norme de $\mathcal H$.
+
+La PVM est une mesure parce qu'elle est dénombrablement additive. Elle est projective parce que chaque valeur $E(\Delta)$ est un projecteur orthogonal.
+
+::: {.callout-note title="Pourquoi ne pas demander une convergence en norme d'opérateur ?"}
+L'additivité en norme d'opérateur serait trop forte pour de nombreux spectres continus. La convergence forte suffit pour garantir que toutes les probabilités calculées sur un état convergent correctement.
+:::
+
+# 9. De la PVM à une mesure de probabilité
+
+Soit $E_A$ la PVM d'une observable auto-adjointe $A$, et soit $|\psi\rangle$ un état normalisé.
+
+Définissons
+
+$$
+\boxed{
+\mu_\psi^A(\Delta)
+=
+\langle\psi|E_A(\Delta)|\psi\rangle.
+}
+$$
+
+Cette quantité est un nombre réel compris entre $0$ et $1$.
+
+## 9.1 Positivité
+
+Comme $E_A(\Delta)$ est un projecteur,
+
+$$
+\begin{aligned}
+\mu_\psi^A(\Delta)
+&=
+\langle\psi|E_A(\Delta)|\psi\rangle
+\\
+&=
+\langle E_A(\Delta)\psi|E_A(\Delta)\psi\rangle
+\\
+&=
+\|E_A(\Delta)\psi\|^2
+\\
+&\geq0.
+\end{aligned}
+$$
+
+## 9.2 Normalisation
+
+Puisque
+
+$$
+E_A(\mathbb R)=I,
+$$
+
+on a
+
+$$
+\mu_\psi^A(\mathbb R)
+=
+\langle\psi|\psi\rangle
+=1.
+$$
+
+## 9.3 Additivité dénombrable
+
+Pour des ensembles disjoints $(\Delta_n)$,
+
+$$
+E_A\left(\bigcup_n\Delta_n\right)\psi
+=
+\sum_nE_A(\Delta_n)\psi.
+$$
+
+Les vecteurs $E_A(\Delta_n)\psi$ sont deux à deux orthogonaux. En effet,
+
+$$
+\begin{aligned}
+\langle E_A(\Delta_n)\psi|E_A(\Delta_m)\psi\rangle
+&=
+\langle\psi|E_A(\Delta_n)E_A(\Delta_m)|\psi\rangle
+\\
+&=0
+\end{aligned}
+$$
+
+si $n\neq m$.
+
+Le théorème de Pythagore donne donc
+
+$$
+\boxed{
+\mu_\psi^A\left(\bigcup_n\Delta_n\right)
+=
+\sum_n\mu_\psi^A(\Delta_n).
+}
+$$
+
+Ainsi, $\mu_\psi^A$ est une véritable mesure de probabilité sur $\mathbb R$.
+
+::: {.callout-important title="Règle de Born générale"}
+La loi des résultats d'une mesure de $A$ dans l'état $|\psi\rangle$ est la mesure
+
+$$
+\boxed{
+\mathbb P_\psi(A\in\Delta)
+=
+\mu_\psi^A(\Delta)
+=
+\langle\psi|E_A(\Delta)|\psi\rangle.
+}
+$$
+
+Cette formule contient à la fois le cas discret et le cas continu.
+:::
+
+## 9.4 Retour au cas discret
+
+Si
+
+$$
+A=\sum_j a_jP_j,
+$$
+
+alors
+
+$$
+E_A(\Delta)
+=
+\sum_{a_j\in\Delta}P_j.
+$$
+
+Par conséquent,
+
+$$
+\mu_\psi^A(\Delta)
+=
+\sum_{a_j\in\Delta}
+\langle\psi|P_j|\psi\rangle.
+$$
+
+En particulier,
+
+$$
+\mu_\psi^A(\{a_j\})
+=
+\langle\psi|P_j|\psi\rangle.
+$$
+
+Nous retrouvons exactement la règle de Born formulée en dimension finie dans le [carnet 04](04-synthese-dimension-finie.qmd).
+
+## 9.5 Cas d'un état mixte
+
+Pour une matrice densité $\rho$, la mesure de probabilité devient
+
+$$
+\boxed{
+\mu_\rho^A(\Delta)
+=
+\operatorname{Tr}\bigl(\rho E_A(\Delta)\bigr).
+}
+$$
+
+Si
+
+$$
+\rho=|\psi\rangle\langle\psi|,
+$$
+
+alors
+
+$$
+\operatorname{Tr}\bigl(\rho E_A(\Delta)\bigr)
+=
+\langle\psi|E_A(\Delta)|\psi\rangle.
+$$
+
+# 10. Exemple complet : mesure de position d'un paquet gaussien
+
+Considérons l'état normalisé
+
+$$
+\psi_\sigma(x)
+=
+\frac1{(2\pi\sigma^2)^{1/4}}
+\exp\left(-\frac{x^2}{4\sigma^2}\right).
+$$
+
+Sa densité est
+
+$$
+|\psi_\sigma(x)|^2
+=
+\frac1{\sqrt{2\pi}\sigma}
+\exp\left(-\frac{x^2}{2\sigma^2}\right).
+$$
+
+Pour la position,
+
+$$
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x).
+$$
+
+La mesure scalaire associée est donc
+
+$$
+\begin{aligned}
+\mu_{\psi_\sigma}^X(\Delta)
+&=
+\langle\psi_\sigma|E_X(\Delta)|\psi_\sigma\rangle
+\\
+&=
+\int_{\mathbb R}
+\overline{\psi_\sigma(x)}
+\mathbf 1_\Delta(x)
+\psi_\sigma(x)\,dx
+\\
+&=
+\boxed{
+\int_\Delta|\psi_\sigma(x)|^2dx.
+}
+\end{aligned}
+$$
+
+La densité usuelle $|\psi(x)|^2$ apparaît donc comme la densité, par rapport à la mesure de Lebesgue, de la mesure spectrale scalaire $\mu_\psi^X$.
+
+## 10.1 Probabilité d'un intervalle symétrique
+
+Pour
+
+$$
+\Delta=[-a,a],
+$$
+
+on obtient
+
+$$
+\begin{aligned}
+\mathbb P(|X|\leq a)
+&=
+\frac1{\sqrt{2\pi}\sigma}
+\int_{-a}^{a}
+\exp\left(-\frac{x^2}{2\sigma^2}\right)dx.
+\end{aligned}
+$$
+
+Posons
+
+$$
+u=\frac{x}{\sqrt2\sigma},
+\qquad
+dx=\sqrt2\sigma\,du.
+$$
+
+Alors
+
+$$
+\begin{aligned}
+\mathbb P(|X|\leq a)
+&=
+\frac1{\sqrt\pi}
+\int_{-a/(\sqrt2\sigma)}^{a/(\sqrt2\sigma)}
+e^{-u^2}du
+\\
+&=
+\boxed{
+\operatorname{erf}
+\left(
+\frac{a}{\sqrt2\sigma}
+\right).
+}
+\end{aligned}
+$$
+
+Pour $a=\sigma$,
+
+$$
+\mathbb P(|X|\leq\sigma)
+=
+\operatorname{erf}\left(\frac1{\sqrt2}\right)
+\simeq0.6827.
+$$
+
+Pour $a=2\sigma$,
+
+$$
+\mathbb P(|X|\leq2\sigma)
+\simeq0.9545.
+$$
+
+## 10.2 État conditionné après un résultat positif
+
+Supposons que l'appareil effectue la mesure idéale à deux résultats :
+
+$$
+X\in\Delta
+\qquad\text{ou}\qquad
+X\notin\Delta.
+$$
+
+Si le premier résultat est obtenu, la règle de Lüders donne
+
+$$
+|\psi_\Delta\rangle
+=
+\frac{E_X(\Delta)|\psi\rangle}
+{\sqrt{\langle\psi|E_X(\Delta)|\psi\rangle}}.
+$$
+
+En représentation position,
+
+$$
+\boxed{
+\psi_\Delta(x)
+=
+\frac{\mathbf 1_\Delta(x)\psi(x)}
+{\sqrt{\int_\Delta|\psi(u)|^2du}}.
+}
+$$
+
+L'appareil conserve la partie de l'état située dans la région détectée, puis la renormalise.
+
+![La PVM de position sélectionne la partie de l'état située dans l'intervalle mesuré. Après un résultat positif idéal, cette partie est renormalisée.](assets/12-pvm-position-projection.png){fig-alt="En haut, une densité gaussienne dont une portion entre deux bornes est colorée. En bas, la densité conditionnée est nulle hors de cet intervalle et renormalisée à l'intérieur." width="95%"}
+
+::: {.callout-note title="Mesure idéale et détecteur réel"}
+Une partition de l'espace en cellules peut encore être décrite par des projecteurs $E_X(\Delta_k)$.
+
+Un détecteur possédant du bruit, des réponses qui se recouvrent ou une efficacité inférieure à un exige en général une structure plus large, appelée POVM. Ce carnet reste volontairement dans le cadre projectif.
+:::
+
+::: {.callout-important title="Point d'étape de la voie physique"}
+La PVM de position et la mesure de Born sur un intervalle sont maintenant concrètes. La section 12 énonce le théorème qui généralise cette construction.
+
+La section 11 explique comment bâtir l'intégrale spectrale ; les sections 13 à 16 développent le modèle de multiplication, le calcul fonctionnel et les questions de domaine. Elles forment le cœur de la voie rigoureuse. Pour une première lecture physique, on peut lire l'énoncé de la section 12, puis rejoindre les sections 17 et 18.
+:::
+
+# 11. Construire l'intégrale spectrale à partir de fonctions simples {.parcours-section data-parcours="mathematique"}
+
+La formule
+
+$$
+A=\int_{\mathbb R}\lambda\,dE_A(\lambda)
+$$
+
+ne doit pas être lue comme une intégrale ordinaire de matrices dépendant d'un paramètre. Construisons-la progressivement.
+
+## 11.1 Fonctions simples
+
+Une fonction simple réelle s'écrit
+
+$$
+s(\lambda)
+=
+\sum_{k=1}^N c_k\mathbf 1_{\Delta_k}(\lambda),
+$$
+
+où les $\Delta_k$ sont mesurables et deux à deux disjoints.
+
+On définit
+
+$$
+\boxed{
+\int s(\lambda)\,dE_A(\lambda)
+=
+\sum_{k=1}^Nc_kE_A(\Delta_k).
+}
+$$
+
+Le membre de droite est un opérateur borné lorsque les $c_k$ sont finis.
+
+## 11.2 Exemple : arrondir une observable
+
+Supposons qu'un appareil ne distingue que trois plages :
+
+$$
+\Delta_1=(-\infty,-1),
+\qquad
+\Delta_2=[-1,1],
+\qquad
+\Delta_3=(1,\infty).
+$$
+
+On attribue aux trois plages les valeurs affichées
+
+$$
+-2,
+\qquad
+0,
+\qquad
+2.
+$$
+
+La fonction d'affichage est
+
+$$
+s(\lambda)
+=
+-2\mathbf 1_{\Delta_1}(\lambda)
++0\mathbf 1_{\Delta_2}(\lambda)
++2\mathbf 1_{\Delta_3}(\lambda).
+$$
+
+L'observable effectivement lue est
+
+$$
+\boxed{
+s(A)
+=
+-2E_A(\Delta_1)
++2E_A(\Delta_3).
+}
+$$
+
+La résolution finie de l'appareil apparaît ici comme une approximation de la fonction identité $\lambda\mapsto\lambda$ par une fonction en escalier.
+
+## 11.3 Approximer la fonction identité
+
+Pour un opérateur borné dont le spectre est contenu dans $[-M,M]$, choisissons des partitions de plus en plus fines de cet intervalle et des fonctions simples $s_n$ telles que
+
+$$
+\sup_{\lambda\in[-M,M]}
+|s_n(\lambda)-\lambda|
+\longrightarrow0.
+$$
+
+On définit alors
+
+$$
+A
+=
+\lim_{n\to\infty}
+\int s_n(\lambda)\,dE_A(\lambda),
+$$
+
+la limite ayant lieu en norme d'opérateur.
+
+Cette limite est notée
+
+$$
+\boxed{
+A
+=
+\int_{\mathbb R}\lambda\,dE_A(\lambda).
+}
+$$
+
+## 11.4 Ce que signifie l'intégrale sur un vecteur
+
+Pour un vecteur $|\psi\rangle$,
+
+$$
+A\psi
+=
+\lim_{n\to\infty}
+\sum_k c_{k,n}E_A(\Delta_{k,n})\psi.
+$$
+
+Chaque terme décompose $\psi$ en composantes spectrales, multiplie chaque composante par une valeur représentative, puis additionne les morceaux.
+
+L'intégrale spectrale est donc une version continue de
+
+$$
+A\psi
+=
+\sum_j a_jP_j\psi.
+$$
+
+# 12. Le théorème spectral : forme PVM
+
+::: {.callout-note title="Repère historique et portée du résultat"}
+La diagonalisation des matrices hermitiennes appartient à l’algèbre linéaire du XIXe siècle. Lorsque la mécanique quantique a conduit à des observables comme la position, l’impulsion et l’énergie, von Neumann a formulé la généralisation adaptée aux espaces de Hilbert : les sommes de projecteurs deviennent des mesures à valeurs projecteurs.
+
+Nous donnons ici l’énoncé précis, ses conséquences et ses modèles fondamentaux. La preuve générale complète relève d’un cours d’analyse fonctionnelle.
+:::
+
+## 12.1 Version bornée
+
+Soit $A$ un opérateur borné auto-adjoint sur un espace de Hilbert complexe $\mathcal H$.
+
+Il existe une unique PVM $E_A$ sur $\mathbb R$ telle que
+
+$$
+\boxed{
+A
+=
+\int_{\mathbb R}\lambda\,dE_A(\lambda).
+}
+$$
+
+La PVM est concentrée sur le spectre de $A$ : si $\Delta$ ne rencontre pas $\sigma(A)$, alors
+
+$$
+E_A(\Delta)=0.
+$$
+
+Réciproquement, toute PVM dont le support est borné définit par cette intégrale un opérateur borné auto-adjoint.
+
+## 12.2 Version non bornée
+
+Soit $A$ auto-adjoint, éventuellement non borné. Il existe encore une unique PVM $E_A$ telle que
+
+$$
+A
+=
+\int_{\mathbb R}\lambda\,dE_A(\lambda),
+$$
+
+mais l'intégrale n'est définie que sur le domaine
+
+$$
+\boxed{
+D(A)
+=
+\left\{
+\psi\in\mathcal H:
+\int_{\mathbb R}\lambda^2
+\,d\mu_\psi^A(\lambda)
+<\infty
+\right\}.
+}
+$$
+
+Pour $\psi\in D(A)$,
+
+$$
+\|A\psi\|^2
+=
+\int_{\mathbb R}\lambda^2
+\,d\mu_\psi^A(\lambda).
+$$
+
+Cette formule relie exactement le domaine de l'opérateur à l'intégrabilité quadratique de la variable spectrale.
+
+::: {.callout-important title="Le domaine réapparaît dans la mesure spectrale"}
+Le carnet 11 définissait le domaine comme l'ensemble des vecteurs sur lesquels la règle d'action produit encore un vecteur de Hilbert.
+
+Le théorème spectral reformule cette condition :
+
+$$
+\psi\in D(A)
+\quad\Longleftrightarrow\quad
+\lambda\mapsto\lambda
+\text{ possède un second moment fini pour }\mu_\psi^A.
+$$
+:::
+
+## 12.3 Ce que le théorème ne dit pas
+
+Le théorème spectral ne garantit pas l'existence d'une base orthonormée de vecteurs propres de $A$.
+
+Il garantit l'existence d'une décomposition de l'identité en projecteurs associés à des ensembles spectraux.
+
+Dans le cas discret, cette décomposition se réduit à une somme. Dans le cas continu, elle reste une mesure.
+
+# 13. La forme « opérateur de multiplication » {.parcours-section data-parcours="mathematique"}
+
+Une autre formulation du théorème spectral affirme qu'un opérateur auto-adjoint est, après une transformation unitaire convenable, un opérateur de multiplication par une fonction réelle.
+
+Schématiquement, il existe une représentation unitaire $U$ telle que
+
+$$
+UAU^{-1}=M_a,
+$$
+
+où
+
+$$
+(M_af)(\omega)
+=
+a(\omega)f(\omega).
+$$
+
+Dans le cas général, plusieurs copies ou une multiplicité spectrale peuvent être nécessaires. La formulation par PVM évite d'introduire immédiatement cette difficulté.
+
+## 13.1 La position est déjà dans une représentation spectrale
+
+Sur $L^2(\mathbb R)$,
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+L'opérateur agit déjà par multiplication par la variable spectrale.
+
+Il est donc « diagonal » au sens du théorème spectral, même s'il n'existe aucune base hilbertienne de vecteurs propres $|x\rangle$.
+
+La diagonalisation continue ne signifie pas nécessairement :
+
+$$
+\text{trouver une liste de colonnes propres}.
+$$
+
+Elle signifie :
+
+$$
+\boxed{
+\text{trouver une représentation dans laquelle l'opérateur agit par multiplication.}
+}
+$$
+
+## 13.2 La PVM du modèle de multiplication
+
+Pour
+
+$$
+(M_af)(\omega)=a(\omega)f(\omega),
+$$
+
+la PVM est
+
+$$
+\boxed{
+(E_{M_a}(\Delta)f)(\omega)
+=
+\mathbf 1_{a^{-1}(\Delta)}(\omega)f(\omega).
+}
+$$
+
+Elle conserve les composantes pour lesquelles la valeur $a(\omega)$ appartient à $\Delta$.
+
+Pour la position, $a(x)=x$, donc
+
+$$
+a^{-1}(\Delta)=\Delta
+$$
+
+et l'on retrouve
+
+$$
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x).
+$$
+
+# 14. Calcul fonctionnel spectral général {.parcours-section data-parcours="mathematique"}
+
+Le théorème spectral permet de définir une fonction mesurable $f$ de l'opérateur :
+
+$$
+\boxed{
+f(A)
+=
+\int_{\mathbb R}f(\lambda)\,dE_A(\lambda).
+}
+$$
+
+## 14.1 Domaine de $f(A)$
+
+Si $f$ est non bornée, le domaine est
+
+$$
+\boxed{
+D(f(A))
+=
+\left\{
+\psi\in\mathcal H:
+\int_{\mathbb R}|f(\lambda)|^2
+\,d\mu_\psi^A(\lambda)<\infty
+\right\}.
+}
+$$
+
+Si $f$ est bornée sur le spectre, $f(A)$ est borné et agit sur tout $\mathcal H$.
+
+## 14.2 Fonctions indicatrices
+
+Pour
+
+$$
+f=\mathbf 1_\Delta,
+$$
+
+on retrouve
+
+$$
+\boxed{
+\mathbf 1_\Delta(A)=E_A(\Delta).
+}
+$$
+
+Les projecteurs spectraux sont donc les fonctions oui/non de l'observable.
+
+## 14.3 Puissances
+
+Pour
+
+$$
+f(\lambda)=\lambda^n,
+$$
+
+on obtient
+
+$$
+A^n
+=
+\int\lambda^n\,dE_A(\lambda),
+$$
+
+sur le domaine approprié.
+
+## 14.4 Évolution unitaire
+
+Pour un Hamiltonien auto-adjoint $H$, prenons
+
+$$
+f_t(\lambda)
+=
+e^{-it\lambda/\hbar}.
+$$
+
+Cette fonction est bornée en module par $1$. Donc
+
+$$
+\boxed{
+U(t)
+=
+e^{-itH/\hbar}
+=
+\int_{\mathbb R}
+e^{-it\lambda/\hbar}
+\,dE_H(\lambda)
+}
+$$
+
+est défini sur tout l'espace de Hilbert.
+
+Son adjoint est
+
+$$
+U(t)^\dagger
+=
+\int e^{it\lambda/\hbar}\,dE_H(\lambda).
+$$
+
+Le produit fonctionnel donne
+
+$$
+U(t)^\dagger U(t)
+=
+\int 1\,dE_H(\lambda)
+=I.
+$$
+
+Ainsi, l'auto-adjonction de $H$ entraîne l'unitarité de l'évolution.
+
+## 14.5 Résolvante
+
+Pour $z\notin\mathbb R$, la fonction
+
+$$
+f_z(\lambda)
+=
+\frac1{\lambda-z}
+$$
+
+est bornée sur $\mathbb R$ :
+
+$$
+|f_z(\lambda)|
+\leq
+\frac1{|\operatorname{Im}z|}.
+$$
+
+Donc
+
+$$
+\boxed{
+(A-zI)^{-1}
+=
+\int_{\mathbb R}
+\frac1{\lambda-z}
+\,dE_A(\lambda).
+}
+$$
+
+Cette formule explique immédiatement pourquoi le spectre d'un opérateur auto-adjoint est réel.
+
+## 14.6 Exemple pour la position
+
+Comme $X$ agit par multiplication,
+
+$$
+\boxed{
+(f(X)\psi)(x)
+=f(x)\psi(x).
+}
+$$
+
+Par exemple,
+
+$$
+(X^2\psi)(x)=x^2\psi(x),
+$$
+
+et
+
+$$
+\left(e^{-iaX/\hbar}\psi\right)(x)
+=
+e^{-iax/\hbar}\psi(x).
+$$
+
+Cette dernière opération multiplie la fonction d'onde par une phase dépendant de la position. Le carnet suivant montrera qu'une telle modulation correspond à une translation dans la représentation d'impulsion.
+
+# 15. Moments, espérance, variance et domaine {.parcours-section data-parcours="mathematique"}
+
+La mesure $\mu_\psi^A$ permet de calculer les moments de l'observable comme dans une théorie probabiliste ordinaire.
+
+## 15.1 Espérance
+
+Pour $\psi\in D(A)$,
+
+$$
+\boxed{
+\langle A\rangle_\psi
+=
+\langle\psi|A\psi\rangle
+=
+\int_{\mathbb R}\lambda
+\,d\mu_\psi^A(\lambda).
+}
+$$
+
+## 15.2 Second moment
+
+Pour $\psi\in D(A)$,
+
+$$
+\boxed{
+\|A\psi\|^2
+=
+\int_{\mathbb R}\lambda^2
+\,d\mu_\psi^A(\lambda).
+}
+$$
+
+Si de plus $\psi\in D(A^2)$, on peut écrire
+
+$$
+\|A\psi\|^2
+=
+\langle\psi|A^2\psi\rangle.
+$$
+
+Il faut donc éviter d'écrire $\langle A^2\rangle$ sans vérifier le domaine de $A^2$.
+
+## 15.3 Variance
+
+Pour un état normalisé appartenant à $D(A)$,
+
+$$
+\begin{aligned}
+(\Delta A)^2
+&=
+\|(A-\langle A\rangle)\psi\|^2
+\\
+&=
+\int_{\mathbb R}
+(\lambda-\langle A\rangle)^2
+\,d\mu_\psi^A(\lambda).
+\end{aligned}
+$$
+
+Cette définition n'exige pas nécessairement que $\psi\in D(A^2)$ : il suffit que $A\psi$ existe.
+
+# 16. Exemple de domaine lu dans une queue de probabilité {.parcours-section data-parcours="mathematique"}
+
+Considérons
+
+$$
+\psi(x)
+=
+\frac1{\sqrt2}
+\frac1{1+|x|}.
+$$
+
+## 16.1 L'état appartient à $L^2$
+
+Calculons
+
+$$
+\begin{aligned}
+\|\psi\|^2
+&=
+\frac12
+\int_{\mathbb R}
+\frac{dx}{(1+|x|)^2}
+\\
+&=
+\int_0^\infty
+\frac{dx}{(1+x)^2}
+\\
+&=
+\left[-\frac1{1+x}\right]_0^\infty
+\\
+&=1.
+\end{aligned}
+$$
+
+L'état est normalisé.
+
+## 16.2 Mais il n'appartient pas au domaine de $X$
+
+La condition $\psi\in D(X)$ est
+
+$$
+\int_{\mathbb R}x^2|\psi(x)|^2dx<\infty.
+$$
+
+Ici,
+
+$$
+\int_{\mathbb R}x^2|\psi(x)|^2dx
+=
+\int_0^\infty
+\frac{x^2}{(1+x)^2}dx.
+$$
+
+Lorsque $x\to\infty$,
+
+$$
+\frac{x^2}{(1+x)^2}
+\longrightarrow1.
+$$
+
+L'intégrale diverge. Donc
+
+$$
+\boxed{
+\psi\in L^2(\mathbb R)
+\quad\text{mais}\quad
+\psi\notin D(X).
+}
+$$
+
+La mesure de position est parfaitement définie dans cet état, mais son second moment est infini. On peut mesurer la position, mais l'espérance opératorielle de $X$ n'est pas définie sur cet état.
+
+::: {.callout-warning title="Une symétrie formelle ne suffit pas"}
+La densité $|\psi(x)|^2$ est paire. On pourrait être tenté d'affirmer que la moyenne vaut zéro par compensation entre $x>0$ et $x<0$.
+
+Mais
+
+$$
+\int_{\mathbb R}|x|\,|\psi(x)|^2dx
+$$
+
+diverge logarithmiquement. L'intégrale de $x|\psi(x)|^2$ n'est donc pas absolument convergente. Sa valeur principale symétrique n'est pas l'espérance probabiliste de $X$.
+:::
+
+# 17. Spectre discret, continu et mixte
+
+Pour un opérateur auto-adjoint, le spectre peut se répartir de plusieurs manières.
+
+## 17.1 Spectre purement ponctuel
+
+La mesure scalaire est une somme d'atomes :
+
+$$
+\mu_\psi^A
+=
+\sum_jp_j\delta_{a_j},
+$$
+
+avec
+
+$$
+p_j=\langle\psi|P_j|\psi\rangle.
+$$
+
+C'est le cas d'une matrice hermitienne ou de nombreux Hamiltoniens confinés.
+
+## 17.2 Spectre absolument continu
+
+La mesure possède une densité par rapport à la mesure de Lebesgue :
+
+$$
+\mu_\psi^A(\Delta)
+=
+\int_\Delta \rho_\psi^A(\lambda)d\lambda.
+$$
+
+Pour la position,
+
+$$
+\rho_\psi^X(x)=|\psi(x)|^2.
+$$
+
+## 17.3 Spectre mixte
+
+Une mesure peut contenir simultanément des atomes et une partie continue.
+
+Considérons
+
+$$
+\mathcal H
+=
+\mathbb C\oplus L^2([0,1])
+$$
+
+et
+
+$$
+A(c,f)
+=
+(2c,xf(x)).
+$$
+
+Le premier sous-espace porte une valeur propre $2$. Le second porte le spectre continu $[0,1]$.
+
+Pour un état normalisé
+
+$$
+\psi=(\alpha,g),
+$$
+
+avec
+
+$$
+|\alpha|^2+\|g\|^2=1,
+$$
+
+la mesure spectrale est
+
+$$
+\boxed{
+\mu_\psi^A(\Delta)
+=
+|\alpha|^2\mathbf 1_\Delta(2)
++
+\int_{\Delta\cap[0,1]}|g(x)|^2dx.
+}
+$$
+
+Elle contient un atome de masse $|\alpha|^2$ en $2$ et une partie continue sur $[0,1]$.
+
+![Une mesure spectrale scalaire peut être purement discrète, absolument continue ou contenir simultanément une densité et des atomes.](assets/12-types-mesures-spectrales.png){fig-alt="Trois graphiques comparent des masses ponctuelles, une densité continue et un mélange d'une densité avec une masse isolée." width="98%"}
+
+## 17.4 Une nuance plus avancée
+
+Une mesure peut aussi posséder une partie continue singulière : elle ne porte pas d'atomes mais n'admet pas de densité ordinaire par rapport à la mesure de Lebesgue.
+
+Ce cas apparaît dans certains opérateurs quasi périodiques ou modèles désordonnés. Il n'est pas nécessaire pour le cours d'introduction, mais il rappelle que l'opposition « discret ou densité régulière » n'épuise pas toute la théorie spectrale.
+
+# 18. Mesure à résolution finie
+
+Un détecteur réel partitionne souvent l'axe des résultats en cellules
+
+$$
+\Delta_1,\ldots,\Delta_N.
+$$
+
+On suppose
+
+$$
+\Delta_j\cap\Delta_k=\varnothing
+\quad(j\neq k),
+\qquad
+\bigcup_{k=1}^N\Delta_k=\mathbb R.
+$$
+
+Les projecteurs de lecture sont
+
+$$
+P_k=E_A(\Delta_k).
+$$
+
+Ils vérifient
+
+$$
+P_jP_k=\delta_{jk}P_k,
+\qquad
+\sum_{k=1}^NP_k=I.
+$$
+
+La probabilité du résultat $k$ est
+
+$$
+\boxed{
+p_k
+=
+\langle\psi|P_k|\psi\rangle
+=
+\mu_\psi^A(\Delta_k).
+}
+$$
+
+Ainsi, une mesure continue observée avec une résolution finie redevient une mesure projective finie, dont les projecteurs sont construits à partir de la PVM continue.
+
+## 18.1 Exemple de trois cellules de position
+
+Prenons
+
+$$
+\Delta_1=(-\infty,-a),
+\qquad
+\Delta_2=[-a,a],
+\qquad
+\Delta_3=(a,\infty).
+$$
+
+Pour une gaussienne centrée,
+
+$$
+p_2
+=
+\operatorname{erf}
+\left(\frac{a}{\sqrt2\sigma}\right).
+$$
+
+Par symétrie,
+
+$$
+p_1=p_3
+=
+\frac{1-p_2}{2}.
+$$
+
+Pour $a=\sigma$,
+
+$$
+p_2\simeq0.6827,
+$$
+
+et
+
+$$
+p_1=p_3\simeq0.1587.
+$$
+
+La densité continue et la liste finie des fréquences de détecteurs ne sont pas deux théories différentes. La seconde est une discrétisation expérimentale de la première.
+
+# 19. Pourquoi la notation $|x\rangle\langle x|dx$ est seulement formelle ici
+
+On écrit souvent
+
+$$
+E_X(\Delta)
+=
+\int_\Delta|x\rangle\langle x|dx
+$$
+
+et
+
+$$
+X
+=
+\int_{\mathbb R}x|x\rangle\langle x|dx.
+$$
+
+Ces écritures sont utiles, mais elles ne constituent pas encore une définition rigoureuse dans $L^2(\mathbb R)$.
+
+En effet :
+
+- $|x\rangle$ n'est pas un vecteur normalisable de $L^2$ ;
+- $E_X(\{x\})=0$, donc il n'existe pas de projecteur de rang un ordinaire attaché à chaque point ;
+- le symbole $|x\rangle\langle x|$ doit être compris comme une densité opératorielle généralisée, non comme un opérateur borné ordinaire pris point par point.
+
+La formulation rigoureuse actuelle est
+
+$$
+\boxed{
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x).
+}
+$$
+
+La notation de Dirac continue sera reconstruite dans le carnet 14 à l'aide des distributions et d'un triplet de Gelfand.
+
+::: {.callout-important title="Ordre logique"}
+La PVM ne doit pas être déduite naïvement de projecteurs $|x\rangle\langle x|$ supposés déjà connus.
+
+C'est au contraire la PVM rigoureuse qui donne ensuite un sens contrôlé à la notation continue.
+:::
+
+# 20. Aperçu : l'impulsion et Fourier
+
+Dans la représentation position, l'impulsion agit par dérivation :
+
+$$
+P=-i\hbar\frac{d}{dx}.
+$$
+
+Elle n'est donc pas encore sous forme multiplicative.
+
+Le carnet suivant construira une transformation unitaire $\mathcal F_\hbar$ telle que
+
+$$
+\mathcal F_\hbar P\mathcal F_\hbar^{-1}
+=M_p,
+$$
+
+où
+
+$$
+(M_p\widetilde\psi)(p)
+=p\widetilde\psi(p).
+$$
+
+Dans cette représentation,
+
+$$
+(E_P(\Delta)\widetilde\psi)(p)
+=
+\mathbf 1_\Delta(p)\widetilde\psi(p),
+$$
+
+et
+
+$$
+\mathbb P_\psi(P\in\Delta)
+=
+\int_\Delta|\widetilde\psi(p)|^2dp.
+$$
+
+La transformée de Fourier apparaîtra donc comme la transformation unitaire qui place l'impulsion dans sa représentation spectrale.
+
+# 21. Mini-labs numériques
+
+Les mini-labs suivants ne remplacent pas les démonstrations. Ils permettent de vérifier numériquement les propriétés spectrales et de relier les formules aux représentations graphiques.
+
+## 21.1 Reconstruire une matrice à partir de ses projecteurs spectraux {.parcours-section data-parcours="mathematique"}
+
+```python
+import numpy as np
+
+A = np.array([
+    [2.0, 0.0, 1.0],
+    [0.0, 3.0, 0.0],
+    [1.0, 0.0, 2.0],
+])
+
+# eigh est adapté aux matrices hermitiennes.
+values, vectors = np.linalg.eigh(A)
+values, vectors
+```
+
+Les valeurs propres retournées sont $1,3,3$. Regroupons les colonnes associées à une même valeur propre afin de construire les projecteurs spectraux.
+
+```python
+tol = 1e-10
+spectral_projectors = {}
+
+for value in np.unique(np.round(values, 12)):
+    mask = np.isclose(values, value, atol=tol)
+    basis = vectors[:, mask]
+    spectral_projectors[value] = basis @ basis.conj().T
+
+A_reconstructed = sum(
+    value * projector
+    for value, projector in spectral_projectors.items()
+)
+
+print("Projecteur pour 1 :\n", spectral_projectors[1.0])
+print("Projecteur pour 3 :\n", spectral_projectors[3.0])
+print("Erreur de reconstruction :", np.linalg.norm(A - A_reconstructed))
+print("Somme des projecteurs :\n", sum(spectral_projectors.values()))
+```
+
+Le calcul vérifie numériquement
+
+$$
+A=P_1+3P_3
+$$
+
+et
+
+$$
+P_1+P_3=I.
+$$
+
+Calculons ensuite les probabilités pour l'état
+
+$$
+|\psi\rangle
+=
+\frac1{\sqrt2}(1,i,0)^T.
+$$
+
+```python
+psi = np.array([1.0, 1.0j, 0.0]) / np.sqrt(2)
+
+probabilities = {
+    value: np.vdot(psi, projector @ psi).real
+    for value, projector in spectral_projectors.items()
+}
+
+expectation_spectral = sum(
+    value * probability
+    for value, probability in probabilities.items()
+)
+expectation_direct = np.vdot(psi, A @ psi).real
+
+print("Probabilités :", probabilities)
+print("Espérance spectrale :", expectation_spectral)
+print("Espérance directe :", expectation_direct)
+```
+
+## 21.2 Vérifier l'erreur des vecteurs propres approchés {.parcours-section data-parcours="mathematique"}
+
+La formule analytique prédit
+
+$$
+\|(X-x_0)\psi_\varepsilon\|
+=
+\frac\varepsilon{\sqrt3}.
+$$
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x0 = 0.7
+epsilons = np.logspace(-2, 0, 20)
+numerical_errors = []
+
+for eps in epsilons:
+    # Une grille adaptée à l'intervalle de support.
+    x = np.linspace(x0 - eps, x0 + eps, 20001)
+    psi_eps = np.ones_like(x) / np.sqrt(2 * eps)
+    error_squared = np.trapezoid(
+        np.abs((x - x0) * psi_eps) ** 2,
+        x,
+    )
+    numerical_errors.append(np.sqrt(error_squared))
+
+plt.figure(figsize=(7, 4.5))
+plt.loglog(epsilons, numerical_errors, "o", label="calcul numérique")
+plt.loglog(epsilons, epsilons / np.sqrt(3), label=r"$\varepsilon/\sqrt{3}$")
+plt.xlabel(r"$\varepsilon$")
+plt.ylabel(r"$\|(X-x_0)\psi_\varepsilon\|$")
+plt.title("Convergence vers une équation propre approchée")
+plt.legend()
+plt.show()
+```
+
+Le graphe est une droite de pente $1$ en échelles logarithmiques, conformément à la dépendance linéaire en $\varepsilon$.
+
+## 21.3 Discrétiser une mesure continue par un détecteur à cellules {.parcours-section data-parcours="physique"}
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+sigma = 1.0
+x = np.linspace(-5, 5, 40001)
+rho = np.exp(-x**2 / (2 * sigma**2)) / (np.sqrt(2 * np.pi) * sigma)
+
+edges = np.linspace(-4, 4, 17)
+probabilities = []
+
+for left, right in zip(edges[:-1], edges[1:]):
+    mask = (x >= left) & (x < right)
+    probabilities.append(np.trapezoid(rho[mask], x[mask]))
+
+probabilities = np.array(probabilities)
+centers = 0.5 * (edges[:-1] + edges[1:])
+widths = np.diff(edges)
+
+plt.figure(figsize=(8, 4.5))
+plt.plot(x, rho, label=r"densité $|\psi(x)|^2$")
+plt.bar(
+    centers,
+    probabilities / widths,
+    width=widths,
+    alpha=0.30,
+    edgecolor="black",
+    label="densité moyenne par cellule",
+)
+plt.xlabel(r"$x$")
+plt.ylabel("densité")
+plt.title("Une PVM continue observée avec une résolution finie")
+plt.legend()
+plt.show()
+
+print("Probabilité couverte par les cellules :", probabilities.sum())
+```
+
+La somme n'est légèrement inférieure à $1$ que parce que les cellules affichées couvrent $[-4\sigma,4\sigma]$ plutôt que toute la droite.
+
+# 22. Exercices progressifs corrigés
+
+## Exercice 1 — Décomposition spectrale d'une matrice $2\times2$ {.parcours-section data-parcours="mathematique"}
+
+Soit
+
+$$
+B=
+\begin{pmatrix}
+2&1\\
+1&2
+\end{pmatrix}.
+$$
+
+1. Calculer ses valeurs propres.
+2. Trouver une base orthonormée de vecteurs propres.
+3. Construire les projecteurs spectraux.
+4. Vérifier la décomposition spectrale de $B$.
+5. Calculer $e^{-itB}$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Le polynôme caractéristique vaut
+
+$$
+\begin{aligned}
+\det(B-\lambda I)
+&=
+\det
+\begin{pmatrix}
+2-\lambda&1\\
+1&2-\lambda
+\end{pmatrix}
+\\
+&=
+(2-\lambda)^2-1
+\\
+&=
+(1-\lambda)(3-\lambda).
+\end{aligned}
+$$
+
+Les valeurs propres sont donc
+
+$$
+\lambda_-=1,
+\qquad
+\lambda_+=3.
+$$
+
+Pour $\lambda_-=1$,
+
+$$
+(B-I)v=0
+$$
+
+donne $x+y=0$. Un vecteur propre normalisé est
+
+$$
+|u_-\rangle
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1\\-1
+\end{pmatrix}.
+$$
+
+Pour $\lambda_+=3$, on obtient $x-y=0$, donc
+
+$$
+|u_+\rangle
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1\\1
+\end{pmatrix}.
+$$
+
+Les projecteurs sont
+
+$$
+P_-
+=
+\frac12
+\begin{pmatrix}
+1&-1\\
+-1&1
+\end{pmatrix},
+$$
+
+$$
+P_+
+=
+\frac12
+\begin{pmatrix}
+1&1\\
+1&1
+\end{pmatrix}.
+$$
+
+Ils vérifient
+
+$$
+P_-+P_+=I,
+\qquad
+P_-P_+=0.
+$$
+
+La décomposition spectrale est
+
+$$
+\boxed{
+B=P_-+3P_+.
+}
+$$
+
+Enfin,
+
+$$
+\boxed{
+e^{-itB}
+=e^{-it}P_-+e^{-3it}P_+.
+}
+$$
+:::
+
+## Exercice 2 — Dégénérescence et probabilités {.parcours-section data-parcours="mathematique"}
+
+On reprend
+
+$$
+A=
+\begin{pmatrix}
+2&0&1\\
+0&3&0\\
+1&0&2
+\end{pmatrix}
+$$
+
+et l'état
+
+$$
+|\varphi\rangle
+=
+\frac1{\sqrt6}
+\begin{pmatrix}
+1\\2\\1
+\end{pmatrix}.
+$$
+
+1. Calculer les probabilités des résultats $1$ et $3$.
+2. Déterminer l'état après obtention du résultat $3$.
+3. Expliquer pourquoi la mesure de $A$ ne choisit pas une base particulière dans le sous-espace propre dégénéré.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Le projecteur associé à $1$ est
+
+$$
+P_1
+=
+\frac12
+\begin{pmatrix}
+1&0&-1\\
+0&0&0\\
+-1&0&1
+\end{pmatrix}.
+$$
+
+Comme les première et troisième composantes de $\varphi$ sont égales,
+
+$$
+P_1|\varphi\rangle=0.
+$$
+
+Donc
+
+$$
+p(1)=0.
+$$
+
+Puisque $P_3=I-P_1$,
+
+$$
+P_3|\varphi\rangle=|\varphi\rangle
+$$
+
+et
+
+$$
+p(3)=1.
+$$
+
+Après le résultat $3$, la règle de Lüders donne
+
+$$
+|\varphi_3\rangle
+=
+\frac{P_3|\varphi\rangle}{\sqrt{p(3)}}
+=
+|\varphi\rangle.
+$$
+
+L'état appartient déjà entièrement au sous-espace propre de valeur $3$.
+
+La mesure de $A$ est définie par le projecteur $P_3$ sur tout le sous-espace. Elle ne distingue pas les vecteurs d'une base interne particulière. Une mesure supplémentaire compatible pourrait raffiner cette dégénérescence, mais elle décrirait alors une observable plus précise que $A$ seul.
+:::
+
+## Exercice 3 — Vérifier la PVM de position {.parcours-section data-parcours="physique"}
+
+Pour
+
+$$
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x),
+$$
+
+montrer que :
+
+1. $E_X(\Delta)$ est borné et $\|E_X(\Delta)\|\leq1$ ;
+2. $E_X(\Delta)^2=E_X(\Delta)$ ;
+3. $E_X(\Delta)^\dagger=E_X(\Delta)$ ;
+4. $E_X(\Delta)E_X(\Gamma)=E_X(\Delta\cap\Gamma)$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Pour tout $\psi\in L^2$,
+
+$$
+\begin{aligned}
+\|E_X(\Delta)\psi\|^2
+&=
+\int_\Delta|\psi(x)|^2dx
+\\
+&\leq
+\int_{\mathbb R}|\psi(x)|^2dx
+\\
+&=
+\|\psi\|^2.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\|E_X(\Delta)\|\leq1.
+$$
+
+Les autres propriétés découlent des identités d'indicatrices :
+
+$$
+\mathbf 1_\Delta^2=\mathbf 1_\Delta,
+$$
+
+$$
+\overline{\mathbf 1_\Delta}=\mathbf 1_\Delta,
+$$
+
+et
+
+$$
+\mathbf 1_\Delta\mathbf 1_\Gamma
+=
+\mathbf 1_{\Delta\cap\Gamma}.
+$$
+
+Ainsi $E_X(\Delta)$ est un projecteur orthogonal et les intersections d'événements deviennent des produits de projecteurs.
+:::
+
+## Exercice 4 — Vecteur propre approché {.parcours-section data-parcours="mathematique"}
+
+Pour
+
+$$
+\psi_\varepsilon(x)
+=
+\frac1{\sqrt{2\varepsilon}}
+\mathbf 1_{[x_0-\varepsilon,x_0+\varepsilon]}(x),
+$$
+
+calculer :
+
+1. $\langle X\rangle$ ;
+2. $\langle(X-x_0)^2\rangle$ ;
+3. $\Delta X$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+La densité est uniforme sur l'intervalle centré en $x_0$ :
+
+$$
+|\psi_\varepsilon(x)|^2
+=
+\frac1{2\varepsilon}
+\mathbf 1_{[x_0-\varepsilon,x_0+\varepsilon]}(x).
+$$
+
+Pour l'espérance,
+
+$$
+\begin{aligned}
+\langle X\rangle
+&=
+\frac1{2\varepsilon}
+\int_{x_0-\varepsilon}^{x_0+\varepsilon}x\,dx
+\\
+&=x_0.
+\end{aligned}
+$$
+
+La variance vaut
+
+$$
+\begin{aligned}
+\langle(X-x_0)^2\rangle
+&=
+\frac1{2\varepsilon}
+\int_{-\varepsilon}^{\varepsilon}u^2du
+\\
+&=
+\frac{\varepsilon^2}{3}.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{
+\Delta X
+=
+\frac\varepsilon{\sqrt3}.
+}
+$$
+
+Cette dispersion est exactement la norme de l'erreur
+
+$$
+\|(X-x_0)\psi_\varepsilon\|.
+$$
+:::
+
+## Exercice 5 — Calcul fonctionnel et projecteur spectral {.parcours-section data-parcours="mathematique"}
+
+Soit
+
+$$
+B=P_-+3P_+
+$$
+
+l'opérateur de l'exercice 1.
+
+1. Calculer $B^3$.
+2. Calculer $(B-2I)^{-1}$.
+3. Construire le projecteur spectral $E_B([2,4])$ à l'aide d'une fonction indicatrice.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Par calcul fonctionnel,
+
+$$
+\boxed{
+B^3=P_-+27P_+.
+}
+$$
+
+La fonction
+
+$$
+f(\lambda)=\frac1{\lambda-2}
+$$
+
+vaut $-1$ en $1$ et $1$ en $3$. Donc
+
+$$
+\boxed{
+(B-2I)^{-1}
+=-P_-+P_+.
+}
+$$
+
+L'intervalle $[2,4]$ contient $3$ mais pas $1$. Ainsi
+
+$$
+\boxed{
+E_B([2,4])
+=
+\mathbf 1_{[2,4]}(B)
+=P_+.
+}
+$$
+:::
+
+## Exercice 6 — Un état dans $L^2$ mais hors de $D(X)$ {.parcours-section data-parcours="mathematique"}
+
+Pour $\alpha>0$, considérons
+
+$$
+\psi_\alpha(x)
+=
+\frac{C_\alpha}{(1+|x|)^\alpha}.
+$$
+
+1. Pour quelles valeurs de $\alpha$ la fonction appartient-elle à $L^2(\mathbb R)$ ?
+2. Pour quelles valeurs appartient-elle à $D(X)$ ?
+3. Interpréter les deux seuils.
+
+::: {.callout-tip title="Correction" collapse="true"}
+À l'infini,
+
+$$
+|\psi_\alpha(x)|^2
+\sim
+|C_\alpha|^2|x|^{-2\alpha}.
+$$
+
+L'intégrale
+
+$$
+\int_1^\infty x^{-2\alpha}dx
+$$
+
+converge si et seulement si
+
+$$
+2\alpha>1.
+$$
+
+Donc
+
+$$
+\boxed{
+\psi_\alpha\in L^2
+\quad\Longleftrightarrow\quad
+\alpha>\frac12.
+}
+$$
+
+Pour appartenir à $D(X)$, il faut
+
+$$
+\int x^2|\psi_\alpha(x)|^2dx<\infty.
+$$
+
+À l'infini, l'intégrande se comporte comme
+
+$$
+x^{2-2\alpha}.
+$$
+
+L'intégrale converge si
+
+$$
+2-2\alpha<-1,
+$$
+
+c'est-à-dire
+
+$$
+\boxed{
+\alpha>\frac32.
+}
+$$
+
+Le premier seuil garantit une probabilité totale finie. Le second garantit un second moment de position fini et donc l'existence du vecteur $X\psi$ dans $L^2$.
+:::
+
+## Exercice 7 — Mesure spectrale mixte {.parcours-section data-parcours="mathematique"}
+
+Dans
+
+$$
+\mathcal H=\mathbb C\oplus L^2([0,1]),
+$$
+
+considérons
+
+$$
+A(c,f)=(2c,xf(x)).
+$$
+
+Soit
+
+$$
+\psi=(\alpha,g),
+$$
+
+avec
+
+$$
+|\alpha|^2=\frac14,
+\qquad
+|g(x)|^2=\frac34
+$$
+
+presque partout sur $[0,1]$.
+
+1. Vérifier la normalisation.
+2. Calculer $\mathbb P(A=2)$.
+3. Calculer $\mathbb P(A\in[0,1/2])$.
+4. Calculer l'espérance de $A$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+La norme vaut
+
+$$
+\begin{aligned}
+\|\psi\|^2
+&=
+|\alpha|^2+
+\int_0^1|g(x)|^2dx
+\\
+&=
+\frac14+
+\frac34
+\\
+&=1.
+\end{aligned}
+$$
+
+La valeur $2$ correspond à l'atome discret :
+
+$$
+\boxed{
+\mathbb P(A=2)=\frac14.
+}
+$$
+
+Pour $[0,1/2]$,
+
+$$
+\begin{aligned}
+\mathbb P(A\in[0,1/2])
+&=
+\int_0^{1/2}\frac34dx
+\\
+&=
+\boxed{\frac38}.
+\end{aligned}
+$$
+
+L'espérance est
+
+$$
+\begin{aligned}
+\langle A\rangle
+&=
+2\times\frac14
++
+\int_0^1x\frac34dx
+\\
+&=
+\frac12+
+\frac34\times\frac12
+\\
+&=
+\boxed{\frac78}.
+\end{aligned}
+$$
+:::
+
+## Exercice 8 — Mesure de position à trois cellules {.parcours-section data-parcours="physique"}
+
+Un paquet gaussien centré possède l'écart-type $\sigma$. Un détecteur distingue les trois régions
+
+$$
+(-\infty,-\sigma),
+\qquad
+[-\sigma,\sigma],
+\qquad
+(\sigma,\infty).
+$$
+
+1. Calculer les trois probabilités.
+2. Écrire l'état conditionné si le résultat central est obtenu.
+3. Montrer que les trois projecteurs forment une résolution de l'identité.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Pour la région centrale,
+
+$$
+p_0
+=
+\operatorname{erf}\left(\frac1{\sqrt2}\right)
+\simeq0.6827.
+$$
+
+Par symétrie,
+
+$$
+p_-=p_+
+=
+\frac{1-p_0}{2}
+\simeq0.1587.
+$$
+
+Si
+
+$$
+\Delta_0=[-\sigma,\sigma],
+$$
+
+l'état conditionné est
+
+$$
+\boxed{
+\psi_0(x)
+=
+\frac{\mathbf 1_{[-\sigma,\sigma]}(x)\psi(x)}
+{\sqrt{p_0}}.
+}
+$$
+
+Les trois ensembles sont disjoints et leur réunion est $\mathbb R$. Donc
+
+$$
+E_X(\Delta_j)E_X(\Delta_k)
+=
+0
+\quad(j\neq k),
+$$
+
+et
+
+$$
+\boxed{
+E_X((-\infty,-\sigma))
++
+E_X([-\sigma,\sigma])
++
+E_X((\sigma,\infty))
+=I.
+}
+$$
+:::
+
+# 23. Questions de synthèse
+
+1. Pourquoi une liste de vecteurs propres ordinaires ne suffit-elle pas pour décrire la position sur $\mathbb R$ ?
+2. Quelle différence y a-t-il entre $E_A$ et $\mu_\psi^A$ ?
+3. Pourquoi $E_X(\{x_0\})=0$ n'implique-t-il pas que $x_0$ soit absent du spectre ?
+4. Dans quel sens l'opérateur de position est-il déjà diagonal ?
+5. Comment une partition finie du spectre transforme-t-elle une mesure continue en une liste finie de résultats ?
+6. Pourquoi la condition
+   $$
+   \int\lambda^2d\mu_\psi^A(\lambda)<\infty
+   $$
+   décrit-elle le domaine de $A$ ?
+7. Pourquoi $e^{-itA}$ peut-il être borné même lorsque $A$ est non borné ?
+8. Que signifie exactement
+   $$
+   E_A(\Delta)=\mathbf 1_\Delta(A) ?
+   $$
+9. Pourquoi les projecteurs spectraux sont-ils plus intrinsèques qu'une base propre choisie dans un sous-espace dégénéré ?
+10. Quelle information supplémentaire apportera la transformée de Fourier dans le cas de l'impulsion ?
+
+# 24. Ce qui a été acquis
+
+En dimension finie, une observable auto-adjointe possède la décomposition
+
+$$
+A=\sum_j a_jP_j.
+$$
+
+Les projecteurs $P_j$ sont intrinsèques, y compris lorsque les valeurs propres sont dégénérées.
+
+La règle
+
+$$
+E_A(\Delta)
+=
+\sum_{a_j\in\Delta}P_j
+$$
+
+associe déjà un projecteur à chaque ensemble de valeurs. Le théorème spectral général conserve cette structure lorsque le spectre devient continu.
+
+Une PVM vérifie
+
+$$
+E_A(\mathbb R)=I,
+\qquad
+E_A(\Delta\cap\Gamma)
+=
+E_A(\Delta)E_A(\Gamma),
+$$
+
+et elle est dénombrablement additive au sens fort.
+
+Pour un état normalisé,
+
+$$
+\boxed{
+\mu_\psi^A(\Delta)
+=
+\langle\psi|E_A(\Delta)|\psi\rangle
+}
+$$
+
+est la mesure de probabilité des résultats.
+
+Le théorème spectral s'écrit
+
+$$
+\boxed{
+A
+=
+\int_{\mathbb R}\lambda\,dE_A(\lambda).
+}
+$$
+
+Il ne signifie pas toujours qu'il existe une base orthonormée de vecteurs propres. Il signifie que l'opérateur est un opérateur de multiplication dans une représentation spectrale appropriée.
+
+Le calcul fonctionnel est
+
+$$
+\boxed{
+f(A)
+=
+\int_{\mathbb R}f(\lambda)\,dE_A(\lambda).
+}
+$$
+
+Il permet notamment de définir :
+
+$$
+E_A(\Delta),
+\qquad
+A^n,
+\qquad
+e^{-itA/\hbar},
+\qquad
+(A-zI)^{-1}.
+$$
+
+Pour un opérateur non borné,
+
+$$
+\boxed{
+D(A)
+=
+\left\{
+\psi:
+\int\lambda^2d\mu_\psi^A(\lambda)<\infty
+\right\}.
+}
+$$
+
+Enfin, pour la position,
+
+$$
+(E_X(\Delta)\psi)(x)
+=
+\mathbf 1_\Delta(x)\psi(x),
+$$
+
+$$
+\sigma(X)=\mathbb R,
+$$
+
+mais
+
+$$
+E_X(\{x_0\})=0
+$$
+
+et $X$ n'a aucun vecteur propre non nul dans $L^2(\mathbb R)$.
+
+La leçon générale est :
+
+$$
+\boxed{
+\text{diagonaliser en dimension infinie}
+\neq
+\text{dresser nécessairement une liste de vecteurs propres}.
+}
+$$
+
+# 25. Vers le carnet 13
+
+Nous savons maintenant ce que signifie la décomposition spectrale d'une observable auto-adjointe. La position est déjà multiplicative dans la représentation position :
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+L'impulsion, elle, agit dans cette même représentation par dérivation :
+
+$$
+(P\psi)(x)
+=-i\hbar\psi'(x).
+$$
+
+Le problème suivant est donc concret :
+
+> Quelle transformation unitaire rend l'impulsion multiplicative sans changer l'état abstrait ?
+
+Le carnet 13 construira la transformée de Fourier avec la convention
+
+$$
+\widetilde\psi(p)
+=
+\frac1{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}\psi(x)dx,
+$$
+
+et montrera que
+
+$$
+(P\widetilde\psi)(p)
+=p\widetilde\psi(p).
+$$
+
+Nous pourrons alors comparer les deux mesures spectrales :
+
+$$
+\mathbb P(X\in\Delta)
+=
+\int_\Delta|\psi(x)|^2dx,
+$$
+
+$$
+\mathbb P(P\in\Gamma)
+=
+\int_\Gamma|\widetilde\psi(p)|^2dp.
+$$
+
+Cette comparaison conduira aux translations, aux modulations, aux paquets d'ondes et à l'inégalité d'incertitude position-impulsion.
+
+# Repères terminologiques français–anglais
+
+| Français | English |
+|---|---|
+| théorème spectral | spectral theorem |
+| décomposition spectrale | spectral decomposition |
+| projecteur spectral | spectral projector |
+| mesure à valeurs projecteurs | projection-valued measure (PVM) |
+| mesure spectrale scalaire | scalar spectral measure |
+| calcul fonctionnel | functional calculus |
+| fonction indicatrice | indicator function |
+| intégrale spectrale | spectral integral |
+| spectre ponctuel | point spectrum |
+| spectre continu | continuous spectrum |
+| spectre absolument continu | absolutely continuous spectrum |
+| spectre mixte | mixed spectrum |
+| atome d'une mesure | atom of a measure |
+| opérateur de multiplication | multiplication operator |
+| multiplicité spectrale | spectral multiplicity |
+| convergence forte | strong convergence |
+| résolvante | resolvent |
+| vecteur propre approché | approximate eigenvector |
+| mesure à résolution finie | finite-resolution measurement |
+| règle de Lüders | Lüders rule |
+
+# Sources et prolongements
+
+- A. Bilal, cours *Introduction to Quantum Mechanics I*, ENS-PSL, parties consacrées aux observables, au théorème spectral et à la particule sur la droite.
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I, chapitres sur le formalisme général et les représentations.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*, chapitres sur les observables, les symétries et les représentations continues.
+- B. C. Hall, *Quantum Theory for Mathematicians*, chapitres sur les mesures spectrales et les opérateurs auto-adjoints.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, vol. I: Functional Analysis*, chapitres VII et VIII.
+- J. von Neumann, *Mathematical Foundations of Quantum Mechanics*.
+- W. Rudin, *Functional Analysis*, sections sur les opérateurs normaux et le calcul fonctionnel.
+- K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*.

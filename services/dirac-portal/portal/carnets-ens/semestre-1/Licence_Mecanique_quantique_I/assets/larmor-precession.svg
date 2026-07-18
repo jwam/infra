@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="680" viewBox="0 0 780 680" role="img" aria-labelledby="title desc">
+<title id="title">Précession de Larmor sur la sphère de Bloch</title>
+<desc id="desc">Un vecteur de Bloch tourne sur un cercle autour de l’axe Omega et conserve son angle polaire.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}.axis{stroke:#334155;stroke-width:4;marker-end:url(#a)}.sphere{stroke:#64748b;stroke-width:3;fill:#f8fafc;fill-opacity:.55}.orbit{stroke:#d97706;stroke-width:5;fill:none;marker-end:url(#c)}.vec{stroke:#2563eb;stroke-width:7;marker-end:url(#b)}.cone{stroke:#94a3b8;stroke-width:2;stroke-dasharray:8 7;fill:none}.angle{stroke:#d97706;stroke-width:4;fill:none}.label{font-size:25px}.small{font-size:21px}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/></marker></defs>
+<circle cx="390" cy="360" r="245" class="sphere"/>
+<line x1="390" y1="630" x2="390" y2="55" class="axis"/><text x="410" y="72" class="label">Ω</text>
+<ellipse cx="390" cy="260" rx="170" ry="58" class="orbit"/>
+<path d="M390 360 L220 260 M390 360 L560 260" class="cone"/>
+<line x1="390" y1="360" x2="535" y2="230" class="vec"/><circle cx="535" cy="230" r="8" fill="#2563eb"/><text x="552" y="225" class="label">r(t)</text>
+<path d="M390 290 A70 70 0 0 1 442 313" class="angle"/><text x="452" y="304" class="label">θ</text>
+<text x="390" y="655" text-anchor="middle" class="small">angle θ constant, azimut variable</text>
+</svg>

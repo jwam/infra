@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Pourquoi les formes linéaires sont les instruments de mesure naturels d’un espace vectoriel, comment le dual dépend de la topologie, et pourquoi les bras apparaissent dans un espace de Hilbert.">
+
+<title>Le dual – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#le-problème-vient-avant-la-définition" id="toc-le-problème-vient-avant-la-définition" class="nav-link active" data-scroll-target="#le-problème-vient-avant-la-définition">Le problème vient avant la définition</a></li>
+  <li><a href="#premier-exemple-une-force-mesure-un-déplacement" id="toc-premier-exemple-une-force-mesure-un-déplacement" class="nav-link" data-scroll-target="#premier-exemple-une-force-mesure-un-déplacement">Premier exemple : une force mesure un déplacement</a></li>
+  <li><a href="#deuxième-exemple-extraire-une-coordonnée" id="toc-deuxième-exemple-extraire-une-coordonnée" class="nav-link" data-scroll-target="#deuxième-exemple-extraire-une-coordonnée">Deuxième exemple : extraire une coordonnée</a></li>
+  <li><a href="#définition-du-dual-algébrique" id="toc-définition-du-dual-algébrique" class="nav-link" data-scroll-target="#définition-du-dual-algébrique">Définition du dual algébrique</a></li>
+  <li><a href="#le-dual-en-dimension-finie" id="toc-le-dual-en-dimension-finie" class="nav-link" data-scroll-target="#le-dual-en-dimension-finie">Le dual en dimension finie</a></li>
+  <li><a href="#même-dimension-ne-signifie-pas-même-objet" id="toc-même-dimension-ne-signifie-pas-même-objet" class="nav-link" data-scroll-target="#même-dimension-ne-signifie-pas-même-objet">Même dimension ne signifie pas même objet</a></li>
+  <li><a href="#pourquoi-les-covecteurs-se-transforment-à-lenvers" id="toc-pourquoi-les-covecteurs-se-transforment-à-lenvers" class="nav-link" data-scroll-target="#pourquoi-les-covecteurs-se-transforment-à-lenvers">Pourquoi les covecteurs se transforment à l’envers</a></li>
+  <li><a href="#le-crochet-de-dualité" id="toc-le-crochet-de-dualité" class="nav-link" data-scroll-target="#le-crochet-de-dualité">Le crochet de dualité</a></li>
+  <li><a href="#les-contraintes-sont-naturellement-des-covecteurs" id="toc-les-contraintes-sont-naturellement-des-covecteurs" class="nav-link" data-scroll-target="#les-contraintes-sont-naturellement-des-covecteurs">Les contraintes sont naturellement des covecteurs</a></li>
+  <li><a href="#le-dual-dune-application-linéaire" id="toc-le-dual-dune-application-linéaire" class="nav-link" data-scroll-target="#le-dual-dune-application-linéaire">Le dual d’une application linéaire</a></li>
+  <li><a href="#dimension-infinie-le-premier-changement-de-régime" id="toc-dimension-infinie-le-premier-changement-de-régime" class="nav-link" data-scroll-target="#dimension-infinie-le-premier-changement-de-régime">Dimension infinie : le premier changement de régime</a></li>
+  <li><a href="#pourquoi-la-continuité-est-elle-indispensable" id="toc-pourquoi-la-continuité-est-elle-indispensable" class="nav-link" data-scroll-target="#pourquoi-la-continuité-est-elle-indispensable">Pourquoi la continuité est-elle indispensable ?</a></li>
+  <li><a href="#continuité-bornitude-et-norme-duale" id="toc-continuité-bornitude-et-norme-duale" class="nav-link" data-scroll-target="#continuité-bornitude-et-norme-duale">Continuité, bornitude et norme duale</a></li>
+  <li><a href="#exemple-la-moyenne-comme-forme-linéaire" id="toc-exemple-la-moyenne-comme-forme-linéaire" class="nav-link" data-scroll-target="#exemple-la-moyenne-comme-forme-linéaire">Exemple : la moyenne comme forme linéaire</a></li>
+  <li><a href="#exemple-intégrer-contre-un-profil-test" id="toc-exemple-intégrer-contre-un-profil-test" class="nav-link" data-scroll-target="#exemple-intégrer-contre-un-profil-test">Exemple : intégrer contre un profil test</a></li>
+  <li><a href="#le-dual-dépend-de-la-norme" id="toc-le-dual-dépend-de-la-norme" class="nav-link" data-scroll-target="#le-dual-dépend-de-la-norme">Le dual dépend de la norme</a>
+  <ul class="collapse">
+  <li><a href="#évaluation-ponctuelle-sur-les-fonctions-continues" id="toc-évaluation-ponctuelle-sur-les-fonctions-continues" class="nav-link" data-scroll-target="#évaluation-ponctuelle-sur-les-fonctions-continues">Évaluation ponctuelle sur les fonctions continues</a></li>
+  <li><a href="#la-même-évaluation-sur-l2" id="toc-la-même-évaluation-sur-l2" class="nav-link" data-scroll-target="#la-même-évaluation-sur-l2">La même évaluation sur <span class="math inline">\(L^2\)</span></a></li>
+  <li><a href="#la-dérivée-en-un-point" id="toc-la-dérivée-en-un-point" class="nav-link" data-scroll-target="#la-dérivée-en-un-point">La dérivée en un point</a></li>
+  </ul></li>
+  <li><a href="#le-dual-est-toujours-complet" id="toc-le-dual-est-toujours-complet" class="nav-link" data-scroll-target="#le-dual-est-toujours-complet">Le dual est toujours complet</a>
+  <ul class="collapse">
+  <li><a href="#idée-de-la-preuve" id="toc-idée-de-la-preuve" class="nav-link" data-scroll-target="#idée-de-la-preuve">Idée de la preuve</a></li>
+  </ul></li>
+  <li><a href="#en-dimension-finie-tout-se-simplifie" id="toc-en-dimension-finie-tout-se-simplifie" class="nav-link" data-scroll-target="#en-dimension-finie-tout-se-simplifie">En dimension finie, tout se simplifie</a></li>
+  <li><a href="#le-bidual" id="toc-le-bidual" class="nav-link" data-scroll-target="#le-bidual">Le bidual</a></li>
+  <li><a href="#hahnbanach-il-existe-assez-de-mesures-linéaires" id="toc-hahnbanach-il-existe-assez-de-mesures-linéaires" class="nav-link" data-scroll-target="#hahnbanach-il-existe-assez-de-mesures-linéaires">Hahn–Banach : il existe assez de mesures linéaires</a></li>
+  <li><a href="#le-cas-particulier-des-espaces-de-hilbert" id="toc-le-cas-particulier-des-espaces-de-hilbert" class="nav-link" data-scroll-target="#le-cas-particulier-des-espaces-de-hilbert">Le cas particulier des espaces de Hilbert</a></li>
+  <li><a href="#idée-géométrique-de-la-preuve-de-riesz" id="toc-idée-géométrique-de-la-preuve-de-riesz" class="nav-link" data-scroll-target="#idée-géométrique-de-la-preuve-de-riesz">Idée géométrique de la preuve de Riesz</a></li>
+  <li><a href="#du-ket-au-bra" id="toc-du-ket-au-bra" class="nav-link" data-scroll-target="#du-ket-au-bra">Du ket au bra</a></li>
+  <li><a href="#une-amplitude-est-une-mesure-linéaire" id="toc-une-amplitude-est-une-mesure-linéaire" class="nav-link" data-scroll-target="#une-amplitude-est-une-mesure-linéaire">Une amplitude est une mesure linéaire</a></li>
+  <li><a href="#le-dual-de-lp" id="toc-le-dual-de-lp" class="nav-link" data-scroll-target="#le-dual-de-lp">Le dual de <span class="math inline">\(L^p\)</span></a></li>
+  <li><a href="#un-exemple-décisif-lévaluation-nest-pas-dans-le-dual-de-l2" id="toc-un-exemple-décisif-lévaluation-nest-pas-dans-le-dual-de-l2" class="nav-link" data-scroll-target="#un-exemple-décisif-lévaluation-nest-pas-dans-le-dual-de-l2">Un exemple décisif : l’évaluation n’est pas dans le dual de <span class="math inline">\(L^2\)</span></a></li>
+  <li><a href="#annihilateurs-et-information-invisible" id="toc-annihilateurs-et-information-invisible" class="nav-link" data-scroll-target="#annihilateurs-et-information-invisible">Annihilateurs et information invisible</a></li>
+  <li><a href="#pourquoi-la-convergence-faible-utilise-le-dual" id="toc-pourquoi-la-convergence-faible-utilise-le-dual" class="nav-link" data-scroll-target="#pourquoi-la-convergence-faible-utilise-le-dual">Pourquoi la convergence faible utilise le dual</a></li>
+  <li><a href="#pourquoi-ces-concepts-sont-apparus-historiquement" id="toc-pourquoi-ces-concepts-sont-apparus-historiquement" class="nav-link" data-scroll-target="#pourquoi-ces-concepts-sont-apparus-historiquement">Pourquoi ces concepts sont apparus historiquement</a>
+  <ul class="collapse">
+  <li><a href="#les-coordonnées-duales-avant-le-mot-dual" id="toc-les-coordonnées-duales-avant-le-mot-dual" class="nav-link" data-scroll-target="#les-coordonnées-duales-avant-le-mot-dual">Les coordonnées duales avant le mot « dual »</a></li>
+  <li><a href="#mécanique-analytique-et-différentielles" id="toc-mécanique-analytique-et-différentielles" class="nav-link" data-scroll-target="#mécanique-analytique-et-différentielles">Mécanique analytique et différentielles</a></li>
+  <li><a href="#le-xixe-siècle-matrices-transposées-et-formes" id="toc-le-xixe-siècle-matrices-transposées-et-formes" class="nav-link" data-scroll-target="#le-xixe-siècle-matrices-transposées-et-formes">Le XIXe siècle : matrices, transposées et formes</a></li>
+  <li><a href="#riesz-hahn-banach-le-dual-devient-topologique" id="toc-riesz-hahn-banach-le-dual-devient-topologique" class="nav-link" data-scroll-target="#riesz-hahn-banach-le-dual-devient-topologique">Riesz, Hahn, Banach : le dual devient topologique</a></li>
+  <li><a href="#la-mécanique-quantique-bras-et-kets" id="toc-la-mécanique-quantique-bras-et-kets" class="nav-link" data-scroll-target="#la-mécanique-quantique-bras-et-kets">La mécanique quantique : bras et kets</a></li>
+  </ul></li>
+  <li><a href="#pièges-fréquents" id="toc-pièges-fréquents" class="nav-link" data-scroll-target="#pièges-fréquents">Pièges fréquents</a></li>
+  <li><a href="#mini-lab-base-duale-et-changement-de-coordonnées" id="toc-mini-lab-base-duale-et-changement-de-coordonnées" class="nav-link" data-scroll-target="#mini-lab-base-duale-et-changement-de-coordonnées">Mini-lab : base duale et changement de coordonnées</a></li>
+  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">Ce qu’il faut retenir</a></li>
+  <li><a href="#vers-les-autres-fiches" id="toc-vers-les-autres-fiches" class="nav-link" data-scroll-target="#vers-les-autres-fiches">Vers les autres fiches</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Le dual</h1>
+<p class="subtitle lead">Mesurer un vecteur par ce qu’il fait</p>
+</div>
+
+<div>
+  <div class="description">
+    Pourquoi les formes linéaires sont les instruments de mesure naturels d’un espace vectoriel, comment le dual dépend de la topologie, et pourquoi les bras apparaissent dans un espace de Hilbert.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/index.html" class="nav-return">← Retour au cours</a></p>
+<div class="hero-block">
+<p>Un vecteur décrit un état, un déplacement, un champ ou une perturbation.</p>
+<p>Mais une expérience ne restitue presque jamais le vecteur entier. Elle en extrait un nombre : une composante, un travail, une moyenne, une amplitude, un flux.</p>
+<p>Le dual est l’espace de toutes les questions linéaires que l’on peut poser à un vecteur.</p>
+<blockquote class="blockquote">
+<p><strong>Quelles mesures linéaires sont possibles, lesquelles sont stables, et pourquoi un produit scalaire permet-il parfois de représenter une mesure par un vecteur ?</strong></p>
+</blockquote>
+</div>
+<section id="le-problème-vient-avant-la-définition" class="level1">
+<h1>Le problème vient avant la définition</h1>
+<p>Supposons qu’un système soit décrit par un vecteur</p>
+<p><span class="math display">\[
+v\in V.
+\]</span></p>
+<p>Pour connaître complètement <span class="math inline">\(v\)</span>, on pourrait chercher à en déterminer toutes les coordonnées. Mais une expérience réelle donne souvent un seul nombre.</p>
+<p>Un capteur peut mesurer :</p>
+<ul>
+<li>une composante d’un déplacement ;</li>
+<li>le travail d’une force le long de ce déplacement ;</li>
+<li>la masse contenue dans une région ;</li>
+<li>la moyenne d’un profil ;</li>
+<li>l’amplitude d’un état dans une direction donnée.</li>
+</ul>
+<p>Mathématiquement, chacune de ces opérations transforme un vecteur en un scalaire :</p>
+<p><span class="math display">\[
+\ell:V\longrightarrow\mathbb K,
+\]</span></p>
+<p>où <span class="math inline">\(\mathbb K=\mathbb R\)</span> ou <span class="math inline">\(\mathbb C\)</span>.</p>
+<p>Si le système obéit au principe de superposition, on veut que la mesure respecte les combinaisons linéaires :</p>
+<p><span class="math display">\[
+\ell(\alpha v+\beta w)
+=
+\alpha\ell(v)+\beta\ell(w).
+\]</span></p>
+<p>Une telle application est une <strong>forme linéaire</strong>.</p>
+<p>La première idée importante est donc :</p>
+<blockquote class="blockquote">
+<p>Un vecteur est un état possible. Une forme linéaire est une manière possible de l’interroger.</p>
+</blockquote>
+<p>Le dual rassemble toutes ces mesures.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Le fil directeur de cette fiche">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Le fil directeur de cette fiche
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nous allons distinguer progressivement :</p>
+<ol type="1">
+<li>le vecteur et la mesure linéaire qui agit sur lui ;</li>
+<li>le dual en dimension finie et sa base duale ;</li>
+<li>le dual algébrique et le dual topologique en dimension infinie ;</li>
+<li>la norme d’une forme linéaire et la notion de stabilité ;</li>
+<li>l’identification particulière entre un espace de Hilbert et son dual ;</li>
+<li>la naissance des bras à partir des kets.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="premier-exemple-une-force-mesure-un-déplacement" class="level1">
+<h1>Premier exemple : une force mesure un déplacement</h1>
+<p>Considérons un déplacement infinitésimal</p>
+<p><span class="math display">\[
+\delta r\in\mathbb R^3.
+\]</span></p>
+<p>Une force <span class="math inline">\(F\)</span> lui associe le travail élémentaire</p>
+<p><span class="math display">\[
+\delta W
+=
+F\cdot\delta r.
+\]</span></p>
+<p>Pour un <span class="math inline">\(F\)</span> fixé, l’application</p>
+<p><span class="math display">\[
+\delta r\longmapsto F\cdot\delta r
+\]</span></p>
+<p>est linéaire.</p>
+<p>On peut donc regarder la force de deux manières :</p>
+<ul>
+<li>comme un vecteur de <span class="math inline">\(\mathbb R^3\)</span>, si une métrique euclidienne a déjà été choisie ;</li>
+<li>plus intrinsèquement, comme une forme linéaire qui associe un travail à chaque déplacement.</li>
+</ul>
+<p>Cette seconde lecture est plus générale.</p>
+<p>Sur une variété ou dans un système de coordonnées quelconque, un déplacement est naturellement un vecteur tangent, tandis qu’un travail élémentaire est produit par un <strong>covecteur</strong> agissant sur ce vecteur.</p>
+<p>L’identification entre force et vecteur exige une structure supplémentaire : un produit scalaire.</p>
+<p>Sans produit scalaire, un vecteur et une forme linéaire sont deux types d’objets différents.</p>
+</section>
+<section id="deuxième-exemple-extraire-une-coordonnée" class="level1">
+<h1>Deuxième exemple : extraire une coordonnée</h1>
+<p>Dans <span class="math inline">\(\mathbb R^3\)</span>, écrivons</p>
+<p><span class="math display">\[
+v
+=
+x e_1+y e_2+z e_3.
+\]</span></p>
+<p>Les applications</p>
+<p><span class="math display">\[
+e^1(v)=x,
+\qquad
+e^2(v)=y,
+\qquad
+e^3(v)=z
+\]</span></p>
+<p>sont linéaires.</p>
+<p>Elles ne sont pas les vecteurs <span class="math inline">\(e_1,e_2,e_3\)</span>. Ce sont des fonctions qui lisent leurs coordonnées.</p>
+<p>Elles vérifient</p>
+<p><span class="math display">\[
+e^i(e_j)=\delta^i_j.
+\]</span></p>
+<p>La famille</p>
+<p><span class="math display">\[
+(e^1,e^2,e^3)
+\]</span></p>
+<p>est appelée <strong>base duale</strong> de la base</p>
+<p><span class="math display">\[
+(e_1,e_2,e_3).
+\]</span></p>
+<p>Cette distinction paraît artificielle dans un espace euclidien muni d’une base orthonormée, car on représente souvent les deux familles par les mêmes triplets numériques.</p>
+<p>Mais cette ressemblance vient du produit scalaire et du choix de base. Elle n’est pas intrinsèque.</p>
+</section>
+<section id="définition-du-dual-algébrique" class="level1">
+<h1>Définition du dual algébrique</h1>
+<p>Soit <span class="math inline">\(V\)</span> un espace vectoriel sur <span class="math inline">\(\mathbb K\)</span>.</p>
+<p>Le <strong>dual algébrique</strong> de <span class="math inline">\(V\)</span>, noté</p>
+<p><span class="math display">\[
+V^\#
+\]</span></p>
+<p>ou parfois simplement <span class="math inline">\(V^*\)</span> lorsqu’aucune topologie n’est présente, est l’ensemble de toutes les formes linéaires</p>
+<p><span class="math display">\[
+\ell:V\longrightarrow\mathbb K.
+\]</span></p>
+<p>Il est lui-même un espace vectoriel, avec</p>
+<p><span class="math display">\[
+(\ell_1+\ell_2)(v)
+=
+\ell_1(v)+\ell_2(v),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+(\lambda\ell)(v)
+=
+\lambda\,\ell(v).
+\]</span></p>
+<p>La structure vectorielle du dual vient donc de celle du corps de base.</p>
+<p>On peut additionner deux mesures linéaires et multiplier une mesure par un scalaire.</p>
+</section>
+<section id="le-dual-en-dimension-finie" class="level1">
+<h1>Le dual en dimension finie</h1>
+<p>Supposons que</p>
+<p><span class="math display">\[
+\dim V=n
+\]</span></p>
+<p>et choisissons une base</p>
+<p><span class="math display">\[
+(e_1,\ldots,e_n).
+\]</span></p>
+<p>Tout vecteur s’écrit de manière unique</p>
+<p><span class="math display">\[
+v
+=
+\sum_{j=1}^{n}v^j e_j.
+\]</span></p>
+<p>Pour chaque <span class="math inline">\(i\)</span>, on définit la forme linéaire <span class="math inline">\(e^i\)</span> par</p>
+<p><span class="math display">\[
+e^i(e_j)=\delta^i_j.
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+e^i(v)=v^i.
+\]</span></p>
+<p>La famille</p>
+<p><span class="math display">\[
+(e^1,\ldots,e^n)
+\]</span></p>
+<p>est une base de <span class="math inline">\(V^*\)</span>.</p>
+<p>En effet, toute forme linéaire <span class="math inline">\(\ell\)</span> vérifie</p>
+<p><span class="math display">\[
+\ell(v)
+=
+\ell\left(
+\sum_{j=1}^{n}v^j e_j
+\right)
+=
+\sum_{j=1}^{n}v^j\ell(e_j).
+\]</span></p>
+<p>On peut donc écrire</p>
+<p><span class="math display">\[
+\ell
+=
+\sum_{j=1}^{n}\ell(e_j)e^j.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+\dim V^*=\dim V=n.
+}
+\]</span></p>
+<p>Cette égalité de dimensions ne fournit toutefois pas une identification canonique entre <span class="math inline">\(V\)</span> et <span class="math inline">\(V^*\)</span>.</p>
+</section>
+<section id="même-dimension-ne-signifie-pas-même-objet" class="level1">
+<h1>Même dimension ne signifie pas même objet</h1>
+<p>En dimension finie, <span class="math inline">\(V\)</span> et <span class="math inline">\(V^*\)</span> sont isomorphes parce qu’ils ont la même dimension.</p>
+<p>Mais il n’existe pas, en général, d’isomorphisme privilégié</p>
+<p><span class="math display">\[
+V\longrightarrow V^*.
+\]</span></p>
+<p>Pour construire un tel isomorphisme, il faut choisir une structure supplémentaire.</p>
+<p>Un produit scalaire <span class="math inline">\(g\)</span> fournit l’application</p>
+<p><span class="math display">\[
+\flat:V\longrightarrow V^*,
+\]</span></p>
+<p>définie par</p>
+<p><span class="math display">\[
+v^\flat(w)
+=
+g(v,w).
+\]</span></p>
+<p>Le vecteur <span class="math inline">\(v\)</span> est alors transformé en la forme linéaire <span class="math inline">\(v^\flat\)</span>.</p>
+<p>L’application inverse est parfois notée</p>
+<p><span class="math display">\[
+\sharp:V^*\longrightarrow V.
+\]</span></p>
+<p>Ces opérations sont appelées musicalement « abaisser » et « relever » les indices.</p>
+<p>Elles dépendent de la métrique.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Une colonne n’est pas naturellement une ligne">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Une colonne n’est pas naturellement une ligne
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dans une base choisie, on représente souvent :</p>
+<p><span class="math display">\[
+v
+\leftrightarrow
+\begin{pmatrix}
+v^1\\
+\vdots\\
+v^n
+\end{pmatrix},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\ell
+\leftrightarrow
+\begin{pmatrix}
+\ell_1&amp;\cdots&amp;\ell_n
+\end{pmatrix}.
+\]</span></p>
+<p>Mais transposer une colonne ne suffit pas à définir une identification intrinsèque entre vecteurs et covecteurs.</p>
+<p>Cette identification dépend du produit scalaire et, dans une base non orthonormée, de sa matrice.</p>
+</div>
+</div>
+</section>
+<section id="pourquoi-les-covecteurs-se-transforment-à-lenvers" class="level1">
+<h1>Pourquoi les covecteurs se transforment à l’envers</h1>
+<p>Changeons de base.</p>
+<p>Supposons que</p>
+<p><span class="math display">\[
+e'_j
+=
+\sum_i A^i{}_j e_i.
+\]</span></p>
+<p>La base duale doit vérifier</p>
+<p><span class="math display">\[
+e'^i(e'_j)
+=
+\delta^i_j.
+\]</span></p>
+<p>On obtient</p>
+<p><span class="math display">\[
+e'^i
+=
+\sum_k (A^{-1})^i{}_k e^k.
+\]</span></p>
+<p>La base duale se transforme donc avec l’inverse de la matrice de changement de base.</p>
+<p>Le point fondamental est que l’appariement</p>
+<p><span class="math display">\[
+\ell(v)
+\]</span></p>
+<p>doit rester invariant sous un changement de coordonnées.</p>
+</section>
+<section id="le-crochet-de-dualité" class="level1">
+<h1>Le crochet de dualité</h1>
+<p>L’action d’une forme linéaire <span class="math inline">\(\ell\in V^*\)</span> sur un vecteur <span class="math inline">\(v\in V\)</span> est souvent notée</p>
+<p><span class="math display">\[
+\langle \ell,v\rangle
+\]</span></p>
+<p>ou</p>
+<p><span class="math display">\[
+\ell(v).
+\]</span></p>
+<p>On parle d’<strong>appariement de dualité</strong>.</p>
+<p>Il faut distinguer cet appariement d’un produit scalaire.</p>
+<ul>
+<li>Un produit scalaire agit sur deux vecteurs.</li>
+<li>L’appariement de dualité agit sur un covecteur et un vecteur.</li>
+</ul>
+<p>Dans un espace de Hilbert, le théorème de Riesz permettra de relier les deux. Mais cette relation dépend de la structure hilbertienne.</p>
+</section>
+<section id="les-contraintes-sont-naturellement-des-covecteurs" class="level1">
+<h1>Les contraintes sont naturellement des covecteurs</h1>
+<p>Considérons une contrainte</p>
+<p><span class="math display">\[
+F(q)=0
+\]</span></p>
+<p>dans un espace de configurations.</p>
+<p>Au voisinage d’un point <span class="math inline">\(q\)</span>, une variation <span class="math inline">\(\delta q\)</span> reste tangentielle à la surface de contrainte si</p>
+<p><span class="math display">\[
+dF_q(\delta q)=0.
+\]</span></p>
+<p>La différentielle</p>
+<p><span class="math display">\[
+dF_q
+\]</span></p>
+<p>est une forme linéaire sur l’espace tangent.</p>
+<p>Le plan tangent est son noyau :</p>
+<p><span class="math display">\[
+T_q\Sigma
+=
+\ker dF_q.
+\]</span></p>
+<p>Ainsi, une contrainte scalaire produit naturellement un covecteur.</p>
+<p>Ce point sera central en mécanique analytique :</p>
+<ul>
+<li>les déplacements virtuels sont des vecteurs ;</li>
+<li>les différentielles des contraintes sont des covecteurs ;</li>
+<li>les forces généralisées sont décrites naturellement par des formes linéaires ;</li>
+<li>les multiplicateurs de Lagrange combinent ces covecteurs de contrainte.</li>
+</ul>
+</section>
+<section id="le-dual-dune-application-linéaire" class="level1">
+<h1>Le dual d’une application linéaire</h1>
+<p>Soit</p>
+<p><span class="math display">\[
+T:V\longrightarrow W
+\]</span></p>
+<p>une application linéaire.</p>
+<p>Toute forme linéaire <span class="math inline">\(\lambda\in W^*\)</span> peut être ramenée sur <span class="math inline">\(V\)</span> en la composant avec <span class="math inline">\(T\)</span> :</p>
+<p><span class="math display">\[
+T^*\lambda
+=
+\lambda\circ T.
+\]</span></p>
+<p>On obtient une application</p>
+<p><span class="math display">\[
+T^*:W^*\longrightarrow V^*,
+\]</span></p>
+<p>appelée <strong>application duale</strong>, <strong>transposée</strong> ou <strong>pullback</strong> de <span class="math inline">\(T\)</span>.</p>
+<p>Elle agit dans le sens opposé :</p>
+<p><span class="math display">\[
+V\xrightarrow{T}W,
+\qquad
+W^*\xrightarrow{T^*}V^*.
+\]</span></p>
+<p>Un état est poussé vers l’avant par <span class="math inline">\(T\)</span>. Une mesure définie sur l’espace d’arrivée est ramenée vers l’espace de départ par composition.</p>
+</section>
+<section id="dimension-infinie-le-premier-changement-de-régime" class="level1">
+<h1>Dimension infinie : le premier changement de régime</h1>
+<p>En dimension finie, toute forme linéaire est automatiquement continue.</p>
+<p>En dimension infinie, c’est faux.</p>
+<p>Il faut alors distinguer :</p>
+<ul>
+<li>le dual algébrique, qui contient toutes les formes linéaires ;</li>
+<li>le dual topologique, qui ne contient que les formes linéaires continues.</li>
+</ul>
+<p>Pour un espace vectoriel normé <span class="math inline">\(X\)</span>, on note généralement</p>
+<p><span class="math display">\[
+X^*
+\]</span></p>
+<p>le <strong>dual topologique</strong> :</p>
+<p><span class="math display">\[
+X^*
+=
+\left\{
+\ell:X\to\mathbb K:
+\ell\text{ linéaire et continue}
+\right\}.
+\]</span></p>
+<p>Le dual algébrique est beaucoup plus grand, souvent trop grand pour l’analyse.</p>
+<p>Les formes linéaires discontinues ne sont pas stables par approximation et ne représentent pas des mesures physiques raisonnables.</p>
+</section>
+<section id="pourquoi-la-continuité-est-elle-indispensable" class="level1">
+<h1>Pourquoi la continuité est-elle indispensable ?</h1>
+<p>Supposons qu’une suite d’approximations vérifie</p>
+<p><span class="math display">\[
+x_n\longrightarrow x
+\]</span></p>
+<p>dans <span class="math inline">\(X\)</span>.</p>
+<p>Une mesure <span class="math inline">\(\ell\)</span> est stable si</p>
+<p><span class="math display">\[
+\ell(x_n)\longrightarrow\ell(x).
+\]</span></p>
+<p>C’est exactement la continuité.</p>
+<p>Sans continuité, une perturbation arbitrairement petite de l’état peut produire une variation arbitrairement grande de la mesure.</p>
+<blockquote class="blockquote">
+<p><strong>Le dual topologique rassemble les questions linéaires qui survivent aux limites définies par la norme de l’espace.</strong></p>
+</blockquote>
+</section>
+<section id="continuité-bornitude-et-norme-duale" class="level1">
+<h1>Continuité, bornitude et norme duale</h1>
+<p>Pour une forme linéaire <span class="math inline">\(\ell:X\to\mathbb K\)</span>, les propriétés suivantes sont équivalentes :</p>
+<ol type="1">
+<li><p><span class="math inline">\(\ell\)</span> est continue ;</p></li>
+<li><p><span class="math inline">\(\ell\)</span> est continue en <span class="math inline">\(0\)</span> ;</p></li>
+<li><p>il existe <span class="math inline">\(C\geq0\)</span> tel que</p>
+<p><span class="math display">\[
+|\ell(x)|
+\leq
+C\|x\|
+\]</span></p>
+<p>pour tout <span class="math inline">\(x\in X\)</span>.</p></li>
+</ol>
+<p>Une forme linéaire continue est donc aussi appelée <strong>forme linéaire bornée</strong>.</p>
+<p>Sa norme est définie par</p>
+<p><span class="math display">\[
+\|\ell\|
+=
+\sup_{\|x\|\leq1}
+|\ell(x)|.
+\]</span></p>
+<p>De manière équivalente,</p>
+<p><span class="math display">\[
+\|\ell\|
+=
+\sup_{x\neq0}
+\frac{|\ell(x)|}{\|x\|}.
+\]</span></p>
+<p>C’est la plus petite constante <span class="math inline">\(C\)</span> telle que</p>
+<p><span class="math display">\[
+|\ell(x)|
+\leq
+C\|x\|.
+\]</span></p>
+<p>La norme duale mesure la sensibilité maximale de l’instrument linéaire sur les états de norme unité.</p>
+</section>
+<section id="exemple-la-moyenne-comme-forme-linéaire" class="level1">
+<h1>Exemple : la moyenne comme forme linéaire</h1>
+<p>Sur <span class="math inline">\(L^p([0,1])\)</span>, considérons</p>
+<p><span class="math display">\[
+\ell(f)
+=
+\int_0^1 f(x)\,dx.
+\]</span></p>
+<p>Pour <span class="math inline">\(1\leq p\leq\infty\)</span>, cette forme est continue.</p>
+<p>Si <span class="math inline">\(q\)</span> est l’exposant conjugué de <span class="math inline">\(p\)</span>, Hölder donne</p>
+<p><span class="math display">\[
+|\ell(f)|
+=
+\left|
+\int_0^1 f(x)\cdot1\,dx
+\right|
+\leq
+\|f\|_p\|1\|_q.
+\]</span></p>
+<p>Comme l’intervalle a une mesure égale à <span class="math inline">\(1\)</span>,</p>
+<p><span class="math display">\[
+\|1\|_q=1,
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+|\ell(f)|
+\leq
+\|f\|_p.
+\]</span></p>
+<p>En prenant <span class="math inline">\(f=1\)</span>, on voit que</p>
+<p><span class="math display">\[
+\|\ell\|=1.
+\]</span></p>
+<p>La moyenne est donc une mesure linéaire continue.</p>
+</section>
+<section id="exemple-intégrer-contre-un-profil-test" class="level1">
+<h1>Exemple : intégrer contre un profil test</h1>
+<p>Soit <span class="math inline">\(g\in L^q(X,\mu)\)</span>, avec</p>
+<p><span class="math display">\[
+\frac1p+\frac1q=1.
+\]</span></p>
+<p>On définit</p>
+<p><span class="math display">\[
+\ell_g(f)
+=
+\int_X g(x)f(x)\,d\mu(x)
+\]</span></p>
+<p>dans le cas réel, ou avec la conjugaison appropriée dans le cas complexe.</p>
+<p>Hölder donne</p>
+<p><span class="math display">\[
+|\ell_g(f)|
+\leq
+\|g\|_q\|f\|_p.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\ell_g\in(L^p)^*.
+\]</span></p>
+<p>Sous des hypothèses usuelles sur l’espace mesuré, tout élément du dual de <span class="math inline">\(L^p\)</span>, pour</p>
+<p><span class="math display">\[
+1&lt;p&lt;\infty,
+\]</span></p>
+<p>s’obtient de cette manière :</p>
+<p><span class="math display">\[
+(L^p)^*
+\simeq
+L^q.
+\]</span></p>
+</section>
+<section id="le-dual-dépend-de-la-norme" class="level1">
+<h1>Le dual dépend de la norme</h1>
+<p>Une même formule peut être continue pour une norme et discontinue pour une autre.</p>
+<section id="évaluation-ponctuelle-sur-les-fonctions-continues" class="level2">
+<h2 class="anchored" data-anchor-id="évaluation-ponctuelle-sur-les-fonctions-continues">Évaluation ponctuelle sur les fonctions continues</h2>
+<p>Sur</p>
+<p><span class="math display">\[
+C([0,1])
+\]</span></p>
+<p>muni de la norme uniforme,</p>
+<p><span class="math display">\[
+\|f\|_\infty
+=
+\sup_{x\in[0,1]}|f(x)|,
+\]</span></p>
+<p>fixons <span class="math inline">\(x_0\in[0,1]\)</span> et définissons</p>
+<p><span class="math display">\[
+\delta_{x_0}(f)=f(x_0).
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+|\delta_{x_0}(f)|
+\leq
+\|f\|_\infty.
+\]</span></p>
+<p>L’évaluation en un point est donc continue, et</p>
+<p><span class="math display">\[
+\|\delta_{x_0}\|=1.
+\]</span></p>
+</section>
+<section id="la-même-évaluation-sur-l2" class="level2">
+<h2 class="anchored" data-anchor-id="la-même-évaluation-sur-l2">La même évaluation sur <span class="math inline">\(L^2\)</span></h2>
+<p>Dans <span class="math inline">\(L^2([0,1])\)</span>, la valeur <span class="math inline">\(f(x_0)\)</span> n’est pas intrinsèquement définie, car un élément de <span class="math inline">\(L^2\)</span> est une classe de fonctions égales presque partout.</p>
+<p>On peut modifier une fonction en un point sans changer son élément de <span class="math inline">\(L^2\)</span>.</p>
+<p>L’évaluation ponctuelle ne définit donc pas une forme linéaire sur <span class="math inline">\(L^2\)</span>.</p>
+<p>Cette observation prépare directement la théorie des distributions et des bases impropres.</p>
+</section>
+<section id="la-dérivée-en-un-point" class="level2">
+<h2 class="anchored" data-anchor-id="la-dérivée-en-un-point">La dérivée en un point</h2>
+<p>Sur <span class="math inline">\(C^1([0,1])\)</span> muni de la norme</p>
+<p><span class="math display">\[
+\|f\|_{C^1}
+=
+\|f\|_\infty+\|f'\|_\infty,
+\]</span></p>
+<p>l’application</p>
+<p><span class="math display">\[
+f\longmapsto f'(0)
+\]</span></p>
+<p>est continue.</p>
+<p>En revanche, si l’on munit le même espace seulement de la norme uniforme <span class="math inline">\(\|\cdot\|_\infty\)</span>, cette forme n’est pas continue.</p>
+<p>Par exemple,</p>
+<p><span class="math display">\[
+f_n(x)=\frac{\sin(nx)}{n}
+\]</span></p>
+<p>vérifie</p>
+<p><span class="math display">\[
+\|f_n\|_\infty\leq\frac1n\longrightarrow0,
+\]</span></p>
+<p>mais</p>
+<p><span class="math display">\[
+f_n'(0)=1.
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled" title="La topologie choisit les mesures admissibles">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>La topologie choisit les mesures admissibles
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le dual n’est pas attaché uniquement à l’ensemble des vecteurs.</p>
+<p>Il dépend de la manière dont on définit les petites perturbations, donc de la norme ou de la topologie.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="le-dual-est-toujours-complet" class="level1">
+<h1>Le dual est toujours complet</h1>
+<div class="callout callout-style-default callout-important callout-titled" title="Théorème">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Théorème
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour tout espace normé <span class="math inline">\(X\)</span>, le dual topologique <span class="math inline">\(X^*\)</span> est un espace de Banach.</p>
+<p>Cela reste vrai même si <span class="math inline">\(X\)</span> n’est pas complet.</p>
+</div>
+</div>
+<section id="idée-de-la-preuve" class="level2">
+<h2 class="anchored" data-anchor-id="idée-de-la-preuve">Idée de la preuve</h2>
+<p>Soit <span class="math inline">\((\ell_n)\)</span> une suite de Cauchy dans <span class="math inline">\(X^*\)</span>.</p>
+<p>Pour tout <span class="math inline">\(x\in X\)</span>,</p>
+<p><span class="math display">\[
+|\ell_n(x)-\ell_m(x)|
+\leq
+\|\ell_n-\ell_m\|\,\|x\|.
+\]</span></p>
+<p>La suite numérique <span class="math inline">\((\ell_n(x))\)</span> est donc de Cauchy dans <span class="math inline">\(\mathbb K\)</span>.</p>
+<p>Comme <span class="math inline">\(\mathbb R\)</span> et <span class="math inline">\(\mathbb C\)</span> sont complets, on peut définir</p>
+<p><span class="math display">\[
+\ell(x)
+=
+\lim_{n\to\infty}\ell_n(x).
+\]</span></p>
+<p>La limite ponctuelle <span class="math inline">\(\ell\)</span> est linéaire.</p>
+<p>Comme une suite de Cauchy est bornée dans <span class="math inline">\(X^*\)</span>, il existe <span class="math inline">\(M\)</span> tel que</p>
+<p><span class="math display">\[
+\|\ell_n\|\leq M
+\]</span></p>
+<p>pour tout <span class="math inline">\(n\)</span>. En passant à la limite,</p>
+<p><span class="math display">\[
+|\ell(x)|
+\leq
+M\|x\|.
+\]</span></p>
+<p>Donc <span class="math inline">\(\ell\)</span> est continue.</p>
+<p>Enfin, on montre que</p>
+<p><span class="math display">\[
+\|\ell_n-\ell\|
+\longrightarrow0.
+\]</span></p>
+<p>La complétude vient ici de celle du corps scalaire, et non de celle de l’espace de départ.</p>
+</section>
+</section>
+<section id="en-dimension-finie-tout-se-simplifie" class="level1">
+<h1>En dimension finie, tout se simplifie</h1>
+<p>Si <span class="math inline">\(V\)</span> est de dimension finie sur <span class="math inline">\(\mathbb R\)</span> ou <span class="math inline">\(\mathbb C\)</span> :</p>
+<ul>
+<li>toutes les normes sur <span class="math inline">\(V\)</span> sont équivalentes ;</li>
+<li>toute application linéaire est continue ;</li>
+<li>le dual algébrique et le dual topologique coïncident ;</li>
+<li><span class="math inline">\(V\)</span> et <span class="math inline">\(V^*\)</span> sont complets ;</li>
+<li><span class="math inline">\(\dim V^*=\dim V\)</span>.</li>
+</ul>
+<p>Il faut cependant conserver la distinction conceptuelle entre vecteurs et covecteurs.</p>
+</section>
+<section id="le-bidual" class="level1">
+<h1>Le bidual</h1>
+<p>Le dual de <span class="math inline">\(X^*\)</span> est noté</p>
+<p><span class="math display">\[
+X^{**}.
+\]</span></p>
+<p>Tout vecteur <span class="math inline">\(x\in X\)</span> définit une forme linéaire sur <span class="math inline">\(X^*\)</span> :</p>
+<p><span class="math display">\[
+J(x)(\ell)=\ell(x).
+\]</span></p>
+<p>On obtient une application canonique</p>
+<p><span class="math display">\[
+J:X\longrightarrow X^{**}.
+\]</span></p>
+<p>Cette application ne demande aucun produit scalaire.</p>
+<p>Un espace de Banach est dit <strong>réflexif</strong> si</p>
+<p><span class="math display">\[
+J(X)=X^{**}.
+\]</span></p>
+<p>Les espaces <span class="math inline">\(L^p\)</span> pour</p>
+<p><span class="math display">\[
+1&lt;p&lt;\infty
+\]</span></p>
+<p>sont réflexifs.</p>
+<p>En revanche, <span class="math inline">\(L^1\)</span> et <span class="math inline">\(L^\infty\)</span> ne le sont généralement pas.</p>
+</section>
+<section id="hahnbanach-il-existe-assez-de-mesures-linéaires" class="level1">
+<h1>Hahn–Banach : il existe assez de mesures linéaires</h1>
+<p>Le théorème de Hahn–Banach affirme qu’une forme linéaire continue définie sur un sous-espace peut être prolongée à tout l’espace sans augmenter sa norme.</p>
+<p>Une conséquence fondamentale est :</p>
+<p>Si <span class="math inline">\(x\neq0\)</span>, il existe <span class="math inline">\(\ell\in X^*\)</span> telle que</p>
+<p><span class="math display">\[
+\ell(x)\neq0.
+\]</span></p>
+<p>Les formes linéaires continues sont donc assez nombreuses pour distinguer les vecteurs.</p>
+<p>Plus précisément,</p>
+<p><span class="math display">\[
+\boxed{
+\|x\|
+=
+\sup_{\|\ell\|\leq1}
+|\ell(x)|.
+}
+\]</span></p>
+<p>Un vecteur peut donc être compris par l’ensemble de toutes les mesures continues que l’on peut effectuer sur lui.</p>
+</section>
+<section id="le-cas-particulier-des-espaces-de-hilbert" class="level1">
+<h1>Le cas particulier des espaces de Hilbert</h1>
+<p>Dans un espace de Hilbert <span class="math inline">\(H\)</span>, le produit scalaire permet de transformer tout vecteur <span class="math inline">\(h\)</span> en une forme linéaire continue.</p>
+<p>Avec la convention où le produit scalaire est linéaire dans la seconde variable, on pose</p>
+<p><span class="math display">\[
+\ell_h(f)
+=
+\langle h,f\rangle.
+\]</span></p>
+<p>Cauchy–Schwarz donne</p>
+<p><span class="math display">\[
+|\ell_h(f)|
+\leq
+\|h\|\,\|f\|.
+\]</span></p>
+<p>Le résultat profond est que toutes les formes linéaires continues sont de cette forme.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Théorème de représentation de Riesz">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Théorème de représentation de Riesz
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Soit <span class="math inline">\(H\)</span> un espace de Hilbert réel ou complexe.</p>
+<p>Pour toute forme linéaire continue</p>
+<p><span class="math display">\[
+\ell\in H^*,
+\]</span></p>
+<p>il existe un unique vecteur <span class="math inline">\(h\in H\)</span> tel que</p>
+<p><span class="math display">\[
+\boxed{
+\ell(f)=\langle h,f\rangle
+}
+\]</span></p>
+<p>pour tout <span class="math inline">\(f\in H\)</span>.</p>
+<p>De plus,</p>
+<p><span class="math display">\[
+\|\ell\|=\|h\|.
+\]</span></p>
+</div>
+</div>
+<p>Dans un espace de Hilbert, chaque mesure linéaire continue est représentée par un vecteur unique.</p>
+<p>Mais cette identification utilise le produit scalaire. Elle n’existe pas dans un espace de Banach général.</p>
+</section>
+<section id="idée-géométrique-de-la-preuve-de-riesz" class="level1">
+<h1>Idée géométrique de la preuve de Riesz</h1>
+<p>Supposons <span class="math inline">\(\ell\neq0\)</span> et considérons son noyau</p>
+<p><span class="math display">\[
+N=\ker\ell.
+\]</span></p>
+<p>Comme <span class="math inline">\(\ell\)</span> est continue, <span class="math inline">\(N\)</span> est fermé.</p>
+<p>Le théorème de projection donne</p>
+<p><span class="math display">\[
+H=N\oplus N^\perp.
+\]</span></p>
+<p>Comme <span class="math inline">\(\ell\)</span> n’est pas nulle, <span class="math inline">\(N^\perp\)</span> est de dimension <span class="math inline">\(1\)</span>.</p>
+<p>Choisissons <span class="math inline">\(u\neq0\)</span> dans <span class="math inline">\(N^\perp\)</span>.</p>
+<p>Tout <span class="math inline">\(f\in H\)</span> se décompose en</p>
+<p><span class="math display">\[
+f=n+\lambda u,
+\]</span></p>
+<p>avec <span class="math inline">\(n\in N\)</span>.</p>
+<p>Alors</p>
+<p><span class="math display">\[
+\ell(f)=\lambda\ell(u),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\langle u,f\rangle
+=
+\lambda\|u\|^2.
+\]</span></p>
+<p>En choisissant un multiple approprié de <span class="math inline">\(u\)</span>, on obtient le vecteur représentant <span class="math inline">\(\ell\)</span>.</p>
+</section>
+<section id="du-ket-au-bra" class="level1">
+<h1>Du ket au bra</h1>
+<p>En mécanique quantique, un vecteur de l’espace de Hilbert est noté</p>
+<p><span class="math display">\[
+|\psi\rangle.
+\]</span></p>
+<p>Le théorème de Riesz lui associe une forme linéaire continue</p>
+<p><span class="math display">\[
+\langle\psi|.
+\]</span></p>
+<p>Cette forme agit sur un autre ket <span class="math inline">\(|\phi\rangle\)</span> par</p>
+<p><span class="math display">\[
+\langle\psi|\phi\rangle.
+\]</span></p>
+<p>Avec la convention physique, le passage</p>
+<p><span class="math display">\[
+|\psi\rangle
+\longmapsto
+\langle\psi|
+\]</span></p>
+<p>est antilinéaire :</p>
+<p><span class="math display">\[
+\alpha|\psi\rangle+\beta|\chi\rangle
+\longmapsto
+\overline\alpha\langle\psi|
++
+\overline\beta\langle\chi|.
+\]</span></p>
+<p>Un bra n’est donc pas simplement « un ket écrit à l’envers ».</p>
+<p>C’est une forme linéaire continue obtenue à partir d’un ket par le théorème de Riesz.</p>
+</section>
+<section id="une-amplitude-est-une-mesure-linéaire" class="level1">
+<h1>Une amplitude est une mesure linéaire</h1>
+<p>Fixons un état normalisé</p>
+<p><span class="math display">\[
+|u\rangle.
+\]</span></p>
+<p>L’application</p>
+<p><span class="math display">\[
+|\psi\rangle
+\longmapsto
+\langle u|\psi\rangle
+\]</span></p>
+<p>est une forme linéaire continue.</p>
+<p>Elle extrait la composante de <span class="math inline">\(|\psi\rangle\)</span> dans la direction <span class="math inline">\(|u\rangle\)</span>.</p>
+<p>La probabilité associée est</p>
+<p><span class="math display">\[
+|\langle u|\psi\rangle|^2.
+\]</span></p>
+<p>Le bra fournit l’amplitude ; le module carré fournit la probabilité.</p>
+<p>Il faut toutefois éviter une confusion :</p>
+<ul>
+<li>un bra est une forme linéaire ;</li>
+<li>une observable quantique est un opérateur.</li>
+</ul>
+</section>
+<section id="le-dual-de-lp" class="level1">
+<h1>Le dual de <span class="math inline">\(L^p\)</span></h1>
+<p>Pour</p>
+<p><span class="math display">\[
+1&lt;p&lt;\infty
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\frac1p+\frac1q=1,
+\]</span></p>
+<p>une fonction <span class="math inline">\(g\in L^q\)</span> définit</p>
+<p><span class="math display">\[
+\ell_g(f)
+=
+\int_X \overline{g(x)}f(x)\,d\mu(x).
+\]</span></p>
+<p>Sous des hypothèses usuelles sur l’espace mesuré,</p>
+<p><span class="math display">\[
+\boxed{
+(L^p)^*
+\simeq
+L^q.
+}
+\]</span></p>
+<p>Le cas <span class="math inline">\(p=2\)</span> est particulier car</p>
+<p><span class="math display">\[
+q=2.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+(L^2)^*\simeq L^2.
+\]</span></p>
+<p>Pour <span class="math inline">\(L^1\)</span>, le dual est, dans les cadres usuels,</p>
+<p><span class="math display">\[
+(L^1)^*\simeq L^\infty.
+\]</span></p>
+<p>En revanche, le dual de <span class="math inline">\(L^\infty\)</span> est généralement plus grand que <span class="math inline">\(L^1\)</span>.</p>
+</section>
+<section id="un-exemple-décisif-lévaluation-nest-pas-dans-le-dual-de-l2" class="level1">
+<h1>Un exemple décisif : l’évaluation n’est pas dans le dual de <span class="math inline">\(L^2\)</span></h1>
+<p>On aimerait parfois écrire</p>
+<p><span class="math display">\[
+\delta_{x_0}(f)=f(x_0).
+\]</span></p>
+<p>Mais cette expression ne définit pas un élément de</p>
+<p><span class="math display">\[
+(L^2)^*.
+\]</span></p>
+<p>Premièrement, la valeur ponctuelle n’est pas définie sur une classe d’équivalence <span class="math inline">\(L^2\)</span>.</p>
+<p>Deuxièmement, il n’existe pas de constante <span class="math inline">\(C\)</span> telle que</p>
+<p><span class="math display">\[
+|f(x_0)|
+\leq
+C\|f\|_2
+\]</span></p>
+<p>pour toutes les fonctions régulières considérées.</p>
+<p>L’évaluation ponctuelle est trop singulière pour être continue sur <span class="math inline">\(L^2\)</span>.</p>
+<p>Pour la conserver, il faudra choisir un espace de fonctions plus régulier et considérer son dual.</p>
+<p>C’est précisément ce qui conduira aux distributions.</p>
+</section>
+<section id="annihilateurs-et-information-invisible" class="level1">
+<h1>Annihilateurs et information invisible</h1>
+<p>Pour une partie <span class="math inline">\(M\subset X\)</span>, on définit son annihilateur</p>
+<p><span class="math display">\[
+M^\perp
+=
+\left\{
+\ell\in X^*:
+\ell(m)=0
+\text{ pour tout }m\in M
+\right\}.
+\]</span></p>
+<p>Il s’agit de l’ensemble des mesures linéaires qui ne voient aucun élément de <span class="math inline">\(M\)</span>.</p>
+<p>Ces constructions généralisent l’orthogonalité sans supposer de produit scalaire.</p>
+<p>Elles sont utiles pour :</p>
+<ul>
+<li>décrire des contraintes ;</li>
+<li>caractériser des sous-espaces ;</li>
+<li>formuler des conditions faibles ;</li>
+<li>étudier des quotients ;</li>
+<li>comprendre quelles informations une famille de mesures ne détecte pas.</li>
+</ul>
+</section>
+<section id="pourquoi-la-convergence-faible-utilise-le-dual" class="level1">
+<h1>Pourquoi la convergence faible utilise le dual</h1>
+<p>Une suite <span class="math inline">\((x_n)\)</span> converge faiblement vers <span class="math inline">\(x\)</span> si</p>
+<p><span class="math display">\[
+\ell(x_n)
+\longrightarrow
+\ell(x)
+\]</span></p>
+<p>pour toute forme linéaire continue</p>
+<p><span class="math display">\[
+\ell\in X^*.
+\]</span></p>
+<p>On écrit</p>
+<p><span class="math display">\[
+x_n\rightharpoonup x.
+\]</span></p>
+<p>La convergence faible signifie donc :</p>
+<blockquote class="blockquote">
+<p>Toutes les mesures linéaires continues donnent asymptotiquement le même résultat sur <span class="math inline">\(x_n\)</span> et sur <span class="math inline">\(x\)</span>.</p>
+</blockquote>
+<p>Le dual détermine ainsi ce que signifie observer un vecteur sans exiger une convergence en norme.</p>
+</section>
+<section id="pourquoi-ces-concepts-sont-apparus-historiquement" class="level1">
+<h1>Pourquoi ces concepts sont apparus historiquement</h1>
+<section id="les-coordonnées-duales-avant-le-mot-dual" class="level2">
+<h2 class="anchored" data-anchor-id="les-coordonnées-duales-avant-le-mot-dual">Les coordonnées duales avant le mot « dual »</h2>
+<p>Les formes linéaires apparaissent implicitement dès que l’on étudie des équations linéaires, des plans, des contraintes ou des travaux virtuels.</p>
+<p>Une équation</p>
+<p><span class="math display">\[
+a_1x^1+\cdots+a_nx^n=0
+\]</span></p>
+<p>ne décrit pas un vecteur, mais une forme linéaire dont le noyau est un hyperplan.</p>
+</section>
+<section id="mécanique-analytique-et-différentielles" class="level2">
+<h2 class="anchored" data-anchor-id="mécanique-analytique-et-différentielles">Mécanique analytique et différentielles</h2>
+<p>Dans la mécanique de Lagrange, les forces généralisées, les travaux virtuels et les différentielles de contraintes se comportent naturellement comme des covecteurs.</p>
+<p>La distinction entre vecteurs et formes linéaires devient nécessaire dès que l’on change de coordonnées.</p>
+</section>
+<section id="le-xixe-siècle-matrices-transposées-et-formes" class="level2">
+<h2 class="anchored" data-anchor-id="le-xixe-siècle-matrices-transposées-et-formes">Le XIXe siècle : matrices, transposées et formes</h2>
+<p>Le développement de l’algèbre linéaire, des formes bilinéaires et du calcul tensoriel clarifie progressivement le rôle des espaces duaux.</p>
+<p>La transposée d’une application agit sur les équations et les mesures plutôt que sur les états eux-mêmes.</p>
+</section>
+<section id="riesz-hahn-banach-le-dual-devient-topologique" class="level2">
+<h2 class="anchored" data-anchor-id="riesz-hahn-banach-le-dual-devient-topologique">Riesz, Hahn, Banach : le dual devient topologique</h2>
+<p>Au début du XXe siècle, l’étude des espaces de fonctions oblige à ne retenir que les formes linéaires continues.</p>
+<ul>
+<li>Riesz représente les formes linéaires sur les espaces de Hilbert.</li>
+<li>Hahn et Banach montrent que les formes continues peuvent être prolongées.</li>
+<li>Banach fait du dual un instrument général de l’analyse fonctionnelle.</li>
+</ul>
+</section>
+<section id="la-mécanique-quantique-bras-et-kets" class="level2">
+<h2 class="anchored" data-anchor-id="la-mécanique-quantique-bras-et-kets">La mécanique quantique : bras et kets</h2>
+<p>Dans les années 1920 et 1930, le formalisme quantique transforme la dualité hilbertienne en langage physique.</p>
+<p>Les kets représentent les états. Les bras représentent les amplitudes linéaires associées.</p>
+<p>La notation de Dirac rend visible l’appariement</p>
+<p><span class="math display">\[
+\langle\psi|\phi\rangle,
+\]</span></p>
+<p>mais elle peut masquer la distinction mathématique entre espace et dual si l’on ne sait pas d’où vient le bra.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Le mouvement historique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Le mouvement historique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le chemin a été :</p>
+<p><span class="math display">\[
+\text{équations et contraintes}
+\longrightarrow
+\text{formes linéaires}
+\longrightarrow
+\text{dual topologique}
+\longrightarrow
+\text{représentation de Riesz}
+\longrightarrow
+\text{bras et amplitudes quantiques}.
+\]</span></p>
+</div>
+</div>
+</section>
+</section>
+<section id="pièges-fréquents" class="level1">
+<h1>Pièges fréquents</h1>
+<div class="callout callout-style-default callout-warning callout-titled" title="1. Identifier automatiquement un vecteur à un covecteur">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Identifier automatiquement un vecteur à un covecteur
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cette identification exige un produit scalaire ou une métrique.</p>
+<p>Sans structure supplémentaire, <span class="math inline">\(V\)</span> et <span class="math inline">\(V^*\)</span> sont distincts.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="2. Croire qu’un bra est seulement un ket transposé">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Croire qu’un bra est seulement un ket transposé
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dans un espace complexe, le passage du ket au bra implique une conjugaison complexe.</p>
+<p>Il est antilinéaire.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="3. Confondre dual algébrique et dual topologique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Confondre dual algébrique et dual topologique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En dimension infinie, toutes les formes linéaires ne sont pas continues.</p>
+<p>L’analyse fonctionnelle utilise généralement le dual topologique.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="4. Oublier que le dual dépend de la norme">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Oublier que le dual dépend de la norme
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’évaluation en un point est continue sur <span class="math inline">\(C([0,1])\)</span> muni de la norme uniforme, mais elle n’est pas définie sur <span class="math inline">\(L^2([0,1])\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="5. Penser que $X$ doit être complet pour que $X^*$ le soit">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Penser que <span class="math inline">\(X\)</span> doit être complet pour que <span class="math inline">\(X^*\)</span> le soit
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le dual d’un espace normé est toujours complet, même si l’espace de départ ne l’est pas.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="6. Écrire $(L^\infty)^*=L^1$ sans précaution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Écrire <span class="math inline">\((L^\infty)^*=L^1\)</span> sans précaution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le dual de <span class="math inline">\(L^\infty\)</span> est généralement strictement plus grand que <span class="math inline">\(L^1\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="7. Confondre forme linéaire et opérateur">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Confondre forme linéaire et opérateur
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une forme linéaire envoie un vecteur vers un scalaire.</p>
+<p>Un opérateur envoie généralement un vecteur vers un autre vecteur.</p>
+</div>
+</div>
+</section>
+<section id="mini-lab-base-duale-et-changement-de-coordonnées" class="level1">
+<h1>Mini-lab : base duale et changement de coordonnées</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Les vecteurs de base sont les colonnes de A.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.array([</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">1.0</span>],</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">3.0</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Les covecteurs de la base duale sont les lignes de A^{-1}.</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>A_inv <span class="op">=</span> np.linalg.inv(A)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Matrice de la base :"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Covecteurs de la base duale :"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A_inv)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Appariements e^i(e_j) :"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A_inv <span class="op">@</span> A)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le produit matriciel doit donner la matrice identité.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="fl">5.0</span>, <span class="fl">4.0</span>])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>coordonnees_par_resolution <span class="op">=</span> np.linalg.solve(A, v)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>coordonnees_par_dualite <span class="op">=</span> A_inv <span class="op">@</span> v</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Coordonnées par résolution :"</span>, coordonnees_par_resolution)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Coordonnées lues par la base duale :"</span>, coordonnees_par_dualite)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La base duale est précisément l’instrument qui extrait les coordonnées dans la base choisie.</p>
+</section>
+<section id="ce-quil-faut-retenir" class="level1">
+<h1>Ce qu’il faut retenir</h1>
+<p>Le dual d’un espace vectoriel rassemble les manières linéaires de produire un scalaire à partir d’un vecteur.</p>
+<ul>
+<li>Un vecteur représente un état ou une variation.</li>
+<li>Un covecteur représente une mesure linéaire, un travail ou une contrainte.</li>
+<li>En dimension finie, le dual a la même dimension que l’espace initial.</li>
+<li>Cette égalité de dimensions ne fournit pas d’identification canonique.</li>
+<li>En dimension infinie, il faut distinguer le dual algébrique du dual topologique.</li>
+<li>Une forme linéaire continue est stable sous les approximations définies par la norme.</li>
+<li>La norme duale mesure sa sensibilité maximale.</li>
+<li>Le dual topologique est toujours complet, même si l’espace de départ ne l’est pas.</li>
+<li>Le théorème de Hahn–Banach garantit qu’il existe assez de formes continues pour séparer les vecteurs.</li>
+<li>Dans un espace de Hilbert, le théorème de Riesz représente toute forme continue par un vecteur unique.</li>
+<li>Le bra associé à un ket est cette forme linéaire de Riesz.</li>
+<li>La convergence faible est définie par ce que voient toutes les formes du dual.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Comprendre un espace, ce n’est pas seulement connaître ses vecteurs. C’est connaître toutes les mesures continues capables de les distinguer.</strong></p>
+</blockquote>
+</section>
+<section id="vers-les-autres-fiches" class="level1">
+<h1>Vers les autres fiches</h1>
+<p>Cette fiche prolonge directement :</p>
+<ul>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html">Mesurer l’écart : les espaces <span class="math inline">\(L^p\)</span></a> ;</li>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html">Pourquoi <span class="math inline">\(L^2\)</span> est un espace de Hilbert</a>.</li>
+</ul>
+<p>Elle mène naturellement vers :</p>
+<ul>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html">Les distributions</a>, où les objets généralisés seront des formes linéaires continues sur un espace de fonctions tests ;</li>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html">Les bases impropres <span class="math inline">\(|x\rangle\)</span> et <span class="math inline">\(|p\rangle\)</span></a>, où l’évaluation ponctuelle réapparaîtra dans un dual plus large que <span class="math inline">\(L^2\)</span> ;</li>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html">Fourier</a> ;</li>
+<li><strong>La différentielle</strong>, où <span class="math inline">\(df_x\)</span> sera interprétée comme un covecteur ;</li>
+<li><strong>Opérateurs et domaines</strong>, où l’application duale conduira à l’adjoint ;</li>
+<li><strong>Dérivées faibles et Sobolev</strong>.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Question à emporter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Question à emporter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lorsque vous rencontrez une grandeur scalaire dépendant d’un état, demandez :</p>
+<blockquote class="blockquote">
+<p><strong>Cette grandeur est-elle une fonction quelconque de l’état, ou une forme linéaire continue ?</strong></p>
+</blockquote>
+<p>Dans le second cas, elle appartient au dual et peut être étudiée par toute la géométrie de l’analyse fonctionnelle.</p>
+</div>
+</div>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li>H. Brezis, <em>Functional Analysis, Sobolev Spaces and Partial Differential Equations</em>.</li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>.</li>
+<li>W. Rudin, <em>Functional Analysis</em>.</li>
+<li>F. Riesz et B. Sz.-Nagy, <em>Functional Analysis</em>.</li>
+<li>S. Banach, <em>Théorie des opérations linéaires</em>.</li>
+<li>P. A. M. Dirac, <em>The Principles of Quantum Mechanics</em>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

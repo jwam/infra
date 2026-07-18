@@ -1,0 +1,3415 @@
+---
+title: "Mathématiques pour physiciens"
+subtitle: "Carnets ENS — apprendre à rendre les calculs légitimes"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+lang: fr
+---
+
+[← Retour au Semestre 1](../index.qmd){.nav-return}
+
+::: {.hero-block}
+La physique ne manque pas de formules. Elle manque parfois d'un langage assez solide pour dire quand une limite existe, quand une intégrale peut être échangée avec une somme, ce que signifie une source ponctuelle, ou en quel sens un opérateur possède des « vecteurs propres » qui ne sont pas des vecteurs ordinaires.
+
+Ce carnet suit la naissance de ces langages. Il ne présente pas les mathématiques comme un catalogue d'outils, mais comme une suite de réponses à des obstacles rencontrés par la physique.
+:::
+
+# Lire le cours comme une architecture
+
+La page officielle du cours annonce cinq grands territoires : analyse dans $\mathbb{R}^n$, théorie de la mesure, probabilités, analyse complexe et analyse fonctionnelle. Elle précise un double objectif : donner les techniques qu'un physicien doit maîtriser et permettre ensuite des approfondissements autonomes. Le cours est obligatoire en L3, vaut 9 ECTS, et suppose essentiellement le bagage de classes préparatoires scientifiques.
+
+Cette description est volontairement large. Elle dit moins *quels théorèmes seront récités* que *quel type d'autonomie mathématique est recherché*. Une ancienne lignée de notes de « Mathématiques pour physiciens » conservée par le département — notamment le cours de Jean-Bernard Zuber — éclaire cet esprit : partir des convergences et de l'intégration, faire apparaître les distributions et Fourier à partir de problèmes physiques, puis passer aux probabilités et à l'analyse complexe. Ce document historique ne doit pas être confondu avec un syllabus contractuel de l'année en cours ; il révèle néanmoins une tradition pédagogique très nette.
+
+Les cinq blocs officiels peuvent ainsi se lire comme cinq permissions que l'on cherche à acquérir :
+
+1. **Passer à la limite sans perdre l'objet physique.**
+2. **Intégrer des fonctions irrégulières et comparer des notions de taille.**
+3. **Traiter les sources ponctuelles, les chocs et les modes continus.**
+4. **Transformer un problème en choisissant la représentation où il devient simple.**
+5. **Contrôler les espaces de fonctions et les opérateurs qui agissent sur eux.**
+
+Le fil conducteur sera donc moins « quelle formule faut-il connaître ? » que :
+
+> **Quelle opération voudrait-on effectuer, pourquoi est-elle dangereuse, et quelle structure mathématique la rend légitime ?**
+
+::: {.callout-note title="Repères officiels"}
+- [Page actuelle du cours « Mathématiques pour physiciens »](https://www.phys.ens.psl.eu/fr/cours/mathematiques-pour-physiciens)
+- [Notes historiques de J.-B. Zuber](https://www.phys.ens.psl.eu/sites/default/files/2024-09/zuber_maths_pour_physiciens.pdf)
+
+La première source décrit le cours actuel à grands traits. La seconde sert ici de repère historique et pédagogique, non de programme garanti.
+:::
+
+## Une carte des dépendances
+
+```{mermaid}
+flowchart LR
+  limits["Convergences"] --> measure["Mesure et intégration"]
+  measure --> lp["Espaces Lp"]
+  lp --> hilbert["Hilbert et dualité"]
+  measure --> prob["Probabilités"]
+  measure --> dist["Distributions"]
+  dist --> fourier["Fourier"]
+  hilbert --> fourier
+  fourier --> spectrum["Opérateurs et spectre"]
+  complex["Analyse complexe"] --> fourier
+  complex --> green["Résidus et fonctions de Green"]
+  spectrum --> green
+  diff["Calcul différentiel dans Rn"] --> jac["Jacobiennes et variations"]
+  jac --> prob
+  jac --> continuum["Milieux continus"]
+  lp --> sobolev["Sobolev et convergence faible"]
+  sobolev --> continuum
+```
+
+Cette carte n'est pas un ordre rigide. Elle montre plutôt pourquoi certaines notions réapparaissent sans cesse. La mesure donne naissance à $L^p$ et aux probabilités ; $L^2$ apporte une géométrie ; Fourier exploite cette géométrie ; les distributions étendent Fourier aux objets trop singuliers ; les opérateurs et leur spectre formalisent enfin la notion physique de mode.
+
+# 1. Avant les fonctions : quelle géométrie pour les objets physiques ?
+
+## La leçon de la dimension finie
+
+Un vecteur de $\mathbb{R}^n$ peut être additionné, multiplié par un scalaire et mesuré par une norme. Une matrice agit sur lui. Un produit scalaire permet de parler d'angle, d'orthogonalité et de projection.
+
+La tentation naturelle consiste à traiter une fonction de la même manière. Après tout, deux fonctions s'additionnent et se multiplient par un nombre. Mais dès que l'espace devient infini-dimensionnel, les habitudes de $\mathbb{R}^n$ cessent d'être automatiquement vraies.
+
+En dimension finie :
+
+- toutes les normes définissent la même notion de convergence ;
+- toute application linéaire est continue ;
+- tout sous-ensemble fermé et borné est compact ;
+- une suite de Cauchy converge dans l'espace ;
+- un opérateur auto-adjoint possède une base orthonormée de vecteurs propres.
+
+En dimension infinie, chacune de ces phrases doit être réexaminée.
+
+Considérons par exemple l'espace $\ell^2$ des suites complexes $(u_n)_{n\geq 1}$ telles que
+
+$$
+\sum_{n=1}^{\infty}|u_n|^2<\infty.
+$$
+
+Les vecteurs de la base canonique
+
+$$
+e_1=(1,0,0,\ldots),\qquad
+e_2=(0,1,0,\ldots),\qquad \ldots
+$$
+
+sont tous de norme $1$, mais
+
+$$
+\|e_n-e_m\|_{\ell^2}=\sqrt{2}
+\qquad (n\neq m).
+$$
+
+La suite $(e_n)$ reste donc dans la boule unité sans posséder de sous-suite convergente. **La boule unité fermée n'est pas compacte.** C'est le premier avertissement : en dimension infinie, être borné ne suffit plus à empêcher une suite de « fuir » en changeant sans cesse de direction.
+
+## Norme, distance et complétude
+
+Une norme sur un espace vectoriel $E$ est une application $x\mapsto \|x\|$ telle que
+
+$$
+\|x\|\geq 0,\qquad
+\|x\|=0\Longleftrightarrow x=0,
+$$
+
+$$
+\|\lambda x\|=|\lambda|\,\|x\|,
+\qquad
+\|x+y\|\leq \|x\|+\|y\|.
+$$
+
+Elle définit une distance $d(x,y)=\|x-y\|$. On peut alors parler de suites convergentes et de suites de Cauchy. Une suite $(x_n)$ est de Cauchy lorsque ses termes finissent par être arbitrairement proches les uns des autres :
+
+$$
+\forall \varepsilon>0,\quad
+\exists N,\quad
+m,n\geq N\Longrightarrow \|x_n-x_m\|<\varepsilon.
+$$
+
+Un espace normé est **complet** lorsque toute suite de Cauchy y converge. Un espace normé complet est un espace de **Banach**.
+
+La complétude n'est pas une élégance abstraite. Elle garantit qu'une procédure d'approximation ne fabrique pas, à la limite, un objet qui sort du cadre choisi. Les nombres rationnels constituent l'exemple élémentaire d'un espace non complet : on peut construire une suite de rationnels qui devrait converger vers $\sqrt 2$, mais cette limite n'est pas rationnelle.
+
+En analyse de fonctions, le même danger est omniprésent. On veut approcher une solution d'équation différentielle par des polynômes, des fonctions régulières ou des séries de modes. Il faut un espace assez grand pour contenir la limite.
+
+::: {.callout-tip title="Deux faits à ne pas confondre"}
+1. Tout espace vectoriel normé **de dimension finie** sur $\mathbb{R}$ ou $\mathbb{C}$ est complet.
+2. Le dual topologique $E'$ d'un espace normé quelconque est toujours un Banach, même si $E$ lui-même n'est pas complet.
+
+Le second fait sera utile lorsque l'on introduira les distributions : l'espace sur lequel elles agissent peut être délicat, mais l'idée de « forme linéaire continue » apporte déjà une structure très robuste.
+:::
+
+## Produit scalaire et espaces de Hilbert
+
+Un produit scalaire hermitien sur un espace vectoriel complexe $H$ est une application
+
+$$
+\langle \cdot,\cdot\rangle:H\times H\to\mathbb{C}
+$$
+
+linéaire dans une variable, antilinéaire dans l'autre, positive et définie. Nous adopterons ici la convention
+
+$$
+\langle f,g\rangle
+\quad\text{antilinéaire en }f
+\quad\text{et linéaire en }g.
+$$
+
+La norme associée est
+
+$$
+\|f\|=\sqrt{\langle f,f\rangle}.
+$$
+
+Un espace préhilbertien complet pour cette norme est un **espace de Hilbert**.
+
+En dimension finie, tout espace de Hilbert complexe de dimension $n$ est isométriquement isomorphe à $\mathbb{C}^n$. En dimension infinie séparable, une forme analogue subsiste : tout espace de Hilbert séparable infini-dimensionnel admet une base hilbertienne dénombrable et est isométriquement isomorphe à $\ell^2$. Mais cette affirmation doit être lue avec soin.
+
+Une **base hilbertienne** n'est pas une base algébrique au sens de Hamel. Pour une base orthonormée $(e_n)$, un vecteur $x$ s'écrit
+
+$$
+x=\sum_{n=1}^{\infty}\langle e_n,x\rangle e_n,
+$$
+
+où la série converge en norme. On autorise donc des combinaisons linéaires infinies. La géométrie de Hilbert est précisément ce qui contrôle cette convergence.
+
+Le théorème de Parseval donne
+
+$$
+\|x\|^2=\sum_{n=1}^{\infty}|\langle e_n,x\rangle|^2.
+$$
+
+Ainsi, un espace de Hilbert séparable ressemble à $\ell^2$ non parce que ses éléments sont littéralement des suites, mais parce que leurs coordonnées dans une base orthonormée forment une suite de carré sommable.
+
+## Le dual : mesurer un vecteur par ce qu'il fait
+
+Le dual algébrique $E^\ast$ est l'espace de toutes les applications linéaires de $E$ vers le corps de base. En dimension finie, il a la même dimension que $E$. En dimension infinie, il est immense et contient beaucoup de formes linéaires pathologiques.
+
+En analyse, on retient plutôt le **dual topologique**
+
+$$
+E'=\{\ell:E\to\mathbb{K}\,;\ \ell\text{ linéaire et continue}\}.
+$$
+
+Une forme linéaire $\ell$ est continue si et seulement s'il existe $C\geq 0$ tel que
+
+$$
+|\ell(x)|\leq C\|x\|.
+$$
+
+Sa norme est
+
+$$
+\|\ell\|=\sup_{\|x\|\leq 1}|\ell(x)|.
+$$
+
+Dans un espace de Hilbert, le théorème de représentation de Riesz affirme que toute forme linéaire continue s'écrit de manière unique
+
+$$
+\ell_g(f)=\langle g,f\rangle
+$$
+
+pour un certain $g\in H$.
+
+C'est la source mathématique de la notation de Dirac :
+
+$$
+|g\rangle \in H,
+\qquad
+\langle g|\in H',
+\qquad
+\langle g|f\rangle=\langle g,f\rangle.
+$$
+
+Le produit scalaire identifie donc un ket à un bra. Cette identification est **ant linéaire** avec la convention choisie. Elle est naturelle, mais ce n'est pas une égalité littérale entre deux objets de même type : un ket est un vecteur, un bra est une forme linéaire continue.
+
+## Pourquoi ce chapitre prépare déjà la physique
+
+- En mécanique quantique, les états sont des rayons d'un espace de Hilbert.
+- En mécanique analytique, la différentielle $dS_q$ est naturellement un covecteur.
+- En théorie des champs et en milieux continus, les solutions vivent dans des espaces de fonctions où la complétude et la convergence faible deviennent essentielles.
+- En physique statistique, les observables sont intégrées contre des mesures et peuvent être vues comme des formes linéaires sur des espaces de densités.
+
+Le passage de la dimension finie à la dimension infinie ne consiste donc pas à remplacer des indices discrets par une variable continue. Il oblige à reconstruire soigneusement les notions de convergence, de dualité, de base et d'opérateur.
+
+# 2. Converger : vers quoi, et avec quelle force ?
+
+## Une limite n'est jamais seulement une limite
+
+En physique, on prend constamment des limites :
+
+- nombre de particules $N\to\infty$ ;
+- largeur d'une impulsion $\varepsilon\to 0$ ;
+- pas de discrétisation $h\to 0$ ;
+- temps long $t\to\infty$ ;
+- somme de modes $M\to\infty$.
+
+La notation $f_n\to f$ ne suffit pas. Il faut préciser **où** et **selon quelle notion de proximité**.
+
+### Convergence simple
+
+On dit que $f_n$ converge simplement vers $f$ si
+
+$$
+\forall x,\qquad f_n(x)\longrightarrow f(x).
+$$
+
+Chaque point possède son propre rang à partir duquel l'approximation devient bonne. Cette convergence est faible : elle ne contrôle pas simultanément tous les points.
+
+Exemple classique sur $[0,1]$ :
+
+$$
+f_n(x)=x^n.
+$$
+
+Alors
+
+$$
+f_n(x)\to
+\begin{cases}
+0,&0\leq x<1,\\
+1,&x=1.
+\end{cases}
+$$
+
+Chaque $f_n$ est continue, mais la limite ne l'est pas. La convergence simple ne préserve donc pas la continuité.
+
+### Convergence uniforme
+
+On dit que $f_n$ converge uniformément vers $f$ si
+
+$$
+\|f_n-f\|_\infty
+=
+\sup_x |f_n(x)-f(x)|
+\longrightarrow 0.
+$$
+
+Cette fois, un même rang $N$ convient pour tous les points. Une limite uniforme de fonctions continues est continue.
+
+Pour $f_n(x)=x^n$ sur $[0,1]$, la convergence n'est pas uniforme : une couche de largeur de plus en plus petite subsiste près de $x=1$. Ce phénomène de **couche limite** est un prototype de ce que l'on rencontre en hydrodynamique et dans les perturbations singulières.
+
+### Convergence dans $L^p$
+
+Pour $1\leq p<\infty$,
+
+$$
+f_n\to f\text{ dans }L^p
+\quad\Longleftrightarrow\quad
+\int |f_n-f|^p\to 0.
+$$
+
+L'erreur est contrôlée en moyenne, non point par point. Une grande erreur peut subsister sur un ensemble de petite mesure.
+
+Pour $f_n(x)=x^n$ sur $[0,1]$,
+
+$$
+\|f_n\|_p^p
+=
+\int_0^1 x^{np}\,dx
+=
+\frac{1}{np+1}
+\longrightarrow 0.
+$$
+
+Ainsi $f_n\to 0$ dans tout $L^p$ fini, alors que $f_n(1)=1$ pour tout $n$. La convergence $L^p$ ignore un point isolé, ce qui est cohérent avec la théorie de la mesure.
+
+### Convergence presque partout
+
+On dit que $f_n\to f$ presque partout si la convergence ponctuelle échoue au plus sur un ensemble de mesure nulle.
+
+La convergence dans $L^p$ n'implique pas en général la convergence presque partout de toute la suite, mais elle permet d'extraire une sous-suite qui converge presque partout. Inversement, la convergence presque partout n'implique pas la convergence dans $L^p$ sans contrôle supplémentaire.
+
+### Convergence faible
+
+Dans un espace de Hilbert $H$,
+
+$$
+f_n\rightharpoonup f
+$$
+
+signifie que
+
+$$
+\langle g,f_n\rangle\longrightarrow \langle g,f\rangle
+\qquad
+\text{pour tout }g\in H.
+$$
+
+On ne demande plus que les vecteurs se rapprochent en norme. On demande que toutes les mesures linéaires continues donnent asymptotiquement le même résultat.
+
+Dans $\ell^2$, la suite $(e_n)$ ne converge pas fortement vers $0$, puisque $\|e_n\|=1$. Elle converge pourtant faiblement vers $0$ : pour tout $g=(g_k)\in\ell^2$,
+
+$$
+\langle g,e_n\rangle=\overline{g_n}\longrightarrow 0.
+$$
+
+La masse du vecteur ne disparaît pas ; elle s'échappe vers des coordonnées de plus en plus lointaines.
+
+## Pourquoi les physiciens échangent-ils des limites ?
+
+L'expression
+
+$$
+\lim_{n\to\infty}\int f_n(x)\,dx
+\stackrel{?}{=}
+\int \lim_{n\to\infty}f_n(x)\,dx
+$$
+
+est séduisante, mais fausse sans hypothèse.
+
+Prenons
+
+$$
+f_n(x)=n\,\mathbf 1_{[0,1/n]}(x).
+$$
+
+Pour presque tout $x>0$, $f_n(x)\to 0$. Pourtant,
+
+$$
+\int_0^1 f_n(x)\,dx=1
+$$
+
+pour tout $n$. L'intégrale de la limite vaut $0$, tandis que la limite des intégrales vaut $1$. Une quantité finie s'est concentrée sur un ensemble de largeur nulle. La distribution de Dirac apparaîtra précisément pour décrire cette concentration.
+
+Trois théorèmes jouent alors le rôle de permis de calcul :
+
+- **Convergence monotone** : si $0\leq f_n\uparrow f$, alors $\int f_n\uparrow\int f$.
+- **Lemme de Fatou** : pour $f_n\geq 0$,
+  $$
+  \int \liminf f_n\leq \liminf\int f_n.
+  $$
+- **Convergence dominée** : si $f_n\to f$ presque partout et $|f_n|\leq g$ avec $g\in L^1$, alors
+  $$
+  \int f_n\to\int f.
+  $$
+
+Le dernier théorème formalise une intuition physique : la limite peut être échangée avec l'intégrale si aucune masse ne se concentre ni ne s'échappe de manière incontrôlée.
+
+## Fubini et Tonelli : changer l'ordre d'intégration
+
+Pour une fonction $f(x,y)$, on aimerait écrire
+
+$$
+\int_X\left(\int_Y f(x,y)\,d\nu(y)\right)d\mu(x)
+=
+\int_Y\left(\int_X f(x,y)\,d\mu(x)\right)d\nu(y).
+$$
+
+Deux résultats doivent être distingués.
+
+**Tonelli** s'applique aux fonctions mesurables positives, éventuellement d'intégrale infinie. Il autorise l'échange :
+
+$$
+\int_{X\times Y} f\,d(\mu\otimes\nu)
+=
+\int_X\int_Y f\,d\nu\,d\mu
+=
+\int_Y\int_X f\,d\mu\,d\nu.
+$$
+
+**Fubini** s'applique lorsque $f$ est absolument intégrable :
+
+$$
+\int_{X\times Y}|f|\,d(\mu\otimes\nu)<\infty.
+$$
+
+Cette condition exclut les annulations conditionnelles qui peuvent rendre le résultat dépendant de l'ordre.
+
+::: {.callout-warning title="Piège récurrent"}
+Une série ou une intégrale conditionnellement convergente peut changer de valeur lorsqu'on réordonne les termes ou les intégrations. Avant de permuter une somme, une limite, une dérivée et une intégrale, il faut chercher le théorème qui autorise l'opération.
+:::
+
+## Mini-lab : voir une couche limite
+
+Le code suivant n'est pas nécessaire à la lecture, mais il rend visible la différence entre convergence simple et convergence uniforme.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0.0, 1.0, 1000)
+
+for n in [1, 2, 5, 10, 50, 200]:
+    plt.plot(x, x**n, label=f"n={n}")
+
+plt.xlabel("x")
+plt.ylabel(r"$x^n$")
+plt.legend()
+plt.show()
+```
+
+À mesure que $n$ augmente, la fonction devient presque nulle partout, mais conserve une transition abrupte près de $1$. Le graphe donne une intuition géométrique ; la norme choisie décide mathématiquement si cette couche est négligeable.
+
+# 3. Mesurer avant d'intégrer
+
+## Pourquoi l'intégrale de Riemann devient trop étroite
+
+L'intégrale de Riemann découpe l'axe des abscisses en petits intervalles. Cette construction est excellente pour les fonctions régulières, mais elle résiste mal à deux opérations centrales en physique mathématique :
+
+- prendre des limites de suites de fonctions ;
+- intégrer des objets très irréguliers ou définis seulement presque partout.
+
+La fonction de Dirichlet
+
+$$
+f(x)=
+\begin{cases}
+1,&x\in\mathbb{Q},\\
+0,&x\notin\mathbb{Q}
+\end{cases}
+$$
+
+n'est intégrable au sens de Riemann sur aucun intervalle : tout sous-intervalle contient des rationnels et des irrationnels. Au sens de Lebesgue, la situation est simple. Les rationnels sont dénombrables, donc de mesure nulle, et
+
+$$
+\int_0^1 f(x)\,dx=0.
+$$
+
+L'idée de Lebesgue consiste à ne plus seulement découper le domaine en intervalles, mais à mesurer les ensembles sur lesquels la fonction prend certaines valeurs.
+
+## Mesure : donner une taille cohérente aux ensembles
+
+Un espace mesuré est un triplet
+
+$$
+(X,\mathcal A,\mu),
+$$
+
+où :
+
+- $X$ est l'ensemble des points possibles ;
+- $\mathcal A$ est une tribu, ou $\sigma$-algèbre, d'ensembles que l'on accepte de mesurer ;
+- $\mu:\mathcal A\to[0,+\infty]$ est une mesure.
+
+Une tribu contient $X$, est stable par complémentaire et par réunion dénombrable. La mesure vérifie la $\sigma$-additivité : pour des ensembles deux à deux disjoints,
+
+$$
+\mu\left(\bigcup_{n=1}^{\infty}A_n\right)
+=
+\sum_{n=1}^{\infty}\mu(A_n).
+$$
+
+Pourquoi une structure aussi indirecte ? Parce qu'il est impossible d'attribuer une « longueur » raisonnable à absolument toutes les parties de $\mathbb R$ tout en conservant les propriétés attendues. On choisit donc une famille très riche d'ensembles mesurables, les boréliens puis leur complétion pour la mesure de Lebesgue.
+
+Une fonction $f:X\to\mathbb R$ est mesurable lorsque les ensembles
+
+$$
+\{x\in X:f(x)>a\}
+$$
+
+sont mesurables pour tout réel $a$. Cette définition garantit que l'on peut mesurer où la fonction prend ses valeurs.
+
+## Construire l'intégrale par étages
+
+Pour une fonction simple positive
+
+$$
+s(x)=\sum_{k=1}^N a_k\,\mathbf 1_{A_k}(x),
+\qquad a_k\geq 0,
+$$
+
+on pose
+
+$$
+\int_X s\,d\mu
+=
+\sum_{k=1}^N a_k\,\mu(A_k).
+$$
+
+Pour une fonction mesurable positive $f$, on l'approche par en dessous avec des fonctions simples :
+
+$$
+\int_X f\,d\mu
+=
+\sup_{0\leq s\leq f,\ s\ \text{simple}}
+\int_X s\,d\mu.
+$$
+
+Enfin, pour une fonction réelle quelconque,
+
+$$
+f=f^+-f^-,
+\qquad
+f^+=\max(f,0),
+\qquad
+f^-=\max(-f,0).
+$$
+
+Elle est intégrable lorsque
+
+$$
+\int f^+\,d\mu<\infty
+\quad\text{et}\quad
+\int f^-\,d\mu<\infty.
+$$
+
+Cette construction paraît plus abstraite que celle de Riemann, mais elle possède un avantage décisif : elle est conçue pour être stable par passage à la limite.
+
+## Presque partout : l'intégrale ne voit pas les points isolés
+
+Deux fonctions $f$ et $g$ sont égales presque partout si
+
+$$
+\mu(\{x:f(x)\neq g(x)\})=0.
+$$
+
+Changer la valeur d'une fonction en un nombre fini ou dénombrable de points ne modifie pas son intégrale de Lebesgue. Plus généralement, tout ensemble de mesure nulle est invisible pour l'intégrale.
+
+Cela produit une subtilité importante. L'expression
+
+$$
+\|f\|_p
+=
+\left(\int_X |f|^p\,d\mu\right)^{1/p}
+$$
+
+peut être nulle pour une fonction qui n'est pas littéralement nulle en tout point. Elle est nulle si $f=0$ presque partout. Pour obtenir une vraie norme, l'espace $L^p$ n'est donc pas l'ensemble brut des fonctions intégrables : c'est l'ensemble des **classes d'équivalence modulo l'égalité presque partout**.
+
+::: {.callout-note title="Une conséquence qui surprend en mécanique quantique"}
+Un élément de $L^2(\mathbb R)$ n'a pas, en général, de valeur bien définie en un point. L'écriture $\psi(x)$ suppose que l'on a choisi un représentant de la classe. L'amplitude ponctuelle devient rigoureuse sur un sous-espace plus régulier, par exemple l'espace de Schwartz, ou au moyen d'une distribution d'évaluation.
+:::
+
+# 4. Les espaces $L^p$ : plusieurs manières de mesurer une fonction
+
+## Une famille de géométries
+
+Pour $1\leq p<\infty$,
+
+$$
+L^p(X,\mu)
+=
+\left\{
+f\text{ mesurable}:
+\int_X |f|^p\,d\mu<\infty
+\right\}
+/\sim,
+$$
+
+où $\sim$ désigne l'égalité presque partout.
+
+Pour $p=\infty$,
+
+$$
+\|f\|_\infty
+=
+\operatorname*{ess\,sup}_{x\in X}|f(x)|,
+$$
+
+c'est-à-dire la plus petite borne valable hors d'un ensemble de mesure nulle.
+
+Chaque norme répond à une question différente :
+
+- $L^1$ contrôle la masse totale ;
+- $L^2$ contrôle une énergie quadratique et possède un produit scalaire ;
+- $L^\infty$ contrôle l'amplitude maximale essentielle ;
+- les valeurs intermédiaires équilibrent concentration et étalement.
+
+Sur un espace de mesure finie, une fonction très régulière pour une norme forte appartient souvent aux espaces plus faibles. Mais sur $\mathbb R^n$, qui a une mesure infinie, il n'existe pas d'inclusion générale entre $L^p$ et $L^q$.
+
+Par exemple, sur $\mathbb R$,
+
+$$
+f(x)=\frac{1}{1+|x|}
+$$
+
+appartient à $L^2$ mais pas à $L^1$. À l'inverse, une fonction présentant une singularité intégrable peut appartenir à $L^1$ sans appartenir à $L^2$.
+
+## Tester l'appartenance par les singularités et les queues
+
+Pour
+
+$$
+f(x)=|x|^{-\alpha}
+$$
+
+près de $0$ dans $\mathbb R^d$, on étudie
+
+$$
+\int_{|x|<1}|f(x)|^p\,dx
+\sim
+\int_0^1 r^{d-1-\alpha p}\,dr.
+$$
+
+Cette intégrale converge si et seulement si
+
+$$
+d-\alpha p>0,
+\qquad\text{soit}\qquad
+\alpha<\frac d p.
+$$
+
+À l'infini, le même calcul donne la condition opposée :
+
+$$
+\int_{|x|>1}|x|^{-\alpha p}\,dx<\infty
+\quad\Longleftrightarrow\quad
+\alpha>\frac d p.
+$$
+
+Ces deux tests sont extrêmement utiles. Ils permettent de décider rapidement si une fonction d'onde, un potentiel ou un noyau intégral appartient à l'espace fonctionnel choisi.
+
+## Hölder : faire interagir deux intégrabilités
+
+Si $1\leq p,q\leq\infty$ et
+
+$$
+\frac1p+\frac1q=1,
+$$
+
+alors
+
+$$
+\int_X |fg|\,d\mu
+\leq
+\|f\|_p\|g\|_q.
+$$
+
+C'est l'inégalité de Hölder. Pour $p=q=2$, elle devient l'inégalité de Cauchy-Schwarz :
+
+$$
+|\langle f,g\rangle|
+\leq
+\|f\|_2\|g\|_2.
+$$
+
+Hölder explique pourquoi une fonction de $L^q$ définit une forme linéaire continue sur $L^p$ par
+
+$$
+\ell_g(f)=\int_X g f\,d\mu.
+$$
+
+Sous des hypothèses usuelles, le dual de $L^p$ pour $1<p<\infty$ s'identifie à $L^q$. Les cas $p=1$ et $p=\infty$ demandent plus de prudence.
+
+## Minkowski : la norme d'une somme
+
+L'inégalité de Minkowski affirme
+
+$$
+\|f+g\|_p
+\leq
+\|f\|_p+\|g\|_p.
+$$
+
+Elle montre que $\|\cdot\|_p$ est bien une norme. Les espaces $L^p$ sont complets : ce sont des espaces de Banach.
+
+Le cas $p=2$ est exceptionnel parce que la norme provient d'un produit scalaire :
+
+$$
+\langle f,g\rangle
+=
+\int_X \overline{f}g\,d\mu.
+$$
+
+C'est cette structure supplémentaire qui permet l'orthogonalité, les projections et le théorème spectral.
+
+# 5. Pourquoi $L^2$ devient le décor de la mécanique quantique
+
+## De l'énergie quadratique à la probabilité
+
+De nombreuses quantités physiques sont quadratiques :
+
+- énergie d'une onde ;
+- puissance d'un signal ;
+- norme d'une amplitude ;
+- probabilité obtenue à partir d'une amplitude complexe.
+
+Sur $\mathbb R^d$, on définit
+
+$$
+L^2(\mathbb R^d)
+=
+\left\{
+\psi:
+\int_{\mathbb R^d}|\psi(x)|^2\,dx<\infty
+\right\}/\sim.
+$$
+
+Le produit scalaire est
+
+$$
+\langle \phi,\psi\rangle
+=
+\int_{\mathbb R^d}\overline{\phi(x)}\psi(x)\,dx.
+$$
+
+La normalisation quantique
+
+$$
+\|\psi\|_2^2
+=
+\int_{\mathbb R^d}|\psi(x)|^2\,dx
+=
+1
+$$
+
+permet d'interpréter $|\psi(x)|^2\,dx$ comme la probabilité de détecter la particule dans un petit volume autour de $x$.
+
+Mais la fonction d'onde elle-même n'est pas une densité de probabilité. Elle contient une phase complexe, indispensable aux interférences. Le produit scalaire encode les amplitudes de transition :
+
+$$
+\langle \phi,\psi\rangle.
+$$
+
+La probabilité associée est le module carré.
+
+## Pourquoi $L^2$ est complet
+
+Le théorème de Riesz-Fischer affirme que $L^2$ est complet. Supposons qu'une suite $(f_n)$ soit de Cauchy pour la norme $L^2$. Même si elle ne converge pas uniformément ni point par point, il existe une classe $f\in L^2$ telle que
+
+$$
+\|f_n-f\|_2\to 0.
+$$
+
+Cette propriété rend légitimes les expansions en séries de modes. Si
+
+$$
+\sum_{n=1}^{\infty}|c_n|^2<\infty
+$$
+
+et si $(e_n)$ est une famille orthonormée complète, alors
+
+$$
+\sum_{n=1}^{\infty}c_n e_n
+$$
+
+converge dans $L^2$.
+
+Une série de Fourier n'a donc pas besoin de converger point par point partout pour représenter correctement un état dans l'espace de Hilbert.
+
+## Projection et meilleure approximation
+
+Soit $M$ un sous-espace vectoriel fermé d'un Hilbert $H$. Pour tout $x\in H$, il existe un unique $P_Mx\in M$ tel que
+
+$$
+\|x-P_Mx\|
+=
+\inf_{y\in M}\|x-y\|.
+$$
+
+Le vecteur résiduel est orthogonal à $M$ :
+
+$$
+x-P_Mx\perp M.
+$$
+
+Cette propriété est derrière :
+
+- la méthode des moindres carrés ;
+- les développements en modes propres ;
+- les méthodes de Galerkin pour les équations aux dérivées partielles ;
+- l'approximation variationnelle des états quantiques.
+
+## Ce que $L^2$ ne garantit pas
+
+L'appartenance à $L^2$ ne garantit ni continuité, ni dérivabilité, ni valeur ponctuelle, ni décroissance monotone. Elle ne suffit pas non plus à rendre finies toutes les valeurs moyennes.
+
+Pour que
+
+$$
+\langle X\rangle_\psi
+=
+\int x\,|\psi(x)|^2\,dx
+$$
+
+existe, il faut un contrôle supplémentaire. Pour appliquer l'opérateur impulsion
+
+$$
+P=-i\hbar\frac{d}{dx},
+$$
+
+il faut que $\psi$ possède une dérivée convenable appartenant à $L^2$. C'est la raison pour laquelle les domaines d'opérateurs et les espaces de Sobolev apparaîtront plus loin.
+
+::: {.callout-warning title="Confusion classique"}
+« L'état quantique appartient à $L^2$ » ne signifie pas que toutes les manipulations formelles sur $\psi$ sont permises. $L^2$ fournit le cadre géométrique minimal ; les observables imposent leurs propres domaines de définition.
+:::
+
+# 6. Les probabilités sont une théorie de la mesure normalisée
+
+## Une même structure, un autre vocabulaire
+
+Un espace probabilisé est un espace mesuré
+
+$$
+(\Omega,\mathcal F,\mathbb P)
+$$
+
+tel que
+
+$$
+\mathbb P(\Omega)=1.
+$$
+
+Les éléments de $\Omega$ sont les issues possibles, les éléments de $\mathcal F$ les événements, et $\mathbb P$ une mesure normalisée.
+
+Une variable aléatoire réelle n'est pas une quantité « qui varie au hasard » au sens vague. C'est une application mesurable
+
+$$
+X:\Omega\to\mathbb R.
+$$
+
+Elle transporte la probabilité de $\Omega$ vers une mesure sur $\mathbb R$, appelée **loi de $X$** :
+
+$$
+\mu_X(B)
+=
+\mathbb P(X\in B)
+=
+\mathbb P(X^{-1}(B)).
+$$
+
+Cette opération est une image directe de mesure. Elle explique pourquoi deux modèles microscopiques différents peuvent produire la même loi pour une observable.
+
+## Espérance : intégrer une observable
+
+L'espérance est simplement l'intégrale
+
+$$
+\mathbb E[X]
+=
+\int_\Omega X(\omega)\,d\mathbb P(\omega).
+$$
+
+On peut aussi intégrer directement par rapport à la loi de $X$ :
+
+$$
+\mathbb E[\varphi(X)]
+=
+\int_{\mathbb R}\varphi(x)\,d\mu_X(x).
+$$
+
+Si la loi possède une densité $\rho_X$,
+
+$$
+d\mu_X(x)=\rho_X(x)\,dx,
+$$
+
+alors
+
+$$
+\mathbb E[\varphi(X)]
+=
+\int_{\mathbb R}\varphi(x)\rho_X(x)\,dx.
+$$
+
+La variance mesure la fluctuation quadratique :
+
+$$
+\operatorname{Var}(X)
+=
+\mathbb E[(X-\mathbb E[X])^2]
+=
+\mathbb E[X^2]-\mathbb E[X]^2.
+$$
+
+Pour deux variables,
+
+$$
+\operatorname{Cov}(X,Y)
+=
+\mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])].
+$$
+
+La covariance n'est pas l'indépendance. Deux variables indépendantes de carré intégrable sont décorrélées, mais la réciproque est fausse en général.
+
+## Changer de variable dans une densité
+
+Soit $Y=g(X)$, avec $g$ strictement monotone et dérivable. Si $X$ a pour densité $\rho_X$, alors
+
+$$
+\rho_Y(y)
+=
+\rho_X(g^{-1}(y))
+\left|\frac{d}{dy}g^{-1}(y)\right|.
+$$
+
+Le facteur jacobien n'est pas une correction arbitraire. Il exprime la conservation de la probabilité :
+
+$$
+\rho_X(x)\,dx
+=
+\rho_Y(y)\,dy.
+$$
+
+En plusieurs dimensions, pour un difféomorphisme $y=g(x)$,
+
+$$
+\rho_Y(y)
+=
+\rho_X(g^{-1}(y))
+\left|\det Dg^{-1}(y)\right|.
+$$
+
+Le même déterminant apparaîtra dans les intégrales multiples, la mécanique statistique et les changements de coordonnées en milieux continus.
+
+## La gaussienne : stabilité et universalité
+
+La densité gaussienne centrée de variance $\sigma^2$ est
+
+$$
+\rho_\sigma(x)
+=
+\frac{1}{\sqrt{2\pi\sigma^2}}
+\exp\left(-\frac{x^2}{2\sigma^2}\right).
+$$
+
+Sa normalisation repose sur l'intégrale
+
+$$
+I=\int_{-\infty}^{\infty}e^{-x^2}\,dx.
+$$
+
+On calcule $I^2$ dans le plan :
+
+$$
+I^2
+=
+\int_{\mathbb R^2}e^{-(x^2+y^2)}\,dx\,dy.
+$$
+
+En coordonnées polaires,
+
+$$
+I^2
+=
+\int_0^{2\pi}\int_0^\infty e^{-r^2}r\,dr\,d\theta
+=
+2\pi\left[\frac12\right]
+=
+\pi,
+$$
+
+d'où
+
+$$
+I=\sqrt{\pi}.
+$$
+
+La gaussienne est spéciale pour plusieurs raisons :
+
+- la somme de variables gaussiennes indépendantes est gaussienne ;
+- sa transformée de Fourier est encore une gaussienne ;
+- elle maximise l'entropie à moyenne et variance fixées ;
+- elle apparaît comme limite universelle de sommes de nombreuses contributions faibles.
+
+Le théorème central limite dit, sous des hypothèses appropriées, que si $X_1,X_2,\ldots$ sont indépendantes, de même loi, de moyenne $m$ et de variance $\sigma^2<\infty$, alors
+
+$$
+\frac{X_1+\cdots+X_n-nm}{\sigma\sqrt n}
+$$
+
+converge en loi vers une gaussienne standard.
+
+Cette convergence est une convergence de mesures, non une convergence point par point des variables aléatoires.
+
+## Fonctions caractéristiques et cumulants
+
+La fonction caractéristique de $X$ est
+
+$$
+\chi_X(k)
+=
+\mathbb E[e^{ikX}].
+$$
+
+C'est la transformée de Fourier de sa loi. Lorsque les moments existent,
+
+$$
+\chi_X^{(n)}(0)
+=
+i^n\mathbb E[X^n].
+$$
+
+Pour des variables indépendantes,
+
+$$
+\chi_{X+Y}(k)
+=
+\chi_X(k)\chi_Y(k).
+$$
+
+Le logarithme transforme ce produit en somme :
+
+$$
+K_X(k)=\log\chi_X(k).
+$$
+
+Les coefficients du développement de $K_X$ sont les cumulants. Pour une gaussienne, tous les cumulants d'ordre supérieur à $2$ s'annulent.
+
+Ce langage est central en physique statistique. Si
+
+$$
+Z(\beta,h)
+=
+\sum_{\text{états}}e^{-\beta H+hA}
+$$
+
+est une fonction de partition déformée par une source $h$, alors les dérivées de $\log Z$ donnent les cumulants de l'observable $A$.
+
+## Mini-lab : voir émerger la gaussienne
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(42)
+n_experiences = 100_000
+
+for n in [1, 2, 5, 20]:
+    samples = rng.choice([-1.0, 1.0], size=(n_experiences, n))
+    normalized_sum = samples.sum(axis=1) / np.sqrt(n)
+    plt.hist(normalized_sum, bins=80, density=True, alpha=0.35, label=f"n={n}")
+
+x = np.linspace(-4.0, 4.0, 500)
+gaussian = np.exp(-x**2 / 2.0) / np.sqrt(2.0 * np.pi)
+plt.plot(x, gaussian, linewidth=2, label="gaussienne standard")
+plt.legend()
+plt.show()
+```
+
+Le phénomène intéressant n'est pas que chaque variable devienne gaussienne : les variables élémentaires restent égales à $\pm1$. C'est la loi de leur somme normalisée qui se rapproche d'une forme universelle.
+
+# 7. Les distributions : quand la physique concentre une quantité
+
+## Trois objets que les fonctions ordinaires décrivent mal
+
+### Une charge ponctuelle
+
+Une charge $q$ située en $x_0$ doit avoir une densité nulle partout sauf en $x_0$, tout en vérifiant
+
+$$
+\int_{\mathbb R^3}\rho(x)\,d^3x=q.
+$$
+
+Aucune fonction ordinaire nulle presque partout ne peut avoir une intégrale non nulle.
+
+### Une impulsion instantanée
+
+Lors d'un choc idéal, la force peut devenir très grande pendant un temps très court, tandis que l'impulsion
+
+$$
+\Delta p=\int F(t)\,dt
+$$
+
+reste finie. La limite n'est pas une fonction finie en chaque instant, mais elle conserve une action intégrée.
+
+### La dérivée d'un saut
+
+La fonction de Heaviside
+
+$$
+H(x)=
+\begin{cases}
+0,&x<0,\\
+1,&x>0
+\end{cases}
+$$
+
+a une dérivée nulle en tout point où elle est classiquement dérivable. Pourtant, elle gagne une unité en traversant $0$. Une dérivée utile doit mémoriser ce saut.
+
+Ces trois situations suggèrent de ne plus demander « quelle est la valeur de l'objet au point $x$ ? », mais « quel résultat produit-il lorsqu'on le moyenne contre une fonction régulière ? ».
+
+## Les fonctions tests
+
+Soit $\Omega\subset\mathbb R^d$ un ouvert. On note
+
+$$
+\mathcal D(\Omega)=C_c^\infty(\Omega)
+$$
+
+l'espace des fonctions indéfiniment dérivables à support compact dans $\Omega$.
+
+Une fonction test $\varphi$ est :
+
+- régulière, afin que l'on puisse la dériver autant que nécessaire ;
+- localisée, afin d'éviter les problèmes à l'infini.
+
+Une **distribution** sur $\Omega$ est une forme linéaire continue
+
+$$
+T:\mathcal D(\Omega)\to\mathbb C.
+$$
+
+On note son action
+
+$$
+\langle T,\varphi\rangle.
+$$
+
+La continuité ne se définit pas ici à l'aide d'une norme unique sur $\mathcal D(\Omega)$, mais par une topologie adaptée au contrôle simultané des supports et de toutes les dérivées. Pour une première lecture, l'idée importante est qu'une petite variation régulière de la fonction test doit produire une petite variation de $\langle T,\varphi\rangle$.
+
+## Les fonctions ordinaires deviennent des distributions
+
+Toute fonction $f$ localement intégrable définit une distribution régulière
+
+$$
+T_f(\varphi)
+=
+\int_\Omega f(x)\varphi(x)\,dx.
+$$
+
+On injecte ainsi
+
+$$
+L^1_{\mathrm{loc}}(\Omega)\hookrightarrow \mathcal D'(\Omega).
+$$
+
+Deux fonctions égales presque partout définissent la même distribution. Le langage des distributions prolonge donc naturellement celui de Lebesgue.
+
+## La distribution de Dirac
+
+La distribution de Dirac au point $a$ est définie par
+
+$$
+\langle \delta_a,\varphi\rangle
+=
+\varphi(a).
+$$
+
+L'écriture physique
+
+$$
+\int_{\mathbb R^d}\delta(x-a)\varphi(x)\,d^dx
+=
+\varphi(a)
+$$
+
+est une notation symbolique très efficace, à condition de se souvenir que $\delta_a$ n'est pas une fonction.
+
+Une famille de fonctions peut converger vers $\delta_0$ au sens des distributions. Par exemple,
+
+$$
+\rho_\varepsilon(x)
+=
+\frac{1}{\sqrt{2\pi}\varepsilon}
+e^{-x^2/(2\varepsilon^2)}.
+$$
+
+Pour toute fonction test $\varphi$,
+
+$$
+\int \rho_\varepsilon(x)\varphi(x)\,dx
+\longrightarrow
+\varphi(0).
+$$
+
+La hauteur diverge et la largeur s'annule, mais l'aire reste $1$. Ce n'est pas la convergence point par point qui compte ; c'est la convergence de l'action sur les tests.
+
+## Dériver sans exiger de régularité
+
+La dérivée distributionnelle est définie par dualité :
+
+$$
+\langle \partial_jT,\varphi\rangle
+=
+-\langle T,\partial_j\varphi\rangle.
+$$
+
+Cette définition vient de l'intégration par parties, sans terme de bord puisque $\varphi$ est à support compact.
+
+Si $f$ est régulière,
+
+$$
+\langle \partial_jT_f,\varphi\rangle
+=
+-\int f\,\partial_j\varphi
+=
+\int (\partial_jf)\varphi,
+$$
+
+donc la dérivée distributionnelle coïncide avec la dérivée classique.
+
+Pour Heaviside,
+
+$$
+\langle H',\varphi\rangle
+=
+-\int_0^\infty \varphi'(x)\,dx
+=
+\varphi(0),
+$$
+
+d'où
+
+$$
+H'=\delta_0.
+$$
+
+Plus généralement, si une fonction $f$ est régulière par morceaux et présente un saut
+
+$$
+[f]_{x_0}=f(x_0^+)-f(x_0^-),
+$$
+
+alors sa dérivée distributionnelle contient le terme
+
+$$
+[f]_{x_0}\,\delta_{x_0}.
+$$
+
+C'est exactement ce qui apparaît dans les lois de conservation avec fronts de choc.
+
+## Quelques identités utiles
+
+Pour une fonction régulière $a$,
+
+$$
+a(x)\delta(x-x_0)
+=
+a(x_0)\delta(x-x_0).
+$$
+
+En particulier,
+
+$$
+x\delta(x)=0.
+$$
+
+La dérivée de Dirac agit par
+
+$$
+\langle \delta'_a,\varphi\rangle
+=
+-\varphi'(a).
+$$
+
+Si $g$ est régulière et possède des zéros simples $x_i$, alors
+
+$$
+\delta(g(x))
+=
+\sum_i\frac{\delta(x-x_i)}{|g'(x_i)|}.
+$$
+
+Par exemple,
+
+$$
+\delta(x^2-a^2)
+=
+\frac{1}{2|a|}
+\left[\delta(x-a)+\delta(x+a)\right],
+\qquad a\neq 0.
+$$
+
+Le dénominateur est un jacobien : une concentration sur les valeurs de $g$ doit être corrigée par la vitesse à laquelle $g$ traverse zéro.
+
+## Convolution et fonctions de Green
+
+Pour des fonctions suffisamment régulières,
+
+$$
+(f*g)(x)
+=
+\int_{\mathbb R^d}f(x-y)g(y)\,dy.
+$$
+
+La distribution de Dirac est l'élément neutre :
+
+$$
+\delta*f=f.
+$$
+
+Une fonction de Green $G$ pour un opérateur différentiel $L$ satisfait
+
+$$
+LG=\delta.
+$$
+
+Si
+
+$$
+Lu=f,
+$$
+
+alors, lorsque la convolution est définie,
+
+$$
+u=G*f.
+$$
+
+En dimension trois,
+
+$$
+-\Delta\left(\frac{1}{4\pi|x|}\right)
+=
+\delta_0
+$$
+
+au sens des distributions. Le potentiel coulombien est donc la fonction de Green du Laplacien. L'égalité est fausse point par point à l'origine, mais exacte lorsqu'elle est testée contre une fonction régulière.
+
+## Pourquoi on ne multiplie pas librement les distributions
+
+On peut multiplier une distribution par une fonction $C^\infty$, mais le produit de deux distributions arbitraires n'est pas défini en général.
+
+L'expression
+
+$$
+\delta^2
+$$
+
+n'a pas de sens canonique dans la théorie classique de Schwartz. De même, le produit de deux fonctions qui deviennent singulières au même endroit peut dépendre de la régularisation choisie.
+
+Ce problème n'est pas une faiblesse accidentelle. Il signale que deux singularités peuvent interagir à une échelle que le modèle idéal a supprimée. En théorie quantique des champs, la renormalisation organise précisément ce type de difficulté.
+
+::: {.callout-warning title="Règle de prudence"}
+Les distributions se dérivent toujours, se transforment par Fourier dans un cadre adapté, et se multiplient par des fonctions lisses. Leur produit mutuel exige des hypothèses supplémentaires.
+:::
+
+# 8. Les « bases » continues $|x\rangle$ et $|p\rangle$
+
+## Le paradoxe de l'état parfaitement localisé
+
+En mécanique quantique, on écrit
+
+$$
+X|x\rangle=x|x\rangle
+$$
+
+et
+
+$$
+\langle x|\psi\rangle=\psi(x).
+$$
+
+Pourtant, un état parfaitement localisé devrait avoir pour « fonction d'onde »
+
+$$
+\langle y|x\rangle=\delta(y-x),
+$$
+
+qui n'appartient pas à $L^2(\mathbb R)$. Le symbole $|x\rangle$ n'est donc pas un vecteur ordinaire de l'espace de Hilbert.
+
+De même, une onde plane
+
+$$
+\langle x|p\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}
+$$
+
+n'est pas de carré intégrable sur $\mathbb R$.
+
+Les opérateurs position et impulsion ont un spectre continu. Leurs états propres idéalisés doivent être compris comme des objets généralisés.
+
+## Le triplet de Gelfand
+
+On choisit un espace de fonctions très régulières, par exemple l'espace de Schwartz $\mathcal S(\mathbb R)$, et l'on considère
+
+$$
+\mathcal S(\mathbb R)
+\subset
+L^2(\mathbb R)
+\subset
+\mathcal S'(\mathbb R).
+$$
+
+- $\mathcal S$ contient les fonctions lisses qui décroissent, ainsi que toutes leurs dérivées, plus vite que toute puissance.
+- $L^2$ est l'espace de Hilbert des états normalisables.
+- $\mathcal S'$ est l'espace des distributions tempérées.
+
+Ce triplet est appelé **triplet de Gelfand** ou **espace de Hilbert équipé**.
+
+L'évaluation au point $x$,
+
+$$
+\varphi\longmapsto \varphi(x),
+$$
+
+est une distribution tempérée. On peut donc définir le bra généralisé $\langle x|$ par
+
+$$
+\langle x|\varphi\rangle=\varphi(x),
+\qquad \varphi\in\mathcal S.
+$$
+
+Selon la convention mathématique choisie pour le dual ou l'antidual, le ket généralisé $|x\rangle$ est l'objet correspondant. La notation de Dirac place souvent ces distributions du côté des kets afin de conserver la symétrie formelle du calcul spectral. Il faut retenir le typage, non s'attacher excessivement au côté gauche ou droit du symbole :
+
+- $|x\rangle\notin L^2$ ;
+- $\langle x|$ agit sur un espace de fonctions régulières ;
+- $\langle x|\psi\rangle=\psi(x)$ est une évaluation distributionnelle.
+
+## Orthogonalité et complétude au sens distributionnel
+
+On écrit formellement
+
+$$
+\langle x|x'\rangle=\delta(x-x')
+$$
+
+et
+
+$$
+\int_{\mathbb R}|x\rangle\langle x|\,dx=I.
+$$
+
+La seconde relation signifie que pour une fonction convenable $\psi$,
+
+$$
+\psi
+=
+\int_{\mathbb R}|x\rangle\langle x|\psi\rangle\,dx
+=
+\int_{\mathbb R}\psi(x)|x\rangle\,dx,
+$$
+
+au sens faible : après action d'un bra test, on retrouve la fonction.
+
+De même,
+
+$$
+\langle p|p'\rangle=\delta(p-p'),
+$$
+
+et
+
+$$
+\int_{\mathbb R}|p\rangle\langle p|\,dp=I.
+$$
+
+Le passage entre les deux représentations est assuré par le noyau
+
+$$
+\langle x|p\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}.
+$$
+
+Ces relations ne sont pas de simples analogies avec les matrices. Elles sont la version continue d'une résolution spectrale, écrite dans le langage des distributions.
+
+## Ce que signifie exactement $X\psi$
+
+Dans la représentation position, l'opérateur $X$ agit par multiplication :
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Son domaine naturel est
+
+$$
+D(X)
+=
+\{\psi\in L^2(\mathbb R):x\psi(x)\in L^2(\mathbb R)\}.
+$$
+
+L'égalité généralisée
+
+$$
+X|x_0\rangle=x_0|x_0\rangle
+$$
+
+se vérifie par dualité. Notons $X^\times$ l'extension de $X$ au dual de l'espace de tests et identifions $|x_0\rangle$ à la distribution $\delta_{x_0}$. Pour toute fonction test $\varphi$,
+
+$$
+\langle X^\times\delta_{x_0},\varphi\rangle
+=
+\langle \delta_{x_0},X\varphi\rangle
+=
+(X\varphi)(x_0)
+=
+x_0\varphi(x_0)
+=
+\langle x_0\delta_{x_0},\varphi\rangle.
+$$
+
+Ainsi,
+
+$$
+X^\times\delta_{x_0}=x_0\delta_{x_0}.
+$$
+
+La notation de Dirac est condensée, mais son contenu est précis : la distribution d'évaluation est un vecteur propre généralisé de l'opérateur de multiplication.
+
+# 9. Fourier : choisir les coordonnées adaptées aux translations
+
+## Pourquoi les ondes planes apparaissent
+
+Considérons l'opérateur de translation
+
+$$
+(T_a f)(x)=f(x-a).
+$$
+
+Les exponentielles complexes satisfont
+
+$$
+T_a e^{ikx}
+=
+e^{ik(x-a)}
+=
+e^{-ika}e^{ikx}.
+$$
+
+Elles sont donc des vecteurs propres généralisés de toutes les translations. Elles diagonaliseront tout opérateur invariant par translation.
+
+Par exemple,
+
+$$
+\frac{d}{dx}e^{ikx}=ik e^{ikx},
+$$
+
+$$
+-\frac{d^2}{dx^2}e^{ikx}=k^2e^{ikx}.
+$$
+
+Une équation différentielle devient alors une équation algébrique en $k$. C'est la raison structurelle de la puissance de Fourier.
+
+## De la série à la transformée
+
+Sur un intervalle périodique de longueur $L$, les fréquences sont discrètes :
+
+$$
+k_n=\frac{2\pi n}{L},
+\qquad n\in\mathbb Z.
+$$
+
+Pour une fonction périodique,
+
+$$
+f(x)
+=
+\sum_{n\in\mathbb Z}c_n e^{ik_nx},
+$$
+
+avec
+
+$$
+c_n
+=
+\frac1L\int_0^L f(x)e^{-ik_nx}\,dx.
+$$
+
+Lorsque $L\to\infty$, l'espacement
+
+$$
+\Delta k=\frac{2\pi}{L}
+$$
+
+tend vers zéro et la somme devient une intégrale. On obtient la transformée de Fourier.
+
+Nous adopterons la convention symétrique
+
+$$
+\widehat f(k)
+=
+\frac{1}{\sqrt{2\pi}}
+\int_{\mathbb R}f(x)e^{-ikx}\,dx,
+$$
+
+$$
+f(x)
+=
+\frac{1}{\sqrt{2\pi}}
+\int_{\mathbb R}\widehat f(k)e^{ikx}\,dk.
+$$
+
+Les facteurs $2\pi$ dépendent des conventions. Une bonne pratique consiste à écrire sa convention au début de tout calcul.
+
+## Trois cadres, trois niveaux de rigueur
+
+### Dans $L^1$
+
+Si $f\in L^1(\mathbb R)$, l'intégrale définissant $\widehat f(k)$ existe pour tout $k$ et
+
+$$
+|\widehat f(k)|
+\leq
+\frac{1}{\sqrt{2\pi}}\|f\|_1.
+$$
+
+La transformée est continue et tend vers zéro à l'infini : c'est le lemme de Riemann-Lebesgue.
+
+### Dans l'espace de Schwartz
+
+Si $f\in\mathcal S(\mathbb R)$, alors $\widehat f\in\mathcal S(\mathbb R)$. Toutes les intégrations par parties sont légitimes et Fourier échange dérivation et multiplication :
+
+$$
+\widehat{f'}(k)=ik\,\widehat f(k),
+$$
+
+$$
+\widehat{xf}(k)=i\frac{d}{dk}\widehat f(k).
+$$
+
+### Dans $L^2$
+
+Une fonction de $L^2$ n'est pas nécessairement dans $L^1$, donc l'intégrale classique peut ne pas exister absolument. Le théorème de Plancherel étend néanmoins Fourier en un opérateur unitaire sur $L^2$ :
+
+$$
+\|\widehat f\|_2=\|f\|_2,
+$$
+
+$$
+\langle \widehat f,\widehat g\rangle
+=
+\langle f,g\rangle.
+$$
+
+La transformée est d'abord définie sur $L^1\cap L^2$, dense dans $L^2$, puis prolongée par continuité.
+
+### Dans les distributions tempérées
+
+Pour $T\in\mathcal S'$, on définit
+
+$$
+\langle \widehat T,\varphi\rangle
+=
+\langle T,\widehat\varphi\rangle
+$$
+
+à une convention près liée au signe et à la normalisation. Ce cadre donne un sens à
+
+$$
+\widehat{\delta_0}(k)=\frac{1}{\sqrt{2\pi}},
+$$
+
+et
+
+$$
+\widehat{1}(k)=\sqrt{2\pi}\,\delta_0(k).
+$$
+
+La constante et le Dirac sont ainsi duals par Fourier : localisation parfaite dans un espace, extension parfaite dans l'espace conjugué.
+
+## Convolution et produit
+
+Avec la convention symétrique,
+
+$$
+\widehat{f*g}
+=
+\sqrt{2\pi}\,\widehat f\,\widehat g,
+$$
+
+tandis que
+
+$$
+\widehat{fg}
+=
+\frac{1}{\sqrt{2\pi}}\,
+\widehat f*\widehat g.
+$$
+
+Un opérateur invariant par translation agit souvent par convolution :
+
+$$
+Af=K*f.
+$$
+
+Dans l'espace de Fourier,
+
+$$
+\widehat{Af}
+=
+\sqrt{2\pi}\,\widehat K\,\widehat f.
+$$
+
+L'opérateur devient une simple multiplication. Le noyau $K$ et son multiplicateur $\widehat K$ sont deux descriptions du même mécanisme.
+
+# 10. Calculs de Fourier à connaître vraiment
+
+## La gaussienne
+
+Soit
+
+$$
+f(x)=e^{-ax^2/2},
+\qquad a>0.
+$$
+
+Posons
+
+$$
+I(k)
+=
+\int_{\mathbb R}e^{-ax^2/2}e^{-ikx}\,dx.
+$$
+
+On peut compléter le carré, mais une méthode instructive consiste à dériver sous l'intégrale :
+
+$$
+I'(k)
+=
+-i\int x e^{-ax^2/2}e^{-ikx}\,dx.
+$$
+
+Or
+
+$$
+x e^{-ax^2/2}
+=
+-\frac1a\frac{d}{dx}e^{-ax^2/2}.
+$$
+
+Une intégration par parties donne
+
+$$
+I'(k)
+=
+-\frac{k}{a}I(k).
+$$
+
+Ainsi,
+
+$$
+I(k)=I(0)e^{-k^2/(2a)}.
+$$
+
+Comme
+
+$$
+I(0)=\sqrt{\frac{2\pi}{a}},
+$$
+
+on obtient
+
+$$
+\widehat f(k)
+=
+\frac{1}{\sqrt a}\,
+e^{-k^2/(2a)}.
+$$
+
+Une gaussienne étroite en $x$ est large en $k$, et réciproquement. Le produit des largeurs reste constant.
+
+Pour la fonction d'onde normalisée
+
+$$
+\psi_\sigma(x)
+=
+\frac{1}{(2\pi\sigma^2)^{1/4}}
+e^{-x^2/(4\sigma^2)},
+$$
+
+on trouve
+
+$$
+\Delta x=\sigma,
+\qquad
+\Delta k=\frac{1}{2\sigma},
+$$
+
+donc
+
+$$
+\Delta x\,\Delta k=\frac12.
+$$
+
+Avec $p=\hbar k$,
+
+$$
+\Delta x\,\Delta p=\frac{\hbar}{2}.
+$$
+
+La gaussienne sature l'inégalité d'incertitude.
+
+## Le rectangle et le sinus cardinal
+
+Soit
+
+$$
+f(x)=\mathbf 1_{[-a,a]}(x).
+$$
+
+Alors
+
+$$
+\widehat f(k)
+=
+\frac{1}{\sqrt{2\pi}}
+\int_{-a}^{a}e^{-ikx}\,dx
+=
+\sqrt{\frac{2}{\pi}}\frac{\sin(ak)}{k}.
+$$
+
+La coupure brutale dans l'espace direct produit une transformée à longue queue oscillante. Plus une fonction présente de discontinuités, plus sa transformée décroît lentement.
+
+En optique de Fraunhofer, l'ouverture rectangulaire joue le rôle de $f$ et l'intensité de diffraction est proportionnelle à
+
+$$
+|\widehat f(k)|^2
+\propto
+\left(\frac{\sin ak}{k}\right)^2.
+$$
+
+La diffraction n'est donc pas une analogie avec Fourier : c'est une réalisation physique directe de la transformée.
+
+## L'exponentielle décroissante
+
+Pour $a>0$,
+
+$$
+f(x)=e^{-a|x|}.
+$$
+
+La fonction est paire, donc
+
+$$
+\widehat f(k)
+=
+\sqrt{\frac{2}{\pi}}
+\int_0^\infty e^{-ax}\cos(kx)\,dx.
+$$
+
+Comme
+
+$$
+\int_0^\infty e^{-(a-ik)x}\,dx
+=
+\frac{1}{a-ik},
+$$
+
+on prend la partie réelle :
+
+$$
+\int_0^\infty e^{-ax}\cos(kx)\,dx
+=
+\frac{a}{a^2+k^2}.
+$$
+
+Ainsi,
+
+$$
+\widehat f(k)
+=
+\sqrt{\frac{2}{\pi}}
+\frac{a}{a^2+k^2}.
+$$
+
+Une cuspide en $x=0$ donne une décroissance algébrique en $k^{-2}$.
+
+## La lorentzienne
+
+Considérons
+
+$$
+f(x)=\frac{1}{x^2+a^2},
+\qquad a>0.
+$$
+
+Le calcul par résidus donnera plus loin
+
+$$
+\int_{-\infty}^{\infty}
+\frac{e^{-ikx}}{x^2+a^2}\,dx
+=
+\frac{\pi}{a}e^{-a|k|}.
+$$
+
+Donc
+
+$$
+\widehat f(k)
+=
+\sqrt{\frac{\pi}{2}}\frac1a e^{-a|k|}.
+$$
+
+L'exponentielle décroissante et la lorentzienne forment ainsi une paire de Fourier, à normalisation près.
+
+## Heaviside et la prescription de valeur principale
+
+La transformée de $H$ ne peut pas être comprise comme une intégrale ordinaire. Au sens des distributions,
+
+$$
+H'=\delta.
+$$
+
+En transformant,
+
+$$
+ik\,\widehat H(k)
+=
+\frac{1}{\sqrt{2\pi}}.
+$$
+
+Diviser par $k$ demande une prescription. On obtient
+
+$$
+\widehat H(k)
+=
+\frac{1}{\sqrt{2\pi}}
+\operatorname{pv}\frac{1}{ik}
++
+\sqrt{\frac{\pi}{2}}\delta(k),
+$$
+
+avec les conventions présentes. Le terme en $\delta$ reflète la composante constante de Heaviside ; la valeur principale encode son caractère antisymétrique autour du saut.
+
+Cet exemple montre pourquoi les distributions ne sont pas un appendice facultatif de Fourier. Elles sont nécessaires pour transformer les objets les plus courants de la physique.
+
+## Le peigne de Dirac et la formule de Poisson
+
+Le peigne de période $a$ est
+
+$$
+\operatorname{III}_a(x)
+=
+\sum_{n\in\mathbb Z}\delta(x-na).
+$$
+
+Sa transformée est un autre peigne :
+
+$$
+\widehat{\operatorname{III}_a}(k)
+=
+\frac{\sqrt{2\pi}}{a}
+\sum_{m\in\mathbb Z}
+\delta\left(k-\frac{2\pi m}{a}\right).
+$$
+
+Un réseau direct discret produit un réseau réciproque discret. Cette relation est au cœur de la diffraction cristalline.
+
+Elle conduit à la formule de sommation de Poisson :
+
+$$
+\sum_{n\in\mathbb Z}f(na)
+=
+\frac{\sqrt{2\pi}}{a}
+\sum_{m\in\mathbb Z}
+\widehat f\left(\frac{2\pi m}{a}\right),
+$$
+
+pour des fonctions suffisamment régulières. Cette identité relie une somme sur un réseau à une somme sur le réseau réciproque.
+
+## Mini-lab : un paquet d'ondes et sa largeur spectrale
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = 2**12
+x = np.linspace(-40.0, 40.0, n, endpoint=False)
+dx = x[1] - x[0]
+
+for sigma in [0.7, 1.5, 3.0]:
+    psi = np.exp(-x**2 / (4.0 * sigma**2))
+    psi /= np.sqrt(np.sum(np.abs(psi)**2) * dx)
+
+    psi_k = np.fft.fftshift(np.fft.fft(np.fft.ifftshift(psi)))
+    k = 2.0 * np.pi * np.fft.fftshift(np.fft.fftfreq(n, d=dx))
+    psi_k *= dx / np.sqrt(2.0 * np.pi)
+
+    plt.plot(k, np.abs(psi_k)**2, label=fr"$\sigma={sigma}$")
+
+plt.xlim(-8.0, 8.0)
+plt.xlabel("k")
+plt.ylabel(r"$|\widehat\psi(k)|^2$")
+plt.legend()
+plt.show()
+```
+
+Le calcul numérique comporte une discrétisation et une périodisation implicites. Il faut donc vérifier que la fenêtre est assez grande et le pas assez petit. Même un mini-lab Fourier apprend ainsi à surveiller les hypothèses cachées.
+
+# 11. Analyse complexe : la dérivabilité qui devient rigidité
+
+## Pourquoi introduire une variable complexe ?
+
+Une fonction réelle dérivable peut avoir des comportements très variés. Une fonction complexe holomorphe est beaucoup plus contrainte : une seule condition de dérivabilité entraîne l'existence de dérivées de tous ordres, des développements en séries entières et de puissants théorèmes globaux.
+
+Cette rigidité est utile en physique parce qu'elle transforme souvent une intégrale réelle difficile en un problème géométrique dans le plan complexe.
+
+Soit
+
+$$
+f(z)=u(x,y)+iv(x,y),
+\qquad z=x+iy.
+$$
+
+La dérivée complexe
+
+$$
+f'(z)
+=
+\lim_{h\to 0}
+\frac{f(z+h)-f(z)}{h}
+$$
+
+doit être la même quelle que soit la direction complexe selon laquelle $h$ tend vers zéro. En comparant les directions réelle et imaginaire, on obtient les équations de Cauchy-Riemann :
+
+$$
+\frac{\partial u}{\partial x}
+=
+\frac{\partial v}{\partial y},
+\qquad
+\frac{\partial u}{\partial y}
+=
+-\frac{\partial v}{\partial x}.
+$$
+
+En les dérivant, on trouve
+
+$$
+\Delta u=0,
+\qquad
+\Delta v=0.
+$$
+
+Les parties réelle et imaginaire d'une fonction holomorphe sont harmoniques. L'analyse complexe est donc immédiatement reliée à l'électrostatique, aux écoulements potentiels et à la théorie du potentiel.
+
+## Le théorème de Cauchy
+
+Si $f$ est holomorphe dans un domaine simplement connexe $\Omega$, alors pour tout contour fermé $\gamma$ contenu dans $\Omega$,
+
+$$
+\oint_\gamma f(z)\,dz=0.
+$$
+
+Plus généralement, si $f$ est holomorphe à l'intérieur et sur un contour fermé positivement orienté,
+
+$$
+f(z_0)
+=
+\frac{1}{2\pi i}
+\oint_\gamma
+\frac{f(z)}{z-z_0}\,dz.
+$$
+
+La valeur au centre est entièrement déterminée par les valeurs sur le bord. Cette formule de Cauchy contient une grande partie de la théorie :
+
+$$
+f^{(n)}(z_0)
+=
+\frac{n!}{2\pi i}
+\oint_\gamma
+\frac{f(z)}{(z-z_0)^{n+1}}\,dz.
+$$
+
+Une fonction holomorphe est donc analytique.
+
+## Singularités et résidus
+
+Près d'une singularité isolée $z_0$, une fonction méromorphe possède un développement de Laurent
+
+$$
+f(z)
+=
+\sum_{n=-N}^{\infty}a_n(z-z_0)^n.
+$$
+
+Le coefficient
+
+$$
+a_{-1}
+=
+\operatorname{Res}(f,z_0)
+$$
+
+est le résidu.
+
+Le théorème des résidus affirme
+
+$$
+\oint_\gamma f(z)\,dz
+=
+2\pi i
+\sum_{z_j\text{ à l'intérieur}}
+\operatorname{Res}(f,z_j).
+$$
+
+Pour un pôle simple,
+
+$$
+\operatorname{Res}(f,z_0)
+=
+\lim_{z\to z_0}(z-z_0)f(z).
+$$
+
+Pour un pôle d'ordre $m$,
+
+$$
+\operatorname{Res}(f,z_0)
+=
+\frac{1}{(m-1)!}
+\lim_{z\to z_0}
+\frac{d^{m-1}}{dz^{m-1}}
+\left[(z-z_0)^m f(z)\right].
+$$
+
+## Exemple : l'intégrale de Cauchy-Lorentz
+
+Calculons
+
+$$
+I(a)
+=
+\int_{-\infty}^{\infty}\frac{dx}{x^2+a^2},
+\qquad a>0.
+$$
+
+La fonction
+
+$$
+f(z)=\frac{1}{(z-ia)(z+ia)}
+$$
+
+a deux pôles, en $ia$ et $-ia$. On ferme le contour dans le demi-plan supérieur. Le seul pôle inclus est $ia$, avec
+
+$$
+\operatorname{Res}(f,ia)
+=
+\frac{1}{2ia}.
+$$
+
+L'intégrale sur le grand demi-cercle tend vers zéro car $f(z)=O(|z|^{-2})$. Ainsi,
+
+$$
+I(a)
+=
+2\pi i\frac{1}{2ia}
+=
+\frac{\pi}{a}.
+$$
+
+Ce calcul normalise la loi de Cauchy et intervient dans de nombreuses fonctions de réponse.
+
+## Exemple : transformée de Fourier de la lorentzienne
+
+Considérons
+
+$$
+I(k)
+=
+\int_{-\infty}^{\infty}
+\frac{e^{-ikx}}{x^2+a^2}\,dx.
+$$
+
+Le choix du demi-plan dépend du signe de $k$. Écrivons
+
+$$
+e^{-ikz}
+=
+e^{-ikx}e^{ky}.
+$$
+
+- Si $k>0$, le facteur décroît pour $y<0$ : on ferme dans le demi-plan inférieur.
+- Si $k<0$, il décroît pour $y>0$ : on ferme dans le demi-plan supérieur.
+
+Pour $k>0$, le contour inférieur est orienté dans le sens horaire et contient le pôle $z=-ia$. On obtient
+
+$$
+I(k)
+=
+-2\pi i\,
+\operatorname{Res}
+\left(
+\frac{e^{-ikz}}{z^2+a^2},
+-ia
+\right).
+$$
+
+Or
+
+$$
+\operatorname{Res}
+=
+\frac{e^{-ik(-ia)}}{-2ia}
+=
+\frac{e^{-ak}}{-2ia}.
+$$
+
+Donc
+
+$$
+I(k)
+=
+\frac{\pi}{a}e^{-ak}.
+$$
+
+Pour $k<0$, le même raisonnement donne
+
+$$
+I(k)
+=
+\frac{\pi}{a}e^{ak}.
+$$
+
+Ainsi,
+
+$$
+I(k)
+=
+\frac{\pi}{a}e^{-a|k|}.
+$$
+
+Le signe dans l'exponentielle et l'orientation du contour sont deux sources fréquentes d'erreur. Il est plus sûr d'examiner explicitement le facteur $e^{-ik(x+iy)}$ que de mémoriser une règle.
+
+## Pôles déplacés et causalité
+
+Les expressions
+
+$$
+\frac{1}{x\pm i0}
+$$
+
+désignent des limites distributionnelles :
+
+$$
+\frac{1}{x\pm i0}
+=
+\operatorname{pv}\frac1x
+\mp i\pi\delta(x).
+$$
+
+Cette identité de Sokhotski-Plemelj relie analyse complexe et distributions. Le petit déplacement du pôle au-dessus ou au-dessous de l'axe réel sélectionne une prescription causale.
+
+En théorie de la réponse linéaire et en théorie quantique des champs, les fonctions de Green retardées et avancées diffèrent précisément par la position des pôles. Une infinitésimale partie imaginaire encode donc une information physique temporelle.
+
+## Coupures de branche
+
+Les fonctions $\log z$, $\sqrt z$ et $z^\alpha$ sont multiformes. Pour obtenir une branche, il faut retirer une courbe du plan, appelée coupure.
+
+Par exemple,
+
+$$
+z=re^{i\theta},
+\qquad
+\sqrt z=\sqrt r\,e^{i\theta/2}.
+$$
+
+Lorsque $\theta$ augmente de $2\pi$, la racine change de signe. Deux tours sont nécessaires pour revenir à la valeur initiale. La surface naturelle n'est pas le plan complexe ordinaire, mais une surface de Riemann à deux feuillets.
+
+Les coupures apparaissent dans les fonctions de Green, les densités d'états et les seuils de production de particules. Un pôle représente souvent un mode discret ; une coupure représente un continuum d'états.
+
+## Transformée de Laplace : Fourier avec amortissement
+
+Pour $t\geq 0$, la transformée de Laplace est
+
+$$
+\mathcal L[f](s)
+=
+\int_0^\infty e^{-st}f(t)\,dt,
+$$
+
+dans un demi-plan où l'intégrale converge.
+
+Elle transforme
+
+$$
+f'(t)
+$$
+
+en
+
+$$
+s\mathcal L[f](s)-f(0).
+$$
+
+Les conditions initiales apparaissent explicitement. La variable complexe $s=\sigma+i\omega$ combine amortissement et oscillation.
+
+La transformée de Laplace est donc particulièrement adaptée aux problèmes d'évolution, tandis que Fourier convient naturellement aux problèmes invariants par translation dans le temps. Les deux sont reliées par prolongement analytique.
+
+::: {.callout-warning title="Le contour n'est jamais décoratif"}
+Avant d'appliquer les résidus, il faut vérifier :
+- les pôles et les coupures ;
+- le sens d'orientation ;
+- la décroissance sur l'arc ajouté ;
+- la présence éventuelle d'un pôle sur le contour ;
+- la branche choisie pour les fonctions multiformes.
+:::
+
+# 12. Calcul différentiel dans $\mathbb R^n$ : la dérivée est une application linéaire
+
+## De la pente à la meilleure approximation linéaire
+
+Pour une fonction
+
+$$
+f:\mathbb R^n\to\mathbb R^m,
+$$
+
+la dérivée en $x$ n'est pas fondamentalement une collection de dérivées partielles. C'est l'application linéaire
+
+$$
+Df(x):\mathbb R^n\to\mathbb R^m
+$$
+
+telle que
+
+$$
+f(x+h)
+=
+f(x)+Df(x)\,h+o(\|h\|).
+$$
+
+Le terme $Df(x)h$ est la meilleure approximation linéaire de la variation de $f$ autour de $x$.
+
+Dans des bases, $Df(x)$ est représentée par la matrice jacobienne
+
+$$
+J_f(x)
+=
+\left(
+\frac{\partial f_i}{\partial x_j}
+\right).
+$$
+
+La règle de chaîne devient la composition d'applications linéaires :
+
+$$
+D(g\circ f)(x)
+=
+Dg(f(x))\circ Df(x).
+$$
+
+Cette écriture explique mieux la structure que la multiplication formelle de matrices jacobiennes.
+
+## Différentielle et gradient
+
+Si $f:\mathbb R^n\to\mathbb R$, sa différentielle
+
+$$
+df_x
+$$
+
+est une forme linéaire :
+
+$$
+df_x(h)=Df(x)h.
+$$
+
+Le gradient $\nabla f(x)$ est le vecteur qui représente cette forme via le produit scalaire euclidien :
+
+$$
+df_x(h)
+=
+\nabla f(x)\cdot h.
+$$
+
+La différentielle est intrinsèquement un covecteur ; le gradient dépend du produit scalaire choisi. Sur une variété munie d'une métrique $g$, on écrit
+
+$$
+df(\cdot)
+=
+g(\nabla f,\cdot).
+$$
+
+Cette distinction devient importante en mécanique analytique et en géométrie différentielle.
+
+## Hessienne et approximation quadratique
+
+Si $f$ est deux fois différentiable,
+
+$$
+f(x+h)
+=
+f(x)
++
+df_x(h)
++
+\frac12D^2f(x)[h,h]
++
+o(\|h\|^2).
+$$
+
+La Hessienne est la forme bilinéaire
+
+$$
+D^2f(x)[u,v].
+$$
+
+Dans des coordonnées cartésiennes, elle est représentée par
+
+$$
+H_f(x)
+=
+\left(
+\frac{\partial^2f}{\partial x_i\partial x_j}
+\right).
+$$
+
+Au voisinage d'un point critique $\nabla f(x_0)=0$, les valeurs propres de la Hessienne décrivent la courbure locale :
+
+- toutes positives : minimum local non dégénéré ;
+- toutes négatives : maximum local non dégénéré ;
+- signes mélangés : point selle ;
+- valeur propre nulle : l'ordre quadratique ne suffit pas.
+
+En physique, la Hessienne d'une énergie potentielle autour d'un équilibre fournit la matrice des petites oscillations. Ses vecteurs propres sont les modes normaux et ses valeurs propres donnent les fréquences au carré, après prise en compte de la matrice de masse.
+
+## Théorèmes d'inversion et des fonctions implicites
+
+Si
+
+$$
+f:\mathbb R^n\to\mathbb R^n
+$$
+
+est $C^1$ et si $Df(x_0)$ est inversible, alors $f$ possède localement une application réciproque $C^1$ autour de $x_0$.
+
+Le déterminant
+
+$$
+\det Df(x_0)\neq 0
+$$
+
+signifie que l'application ne tasse aucune direction à l'ordre linéaire.
+
+Pour une équation
+
+$$
+F(x,y)=0,
+$$
+
+si la dérivée par rapport à $y$ est inversible, on peut localement résoudre
+
+$$
+y=\varphi(x).
+$$
+
+Le théorème des fonctions implicites formalise ainsi une pratique permanente de la physique : choisir certaines variables comme coordonnées indépendantes et exprimer les autres en fonction d'elles.
+
+## Multiplicateurs de Lagrange
+
+On cherche les extrema de $f(x)$ sous la contrainte
+
+$$
+g(x)=c.
+$$
+
+Au point extrémal régulier, les variations tangentes à la contrainte ne modifient pas $f$ au premier ordre. Le gradient de $f$ est donc orthogonal à l'espace tangent, comme le gradient de $g$ :
+
+$$
+\nabla f(x)
+=
+\lambda\nabla g(x).
+$$
+
+Cette méthode n'est pas seulement une recette. Elle affirme que les deux différentielles sont proportionnelles :
+
+$$
+df_x=\lambda\,dg_x.
+$$
+
+En thermodynamique, les contraintes de conservation et les multiplicateurs associés conduisent aux températures, pressions et potentiels chimiques. En mécanique, une contrainte holonome introduit des forces de réaction.
+
+# 13. Changements de variables et jacobiens
+
+## Le déterminant mesure une distorsion de volume
+
+Pour une application linéaire $A:\mathbb R^n\to\mathbb R^n$, le déterminant vérifie
+
+$$
+\operatorname{Vol}(A(P))
+=
+|\det A|\,\operatorname{Vol}(P)
+$$
+
+pour tout parallélépipède $P$.
+
+Pour une application différentiable $y=\Phi(x)$, la transformation est localement approchée par $D\Phi(x)$. Le facteur de volume est donc
+
+$$
+dy
+=
+|\det D\Phi(x)|\,dx.
+$$
+
+La formule de changement de variables s'écrit
+
+$$
+\int_{\Phi(U)}f(y)\,dy
+=
+\int_U f(\Phi(x))
+|\det D\Phi(x)|\,dx.
+$$
+
+Le jacobien n'est pas une règle mnémotechnique : c'est le volume infinitésimal créé par la linéarisation.
+
+## Coordonnées polaires et sphériques
+
+En dimension deux,
+
+$$
+x=r\cos\theta,
+\qquad
+y=r\sin\theta.
+$$
+
+La matrice jacobienne est
+
+$$
+D\Phi(r,\theta)
+=
+\begin{pmatrix}
+\cos\theta & -r\sin\theta\\
+\sin\theta & r\cos\theta
+\end{pmatrix},
+$$
+
+donc
+
+$$
+|\det D\Phi|=r.
+$$
+
+Ainsi,
+
+$$
+dx\,dy=r\,dr\,d\theta.
+$$
+
+En dimension trois,
+
+$$
+d^3x
+=
+r^2\sin\theta\,dr\,d\theta\,d\varphi.
+$$
+
+Le facteur $r^2$ exprime la croissance de l'aire des sphères ; le facteur $\sin\theta$ vient du rétrécissement des parallèles près des pôles.
+
+## Le jacobien dans les densités
+
+Une densité n'est pas un scalaire ordinaire. Si une probabilité s'écrit
+
+$$
+\rho_X(x)\,dx,
+$$
+
+alors après le changement $y=\Phi(x)$,
+
+$$
+\rho_Y(y)\,dy
+=
+\rho_X(x)\,dx.
+$$
+
+Donc
+
+$$
+\rho_Y(y)
+=
+\rho_X(\Phi^{-1}(y))
+\left|\det D\Phi^{-1}(y)\right|.
+$$
+
+Une confusion fréquente consiste à transformer la variable mais à oublier que la densité doit compenser la dilatation des volumes.
+
+## Delta d'une fonction et surfaces de niveau
+
+En une dimension,
+
+$$
+\delta(g(x))
+=
+\sum_{g(x_i)=0}
+\frac{\delta(x-x_i)}{|g'(x_i)|}
+$$
+
+pour des zéros simples.
+
+En plusieurs dimensions, la formule de coaire généralise cette idée. Si $g:\mathbb R^n\to\mathbb R$ est régulière près du niveau $g=0$,
+
+$$
+\int_{\mathbb R^n}
+f(x)\delta(g(x))\,dx
+=
+\int_{g^{-1}(0)}
+\frac{f(x)}{|\nabla g(x)|}\,dS(x).
+$$
+
+La distribution $\delta(g)$ concentre l'intégration sur la surface de niveau. Cette formule apparaît dans les densités d'états, les intégrales sur la couche d'énergie et les contraintes en mécanique statistique.
+
+## Variables lagrangiennes et eulériennes
+
+En mécanique des milieux continus, une déformation est une application
+
+$$
+x=\chi(X,t),
+$$
+
+où $X$ désigne la position matérielle initiale et $x$ la position actuelle.
+
+Le gradient de déformation est
+
+$$
+F(X,t)=\frac{\partial\chi}{\partial X}.
+$$
+
+Son déterminant
+
+$$
+J(X,t)=\det F(X,t)
+$$
+
+mesure la variation locale de volume :
+
+$$
+dV=J\,dV_0.
+$$
+
+La conservation de la masse impose
+
+$$
+\rho(x,t)J(X,t)=\rho_0(X).
+$$
+
+Le même déterminant rencontré dans une intégrale devient ici une quantité physique : il indique la compression ou la dilatation de la matière.
+
+# 14. Les opérateurs : une formule, un domaine et une géométrie
+
+## En dimension infinie, la formule ne suffit pas
+
+Sur $\mathbb C^n$, une matrice définit automatiquement une application linéaire sur tout l'espace. Elle est continue et bornée.
+
+Dans $L^2(\mathbb R)$, considérons les formules
+
+$$
+(X\psi)(x)=x\psi(x),
+$$
+
+$$
+(P\psi)(x)=-i\hbar\psi'(x).
+$$
+
+Elles n'ont pas de sens sur tout $L^2$ :
+
+- pour certaines $\psi\in L^2$, la fonction $x\psi$ n'est plus dans $L^2$ ;
+- une fonction de $L^2$ n'a pas nécessairement de dérivée classique ;
+- même lorsqu'une dérivée faible existe, elle n'appartient pas forcément à $L^2$.
+
+Un opérateur non borné est donc un couple
+
+$$
+(A,D(A)),
+$$
+
+où $D(A)$ est un sous-espace dense du Hilbert $H$ et
+
+$$
+A:D(A)\to H.
+$$
+
+Le domaine fait partie de la définition.
+
+## Opérateurs bornés
+
+Un opérateur linéaire $A:H\to H$ est borné s'il existe $C$ tel que
+
+$$
+\|A\psi\|\leq C\|\psi\|
+$$
+
+pour tout $\psi\in H$.
+
+Sa norme est
+
+$$
+\|A\|
+=
+\sup_{\|\psi\|=1}\|A\psi\|.
+$$
+
+Pour les applications linéaires entre espaces normés, borné et continu sont équivalents.
+
+Les opérateurs de projection orthogonale, les opérateurs unitaires et de nombreux opérateurs intégraux à noyau régulier sont bornés. Les dérivées, les opérateurs position et la plupart des Hamiltoniens ne le sont pas.
+
+## Adjoint, symétrie et auto-adjonction
+
+Pour un opérateur densément défini $A$, un vecteur $\phi$ appartient au domaine de l'adjoint $D(A^\ast)$ s'il existe un vecteur $\eta$ tel que
+
+$$
+\langle \phi,A\psi\rangle
+=
+\langle \eta,\psi\rangle
+$$
+
+pour tout $\psi\in D(A)$.
+
+On pose alors
+
+$$
+A^\ast\phi=\eta.
+$$
+
+L'opérateur $A$ est **symétrique** si
+
+$$
+\langle \phi,A\psi\rangle
+=
+\langle A\phi,\psi\rangle
+$$
+
+pour tous $\phi,\psi\in D(A)$.
+
+Il est **auto-adjoint** si
+
+$$
+A=A^\ast,
+$$
+
+ce qui signifie à la fois égalité des actions et égalité des domaines :
+
+$$
+D(A)=D(A^\ast).
+$$
+
+La différence est invisible dans les manipulations formelles, mais essentielle pour le spectre et l'évolution temporelle.
+
+## Exemple : l'impulsion sur un intervalle
+
+Sur $L^2([0,L])$, considérons
+
+$$
+P=-i\hbar\frac{d}{dx}.
+$$
+
+Une intégration par parties donne
+
+$$
+\langle \phi,P\psi\rangle
+-
+\langle P\phi,\psi\rangle
+=
+-i\hbar
+\left[
+\overline{\phi(x)}\psi(x)
+\right]_0^L.
+$$
+
+Pour annuler le terme de bord, plusieurs choix sont possibles. Les conditions périodiques généralisées
+
+$$
+\psi(L)=e^{i\theta}\psi(0),
+\qquad \theta\in[0,2\pi),
+$$
+
+définissent des extensions auto-adjointes différentes.
+
+Les fonctions propres sont
+
+$$
+\psi_n(x)
+=
+\frac1{\sqrt L}
+e^{ik_nx},
+$$
+
+avec
+
+$$
+k_n=\frac{2\pi n+\theta}{L}.
+$$
+
+Même formule différentielle, domaines différents, spectres différents. Le paramètre $\theta$ peut représenter physiquement un flux magnétique traversant un anneau.
+
+## Le Laplacien et les conditions aux bords
+
+Sur un intervalle, l'opérateur
+
+$$
+-\frac{d^2}{dx^2}
+$$
+
+peut être muni de conditions de Dirichlet
+
+$$
+\psi(0)=\psi(L)=0,
+$$
+
+de Neumann
+
+$$
+\psi'(0)=\psi'(L)=0,
+$$
+
+ou périodiques.
+
+Ces choix modifient les modes propres :
+
+- Dirichlet :
+  $$
+  \psi_n(x)=\sqrt{\frac2L}\sin\frac{n\pi x}{L},
+  \qquad n\geq1;
+  $$
+- Neumann :
+  $$
+  \psi_n(x)=\sqrt{\frac{2-\delta_{n0}}{L}}
+  \cos\frac{n\pi x}{L},
+  \qquad n\geq0;
+  $$
+- périodiques :
+  $$
+  \psi_n(x)=\frac1{\sqrt L}e^{2\pi inx/L},
+  \qquad n\in\mathbb Z.
+  $$
+
+Les conditions aux bords ne sont pas des détails ajoutés après l'équation. Elles participent à la définition de l'opérateur et donc du système physique.
+
+## Le théorème spectral : diagonaliser sans matrice finie
+
+Pour une matrice hermitienne,
+
+$$
+A=\sum_n \lambda_n |n\rangle\langle n|.
+$$
+
+En dimension infinie, un opérateur auto-adjoint peut avoir :
+
+- un spectre discret ;
+- un spectre continu ;
+- un mélange des deux.
+
+La forme générale du théorème spectral est
+
+$$
+A
+=
+\int_{\mathbb R}\lambda\,dE_A(\lambda),
+$$
+
+où $E_A$ est une mesure à valeurs projecteurs.
+
+Pour un état normalisé $\psi$, la mesure
+
+$$
+\mu_\psi(B)
+=
+\langle \psi,E_A(B)\psi\rangle
+$$
+
+est la loi de probabilité du résultat de la mesure de l'observable $A$.
+
+La valeur moyenne s'écrit
+
+$$
+\langle A\rangle_\psi
+=
+\int_{\mathbb R}\lambda\,d\mu_\psi(\lambda),
+$$
+
+si l'intégrale existe.
+
+Le langage probabiliste et le langage spectral sont donc le même langage de mesure appliqué à un opérateur.
+
+## Spectre ponctuel et spectre continu
+
+Un nombre $\lambda$ appartient au spectre de $A$ lorsque
+
+$$
+A-\lambda I
+$$
+
+n'est pas inversible avec inverse borné défini partout.
+
+Dans le spectre ponctuel, il existe un vecteur non nul $\psi\in D(A)$ tel que
+
+$$
+A\psi=\lambda\psi.
+$$
+
+Dans le spectre continu, il n'existe pas de vecteur propre normalisable, mais on peut construire des suites de Weyl $(\psi_n)$ telles que
+
+$$
+\|\psi_n\|=1,
+\qquad
+\|(A-\lambda)\psi_n\|\to0.
+$$
+
+Les ondes planes pour l'impulsion sur $\mathbb R$ sont des vecteurs propres généralisés associés au spectre continu.
+
+## Résolvante et fonction de Green
+
+La résolvante est
+
+$$
+R(z)=(A-zI)^{-1}
+$$
+
+lorsqu'elle existe.
+
+Son noyau, s'il existe, est une fonction de Green :
+
+$$
+(A-z)G_z(x,y)=\delta(x-y).
+$$
+
+Les pôles de la résolvante correspondent aux valeurs propres isolées. Les coupures de branche signalent souvent un spectre continu.
+
+Le théorème spectral, les résidus et les fonctions de Green se rejoignent ainsi dans un même objet analytique.
+
+## Pourquoi l'auto-adjonction donne une dynamique
+
+Si $H$ est auto-adjoint, le théorème de Stone permet de définir le groupe unitaire
+
+$$
+U(t)=e^{-itH/\hbar}.
+$$
+
+Il satisfait
+
+$$
+U(t+s)=U(t)U(s),
+\qquad
+\|U(t)\psi\|=\|\psi\|.
+$$
+
+L'équation de Schrödinger
+
+$$
+i\hbar\frac{d\psi}{dt}=H\psi
+$$
+
+a alors pour solution
+
+$$
+\psi(t)=U(t)\psi(0)
+$$
+
+dans un sens approprié.
+
+L'auto-adjonction n'est donc pas seulement la garantie de valeurs propres réelles. Elle garantit que l'évolution conserve la probabilité.
+
+# 15. Dérivées faibles et espaces de Sobolev
+
+## Une fonction peut avoir une dérivée sans être dérivable partout
+
+Considérons
+
+$$
+u(x)=|x|.
+$$
+
+Elle n'est pas dérivable en $0$, mais on peut définir une dérivée faible. On cherche une fonction $v$ telle que
+
+$$
+\int_{\mathbb R}u(x)\varphi'(x)\,dx
+=
+-\int_{\mathbb R}v(x)\varphi(x)\,dx
+$$
+
+pour toute fonction test $\varphi$.
+
+Une intégration par parties sur $(-\infty,0)$ et $(0,\infty)$ donne
+
+$$
+v(x)=
+\begin{cases}
+-1,&x<0,\\
+1,&x>0.
+\end{cases}
+$$
+
+Ainsi,
+
+$$
+u'=\operatorname{sgn}(x)
+$$
+
+au sens faible. La dérivée faible est une fonction de $L^\infty_{\mathrm{loc}}$.
+
+Pour Heaviside, la dérivée est $\delta$, qui n'est pas une fonction. La théorie des distributions est donc plus large que celle des dérivées faibles appartenant à un espace $L^p$.
+
+## Définition de $W^{1,p}$
+
+Pour $1\leq p\leq\infty$,
+
+$$
+W^{1,p}(\Omega)
+=
+\left\{
+u\in L^p(\Omega):
+\partial_j u\in L^p(\Omega)
+\text{ au sens faible}
+\right\}.
+$$
+
+La norme est
+
+$$
+\|u\|_{W^{1,p}}
+=
+\|u\|_{L^p}
++
+\sum_{j=1}^d\|\partial_j u\|_{L^p}.
+$$
+
+Pour $p=2$, on note
+
+$$
+H^1(\Omega)=W^{1,2}(\Omega).
+$$
+
+C'est un espace de Hilbert avec le produit scalaire
+
+$$
+\langle u,v\rangle_{H^1}
+=
+\int_\Omega \overline uv
++
+\sum_j
+\int_\Omega
+\overline{\partial_j u}\,\partial_j v.
+$$
+
+Les espaces de Sobolev mesurent à la fois la taille d'une fonction et celle de ses variations.
+
+## Pourquoi les équations physiques préfèrent parfois la forme faible
+
+Prenons l'équation de Poisson
+
+$$
+-\Delta u=f
+$$
+
+dans un domaine $\Omega$, avec $u=0$ au bord.
+
+On multiplie par une fonction test $v$ nulle au bord et on intègre :
+
+$$
+-\int_\Omega (\Delta u)v\,dx
+=
+\int_\Omega fv\,dx.
+$$
+
+Une intégration par parties donne
+
+$$
+\int_\Omega \nabla u\cdot\nabla v\,dx
+=
+\int_\Omega fv\,dx.
+$$
+
+La forme faible ne demande plus deux dérivées classiques de $u$, mais seulement une dérivée faible dans $L^2$ :
+
+> Trouver $u\in H_0^1(\Omega)$ tel que
+> $$
+> \int_\Omega \nabla u\cdot\nabla v\,dx
+> =
+> \int_\Omega fv\,dx
+> $$
+> pour tout $v\in H_0^1(\Omega)$.
+
+Cette formulation est plus stable et correspond directement aux méthodes d'éléments finis.
+
+## Le principe variationnel
+
+L'équation précédente est l'équation d'Euler-Lagrange de la fonctionnelle
+
+$$
+\mathcal E[u]
+=
+\frac12\int_\Omega |\nabla u|^2\,dx
+-
+\int_\Omega fu\,dx.
+$$
+
+Une variation $u+\varepsilon v$ donne
+
+$$
+\frac{d}{d\varepsilon}
+\mathcal E[u+\varepsilon v]
+\bigg|_{\varepsilon=0}
+=
+\int_\Omega\nabla u\cdot\nabla v\,dx
+-
+\int_\Omega fv\,dx.
+$$
+
+Le point critique satisfait donc la forme faible de Poisson.
+
+Ce passage relie :
+
+- analyse fonctionnelle ;
+- mécanique analytique ;
+- élasticité ;
+- électrostatique ;
+- méthodes numériques.
+
+## Inégalité de Poincaré et coercivité
+
+Pour $u\in H_0^1(\Omega)$, sous des hypothèses raisonnables sur $\Omega$,
+
+$$
+\|u\|_{L^2}
+\leq
+C\|\nabla u\|_{L^2}.
+$$
+
+Ainsi la norme du gradient contrôle la fonction entière lorsque les conditions au bord éliminent les constantes.
+
+Cette inégalité rend l'énergie
+
+$$
+\int|\nabla u|^2
+$$
+
+coercive : une suite dont l'énergie reste bornée ne peut pas devenir arbitrairement grande dans $L^2$.
+
+## Convergence faible et méthode directe
+
+Supposons que l'on cherche à minimiser une énergie $\mathcal E[u]$.
+
+1. On choisit une suite minimisante $(u_n)$.
+2. La coercivité donne une borne dans un espace réflexif, par exemple $H^1$.
+3. On extrait une sous-suite faiblement convergente :
+   $$
+   u_{n_k}\rightharpoonup u.
+   $$
+4. On utilise la semi-continuité inférieure :
+   $$
+   \mathcal E[u]
+   \leq
+   \liminf_{k\to\infty}\mathcal E[u_{n_k}].
+   $$
+5. La limite $u$ est un minimiseur.
+
+La convergence forte serait souvent trop difficile à obtenir directement. La convergence faible conserve suffisamment d'information pour faire passer les bornes énergétiques.
+
+## Compacité retrouvée
+
+La boule unité d'un espace de Hilbert infini-dimensionnel n'est pas compacte pour la topologie forte. Elle est cependant faiblement compacte dans un espace réflexif.
+
+De plus, sur un domaine borné, le théorème de Rellich-Kondrachov affirme, dans des situations usuelles, que l'injection
+
+$$
+H^1(\Omega)\hookrightarrow L^2(\Omega)
+$$
+
+est compacte.
+
+Une suite bornée dans $H^1$ possède alors une sous-suite qui converge fortement dans $L^2$. Le contrôle des dérivées empêche les oscillations et concentrations trop sauvages.
+
+Cette idée est fondamentale en milieux continus : une borne d'énergie donne de la compacité, donc l'existence d'une limite physique.
+
+# 16. Quatre ponts vers les autres cours du semestre
+
+## Mécanique quantique I : de l'état aux observables
+
+Le chemin utile est
+
+$$
+\text{mesure}
+\longrightarrow
+L^2
+\longrightarrow
+\text{Hilbert}
+\longrightarrow
+\text{opérateurs}
+\longrightarrow
+\text{spectre}.
+$$
+
+Les points à surveiller sont :
+
+- un élément de $L^2$ est une classe modulo presque partout ;
+- $|x\rangle$ et $|p\rangle$ ne sont pas dans $L^2$ ;
+- un opérateur non borné est inséparable de son domaine ;
+- symétrique ne signifie pas toujours auto-adjoint ;
+- Fourier est un changement unitaire de représentation.
+
+## Mécanique analytique : variations, dualité et géométrie
+
+La différentielle d'une action est un covecteur. Les équations d'Euler-Lagrange expriment l'annulation de cette différentielle sur toutes les variations admissibles.
+
+Pour
+
+$$
+S[q]
+=
+\int_{t_0}^{t_1}
+L(q,\dot q,t)\,dt,
+$$
+
+une variation $q+\varepsilon\eta$ avec $\eta(t_0)=\eta(t_1)=0$ donne
+
+$$
+\delta S
+=
+\int_{t_0}^{t_1}
+\left(
+\frac{\partial L}{\partial q}
+-
+\frac{d}{dt}\frac{\partial L}{\partial\dot q}
+\right)\eta\,dt.
+$$
+
+Comme $\eta$ est arbitraire,
+
+$$
+\frac{d}{dt}\frac{\partial L}{\partial\dot q}
+-
+\frac{\partial L}{\partial q}
+=
+0.
+$$
+
+L'intégration par parties qui définit la dérivée d'une distribution est déjà présente ici. Les conditions aux bords déterminent quels termes disparaissent.
+
+## Physique statistique : mesures, concentrations et génératrices
+
+Une mesure de Gibbs s'écrit
+
+$$
+d\mathbb P_\beta(\omega)
+=
+\frac{1}{Z(\beta)}
+e^{-\beta H(\omega)}\,d\mu(\omega),
+$$
+
+avec
+
+$$
+Z(\beta)
+=
+\int e^{-\beta H}\,d\mu.
+$$
+
+La fonction de partition normalise la mesure. Ses dérivées donnent les moments de l'énergie :
+
+$$
+-\frac{\partial}{\partial\beta}\log Z
+=
+\langle H\rangle,
+$$
+
+$$
+\frac{\partial^2}{\partial\beta^2}\log Z
+=
+\operatorname{Var}(H).
+$$
+
+Les transitions de phase apparaissent comme une perte d'analyticité dans la limite thermodynamique. Pour un système fini, $Z$ est souvent analytique ; la singularité naît lorsque $N\to\infty$. Les questions de convergence et d'échange de limites deviennent donc physiques.
+
+## Mécanique des milieux continus : faiblesse, conservation et singularités
+
+Une loi de conservation s'écrit
+
+$$
+\partial_t\rho+\nabla\cdot j=0.
+$$
+
+Si $\rho$ ou $j$ présente des discontinuités, l'équation doit être comprise au sens des distributions.
+
+En multipliant par une fonction test $\varphi$ et en intégrant,
+
+$$
+\int
+\left(
+\rho\,\partial_t\varphi
++
+j\cdot\nabla\varphi
+\right)
+\,dx\,dt
+=
+0,
+$$
+
+après intégration par parties.
+
+Cette forme faible reste valable pour des solutions avec chocs. Les conditions de Rankine-Hugoniot expriment alors la conservation à travers la surface de discontinuité.
+
+# 17. Parcours de lecture conseillé
+
+Ce carnet peut se lire selon plusieurs trajectoires.
+
+### Pour préparer la mécanique quantique
+
+Lire dans l'ordre :
+
+1. espaces de Hilbert et dualité ;
+2. mesure et $L^2$ ;
+3. distributions ;
+4. bases continues ;
+5. Fourier ;
+6. opérateurs et théorème spectral.
+
+### Pour préparer la physique statistique
+
+Lire :
+
+1. convergence et théorèmes de passage à la limite ;
+2. mesure ;
+3. probabilités ;
+4. gaussiennes et fonctions caractéristiques ;
+5. analyse complexe pour les intégrales et prolongements analytiques.
+
+### Pour préparer les milieux continus
+
+Lire :
+
+1. calcul différentiel dans $\mathbb R^n$ ;
+2. changements de variables ;
+3. distributions ;
+4. Sobolev et formulations faibles ;
+5. convergence faible et compacité.
+
+### Pour préparer la mécanique analytique
+
+Lire :
+
+1. dualité entre vecteurs et covecteurs ;
+2. différentielle, gradient et Hessienne ;
+3. multiplicateurs de Lagrange ;
+4. principe variationnel ;
+5. opérateurs différentiels et conditions aux bords.
+
+# 18. Questions-guides pour travailler le cours
+
+L'objectif n'est pas de savoir réciter toutes les définitions hors contexte. Pour chaque nouvelle notion, il est plus fécond de pouvoir répondre aux questions suivantes.
+
+**Quel problème rend la notion nécessaire ?**  
+La mesure apparaît parce que Riemann est instable sous les limites ; les distributions apparaissent parce que les sources ponctuelles ne sont pas des fonctions ; Sobolev apparaît parce que les solutions physiques ne sont pas toujours classiques.
+
+**Quel est l'objet exact ?**  
+Une fonction de $L^2$ est une classe d'équivalence ; un bra est une forme linéaire ; un opérateur non borné comprend son domaine ; un Dirac est une distribution.
+
+**Quelle convergence est utilisée ?**  
+Ponctuelle, uniforme, $L^p$, presque partout, faible ou distributionnelle : elles ne transportent pas les mêmes propriétés.
+
+**Quelle opération est autorisée par quel théorème ?**  
+Convergence dominée pour échanger limite et intégrale ; Fubini pour permuter deux intégrales absolument convergentes ; Plancherel pour prolonger Fourier à $L^2$ ; théorème spectral pour définir une fonction d'un opérateur.
+
+**Où se cache la physique ?**  
+Dans la mesure choisie, les conditions aux bords, le domaine de l'opérateur, la prescription de contour, la topologie de convergence ou la classe de variations admissibles.
+
+# 19. Une synthèse : les mathématiques comme contrôle des idéalisations
+
+Les idéalisations physiques sont souvent des limites :
+
+- une particule ponctuelle est la limite d'une densité concentrée ;
+- une onde monochromatique est la limite d'un paquet de plus en plus long ;
+- un milieu continu est la limite d'un grand nombre de constituants ;
+- une transition de phase apparaît dans la limite thermodynamique ;
+- un choc est la limite d'une zone de transition très mince ;
+- un état propre du continuum est une limite d'états normalisables.
+
+Le cours de mathématiques pour physiciens donne les structures qui permettent de ne pas confondre l'idéalisation avec une fonction ordinaire :
+
+- la **mesure** décide ce qui est négligeable ;
+- les espaces **$L^p$** décident quelle taille on contrôle ;
+- la **complétude** garantit que les approximations ont une limite dans le cadre ;
+- les **distributions** conservent l'action intégrée des singularités ;
+- [**Fourier**](Transformee_de_Fourier.qmd) choisit les coordonnées où les symétries de translation deviennent diagonales ;
+- l'**analyse complexe** lit les intégrales à travers les singularités ;
+- le **théorème spectral** remplace la diagonalisation des matrices ;
+- les espaces de **Sobolev** accueillent les solutions dont les dérivées n'existent qu'au sens faible ;
+- la **convergence faible** récupère une forme de compacité en dimension infinie.
+
+C'est cette architecture, davantage que la mémorisation d'un formulaire, qui permet ensuite de travailler de manière autonome.
+
+::: {.callout-tip title="Dernière boussole"}
+Lorsqu'une manipulation paraît « évidente » en physique, demander :
+
+1. Dans quel espace vivent les objets ?
+2. Quelle topologie définit la limite ?
+3. Quel théorème autorise l'échange d'opérations ?
+4. Les termes de bord ou les singularités ont-ils été perdus ?
+5. Le résultat dépend-il d'un domaine, d'une condition aux bords ou d'une prescription ?
+
+Ces cinq questions transforment un calcul formel en raisonnement mathématique.
+:::
+
+# Sources et prolongements
+
+- Département de physique de l'ENS-PSL, [Mathématiques pour physiciens — Licence 3](https://www.phys.ens.psl.eu/fr/cours/mathematiques-pour-physiciens).
+- J.-B. Zuber, [Mathématiques pour physiciens](https://www.phys.ens.psl.eu/sites/default/files/2024-09/zuber_maths_pour_physiciens.pdf), notes historiques du département.
+- L. Schwartz, *Méthodes mathématiques pour les sciences physiques*.
+- W. Rudin, *Analyse réelle et complexe*.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, I: Functional Analysis*.
+- G. B. Folland, *Fourier Analysis and Its Applications*.
+- L. C. Evans, *Partial Differential Equations*.

@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "**/*.qmd"
+
+website:
+  title: "Carnets ENS"
+  site-url: "/carnets-ens/"
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Carnets
+    right:
+      - href: /
+        text: Portail
+
+format:
+  html:
+    theme: cosmo
+    css: styles/carnets-ens.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    smooth-scroll: true
+    include-after-body:
+      - includes/carnets-nav.html
+      - includes/parcours-filter.html
+      - includes/carnet-sequence-footer.html
+    mermaid:
+      theme: neutral
+
+lang: fr

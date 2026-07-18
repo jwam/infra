@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="title desc">
+<title id="title">Décomposition de Schmidt comme décomposition en valeurs singulières</title>
+<desc id="desc">La matrice des coefficients C est factorisée en U, Sigma et V dag. U et V représentent des changements de bases locaux, Sigma contient les coefficients de Schmidt.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#1f2937}.h{font-size:28px;font-weight:700}.t{font-size:22px}.s{font-size:18px}.box{fill:#f8fafc;stroke:#334155;stroke-width:2}.u{fill:#ecfdf5;stroke:#047857;stroke-width:2}.sig{fill:#fff7ed;stroke:#c2410c;stroke-width:2}.v{fill:#eef2ff;stroke:#4338ca;stroke-width:2}.arrow{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<text x="560" y="42" text-anchor="middle" class="h">Décomposition de Schmidt = SVD de la matrice des amplitudes</text>
+<rect x="40" y="120" width="180" height="180" rx="18" class="box"/>
+<text x="130" y="175" text-anchor="middle" class="h">C</text>
+<text x="130" y="215" text-anchor="middle" class="t">coefficients Cij</text>
+<text x="130" y="250" text-anchor="middle" class="s">dans les bases</text>
+<text x="130" y="278" text-anchor="middle" class="s">initiales</text>
+<path d="M230 210 L315 210" class="arrow"/>
+<rect x="330" y="120" width="170" height="180" rx="18" class="u"/>
+<text x="415" y="175" text-anchor="middle" class="h">U</text>
+<text x="415" y="215" text-anchor="middle" class="t">base locale de A</text>
+<text x="415" y="252" text-anchor="middle" class="s">|uk⟩</text>
+<text x="525" y="220" text-anchor="middle" class="h">×</text>
+<rect x="550" y="120" width="170" height="180" rx="18" class="sig"/>
+<text x="635" y="175" text-anchor="middle" class="h">Σ</text>
+<text x="635" y="215" text-anchor="middle" class="t">valeurs singulières</text>
+<text x="635" y="252" text-anchor="middle" class="s">sk = √λk</text>
+<text x="745" y="220" text-anchor="middle" class="h">×</text>
+<rect x="770" y="120" width="170" height="180" rx="18" class="v"/>
+<text x="855" y="175" text-anchor="middle" class="h">V†</text>
+<text x="855" y="215" text-anchor="middle" class="t">base locale de B</text>
+<text x="855" y="252" text-anchor="middle" class="s">|vk⟩</text>
+<path d="M950 210 L985 210" class="arrow"/>
+<text x="1040" y="176" text-anchor="middle" class="t">|Ψ⟩ =</text>
+<text x="1040" y="218" text-anchor="middle" class="s">Σk √λk</text>
+<text x="1040" y="252" text-anchor="middle" class="s">|uk⟩|vk⟩</text>
+<text x="560" y="365" text-anchor="middle" class="t">rang de Schmidt = nombre de λk non nuls</text>
+<text x="560" y="407" text-anchor="middle" class="t">rang 1 : état produit · rang ≥ 2 : état intriqué</text>
+</svg>

@@ -1,0 +1,1171 @@
+---
+title: 'Différentielle et calcul dans $\mathbb R^n$'
+subtitle: "Quand la dérivée cesse d’être un nombre"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+
+> **Idée directrice.** En plusieurs variables, la dérivée n’est pas d’abord une liste de dérivées partielles. C’est l’application linéaire qui transforme une petite variation de l’entrée en la variation de premier ordre de la sortie.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Quelle opération voudrions-nous effectuer, pourquoi est-elle dangereuse, et quelle structure mathématique la rend légitime ?
+
+Nous voudrions remplacer localement une fonction compliquée par un objet linéaire. Le danger est de croire qu’une collection de dérivées partielles suffit à produire cette approximation. La structure qui rend le passage légitime est la **différentielle**, définie par le contrôle du reste.
+:::
+
+::: {.callout-note title="Ce que les carnets précédents ont préparé"}
+Le carnet 05 a donné un statut propre aux covecteurs : ils mesurent les vecteurs. Le présent carnet réutilise exactement cette idée. Pour une fonction scalaire $f$, la différentielle $df_x$ est un covecteur : elle mesure la variation de $f$ provoquée par un petit déplacement $h$.
+
+Le carnet 04 fournit la géométrie hilbertienne qui permettra ensuite d’identifier ce covecteur à un vecteur, le gradient, lorsqu’un produit scalaire est choisi.
+:::
+
+# Le problème : en plusieurs variables, que signifie « dériver » ?
+
+## En dimension un, la dérivée cache déjà une application linéaire
+
+Pour une fonction $f:\mathbb R\to\mathbb R$, la dérivabilité en $x$ signifie
+
+$$
+f(x+h)=f(x)+f'(x)h+o(|h|).
+$$
+
+Le nombre $f'(x)$ n’est pas, à lui seul, la variation de premier ordre. Cette variation est l’application linéaire
+
+$$
+h\longmapsto f'(x)h.
+$$
+
+En dimension un, toute application linéaire $\mathbb R\to\mathbb R$ est une multiplication par un nombre. C’est pourquoi la dérivée peut être représentée par un scalaire.
+
+En dimension supérieure, cette simplification disparaît.
+
+## Un seul nombre ne peut plus suffire
+
+Considérons
+
+$$
+F:\mathbb R^n\longrightarrow\mathbb R^m.
+$$
+
+Une petite variation de l’entrée est un vecteur
+
+$$
+h\in\mathbb R^n.
+$$
+
+La variation de la sortie est un vecteur de $\mathbb R^m$. Nous cherchons donc une application
+
+$$
+L_x:\mathbb R^n\longrightarrow\mathbb R^m
+$$
+
+qui fournisse la meilleure approximation de premier ordre :
+
+$$
+F(x+h)\approx F(x)+L_x(h).
+$$
+
+L’objet recherché ne peut plus être un nombre. Il doit être une application linéaire.
+
+# Pourquoi les dérivées partielles ne suffisent pas
+
+## Un contre-exemple explicite
+
+Définissons
+
+$$
+f(x,y)=
+\begin{cases}
+\dfrac{x^3}{x^2+y^2},&(x,y)\neq(0,0),\\[1ex]
+0,&(x,y)=(0,0).
+\end{cases}
+$$
+
+Calculons les dérivées partielles à l’origine.
+
+Le long de l’axe des $x$,
+
+$$
+f(h,0)=h,
+$$
+
+donc
+
+$$
+\frac{\partial f}{\partial x}(0,0)
+=
+\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}
+=1.
+$$
+
+Le long de l’axe des $y$,
+
+$$
+f(0,h)=0,
+$$
+
+donc
+
+$$
+\frac{\partial f}{\partial y}(0,0)=0.
+$$
+
+Si $f$ était différentiable en $(0,0)$, sa différentielle serait nécessairement
+
+$$
+L(h,k)=h.
+$$
+
+Regardons pourtant la diagonale $(h,k)=(t,t)$ :
+
+$$
+f(t,t)=\frac{t^3}{2t^2}=\frac t2.
+$$
+
+L’erreur par rapport au candidat linéaire vaut
+
+$$
+f(t,t)-L(t,t)=\frac t2-t=-\frac t2.
+$$
+
+Sa taille relative est
+
+$$
+\frac{|f(t,t)-L(t,t)|}{\sqrt{t^2+t^2}}
+=
+\frac{|t|/2}{\sqrt2|t|}
+=
+\frac1{2\sqrt2}.
+$$
+
+Elle ne tend pas vers zéro. La fonction n’est donc pas différentiable à l’origine.
+
+::: {.callout-warning title="Le piège"}
+L’existence de toutes les dérivées partielles en un point ne garantit pas la différentiabilité en ce point.
+
+Les dérivées partielles ne regardent que quelques directions privilégiées. La différentiabilité exige une approximation linéaire valable **uniformément dans toutes les directions**.
+:::
+
+## Même toutes les dérivées directionnelles peuvent tromper
+
+Pour un vecteur $v=(a,b)$, la dérivée directionnelle en l’origine vaut
+
+$$
+D_vf(0,0)
+=
+\lim_{t\to0}\frac{f(ta,tb)}{t}.
+$$
+
+Or
+
+$$
+f(ta,tb)
+=
+\frac{t^3a^3}{t^2(a^2+b^2)}
+=
+t\frac{a^3}{a^2+b^2}.
+$$
+
+Donc
+
+$$
+D_vf(0,0)=\frac{a^3}{a^2+b^2}.
+$$
+
+Cette quantité existe pour tout $v\neq0$, mais elle n’est pas linéaire en $v$. Elle ne peut donc pas être la valeur d’un covecteur appliqué à $v$.
+
+::: {.callout-tip title="Diagnostic conceptuel"}
+Une vraie différentielle doit produire une application
+
+$$
+v\longmapsto df_x(v)
+$$
+
+qui soit linéaire. La simple existence de limites directionnelles ne suffit pas.
+:::
+
+# La différentielle : la meilleure approximation linéaire
+
+## Définition de Fréchet en dimension finie
+
+Soit $F:\mathbb R^n\to\mathbb R^m$. On dit que $F$ est différentiable en $x$ s’il existe une application linéaire
+
+$$
+dF_x:\mathbb R^n\to\mathbb R^m
+$$
+
+telle que
+
+$$
+\boxed{
+F(x+h)=F(x)+dF_x(h)+r_x(h),
+}
+$$
+
+avec
+
+$$
+\boxed{
+\frac{\|r_x(h)\|}{\|h\|}\longrightarrow0
+\qquad(h\to0).
+}
+$$
+
+On écrit aussi
+
+$$
+F(x+h)=F(x)+dF_x(h)+o(\|h\|).
+$$
+
+Le terme $dF_x(h)$ est la partie de premier ordre. Le reste devient négligeable devant $\|h\|$.
+
+## Pourquoi la différentielle est unique
+
+Supposons que deux applications linéaires $L$ et $M$ satisfassent la définition. Alors
+
+$$
+(L-M)h=o(\|h\|).
+$$
+
+Fixons $v$ et prenons $h=tv$. On obtient
+
+$$
+t(L-M)v=o(|t|\|v\|).
+$$
+
+Pour $t\neq0$, divisons par $t$ puis faisons tendre $t$ vers zéro :
+
+$$
+(L-M)v=0.
+$$
+
+Ceci vaut pour tout $v$, donc $L=M$.
+
+La différentielle n’est pas un choix commode : si elle existe, elle est déterminée de manière unique par la fonction.
+
+## Exemple complet
+
+Soit
+
+$$
+F(x,y)=
+\begin{pmatrix}
+x^2y\\
+e^x\sin y
+\end{pmatrix}.
+$$
+
+Pour un incrément $(h,k)$,
+
+$$
+F(x+h,y+k)-F(x,y)
+$$
+
+se développe au premier ordre en
+
+$$
+\begin{pmatrix}
+2xyh+x^2k\\
+e^x\sin y\,h+e^x\cos y\,k
+\end{pmatrix}
++
+\text{termes d’ordre au moins deux}.
+$$
+
+Ainsi,
+
+$$
+dF_{(x,y)}(h,k)
+=
+\begin{pmatrix}
+2xyh+x^2k\\
+e^x\sin y\,h+e^x\cos y\,k
+\end{pmatrix}.
+$$
+
+La différentielle est bien une application linéaire de $(h,k)$ vers la variation de premier ordre de $F$.
+
+# Fonction scalaire : la différentielle est un covecteur
+
+## Retour au dual
+
+Pour
+
+$$
+f:\mathbb R^n\to\mathbb R,
+$$
+
+la différentielle est une application linéaire
+
+$$
+df_x:\mathbb R^n\to\mathbb R.
+$$
+
+Autrement dit,
+
+$$
+\boxed{df_x\in(\mathbb R^n)^*.}
+$$
+
+Le déplacement $h$ est ce qui varie. La différentielle $df_x$ est ce qui mesure la variation de $f$ produite par ce déplacement.
+
+Cette distinction est ontologiquement la même que dans le carnet sur la dualité :
+
+- $h$ est un vecteur ;
+- $df_x$ est un covecteur ;
+- $df_x(h)$ est leur appariement.
+
+## Écriture dans la base duale
+
+Dans la base canonique $(e_1,\dots,e_n)$, la base duale est $(dx^1,\dots,dx^n)$, définie par
+
+$$
+dx^i(e_j)=\delta^i_j.
+$$
+
+La différentielle s’écrit
+
+$$
+\boxed{
+df_x
+=
+\sum_{i=1}^n
+\frac{\partial f}{\partial x^i}(x)\,dx^i.
+}
+$$
+
+Si
+
+$$
+h=\sum_i h^ie_i,
+$$
+
+alors
+
+$$
+df_x(h)
+=
+\sum_i
+\frac{\partial f}{\partial x^i}(x)h^i.
+$$
+
+Cette formule est indépendante du choix de coordonnées, même si ses coefficients changent avec la base.
+
+## Exemple : un potentiel
+
+Soit
+
+$$
+V(x,y,z)=\frac12k(x^2+y^2+z^2).
+$$
+
+Alors
+
+$$
+dV
+=
+kx\,dx+ky\,dy+kz\,dz.
+$$
+
+Pour un déplacement infinitésimal
+
+$$
+h=(\delta x,\delta y,\delta z),
+$$
+
+la variation de premier ordre est
+
+$$
+dV(h)
+=
+kx\,\delta x+ky\,\delta y+kz\,\delta z.
+$$
+
+Le covecteur $dV$ associe à chaque déplacement la variation d’énergie potentielle correspondante.
+
+# Le gradient : un covecteur transformé en vecteur par la métrique
+
+## Définition métrique
+
+Dans un espace euclidien, le produit scalaire permet d’associer à tout covecteur un unique vecteur. Le gradient $\nabla f(x)$ est défini par
+
+$$
+\boxed{
+df_x(h)=\langle\nabla f(x),h\rangle
+\qquad\text{pour tout }h.
+}
+$$
+
+Ainsi,
+
+$$
+df_x\in T_x^*\mathbb R^n,
+\qquad
+\nabla f(x)\in T_x\mathbb R^n.
+$$
+
+Ils contiennent la même information seulement après le choix du produit scalaire.
+
+::: {.callout-warning title="Ne pas confondre"}
+La différentielle est canonique : elle découle de la fonction.
+
+Le gradient dépend de la métrique. Changer le produit scalaire change le vecteur gradient, mais pas le covecteur $df$.
+:::
+
+## Coordonnées cartésiennes
+
+Pour le produit scalaire euclidien standard,
+
+$$
+\nabla f
+=
+\begin{pmatrix}
+\partial_{x^1}f\\
+\vdots\\
+\partial_{x^n}f
+\end{pmatrix}.
+$$
+
+Cette formule familière vient de l’identification entre la base canonique et sa base duale par la métrique euclidienne.
+
+## Direction de croissance maximale
+
+Pour un vecteur unitaire $u$,
+
+$$
+D_uf(x)=df_x(u)=\langle\nabla f(x),u\rangle.
+$$
+
+Par Cauchy-Schwarz,
+
+$$
+|D_uf(x)|\leq\|\nabla f(x)\|.
+$$
+
+L’égalité positive est atteinte pour
+
+$$
+u=\frac{\nabla f(x)}{\|\nabla f(x)\|}.
+$$
+
+Le gradient indique donc la direction de croissance la plus rapide, et sa norme est le taux maximal de croissance.
+
+## Surfaces de niveau
+
+Supposons que $\gamma(t)$ reste sur une surface de niveau :
+
+$$
+f(\gamma(t))=c.
+$$
+
+En dérivant,
+
+$$
+df_{\gamma(t)}(\gamma'(t))=0.
+$$
+
+Donc
+
+$$
+\langle\nabla f(\gamma(t)),\gamma'(t)\rangle=0.
+$$
+
+Le gradient est orthogonal aux directions tangentes à la surface de niveau.
+
+::: {.callout-note title="Ce qui est vraiment premier"}
+L’énoncé intrinsèque est
+
+$$
+df_x(v)=0
+$$
+
+pour tout vecteur tangent $v$ à la surface de niveau. L’orthogonalité du gradient est la traduction métrique de cette annulation.
+:::
+
+# Dérivées directionnelles
+
+## Définition
+
+Pour $v\in\mathbb R^n$,
+
+$$
+D_vf(x)
+=
+\lim_{t\to0}\frac{f(x+tv)-f(x)}{t},
+$$
+
+si cette limite existe.
+
+Si $f$ est différentiable, alors
+
+$$
+\boxed{D_vf(x)=df_x(v).}
+$$
+
+La dépendance en $v$ est donc linéaire.
+
+## Exemple
+
+Pour
+
+$$
+f(x,y)=x^2+3xy-y^2,
+$$
+
+on a
+
+$$
+df_{(x,y)}
+=
+(2x+3y)\,dx+(3x-2y)\,dy.
+$$
+
+Dans la direction $v=(a,b)$,
+
+$$
+D_vf(x,y)
+=
+(2x+3y)a+(3x-2y)b.
+$$
+
+# La jacobienne : matrice de la différentielle
+
+## De l’application linéaire à sa matrice
+
+Pour
+
+$$
+F=(F^1,\dots,F^m):\mathbb R^n\to\mathbb R^m,
+$$
+
+la différentielle $dF_x$ est une application linéaire. Dans les bases canoniques, sa matrice est
+
+$$
+\boxed{
+J_F(x)
+=
+\left(
+\frac{\partial F^a}{\partial x^i}(x)
+\right)_{
+1\leq a\leq m,
+1\leq i\leq n
+}.
+}
+$$
+
+Ainsi,
+
+$$
+[dF_x(h)]_{	ext{can}}
+=
+J_F(x)[h]_{	ext{can}}.
+$$
+
+::: {.callout-warning title="Une matrice dépend des bases"}
+La différentielle $dF_x$ est l’objet géométrique. La jacobienne est sa représentation matricielle dans des coordonnées choisies.
+:::
+
+## Exemple complet
+
+Pour
+
+$$
+F(x,y)
+=
+\begin{pmatrix}
+x^2y\\
+e^x\sin y
+\end{pmatrix},
+$$
+
+la jacobienne est
+
+$$
+J_F(x,y)
+=
+\begin{pmatrix}
+2xy & x^2\\
+e^x\sin y & e^x\cos y
+\end{pmatrix}.
+$$
+
+Appliquée à $(h,k)$,
+
+$$
+J_F(x,y)
+\begin{pmatrix}h\\k\end{pmatrix}
+=
+\begin{pmatrix}
+2xyh+x^2k\\
+e^x\sin y\,h+e^x\cos y\,k
+\end{pmatrix}.
+$$
+
+# La règle de la chaîne comme composition
+
+## Forme intrinsèque
+
+Soient
+
+$$
+F:\mathbb R^n\to\mathbb R^m,
+\qquad
+G:\mathbb R^m\to\mathbb R^p.
+$$
+
+Alors
+
+$$
+\boxed{
+d(G\circ F)_x
+=
+dG_{F(x)}\circ dF_x.
+}
+$$
+
+Le petit déplacement $h$ est d’abord transformé par $dF_x$, puis le résultat par $dG_{F(x)}$.
+
+## Forme matricielle
+
+Dans des bases choisies,
+
+$$
+\boxed{
+J_{G\circ F}(x)
+=
+J_G(F(x))J_F(x).
+}
+$$
+
+La somme sur les variables intermédiaires est simplement la multiplication matricielle :
+
+$$
+\frac{\partial(G^a\circ F)}{\partial x^i}
+=
+\sum_{j=1}^m
+\frac{\partial G^a}{\partial y^j}(F(x))
+\frac{\partial F^j}{\partial x^i}(x).
+$$
+
+## Exemple détaillé : coordonnées polaires
+
+Posons
+
+$$
+x=r\cos\theta,
+\qquad
+y=r\sin\theta,
+$$
+
+et soit $f(x,y)$ une fonction scalaire. Définissons
+
+$$
+g(r,\theta)=f(r\cos\theta,r\sin\theta).
+$$
+
+La différentielle de l’application polaire est
+
+$$
+\begin{pmatrix}dx\\dy\end{pmatrix}
+=
+\begin{pmatrix}
+\cos\theta & -r\sin\theta\\
+\sin\theta & r\cos\theta
+\end{pmatrix}
+\begin{pmatrix}dr\\d\theta\end{pmatrix}.
+$$
+
+Par la règle de la chaîne,
+
+$$
+\frac{\partial g}{\partial r}
+=
+\frac{\partial f}{\partial x}\cos\theta
++
+\frac{\partial f}{\partial y}\sin\theta,
+$$
+
+et
+
+$$
+\frac{\partial g}{\partial\theta}
+=
+-r\frac{\partial f}{\partial x}\sin\theta
++r\frac{\partial f}{\partial y}\cos\theta.
+$$
+
+Ces sommes ne sont pas des recettes : elles proviennent de la composition des différentielles.
+
+# Changements de coordonnées : vecteurs et covecteurs ne se transforment pas de la même façon
+
+## Vecteurs
+
+Si $x=x(y)$, alors un déplacement s’écrit
+
+$$
+dx^i
+=
+\sum_j\frac{\partial x^i}{\partial y^j}dy^j.
+$$
+
+Au niveau des composantes d’un vecteur tangent,
+
+$$
+v_x^i
+=
+\sum_j
+\frac{\partial x^i}{\partial y^j}v_y^j.
+$$
+
+## Covecteurs
+
+Pour un covecteur
+
+$$
+\alpha=\sum_i\alpha_i\,dx^i,
+$$
+
+on remplace
+
+$$
+dx^i
+=
+\sum_j\frac{\partial x^i}{\partial y^j}dy^j.
+$$
+
+Donc
+
+$$
+\alpha
+=
+\sum_j
+\left(
+\sum_i\alpha_i\frac{\partial x^i}{\partial y^j}
+\right)dy^j.
+$$
+
+Ainsi,
+
+$$
+\alpha'_j
+=
+\sum_i
+\frac{\partial x^i}{\partial y^j}\alpha_i.
+$$
+
+La loi de transformation est précisément celle qui conserve l’appariement
+
+$$
+\alpha(v).
+$$
+
+# Dérivées secondes et Hessienne
+
+## Approximation quadratique
+
+Si $f$ est deux fois différentiable,
+
+$$
+f(x+h)
+=
+f(x)+df_x(h)+\frac12d^2f_x(h,h)+o(\|h\|^2).
+$$
+
+La seconde différentielle
+
+$$
+d^2f_x:\mathbb R^n\times\mathbb R^n\to\mathbb R
+$$
+
+est une forme bilinéaire.
+
+Dans les coordonnées cartésiennes,
+
+$$
+d^2f_x(h,k)
+=
+\sum_{i,j}
+\frac{\partial^2f}{\partial x^i\partial x^j}(x)
+ h^ik^j.
+$$
+
+Sa matrice est la Hessienne :
+
+$$
+H_f(x)
+=
+\left(
+\frac{\partial^2f}{\partial x^i\partial x^j}(x)
+\right).
+$$
+
+## Symétrie et théorème de Schwarz
+
+Sous des hypothèses régulières, les dérivées croisées commutent :
+
+$$
+\frac{\partial^2f}{\partial x^i\partial x^j}
+=
+\frac{\partial^2f}{\partial x^j\partial x^i}.
+$$
+
+La Hessienne est alors symétrique.
+
+## Classification locale des extrema
+
+À un point critique $x_0$ où
+
+$$
+df_{x_0}=0,
+$$
+
+la Hessienne contrôle le premier terme non nul :
+
+- si $d^2f_{x_0}$ est définie positive, $x_0$ est un minimum local strict ;
+- si elle est définie négative, c’est un maximum local strict ;
+- si elle est indéfinie, c’est un point selle ;
+- si elle est dégénérée, le test ne conclut pas.
+
+## Exemple
+
+Pour
+
+$$
+f(x,y)=x^2+2xy+3y^2,
+$$
+
+on a
+
+$$
+H_f=
+\begin{pmatrix}
+2&2\\
+2&6
+\end{pmatrix}.
+$$
+
+Les mineurs principaux sont
+
+$$
+2>0,
+\qquad
+\det H_f=12-4=8>0.
+$$
+
+La Hessienne est définie positive. L’origine est un minimum strict.
+
+# Extrema sous contrainte : multiplicateurs de Lagrange
+
+## La géométrie du problème
+
+On veut optimiser $f$ sous la contrainte
+
+$$
+g(x)=c.
+$$
+
+Les déplacements admissibles $v$ sont tangents à la contrainte, donc
+
+$$
+dg_x(v)=0.
+$$
+
+À un extremum contraint, $f$ ne varie pas au premier ordre dans ces directions :
+
+$$
+df_x(v)=0.
+$$
+
+Ainsi, $df_x$ et $dg_x$ ont le même noyau tangent. Sous une hypothèse de régularité,
+
+$$
+\boxed{df_x=\lambda\,dg_x.}
+$$
+
+Avec la métrique euclidienne,
+
+$$
+\boxed{\nabla f(x)=\lambda\nabla g(x).}
+$$
+
+## Exemple : distance à l’origine sur une ellipse
+
+Optimisons
+
+$$
+f(x,y)=x^2+y^2
+$$
+
+sous
+
+$$
+g(x,y)=\frac{x^2}{a^2}+\frac{y^2}{b^2}=1.
+$$
+
+Les équations de Lagrange sont
+
+$$
+2x=\lambda\frac{2x}{a^2},
+\qquad
+2y=\lambda\frac{2y}{b^2}.
+$$
+
+Si $x\neq0$, alors $\lambda=a^2$. Si $y\neq0$, alors $\lambda=b^2$. Lorsque $a\neq b$, les extrema se trouvent sur les axes :
+
+$$
+(\pm a,0),
+\qquad
+(0,\pm b).
+$$
+
+Les distances correspondantes sont $a$ et $b$.
+
+# Trois lectures physiques de la différentielle
+
+## Thermodynamique
+
+Pour une énergie interne
+
+$$
+U=U(S,V,N),
+$$
+
+la différentielle est
+
+$$
+dU
+=
+\frac{\partial U}{\partial S}dS
++
+\frac{\partial U}{\partial V}dV
++
+\frac{\partial U}{\partial N}dN.
+$$
+
+L’identification thermodynamique donne
+
+$$
+dU=T\,dS-p\,dV+\mu\,dN.
+$$
+
+La température, la pression et le potentiel chimique sont les composantes du covecteur $dU$ dans la base duale $(dS,dV,dN)$.
+
+## Force conservative
+
+Pour un potentiel $V$, le travail infinitésimal d’une force conservative est
+
+$$
+\delta W=-dV.
+$$
+
+La force vectorielle apparaît après identification métrique :
+
+$$
+F=-\nabla V.
+$$
+
+La relation primitive est donc covectorielle.
+
+## Cinématique
+
+Si
+
+$$
+r:q\mapsto r(q)
+$$
+
+décrit une configuration en fonction de coordonnées généralisées, alors
+
+$$
+\delta r=dr_q(\delta q).
+$$
+
+La jacobienne transforme les petites variations des coordonnées généralisées en déplacements physiques.
+
+# Mini-lab : gradient et courbes de niveau
+
+Le code suivant représente une fonction, ses courbes de niveau et quelques vecteurs gradient.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-2.5, 2.5, 240)
+y = np.linspace(-2.5, 2.5, 240)
+X, Y = np.meshgrid(x, y)
+Z = X**2 + 2*Y**2 + 0.8*X*Y
+
+fig, ax = plt.subplots(figsize=(7, 6))
+ax.contour(X, Y, Z, levels=12)
+
+xp = np.linspace(-2, 2, 9)
+yp = np.linspace(-2, 2, 9)
+XP, YP = np.meshgrid(xp, yp)
+GX = 2*XP + 0.8*YP
+GY = 4*YP + 0.8*XP
+ax.quiver(XP, YP, GX, GY)
+ax.set_aspect("equal")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.set_title("Le gradient est normal aux courbes de niveau")
+plt.show()
+```
+
+::: {.callout-question title="À observer"}
+1. Les flèches sont-elles tangentes ou normales aux courbes de niveau ?
+2. Où leur longueur est-elle la plus grande ?
+3. Que se passe-t-il à l’origine ?
+:::
+
+# Synthèse
+
+La progression de ce carnet peut se résumer ainsi :
+
+$$
+\text{variation locale}
+\longrightarrow
+\text{approximation linéaire}
+\longrightarrow
+\text{différentielle}
+\longrightarrow
+\text{covecteur}
+\longrightarrow
+\text{gradient par la métrique}.
+$$
+
+Pour une application vectorielle,
+
+$$
+\text{différentielle}
+\longrightarrow
+\text{matrice jacobienne dans des coordonnées}.
+$$
+
+Pour les dérivées secondes,
+
+$$
+\text{approximation quadratique}
+\longrightarrow
+\text{Hessienne}
+\longrightarrow
+\text{classification locale}.
+$$
+
+::: {.callout-important title="À retenir"}
+- La différentiabilité est une approximation linéaire avec un reste contrôlé.
+- Les dérivées partielles seules ne suffisent pas.
+- Pour une fonction scalaire, $df_x$ est un covecteur.
+- Le gradient dépend du choix d’une métrique.
+- La jacobienne est la matrice de la différentielle.
+- La règle de la chaîne est une composition d’applications linéaires.
+- Les multiplicateurs de Lagrange expriment une dépendance linéaire entre covecteurs.
+:::
+
+# Vers le carnet suivant
+
+[Lire le carnet suivant : Intégrales multiples et changements de coordonnées](Integrales_multiples_changements_coordonnees.qmd).
+
+Nous savons maintenant comment une application agit, au premier ordre, sur de petits déplacements. Le prochain problème sera de comprendre comment elle agit sur de petits volumes.
+
+Une application linéaire $A$ transforme les longueurs, les angles et les volumes. Le facteur de transformation orienté des volumes est
+
+$$
+\det A.
+$$
+
+Pour une application non linéaire, la différentielle $dF_x$ fournira localement ce facteur :
+
+$$
+\det J_F(x).
+$$
+
+Le carnet suivant montrera pourquoi ce déterminant apparaît dans les changements de variables des intégrales.
+
+# Exercices guidés
+
+## Exercice 1 — Dérivées partielles sans différentiabilité
+
+Étudier à l’origine
+
+$$
+f(x,y)=
+\begin{cases}
+\dfrac{x^2y}{x^4+y^2},&(x,y)\neq(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+$$
+
+1. Calculer les dérivées partielles à l’origine.
+2. Étudier la continuité le long de $y=x^2$.
+3. Conclure sur la différentiabilité.
+
+## Exercice 2 — Différentielle et erreur
+
+Pour
+
+$$
+f(x,y)=e^x\cos y,
+$$
+
+calculer $df_{(0,0)}$ puis vérifier directement que
+
+$$
+f(h,k)=f(0,0)+df_{(0,0)}(h,k)+o(\sqrt{h^2+k^2}).
+$$
+
+## Exercice 3 — Règle de la chaîne
+
+Soit
+
+$$
+F(r,\theta,z)=(r\cos\theta,r\sin\theta,z)
+$$
+
+et
+
+$$
+g(x,y,z)=x^2+y^2+z^2.
+$$
+
+Calculer $d(g\circ F)$ de deux manières différentes.
+
+## Exercice 4 — Gradient dépendant de la métrique
+
+Sur $\mathbb R^2$, considérons le produit scalaire
+
+$$
+\langle u,v\rangle_G=u^TGv,
+\qquad
+G=
+\begin{pmatrix}
+4&0\\0&1
+\end{pmatrix}.
+$$
+
+Pour $f(x,y)=x+y$, déterminer le gradient relativement à cette métrique.
+
+## Exercice 5 — Lagrange
+
+Trouver les extrema de
+
+$$
+f(x,y,z)=xyz
+$$
+
+sur la sphère
+
+$$
+x^2+y^2+z^2=1.
+$$

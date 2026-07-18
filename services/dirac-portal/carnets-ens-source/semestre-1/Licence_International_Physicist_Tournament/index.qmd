@@ -1,0 +1,25 @@
+---
+title: "International Physicist Tournament"
+---
+
+[← Retour au Semestre 1](../index.qmd){.nav-return}
+
+Cette unite est liee a la preparation du French Physicists' Tournament et, plus largement, au travail collectif sur des problemes ouverts de physique.
+Elle est interessante pedagogiquement parce qu'elle oblige a formuler une strategie, construire des modeles, tester des idees et defendre une solution.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Automne - Hiver
+- **Langue** : français
+- **Enseignant** : [Frédéric Chevy](https://www.phys.ens.psl.eu/fr/annuaire/43/frederic-chevy){target="_blank" rel="noopener"}
+- **Page ENS** : [International Physicist Tournament](https://www.phys.ens.psl.eu/fr/cours/international-physicist-tournament){target="_blank" rel="noopener"}
+- **Lien externe** : [International Physicists' Tournament](http://iptnet.info/){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Apprendre a traiter un probleme non totalement balise.
+- Articuler modelisation, experience, simulation et argumentation.
+- Construire une presentation scientifique robuste.
+- Travailler en equipe sur une question ouverte.

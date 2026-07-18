@@ -5,6 +5,8 @@ const results = document.querySelector("#results");
 const meta = document.querySelector("#search-meta");
 const filebrowserLink = document.querySelector("#filebrowser-link");
 const jupyterLink = document.querySelector("#jupyter-link");
+const filebrowserNavLink = document.querySelector("#filebrowser-nav-link");
+const jupyterNavLink = document.querySelector("#jupyter-nav-link");
 const factTitle = document.querySelector("#fact-title");
 const factBody = document.querySelector("#fact-body");
 const factMeta = document.querySelector("#fact-meta");
@@ -29,8 +31,13 @@ function serviceUrl(port, path = "") {
 }
 
 function setupServiceLinks() {
-  filebrowserLink.href = serviceUrl(8092);
-  jupyterLink.href = serviceUrl(8888, "/lab");
+  const filebrowserUrl = serviceUrl(8092);
+  const jupyterUrl = serviceUrl(8888, "/lab");
+
+  if (filebrowserLink) filebrowserLink.href = filebrowserUrl;
+  if (jupyterLink) jupyterLink.href = jupyterUrl;
+  if (filebrowserNavLink) filebrowserNavLink.href = filebrowserUrl;
+  if (jupyterNavLink) jupyterNavLink.href = jupyterUrl;
 }
 
 function escapeHtml(value) {

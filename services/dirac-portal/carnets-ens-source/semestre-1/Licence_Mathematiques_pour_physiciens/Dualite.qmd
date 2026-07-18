@@ -1,0 +1,1396 @@
+---
+title: "Le dual"
+subtitle: "Mesurer un vecteur par ce qu’il fait"
+description: "Pourquoi les formes linéaires sont les instruments de mesure naturels d’un espace vectoriel, comment le dual dépend de la topologie, et pourquoi les bras apparaissent dans un espace de Hilbert."
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Un vecteur décrit un état, un déplacement, un champ ou une perturbation.
+
+Mais une expérience ne restitue presque jamais le vecteur entier. Elle en extrait un nombre : une composante, un travail, une moyenne, une amplitude, un flux.
+
+Le dual est l’espace de toutes les questions linéaires que l’on peut poser à un vecteur.
+
+> **Quelles mesures linéaires sont possibles, lesquelles sont stables, et pourquoi un produit scalaire permet-il parfois de représenter une mesure par un vecteur ?**
+:::
+
+# Le problème vient avant la définition
+
+Supposons qu’un système soit décrit par un vecteur
+
+$$
+v\in V.
+$$
+
+Pour connaître complètement $v$, on pourrait chercher à en déterminer toutes les coordonnées. Mais une expérience réelle donne souvent un seul nombre.
+
+Un capteur peut mesurer :
+
+- une composante d’un déplacement ;
+- le travail d’une force le long de ce déplacement ;
+- la masse contenue dans une région ;
+- la moyenne d’un profil ;
+- l’amplitude d’un état dans une direction donnée.
+
+Mathématiquement, chacune de ces opérations transforme un vecteur en un scalaire :
+
+$$
+\ell:V\longrightarrow\mathbb K,
+$$
+
+où $\mathbb K=\mathbb R$ ou $\mathbb C$.
+
+Si le système obéit au principe de superposition, on veut que la mesure respecte les combinaisons linéaires :
+
+$$
+\ell(\alpha v+\beta w)
+=
+\alpha\ell(v)+\beta\ell(w).
+$$
+
+Une telle application est une **forme linéaire**.
+
+La première idée importante est donc :
+
+> Un vecteur est un état possible. Une forme linéaire est une manière possible de l’interroger.
+
+Le dual rassemble toutes ces mesures.
+
+::: {.callout-note title="Le fil directeur de cette fiche"}
+Nous allons distinguer progressivement :
+
+1. le vecteur et la mesure linéaire qui agit sur lui ;
+2. le dual en dimension finie et sa base duale ;
+3. le dual algébrique et le dual topologique en dimension infinie ;
+4. la norme d’une forme linéaire et la notion de stabilité ;
+5. l’identification particulière entre un espace de Hilbert et son dual ;
+6. la naissance des bras à partir des kets.
+:::
+
+# Premier exemple : une force mesure un déplacement
+
+Considérons un déplacement infinitésimal
+
+$$
+\delta r\in\mathbb R^3.
+$$
+
+Une force $F$ lui associe le travail élémentaire
+
+$$
+\delta W
+=
+F\cdot\delta r.
+$$
+
+Pour un $F$ fixé, l’application
+
+$$
+\delta r\longmapsto F\cdot\delta r
+$$
+
+est linéaire.
+
+On peut donc regarder la force de deux manières :
+
+- comme un vecteur de $\mathbb R^3$, si une métrique euclidienne a déjà été choisie ;
+- plus intrinsèquement, comme une forme linéaire qui associe un travail à chaque déplacement.
+
+Cette seconde lecture est plus générale.
+
+Sur une variété ou dans un système de coordonnées quelconque, un déplacement est naturellement un vecteur tangent, tandis qu’un travail élémentaire est produit par un **covecteur** agissant sur ce vecteur.
+
+L’identification entre force et vecteur exige une structure supplémentaire : un produit scalaire.
+
+Sans produit scalaire, un vecteur et une forme linéaire sont deux types d’objets différents.
+
+# Deuxième exemple : extraire une coordonnée
+
+Dans $\mathbb R^3$, écrivons
+
+$$
+v
+=
+x e_1+y e_2+z e_3.
+$$
+
+Les applications
+
+$$
+e^1(v)=x,
+\qquad
+e^2(v)=y,
+\qquad
+e^3(v)=z
+$$
+
+sont linéaires.
+
+Elles ne sont pas les vecteurs $e_1,e_2,e_3$. Ce sont des fonctions qui lisent leurs coordonnées.
+
+Elles vérifient
+
+$$
+e^i(e_j)=\delta^i_j.
+$$
+
+La famille
+
+$$
+(e^1,e^2,e^3)
+$$
+
+est appelée **base duale** de la base
+
+$$
+(e_1,e_2,e_3).
+$$
+
+Cette distinction paraît artificielle dans un espace euclidien muni d’une base orthonormée, car on représente souvent les deux familles par les mêmes triplets numériques.
+
+Mais cette ressemblance vient du produit scalaire et du choix de base. Elle n’est pas intrinsèque.
+
+# Définition du dual algébrique
+
+Soit $V$ un espace vectoriel sur $\mathbb K$.
+
+Le **dual algébrique** de $V$, noté
+
+$$
+V^\#
+$$
+
+ou parfois simplement $V^*$ lorsqu’aucune topologie n’est présente, est l’ensemble de toutes les formes linéaires
+
+$$
+\ell:V\longrightarrow\mathbb K.
+$$
+
+Il est lui-même un espace vectoriel, avec
+
+$$
+(\ell_1+\ell_2)(v)
+=
+\ell_1(v)+\ell_2(v),
+$$
+
+et
+
+$$
+(\lambda\ell)(v)
+=
+\lambda\,\ell(v).
+$$
+
+La structure vectorielle du dual vient donc de celle du corps de base.
+
+On peut additionner deux mesures linéaires et multiplier une mesure par un scalaire.
+
+# Le dual en dimension finie
+
+Supposons que
+
+$$
+\dim V=n
+$$
+
+et choisissons une base
+
+$$
+(e_1,\ldots,e_n).
+$$
+
+Tout vecteur s’écrit de manière unique
+
+$$
+v
+=
+\sum_{j=1}^{n}v^j e_j.
+$$
+
+Pour chaque $i$, on définit la forme linéaire $e^i$ par
+
+$$
+e^i(e_j)=\delta^i_j.
+$$
+
+Alors
+
+$$
+e^i(v)=v^i.
+$$
+
+La famille
+
+$$
+(e^1,\ldots,e^n)
+$$
+
+est une base de $V^*$.
+
+En effet, toute forme linéaire $\ell$ vérifie
+
+$$
+\ell(v)
+=
+\ell\left(
+\sum_{j=1}^{n}v^j e_j
+\right)
+=
+\sum_{j=1}^{n}v^j\ell(e_j).
+$$
+
+On peut donc écrire
+
+$$
+\ell
+=
+\sum_{j=1}^{n}\ell(e_j)e^j.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\dim V^*=\dim V=n.
+}
+$$
+
+Cette égalité de dimensions ne fournit toutefois pas une identification canonique entre $V$ et $V^*$.
+
+# Même dimension ne signifie pas même objet
+
+En dimension finie, $V$ et $V^*$ sont isomorphes parce qu’ils ont la même dimension.
+
+Mais il n’existe pas, en général, d’isomorphisme privilégié
+
+$$
+V\longrightarrow V^*.
+$$
+
+Pour construire un tel isomorphisme, il faut choisir une structure supplémentaire.
+
+Un produit scalaire $g$ fournit l’application
+
+$$
+\flat:V\longrightarrow V^*,
+$$
+
+définie par
+
+$$
+v^\flat(w)
+=
+g(v,w).
+$$
+
+Le vecteur $v$ est alors transformé en la forme linéaire $v^\flat$.
+
+L’application inverse est parfois notée
+
+$$
+\sharp:V^*\longrightarrow V.
+$$
+
+Ces opérations sont appelées musicalement « abaisser » et « relever » les indices.
+
+Elles dépendent de la métrique.
+
+::: {.callout-warning title="Une colonne n’est pas naturellement une ligne"}
+Dans une base choisie, on représente souvent :
+
+$$
+v
+\leftrightarrow
+\begin{pmatrix}
+v^1\\
+\vdots\\
+v^n
+\end{pmatrix},
+$$
+
+et
+
+$$
+\ell
+\leftrightarrow
+\begin{pmatrix}
+\ell_1&\cdots&\ell_n
+\end{pmatrix}.
+$$
+
+Mais transposer une colonne ne suffit pas à définir une identification intrinsèque entre vecteurs et covecteurs.
+
+Cette identification dépend du produit scalaire et, dans une base non orthonormée, de sa matrice.
+:::
+
+# Pourquoi les covecteurs se transforment à l’envers
+
+Changeons de base.
+
+Supposons que
+
+$$
+e'_j
+=
+\sum_i A^i{}_j e_i.
+$$
+
+La base duale doit vérifier
+
+$$
+e'^i(e'_j)
+=
+\delta^i_j.
+$$
+
+On obtient
+
+$$
+e'^i
+=
+\sum_k (A^{-1})^i{}_k e^k.
+$$
+
+La base duale se transforme donc avec l’inverse de la matrice de changement de base.
+
+Le point fondamental est que l’appariement
+
+$$
+\ell(v)
+$$
+
+doit rester invariant sous un changement de coordonnées.
+
+# Le crochet de dualité
+
+L’action d’une forme linéaire $\ell\in V^*$ sur un vecteur $v\in V$ est souvent notée
+
+$$
+\langle \ell,v\rangle
+$$
+
+ou
+
+$$
+\ell(v).
+$$
+
+On parle d’**appariement de dualité**.
+
+Il faut distinguer cet appariement d’un produit scalaire.
+
+- Un produit scalaire agit sur deux vecteurs.
+- L’appariement de dualité agit sur un covecteur et un vecteur.
+
+Dans un espace de Hilbert, le théorème de Riesz permettra de relier les deux. Mais cette relation dépend de la structure hilbertienne.
+
+# Les contraintes sont naturellement des covecteurs
+
+Considérons une contrainte
+
+$$
+F(q)=0
+$$
+
+dans un espace de configurations.
+
+Au voisinage d’un point $q$, une variation $\delta q$ reste tangentielle à la surface de contrainte si
+
+$$
+dF_q(\delta q)=0.
+$$
+
+La différentielle
+
+$$
+dF_q
+$$
+
+est une forme linéaire sur l’espace tangent.
+
+Le plan tangent est son noyau :
+
+$$
+T_q\Sigma
+=
+\ker dF_q.
+$$
+
+Ainsi, une contrainte scalaire produit naturellement un covecteur.
+
+Ce point sera central en mécanique analytique :
+
+- les déplacements virtuels sont des vecteurs ;
+- les différentielles des contraintes sont des covecteurs ;
+- les forces généralisées sont décrites naturellement par des formes linéaires ;
+- les multiplicateurs de Lagrange combinent ces covecteurs de contrainte.
+
+# Le dual d’une application linéaire
+
+Soit
+
+$$
+T:V\longrightarrow W
+$$
+
+une application linéaire.
+
+Toute forme linéaire $\lambda\in W^*$ peut être ramenée sur $V$ en la composant avec $T$ :
+
+$$
+T^*\lambda
+=
+\lambda\circ T.
+$$
+
+On obtient une application
+
+$$
+T^*:W^*\longrightarrow V^*,
+$$
+
+appelée **application duale**, **transposée** ou **pullback** de $T$.
+
+Elle agit dans le sens opposé :
+
+$$
+V\xrightarrow{T}W,
+\qquad
+W^*\xrightarrow{T^*}V^*.
+$$
+
+Un état est poussé vers l’avant par $T$. Une mesure définie sur l’espace d’arrivée est ramenée vers l’espace de départ par composition.
+
+# Dimension infinie : le premier changement de régime
+
+En dimension finie, toute forme linéaire est automatiquement continue.
+
+En dimension infinie, c’est faux.
+
+Il faut alors distinguer :
+
+- le dual algébrique, qui contient toutes les formes linéaires ;
+- le dual topologique, qui ne contient que les formes linéaires continues.
+
+Pour un espace vectoriel normé $X$, on note généralement
+
+$$
+X^*
+$$
+
+le **dual topologique** :
+
+$$
+X^*
+=
+\left\{
+\ell:X\to\mathbb K:
+\ell\text{ linéaire et continue}
+\right\}.
+$$
+
+Le dual algébrique est beaucoup plus grand, souvent trop grand pour l’analyse.
+
+Les formes linéaires discontinues ne sont pas stables par approximation et ne représentent pas des mesures physiques raisonnables.
+
+# Pourquoi la continuité est-elle indispensable ?
+
+Supposons qu’une suite d’approximations vérifie
+
+$$
+x_n\longrightarrow x
+$$
+
+dans $X$.
+
+Une mesure $\ell$ est stable si
+
+$$
+\ell(x_n)\longrightarrow\ell(x).
+$$
+
+C’est exactement la continuité.
+
+Sans continuité, une perturbation arbitrairement petite de l’état peut produire une variation arbitrairement grande de la mesure.
+
+> **Le dual topologique rassemble les questions linéaires qui survivent aux limites définies par la norme de l’espace.**
+
+# Continuité, bornitude et norme duale
+
+Pour une forme linéaire $\ell:X\to\mathbb K$, les propriétés suivantes sont équivalentes :
+
+1. $\ell$ est continue ;
+2. $\ell$ est continue en $0$ ;
+3. il existe $C\geq0$ tel que
+
+   $$
+   |\ell(x)|
+   \leq
+   C\|x\|
+   $$
+
+   pour tout $x\in X$.
+
+Une forme linéaire continue est donc aussi appelée **forme linéaire bornée**.
+
+Sa norme est définie par
+
+$$
+\|\ell\|
+=
+\sup_{\|x\|\leq1}
+|\ell(x)|.
+$$
+
+De manière équivalente,
+
+$$
+\|\ell\|
+=
+\sup_{x\neq0}
+\frac{|\ell(x)|}{\|x\|}.
+$$
+
+C’est la plus petite constante $C$ telle que
+
+$$
+|\ell(x)|
+\leq
+C\|x\|.
+$$
+
+La norme duale mesure la sensibilité maximale de l’instrument linéaire sur les états de norme unité.
+
+# Exemple : la moyenne comme forme linéaire
+
+Sur $L^p([0,1])$, considérons
+
+$$
+\ell(f)
+=
+\int_0^1 f(x)\,dx.
+$$
+
+Pour $1\leq p\leq\infty$, cette forme est continue.
+
+Si $q$ est l’exposant conjugué de $p$, Hölder donne
+
+$$
+|\ell(f)|
+=
+\left|
+\int_0^1 f(x)\cdot1\,dx
+\right|
+\leq
+\|f\|_p\|1\|_q.
+$$
+
+Comme l’intervalle a une mesure égale à $1$,
+
+$$
+\|1\|_q=1,
+$$
+
+donc
+
+$$
+|\ell(f)|
+\leq
+\|f\|_p.
+$$
+
+En prenant $f=1$, on voit que
+
+$$
+\|\ell\|=1.
+$$
+
+La moyenne est donc une mesure linéaire continue.
+
+# Exemple : intégrer contre un profil test
+
+Soit $g\in L^q(X,\mu)$, avec
+
+$$
+\frac1p+\frac1q=1.
+$$
+
+On définit
+
+$$
+\ell_g(f)
+=
+\int_X g(x)f(x)\,d\mu(x)
+$$
+
+dans le cas réel, ou avec la conjugaison appropriée dans le cas complexe.
+
+Hölder donne
+
+$$
+|\ell_g(f)|
+\leq
+\|g\|_q\|f\|_p.
+$$
+
+Ainsi,
+
+$$
+\ell_g\in(L^p)^*.
+$$
+
+Sous des hypothèses usuelles sur l’espace mesuré, tout élément du dual de $L^p$, pour
+
+$$
+1<p<\infty,
+$$
+
+s’obtient de cette manière :
+
+$$
+(L^p)^*
+\simeq
+L^q.
+$$
+
+# Le dual dépend de la norme
+
+Une même formule peut être continue pour une norme et discontinue pour une autre.
+
+## Évaluation ponctuelle sur les fonctions continues
+
+Sur
+
+$$
+C([0,1])
+$$
+
+muni de la norme uniforme,
+
+$$
+\|f\|_\infty
+=
+\sup_{x\in[0,1]}|f(x)|,
+$$
+
+fixons $x_0\in[0,1]$ et définissons
+
+$$
+\delta_{x_0}(f)=f(x_0).
+$$
+
+Alors
+
+$$
+|\delta_{x_0}(f)|
+\leq
+\|f\|_\infty.
+$$
+
+L’évaluation en un point est donc continue, et
+
+$$
+\|\delta_{x_0}\|=1.
+$$
+
+## La même évaluation sur $L^2$
+
+Dans $L^2([0,1])$, la valeur $f(x_0)$ n’est pas intrinsèquement définie, car un élément de $L^2$ est une classe de fonctions égales presque partout.
+
+On peut modifier une fonction en un point sans changer son élément de $L^2$.
+
+L’évaluation ponctuelle ne définit donc pas une forme linéaire sur $L^2$.
+
+Cette observation prépare directement la théorie des distributions et des bases impropres.
+
+## La dérivée en un point
+
+Sur $C^1([0,1])$ muni de la norme
+
+$$
+\|f\|_{C^1}
+=
+\|f\|_\infty+\|f'\|_\infty,
+$$
+
+l’application
+
+$$
+f\longmapsto f'(0)
+$$
+
+est continue.
+
+En revanche, si l’on munit le même espace seulement de la norme uniforme $\|\cdot\|_\infty$, cette forme n’est pas continue.
+
+Par exemple,
+
+$$
+f_n(x)=\frac{\sin(nx)}{n}
+$$
+
+vérifie
+
+$$
+\|f_n\|_\infty\leq\frac1n\longrightarrow0,
+$$
+
+mais
+
+$$
+f_n'(0)=1.
+$$
+
+::: {.callout-important title="La topologie choisit les mesures admissibles"}
+Le dual n’est pas attaché uniquement à l’ensemble des vecteurs.
+
+Il dépend de la manière dont on définit les petites perturbations, donc de la norme ou de la topologie.
+:::
+
+# Le dual est toujours complet
+
+::: {.callout-important title="Théorème"}
+Pour tout espace normé $X$, le dual topologique $X^*$ est un espace de Banach.
+
+Cela reste vrai même si $X$ n’est pas complet.
+:::
+
+## Idée de la preuve
+
+Soit $(\ell_n)$ une suite de Cauchy dans $X^*$.
+
+Pour tout $x\in X$,
+
+$$
+|\ell_n(x)-\ell_m(x)|
+\leq
+\|\ell_n-\ell_m\|\,\|x\|.
+$$
+
+La suite numérique $(\ell_n(x))$ est donc de Cauchy dans $\mathbb K$.
+
+Comme $\mathbb R$ et $\mathbb C$ sont complets, on peut définir
+
+$$
+\ell(x)
+=
+\lim_{n\to\infty}\ell_n(x).
+$$
+
+La limite ponctuelle $\ell$ est linéaire.
+
+Comme une suite de Cauchy est bornée dans $X^*$, il existe $M$ tel que
+
+$$
+\|\ell_n\|\leq M
+$$
+
+pour tout $n$. En passant à la limite,
+
+$$
+|\ell(x)|
+\leq
+M\|x\|.
+$$
+
+Donc $\ell$ est continue.
+
+Enfin, on montre que
+
+$$
+\|\ell_n-\ell\|
+\longrightarrow0.
+$$
+
+La complétude vient ici de celle du corps scalaire, et non de celle de l’espace de départ.
+
+# En dimension finie, tout se simplifie
+
+Si $V$ est de dimension finie sur $\mathbb R$ ou $\mathbb C$ :
+
+- toutes les normes sur $V$ sont équivalentes ;
+- toute application linéaire est continue ;
+- le dual algébrique et le dual topologique coïncident ;
+- $V$ et $V^*$ sont complets ;
+- $\dim V^*=\dim V$.
+
+Il faut cependant conserver la distinction conceptuelle entre vecteurs et covecteurs.
+
+# Le bidual
+
+Le dual de $X^*$ est noté
+
+$$
+X^{**}.
+$$
+
+Tout vecteur $x\in X$ définit une forme linéaire sur $X^*$ :
+
+$$
+J(x)(\ell)=\ell(x).
+$$
+
+On obtient une application canonique
+
+$$
+J:X\longrightarrow X^{**}.
+$$
+
+Cette application ne demande aucun produit scalaire.
+
+Un espace de Banach est dit **réflexif** si
+
+$$
+J(X)=X^{**}.
+$$
+
+Les espaces $L^p$ pour
+
+$$
+1<p<\infty
+$$
+
+sont réflexifs.
+
+En revanche, $L^1$ et $L^\infty$ ne le sont généralement pas.
+
+# Hahn–Banach : il existe assez de mesures linéaires
+
+Le théorème de Hahn–Banach affirme qu’une forme linéaire continue définie sur un sous-espace peut être prolongée à tout l’espace sans augmenter sa norme.
+
+Une conséquence fondamentale est :
+
+Si $x\neq0$, il existe $\ell\in X^*$ telle que
+
+$$
+\ell(x)\neq0.
+$$
+
+Les formes linéaires continues sont donc assez nombreuses pour distinguer les vecteurs.
+
+Plus précisément,
+
+$$
+\boxed{
+\|x\|
+=
+\sup_{\|\ell\|\leq1}
+|\ell(x)|.
+}
+$$
+
+Un vecteur peut donc être compris par l’ensemble de toutes les mesures continues que l’on peut effectuer sur lui.
+
+# Le cas particulier des espaces de Hilbert
+
+Dans un espace de Hilbert $H$, le produit scalaire permet de transformer tout vecteur $h$ en une forme linéaire continue.
+
+Avec la convention où le produit scalaire est linéaire dans la seconde variable, on pose
+
+$$
+\ell_h(f)
+=
+\langle h,f\rangle.
+$$
+
+Cauchy–Schwarz donne
+
+$$
+|\ell_h(f)|
+\leq
+\|h\|\,\|f\|.
+$$
+
+Le résultat profond est que toutes les formes linéaires continues sont de cette forme.
+
+::: {.callout-important title="Théorème de représentation de Riesz"}
+Soit $H$ un espace de Hilbert réel ou complexe.
+
+Pour toute forme linéaire continue
+
+$$
+\ell\in H^*,
+$$
+
+il existe un unique vecteur $h\in H$ tel que
+
+$$
+\boxed{
+\ell(f)=\langle h,f\rangle
+}
+$$
+
+pour tout $f\in H$.
+
+De plus,
+
+$$
+\|\ell\|=\|h\|.
+$$
+:::
+
+Dans un espace de Hilbert, chaque mesure linéaire continue est représentée par un vecteur unique.
+
+Mais cette identification utilise le produit scalaire. Elle n’existe pas dans un espace de Banach général.
+
+# Idée géométrique de la preuve de Riesz
+
+Supposons $\ell\neq0$ et considérons son noyau
+
+$$
+N=\ker\ell.
+$$
+
+Comme $\ell$ est continue, $N$ est fermé.
+
+Le théorème de projection donne
+
+$$
+H=N\oplus N^\perp.
+$$
+
+Comme $\ell$ n’est pas nulle, $N^\perp$ est de dimension $1$.
+
+Choisissons $u\neq0$ dans $N^\perp$.
+
+Tout $f\in H$ se décompose en
+
+$$
+f=n+\lambda u,
+$$
+
+avec $n\in N$.
+
+Alors
+
+$$
+\ell(f)=\lambda\ell(u),
+$$
+
+et
+
+$$
+\langle u,f\rangle
+=
+\lambda\|u\|^2.
+$$
+
+En choisissant un multiple approprié de $u$, on obtient le vecteur représentant $\ell$.
+
+# Du ket au bra
+
+En mécanique quantique, un vecteur de l’espace de Hilbert est noté
+
+$$
+|\psi\rangle.
+$$
+
+Le théorème de Riesz lui associe une forme linéaire continue
+
+$$
+\langle\psi|.
+$$
+
+Cette forme agit sur un autre ket $|\phi\rangle$ par
+
+$$
+\langle\psi|\phi\rangle.
+$$
+
+Avec la convention physique, le passage
+
+$$
+|\psi\rangle
+\longmapsto
+\langle\psi|
+$$
+
+est antilinéaire :
+
+$$
+\alpha|\psi\rangle+\beta|\chi\rangle
+\longmapsto
+\overline\alpha\langle\psi|
++
+\overline\beta\langle\chi|.
+$$
+
+Un bra n’est donc pas simplement « un ket écrit à l’envers ».
+
+C’est une forme linéaire continue obtenue à partir d’un ket par le théorème de Riesz.
+
+# Une amplitude est une mesure linéaire
+
+Fixons un état normalisé
+
+$$
+|u\rangle.
+$$
+
+L’application
+
+$$
+|\psi\rangle
+\longmapsto
+\langle u|\psi\rangle
+$$
+
+est une forme linéaire continue.
+
+Elle extrait la composante de $|\psi\rangle$ dans la direction $|u\rangle$.
+
+La probabilité associée est
+
+$$
+|\langle u|\psi\rangle|^2.
+$$
+
+Le bra fournit l’amplitude ; le module carré fournit la probabilité.
+
+Il faut toutefois éviter une confusion :
+
+- un bra est une forme linéaire ;
+- une observable quantique est un opérateur.
+
+# Le dual de $L^p$
+
+Pour
+
+$$
+1<p<\infty
+$$
+
+et
+
+$$
+\frac1p+\frac1q=1,
+$$
+
+une fonction $g\in L^q$ définit
+
+$$
+\ell_g(f)
+=
+\int_X \overline{g(x)}f(x)\,d\mu(x).
+$$
+
+Sous des hypothèses usuelles sur l’espace mesuré,
+
+$$
+\boxed{
+(L^p)^*
+\simeq
+L^q.
+}
+$$
+
+Le cas $p=2$ est particulier car
+
+$$
+q=2.
+$$
+
+Ainsi,
+
+$$
+(L^2)^*\simeq L^2.
+$$
+
+Pour $L^1$, le dual est, dans les cadres usuels,
+
+$$
+(L^1)^*\simeq L^\infty.
+$$
+
+En revanche, le dual de $L^\infty$ est généralement plus grand que $L^1$.
+
+# Un exemple décisif : l’évaluation n’est pas dans le dual de $L^2$
+
+On aimerait parfois écrire
+
+$$
+\delta_{x_0}(f)=f(x_0).
+$$
+
+Mais cette expression ne définit pas un élément de
+
+$$
+(L^2)^*.
+$$
+
+Premièrement, la valeur ponctuelle n’est pas définie sur une classe d’équivalence $L^2$.
+
+Deuxièmement, il n’existe pas de constante $C$ telle que
+
+$$
+|f(x_0)|
+\leq
+C\|f\|_2
+$$
+
+pour toutes les fonctions régulières considérées.
+
+L’évaluation ponctuelle est trop singulière pour être continue sur $L^2$.
+
+Pour la conserver, il faudra choisir un espace de fonctions plus régulier et considérer son dual.
+
+C’est précisément ce qui conduira aux distributions.
+
+# Annihilateurs et information invisible
+
+Pour une partie $M\subset X$, on définit son annihilateur
+
+$$
+M^\perp
+=
+\left\{
+\ell\in X^*:
+\ell(m)=0
+\text{ pour tout }m\in M
+\right\}.
+$$
+
+Il s’agit de l’ensemble des mesures linéaires qui ne voient aucun élément de $M$.
+
+Ces constructions généralisent l’orthogonalité sans supposer de produit scalaire.
+
+Elles sont utiles pour :
+
+- décrire des contraintes ;
+- caractériser des sous-espaces ;
+- formuler des conditions faibles ;
+- étudier des quotients ;
+- comprendre quelles informations une famille de mesures ne détecte pas.
+
+# Pourquoi la convergence faible utilise le dual
+
+Une suite $(x_n)$ converge faiblement vers $x$ si
+
+$$
+\ell(x_n)
+\longrightarrow
+\ell(x)
+$$
+
+pour toute forme linéaire continue
+
+$$
+\ell\in X^*.
+$$
+
+On écrit
+
+$$
+x_n\rightharpoonup x.
+$$
+
+La convergence faible signifie donc :
+
+> Toutes les mesures linéaires continues donnent asymptotiquement le même résultat sur $x_n$ et sur $x$.
+
+Le dual détermine ainsi ce que signifie observer un vecteur sans exiger une convergence en norme.
+
+# Pourquoi ces concepts sont apparus historiquement
+
+## Les coordonnées duales avant le mot « dual »
+
+Les formes linéaires apparaissent implicitement dès que l’on étudie des équations linéaires, des plans, des contraintes ou des travaux virtuels.
+
+Une équation
+
+$$
+a_1x^1+\cdots+a_nx^n=0
+$$
+
+ne décrit pas un vecteur, mais une forme linéaire dont le noyau est un hyperplan.
+
+## Mécanique analytique et différentielles
+
+Dans la mécanique de Lagrange, les forces généralisées, les travaux virtuels et les différentielles de contraintes se comportent naturellement comme des covecteurs.
+
+La distinction entre vecteurs et formes linéaires devient nécessaire dès que l’on change de coordonnées.
+
+## Le XIXe siècle : matrices, transposées et formes
+
+Le développement de l’algèbre linéaire, des formes bilinéaires et du calcul tensoriel clarifie progressivement le rôle des espaces duaux.
+
+La transposée d’une application agit sur les équations et les mesures plutôt que sur les états eux-mêmes.
+
+## Riesz, Hahn, Banach : le dual devient topologique
+
+Au début du XXe siècle, l’étude des espaces de fonctions oblige à ne retenir que les formes linéaires continues.
+
+- Riesz représente les formes linéaires sur les espaces de Hilbert.
+- Hahn et Banach montrent que les formes continues peuvent être prolongées.
+- Banach fait du dual un instrument général de l’analyse fonctionnelle.
+
+## La mécanique quantique : bras et kets
+
+Dans les années 1920 et 1930, le formalisme quantique transforme la dualité hilbertienne en langage physique.
+
+Les kets représentent les états. Les bras représentent les amplitudes linéaires associées.
+
+La notation de Dirac rend visible l’appariement
+
+$$
+\langle\psi|\phi\rangle,
+$$
+
+mais elle peut masquer la distinction mathématique entre espace et dual si l’on ne sait pas d’où vient le bra.
+
+::: {.callout-note title="Le mouvement historique"}
+Le chemin a été :
+
+$$
+\text{équations et contraintes}
+\longrightarrow
+\text{formes linéaires}
+\longrightarrow
+\text{dual topologique}
+\longrightarrow
+\text{représentation de Riesz}
+\longrightarrow
+\text{bras et amplitudes quantiques}.
+$$
+:::
+
+# Pièges fréquents
+
+::: {.callout-warning title="1. Identifier automatiquement un vecteur à un covecteur"}
+Cette identification exige un produit scalaire ou une métrique.
+
+Sans structure supplémentaire, $V$ et $V^*$ sont distincts.
+:::
+
+::: {.callout-warning title="2. Croire qu’un bra est seulement un ket transposé"}
+Dans un espace complexe, le passage du ket au bra implique une conjugaison complexe.
+
+Il est antilinéaire.
+:::
+
+::: {.callout-warning title="3. Confondre dual algébrique et dual topologique"}
+En dimension infinie, toutes les formes linéaires ne sont pas continues.
+
+L’analyse fonctionnelle utilise généralement le dual topologique.
+:::
+
+::: {.callout-warning title="4. Oublier que le dual dépend de la norme"}
+L’évaluation en un point est continue sur $C([0,1])$ muni de la norme uniforme, mais elle n’est pas définie sur $L^2([0,1])$.
+:::
+
+::: {.callout-warning title="5. Penser que $X$ doit être complet pour que $X^*$ le soit"}
+Le dual d’un espace normé est toujours complet, même si l’espace de départ ne l’est pas.
+:::
+
+::: {.callout-warning title="6. Écrire $(L^\infty)^*=L^1$ sans précaution"}
+Le dual de $L^\infty$ est généralement strictement plus grand que $L^1$.
+:::
+
+::: {.callout-warning title="7. Confondre forme linéaire et opérateur"}
+Une forme linéaire envoie un vecteur vers un scalaire.
+
+Un opérateur envoie généralement un vecteur vers un autre vecteur.
+:::
+
+# Mini-lab : base duale et changement de coordonnées
+
+```python
+import numpy as np
+
+# Les vecteurs de base sont les colonnes de A.
+A = np.array([
+    [2.0, 1.0],
+    [1.0, 3.0]
+])
+
+# Les covecteurs de la base duale sont les lignes de A^{-1}.
+A_inv = np.linalg.inv(A)
+
+print("Matrice de la base :")
+print(A)
+
+print("\nCovecteurs de la base duale :")
+print(A_inv)
+
+print("\nAppariements e^i(e_j) :")
+print(A_inv @ A)
+```
+
+Le produit matriciel doit donner la matrice identité.
+
+```python
+v = np.array([5.0, 4.0])
+
+coordonnees_par_resolution = np.linalg.solve(A, v)
+coordonnees_par_dualite = A_inv @ v
+
+print("Coordonnées par résolution :", coordonnees_par_resolution)
+print("Coordonnées lues par la base duale :", coordonnees_par_dualite)
+```
+
+La base duale est précisément l’instrument qui extrait les coordonnées dans la base choisie.
+
+# Ce qu’il faut retenir
+
+Le dual d’un espace vectoriel rassemble les manières linéaires de produire un scalaire à partir d’un vecteur.
+
+- Un vecteur représente un état ou une variation.
+- Un covecteur représente une mesure linéaire, un travail ou une contrainte.
+- En dimension finie, le dual a la même dimension que l’espace initial.
+- Cette égalité de dimensions ne fournit pas d’identification canonique.
+- En dimension infinie, il faut distinguer le dual algébrique du dual topologique.
+- Une forme linéaire continue est stable sous les approximations définies par la norme.
+- La norme duale mesure sa sensibilité maximale.
+- Le dual topologique est toujours complet, même si l’espace de départ ne l’est pas.
+- Le théorème de Hahn–Banach garantit qu’il existe assez de formes continues pour séparer les vecteurs.
+- Dans un espace de Hilbert, le théorème de Riesz représente toute forme continue par un vecteur unique.
+- Le bra associé à un ket est cette forme linéaire de Riesz.
+- La convergence faible est définie par ce que voient toutes les formes du dual.
+
+> **Comprendre un espace, ce n’est pas seulement connaître ses vecteurs. C’est connaître toutes les mesures continues capables de les distinguer.**
+
+# Vers les autres fiches
+
+Cette fiche prolonge directement :
+
+- [Mesurer l’écart : les espaces $L^p$](Espaces_Lp.qmd) ;
+- [Pourquoi $L^2$ est un espace de Hilbert](Espace_L2.qmd).
+
+Elle mène naturellement vers :
+
+- [Les distributions](Distributions.qmd), où les objets généralisés seront des formes linéaires continues sur un espace de fonctions tests ;
+- [Les bases impropres $|x\rangle$ et $|p\rangle$](Bases_impropres.qmd), où l’évaluation ponctuelle réapparaîtra dans un dual plus large que $L^2$ ;
+- [Fourier](Transformee_de_Fourier.qmd) ;
+- **La différentielle**, où $df_x$ sera interprétée comme un covecteur ;
+- **Opérateurs et domaines**, où l’application duale conduira à l’adjoint ;
+- **Dérivées faibles et Sobolev**.
+
+::: {.callout-tip title="Question à emporter"}
+Lorsque vous rencontrez une grandeur scalaire dépendant d’un état, demandez :
+
+> **Cette grandeur est-elle une fonction quelconque de l’état, ou une forme linéaire continue ?**
+
+Dans le second cas, elle appartient au dual et peut être étudiée par toute la géométrie de l’analyse fonctionnelle.
+:::
+
+# Sources et prolongements
+
+- H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*.
+- J. B. Conway, *A Course in Functional Analysis*.
+- W. Rudin, *Functional Analysis*.
+- F. Riesz et B. Sz.-Nagy, *Functional Analysis*.
+- S. Banach, *Théorie des opérations linéaires*.
+- P. A. M. Dirac, *The Principles of Quantum Mechanics*.

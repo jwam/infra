@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Intrication et états réduits – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#deux-sources-qui-se-ressemblent" id="toc-deux-sources-qui-se-ressemblent" class="nav-link active" data-scroll-target="#deux-sources-qui-se-ressemblent">Deux sources qui se ressemblent</a></li>
+  <li><a href="#dans-la-base-hv-les-deux-sources-sont-indiscernables" id="toc-dans-la-base-hv-les-deux-sources-sont-indiscernables" class="nav-link" data-scroll-target="#dans-la-base-hv-les-deux-sources-sont-indiscernables">1. Dans la base <span class="math inline">\(H/V\)</span>, les deux sources sont indiscernables</a></li>
+  <li><a href="#tourner-les-analyseurs-révèle-la-cohérence" id="toc-tourner-les-analyseurs-révèle-la-cohérence" class="nav-link" data-scroll-target="#tourner-les-analyseurs-révèle-la-cohérence">2. Tourner les analyseurs révèle la cohérence</a>
+  <ul class="collapse">
+  <li><a href="#ce-que-devient-la-source-classique" id="toc-ce-que-devient-la-source-classique" class="nav-link" data-scroll-target="#ce-que-devient-la-source-classique">2.1 Ce que devient la source classique</a></li>
+  <li><a href="#ce-que-devient-létat-cohérent" id="toc-ce-que-devient-létat-cohérent" class="nav-link" data-scroll-target="#ce-que-devient-létat-cohérent">2.2 Ce que devient l’état cohérent</a></li>
+  <li><a href="#une-phase-invisible-localement" id="toc-une-phase-invisible-localement" class="nav-link" data-scroll-target="#une-phase-invisible-localement">2.3 Une phase invisible localement</a></li>
+  </ul></li>
+  <li><a href="#état-produit-et-état-intriqué" id="toc-état-produit-et-état-intriqué" class="nav-link" data-scroll-target="#état-produit-et-état-intriqué">3. État produit et état intriqué</a></li>
+  <li><a href="#quel-état-attribuer-à-une-seule-partie" id="toc-quel-état-attribuer-à-une-seule-partie" class="nav-link" data-scroll-target="#quel-état-attribuer-à-une-seule-partie">4. Quel état attribuer à une seule partie ?</a></li>
+  <li><a href="#lopérateur-densité" id="toc-lopérateur-densité" class="nav-link" data-scroll-target="#lopérateur-densité">5. L’opérateur densité</a>
+  <ul class="collapse">
+  <li><a href="#réécrire-les-prédictions-dun-ket" id="toc-réécrire-les-prédictions-dun-ket" class="nav-link" data-scroll-target="#réécrire-les-prédictions-dun-ket">5.1 Réécrire les prédictions d’un ket</a></li>
+  <li><a href="#une-source-statistique" id="toc-une-source-statistique" class="nav-link" data-scroll-target="#une-source-statistique">5.2 Une source statistique</a></li>
+  <li><a href="#superposition-ou-mélange" id="toc-superposition-ou-mélange" class="nav-link" data-scroll-target="#superposition-ou-mélange">5.3 Superposition ou mélange</a></li>
+  <li><a href="#pureté-et-boule-de-bloch" id="toc-pureté-et-boule-de-bloch" class="nav-link" data-scroll-target="#pureté-et-boule-de-bloch">5.4 Pureté et boule de Bloch</a></li>
+  </ul></li>
+  <li><a href="#oublier-b-la-trace-partielle" id="toc-oublier-b-la-trace-partielle" class="nav-link" data-scroll-target="#oublier-b-la-trace-partielle">6. Oublier <span class="math inline">\(B\)</span> : la trace partielle</a>
+  <ul class="collapse">
+  <li><a href="#le-cahier-des-charges" id="toc-le-cahier-des-charges" class="nav-link" data-scroll-target="#le-cahier-des-charges">6.1 Le cahier des charges</a></li>
+  <li><a href="#la-règle-de-calcul" id="toc-la-règle-de-calcul" class="nav-link" data-scroll-target="#la-règle-de-calcul">6.2 La règle de calcul</a></li>
+  <li><a href="#calcul-pour-la-paire-de-bell" id="toc-calcul-pour-la-paire-de-bell" class="nav-link" data-scroll-target="#calcul-pour-la-paire-de-bell">6.3 Calcul pour la paire de Bell</a></li>
+  </ul></li>
+  <li><a href="#le-même-état-local-peut-cacher-des-situations-globales-différentes" id="toc-le-même-état-local-peut-cacher-des-situations-globales-différentes" class="nav-link" data-scroll-target="#le-même-état-local-peut-cacher-des-situations-globales-différentes">7. Le même état local peut cacher des situations globales différentes</a></li>
+  <li><a href="#résultat-connu-ou-résultat-ignoré" id="toc-résultat-connu-ou-résultat-ignoré" class="nav-link" data-scroll-target="#résultat-connu-ou-résultat-ignoré">8. Résultat connu ou résultat ignoré</a>
+  <ul class="collapse">
+  <li><a href="#mesure-sélective" id="toc-mesure-sélective" class="nav-link" data-scroll-target="#mesure-sélective">8.1 Mesure sélective</a></li>
+  <li><a href="#mesure-non-sélective" id="toc-mesure-non-sélective" class="nav-link" data-scroll-target="#mesure-non-sélective">8.2 Mesure non sélective</a></li>
+  </ul></li>
+  <li><a href="#la-décomposition-de-schmidt" id="toc-la-décomposition-de-schmidt" class="nav-link" data-scroll-target="#la-décomposition-de-schmidt">9. La décomposition de Schmidt</a>
+  <ul class="collapse">
+  <li><a href="#trouver-les-bonnes-bases-locales" id="toc-trouver-les-bonnes-bases-locales" class="nav-link" data-scroll-target="#trouver-les-bonnes-bases-locales">9.1 Trouver les bonnes bases locales</a></li>
+  <li><a href="#ce-quelle-révèle" id="toc-ce-quelle-révèle" class="nav-link" data-scroll-target="#ce-quelle-révèle">9.2 Ce qu’elle révèle</a></li>
+  <li><a href="#quantifier-lintrication-dun-état-pur" id="toc-quantifier-lintrication-dun-état-pur" class="nav-link" data-scroll-target="#quantifier-lintrication-dun-état-pur">9.3 Quantifier l’intrication d’un état pur</a></li>
+  </ul></li>
+  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">10. Exercices</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-la-phase-dune-paire" id="toc-exercice-1-la-phase-dune-paire" class="nav-link" data-scroll-target="#exercice-1-la-phase-dune-paire">Exercice 1 — La phase d’une paire</a></li>
+  <li><a href="#exercice-2-plusieurs-termes-ne-suffisent-pas" id="toc-exercice-2-plusieurs-termes-ne-suffisent-pas" class="nav-link" data-scroll-target="#exercice-2-plusieurs-termes-ne-suffisent-pas">Exercice 2 — Plusieurs termes ne suffisent pas</a></li>
+  <li><a href="#exercice-3-une-famille-dopérateurs-densité" id="toc-exercice-3-une-famille-dopérateurs-densité" class="nav-link" data-scroll-target="#exercice-3-une-famille-dopérateurs-densité">Exercice 3 — Une famille d’opérateurs densité</a></li>
+  <li><a href="#exercice-4-trace-partielle-dun-état-général" id="toc-exercice-4-trace-partielle-dun-état-général" class="nav-link" data-scroll-target="#exercice-4-trace-partielle-dun-état-général">Exercice 4 — Trace partielle d’un état général</a></li>
+  <li><a href="#exercice-5-mesure-connue-ou-ignorée" id="toc-exercice-5-mesure-connue-ou-ignorée" class="nav-link" data-scroll-target="#exercice-5-mesure-connue-ou-ignorée">Exercice 5 — Mesure connue ou ignorée</a></li>
+  <li><a href="#exercice-6-de-létat-produit-à-la-paire-de-bell" id="toc-exercice-6-de-létat-produit-à-la-paire-de-bell" class="nav-link" data-scroll-target="#exercice-6-de-létat-produit-à-la-paire-de-bell">Exercice 6 — De l’état produit à la paire de Bell</a></li>
+  </ul></li>
+  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">11. Ce qu’il faut retenir</a></li>
+  <li><a href="#de-lintrication-au-problème-de-bell" id="toc-de-lintrication-au-problème-de-bell" class="nav-link" data-scroll-target="#de-lintrication-au-problème-de-bell">12. De l’intrication au problème de Bell</a></li>
+  <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Intrication et états réduits</h1>
+<p class="subtitle lead">De la paire de Bell à la matrice densité</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html">← 05 · Deux systèmes quantiques</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html">07 · Le test de Bell →</a></p>
+</div>
+</div>
+<section id="deux-sources-qui-se-ressemblent" class="level1">
+<h1>Deux sources qui se ressemblent</h1>
+<p>Le carnet précédent a préparé l’état</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+=
+\frac{|HH\rangle+|VV\rangle}{\sqrt2}
+\]</span></p>
+<p>à partir de deux systèmes initialement séparés. Cet état n’est pas un produit. Pour comprendre ce que cela change, comparons-le à une source beaucoup plus ordinaire.</p>
+<p>Deux photons suivent les trajets <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span>. Chacun rencontre un analyseur de polarisation, et l’acquisition enregistre les deux résultats du même essai. Les analyseurs peuvent être réglés dans la base <span class="math inline">\(H/V\)</span> ou dans la base diagonale</p>
+<p><span class="math display">\[
+|D\rangle
+=
+\frac{|H\rangle+|V\rangle}{\sqrt2},
+\qquad
+|A\rangle
+=
+\frac{|H\rangle-|V\rangle}{\sqrt2}.
+\]</span></p>
+<p>Nous comparons deux préparations :</p>
+<ul>
+<li>la <strong>source C</strong> émet aléatoirement <span class="math inline">\(|HH\rangle\)</span> ou <span class="math inline">\(|VV\rangle\)</span>, avec probabilité <span class="math inline">\(1/2\)</span> pour chaque possibilité ;</li>
+<li>la <strong>source Q</strong> émet à chaque essai le même état cohérent <span class="math inline">\(|\Phi^+\rangle\)</span>.</li>
+</ul>
+<p><img src="assets/two-sources-correlations.svg" class="img-fluid" style="width:100.0%" data-fig-cap="Une corrélation statistique et une superposition cohérente peuvent donner les mêmes comptages dans une base. Il faut changer la mesure pour les distinguer." alt="Deux sources de paires sont comparées. La première choisit aléatoirement entre HH et VV. La seconde prépare la superposition cohérente Phi plus. Les paires sont envoyées vers deux analyseurs."></p>
+</section>
+<section id="dans-la-base-hv-les-deux-sources-sont-indiscernables" class="level1">
+<h1>1. Dans la base <span class="math inline">\(H/V\)</span>, les deux sources sont indiscernables</h1>
+<p>Pour la source C,</p>
+<p><span class="math display">\[
+P_C(HH)=P_C(VV)=\frac12,
+\]</span></p>
+<p><span class="math display">\[
+P_C(HV)=P_C(VH)=0.
+\]</span></p>
+<p>Pour la source Q, les amplitudes de <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> valent <span class="math inline">\(1/\sqrt2\)</span>. La règle de Born donne exactement les mêmes probabilités.</p>
+<p>Deux séries idéales de <span class="math inline">\(1000\)</span> paires pourraient produire :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>source</th>
+<th style="text-align: right;"><span class="math inline">\(HH\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(HV\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(VH\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(VV\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C : choix aléatoire</td>
+<td style="text-align: right;">506</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">494</td>
+</tr>
+<tr class="even">
+<td>Q : état <span class="math inline">\(|\Phi^+\rangle\)</span></td>
+<td style="text-align: right;">493</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">507</td>
+</tr>
+</tbody>
+</table>
+<p>Les différences entre <span class="math inline">\(506\)</span> et <span class="math inline">\(493\)</span> sont de simples fluctuations de comptage. Dans les deux cas :</p>
+<ul>
+<li>Alice obtient <span class="math inline">\(H\)</span> ou <span class="math inline">\(V\)</span> avec probabilité <span class="math inline">\(1/2\)</span> ;</li>
+<li>Bob obtient <span class="math inline">\(H\)</span> ou <span class="math inline">\(V\)</span> avec probabilité <span class="math inline">\(1/2\)</span> ;</li>
+<li>leurs résultats sont toujours identiques.</li>
+</ul>
+<p>Une corrélation parfaite dans une base ne permet donc pas de conclure à l’intrication.</p>
+</section>
+<section id="tourner-les-analyseurs-révèle-la-cohérence" class="level1">
+<h1>2. Tourner les analyseurs révèle la cohérence</h1>
+<section id="ce-que-devient-la-source-classique" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-devient-la-source-classique">2.1 Ce que devient la source classique</h2>
+<p>Les relations inverses sont</p>
+<p><span class="math display">\[
+|H\rangle
+=
+\frac{|D\rangle+|A\rangle}{\sqrt2},
+\qquad
+|V\rangle
+=
+\frac{|D\rangle-|A\rangle}{\sqrt2}.
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+|HH\rangle
+=
+\frac12
+\left(
+|DD\rangle+|DA\rangle+|AD\rangle+|AA\rangle
+\right),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+|VV\rangle
+=
+\frac12
+\left(
+|DD\rangle-|DA\rangle-|AD\rangle+|AA\rangle
+\right).
+\]</span></p>
+<p>Lorsqu’un essai de la source C contient réellement <span class="math inline">\(HH\)</span>, les quatre résultats diagonaux ont chacun la probabilité <span class="math inline">\(1/4\)</span>. Il en va de même pour <span class="math inline">\(VV\)</span> : les signes changent, mais les modules carrés ne changent pas.</p>
+<p>Après moyenne sur les deux préparations,</p>
+<p><span class="math display">\[
+\boxed{
+P_C(DD)=P_C(DA)=P_C(AD)=P_C(AA)=\frac14.
+}
+\]</span></p>
+<p>La corrélation observée dans la base <span class="math inline">\(H/V\)</span> a disparu.</p>
+</section>
+<section id="ce-que-devient-létat-cohérent" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-devient-létat-cohérent">2.2 Ce que devient l’état cohérent</h2>
+<p>Pour la source Q, les deux développements appartiennent au même ket et leurs amplitudes s’ajoutent :</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Phi^+\rangle
+&amp;=
+\frac{|HH\rangle+|VV\rangle}{\sqrt2}\\[4pt]
+&amp;=
+\frac{|DD\rangle+|AA\rangle}{\sqrt2}.
+\end{aligned}
+\]</span></p>
+<p>Les amplitudes de <span class="math inline">\(DA\)</span> et <span class="math inline">\(AD\)</span> s’annulent. Nous obtenons</p>
+<p><span class="math display">\[
+\boxed{
+P_Q(DD)=P_Q(AA)=\frac12,
+\qquad
+P_Q(DA)=P_Q(AD)=0.
+}
+\]</span></p>
+<p>Voici des comptages possibles :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>source</th>
+<th style="text-align: right;"><span class="math inline">\(DD\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(DA\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(AD\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(AA\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C : choix aléatoire</td>
+<td style="text-align: right;">247</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">251</td>
+<td style="text-align: right;">246</td>
+</tr>
+<tr class="even">
+<td>Q : état <span class="math inline">\(|\Phi^+\rangle\)</span></td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">488</td>
+</tr>
+</tbody>
+</table>
+<p>Les deux sources, indiscernables dans la première base, deviennent immédiatement différentes dans la seconde.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Corrélation classique et cohérence globale">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Corrélation classique et cohérence globale
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dans la source C, <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> appartiennent à des essais différents : leurs amplitudes ne peuvent pas interférer. Dans la source Q, elles sont deux composantes du même état ; après changement de base, certaines amplitudes s’ajoutent et d’autres s’annulent.</p>
+</div>
+</div>
+</section>
+<section id="une-phase-invisible-localement" class="level2">
+<h2 class="anchored" data-anchor-id="une-phase-invisible-localement">2.3 Une phase invisible localement</h2>
+<p>Considérons</p>
+<p><span class="math display">\[
+|\Phi_\varphi\rangle
+=
+\frac{|HH\rangle+e^{i\varphi}|VV\rangle}{\sqrt2}.
+\]</span></p>
+<p>Dans la base <span class="math inline">\(H/V\)</span>, toutes les valeurs de <span class="math inline">\(\varphi\)</span> donnent les mêmes probabilités. Dans la base <span class="math inline">\(D/A\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+P(DD)=P(AA)
+=
+\frac{1+\cos\varphi}{4},
+}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{
+P(DA)=P(AD)
+=
+\frac{1-\cos\varphi}{4}.
+}
+\]</span></p>
+<p>La phase n’est visible dans aucun des deux laboratoires pris séparément. Elle apparaît dans la manière dont leurs résultats se corrèlent.</p>
+</section>
+</section>
+<section id="état-produit-et-état-intriqué" class="level1">
+<h1>3. État produit et état intriqué</h1>
+<p>Un état pur bipartite est <strong>produit</strong> s’il existe deux kets tels que</p>
+<p><span class="math display">\[
+|\Psi\rangle
+=
+|\psi\rangle_A\otimes|\phi\rangle_B.
+\]</span></p>
+<p>Sinon, il est <strong>intriqué</strong>.</p>
+<p>Pour deux qubits,</p>
+<p><span class="math display">\[
+|\Psi\rangle
+=
+c_{00}|00\rangle+c_{01}|01\rangle
++c_{10}|10\rangle+c_{11}|11\rangle
+\]</span></p>
+<p>est produit si et seulement si</p>
+<p><span class="math display">\[
+\boxed{
+c_{00}c_{11}-c_{01}c_{10}=0.
+}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+|+\rangle|+\rangle
+=
+\frac12
+\left(
+|00\rangle+|01\rangle+|10\rangle+|11\rangle
+\right)
+\]</span></p>
+<p>reste produit malgré ses quatre termes, tandis que</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2}
+\]</span></p>
+<p>est intriqué.</p>
+<p>Les quatre <strong>états de Bell</strong></p>
+<p><span class="math display">\[
+|\Phi^\pm\rangle
+=
+\frac{|00\rangle\pm|11\rangle}{\sqrt2},
+\]</span></p>
+<p><span class="math display">\[
+|\Psi^\pm\rangle
+=
+\frac{|01\rangle\pm|10\rangle}{\sqrt2}
+\]</span></p>
+<p>forment une base orthonormée de l’espace de deux qubits. Ils possèdent des corrélations différentes, mais le même degré maximal d’intrication.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="L’intrication n’est pas « beaucoup de corrélation »">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>L’intrication n’est pas « beaucoup de corrélation »
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une source classique peut être parfaitement corrélée dans une base. L’intrication est l’impossibilité de factoriser l’état pur global. Ses conséquences se révèlent en comparant plusieurs mesures incompatibles.</p>
+</div>
+</div>
+</section>
+<section id="quel-état-attribuer-à-une-seule-partie" class="level1">
+<h1>4. Quel état attribuer à une seule partie ?</h1>
+<p>Considérons à nouveau</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2}.
+\]</span></p>
+<p>Si Alice mesure dans la base <span class="math inline">\(0/1\)</span> sans connaître le résultat de Bob,</p>
+<p><span class="math display">\[
+P_A(0)=P_A(1)=\frac12.
+\]</span></p>
+<p>Comme</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+=
+\frac{|++\rangle+|--\rangle}{\sqrt2},
+\]</span></p>
+<p>elle obtient aussi</p>
+<p><span class="math display">\[
+P_A(+)=P_A(-)=\frac12.
+\]</span></p>
+<p>En fait, toute mesure binaire sur <span class="math inline">\(A\)</span> donne deux résultats équiprobables. Aucun axe de la sphère de Bloch n’est privilégié.</p>
+<p>Or tout ket pur d’un qubit correspond à un point de la sphère de Bloch. Il existe toujours une base dans laquelle ce ket donne un résultat certain. Aucun ket de <span class="math inline">\(\mathbb C^2\)</span> ne peut donc reproduire les statistiques locales d’Alice.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Ce qui manque, et ce qui ne manque pas">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ce qui manque, et ce qui ne manque pas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le ket global est parfaitement connu et la mécanique quantique fournit toutes les probabilités locales. Seule échoue l’idée qu’une partie d’un état intriqué doit posséder son propre ket pur.</p>
+</div>
+</div>
+<p>Nous cherchons un objet qui rassemble toutes les prédictions accessibles à Alice, sans lui attribuer artificiellement un état pur.</p>
+</section>
+<section id="lopérateur-densité" class="level1">
+<h1>5. L’opérateur densité</h1>
+<section id="réécrire-les-prédictions-dun-ket" class="level2">
+<h2 class="anchored" data-anchor-id="réécrire-les-prédictions-dun-ket">5.1 Réécrire les prédictions d’un ket</h2>
+<p>Pour un état pur <span class="math inline">\(|\psi\rangle\)</span> et une observable <span class="math inline">\(M\)</span>,</p>
+<p><span class="math display">\[
+\langle M\rangle_\psi
+=
+\langle\psi|M|\psi\rangle.
+\]</span></p>
+<p>Dans une base orthonormée <span class="math inline">\((|k\rangle)\)</span>, la trace d’un opérateur est</p>
+<p><span class="math display">\[
+\operatorname{Tr}(A)
+=
+\sum_k\langle k|A|k\rangle.
+\]</span></p>
+<p>Cette somme ne dépend pas de la base choisie. En regroupant le ket et le bra dans l’opérateur</p>
+<p><span class="math display">\[
+\rho_\psi
+=
+|\psi\rangle\langle\psi|,
+\]</span></p>
+<p>nous trouvons</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{Tr}(\rho_\psi M)
+&amp;=
+\sum_k
+\langle k|\psi\rangle
+\langle\psi|M|k\rangle\\[4pt]
+&amp;=
+\langle\psi|M
+\left(
+\sum_k|k\rangle\langle k|
+\right)
+|\psi\rangle\\[4pt]
+&amp;=
+\langle\psi|M|\psi\rangle.
+\end{aligned}
+\]</span></p>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+\langle M\rangle_\psi
+=
+\operatorname{Tr}(\rho_\psi M).
+}
+\]</span></p>
+<p>De même, pour un résultat associé au projecteur <span class="math inline">\(P_a\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+P(a)
+=
+\operatorname{Tr}(\rho_\psi P_a)
+=
+|\langle a|\psi\rangle|^2.
+}
+\]</span></p>
+<p>La règle de Born n’a pas changé ; elle a reçu une écriture qui pourra être généralisée.</p>
+</section>
+<section id="une-source-statistique" class="level2">
+<h2 class="anchored" data-anchor-id="une-source-statistique">5.2 Une source statistique</h2>
+<p>Supposons qu’une source émette <span class="math inline">\(|\psi_j\rangle\)</span> avec probabilité <span class="math inline">\(p_j\)</span>. La moyenne observée est</p>
+<p><span class="math display">\[
+\sum_jp_j\langle\psi_j|M|\psi_j\rangle
+=
+\operatorname{Tr}
+\left[
+\left(
+\sum_jp_j|\psi_j\rangle\langle\psi_j|
+\right)M
+\right].
+\]</span></p>
+<p>Nous définissons donc</p>
+<p><span class="math display">\[
+\boxed{
+\rho
+=
+\sum_jp_j|\psi_j\rangle\langle\psi_j|.
+}
+\]</span></p>
+<p>Un opérateur densité vérifie</p>
+<p><span class="math display">\[
+\boxed{
+\rho^\dagger=\rho,
+\qquad
+\rho\geq0,
+\qquad
+\operatorname{Tr}\rho=1.
+}
+\]</span></p>
+<p>L’hermiticité garantit des valeurs moyennes réelles, la positivité interdit les probabilités négatives et la trace <span class="math inline">\(1\)</span> normalise la somme des probabilités.</p>
+</section>
+<section id="superposition-ou-mélange" class="level2">
+<h2 class="anchored" data-anchor-id="superposition-ou-mélange">5.3 Superposition ou mélange</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+|+\rangle
+=
+\frac{|0\rangle+|1\rangle}{\sqrt2},
+\]</span></p>
+<p>l’opérateur densité est</p>
+<p><span class="math display">\[
+\rho_+
+=
+|+\rangle\langle+|
+=
+\frac12
+\begin{pmatrix}
+1&amp;1\\
+1&amp;1
+\end{pmatrix}.
+\]</span></p>
+<p>Une source qui choisit <span class="math inline">\(|0\rangle\)</span> ou <span class="math inline">\(|1\rangle\)</span> avec probabilité <span class="math inline">\(1/2\)</span> donne au contraire</p>
+<p><span class="math display">\[
+\rho_{\mathrm{mél}}
+=
+\frac12|0\rangle\langle0|
++\frac12|1\rangle\langle1|
+=
+\frac12
+\begin{pmatrix}
+1&amp;0\\
+0&amp;1
+\end{pmatrix}
+=
+\frac I2.
+\]</span></p>
+<p>Les deux sources donnent <span class="math inline">\(0\)</span> ou <span class="math inline">\(1\)</span> avec probabilité <span class="math inline">\(1/2\)</span>. Mais dans la base <span class="math inline">\(+/-\)</span>,</p>
+<p><span class="math display">\[
+P_+(+)=1,
+\qquad
+P_{\mathrm{mél}}(+)=\frac12.
+\]</span></p>
+<p><img src="assets/density-matrix-coherence.svg" class="img-fluid" style="width:78.0%" data-fig-cap="Dans une base donnée, la diagonale donne les populations et les termes hors diagonale conservent les cohérences nécessaires aux interférences. Cette distinction dépend de la base." alt="Une matrice densité deux par deux dont les éléments diagonaux représentent les probabilités dans la base choisie et les éléments hors diagonale les cohérences sensibles aux changements de base."></p>
+</section>
+<section id="pureté-et-boule-de-bloch" class="level2">
+<h2 class="anchored" data-anchor-id="pureté-et-boule-de-bloch">5.4 Pureté et boule de Bloch</h2>
+<p>La quantité</p>
+<p><span class="math display">\[
+\boxed{
+\gamma=\operatorname{Tr}(\rho^2)
+}
+\]</span></p>
+<p>est appelée <strong>pureté</strong>. En dimension deux,</p>
+<p><span class="math display">\[
+\frac12\leq\gamma\leq1.
+\]</span></p>
+<p>Un état pur vérifie <span class="math inline">\(\gamma=1\)</span> ; l’état maximalement mélangé <span class="math inline">\(I/2\)</span> vérifie <span class="math inline">\(\gamma=1/2\)</span>.</p>
+<p>Tout état d’un qubit peut s’écrire</p>
+<p><span class="math display">\[
+\boxed{
+\rho
+=
+\frac12
+\left(
+I+\mathbf r\cdot\boldsymbol\sigma
+\right),
+\qquad
+\|\mathbf r\|\leq1.
+}
+\]</span></p>
+<p>Les états purs occupent la surface de la sphère de Bloch, les états mixtes son intérieur, et <span class="math inline">\(I/2\)</span> son centre.</p>
+</section>
+</section>
+<section id="oublier-b-la-trace-partielle" class="level1">
+<h1>6. Oublier <span class="math inline">\(B\)</span> : la trace partielle</h1>
+<section id="le-cahier-des-charges" class="level2">
+<h2 class="anchored" data-anchor-id="le-cahier-des-charges">6.1 Le cahier des charges</h2>
+<p>Soit <span class="math inline">\(\rho_{AB}\)</span> l’état global. L’état local <span class="math inline">\(\rho_A\)</span> doit reproduire la valeur moyenne de toute observable accessible à Alice :</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{Tr}_A(\rho_A M_A)
+=
+\operatorname{Tr}_{AB}
+\left[
+\rho_{AB}(M_A\otimes I_B)
+\right].
+}
+\]</span></p>
+<p>Cette condition détermine <span class="math inline">\(\rho_A\)</span>. On le note</p>
+<p><span class="math display">\[
+\boxed{
+\rho_A
+=
+\operatorname{Tr}_B(\rho_{AB}).
+}
+\]</span></p>
+<p>Prendre la trace partielle sur <span class="math inline">\(B\)</span> signifie sommer sur une base complète des résultats de <span class="math inline">\(B\)</span>, exactement comme une probabilité marginale somme sur les résultats que l’on ne regarde pas.</p>
+</section>
+<section id="la-règle-de-calcul" class="level2">
+<h2 class="anchored" data-anchor-id="la-règle-de-calcul">6.2 La règle de calcul</h2>
+<p>Dans une base produit,</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{Tr}_B
+\left(
+|i\rangle\langle k|
+\otimes
+|j\rangle\langle\ell|
+\right)
+=
+\langle\ell|j\rangle
+|i\rangle\langle k|.
+}
+\]</span></p>
+<p>Pour une base orthonormée, <span class="math inline">\(\langle\ell|j\rangle=\delta_{\ell j}\)</span>. Les termes dont les indices de <span class="math inline">\(B\)</span> diffèrent disparaissent.</p>
+<p>En composantes,</p>
+<p><span class="math display">\[
+\boxed{
+(\rho_A)_{ik}
+=
+\sum_j
+(\rho_{AB})_{ij,kj}.
+}
+\]</span></p>
+<p><img src="assets/partial-trace-map.svg" class="img-fluid" style="width:92.0%" data-fig-cap="La trace partielle identifie les indices bra et ket du système ignoré puis les somme. Il reste un opérateur agissant sur $A$." alt="Une matrice globale indexée par deux indices de ligne et deux indices de colonne est réduite en sommant les termes dont les deux indices du système B sont égaux."></p>
+</section>
+<section id="calcul-pour-la-paire-de-bell" class="level2">
+<h2 class="anchored" data-anchor-id="calcul-pour-la-paire-de-bell">6.3 Calcul pour la paire de Bell</h2>
+<p>L’opérateur global est</p>
+<p><span class="math display">\[
+\begin{aligned}
+\rho_{AB}
+&amp;=
+|\Phi^+\rangle\langle\Phi^+|\\[4pt]
+&amp;=
+\frac12
+\bigl(
+|00\rangle\langle00|
++|00\rangle\langle11|\\
+&amp;\qquad
++|11\rangle\langle00|
++|11\rangle\langle11|
+\bigr).
+\end{aligned}
+\]</span></p>
+<p>Traçons sur <span class="math inline">\(B\)</span> terme par terme :</p>
+<p><span class="math display">\[
+\operatorname{Tr}_B(|00\rangle\langle00|)
+=
+|0\rangle\langle0|,
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{Tr}_B(|00\rangle\langle11|)
+=
+\langle1|0\rangle
+|0\rangle\langle1|
+=0,
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{Tr}_B(|11\rangle\langle00|)
+=0,
+\]</span></p>
+<p><span class="math display">\[
+\operatorname{Tr}_B(|11\rangle\langle11|)
+=
+|1\rangle\langle1|.
+\]</span></p>
+<p>Par conséquent,</p>
+<p><span class="math display">\[
+\boxed{
+\rho_A
+=
+\frac12
+\left(
+|0\rangle\langle0|
++|1\rangle\langle1|
+\right)
+=
+\frac I2.
+}
+\]</span></p>
+<p>De même,</p>
+<p><span class="math display">\[
+\rho_B=\frac I2.
+\]</span></p>
+<p>Le ket global contient des cohérences entre <span class="math inline">\(|00\rangle\)</span> et <span class="math inline">\(|11\rangle\)</span>. Elles ne deviennent pas des cohérences locales, car les états correspondants de l’autre système sont orthogonaux. Elles subsistent dans les corrélations conjointes.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Un tout pur peut avoir des parties mixtes">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Un tout pur peut avoir des parties mixtes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La pureté globale vaut</p>
+<p><span class="math display">\[
+\operatorname{Tr}(\rho_{AB}^2)=1,
+\]</span></p>
+<p>alors que</p>
+<p><span class="math display">\[
+\operatorname{Tr}(\rho_A^2)
+=
+\operatorname{Tr}(\rho_B^2)
+=
+\frac12.
+\]</span></p>
+<p>Il n’y a pas contradiction : « pur » et « mixte » ne qualifient pas le même système.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="le-même-état-local-peut-cacher-des-situations-globales-différentes" class="level1">
+<h1>7. Le même état local peut cacher des situations globales différentes</h1>
+<p>Considérons d’abord une source locale qui choisit <span class="math inline">\(|0\rangle_A\)</span> ou <span class="math inline">\(|1\rangle_A\)</span> avec probabilité <span class="math inline">\(1/2\)</span> :</p>
+<p><span class="math display">\[
+\rho_A^{\mathrm{source}}
+=
+\frac I2.
+\]</span></p>
+<p>Considérons ensuite la moitié <span class="math inline">\(A\)</span> d’une paire de Bell :</p>
+<p><span class="math display">\[
+\rho_A^{\mathrm{Bell}}
+=
+\operatorname{Tr}_B
+\left(
+|\Phi^+\rangle\langle\Phi^+|
+\right)
+=
+\frac I2.
+\]</span></p>
+<p>Aucune expérience réalisée uniquement sur <span class="math inline">\(A\)</span> ne distingue ces deux situations. Pour toute observable <span class="math inline">\(M_A\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{Tr}
+\left(
+\rho_A^{\mathrm{source}}M_A
+\right)
+=
+\operatorname{Tr}
+\left(
+\rho_A^{\mathrm{Bell}}M_A
+\right).
+\]</span></p>
+<p>Pourtant, les situations globales diffèrent :</p>
+<p><span class="math display">\[
+\rho_C
+=
+\frac12|00\rangle\langle00|
++\frac12|11\rangle\langle11|
+\]</span></p>
+<p>est un mélange, tandis que</p>
+<p><span class="math display">\[
+\rho_Q
+=
+|\Phi^+\rangle\langle\Phi^+|
+\]</span></p>
+<p>est pur. Les mesures conjointes dans la base <span class="math inline">\(D/A\)</span> les distinguent.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Ce que signifie un état réduit">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Ce que signifie un état réduit
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’état réduit contient toute l’information utilisable localement et rien de plus. Il ne permet pas, à lui seul, de reconstruire les corrélations avec un système extérieur.</p>
+</div>
+</div>
+</section>
+<section id="résultat-connu-ou-résultat-ignoré" class="level1">
+<h1>8. Résultat connu ou résultat ignoré</h1>
+<section id="mesure-sélective" class="level2">
+<h2 class="anchored" data-anchor-id="mesure-sélective">8.1 Mesure sélective</h2>
+<p>Alice mesure son photon dans la base <span class="math inline">\(0/1\)</span>. Si elle obtient <span class="math inline">\(0\)</span>, la projection de <span class="math inline">\(|\Phi^+\rangle\)</span> donne</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+\longrightarrow
+|00\rangle.
+\]</span></p>
+<p>Conditionnellement à ce résultat, Bob attribue à son photon l’état</p>
+<p><span class="math display">\[
+|0\rangle_B.
+\]</span></p>
+<p>Si Alice obtient <span class="math inline">\(1\)</span>, Bob attribue <span class="math inline">\(|1\rangle_B\)</span>. Chaque branche a la probabilité <span class="math inline">\(1/2\)</span>.</p>
+<p>Il en va de même dans la base <span class="math inline">\(+/-\)</span> :</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+=
+\frac{|++\rangle+|--\rangle}{\sqrt2}.
+\]</span></p>
+<p>Connaître le résultat <span class="math inline">\(+\)</span> d’Alice permet de prévoir <span class="math inline">\(+\)</span> chez Bob.</p>
+</section>
+<section id="mesure-non-sélective" class="level2">
+<h2 class="anchored" data-anchor-id="mesure-non-sélective">8.2 Mesure non sélective</h2>
+<p>Supposons maintenant que Bob ignore quel résultat Alice a obtenu. Il doit moyenner les deux possibilités :</p>
+<p><span class="math display">\[
+\rho_B'
+=
+\frac12|0\rangle\langle0|
++\frac12|1\rangle\langle1|
+=
+\frac I2.
+\]</span></p>
+<p>C’est exactement son état avant la mesure d’Alice :</p>
+<p><span class="math display">\[
+\rho_B=\frac I2.
+\]</span></p>
+<p><img src="assets/selective-nonselective.svg" class="img-fluid" style="width:96.0%" data-fig-cap="Un résultat connu sélectionne une branche. Sans transmission de ce résultat, Bob doit conserver la moyenne des branches et ses statistiques locales ne changent pas." alt="Une mesure sur A se sépare en deux branches conditionnelles. Lorsque le résultat est connu, chaque branche donne un état pur différent à B. Lorsque le résultat est ignoré, les branches sont moyennées et l’état local de B reste inchangé."></p>
+<div class="callout callout-style-default callout-important callout-titled" title="Corrélation ne signifie pas signal instantané">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Corrélation ne signifie pas signal instantané
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Alice peut choisir sa base de mesure, mais Bob ne peut pas reconnaître ce choix à partir de ses seuls résultats : son état réduit reste <span class="math inline">\(I/2\)</span>. Pour exploiter les corrélations conditionnelles, Alice doit lui communiquer son réglage et son résultat par un canal classique.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="la-décomposition-de-schmidt" class="level1">
+<h1>9. La décomposition de Schmidt</h1>
+<section id="trouver-les-bonnes-bases-locales" class="level2">
+<h2 class="anchored" data-anchor-id="trouver-les-bonnes-bases-locales">9.1 Trouver les bonnes bases locales</h2>
+<p>L’écriture d’un état intriqué peut comporter de nombreux termes. Pour un état pur bipartite, il existe toujours des bases locales dans lesquelles les corrélations prennent une forme appariée :</p>
+<p><span class="math display">\[
+\boxed{
+|\Psi\rangle
+=
+\sum_{k=1}^{r}
+\sqrt{\lambda_k}
+|u_k\rangle_A\otimes|v_k\rangle_B,
+}
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+\lambda_k&gt;0,
+\qquad
+\sum_k\lambda_k=1,
+\]</span></p>
+<p>et des familles orthonormées <span class="math inline">\((|u_k\rangle)\)</span> et <span class="math inline">\((|v_k\rangle)\)</span>.</p>
+<p>Cette écriture est la <strong>décomposition de Schmidt</strong>. Elle s’obtient, en dimension finie, par la décomposition en valeurs singulières de la matrice des coefficients.</p>
+<p><img src="assets/schmidt-decomposition.svg" class="img-fluid" style="width:96.0%" data-fig-cap="La décomposition de Schmidt choisit les bases locales dans lesquelles les corrélations d’un état pur sont appariées terme à terme." alt="Un état bipartite exprimé dans des bases quelconques est réécrit comme une somme de paires de vecteurs locaux orthonormés pondérées par des coefficients de Schmidt."></p>
+</section>
+<section id="ce-quelle-révèle" class="level2">
+<h2 class="anchored" data-anchor-id="ce-quelle-révèle">9.2 Ce qu’elle révèle</h2>
+<p>En traçant sur <span class="math inline">\(B\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\rho_A
+=
+\sum_k
+\lambda_k
+|u_k\rangle\langle u_k|.
+}
+\]</span></p>
+<p>De même,</p>
+<p><span class="math display">\[
+\rho_B
+=
+\sum_k
+\lambda_k
+|v_k\rangle\langle v_k|.
+\]</span></p>
+<p>Les deux états réduits possèdent donc les mêmes valeurs propres non nulles.</p>
+<p>Trois cas se lisent immédiatement :</p>
+<ul>
+<li>un seul <span class="math inline">\(\lambda_k\)</span> vaut <span class="math inline">\(1\)</span> : l’état est produit ;</li>
+<li>plusieurs <span class="math inline">\(\lambda_k\)</span> sont non nuls : l’état est intriqué ;</li>
+<li>pour deux qubits, <span class="math inline">\(\lambda_1=\lambda_2=1/2\)</span> : l’état est maximalement intriqué.</li>
+</ul>
+<p>Pour la paire de Bell,</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+=
+\sqrt{\frac12}|00\rangle
++\sqrt{\frac12}|11\rangle.
+\]</span></p>
+</section>
+<section id="quantifier-lintrication-dun-état-pur" class="level2">
+<h2 class="anchored" data-anchor-id="quantifier-lintrication-dun-état-pur">9.3 Quantifier l’intrication d’un état pur</h2>
+<p>Pour un état global pur, l’entropie de l’un des états réduits mesure l’intrication :</p>
+<p><span class="math display">\[
+\boxed{
+E(|\Psi\rangle)
+=
+-\sum_k
+\lambda_k\log_2\lambda_k.
+}
+\]</span></p>
+<p>Un état produit donne <span class="math inline">\(E=0\)</span>. Une paire de Bell donne</p>
+<p><span class="math display">\[
+E(|\Phi^+\rangle)=1
+\]</span></p>
+<p>bit d’intrication.</p>
+<p>Cette formule ne doit pas être appliquée telle quelle à un état global mixte : la quantification de son intrication demande des outils supplémentaires.</p>
+</section>
+</section>
+<section id="exercices" class="level1">
+<h1>10. Exercices</h1>
+<section id="exercice-1-la-phase-dune-paire" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-1-la-phase-dune-paire">Exercice 1 — La phase d’une paire</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+|\Phi_\varphi\rangle
+=
+\frac{|00\rangle+e^{i\varphi}|11\rangle}{\sqrt2}.
+\]</span></p>
+<ol type="1">
+<li>Montrer que cet état est intriqué pour toute valeur de <span class="math inline">\(\varphi\)</span>.</li>
+<li>Calculer les quatre probabilités dans la base <span class="math inline">\(+/-\)</span>.</li>
+<li>Interpréter les cas <span class="math inline">\(\varphi=0\)</span> et <span class="math inline">\(\varphi=\pi\)</span>.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La matrice des coefficients est</p>
+<p><span class="math display">\[
+C
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1&amp;0\\
+0&amp;e^{i\varphi}
+\end{pmatrix},
+\]</span></p>
+<p>donc</p>
+<p><span class="math display">\[
+\det C=\frac{e^{i\varphi}}2\neq0.
+\]</span></p>
+<p>Dans la base <span class="math inline">\(+/-\)</span>,</p>
+<p><span class="math display">\[
+P(++)=P(--)
+=
+\frac{1+\cos\varphi}{4},
+\]</span></p>
+<p><span class="math display">\[
+P(+-)=P(-+)
+=
+\frac{1-\cos\varphi}{4}.
+\]</span></p>
+<p>Pour <span class="math inline">\(\varphi=0\)</span>, les résultats sont identiques. Pour <span class="math inline">\(\varphi=\pi\)</span>, ils sont opposés.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-plusieurs-termes-ne-suffisent-pas" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-plusieurs-termes-ne-suffisent-pas">Exercice 2 — Plusieurs termes ne suffisent pas</h2>
+<p>Déterminer si</p>
+<p><span class="math display">\[
+|\Psi\rangle
+=
+\frac12
+\left(
+|00\rangle-|01\rangle+|10\rangle-|11\rangle
+\right)
+\]</span></p>
+<p>est produit ou intriqué.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La matrice des coefficients est</p>
+<p><span class="math display">\[
+C
+=
+\frac12
+\begin{pmatrix}
+1&amp;-1\\
+1&amp;-1
+\end{pmatrix}.
+\]</span></p>
+<p>Son déterminant est nul. On reconnaît</p>
+<p><span class="math display">\[
+|\Psi\rangle
+=
+\frac{|0\rangle+|1\rangle}{\sqrt2}
+\otimes
+\frac{|0\rangle-|1\rangle}{\sqrt2}
+=
+|+\rangle|-\rangle.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-3-une-famille-dopérateurs-densité" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-une-famille-dopérateurs-densité">Exercice 3 — Une famille d’opérateurs densité</h2>
+<p>On considère</p>
+<p><span class="math display">\[
+\rho_p
+=
+\begin{pmatrix}
+p&amp;0\\
+0&amp;1-p
+\end{pmatrix}.
+\]</span></p>
+<ol type="1">
+<li>Pour quelles valeurs de <span class="math inline">\(p\)</span> cet opérateur est-il un état ?</li>
+<li>Calculer sa pureté.</li>
+<li>Pour quelles valeurs l’état est-il pur ?</li>
+<li>Donner son vecteur de Bloch.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La matrice est hermitienne et de trace <span class="math inline">\(1\)</span>. Elle est positive si et seulement si</p>
+<p><span class="math display">\[
+0\leq p\leq1.
+\]</span></p>
+<p>Sa pureté vaut</p>
+<p><span class="math display">\[
+\operatorname{Tr}(\rho_p^2)
+=
+p^2+(1-p)^2.
+\]</span></p>
+<p>Elle vaut <span class="math inline">\(1\)</span> pour <span class="math inline">\(p=0\)</span> ou <span class="math inline">\(p=1\)</span> : ce sont les deux états purs <span class="math inline">\(|1\rangle\)</span> et <span class="math inline">\(|0\rangle\)</span>. Elle est minimale, égale à <span class="math inline">\(1/2\)</span>, pour <span class="math inline">\(p=1/2\)</span>.</p>
+<p>Comme</p>
+<p><span class="math display">\[
+\rho_p
+=
+\frac12
+\left[
+I+(2p-1)Z
+\right],
+\]</span></p>
+<p>le vecteur de Bloch est</p>
+<p><span class="math display">\[
+\mathbf r=(0,0,2p-1).
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-4-trace-partielle-dun-état-général" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-4-trace-partielle-dun-état-général">Exercice 4 — Trace partielle d’un état général</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+|\Psi\rangle
+=
+a|00\rangle+b|01\rangle+c|10\rangle+d|11\rangle,
+\]</span></p>
+<p>avec</p>
+<p><span class="math display">\[
+|a|^2+|b|^2+|c|^2+|d|^2=1.
+\]</span></p>
+<ol type="1">
+<li>Calculer <span class="math inline">\(\rho_A\)</span>.</li>
+<li>Montrer que</li>
+</ol>
+<p><span class="math display">\[
+\det\rho_A=|ad-bc|^2.
+\]</span></p>
+<ol start="3" type="1">
+<li>Relier ce résultat au critère de factorisation.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>En sommant sur l’indice de <span class="math inline">\(B\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+\rho_A
+=
+\begin{pmatrix}
+|a|^2+|b|^2&amp;ac^*+bd^*\\
+a^*c+b^*d&amp;|c|^2+|d|^2
+\end{pmatrix}.
+}
+\]</span></p>
+<p>Son déterminant se simplifie en</p>
+<p><span class="math display">\[
+\det\rho_A
+=
+|ad-bc|^2.
+\]</span></p>
+<p>Pour un état pur global, <span class="math inline">\(\rho_A\)</span> est pur si et seulement si son déterminant est nul. Nous retrouvons</p>
+<p><span class="math display">\[
+\rho_A\text{ pur}
+\iff
+ad-bc=0
+\iff
+|\Psi\rangle\text{ produit}.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-5-mesure-connue-ou-ignorée" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-5-mesure-connue-ou-ignorée">Exercice 5 — Mesure connue ou ignorée</h2>
+<p>Alice et Bob partagent</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+=
+\frac{|00\rangle+|11\rangle}{\sqrt2}.
+\]</span></p>
+<p>Alice mesure dans la base <span class="math inline">\(+/-\)</span>.</p>
+<ol type="1">
+<li>Donner les deux résultats possibles et leurs probabilités.</li>
+<li>Donner l’état conditionnel de Bob dans chaque branche.</li>
+<li>Calculer l’état de Bob lorsque le résultat d’Alice est ignoré.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Comme</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
+=
+\frac{|++\rangle+|--\rangle}{\sqrt2},
+\]</span></p>
+<p>Alice obtient <span class="math inline">\(+\)</span> ou <span class="math inline">\(-\)</span> avec probabilité <span class="math inline">\(1/2\)</span>. Conditionnellement, Bob possède respectivement <span class="math inline">\(|+\rangle\)</span> ou <span class="math inline">\(|-\rangle\)</span>.</p>
+<p>Si le résultat est ignoré,</p>
+<p><span class="math display">\[
+\rho_B
+=
+\frac12|+\rangle\langle+|
++\frac12|-\rangle\langle-|
+=
+\frac I2.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-6-de-létat-produit-à-la-paire-de-bell" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-6-de-létat-produit-à-la-paire-de-bell">Exercice 6 — De l’état produit à la paire de Bell</h2>
+<p>Pour</p>
+<p><span class="math display">\[
+|\Psi(\theta)\rangle
+=
+\cos\theta|00\rangle+\sin\theta|11\rangle,
+\qquad
+0\leq\theta\leq\frac{\pi}{4},
+\]</span></p>
+<ol type="1">
+<li>donner les coefficients de Schmidt ;</li>
+<li>calculer <span class="math inline">\(\rho_A\)</span> ;</li>
+<li>calculer sa pureté ;</li>
+<li>calculer l’entropie d’intrication ;</li>
+<li>interpréter <span class="math inline">\(\theta=0\)</span> et <span class="math inline">\(\theta=\pi/4\)</span>.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Les coefficients de Schmidt au carré sont</p>
+<p><span class="math display">\[
+\lambda_1=\cos^2\theta,
+\qquad
+\lambda_2=\sin^2\theta.
+\]</span></p>
+<p>L’état réduit est</p>
+<p><span class="math display">\[
+\rho_A
+=
+\cos^2\theta|0\rangle\langle0|
++\sin^2\theta|1\rangle\langle1|.
+\]</span></p>
+<p>Sa pureté vaut</p>
+<p><span class="math display">\[
+\operatorname{Tr}(\rho_A^2)
+=
+\cos^4\theta+\sin^4\theta.
+\]</span></p>
+<p>L’entropie d’intrication est</p>
+<p><span class="math display">\[
+E
+=
+-\cos^2\theta\log_2(\cos^2\theta)
+-\sin^2\theta\log_2(\sin^2\theta),
+\]</span></p>
+<p>avec la convention <span class="math inline">\(0\log 0=0\)</span>.</p>
+<p>À <span class="math inline">\(\theta=0\)</span>, l’état est produit, la pureté locale vaut <span class="math inline">\(1\)</span> et <span class="math inline">\(E=0\)</span>. À <span class="math inline">\(\theta=\pi/4\)</span>, l’état est une paire de Bell, la pureté locale vaut <span class="math inline">\(1/2\)</span> et <span class="math inline">\(E=1\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ce-quil-faut-retenir" class="level1">
+<h1>11. Ce qu’il faut retenir</h1>
+<p>Un état pur de deux systèmes est intriqué lorsqu’il ne se factorise pas :</p>
+<p><span class="math display">\[
+|\Psi\rangle
+\neq
+|\psi\rangle_A\otimes|\phi\rangle_B.
+\]</span></p>
+<p>L’opérateur densité décrit dans un même langage les états purs, les sources statistiques et les parties d’un système intriqué :</p>
+<p><span class="math display">\[
+\rho
+=
+\sum_jp_j|\psi_j\rangle\langle\psi_j|.
+\]</span></p>
+<p>Les prédictions s’écrivent</p>
+<p><span class="math display">\[
+P(a)=\operatorname{Tr}(\rho P_a),
+\qquad
+\langle M\rangle=\operatorname{Tr}(\rho M).
+\]</span></p>
+<p>L’état local est obtenu par trace partielle :</p>
+<p><span class="math display">\[
+\boxed{
+\rho_A
+=
+\operatorname{Tr}_B(\rho_{AB}).
+}
+\]</span></p>
+<p>Pour une paire de Bell,</p>
+<p><span class="math display">\[
+\rho_{AB}
+=
+|\Phi^+\rangle\langle\Phi^+|
+\]</span></p>
+<p>est pur, alors que</p>
+<p><span class="math display">\[
+\rho_A=\rho_B=\frac I2.
+\]</span></p>
+<p>La décomposition de Schmidt</p>
+<p><span class="math display">\[
+|\Psi\rangle
+=
+\sum_k\sqrt{\lambda_k}|u_k\rangle|v_k\rangle
+\]</span></p>
+<p>donne les valeurs propres communes des deux états réduits et mesure directement l’intrication d’un état global pur.</p>
+</section>
+<section id="de-lintrication-au-problème-de-bell" class="level1">
+<h1>12. De l’intrication au problème de Bell</h1>
+<p>Le carnet suivant utilisera surtout l’état singulet</p>
+<p><span class="math display">\[
+\boxed{
+|\Psi^-\rangle
+=
+\frac{|01\rangle-|10\rangle}{\sqrt2}.
+}
+\]</span></p>
+<p>Ses deux états réduits valent encore</p>
+<p><span class="math display">\[
+\rho_A=\rho_B=\frac I2.
+\]</span></p>
+<p>Chaque laboratoire observe donc localement une suite aléatoire. Pourtant, lorsque les deux spins sont mesurés suivant la même direction, leurs résultats sont toujours opposés.</p>
+<p>Une explication classique semble d’abord possible : chaque paire aurait pu recevoir à la source deux réponses opposées. Le carnet 07 demandera si une telle explication locale peut reproduire simultanément les corrélations observées lorsque Alice et Bob choisissent entre plusieurs directions.</p>
+</section>
+<section id="références" class="level1">
+<h1>Références</h1>
+<ul>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I.</li>
+<li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>.</li>
+<li>M. A. Nielsen et I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, chapitres 2 et 11.</li>
+<li>J. Preskill, <em>Lecture Notes for Physics 229: Quantum Information and Computation</em>.</li>
+<li>A. Peres, <em>Quantum Theory: Concepts and Methods</em>.</li>
+<li>Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

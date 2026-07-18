@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1480" viewBox="0 0 760 1480" role="img" aria-labelledby="title desc">
+  <title id="title">Des amplitudes aux prédictions dans un espace de Hilbert de dimension deux</title>
+  <desc id="desc">Une chaîne verticale part d’un système physique à deux états, passe par un ket normalisé, ses coordonnées sphériques et la sphère de Bloch, puis introduit le projecteur comme filtre, la matrice densité comme moyenne statistique et la trace comme outil de prédiction.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#17202a}
+    .title{font-size:31px;font-weight:700}
+    .head{font-size:24px;font-weight:700}
+    .body{font-size:20px}
+    .math{font-size:22px;font-family:Georgia,'Times New Roman',serif}
+    .small{font-size:18px;fill:#475569}
+    .card{stroke-width:2.5}
+    .physical{fill:#fff7ed;stroke:#c2410c}
+    .abstract{fill:#eff6ff;stroke:#1d4ed8}
+    .basis{fill:#f0fdf4;stroke:#15803d}
+    .sphere{fill:#faf5ff;stroke:#7e22ce}
+    .operator{fill:#fff7ed;stroke:#b45309}
+    .predict{fill:#f8fafc;stroke:#334155}
+    .sub{fill:#ffffff;stroke:#94a3b8;stroke-width:1.8}
+    .arrow{stroke:#334155;stroke-width:3;marker-end:url(#arrow)}
+    .label{font-size:17px;fill:#475569}
+  </style>
+
+  <text x="380" y="43" text-anchor="middle" class="title">Chaque objet répond à un besoin</text>
+
+  <rect x="70" y="70" width="620" height="120" rx="22" class="card physical"/>
+  <text x="380" y="108" text-anchor="middle" class="head">Système physique à deux états</text>
+  <text x="380" y="146" text-anchor="middle" class="body">polarisation · spin ½ · deux niveaux · deux chemins</text>
+  <text x="380" y="175" text-anchor="middle" class="small">La préparation et l’appareil donnent un sens aux deux alternatives.</text>
+
+  <line x1="380" y1="192" x2="380" y2="232" class="arrow"/>
+  <text x="400" y="219" class="label">modéliser</text>
+
+  <rect x="70" y="238" width="620" height="125" rx="22" class="card abstract"/>
+  <text x="380" y="278" text-anchor="middle" class="head">Espace abstrait et base choisie</text>
+  <text x="380" y="319" text-anchor="middle" class="math">dimℂ H = 2,    {|0⟩, |1⟩}</text>
+  <text x="380" y="348" text-anchor="middle" class="small">L’espace est abstrait ; la base fixe les coordonnées.</text>
+
+  <line x1="380" y1="365" x2="380" y2="405" class="arrow"/>
+  <text x="400" y="392" class="label">écrire la superposition</text>
+
+  <rect x="70" y="412" width="620" height="145" rx="22" class="card basis"/>
+  <text x="380" y="452" text-anchor="middle" class="head">Ket normalisé</text>
+  <text x="380" y="495" text-anchor="middle" class="math">|ψ⟩ = α|0⟩ + β|1⟩</text>
+  <text x="380" y="528" text-anchor="middle" class="math">|α|² + |β|² = 1</text>
+  <text x="380" y="548" text-anchor="middle" class="small">Deux amplitudes complexes, dont une phase globale redondante.</text>
+
+  <line x1="380" y1="559" x2="380" y2="600" class="arrow"/>
+  <text x="400" y="587" class="label">retirer la phase globale</text>
+
+  <rect x="44" y="608" width="672" height="260" rx="24" class="card sphere"/>
+  <text x="380" y="650" text-anchor="middle" class="head">Coordonnées sphériques et sphère de Bloch</text>
+  <rect x="78" y="678" width="604" height="72" rx="14" class="sub"/>
+  <text x="380" y="708" text-anchor="middle" class="math">|ψ(θ,φ)⟩ = cos(θ/2)|0⟩</text>
+  <text x="380" y="738" text-anchor="middle" class="math">+ exp(iφ) sin(θ/2)|1⟩</text>
+  <rect x="78" y="768" width="604" height="72" rx="14" class="sub"/>
+  <text x="380" y="798" text-anchor="middle" class="math">r = (sin θ cos φ, sin θ sin φ, cos θ)</text>
+  <text x="380" y="828" text-anchor="middle" class="small">θ règle les populations · φ est la phase relative</text>
+  <text x="380" y="856" text-anchor="middle" class="small">Les états purs sont les points de la sphère unité.</text>
+
+  <line x1="380" y1="870" x2="380" y2="910" class="arrow"/>
+  <text x="400" y="897" class="label">poser une question ou mélanger des préparations</text>
+
+  <rect x="44" y="918" width="672" height="275" rx="24" class="card operator"/>
+  <text x="380" y="960" text-anchor="middle" class="head">Deux besoins nouveaux</text>
+
+  <rect x="78" y="984" width="604" height="82" rx="14" class="sub"/>
+  <text x="102" y="1015" class="body">Filtre oui/non</text>
+  <text x="650" y="1015" text-anchor="end" class="math">Pᵤ = |u⟩⟨u|</text>
+  <text x="102" y="1048" class="small">conserve la composante selon |u⟩, élimine l’orthogonale</text>
+
+  <rect x="78" y="1084" width="604" height="82" rx="14" class="sub"/>
+  <text x="102" y="1115" class="body">Préparation aléatoire</text>
+  <text x="650" y="1115" text-anchor="end" class="math">ρ = Σⱼ pⱼPⱼ</text>
+  <text x="102" y="1148" class="small">moyenne de projecteurs, sans inventer de phase relative</text>
+
+  <line x1="380" y1="1195" x2="380" y2="1235" class="arrow"/>
+  <text x="400" y="1222" class="label">extraire les prédictions</text>
+
+  <rect x="44" y="1242" width="672" height="180" rx="24" class="card predict"/>
+  <text x="380" y="1282" text-anchor="middle" class="head">La trace relie l’état à l’expérience</text>
+  <text x="78" y="1325" class="body">Probabilité du résultat u</text>
+  <text x="682" y="1325" text-anchor="end" class="math">p(u) = tr(ρPᵤ)</text>
+  <text x="78" y="1368" class="body">Moyenne de A</text>
+  <text x="682" y="1368" text-anchor="end" class="math">⟨A⟩ = tr(ρA)</text>
+  <text x="380" y="1404" text-anchor="middle" class="small">tr ρ = 1 exprime que la probabilité totale vaut 1.</text>
+
+  <text x="380" y="1460" text-anchor="middle" class="small">Vecteur, sphère, projecteur et matrice densité ne jouent pas le même rôle.</text>
+</svg>

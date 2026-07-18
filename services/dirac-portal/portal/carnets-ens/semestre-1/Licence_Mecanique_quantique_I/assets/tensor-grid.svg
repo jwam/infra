@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Grille de la base produit</title>
+  <desc id="desc">Deux lignes indexées par le système A et deux colonnes indexées par le système B donnent quatre cases correspondant aux quatre vecteurs de base.</desc>
+  <rect x="1" y="1" width="898" height="618" fill="white" stroke="#bbb"/>
+  <text x="445" y="65" text-anchor="middle" font-family="sans-serif" font-size="30">indice de B</text>
+  <text x="350" y="120" text-anchor="middle" font-family="sans-serif" font-size="28">0B</text>
+  <text x="610" y="120" text-anchor="middle" font-family="sans-serif" font-size="28">1B</text>
+  <text x="80" y="330" transform="rotate(-90 80 330)" text-anchor="middle" font-family="sans-serif" font-size="30">indice de A</text>
+  <text x="170" y="255" text-anchor="middle" font-family="sans-serif" font-size="28">0A</text>
+  <text x="170" y="475" text-anchor="middle" font-family="sans-serif" font-size="28">1A</text>
+  <rect x="230" y="150" width="240" height="190" fill="#f5f5f5" stroke="#333" stroke-width="3"/>
+  <rect x="470" y="150" width="240" height="190" fill="#fafafa" stroke="#333" stroke-width="3"/>
+  <rect x="230" y="340" width="240" height="190" fill="#fafafa" stroke="#333" stroke-width="3"/>
+  <rect x="470" y="340" width="240" height="190" fill="#f5f5f5" stroke="#333" stroke-width="3"/>
+  <text x="350" y="255" text-anchor="middle" font-family="sans-serif" font-size="42">|00⟩</text>
+  <text x="590" y="255" text-anchor="middle" font-family="sans-serif" font-size="42">|01⟩</text>
+  <text x="350" y="445" text-anchor="middle" font-family="sans-serif" font-size="42">|10⟩</text>
+  <text x="590" y="445" text-anchor="middle" font-family="sans-serif" font-size="42">|11⟩</text>
+  <text x="450" y="585" text-anchor="middle" font-family="sans-serif" font-size="27">2 lignes × 2 colonnes = 4 vecteurs de base</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820" role="img" aria-labelledby="title desc">
+  <title id="title">Deux circuits de CNOT à comparer</title>
+  <desc id="desc">Le circuit A applique une CNOT du qubit un vers le qubit deux puis du qubit un vers le qubit trois. Le circuit B applique les mêmes portes dans l’ordre opposé.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+  <style>
+    .outer{fill:#fff;stroke:#b9c2c8;stroke-width:2}
+    .panel{fill:#f8fafb;stroke:#cbd2d7;stroke-width:2}
+    .wire{stroke:#222;stroke-width:4;fill:none}
+    .title{font:700 28px system-ui,sans-serif;fill:#13242d}
+    .head{font:700 24px system-ui,sans-serif;fill:#173746}
+    .label{font:21px system-ui,sans-serif;fill:#25343b}
+    .small{font:19px system-ui,sans-serif;fill:#46545b}
+  </style>
+  <rect x="10" y="10" width="740" height="800" rx="22" class="outer"/>
+  <text x="380" y="48" text-anchor="middle" class="title">L’ordre des deux CNOT compte-t-il ?</text>
+
+  <rect x="35" y="75" width="690" height="300" rx="18" class="panel"/>
+  <text x="65" y="112" class="head">Circuit A : CNOT(1→2), puis CNOT(1→3)</text>
+  <text x="68" y="176" class="label">q₁</text>
+  <text x="68" y="246" class="label">q₂</text>
+  <text x="68" y="316" class="label">q₃</text>
+  <line x1="115" y1="168" x2="665" y2="168" class="wire"/>
+  <line x1="115" y1="238" x2="665" y2="238" class="wire"/>
+  <line x1="115" y1="308" x2="665" y2="308" class="wire"/>
+  <circle cx="300" cy="168" r="10" fill="#222"/>
+  <line x1="300" y1="178" x2="300" y2="238" class="wire"/>
+  <circle cx="300" cy="238" r="25" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="283" y1="238" x2="317" y2="238" class="wire"/>
+  <line x1="300" y1="221" x2="300" y2="255" class="wire"/>
+  <circle cx="505" cy="168" r="10" fill="#222"/>
+  <line x1="505" y1="178" x2="505" y2="308" class="wire"/>
+  <circle cx="505" cy="308" r="25" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="488" y1="308" x2="522" y2="308" class="wire"/>
+  <line x1="505" y1="291" x2="505" y2="325" class="wire"/>
+  <line x1="270" y1="348" x2="530" y2="348" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="35" y="410" width="690" height="300" rx="18" class="panel"/>
+  <text x="65" y="447" class="head">Circuit B : CNOT(1→3), puis CNOT(1→2)</text>
+  <text x="68" y="511" class="label">q₁</text>
+  <text x="68" y="581" class="label">q₂</text>
+  <text x="68" y="651" class="label">q₃</text>
+  <line x1="115" y1="503" x2="665" y2="503" class="wire"/>
+  <line x1="115" y1="573" x2="665" y2="573" class="wire"/>
+  <line x1="115" y1="643" x2="665" y2="643" class="wire"/>
+  <circle cx="300" cy="503" r="10" fill="#222"/>
+  <line x1="300" y1="513" x2="300" y2="643" class="wire"/>
+  <circle cx="300" cy="643" r="25" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="283" y1="643" x2="317" y2="643" class="wire"/>
+  <line x1="300" y1="626" x2="300" y2="660" class="wire"/>
+  <circle cx="505" cy="503" r="10" fill="#222"/>
+  <line x1="505" y1="513" x2="505" y2="573" class="wire"/>
+  <circle cx="505" cy="573" r="25" fill="#fff" stroke="#222" stroke-width="4"/>
+  <line x1="488" y1="573" x2="522" y2="573" class="wire"/>
+  <line x1="505" y1="556" x2="505" y2="590" class="wire"/>
+  <line x1="270" y1="683" x2="530" y2="683" stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <text x="380" y="760" text-anchor="middle" class="small">Même contrôle, deux cibles différentes</text>
+  <text x="380" y="789" text-anchor="middle" class="head">CNOT(1→3) CNOT(1→2)  ?=  CNOT(1→2) CNOT(1→3)</text>
+</svg>

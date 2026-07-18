@@ -1,0 +1,3616 @@
+---
+title: "Oscillateur harmonique et théorie des perturbations"
+subtitle: "Du modèle exactement soluble aux systèmes réels"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 15 · Équation de Schrödinger et potentiels unidimensionnels](15-schrodinger-potentiels-1d.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[Accueil des Carnets ENS](../../index.qmd)
+:::
+::::
+
+# Entrée dans le carnet {.parcours-section data-parcours="commun"}
+
+> **Question directrice**
+>
+> Comment exploiter un modèle exactement soluble pour comprendre des systèmes qui ne le sont plus ?
+
+Le carnet 15 a traité des potentiels constants par morceaux. Dans chaque région, l'équation stationnaire se réduisait à une équation différentielle à coefficients constants. Les solutions étaient des exponentielles, puis les raccordements fixaient les amplitudes.
+
+Le potentiel harmonique
+
+$$
+V(x)=\frac12m\omega^2x^2
+$$
+
+ne se prête pas à cette méthode. Il varie continûment et ne possède aucune interface à laquelle raccorder des exponentielles. On pourrait résoudre directement l'équation différentielle et rencontrer les polynômes de Hermite. Une autre approche est plus instructive : réécrire le Hamiltonien à l'aide de deux opérateurs qui font monter ou descendre l'énergie d'un quantum.
+
+Cette factorisation donnera exactement :
+
+$$
+E_n=\hbar\omega\left(n+\frac12\right),
+\qquad n\in\mathbb N.
+$$
+
+Elle fera aussi apparaître des états cohérents dont le centre suit le mouvement classique tout en conservant des fluctuations quantiques minimales.
+
+Mais un potentiel réel n'est presque jamais exactement quadratique. Près d'un minimum, il contient en général des termes supplémentaires :
+
+$$
+V(x)
+=
+V(x_\ast)
++\frac12V''(x_\ast)(x-x_\ast)^2
++\frac1{3!}V^{(3)}(x_\ast)(x-x_\ast)^3
++\frac1{4!}V^{(4)}(x_\ast)(x-x_\ast)^4
++\cdots.
+$$
+
+L'oscillateur harmonique devient alors le problème de référence $H_0$, et les termes restants forment une perturbation $\lambda W$.
+
+Le fil du carnet sera :
+
+$$
+\boxed{
+\text{minimum stable}
+\longrightarrow
+\text{oscillateur harmonique}
+\longrightarrow
+\text{factorisation}
+\longrightarrow
+\text{spectre exact}
+\longrightarrow
+\text{états cohérents}
+\longrightarrow
+\text{perturbations contrôlées}.
+}
+$$
+
+![Un potentiel lisse est bien approché par une parabole au voisinage d'un minimum stable.](assets/16-approximation-harmonique.png){fig-alt="Courbe d'un potentiel anharmonique et parabole tangente au voisinage de son minimum." width="88%"}
+
+::: {.callout-note title="Cadre mathématique"}
+L'espace des états est
+
+$$
+\mathcal H=L^2(\mathbb R).
+$$
+
+Les opérateurs $X$, $P$, $a$ et $a^\dagger$ sont non bornés. Les calculs algébriques seront d'abord effectués sur l'espace de Schwartz $\mathcal S(\mathbb R)$, qui est dense dans $L^2(\mathbb R)$ et stable par multiplication par $x$ et par dérivation.
+
+Le Hamiltonien harmonique possède une réalisation auto-adjointe dont les fonctions de Hermite forment une base orthonormée complète. Les formules algébriques obtenues sur $\mathcal S(\mathbb R)$ s'étendent ensuite à leurs domaines appropriés.
+:::
+
+::: {.callout-tip title="Trois niveaux clairement séparés"}
+Ce dernier carnet contient trois apprentissages qui ne doivent pas être absorbés en une seule fois.
+
+| Niveau | Sections | Contrat d'apprentissage |
+|---|---|---|
+| I — Modèle exactement soluble | 1 à 8 | Construire le spectre par $a$ et $a^\dagger$, retrouver les fonctions de Hermite et comprendre les états cohérents. |
+| II — Perturbations stationnaires | 9 à 13 | Corriger énergies et états, contrôler l'approximation et traiter un sous-espace dégénéré. |
+| III — Transitions | 14 à 17 | Passer en représentation d'interaction, calculer une amplitude de transition et comprendre l'apparition de la règle d'or. |
+
+Le niveau I constitue une première lecture autonome. Le niveau II peut être travaillé après consolidation du spectre harmonique. Le niveau III est une ouverture naturelle vers la dynamique et Mécanique quantique II.
+:::
+
+```{=html}
+<div class="parcours-selector" data-parcours-selector data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+```
+
+Ici, les trois boutons matérialisent aussi les **trois niveaux** du carnet : le parcours physique couvre l’oscillateur harmonique ; le parcours mathématique ajoute les perturbations stationnaires ; le cours complet ajoute les perturbations dépendantes du temps et la règle d’or.
+
+# 1. Pourquoi l'oscillateur harmonique est-il universel ? {.parcours-section data-parcours="physique mathematique"}
+
+## 1.1 Partir d'un minimum stable
+
+Considérons une particule classique soumise à un potentiel lisse $V$. Un point $x_\ast$ est un équilibre si
+
+$$
+V'(x_\ast)=0.
+$$
+
+Il est stable si
+
+$$
+V''(x_\ast)>0.
+$$
+
+Écrivons
+
+$$
+q=x-x_\ast.
+$$
+
+Le développement de Taylor donne
+
+$$
+V(x_\ast+q)
+=
+V(x_\ast)
++V'(x_\ast)q
++\frac12V''(x_\ast)q^2
++O(q^3).
+$$
+
+Comme $V'(x_\ast)=0$,
+
+$$
+V(x_\ast+q)
+=
+V(x_\ast)
++\frac12V''(x_\ast)q^2
++O(q^3).
+$$
+
+En posant
+
+$$
+m\omega^2=V''(x_\ast),
+$$
+
+on obtient
+
+$$
+V(x_\ast+q)
+\simeq
+V(x_\ast)+\frac12m\omega^2q^2.
+$$
+
+La constante $V(x_\ast)$ décale toutes les énergies sans changer la dynamique. Au premier ordre non trivial autour du minimum, le système est donc un oscillateur harmonique.
+
+Cette approximation intervient dans de nombreux contextes : vibrations moléculaires, modes d'un solide, pièges atomiques, oscillations d'un champ quantifié, petites vibrations d'une structure ou d'un circuit électrique.
+
+::: {.callout-important title="Ce que signifie l'universalité"}
+L'oscillateur harmonique n'affirme pas que tous les potentiels sont paraboliques. Il affirme que la partie quadratique domine suffisamment près d'un minimum non dégénéré.
+
+Les termes cubiques, quartiques et suivants mesurent précisément l'écart au modèle harmonique.
+:::
+
+## 1.2 Le Hamiltonien quantique
+
+Après translation de l'origine au minimum, le Hamiltonien est
+
+$$
+H
+=
+\frac{P^2}{2m}
++\frac12m\omega^2X^2.
+$$
+
+Dans la représentation position,
+
+$$
+(H\psi)(x)
+=
+-\frac{\hbar^2}{2m}\psi''(x)
++\frac12m\omega^2x^2\psi(x).
+$$
+
+L'équation stationnaire est
+
+$$
+-\frac{\hbar^2}{2m}\psi''(x)
++\frac12m\omega^2x^2\psi(x)
+=E\psi(x).
+$$
+
+Avant de la résoudre, cherchons les échelles naturelles du problème.
+
+## 1.3 Les échelles naturelles
+
+Construisons une longueur à partir de $m$, $\omega$ et $\hbar$. Comme
+
+$$
+[\hbar]=ML^2T^{-1},
+\qquad
+[m\omega]=MT^{-1},
+$$
+
+le quotient $\hbar/(m\omega)$ a la dimension d'une longueur au carré. On pose
+
+$$
+\boxed{x_0=\sqrt{\frac{\hbar}{m\omega}}.}
+$$
+
+L'échelle d'impulsion correspondante est
+
+$$
+\boxed{p_0=\sqrt{m\hbar\omega}.}
+$$
+
+Elles satisfont
+
+$$
+x_0p_0=\hbar.
+$$
+
+Introduisons les variables sans dimension
+
+$$
+Q=\frac{X}{x_0},
+\qquad
+\Pi=\frac{P}{p_0}.
+$$
+
+Comme $[X,P]=i\hbar I$,
+
+$$
+[Q,\Pi]
+=
+\frac1{x_0p_0}[X,P]
+=iI.
+$$
+
+Le Hamiltonien devient
+
+$$
+H
+=
+\frac{p_0^2}{2m}\Pi^2
++\frac12m\omega^2x_0^2Q^2.
+$$
+
+Or
+
+$$
+\frac{p_0^2}{2m}
+=\frac{\hbar\omega}{2},
+\qquad
+\frac12m\omega^2x_0^2
+=\frac{\hbar\omega}{2}.
+$$
+
+Donc
+
+$$
+\boxed{
+H
+=
+\frac{\hbar\omega}{2}
+\left(\Pi^2+Q^2\right).
+}
+$$
+
+Toute la dépendance en $m$ et $\omega$ a été isolée dans l'échelle d'énergie $\hbar\omega$.
+
+> **Question intermédiaire**
+>
+> Peut-on transformer la somme de deux carrés non commutatifs en un produit, comme on factoriserait $q^2+p^2$ à l'aide de $q\pm ip$ ?
+
+# 2. Les opérateurs d'annihilation et de création
+
+## 2.1 Définition
+
+La forme $Q^2+\Pi^2$ suggère d'introduire
+
+$$
+\boxed{
+a=\frac1{\sqrt2}(Q+i\Pi),
+\qquad
+a^\dagger=\frac1{\sqrt2}(Q-i\Pi).
+}
+$$
+
+En revenant à $X$ et $P$,
+
+$$
+a
+=
+\sqrt{\frac{m\omega}{2\hbar}}X
++\frac{i}{\sqrt{2m\hbar\omega}}P,
+$$
+
+$$
+a^\dagger
+=
+\sqrt{\frac{m\omega}{2\hbar}}X
+-\frac{i}{\sqrt{2m\hbar\omega}}P.
+$$
+
+Le symbole $\dagger$ est justifié parce que $X$ et $P$ sont auto-adjoints sur leurs domaines et que le coefficient de $P$ est conjugué.
+
+## 2.2 Calcul complet du commutateur
+
+Posons
+
+$$
+a=\frac1{\sqrt2}(Q+i\Pi),
+\qquad
+a^\dagger=\frac1{\sqrt2}(Q-i\Pi).
+$$
+
+Alors
+
+$$
+[a,a^\dagger]
+=
+\frac12[Q+i\Pi,Q-i\Pi].
+$$
+
+Développons par bilinéarité :
+
+$$
+[a,a^\dagger]
+=
+\frac12
+\left(
+[Q,Q]
+-i[Q,\Pi]
++i[\Pi,Q]
++[\Pi,\Pi]
+\right).
+$$
+
+Comme
+
+$$
+[Q,Q]=[\Pi,\Pi]=0,
+$$
+
+et
+
+$$
+[Q,\Pi]=iI,
+\qquad
+[\Pi,Q]=-iI,
+$$
+
+on obtient
+
+$$
+[a,a^\dagger]
+=
+\frac12
+\left(
+-i(iI)+i(-iI)
+\right)
+=
+\frac12(I+I).
+$$
+
+Ainsi
+
+$$
+\boxed{[a,a^\dagger]=I.}
+$$
+
+Cette relation est l'algèbre fondamentale de l'oscillateur harmonique.
+
+## 2.3 Retrouver $X$ et $P$
+
+En additionnant les deux définitions,
+
+$$
+a+a^\dagger
+=\sqrt2Q.
+$$
+
+Donc
+
+$$
+\boxed{
+X
+=\sqrt{\frac{\hbar}{2m\omega}}
+(a+a^\dagger).
+}
+$$
+
+En les soustrayant,
+
+$$
+a-a^\dagger
+=i\sqrt2\Pi.
+$$
+
+Donc
+
+$$
+\boxed{
+P
+=-i\sqrt{\frac{m\hbar\omega}{2}}
+(a-a^\dagger)
+=
+i\sqrt{\frac{m\hbar\omega}{2}}
+(a^\dagger-a).
+}
+$$
+
+Les opérateurs $a$ et $a^\dagger$ ne remplacent pas $X$ et $P$ par de nouvelles observables. Ils constituent une combinaison non auto-adjointe adaptée à la structure du Hamiltonien.
+
+# 3. Factoriser le Hamiltonien
+
+## 3.1 Calcul de $a^\dagger a$
+
+Calculons
+
+$$
+a^\dagger a
+=
+\frac12(Q-i\Pi)(Q+i\Pi).
+$$
+
+En développant,
+
+$$
+a^\dagger a
+=
+\frac12
+\left(
+Q^2+iQ\Pi-i\Pi Q+\Pi^2
+\right).
+$$
+
+Les termes croisés donnent
+
+$$
+iQ\Pi-i\Pi Q
+=i[Q,\Pi]
+=i(iI)
+=-I.
+$$
+
+Par conséquent,
+
+$$
+a^\dagger a
+=
+\frac12(Q^2+\Pi^2-I).
+$$
+
+D'où
+
+$$
+Q^2+\Pi^2
+=2a^\dagger a+I.
+$$
+
+Le Hamiltonien devient
+
+$$
+H
+=
+\frac{\hbar\omega}{2}
+(2a^\dagger a+I).
+$$
+
+Ainsi
+
+$$
+\boxed{
+H
+=\hbar\omega
+\left(a^\dagger a+\frac12I\right).
+}
+$$
+
+## 3.2 L'opérateur nombre
+
+On définit
+
+$$
+\boxed{N=a^\dagger a.}
+$$
+
+Pour tout vecteur $|\psi\rangle$ appartenant au domaine nécessaire,
+
+$$
+\langle\psi|N|\psi\rangle
+=
+\langle\psi|a^\dagger a|\psi\rangle
+=
+\langle a\psi|a\psi\rangle
+=
+\|a\psi\|^2
+\geq0.
+$$
+
+L'opérateur $N$ est donc positif. Le Hamiltonien vérifie
+
+$$
+H=\hbar\omega\left(N+\frac12I\right),
+$$
+
+ce qui implique immédiatement la borne inférieure
+
+$$
+H\geq\frac12\hbar\omega I.
+$$
+
+L'énergie ne peut donc pas descendre jusqu'à zéro.
+
+::: {.callout-important title="Énergie de point zéro"}
+L'énergie minimale $\hbar\omega/2$ n'est pas ajoutée artificiellement. Elle provient du terme de commutateur nécessaire pour réordonner $Q$ et $\Pi$.
+
+Si $Q$ et $\Pi$ commutaient, ce terme disparaîtrait. L'énergie de point zéro est donc directement liée à $[X,P]=i\hbar I$.
+:::
+
+# 4. Construire le spectre par l'algèbre
+
+## 4.1 Les commutateurs avec $N$
+
+Calculons
+
+$$
+[N,a]
+=[a^\dagger a,a].
+$$
+
+En utilisant
+
+$$
+[AB,C]=A[B,C]+[A,C]B,
+$$
+
+on trouve
+
+$$
+[N,a]
+=
+a^\dagger[a,a]+[a^\dagger,a]a.
+$$
+
+Or
+
+$$
+[a,a]=0,
+\qquad
+[a^\dagger,a]=-I.
+$$
+
+Donc
+
+$$
+\boxed{[N,a]=-a.}
+$$
+
+De même,
+
+$$
+[N,a^\dagger]
+=
+a^\dagger[a,a^\dagger]+[a^\dagger,a^\dagger]a
+=a^\dagger.
+$$
+
+Ainsi
+
+$$
+\boxed{[N,a^\dagger]=a^\dagger.}
+$$
+
+## 4.2 Pourquoi $a$ descend et $a^\dagger$ monte
+
+Supposons que $|n\rangle$ soit un vecteur propre normalisé de $N$ :
+
+$$
+N|n\rangle=n|n\rangle.
+$$
+
+Alors
+
+$$
+Na|n\rangle
+=
+(aN+[N,a])|n\rangle.
+$$
+
+Comme $[N,a]=-a$,
+
+$$
+Na|n\rangle
+=
+aN|n\rangle-a|n\rangle
+=(n-1)a|n\rangle.
+$$
+
+Si $a|n\rangle\neq0$, ce vecteur est donc propre de $N$ avec valeur propre $n-1$.
+
+De même,
+
+$$
+Na^\dagger|n\rangle
+=
+(a^\dagger N+[N,a^\dagger])|n\rangle
+=(n+1)a^\dagger|n\rangle.
+$$
+
+Ainsi :
+
+$$
+a: n\mapsto n-1,
+\qquad
+a^\dagger:n\mapsto n+1.
+$$
+
+![Les opérateurs $a$ et $a^\dagger$ relient des niveaux séparés par exactement $\hbar\omega$.](assets/16-tour-etats.png){fig-alt="Niveaux d'énergie régulièrement espacés avec flèches montantes a-dague et descendantes a." width="72%"}
+
+## 4.3 Calcul des coefficients
+
+Écrivons
+
+$$
+a|n\rangle=c_n|n-1\rangle.
+$$
+
+La norme au carré du membre de gauche vaut
+
+$$
+\|a|n\rangle\|^2
+=
+\langle n|a^\dagger a|n\rangle
+=
+\langle n|N|n\rangle
+=n.
+$$
+
+Comme $|n-1\rangle$ est normalisé,
+
+$$
+|c_n|^2=n.
+$$
+
+On choisit la phase de $|n-1\rangle$ de façon à prendre $c_n=\sqrt n$. Donc
+
+$$
+\boxed{a|n\rangle=\sqrt n\,|n-1\rangle.}
+$$
+
+Pour l'opérateur de création,
+
+$$
+\|a^\dagger|n\rangle\|^2
+=
+\langle n|aa^\dagger|n\rangle.
+$$
+
+Or
+
+$$
+aa^\dagger
+=a^\dagger a+I
+=N+I.
+$$
+
+Donc
+
+$$
+\|a^\dagger|n\rangle\|^2
+=n+1.
+$$
+
+Ainsi
+
+$$
+\boxed{a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle.}
+$$
+
+## 4.4 Pourquoi la descente doit s'arrêter
+
+Puisque $N$ est positif, ses valeurs propres ne peuvent pas être négatives. Si l'on appliquait indéfiniment $a$ à un vecteur propre, on produirait les valeurs
+
+$$
+n,
+\quad n-1,
+\quad n-2,
+\quad\ldots
+$$
+
+La descente doit donc atteindre un état non nul $|0\rangle$ tel que
+
+$$
+\boxed{a|0\rangle=0.}
+$$
+
+Alors
+
+$$
+N|0\rangle=a^\dagger a|0\rangle=0.
+$$
+
+À partir de cet état,
+
+$$
+|n\rangle
+=\frac{(a^\dagger)^n}{\sqrt{n!}}|0\rangle.
+$$
+
+Les valeurs propres de $N$ sont donc les entiers naturels :
+
+$$
+\boxed{n=0,1,2,\ldots.}
+$$
+
+Comme
+
+$$
+H=\hbar\omega\left(N+\frac12I\right),
+$$
+
+le spectre est
+
+$$
+\boxed{
+E_n
+=\hbar\omega\left(n+\frac12\right),
+\qquad n\in\mathbb N.
+}
+$$
+
+La quantification n'a pas été imposée comme une condition extérieure. Elle résulte de trois faits :
+
+1. $N=a^\dagger a$ est positif ;
+2. $a$ et $a^\dagger$ changent sa valeur propre d'une unité ;
+3. la descente doit s'arrêter.
+
+# 5. L'état fondamental en représentation position
+
+## 5.1 Traduire $a|0\rangle=0$
+
+Dans la représentation position,
+
+$$
+X\mapsto x,
+\qquad
+P\mapsto-i\hbar\frac d{dx}.
+$$
+
+L'opérateur $a$ agit donc comme
+
+$$
+a
+=
+\sqrt{\frac{m\omega}{2\hbar}}x
++\frac{i}{\sqrt{2m\hbar\omega}}
+\left(-i\hbar\frac d{dx}\right).
+$$
+
+Comme $i(-i)=1$,
+
+$$
+a
+=
+\sqrt{\frac{m\omega}{2\hbar}}x
++\sqrt{\frac{\hbar}{2m\omega}}\frac d{dx}.
+$$
+
+La condition $a\psi_0=0$ devient
+
+$$
+\sqrt{\frac{m\omega}{2\hbar}}x\psi_0(x)
++\sqrt{\frac{\hbar}{2m\omega}}\psi_0'(x)
+=0.
+$$
+
+Multiplions par $\sqrt{2m\omega/\hbar}$ :
+
+$$
+\frac{m\omega}{\hbar}x\psi_0(x)
++\psi_0'(x)
+=0.
+$$
+
+Ainsi
+
+$$
+\frac{\psi_0'(x)}{\psi_0(x)}
+=-\frac{m\omega}{\hbar}x.
+$$
+
+En intégrant,
+
+$$
+\ln\psi_0(x)
+=-\frac{m\omega}{2\hbar}x^2+C.
+$$
+
+Donc
+
+$$
+\psi_0(x)
+=A\exp\left(-\frac{m\omega x^2}{2\hbar}\right).
+$$
+
+Avec
+
+$$
+x_0=\sqrt{\frac{\hbar}{m\omega}},
+$$
+
+cela s'écrit
+
+$$
+\psi_0(x)=A e^{-x^2/(2x_0^2)}.
+$$
+
+## 5.2 Normalisation complète
+
+La condition de normalisation impose
+
+$$
+1
+=\int_{-\infty}^{+\infty}|\psi_0(x)|^2dx
+=|A|^2\int_{-\infty}^{+\infty}e^{-x^2/x_0^2}dx.
+$$
+
+Avec le changement de variable $u=x/x_0$, $dx=x_0du$,
+
+$$
+1
+=|A|^2x_0\int_{-\infty}^{+\infty}e^{-u^2}du.
+$$
+
+Or
+
+$$
+\int_{-\infty}^{+\infty}e^{-u^2}du=\sqrt\pi.
+$$
+
+Donc
+
+$$
+|A|^2x_0\sqrt\pi=1,
+$$
+
+et l'on peut choisir $A$ réel positif :
+
+$$
+\boxed{
+\psi_0(x)
+=\frac1{\pi^{1/4}\sqrt{x_0}}
+\exp\left(-\frac{x^2}{2x_0^2}\right).
+}
+$$
+
+La densité $|\psi_0|^2$ est une gaussienne de variance
+
+$$
+(\Delta X)^2=\frac{x_0^2}{2}
+=\frac{\hbar}{2m\omega}.
+$$
+
+L'état fondamental n'est donc pas une particule immobile en $x=0$. Il possède une dispersion irréductible en position et en impulsion.
+
+# 6. Fonctions propres et polynômes de Hermite
+
+## 6.1 Construire les premiers états
+
+La première fonction excitée est
+
+$$
+\psi_1(x)
+=\langle x|1\rangle
+=\langle x|a^\dagger|0\rangle.
+$$
+
+Dans la représentation position,
+
+$$
+a^\dagger
+=
+\sqrt{\frac{m\omega}{2\hbar}}x
+-\sqrt{\frac{\hbar}{2m\omega}}\frac d{dx}.
+$$
+
+Comme
+
+$$
+\psi_0'(x)
+=-\frac{x}{x_0^2}\psi_0(x),
+$$
+
+et
+
+$$
+\sqrt{\frac{m\omega}{2\hbar}}
+=\frac1{\sqrt2x_0},
+\qquad
+\sqrt{\frac{\hbar}{2m\omega}}
+=\frac{x_0}{\sqrt2},
+$$
+
+on obtient
+
+$$
+\psi_1(x)
+=
+\left(
+\frac{x}{\sqrt2x_0}
++\frac{x}{\sqrt2x_0}
+\right)\psi_0(x).
+$$
+
+Donc
+
+$$
+\boxed{
+\psi_1(x)
+=\sqrt2\frac{x}{x_0}\psi_0(x).
+}
+$$
+
+Elle est impaire et possède un nœud en $x=0$.
+
+Pour le deuxième état,
+
+$$
+|2\rangle=\frac1{\sqrt2}(a^\dagger)^2|0\rangle.
+$$
+
+Un calcul direct donne
+
+$$
+\boxed{
+\psi_2(x)
+=\frac1{\sqrt2}
+\left(2\frac{x^2}{x_0^2}-1\right)
+\psi_0(x).
+}
+$$
+
+Elle est paire et possède deux nœuds.
+
+## 6.2 Formule générale
+
+En posant
+
+$$
+\xi=\frac{x}{x_0},
+$$
+
+les fonctions propres normalisées sont
+
+$$
+\boxed{
+\psi_n(x)
+=
+\frac1{\pi^{1/4}\sqrt{2^n n!\,x_0}}
+H_n(\xi)e^{-\xi^2/2},
+}
+$$
+
+avec
+
+$$
+H_n(\xi)
+=(-1)^ne^{\xi^2}
+\frac{d^n}{d\xi^n}e^{-\xi^2}.
+$$
+
+Les premiers polynômes sont
+
+$$
+H_0(\xi)=1,
+$$
+
+$$
+H_1(\xi)=2\xi,
+$$
+
+$$
+H_2(\xi)=4\xi^2-2,
+$$
+
+$$
+H_3(\xi)=8\xi^3-12\xi.
+$$
+
+Ils vérifient
+
+$$
+H_n(-\xi)=(-1)^nH_n(\xi).
+$$
+
+Ainsi
+
+$$
+\boxed{
+\psi_n(-x)=(-1)^n\psi_n(x).
+}
+$$
+
+L'état $n$ possède exactement $n$ nœuds sur la droite.
+
+![Les fonctions propres sont des gaussiennes multipliées par des polynômes de Hermite. Leur parité alterne et le nombre de nœuds vaut $n$.](assets/16-fonctions-hermite.png){fig-alt="Parabole du potentiel harmonique et cinq fonctions propres décalées sur leurs niveaux d'énergie." width="90%"}
+
+## 6.3 Base hilbertienne
+
+Les fonctions $(\psi_n)_{n\geq0}$ forment une base orthonormée de $L^2(\mathbb R)$ :
+
+$$
+\langle m|n\rangle=\delta_{mn},
+$$
+
+et tout état $|\psi\rangle\in L^2(\mathbb R)$ possède un développement
+
+$$
+|\psi\rangle
+=\sum_{n=0}^{\infty}c_n|n\rangle,
+\qquad
+\sum_{n=0}^{\infty}|c_n|^2=1.
+$$
+
+Son évolution sous le Hamiltonien harmonique est
+
+$$
+|\psi(t)\rangle
+=\sum_{n=0}^{\infty}
+c_ne^{-i\omega(n+1/2)t}|n\rangle.
+$$
+
+Les phases relatives évoluent par multiples entiers de $\omega t$. Toute superposition revient donc à elle-même, à une phase globale près, après la période classique
+
+$$
+T=\frac{2\pi}{\omega}.
+$$
+
+# 7. Valeurs moyennes et fluctuations
+
+## 7.1 Éléments de matrice de $X$ et $P$
+
+Comme
+
+$$
+X
+=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger),
+$$
+
+on obtient
+
+$$
+\langle m|X|n\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}
+\left(
+\sqrt n\,\delta_{m,n-1}
++\sqrt{n+1}\,\delta_{m,n+1}
+\right).
+$$
+
+Donc $X$ ne relie que des états dont les nombres quantiques diffèrent d'une unité.
+
+De même,
+
+$$
+P
+=i\sqrt{\frac{m\hbar\omega}{2}}(a^\dagger-a),
+$$
+
+et
+
+$$
+\langle m|P|n\rangle
+=i\sqrt{\frac{m\hbar\omega}{2}}
+\left(
+\sqrt{n+1}\,\delta_{m,n+1}
+-\sqrt n\,\delta_{m,n-1}
+\right).
+$$
+
+Ces relations deviendront des règles de sélection dans les transitions provoquées par une force proportionnelle à $X$.
+
+## 7.2 Moyennes dans un état propre d'énergie
+
+Dans $|n\rangle$,
+
+$$
+\langle X\rangle_n
+=\sqrt{\frac{\hbar}{2m\omega}}
+\langle n|a+a^\dagger|n\rangle
+=0,
+$$
+
+car $a|n\rangle$ et $a^\dagger|n\rangle$ sont orthogonaux à $|n\rangle$.
+
+De même,
+
+$$
+\langle P\rangle_n=0.
+$$
+
+Pour $X^2$,
+
+$$
+X^2
+=\frac{\hbar}{2m\omega}
+(a+a^\dagger)^2.
+$$
+
+Développons :
+
+$$
+(a+a^\dagger)^2
+=a^2+(a^\dagger)^2+aa^\dagger+a^\dagger a.
+$$
+
+Les deux premiers termes changent $n$ de deux unités et ont donc une moyenne nulle dans $|n\rangle$. Les deux autres donnent
+
+$$
+\langle n|aa^\dagger|n\rangle=n+1,
+$$
+
+$$
+\langle n|a^\dagger a|n\rangle=n.
+$$
+
+Ainsi
+
+$$
+\boxed{
+\langle X^2\rangle_n
+=\frac{\hbar}{m\omega}
+\left(n+\frac12\right).
+}
+$$
+
+Puisque $\langle X\rangle_n=0$,
+
+$$
+\boxed{
+(\Delta X)_n^2
+=\frac{\hbar}{m\omega}
+\left(n+\frac12\right).
+}
+$$
+
+Un calcul analogue donne
+
+$$
+\boxed{
+(\Delta P)_n^2
+=m\hbar\omega
+\left(n+\frac12\right).
+}
+$$
+
+Le produit vaut
+
+$$
+\Delta X_n\Delta P_n
+=\hbar\left(n+\frac12\right).
+$$
+
+Seul l'état fondamental sature l'inégalité de Heisenberg :
+
+$$
+\Delta X_0\Delta P_0=\frac\hbar2.
+$$
+
+## 7.3 Partage de l'énergie
+
+L'énergie potentielle moyenne est
+
+$$
+\left\langle\frac12m\omega^2X^2\right\rangle_n
+=
+\frac12m\omega^2
+\frac{\hbar}{m\omega}
+\left(n+\frac12\right).
+$$
+
+Donc
+
+$$
+\left\langle\frac12m\omega^2X^2\right\rangle_n
+=
+\frac12\hbar\omega
+\left(n+\frac12\right).
+$$
+
+De même,
+
+$$
+\left\langle\frac{P^2}{2m}\right\rangle_n
+=
+\frac12\hbar\omega
+\left(n+\frac12\right).
+$$
+
+Ainsi
+
+$$
+\boxed{
+\langle T\rangle_n
+=\langle V\rangle_n
+=\frac{E_n}{2}.
+}
+$$
+
+C'est le théorème du viriel pour un potentiel quadratique.
+
+# 8. États cohérents : une gaussienne en mouvement
+
+## 8.1 Définition et développement dans la base d'énergie
+
+Un état cohérent $|\alpha\rangle$ est défini par
+
+$$
+\boxed{a|\alpha\rangle=\alpha|\alpha\rangle,}
+$$
+
+où $\alpha\in\mathbb C$.
+
+Développons
+
+$$
+|\alpha\rangle
+=\sum_{n=0}^{\infty}c_n|n\rangle.
+$$
+
+Alors
+
+$$
+a|\alpha\rangle
+=\sum_{n=1}^{\infty}c_n\sqrt n\,|n-1\rangle.
+$$
+
+En posant $m=n-1$,
+
+$$
+a|\alpha\rangle
+=\sum_{m=0}^{\infty}c_{m+1}\sqrt{m+1}\,|m\rangle.
+$$
+
+La condition $a|\alpha\rangle=\alpha|\alpha\rangle$ impose
+
+$$
+c_{m+1}\sqrt{m+1}=\alpha c_m.
+$$
+
+Donc
+
+$$
+c_{m+1}=\frac{\alpha}{\sqrt{m+1}}c_m.
+$$
+
+Par récurrence,
+
+$$
+c_n=\frac{\alpha^n}{\sqrt{n!}}c_0.
+$$
+
+La normalisation donne
+
+$$
+1
+=\sum_{n=0}^{\infty}|c_n|^2
+=|c_0|^2\sum_{n=0}^{\infty}\frac{|\alpha|^{2n}}{n!}
+=|c_0|^2e^{|\alpha|^2}.
+$$
+
+On choisit
+
+$$
+c_0=e^{-|\alpha|^2/2}.
+$$
+
+Ainsi
+
+$$
+\boxed{
+|\alpha\rangle
+=e^{-|\alpha|^2/2}
+\sum_{n=0}^{\infty}
+\frac{\alpha^n}{\sqrt{n!}}|n\rangle.
+}
+$$
+
+## 8.2 Distribution du nombre d'excitations
+
+La probabilité de mesurer $N=n$ est
+
+$$
+P_\alpha(n)
+=|\langle n|\alpha\rangle|^2.
+$$
+
+Donc
+
+$$
+\boxed{
+P_\alpha(n)
+=e^{-|\alpha|^2}
+\frac{|\alpha|^{2n}}{n!}.
+}
+$$
+
+C'est une loi de Poisson de moyenne
+
+$$
+\langle N\rangle=|\alpha|^2
+$$
+
+et de variance
+
+$$
+(\Delta N)^2=|\alpha|^2.
+$$
+
+L'incertitude relative vaut
+
+$$
+\frac{\Delta N}{\langle N\rangle}
+=\frac1{|\alpha|}.
+$$
+
+Elle devient petite lorsque $|\alpha|$ est grand.
+
+## 8.3 Valeurs moyennes de position et d'impulsion
+
+Comme $a|\alpha\rangle=\alpha|\alpha\rangle$,
+
+$$
+\langle a\rangle_\alpha=\alpha,
+\qquad
+\langle a^\dagger\rangle_\alpha=\overline\alpha.
+$$
+
+Donc
+
+$$
+\boxed{
+\langle X\rangle_\alpha
+=\sqrt{\frac{\hbar}{2m\omega}}
+(\alpha+\overline\alpha)
+=\sqrt{\frac{2\hbar}{m\omega}}\operatorname{Re}\alpha.
+}
+$$
+
+Et
+
+$$
+\boxed{
+\langle P\rangle_\alpha
+=i\sqrt{\frac{m\hbar\omega}{2}}
+(\overline\alpha-\alpha)
+=\sqrt{2m\hbar\omega}\operatorname{Im}\alpha.
+}
+$$
+
+Les fluctuations restent celles de l'état fondamental :
+
+$$
+(\Delta X)^2_\alpha=\frac{\hbar}{2m\omega},
+$$
+
+$$
+(\Delta P)^2_\alpha=\frac{m\hbar\omega}{2}.
+$$
+
+Ainsi
+
+$$
+\boxed{
+\Delta X_\alpha\Delta P_\alpha=\frac\hbar2.
+}
+$$
+
+## 8.4 Évolution temporelle
+
+Sous le Hamiltonien harmonique,
+
+$$
+e^{-iHt/\hbar}|n\rangle
+=e^{-i\omega(n+1/2)t}|n\rangle.
+$$
+
+Appliquons cela au développement de $|\alpha\rangle$ :
+
+$$
+|\alpha;t\rangle
+=e^{-|\alpha|^2/2}
+\sum_{n=0}^{\infty}
+\frac{\alpha^n}{\sqrt{n!}}
+e^{-i\omega(n+1/2)t}|n\rangle.
+$$
+
+Factorisons la phase globale $e^{-i\omega t/2}$ :
+
+$$
+|\alpha;t\rangle
+=e^{-i\omega t/2}
+e^{-|\alpha|^2/2}
+\sum_{n=0}^{\infty}
+\frac{(\alpha e^{-i\omega t})^n}{\sqrt{n!}}|n\rangle.
+$$
+
+Donc
+
+$$
+\boxed{
+|\alpha;t\rangle
+=e^{-i\omega t/2}
+|\alpha e^{-i\omega t}\rangle.
+}
+$$
+
+La phase globale est sans effet sur les probabilités. Le paramètre complexe tourne donc uniformément :
+
+$$
+\alpha(t)=\alpha(0)e^{-i\omega t}.
+$$
+
+Il en résulte
+
+$$
+\langle X\rangle_t
+=\sqrt{\frac{2\hbar}{m\omega}}
+|\alpha|\cos(\omega t-\varphi),
+$$
+
+$$
+\langle P\rangle_t
+=-\sqrt{2m\hbar\omega}
+|\alpha|\sin(\omega t-\varphi),
+$$
+
+si $\alpha=|\alpha|e^{i\varphi}$.
+
+Le centre de la gaussienne suit exactement l'orbite classique, tandis que sa largeur reste constante.
+
+![Un état cohérent possède une distribution de Poisson en énergie et son centre décrit une orbite classique dans l'espace des phases.](assets/16-etat-coherent.png){fig-alt="À gauche, distribution de Poisson des niveaux d'un état cohérent ; à droite, orbite circulaire de ses valeurs moyennes en espace des phases." width="94%"}
+
+::: {.callout-warning title="État cohérent ne signifie pas état d'énergie déterminée"}
+Un état cohérent est une superposition de tous les états $|n\rangle$. Une mesure d'énergie produit donc plusieurs valeurs possibles, distribuées selon une loi de Poisson.
+
+Son caractère quasi classique concerne surtout l'évolution de $\langle X\rangle$, $\langle P\rangle$ et la petitesse relative des fluctuations lorsque $|\alpha|$ est grand.
+:::
+
+::: {.callout-important title="Fin du niveau I — l'oscillateur harmonique"}
+Vous pouvez marquer ici un véritable arrêt. Le modèle exactement soluble est acquis si vous savez :
+
+- expliquer pourquoi tout minimum stable conduit d'abord à un potentiel quadratique ;
+- construire $E_n=\hbar\omega(n+1/2)$ sans résoudre toute l'équation différentielle ;
+- relier $a$, $a^\dagger$, $X$ et $P$ ;
+- interpréter un état cohérent comme une superposition d'énergies dont le centre suit le mouvement classique.
+
+La suite change de question : il ne s'agit plus de résoudre exactement $H_0$, mais d'extraire une information contrôlée sur $H_0+\lambda W$.
+:::
+
+# 9. Niveau II — Pourquoi une théorie des perturbations ? {.parcours-section data-parcours="mathematique"}
+
+## 9.1 Le modèle exactement soluble est une origine, pas une fin
+
+Un potentiel proche d'un minimum s'écrit souvent
+
+$$
+V(x)
+=\frac12m\omega^2x^2
++\lambda_3x^3
++\lambda_4x^4
++\cdots.
+$$
+
+L'oscillateur harmonique fournit alors une base connue, mais le Hamiltonien complet
+
+$$
+H
+=H_0+\lambda W
+$$
+
+n'est généralement plus diagonalisable exactement.
+
+L'idée perturbative consiste à chercher les énergies et les états sous forme de séries :
+
+$$
+E_n(\lambda)
+=E_n^{(0)}
++\lambda E_n^{(1)}
++\lambda^2E_n^{(2)}
++\cdots,
+$$
+
+$$
+|n(\lambda)\rangle
+=|n^{(0)}\rangle
++\lambda|n^{(1)}\rangle
++\lambda^2|n^{(2)}\rangle
++\cdots.
+$$
+
+La théorie ne consiste pas simplement à « négliger les petits termes ». Elle organise leur effet ordre par ordre.
+
+## 9.2 Le paramètre de contrôle
+
+Le symbole $\lambda$ est sans dimension dans l'écriture abstraite. Si le couplage physique possède une dimension, il faut le comparer à une combinaison d'échelles de $H_0$.
+
+Pour
+
+$$
+H
+=\frac{P^2}{2m}
++\frac12m\omega^2X^2
++gX^4,
+$$
+
+l'énergie quartique typique dans l'état fondamental est de l'ordre de
+
+$$
+g x_0^4
+=g\left(\frac{\hbar}{m\omega}\right)^2.
+$$
+
+Le rapport naturel à l'espacement harmonique $\hbar\omega$ est
+
+$$
+\boxed{
+\varepsilon
+=\frac{g\hbar}{m^2\omega^3}.
+}
+$$
+
+La perturbation est faible lorsque $|\varepsilon|\ll1$, au moins pour les niveaux bas. Pour de grands $n$, l'extension spatiale augmente et le terme quartique peut cesser d'être petit.
+
+::: {.callout-important title="Une approximation dépend aussi de l'état"}
+Un couplage peut être faible pour les premiers niveaux et ne plus l'être pour des états très excités. Le bon critère compare les éléments de matrice de $W$ aux écarts d'énergie pertinents.
+:::
+
+# 10. Perturbations stationnaires non dégénérées {.parcours-section data-parcours="mathematique"}
+
+## 10.1 Hypothèses
+
+Supposons que
+
+$$
+H_0|n^{(0)}\rangle
+=E_n^{(0)}|n^{(0)}\rangle,
+$$
+
+et que la valeur propre $E_n^{(0)}$ soit isolée et non dégénérée.
+
+On choisit la normalisation intermédiaire
+
+$$
+\langle n^{(0)}|n(\lambda)\rangle=1.
+$$
+
+Cela implique
+
+$$
+\langle n^{(0)}|n^{(1)}\rangle=0,
+$$
+
+$$
+\langle n^{(0)}|n^{(2)}\rangle=0,
+$$
+
+et ainsi de suite. Ce choix fixe la composante de chaque correction parallèle à l'état non perturbé.
+
+## 10.2 Développer l'équation propre
+
+L'équation exacte est
+
+$$
+(H_0+\lambda W)|n(\lambda)\rangle
+=E_n(\lambda)|n(\lambda)\rangle.
+$$
+
+Substituons les séries :
+
+$$
+(H_0+\lambda W)
+\left(
+|n^{(0)}\rangle
++\lambda|n^{(1)}\rangle
++\lambda^2|n^{(2)}\rangle+
+\cdots
+\right)
+$$
+
+$$
+=
+\left(
+E_n^{(0)}
++\lambda E_n^{(1)}
++\lambda^2E_n^{(2)}+
+\cdots
+\right)
+\left(
+|n^{(0)}\rangle
++\lambda|n^{(1)}\rangle
++\lambda^2|n^{(2)}\rangle+
+\cdots
+\right).
+$$
+
+Nous identifions les puissances de $\lambda$.
+
+### Ordre zéro
+
+$$
+H_0|n^{(0)}\rangle
+=E_n^{(0)}|n^{(0)}\rangle.
+$$
+
+C'est le problème connu.
+
+### Premier ordre
+
+$$
+H_0|n^{(1)}\rangle
++W|n^{(0)}\rangle
+=
+E_n^{(0)}|n^{(1)}\rangle
++E_n^{(1)}|n^{(0)}\rangle.
+$$
+
+Réorganisons :
+
+$$
+(H_0-E_n^{(0)})|n^{(1)}\rangle
+=
+(E_n^{(1)}-W)|n^{(0)}\rangle.
+$$
+
+## 10.3 Correction d'énergie au premier ordre
+
+Multiplions à gauche par $\langle n^{(0)}|$ :
+
+$$
+\langle n^{(0)}|
+(H_0-E_n^{(0)})
+|n^{(1)}\rangle
+=
+E_n^{(1)}
+-\langle n^{(0)}|W|n^{(0)}\rangle.
+$$
+
+Comme $\langle n^{(0)}|H_0=E_n^{(0)}\langle n^{(0)}|$, le membre de gauche est nul. Donc
+
+$$
+\boxed{
+E_n^{(1)}
+=\langle n^{(0)}|W|n^{(0)}\rangle.
+}
+$$
+
+La première correction d'énergie est la moyenne de la perturbation dans l'état non perturbé.
+
+## 10.4 Correction de l'état au premier ordre
+
+Développons
+
+$$
+|n^{(1)}\rangle
+=\sum_{m\neq n}c_m^{(1)}|m^{(0)}\rangle.
+$$
+
+La composante $m=n$ est absente à cause de la normalisation intermédiaire.
+
+Projetons l'équation du premier ordre sur $\langle m^{(0)}|$ avec $m\neq n$ :
+
+$$
+\langle m^{(0)}|(H_0-E_n^{(0)})|n^{(1)}\rangle
+=-\langle m^{(0)}|W|n^{(0)}\rangle.
+$$
+
+Comme
+
+$$
+\langle m^{(0)}|H_0
+=E_m^{(0)}\langle m^{(0)}|,
+$$
+
+on obtient
+
+$$
+(E_m^{(0)}-E_n^{(0)})c_m^{(1)}
+=-W_{mn},
+$$
+
+avec
+
+$$
+W_{mn}=\langle m^{(0)}|W|n^{(0)}\rangle.
+$$
+
+Ainsi
+
+$$
+\boxed{
+c_m^{(1)}
+=\frac{W_{mn}}{E_n^{(0)}-E_m^{(0)}}.
+}
+$$
+
+Donc
+
+$$
+\boxed{
+|n^{(1)}\rangle
+=\sum_{m\neq n}
+\frac{\langle m^{(0)}|W|n^{(0)}\rangle}
+{E_n^{(0)}-E_m^{(0)}}
+|m^{(0)}\rangle.
+}
+$$
+
+Cette formule montre clairement le critère de petitesse : les éléments de matrice de $\lambda W$ doivent rester petits devant les écarts d'énergie correspondants.
+
+## 10.5 Correction d'énergie au second ordre
+
+À l'ordre $\lambda^2$,
+
+$$
+H_0|n^{(2)}\rangle
++W|n^{(1)}\rangle
+=
+E_n^{(0)}|n^{(2)}\rangle
++E_n^{(1)}|n^{(1)}\rangle
++E_n^{(2)}|n^{(0)}\rangle.
+$$
+
+Multiplions à gauche par $\langle n^{(0)}|$. Les termes contenant
+
+$$
+\langle n^{(0)}|(H_0-E_n^{(0)})|n^{(2)}\rangle
+$$
+
+s'annulent. La normalisation intermédiaire donne
+
+$$
+\langle n^{(0)}|n^{(1)}\rangle=0.
+$$
+
+Il reste
+
+$$
+E_n^{(2)}
+=\langle n^{(0)}|W|n^{(1)}\rangle.
+$$
+
+En insérant la correction d'état,
+
+$$
+E_n^{(2)}
+=\sum_{m\neq n}
+\frac{
+\langle n^{(0)}|W|m^{(0)}\rangle
+\langle m^{(0)}|W|n^{(0)}\rangle
+}
+{E_n^{(0)}-E_m^{(0)}}.
+$$
+
+Si $W$ est auto-adjoint,
+
+$$
+\langle n|W|m\rangle
+=\overline{\langle m|W|n\rangle}.
+$$
+
+Donc
+
+$$
+\boxed{
+E_n^{(2)}
+=\sum_{m\neq n}
+\frac{|W_{mn}|^2}
+{E_n^{(0)}-E_m^{(0)}}.
+}
+$$
+
+Pour l'état fondamental, tous les dénominateurs sont négatifs :
+
+$$
+E_0^{(0)}-E_m^{(0)}<0
+\qquad(m>0).
+$$
+
+Par conséquent,
+
+$$
+\boxed{E_0^{(2)}\leq0.}
+$$
+
+Ce signe est cohérent avec le principe variationnel : le mélange avec les états excités peut abaisser l'estimation de l'énergie fondamentale.
+
+# 11. Exemple complet : l'oscillateur quartique {.parcours-section data-parcours="mathematique"}
+
+Considérons
+
+$$
+H
+=H_0+gX^4,
+$$
+
+avec
+
+$$
+H_0
+=\frac{P^2}{2m}+\frac12m\omega^2X^2.
+$$
+
+Nous prenons $W=X^4$ et le paramètre perturbatif $g$.
+
+## 11.1 Premier ordre pour un niveau quelconque
+
+Écrivons
+
+$$
+X=x_{\mathrm{zp}}(a+a^\dagger),
+\qquad
+x_{\mathrm{zp}}
+=\sqrt{\frac{\hbar}{2m\omega}}.
+$$
+
+Ainsi
+
+$$
+X^4=x_{\mathrm{zp}}^4(a+a^\dagger)^4.
+$$
+
+Pour calculer la moyenne, commençons par
+
+$$
+(a+a^\dagger)^2|n\rangle.
+$$
+
+Comme
+
+$$
+(a+a^\dagger)^2
+=a^2+(a^\dagger)^2+aa^\dagger+a^\dagger a,
+$$
+
+on obtient
+
+$$
+(a+a^\dagger)^2|n\rangle
+=
+\sqrt{n(n-1)}|n-2\rangle
++(2n+1)|n\rangle
++\sqrt{(n+1)(n+2)}|n+2\rangle.
+$$
+
+La moyenne de la quatrième puissance est la norme au carré de ce vecteur :
+
+$$
+\langle n|(a+a^\dagger)^4|n\rangle
+=
+\|(a+a^\dagger)^2|n\rangle\|^2.
+$$
+
+Les trois vecteurs sont orthogonaux. Donc
+
+$$
+\langle n|(a+a^\dagger)^4|n\rangle
+=
+n(n-1)+(2n+1)^2+(n+1)(n+2).
+$$
+
+Développons :
+
+$$
+n(n-1)=n^2-n,
+$$
+
+$$
+(2n+1)^2=4n^2+4n+1,
+$$
+
+$$
+(n+1)(n+2)=n^2+3n+2.
+$$
+
+La somme vaut
+
+$$
+6n^2+6n+3.
+$$
+
+Ainsi
+
+$$
+\langle n|X^4|n\rangle
+=x_{\mathrm{zp}}^4(6n^2+6n+3).
+$$
+
+La correction d'énergie au premier ordre est donc
+
+$$
+\boxed{
+\Delta E_n^{(1)}
+=g\left(\frac{\hbar}{2m\omega}\right)^2
+(6n^2+6n+3).
+}
+$$
+
+Ou encore
+
+$$
+\boxed{
+\Delta E_n^{(1)}
+=\frac{3g\hbar^2}{4m^2\omega^2}
+(2n^2+2n+1).
+}
+$$
+
+Pour $g>0$, tous les niveaux montent. L'espacement n'est plus constant : les niveaux élevés sont davantage déplacés.
+
+## 11.2 Second ordre pour l'état fondamental
+
+Calculons l'action de $(a+a^\dagger)^4$ sur $|0\rangle$.
+
+Nous avons
+
+$$
+(a+a^\dagger)^2|0\rangle
+=|0\rangle+\sqrt2|2\rangle.
+$$
+
+Puis
+
+$$
+(a+a^\dagger)^2|2\rangle
+=\sqrt2|0\rangle+5|2\rangle+2\sqrt3|4\rangle.
+$$
+
+Donc
+
+$$
+(a+a^\dagger)^4|0\rangle
+=(a+a^\dagger)^2
+\left(|0\rangle+\sqrt2|2\rangle\right).
+$$
+
+Ainsi
+
+$$
+(a+a^\dagger)^4|0\rangle
+=|0\rangle+\sqrt2|2\rangle
++\sqrt2
+\left(
+\sqrt2|0\rangle+5|2\rangle+2\sqrt3|4\rangle
+\right).
+$$
+
+Après regroupement,
+
+$$
+\boxed{
+(a+a^\dagger)^4|0\rangle
+=3|0\rangle+6\sqrt2|2\rangle+2\sqrt6|4\rangle.
+}
+$$
+
+Les seuls éléments de matrice hors diagonale non nuls sont donc
+
+$$
+\langle2|X^4|0\rangle
+=6\sqrt2\,x_{\mathrm{zp}}^4,
+$$
+
+$$
+\langle4|X^4|0\rangle
+=2\sqrt6\,x_{\mathrm{zp}}^4.
+$$
+
+La correction du second ordre est
+
+$$
+E_0^{(2)}
+=g^2
+\left[
+\frac{72x_{\mathrm{zp}}^8}{E_0^{(0)}-E_2^{(0)}}
++
+\frac{24x_{\mathrm{zp}}^8}{E_0^{(0)}-E_4^{(0)}}
+\right].
+$$
+
+Comme
+
+$$
+E_0^{(0)}-E_2^{(0)}=-2\hbar\omega,
+$$
+
+$$
+E_0^{(0)}-E_4^{(0)}=-4\hbar\omega,
+$$
+
+on obtient
+
+$$
+E_0^{(2)}
+=-g^2x_{\mathrm{zp}}^8
+\left(
+\frac{72}{2\hbar\omega}
++
+\frac{24}{4\hbar\omega}
+\right).
+$$
+
+Donc
+
+$$
+E_0^{(2)}
+=-\frac{42g^2x_{\mathrm{zp}}^8}{\hbar\omega}.
+$$
+
+Or
+
+$$
+x_{\mathrm{zp}}^8
+=\left(\frac{\hbar}{2m\omega}\right)^4.
+$$
+
+Finalement,
+
+$$
+\boxed{
+E_0
+=\frac12\hbar\omega
++\frac{3g\hbar^2}{4m^2\omega^2}
+-\frac{21g^2\hbar^3}{8m^4\omega^5}
++O(g^3).
+}
+$$
+
+![Pour un faible couplage quartique, les premiers ordres suivent bien l'énergie obtenue par diagonalisation numérique. Lorsque le couplage augmente, les courbes finissent par s'écarter.](assets/16-anharmonique-perturbation.png){fig-alt="Énergie fondamentale de l'oscillateur quartique comparée à l'approximation perturbative d'ordre un et d'ordre deux." width="88%"}
+
+## 11.3 Mini-lab — diagonalisation dans la base harmonique
+
+Le calcul suivant tronque la base $(|n\rangle)$ à une dimension finie, construit la matrice de $X^4$ et compare l'énergie exacte numérique aux deux premiers ordres perturbatifs.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.linalg import eigh
+
+N = 60
+n = np.arange(N)
+a = np.diag(np.sqrt(np.arange(1, N)), 1)
+ad = a.T
+X = (a + ad) / np.sqrt(2)       # unités hbar = m = omega = 1
+H0 = np.diag(n + 0.5)
+X4 = X @ X @ X @ X
+
+g_values = np.linspace(0, 0.12, 70)
+E_exact = []
+for g in g_values:
+    E_exact.append(eigh(H0 + g * X4, eigvals_only=True)[0])
+E_exact = np.array(E_exact)
+
+E_order1 = 0.5 + 0.75 * g_values
+E_order2 = E_order1 - (21 / 8) * g_values**2
+
+plt.figure(figsize=(7, 4))
+plt.plot(g_values, E_exact, label="diagonalisation numérique")
+plt.plot(g_values, E_order1, "--", label="ordre 1")
+plt.plot(g_values, E_order2, ":", label="ordre 2")
+plt.xlabel("couplage g")
+plt.ylabel("énergie fondamentale")
+plt.legend()
+plt.show()
+
+print("Écart maximal ordre 2 pour g <= 0.03 :",
+      np.max(np.abs(E_exact[g_values <= 0.03] - E_order2[g_values <= 0.03])))
+```
+
+La diagonalisation tronquée n'est pas une preuve, mais elle permet de vérifier les coefficients et d'observer le domaine dans lequel la série est utile.
+
+# 12. Un exemple exactement contrôlable : une force constante {.parcours-section data-parcours="mathematique"}
+
+Considérons
+
+$$
+H
+=H_0-FX,
+$$
+
+où $F$ est une constante.
+
+## 12.1 Résultat perturbatif
+
+La perturbation est
+
+$$
+W=-FX.
+$$
+
+Pour l'état fondamental,
+
+$$
+E_0^{(1)}
+=\langle0|-FX|0\rangle=0,
+$$
+
+car $X$ est impair et $|\psi_0(x)|^2$ est pair.
+
+Au second ordre,
+
+$$
+E_0^{(2)}
+=\sum_{m\neq0}
+\frac{|\langle m|-FX|0\rangle|^2}
+{E_0^{(0)}-E_m^{(0)}}.
+$$
+
+Comme $X$ ne relie que les niveaux qui diffèrent d'une unité, seul $m=1$ contribue :
+
+$$
+\langle1|X|0\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}.
+$$
+
+Donc
+
+$$
+E_0^{(2)}
+=\frac{F^2\hbar/(2m\omega)}{-\hbar\omega}.
+$$
+
+Ainsi
+
+$$
+\boxed{
+E_0^{(2)}=-\frac{F^2}{2m\omega^2}.
+}
+$$
+
+## 12.2 Solution exacte par déplacement du minimum
+
+Complétons le carré :
+
+$$
+\frac12m\omega^2X^2-FX
+=
+\frac12m\omega^2
+\left(X-\frac{F}{m\omega^2}\right)^2
+-\frac{F^2}{2m\omega^2}.
+$$
+
+Le Hamiltonien est donc celui d'un oscillateur de même fréquence, simplement déplacé, auquel s'ajoute la constante
+
+$$
+-\frac{F^2}{2m\omega^2}.
+$$
+
+Toutes les énergies exactes sont
+
+$$
+\boxed{
+E_n
+=\hbar\omega\left(n+\frac12\right)
+-\frac{F^2}{2m\omega^2}.
+}
+$$
+
+La théorie perturbative donne ici exactement le résultat dès le second ordre : les ordres supérieurs sont nuls.
+
+Cet exemple montre que la théorie des perturbations n'est pas seulement une technique formelle. Elle peut être vérifiée contre une solution exacte obtenue par un changement de variable.
+
+# 13. Perturbations dégénérées {.parcours-section data-parcours="mathematique"}
+
+## 13.1 Pourquoi la formule non dégénérée échoue
+
+La correction d'état contient
+
+$$
+\frac{W_{mn}}{E_n^{(0)}-E_m^{(0)}}.
+$$
+
+Si
+
+$$
+E_m^{(0)}=E_n^{(0)},
+$$
+
+le dénominateur s'annule. Ce n'est pas une divergence physique. Cela signifie que la base choisie dans le sous-espace dégénéré n'est pas adaptée à la perturbation.
+
+Supposons que l'énergie $E^{(0)}$ possède un sous-espace propre $\mathcal D$ de dimension $r$, engendré par
+
+$$
+|1\rangle,\ldots,|r\rangle.
+$$
+
+Au premier ordre, il faut diagonaliser la restriction de $W$ à $\mathcal D$ :
+
+$$
+W_{\mathcal D}=P_{\mathcal D}WP_{\mathcal D}.
+$$
+
+Les valeurs propres de cette matrice sont les corrections d'énergie du premier ordre. Ses vecteurs propres indiquent les bonnes combinaisons linéaires des états dégénérés.
+
+## 13.2 Exemple $2\times2$
+
+Dans une base $(|1\rangle,|2\rangle)$ du sous-espace dégénéré, supposons
+
+$$
+W_{\mathcal D}
+=
+\begin{pmatrix}
+\delta & v\\
+\overline v & -\delta
+\end{pmatrix}.
+$$
+
+Les corrections $w$ satisfont
+
+$$
+\det(W_{\mathcal D}-wI)=0.
+$$
+
+Donc
+
+$$
+\det
+\begin{pmatrix}
+\delta-w & v\\
+\overline v & -\delta-w
+\end{pmatrix}
+=0.
+$$
+
+Le déterminant vaut
+
+$$
+(\delta-w)(-\delta-w)-|v|^2
+=w^2-\delta^2-|v|^2.
+$$
+
+Ainsi
+
+$$
+\boxed{
+w_\pm=\pm\sqrt{\delta^2+|v|^2}.}
+$$
+
+Les deux énergies deviennent
+
+$$
+\boxed{
+E_\pm
+=E^{(0)}
++\lambda w_\pm
++O(\lambda^2).
+}
+$$
+
+La perturbation lève donc en général la dégénérescence.
+
+![Dans un sous-espace dégénéré, les bonnes combinaisons sont les vecteurs propres de la perturbation restreinte.](assets/16-levee-degenerescence.png){fig-alt="Deux niveaux initialement dégénérés se séparent lorsque le paramètre perturbatif s'éloigne de zéro." width="86%"}
+
+::: {.callout-note title="Pourquoi inclure la dégénérescence dans un cours unidimensionnel ?"}
+Les états liés d'un Hamiltonien de Schrödinger régulier en dimension un sont non dégénérés. La méthode dégénérée prépare cependant les systèmes à plusieurs degrés de liberté, le spin, l'oscillateur isotrope en dimension supérieure et l'atome d'hydrogène.
+:::
+
+::: {.callout-important title="Fin du niveau II — perturbations stationnaires"}
+Le second niveau est acquis si vous savez identifier le petit paramètre, calculer une correction d'énergie au premier ordre, lire les petits dénominateurs et diagonaliser la perturbation dans un sous-espace dégénéré.
+
+Le troisième niveau introduit une rupture nette : le Hamiltonien dépend du temps et la question devient celle des **transitions** entre états propres de $H_0$.
+:::
+
+# 14. Niveau III — Perturbations dépendantes du temps {.parcours-section data-parcours="complet"}
+
+Une perturbation stationnaire modifie les niveaux et les états propres. Une perturbation dépendant du temps peut transférer le système d'un niveau à un autre.
+
+Considérons
+
+$$
+H(t)=H_0+V(t).
+$$
+
+## 14.1 La représentation d'interaction
+
+Dans la représentation de Schrödinger,
+
+$$
+i\hbar\frac d{dt}|\psi_S(t)\rangle
+=(H_0+V(t))|\psi_S(t)\rangle.
+$$
+
+Définissons
+
+$$
+|\psi_I(t)\rangle
+=e^{iH_0t/\hbar}|\psi_S(t)\rangle.
+$$
+
+Dérivons :
+
+$$
+\frac d{dt}|\psi_I(t)\rangle
+=
+\frac{iH_0}{\hbar}e^{iH_0t/\hbar}|\psi_S(t)\rangle
++e^{iH_0t/\hbar}\frac d{dt}|\psi_S(t)\rangle.
+$$
+
+L'équation de Schrödinger donne
+
+$$
+\frac d{dt}|\psi_S(t)\rangle
+=-\frac i\hbar(H_0+V(t))|\psi_S(t)\rangle.
+$$
+
+Les deux termes contenant $H_0$ s'annulent. Il reste
+
+$$
+i\hbar\frac d{dt}|\psi_I(t)\rangle
+=V_I(t)|\psi_I(t)\rangle,
+$$
+
+avec
+
+$$
+\boxed{
+V_I(t)
+=e^{iH_0t/\hbar}V(t)e^{-iH_0t/\hbar}.
+}
+$$
+
+La dynamique libre a été absorbée dans le changement de représentation. Seule la perturbation reste dans l'équation d'évolution.
+
+## 14.2 Développement de Dyson au premier ordre
+
+L'équation intégrale est
+
+$$
+|\psi_I(t)\rangle
+=|\psi_I(0)\rangle
+-\frac i\hbar
+\int_0^tV_I(t')|\psi_I(t')\rangle dt'.
+$$
+
+Au premier ordre, on remplace l'état sous l'intégrale par l'état initial :
+
+$$
+\boxed{
+|\psi_I(t)\rangle
+\simeq
+|\psi_I(0)\rangle
+-\frac i\hbar
+\int_0^tV_I(t')|\psi_I(0)\rangle dt'.
+}
+$$
+
+Supposons que l'état initial soit $|i\rangle$, état propre de $H_0$ d'énergie $E_i$. L'amplitude de trouver $|f\rangle$ vaut
+
+$$
+c_f^{(1)}(t)
+=-\frac i\hbar
+\int_0^t
+\langle f|V_I(t')|i\rangle dt'.
+$$
+
+Comme
+
+$$
+\langle f|V_I(t)|i\rangle
+=e^{i(E_f-E_i)t/\hbar}
+\langle f|V(t)|i\rangle,
+$$
+
+on obtient
+
+$$
+\boxed{
+c_f^{(1)}(t)
+=-\frac i\hbar
+\int_0^t
+e^{i\omega_{fi}t'}
+V_{fi}(t')dt',
+}
+$$
+
+avec
+
+$$
+\omega_{fi}=\frac{E_f-E_i}{\hbar}.
+$$
+
+Cette formule est une transformée de Fourier temporelle de la perturbation, évaluée à la fréquence de Bohr $\omega_{fi}$.
+
+# 15. Exemple : oscillateur soumis à une force sinusoïdale {.parcours-section data-parcours="complet"}
+
+Prenons
+
+$$
+V(t)=-F_0X\cos(\Omega t).
+$$
+
+## 15.1 Règles de sélection
+
+Comme
+
+$$
+X
+=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger),
+$$
+
+les seuls éléments de matrice non nuls sont
+
+$$
+\langle n+1|X|n\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}\sqrt{n+1},
+$$
+
+$$
+\langle n-1|X|n\rangle
+=\sqrt{\frac{\hbar}{2m\omega}}\sqrt n.
+$$
+
+Une perturbation linéaire en $X$ impose donc
+
+$$
+\boxed{\Delta n=\pm1.}
+$$
+
+Partons de l'état fondamental. Au premier ordre, seul $|1\rangle$ est accessible.
+
+## 15.2 Amplitude de transition $0\to1$
+
+Posons
+
+$$
+x_{\mathrm{zp}}
+=\sqrt{\frac{\hbar}{2m\omega}}.
+$$
+
+Alors
+
+$$
+V_{10}(t)
+=-F_0x_{\mathrm{zp}}\cos(\Omega t).
+$$
+
+Comme
+
+$$
+\omega_{10}=\omega,
+$$
+
+l'amplitude vaut
+
+$$
+c_1^{(1)}(t)
+=\frac{iF_0x_{\mathrm{zp}}}{\hbar}
+\int_0^t e^{i\omega t'}\cos(\Omega t')dt'.
+$$
+
+Utilisons
+
+$$
+\cos(\Omega t')
+=\frac12
+\left(e^{i\Omega t'}+e^{-i\Omega t'}\right).
+$$
+
+Donc
+
+$$
+c_1^{(1)}(t)
+=\frac{iF_0x_{\mathrm{zp}}}{2\hbar}
+\left[
+\int_0^t e^{i(\omega+\Omega)t'}dt'
++
+\int_0^t e^{i(\omega-\Omega)t'}dt'
+\right].
+$$
+
+Après intégration,
+
+$$
+\boxed{
+c_1^{(1)}(t)
+=\frac{F_0x_{\mathrm{zp}}}{2\hbar}
+\left[
+\frac{e^{i(\omega+\Omega)t}-1}{\omega+\Omega}
++
+\frac{e^{i(\omega-\Omega)t}-1}{\omega-\Omega}
+\right].
+}
+$$
+
+Le premier terme oscille rapidement. Près de la résonance $\Omega\simeq\omega$, le second domine. En posant
+
+$$
+\Delta=\omega-\Omega,
+$$
+
+on obtient approximativement
+
+$$
+c_1^{(1)}(t)
+\simeq
+\frac{F_0x_{\mathrm{zp}}}{2\hbar}
+\frac{e^{i\Delta t}-1}{\Delta}.
+$$
+
+La probabilité est
+
+$$
+P_{0\to1}(t)
+\simeq
+\frac{F_0^2x_{\mathrm{zp}}^2}{4\hbar^2}
+\frac{|e^{i\Delta t}-1|^2}{\Delta^2}.
+$$
+
+Or
+
+$$
+|e^{i\Delta t}-1|^2
+=4\sin^2\left(\frac{\Delta t}{2}\right).
+$$
+
+Donc
+
+$$
+\boxed{
+P_{0\to1}(t)
+\simeq
+\frac{F_0^2x_{\mathrm{zp}}^2}{\hbar^2}
+\frac{\sin^2(\Delta t/2)}{\Delta^2}.
+}
+$$
+
+À la résonance, la limite $\Delta\to0$ donne
+
+$$
+P_{0\to1}(t)
+\simeq
+\frac{F_0^2x_{\mathrm{zp}}^2}{4\hbar^2}t^2.
+$$
+
+La croissance en $t^2$ ne peut pas se poursuivre indéfiniment, car une probabilité ne dépasse pas un. Elle signale la rupture de l'approximation du premier ordre. Une résolution non perturbative du sous-espace résonant conduit aux oscillations de Rabi.
+
+![La durée finie de l'excitation donne une largeur de résonance. Une excitation plus longue produit un pic plus étroit.](assets/16-resonance-temporelle.png){fig-alt="Courbes de résonance sinc carré pour trois durées croissantes, de plus en plus étroites autour de la fréquence propre." width="88%"}
+
+## 15.3 Mini-lab — largeur temporelle de la résonance
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+omega = 1.0
+Omega = np.linspace(0.6, 1.4, 1200)
+
+plt.figure(figsize=(7, 4))
+for t in [10, 20, 40]:
+    Delta = omega - Omega
+    profile = np.where(
+        np.abs(Delta) < 1e-12,
+        (t / 2)**2,
+        np.sin(Delta * t / 2)**2 / Delta**2,
+    )
+    profile /= profile.max()
+    plt.plot(Omega, profile, label=f"t = {t}")
+
+plt.axvline(omega, linestyle="--")
+plt.xlabel("fréquence de l'excitation")
+plt.ylabel("probabilité normalisée")
+plt.legend()
+plt.show()
+```
+
+La largeur du pic est de l'ordre de $1/t$. Mesurer une fréquence avec une grande précision demande donc une interaction longue.
+
+# 16. De la transition individuelle à la règle d'or de Fermi {.parcours-section data-parcours="complet"}
+
+## 16.1 Perturbation constante appliquée pendant un temps fini
+
+Supposons que $V$ soit constant entre $0$ et $t$. Pour $f\neq i$,
+
+$$
+c_f^{(1)}(t)
+=-\frac{i}{\hbar}V_{fi}
+\int_0^t e^{i\omega_{fi}t'}dt'.
+$$
+
+Donc
+
+$$
+c_f^{(1)}(t)
+=-\frac{V_{fi}}{\hbar}
+\frac{e^{i\omega_{fi}t}-1}{\omega_{fi}}.
+$$
+
+La probabilité vaut
+
+$$
+P_{i\to f}(t)
+=
+\frac{|V_{fi}|^2}{\hbar^2}
+\frac{4\sin^2(\omega_{fi}t/2)}{\omega_{fi}^2}.
+$$
+
+En utilisant
+
+$$
+\omega_{fi}=\frac{E_f-E_i}{\hbar},
+$$
+
+on peut écrire
+
+$$
+\boxed{
+P_{i\to f}(t)
+=4|V_{fi}|^2
+\frac{\sin^2[(E_f-E_i)t/(2\hbar)]}
+{(E_f-E_i)^2}.
+}
+$$
+
+Pour un état final isolé, cette expression oscille et ne définit pas en général un taux constant.
+
+## 16.2 Passage à un continuum
+
+Supposons maintenant que les états finaux forment un continuum de densité $\rho(E)$. On somme les probabilités sur les états d'énergie voisine de $E_i$.
+
+Lorsque $t$ est grand, le noyau
+
+$$
+\frac{4\sin^2[(E-E_i)t/(2\hbar)]}{(E-E_i)^2}
+$$
+
+se concentre autour de $E=E_i$. Au sens des distributions,
+
+$$
+\frac1t
+\frac{4\sin^2[(E-E_i)t/(2\hbar)]}{(E-E_i)^2}
+\longrightarrow
+\frac{2\pi}{\hbar}\delta(E-E_i).
+$$
+
+On obtient alors le taux de transition
+
+$$
+\boxed{
+\Gamma_{i\to f}
+=\frac{2\pi}{\hbar}
+|V_{fi}|^2\rho(E_f),
+\qquad E_f=E_i.
+}
+$$
+
+C'est la règle d'or de Fermi.
+
+Pour une perturbation sinusoïdale de fréquence $\Omega$, les deux exponentielles de $\cos\Omega t$ déplacent la condition d'énergie :
+
+$$
+E_f=E_i+\hbar\Omega
+$$
+
+pour l'absorption, et
+
+$$
+E_f=E_i-\hbar\Omega
+$$
+
+pour l'émission stimulée.
+
+::: {.callout-warning title="Domaine de validité de la règle d'or"}
+La règle d'or suppose notamment :
+
+- un couplage faible ;
+- un continuum suffisamment dense ;
+- un temps assez long pour résoudre l'énergie, mais pas assez long pour vider fortement l'état initial ;
+- des éléments de matrice et une densité d'états variant lentement sur la largeur du pic.
+
+Elle ne décrit pas une transition cohérente entre deux niveaux isolés à résonance, qui demande une dynamique de type Rabi.
+:::
+
+# 17. Quand la perturbation cesse-t-elle d'être fiable ? {.parcours-section data-parcours="complet"}
+
+Plusieurs symptômes indiquent une rupture de l'approximation.
+
+## 17.1 Petits dénominateurs
+
+Dans
+
+$$
+|n^{(1)}\rangle
+=\sum_{m\neq n}
+\frac{W_{mn}}{E_n^{(0)}-E_m^{(0)}}|m^{(0)}\rangle,
+$$
+
+un écart d'énergie très petit amplifie le mélange. Il faut alors traiter ensemble les niveaux quasi dégénérés.
+
+## 17.2 Croissance séculaire
+
+Une amplitude perturbative proportionnelle à $t$ produit une probabilité proportionnelle à $t^2$. Même avec un couplage faible, l'approximation finit par échouer à temps long.
+
+## 17.3 États très excités
+
+Dans l'oscillateur quartique,
+
+$$
+\Delta E_n^{(1)}
+\propto g n^2,
+$$
+
+alors que
+
+$$
+E_n^{(0)}\propto n.
+$$
+
+Le rapport de la correction à l'énergie non perturbée croît donc avec $n$. Une perturbation faible pour le fondamental peut être forte pour de grands nombres quantiques.
+
+## 17.4 Série asymptotique
+
+Une série perturbative n'est pas nécessairement convergente. Elle peut être asymptotique : ajouter les premiers termes améliore l'approximation, puis les ordres très élevés la dégradent.
+
+L'usage correct consiste donc à :
+
+1. identifier un paramètre sans dimension ;
+2. vérifier les écarts d'énergie ;
+3. comparer des ordres successifs ;
+4. contrôler le résultat par une méthode indépendante lorsque cela est possible ;
+5. annoncer le domaine de validité.
+
+::: {.callout-note title="Fin du niveau III — ouverture vers la dynamique"}
+La représentation d'interaction et le développement de Dyson fournissent le langage des transitions. La règle d'or de Fermi apparaît lorsque le temps d'observation est long et que les états finaux forment un continuum. Les limites de validité recensées à la section 17 indiquent quand une autre approximation doit remplacer le développement perturbatif naïf.
+:::
+
+# 18. Mini-lab — fonctions propres et orthonormalité {.parcours-section data-parcours="physique"}
+
+Le code suivant construit les premières fonctions de Hermite en unités $\hbar=m=\omega=1$ et vérifie numériquement leur orthonormalité.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.special import eval_hermite, factorial
+
+x = np.linspace(-7, 7, 5000)
+dx = x[1] - x[0]
+
+states = []
+for n in range(5):
+    psi_n = (
+        np.pi**(-0.25)
+        / np.sqrt(2**n * factorial(n))
+        * eval_hermite(n, x)
+        * np.exp(-x**2 / 2)
+    )
+    states.append(psi_n)
+
+S = np.array([
+    [np.trapezoid(np.conj(psi_m) * psi_n, x)
+     for psi_n in states]
+    for psi_m in states
+])
+
+print("Matrice de recouvrement numérique :")
+print(np.round(S, 6))
+
+plt.figure(figsize=(8, 4))
+for n, psi_n in enumerate(states):
+    plt.plot(x, psi_n + 1.4*n, label=f"n={n}")
+plt.xlabel("x")
+plt.ylabel("fonctions propres décalées")
+plt.legend(ncol=3)
+plt.show()
+```
+
+# 19. Exercices corrigés
+
+## Exercice 1 — Vérifier la factorisation {.parcours-section data-parcours="physique mathematique"}
+
+À partir de
+
+$$
+a
+=\sqrt{\frac{m\omega}{2\hbar}}X
++\frac{i}{\sqrt{2m\hbar\omega}}P,
+$$
+
+$$
+a^\dagger
+=\sqrt{\frac{m\omega}{2\hbar}}X
+-\frac{i}{\sqrt{2m\hbar\omega}}P,
+$$
+
+montrer directement que
+
+$$
+[a,a^\dagger]=I
+$$
+
+et
+
+$$
+H=\hbar\omega\left(a^\dagger a+\frac12I\right).
+$$
+
+### Correction
+
+Posons
+
+$$
+\alpha=\sqrt{\frac{m\omega}{2\hbar}},
+\qquad
+\beta=\frac1{\sqrt{2m\hbar\omega}}.
+$$
+
+Alors
+
+$$
+a=\alpha X+i\beta P,
+\qquad
+a^\dagger=\alpha X-i\beta P.
+$$
+
+Le commutateur vaut
+
+$$
+[a,a^\dagger]
+=-i\alpha\beta[X,P]
++i\alpha\beta[P,X].
+$$
+
+Comme
+
+$$
+[X,P]=i\hbar I,
+\qquad
+[P,X]=-i\hbar I,
+$$
+
+on obtient
+
+$$
+[a,a^\dagger]
+=\alpha\beta\hbar I
++\alpha\beta\hbar I
+=2\alpha\beta\hbar I.
+$$
+
+Or
+
+$$
+2\alpha\beta\hbar
+=2\hbar
+\sqrt{\frac{m\omega}{2\hbar}}
+\frac1{\sqrt{2m\hbar\omega}}
+=1.
+$$
+
+Donc
+
+$$
+[a,a^\dagger]=I.
+$$
+
+Ensuite,
+
+$$
+a^\dagger a
+=(\alpha X-i\beta P)(\alpha X+i\beta P).
+$$
+
+Donc
+
+$$
+a^\dagger a
+=\alpha^2X^2+\beta^2P^2+i\alpha\beta(XP-PX).
+$$
+
+Comme $XP-PX=i\hbar I$,
+
+$$
+a^\dagger a
+=\alpha^2X^2+\beta^2P^2-\alpha\beta\hbar I.
+$$
+
+En remplaçant les coefficients,
+
+$$
+a^\dagger a
+=\frac{m\omega}{2\hbar}X^2
++\frac1{2m\hbar\omega}P^2
+-\frac12I.
+$$
+
+En multipliant par $\hbar\omega$,
+
+$$
+\hbar\omega\left(a^\dagger a+\frac12I\right)
+=\frac12m\omega^2X^2+\frac{P^2}{2m}=H.
+$$
+
+## Exercice 2 — Normaliser l'état fondamental {.parcours-section data-parcours="physique mathematique"}
+
+Résoudre $a\psi_0=0$, normaliser la solution et calculer $\Delta X$.
+
+### Correction
+
+L'équation $a\psi_0=0$ devient
+
+$$
+\psi_0'(x)
+=-\frac{m\omega}{\hbar}x\psi_0(x).
+$$
+
+Donc
+
+$$
+\psi_0(x)=Ae^{-m\omega x^2/(2\hbar)}.
+$$
+
+La normalisation impose
+
+$$
+1
+=|A|^2
+\int_{-\infty}^{+\infty}
+e^{-m\omega x^2/\hbar}dx.
+$$
+
+Avec
+
+$$
+\int_{-\infty}^{+\infty}e^{-ax^2}dx=\sqrt{\frac\pi a},
+$$
+
+et $a=m\omega/\hbar$,
+
+$$
+|A|^2\sqrt{\frac{\pi\hbar}{m\omega}}=1.
+$$
+
+Ainsi
+
+$$
+A=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}.
+$$
+
+La densité est
+
+$$
+|\psi_0(x)|^2
+=\sqrt{\frac{m\omega}{\pi\hbar}}
+e^{-m\omega x^2/\hbar}.
+$$
+
+Elle est paire, donc $\langle X\rangle=0$. L'intégrale gaussienne donne
+
+$$
+\langle X^2\rangle
+=\frac{\hbar}{2m\omega}.
+$$
+
+Donc
+
+$$
+\boxed{\Delta X=\sqrt{\frac{\hbar}{2m\omega}}.}
+$$
+
+## Exercice 3 — Éléments de matrice et règle de sélection {.parcours-section data-parcours="physique mathematique"}
+
+Calculer $\langle m|X|n\rangle$ et $\langle m|X^2|n\rangle$. Quelles valeurs de $m-n$ sont possibles ?
+
+### Correction
+
+On a
+
+$$
+X=x_{\mathrm{zp}}(a+a^\dagger),
+\qquad
+x_{\mathrm{zp}}=\sqrt{\frac{\hbar}{2m\omega}}.
+$$
+
+Donc
+
+$$
+\langle m|X|n\rangle
+=x_{\mathrm{zp}}
+\left(
+\sqrt n\,\delta_{m,n-1}
++\sqrt{n+1}\,\delta_{m,n+1}
+\right).
+$$
+
+Ainsi $X$ impose
+
+$$
+\Delta n=\pm1.
+$$
+
+Pour $X^2$,
+
+$$
+X^2=x_{\mathrm{zp}}^2
+\left(a^2+(a^\dagger)^2+aa^\dagger+a^\dagger a\right).
+$$
+
+Les éléments sont
+
+$$
+\boxed{
+\begin{aligned}
+\langle m|X^2|n\rangle
+=x_{\mathrm{zp}}^2\big[&
+\sqrt{n(n-1)}\,\delta_{m,n-2}
++(2n+1)\delta_{mn}\\
+&+\sqrt{(n+1)(n+2)}\,\delta_{m,n+2}
+\big].
+\end{aligned}
+}
+$$
+
+Les possibilités sont donc
+
+$$
+\Delta n=0,\pm2.
+$$
+
+## Exercice 4 — Statistiques d'un état cohérent {.parcours-section data-parcours="physique mathematique"}
+
+Pour $|\alpha\rangle$, montrer que
+
+$$
+\langle N\rangle=|\alpha|^2,
+$$
+
+$$
+\langle N^2\rangle=|\alpha|^4+|\alpha|^2,
+$$
+
+et donc
+
+$$
+(\Delta N)^2=|\alpha|^2.
+$$
+
+### Correction
+
+Comme $a|\alpha\rangle=\alpha|\alpha\rangle$,
+
+$$
+\langle N\rangle
+=\langle\alpha|a^\dagger a|\alpha\rangle
+=\overline\alpha\alpha
+=|\alpha|^2.
+$$
+
+Pour $N^2$,
+
+$$
+N^2=a^\dagger aa^\dagger a.
+$$
+
+Utilisons
+
+$$
+aa^\dagger=a^\dagger a+I.
+$$
+
+Alors
+
+$$
+N^2
+=a^\dagger(a^\dagger a+I)a
+=(a^\dagger)^2a^2+a^\dagger a.
+$$
+
+Dans un état cohérent,
+
+$$
+\langle(a^\dagger)^2a^2\rangle
+=\overline\alpha^2\alpha^2
+=|\alpha|^4.
+$$
+
+Donc
+
+$$
+\langle N^2\rangle
+=|\alpha|^4+|\alpha|^2.
+$$
+
+La variance est
+
+$$
+(\Delta N)^2
+=\langle N^2\rangle-\langle N\rangle^2
+=|\alpha|^2.
+$$
+
+## Exercice 5 — Perturbation quartique au premier ordre {.parcours-section data-parcours="mathematique"}
+
+Pour
+
+$$
+H=H_0+gX^4,
+$$
+
+calculer la correction du premier ordre pour $n=0$, $n=1$ et $n=2$.
+
+### Correction
+
+La formule générale est
+
+$$
+\Delta E_n^{(1)}
+=g\left(\frac{\hbar}{2m\omega}\right)^2
+(6n^2+6n+3).
+$$
+
+Pour $n=0$,
+
+$$
+\boxed{
+\Delta E_0^{(1)}
+=3g\left(\frac{\hbar}{2m\omega}\right)^2.
+}
+$$
+
+Pour $n=1$,
+
+$$
+6+6+3=15,
+$$
+
+alors
+
+$$
+\boxed{
+\Delta E_1^{(1)}
+=15g\left(\frac{\hbar}{2m\omega}\right)^2.
+}
+$$
+
+Pour $n=2$,
+
+$$
+6\times4+12+3=39,
+$$
+
+et
+
+$$
+\boxed{
+\Delta E_2^{(1)}
+=39g\left(\frac{\hbar}{2m\omega}\right)^2.
+}
+$$
+
+Les écarts entre niveaux augmentent avec $n$ : l'anharmonicité détruit l'espacement constant.
+
+## Exercice 6 — Force constante et déplacement du minimum {.parcours-section data-parcours="mathematique"}
+
+Pour
+
+$$
+H=H_0-FX,
+$$
+
+calculer la correction du premier et du second ordre de l'état $|n\rangle$, puis comparer avec la solution exacte.
+
+### Correction
+
+Au premier ordre,
+
+$$
+E_n^{(1)}=-F\langle n|X|n\rangle=0.
+$$
+
+Au second ordre, seuls $m=n\pm1$ contribuent :
+
+$$
+E_n^{(2)}
+=F^2x_{\mathrm{zp}}^2
+\left[
+\frac{n}{E_n^{(0)}-E_{n-1}^{(0)}}
++
+\frac{n+1}{E_n^{(0)}-E_{n+1}^{(0)}}
+\right].
+$$
+
+Or
+
+$$
+E_n^{(0)}-E_{n-1}^{(0)}=\hbar\omega,
+$$
+
+$$
+E_n^{(0)}-E_{n+1}^{(0)}=-\hbar\omega.
+$$
+
+Donc
+
+$$
+E_n^{(2)}
+=F^2x_{\mathrm{zp}}^2
+\frac{n-(n+1)}{\hbar\omega}.
+$$
+
+Ainsi
+
+$$
+E_n^{(2)}
+=-\frac{F^2x_{\mathrm{zp}}^2}{\hbar\omega}
+=-\frac{F^2}{2m\omega^2}.
+$$
+
+Cette correction est indépendante de $n$.
+
+La complétion du carré donne exactement
+
+$$
+H
+=\frac{P^2}{2m}
++\frac12m\omega^2
+\left(X-\frac{F}{m\omega^2}\right)^2
+-\frac{F^2}{2m\omega^2}.
+$$
+
+Donc
+
+$$
+E_n
+=\hbar\omega\left(n+\frac12\right)
+-\frac{F^2}{2m\omega^2},
+$$
+
+ce qui coïncide avec la perturbation jusqu'au second ordre, sans termes supérieurs.
+
+## Exercice 7 — Perturbation dégénérée à deux états {.parcours-section data-parcours="mathematique"}
+
+Un niveau doublement dégénéré $E^{(0)}$ subit la perturbation
+
+$$
+W_{\mathcal D}
+=\begin{pmatrix}
+0 & ve^{-i\theta}\\
+ve^{i\theta} & 0
+\end{pmatrix},
+\qquad v>0.
+$$
+
+Trouver les corrections d'énergie et les combinaisons propres.
+
+### Correction
+
+Le polynôme caractéristique est
+
+$$
+\det(W_{\mathcal D}-wI)
+=\det
+\begin{pmatrix}
+-w & ve^{-i\theta}\\
+ve^{i\theta} & -w
+\end{pmatrix}.
+$$
+
+Donc
+
+$$
+w^2-v^2=0.
+$$
+
+Ainsi
+
+$$
+w_+=v,
+\qquad
+w_-=-v.
+$$
+
+Pour $w_+=v$, les coefficients $(c_1,c_2)$ satisfont
+
+$$
+-vc_1+ve^{-i\theta}c_2=0,
+$$
+
+soit
+
+$$
+c_2=e^{i\theta}c_1.
+$$
+
+Après normalisation,
+
+$$
+|+\rangle
+=\frac1{\sqrt2}
+\left(|1\rangle+e^{i\theta}|2\rangle\right).
+$$
+
+Pour $w_-=-v$,
+
+$$
+|-\rangle
+=\frac1{\sqrt2}
+\left(|1\rangle-e^{i\theta}|2\rangle\right).
+$$
+
+Les énergies sont
+
+$$
+\boxed{
+E_\pm=E^{(0)}\pm\lambda v+O(\lambda^2).
+}
+$$
+
+## Exercice 8 — Impulsion rectangulaire et transition {.parcours-section data-parcours="complet"}
+
+Un système initialement dans $|i\rangle$ subit pendant $0<t<T$ une perturbation constante $V$. Calculer au premier ordre la probabilité de transition vers $|f\rangle$, puis étudier la limite $E_f\to E_i$.
+
+### Correction
+
+L'amplitude est
+
+$$
+c_f^{(1)}(T)
+=-\frac i\hbar V_{fi}
+\int_0^T e^{i\omega_{fi}t}dt.
+$$
+
+Donc
+
+$$
+c_f^{(1)}(T)
+=-\frac{V_{fi}}{\hbar}
+\frac{e^{i\omega_{fi}T}-1}{\omega_{fi}}.
+$$
+
+La probabilité vaut
+
+$$
+P_{i\to f}(T)
+=\frac{|V_{fi}|^2}{\hbar^2}
+\frac{4\sin^2(\omega_{fi}T/2)}{\omega_{fi}^2}.
+$$
+
+En termes d'énergie,
+
+$$
+\boxed{
+P_{i\to f}(T)
+=4|V_{fi}|^2
+\frac{\sin^2[(E_f-E_i)T/(2\hbar)]}
+{(E_f-E_i)^2}.
+}
+$$
+
+Lorsque $E_f\to E_i$, on utilise
+
+$$
+\frac{\sin y}{y}\to1.
+$$
+
+Avec
+
+$$
+y=\frac{(E_f-E_i)T}{2\hbar},
+$$
+
+on obtient
+
+$$
+P_{i\to f}(T)
+\longrightarrow
+\frac{|V_{fi}|^2T^2}{\hbar^2}.
+$$
+
+Cette croissance quadratique indique qu'à résonance exacte, le premier ordre n'est valable que tant que
+
+$$
+\frac{|V_{fi}|T}{\hbar}\ll1.
+$$
+
+# 20. Synthèse du carnet
+
+## 20.1 Le modèle exactement soluble
+
+L'oscillateur harmonique est le développement quadratique universel d'un potentiel près d'un minimum stable :
+
+$$
+H
+=\frac{P^2}{2m}+\frac12m\omega^2X^2.
+$$
+
+Les opérateurs
+
+$$
+a
+=\sqrt{\frac{m\omega}{2\hbar}}X
++\frac{i}{\sqrt{2m\hbar\omega}}P,
+$$
+
+$$
+a^\dagger
+=\sqrt{\frac{m\omega}{2\hbar}}X
+-\frac{i}{\sqrt{2m\hbar\omega}}P
+$$
+
+vérifient
+
+$$
+[a,a^\dagger]=I
+$$
+
+et factorisent le Hamiltonien :
+
+$$
+H=\hbar\omega\left(a^\dagger a+\frac12I\right).
+$$
+
+La positivité de $a^\dagger a$ et l'existence d'un état minimal conduisent à
+
+$$
+E_n=\hbar\omega\left(n+\frac12\right).
+$$
+
+## 20.2 Les états
+
+L'état fondamental est une gaussienne :
+
+$$
+\psi_0(x)
+=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+e^{-m\omega x^2/(2\hbar)}.
+$$
+
+Les états excités sont
+
+$$
+\psi_n(x)
+=\frac1{\pi^{1/4}\sqrt{2^nn!x_0}}
+H_n(x/x_0)e^{-x^2/(2x_0^2)}.
+$$
+
+Les états cohérents satisfont
+
+$$
+a|\alpha\rangle=\alpha|\alpha\rangle
+$$
+
+et évoluent selon
+
+$$
+|\alpha;t\rangle
+\sim|\alpha e^{-i\omega t}\rangle.
+$$
+
+Leur centre suit le mouvement classique, tandis que leurs fluctuations restent minimales.
+
+## 20.3 Les approximations {.parcours-section data-parcours="mathematique"}
+
+Pour
+
+$$
+H=H_0+\lambda W,
+$$
+
+la théorie stationnaire non dégénérée donne
+
+$$
+E_n^{(1)}=\langle n|W|n\rangle,
+$$
+
+$$
+|n^{(1)}\rangle
+=\sum_{m\neq n}
+\frac{W_{mn}}{E_n^{(0)}-E_m^{(0)}}|m\rangle,
+$$
+
+$$
+E_n^{(2)}
+=\sum_{m\neq n}
+\frac{|W_{mn}|^2}{E_n^{(0)}-E_m^{(0)}}.
+$$
+
+En présence d'une dégénérescence, il faut d'abord diagonaliser $W$ dans le sous-espace dégénéré.
+
+Pour une perturbation dépendant du temps,
+
+$$
+c_f^{(1)}(t)
+=-\frac i\hbar
+\int_0^t e^{i\omega_{fi}t'}V_{fi}(t')dt'.
+$$
+
+La résonance apparaît lorsque le spectre temporel de la perturbation contient la fréquence de Bohr. Dans un continuum, la limite de temps long conduit à la règle d'or :
+
+$$
+\Gamma
+=\frac{2\pi}{\hbar}|V_{fi}|^2\rho(E_f).
+$$
+
+# 21. Fin de la collection et ouverture vers Mécanique quantique II
+
+Ce carnet clôt le parcours de **Mécanique quantique I**.
+
+La collection a suivi le mouvement :
+
+$$
+\boxed{
+\text{amplitudes}
+\to
+\text{états et mesures}
+\to
+\text{spin}
+\to
+\text{systèmes composés}
+\to
+\text{intrication}
+\to
+\text{dimension infinie}
+\to
+\text{spectre continu}
+\to
+\text{Schrödinger}
+\to
+\text{méthodes exactes et approchées}.
+}
+$$
+
+Le prochain cours pourra désormais introduire sans recommencer les fondations :
+
+- les rotations en trois dimensions ;
+- le moment cinétique orbital ;
+- l'addition des moments cinétiques ;
+- les harmoniques sphériques ;
+- les potentiels centraux ;
+- l'atome d'hydrogène ;
+- le spin dans les systèmes tridimensionnels ;
+- les particules identiques et leurs statistiques.
+
+L'oscillateur harmonique et les perturbations resteront présents dans toute cette suite. Les vibrations autour d'un équilibre, les champs quantifiés, les corrections fines des niveaux et les transitions induites réutilisent les mêmes structures.
+
+Le dernier déplacement conceptuel de la collection est donc le suivant :
+
+> Résoudre un problème quantique ne signifie pas toujours obtenir une formule exacte. Cela peut signifier choisir un modèle soluble, identifier un paramètre de contrôle, calculer des corrections et savoir où l'approximation cesse d'être fiable.
+
+# Repères terminologiques français–anglais
+
+| Français | English |
+|---|---|
+| oscillateur harmonique | harmonic oscillator |
+| fréquence angulaire / pulsation | angular frequency |
+| opérateur d'annihilation | annihilation operator |
+| opérateur de création | creation operator |
+| opérateur nombre | number operator |
+| énergie de point zéro | zero-point energy |
+| état fondamental | ground state |
+| état excité | excited state |
+| opérateur d'échelle | ladder operator |
+| polynôme de Hermite | Hermite polynomial |
+| état cohérent | coherent state |
+| quadrature | quadrature |
+| perturbation stationnaire | time-independent perturbation |
+| correction du premier ordre | first-order correction |
+| correction du second ordre | second-order correction |
+| perturbation dégénérée | degenerate perturbation |
+| levée de dégénérescence | lifting of degeneracy |
+| représentation d'interaction | interaction picture |
+| fréquence de Bohr | Bohr frequency |
+| règle de sélection | selection rule |
+| approximation de l'onde tournante | rotating-wave approximation |
+| règle d'or de Fermi | Fermi's golden rule |
+| densité d'états | density of states |
+| terme séculaire | secular term |
+| série asymptotique | asymptotic series |
+
+# Sources et prolongements
+
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I, chapitres sur l'oscillateur harmonique et les méthodes d'approximation.
+- D. J. Griffiths et D. F. Schroeter, *Introduction to Quantum Mechanics*, chapitres 2, 6 et 11.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*, chapitres sur l'oscillateur et les perturbations.
+- R. Shankar, *Principles of Quantum Mechanics*, chapitres 7, 17 et 18.
+- B. C. Hall, *Quantum Theory for Mathematicians*, sections sur l'oscillateur harmonique et les états cohérents.
+- A. Messiah, *Mécanique quantique*, tome II, chapitres sur les approximations.
+- E. Merzbacher, *Quantum Mechanics*, sections sur les perturbations stationnaires et dépendantes du temps.
+- F. Schwabl, *Quantum Mechanics*, chapitres sur les méthodes algébriques et les transitions.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, vol. II: Fourier Analysis, Self-Adjointness*, pour le cadre opératoriel.

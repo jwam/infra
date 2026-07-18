@@ -1,0 +1,24 @@
+---
+title: "Relativité et électromagnétisme"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce cours approfondit l'electromagnetisme classique et sa formulation relativiste.
+Il fournit un langage unifie pour champs, sources, invariance de Lorentz et propagation.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 9
+- **Saison** : Printemps - Eté
+- **Langue** : français
+- **Enseignant** : [Jean-François Allemand](https://www.phys.ens.psl.eu/fr/annuaire/13/jean-francois-allemand){target="_blank" rel="noopener"}
+- **Page ENS** : [Relativité et électromagnétisme](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/relativite-et-electromagnetisme-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Revoir les equations de Maxwell dans un cadre plus structure.
+- Comprendre l'unification de l'electromagnetisme et de la relativite restreinte.
+- Clarifier champs, potentiels, jauges et invariants.
+

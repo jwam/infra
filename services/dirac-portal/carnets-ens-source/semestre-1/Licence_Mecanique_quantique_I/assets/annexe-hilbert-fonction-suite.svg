@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
+  <title id="title">Un même état dans deux représentations hilbertiennes</title>
+  <desc id="desc">Le vecteur abstrait psi peut être représenté par une fonction dans L2 de R ou par une suite dans ell2 de N. Les applications U et W relient les deux représentations et conservent la norme.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6f55"/>
+    </marker>
+    <style>
+      .title { font: 700 27px system-ui, sans-serif; fill: #173f31; }
+      .head { font: 700 23px system-ui, sans-serif; fill: #173f31; }
+      .body { font: 18px system-ui, sans-serif; fill: #29443a; }
+      .math { font: italic 21px Georgia, serif; fill: #173f31; }
+      .small { font: 16px system-ui, sans-serif; fill: #486258; }
+      .panel { fill: #f7fbf8; stroke: #6d9b88; stroke-width: 2; }
+      .abstract { fill: #e7f2ec; stroke: #2f6f55; stroke-width: 2.5; }
+      .arrow { stroke: #2f6f55; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .curve { stroke: #2f6f55; stroke-width: 4; fill: none; }
+      .axis { stroke: #9cb5aa; stroke-width: 1.5; }
+      .bar { fill: #4f8d72; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="440" rx="22" fill="#fcf8ee"/>
+  <text x="550" y="45" text-anchor="middle" class="title">Un même vecteur, deux systèmes de coordonnées</text>
+
+  <rect x="45" y="90" width="340" height="245" rx="18" class="panel"/>
+  <text x="215" y="128" text-anchor="middle" class="head">Fonction</text>
+  <text x="215" y="158" text-anchor="middle" class="math">ψ(x) ∈ L²(ℝ)</text>
+  <line x1="85" y1="264" x2="345" y2="264" class="axis"/>
+  <line x1="215" y1="184" x2="215" y2="292" class="axis"/>
+  <path d="M 85 263 C 125 263, 145 258, 165 226 C 187 190, 205 184, 215 184 C 225 184, 243 190, 265 226 C 285 258, 305 263, 345 263" class="curve"/>
+  <text x="215" y="316" text-anchor="middle" class="small">représentation en position</text>
+
+  <circle cx="550" cy="207" r="92" class="abstract"/>
+  <text x="550" y="191" text-anchor="middle" class="head">État abstrait</text>
+  <text x="550" y="228" text-anchor="middle" class="math">|ψ⟩ ∈ ℋ</text>
+  <text x="550" y="257" text-anchor="middle" class="small">même géométrie</text>
+
+  <rect x="715" y="90" width="340" height="245" rx="18" class="panel"/>
+  <text x="885" y="128" text-anchor="middle" class="head">Suite</text>
+  <text x="885" y="158" text-anchor="middle" class="math">(c₀,c₁,…) ∈ ℓ²(ℕ)</text>
+  <line x1="755" y1="277" x2="1015" y2="277" class="axis"/>
+  <rect x="775" y="203" width="28" height="74" rx="4" class="bar"/>
+  <rect x="823" y="239" width="28" height="38" rx="4" class="bar"/>
+  <rect x="871" y="218" width="28" height="59" rx="4" class="bar"/>
+  <rect x="919" y="253" width="28" height="24" rx="4" class="bar"/>
+  <rect x="967" y="262" width="28" height="15" rx="4" class="bar"/>
+  <text x="885" y="316" text-anchor="middle" class="small">coordonnées dans une base</text>
+
+  <path d="M 388 177 C 430 143, 457 135, 474 139" class="arrow"/>
+  <text x="431" y="123" text-anchor="middle" class="body">représentation</text>
+  <path d="M 474 274 C 445 286, 417 279, 388 248" class="arrow"/>
+  <text x="431" y="312" text-anchor="middle" class="body">même état</text>
+
+  <path d="M 626 139 C 654 134, 682 145, 712 177" class="arrow"/>
+  <text x="670" y="123" text-anchor="middle" class="body">analyse U</text>
+  <path d="M 712 248 C 683 279, 655 286, 626 274" class="arrow"/>
+  <text x="670" y="312" text-anchor="middle" class="body">synthèse W</text>
+
+  <text x="550" y="386" text-anchor="middle" class="math">∫ |ψ(x)|² dx = Σ |cₙ|²</text>
+  <text x="550" y="416" text-anchor="middle" class="small">l’isomorphisme unitaire conserve normes, angles et probabilités</text>
+</svg>

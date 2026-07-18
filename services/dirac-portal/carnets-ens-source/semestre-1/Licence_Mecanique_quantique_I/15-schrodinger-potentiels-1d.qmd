@@ -1,0 +1,2476 @@
+---
+title: "Équation de Schrödinger et potentiels unidimensionnels"
+subtitle: "Comment un potentiel transforme-t-il une onde quantique ?"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 14 · Bases impropres |x⟩ et |p⟩](14-bases-impropres-x-p.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[16 · Oscillateur harmonique et théorie des perturbations →](16-oscillateur-perturbations.qmd)
+:::
+::::
+
+# Entrée dans le carnet {.parcours-section data-parcours="commun"}
+
+> **Question directrice**
+>
+> Comment une particule quantique se propage-t-elle, se réfléchit-elle, traverse-t-elle une barrière ou se trouve-t-elle confinée lorsqu'un potentiel dépend de la position ?
+
+Les carnets 10 à 14 ont construit le cadre continu avant de résoudre des potentiels. Nous savons maintenant distinguer :
+
+- l'état abstrait $|\psi\rangle$ et sa représentation $\psi(x)$ ;
+- un opérateur différentiel et son domaine ;
+- un spectre discret et un spectre continu ;
+- un vecteur de $L^2$ et un état propre généralisé ;
+- une fonction d'onde en position et son amplitude de Fourier en impulsion.
+
+Nous pouvons donc partir de l'équation
+
+$$
+\boxed{
+i\hbar\frac{\partial\psi}{\partial t}(x,t)
+=
+\left[
+-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}
++V(x)
+\right]\psi(x,t)
+}
+$$
+
+sans lire $\psi$ comme une trajectoire classique. Cette équation fait évoluer une amplitude complexe. Les prédictions expérimentales viennent ensuite de $|\psi|^2$, des courants et des mesures spectrales.
+
+Le fil du carnet sera :
+
+$$
+\boxed{
+\text{évolution unitaire}
+\longrightarrow
+\text{conservation locale}
+\longrightarrow
+\text{états stationnaires}
+\longrightarrow
+\text{raccordements}
+\longrightarrow
+\text{réflexion et transmission}
+\longrightarrow
+\text{confinement et quantification}.
+}
+$$
+
+![Puits infini, marche, barrière et puits fini posent des questions différentes : confinement, réflexion, transmission et existence d'états liés.](assets/15-paysages-potentiel.png){fig-alt="Quatre graphiques de potentiels unidimensionnels : puits infini, marche, barrière rectangulaire et puits fini symétrique." width="94%"}
+
+::: {.callout-note title="Cadre mathématique"}
+L'espace des états est $\mathcal H=L^2(\mathbb R)$, ou $L^2(0,L)$ pour le puits infini. Le potentiel est supposé réel et indépendant du temps.
+
+Pour un potentiel réel borné, on peut prendre
+
+$$
+H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+V(x),
+\qquad
+D(H)=H^2(\mathbb R).
+$$
+
+Les parois infinies et les potentiels singuliers demandent des domaines différents. Les conditions aux bords font alors partie de la définition de $H$.
+:::
+
+```{=html}
+<div class="parcours-selector" data-parcours-selector data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+```
+
+Le **parcours physique** suit courant, états stationnaires, diffusion, tunnel et confinement. Le **parcours mathématique** ajoute les dérivations et raccordements complets. Le **cours complet** réunit aussi toutes les méthodes numériques et tous les exercices.
+
+# 1. De l'évolution abstraite à l'équation en position {.parcours-section data-parcours="physique mathematique"}
+
+## 1.1 Le Hamiltonien d'une particule dans un potentiel
+
+En mécanique classique, l'énergie d'une particule de masse $m$ est
+
+$$
+H_{\mathrm{cl}}(x,p)
+=
+\frac{p^2}{2m}+V(x).
+$$
+
+La mécanique quantique remplace les variables $x$ et $p$ par les opérateurs auto-adjoints $X$ et $P$ :
+
+$$
+H
+=
+\frac{P^2}{2m}+V(X).
+$$
+
+Dans la représentation position,
+
+$$
+(X\psi)(x)=x\psi(x),
+\qquad
+(P\psi)(x)=-i\hbar\psi'(x).
+$$
+
+Donc
+
+$$
+(P^2\psi)(x)
+=
+(-i\hbar)^2\psi''(x)
+=
+-\hbar^2\psi''(x),
+$$
+
+et
+
+$$
+(H\psi)(x)
+=
+-\frac{\hbar^2}{2m}\psi''(x)+V(x)\psi(x).
+$$
+
+L'équation abstraite
+
+$$
+i\hbar\frac{d}{dt}|\psi(t)\rangle
+=
+H|\psi(t)\rangle
+$$
+
+devient ainsi l'équation de Schrödinger dépendant du temps.
+
+## 1.2 Pourquoi l'équation est-elle du premier ordre en temps ?
+
+Si $H$ est auto-adjoint et indépendant du temps,
+
+$$
+|\psi(t)\rangle
+=
+e^{-itH/\hbar}|\psi(0)\rangle.
+$$
+
+La connaissance de l'état à un instant détermine donc l'état à tout autre instant. Une dérivée temporelle d'ordre un est compatible avec cette loi de groupe :
+
+$$
+U(t+s)=U(t)U(s).
+$$
+
+En revanche, l'opérateur cinétique est quadratique en impulsion. Comme $P$ est une dérivée d'ordre un en position, $P^2/(2m)$ produit une dérivée spatiale d'ordre deux.
+
+## 1.3 Ce que le potentiel change
+
+Le terme $V(x)\psi(x,t)$ multiplie localement la fonction d'onde. Le terme cinétique couple au contraire des positions voisines par la dérivée seconde.
+
+- Si $V$ est constant, les ondes planes restent des modes propres.
+- Si $V$ change à une interface, les amplitudes doivent se raccorder.
+- Si $V$ enferme la particule, seules certaines énergies sont compatibles avec les conditions aux bords.
+- Si $V$ contient une barrière, une amplitude peut subsister dans une région classiquement interdite.
+
+> **Question intermédiaire**
+>
+> Comment vérifier que cette évolution conserve bien la probabilité totale ? Il faut obtenir une loi locale, et non seulement invoquer l'unitarité abstraite.
+
+# 2. Densité, courant et équation de continuité
+
+## 2.1 La densité de probabilité
+
+Dans la représentation position,
+
+$$
+\rho(x,t)=|\psi(x,t)|^2
+$$
+
+est la densité de probabilité. Pour un état normalisé,
+
+$$
+\int_{\mathbb R}\rho(x,t)\,dx=1.
+$$
+
+La conservation globale doit résulter d'une conservation locale : la probabilité ne disparaît pas dans une région ; elle traverse ses frontières.
+
+## 2.2 Dérivation complète {.parcours-section data-parcours="mathematique"}
+
+Partons de
+
+$$
+i\hbar\partial_t\psi
+=
+-\frac{\hbar^2}{2m}\partial_x^2\psi+V\psi.
+$$
+
+Comme $V$ est réel, l'équation conjuguée est
+
+$$
+-i\hbar\partial_t\overline\psi
+=
+-\frac{\hbar^2}{2m}\partial_x^2\overline\psi+V\overline\psi.
+$$
+
+La dérivée de la densité vaut
+
+$$
+\partial_t\rho
+=
+\overline\psi\,\partial_t\psi
++
+\psi\,\partial_t\overline\psi.
+$$
+
+En remplaçant les dérivées temporelles,
+
+$$
+\partial_t\psi
+=
+\frac{i\hbar}{2m}\partial_x^2\psi
+-\frac{i}{\hbar}V\psi,
+$$
+
+$$
+\partial_t\overline\psi
+=
+-\frac{i\hbar}{2m}\partial_x^2\overline\psi
++\frac{i}{\hbar}V\overline\psi.
+$$
+
+Les deux termes contenant $V$ s'annulent :
+
+$$
+\partial_t\rho
+=
+\frac{i\hbar}{2m}
+\left(
+\overline\psi\,\partial_x^2\psi
+-
+\psi\,\partial_x^2\overline\psi
+\right).
+$$
+
+Or
+
+$$
+\partial_x
+\left(
+\overline\psi\,\partial_x\psi
+-
+\psi\,\partial_x\overline\psi
+\right)
+=
+\overline\psi\,\partial_x^2\psi
+-
+\psi\,\partial_x^2\overline\psi.
+$$
+
+Donc
+
+$$
+\partial_t\rho
+=
+-\partial_x j,
+$$
+
+avec
+
+$$
+\boxed{
+j(x,t)
+=
+\frac{\hbar}{2mi}
+\left(
+\overline\psi\,\partial_x\psi
+-
+\psi\,\partial_x\overline\psi
+\right)
+=
+\frac{\hbar}{m}
+\operatorname{Im}
+\left(
+\overline\psi\,\partial_x\psi
+\right).
+}
+$$
+
+Nous obtenons l'équation de continuité :
+
+$$
+\boxed{
+\partial_t\rho+\partial_xj=0.
+}
+$$
+
+## 2.3 Interprétation sur un intervalle
+
+Intégrons entre $a$ et $b$ :
+
+$$
+\frac{d}{dt}
+\int_a^b\rho(x,t)\,dx
+=
+-\int_a^b\partial_xj\,dx.
+$$
+
+Donc
+
+$$
+\boxed{
+\frac{d}{dt}
+\mathbb P(a<X<b)
+=
+j(a,t)-j(b,t).
+}
+$$
+
+La probabilité dans l'intervalle augmente par le flux entrant en $a$ et diminue par le flux sortant en $b$.
+
+## 2.4 Exemple : enveloppe réelle modulée
+
+Considérons à un instant donné
+
+$$
+\psi(x)=f(x)e^{ik_0x},
+$$
+
+où $f$ est réelle. Alors
+
+$$
+\psi'(x)
+=
+f'(x)e^{ik_0x}+ik_0f(x)e^{ik_0x},
+$$
+
+d'où
+
+$$
+\overline\psi\,\psi'
+=
+f(x)f'(x)+ik_0f(x)^2.
+$$
+
+Sa partie imaginaire vaut $k_0f^2$. Ainsi,
+
+$$
+\boxed{
+j(x)=\frac{\hbar k_0}{m}|\psi(x)|^2.
+}
+$$
+
+Le facteur
+
+$$
+v_0=\frac{\hbar k_0}{m}
+$$
+
+est la vitesse de groupe associée à l'impulsion $p_0=\hbar k_0$.
+
+![Une enveloppe gaussienne réelle modulée par une onde plane porte un courant proportionnel à sa densité.](assets/15-densite-courant.png){fig-alt="Courbes d'une densité gaussienne et du courant correspondant, deux fois plus grand dans les unités choisies." width="92%"}
+
+::: {.callout-warning title="Un courant n'est pas une trajectoire"}
+$j(x,t)$ décrit un transport de probabilité pour un ensemble d'expériences répétées. Il ne définit pas, à lui seul, la trajectoire individuelle d'une particule.
+:::
+
+# 3. États stationnaires et séparation du temps
+
+## 3.1 Potentiel indépendant du temps
+
+Cherchons une solution séparée
+
+$$
+\psi(x,t)=\phi(x)T(t).
+$$
+
+En l'insérant dans Schrödinger,
+
+$$
+i\hbar\phi(x)T'(t)
+=
+T(t)
+\left[
+-\frac{\hbar^2}{2m}\phi''(x)+V(x)\phi(x)
+\right].
+$$
+
+Après division par $\phi T$,
+
+$$
+i\hbar\frac{T'}{T}
+=
+-\frac{\hbar^2}{2m}\frac{\phi''}{\phi}+V(x).
+$$
+
+Le membre de gauche dépend seulement de $t$, celui de droite seulement de $x$. Ils sont donc égaux à une constante, notée $E$ :
+
+$$
+i\hbar T'=ET,
+$$
+
+$$
+-\frac{\hbar^2}{2m}\phi''+V\phi=E\phi.
+$$
+
+La partie temporelle est
+
+$$
+T(t)=e^{-iEt/\hbar},
+$$
+
+et l'équation stationnaire est
+
+$$
+\boxed{
+H\phi=E\phi,
+\qquad
+-\frac{\hbar^2}{2m}\phi''(x)+V(x)\phi(x)=E\phi(x).
+}
+$$
+
+## 3.2 Pourquoi dit-on « stationnaire » ?
+
+Pour
+
+$$
+\psi_E(x,t)=\phi_E(x)e^{-iEt/\hbar},
+$$
+
+la densité vaut
+
+$$
+|\psi_E(x,t)|^2
+=
+|\phi_E(x)|^2.
+$$
+
+La phase dépend du temps, mais toutes les probabilités de position restent constantes.
+
+Cela ne signifie pas que le courant est nécessairement nul. Une onde plane d'énergie définie porte un courant constant. En revanche, un état lié non dégénéré d'un potentiel réel peut être choisi réel ; son courant est alors nul.
+
+## 3.3 Une superposition d'énergies n'est généralement pas stationnaire
+
+Si
+
+$$
+\psi(x,t)
+=
+\sum_n c_n\phi_n(x)e^{-iE_nt/\hbar},
+$$
+
+alors
+
+$$
+|\psi|^2
+=
+\sum_n|c_n|^2|\phi_n|^2
++
+\sum_{m\neq n}
+\overline c_m c_n
+\overline\phi_m\phi_n
+ e^{-i(E_n-E_m)t/\hbar}.
+$$
+
+Les termes croisés oscillent aux fréquences de Bohr
+
+$$
+\omega_{nm}=\frac{E_n-E_m}{\hbar}.
+$$
+
+La dynamique observable vient donc des phases **relatives** entre composantes d'énergie.
+
+# 4. Résoudre une région où le potentiel est constant
+
+Supposons
+
+$$
+V(x)=V_c
+$$
+
+dans un intervalle. L'équation stationnaire devient
+
+$$
+\phi''(x)
++
+\frac{2m}{\hbar^2}(E-V_c)\phi(x)=0.
+$$
+
+## 4.1 Région classiquement permise : $E>V_c$
+
+Posons
+
+$$
+k
+=
+\frac{\sqrt{2m(E-V_c)}}{\hbar}.
+$$
+
+Alors
+
+$$
+\phi''+k^2\phi=0,
+$$
+
+et
+
+$$
+\boxed{
+\phi(x)=Ae^{ikx}+Be^{-ikx}.
+}
+$$
+
+Le premier terme porte un courant vers la droite,
+
+$$
+j_+=\frac{\hbar k}{m}|A|^2,
+$$
+
+et le second vers la gauche,
+
+$$
+j_-=-\frac{\hbar k}{m}|B|^2.
+$$
+
+## 4.2 Région classiquement interdite : $E<V_c$
+
+Posons
+
+$$
+\kappa
+=
+\frac{\sqrt{2m(V_c-E)}}{\hbar}.
+$$
+
+L'équation devient
+
+$$
+\phi''-\kappa^2\phi=0,
+$$
+
+et
+
+$$
+\boxed{
+\phi(x)=Ce^{\kappa x}+De^{-\kappa x}.
+}
+$$
+
+Une exponentielle réelle isolée possède un courant nul. Elle représente une amplitude évanescente, pas une onde de probabilité se propageant seule vers la droite ou la gauche.
+
+# 5. Pourquoi $\phi$ et $\phi'$ doivent se raccorder
+
+Considérons une interface $x=x_0$ où $V$ possède un saut fini. Intégrons l'équation stationnaire de $x_0-\varepsilon$ à $x_0+\varepsilon$ :
+
+$$
+-\frac{\hbar^2}{2m}
+\int_{x_0-\varepsilon}^{x_0+\varepsilon}
+\phi''(x)\,dx
++
+\int_{x_0-\varepsilon}^{x_0+\varepsilon}
+(V-E)\phi\,dx
+=0.
+$$
+
+Le premier terme vaut
+
+$$
+-\frac{\hbar^2}{2m}
+\left[
+\phi'(x_0+\varepsilon)-\phi'(x_0-\varepsilon)
+\right].
+$$
+
+Si $V$ et $\phi$ restent bornés, la seconde intégrale tend vers zéro lorsque $\varepsilon\to0$. Donc
+
+$$
+\boxed{
+\phi'(x_0^+)=\phi'(x_0^-).
+}
+$$
+
+La fonction $\phi$ elle-même doit aussi être continue. Une discontinuité finie de $\phi$ produirait une distribution de Dirac dans $\phi'$ puis une dérivée de Dirac dans $\phi''$, absente du reste de l'équation.
+
+Ainsi, pour un potentiel fini par morceaux,
+
+$$
+\boxed{
+\phi(x_0^-)=\phi(x_0^+),
+\qquad
+\phi'(x_0^-)=\phi'(x_0^+).
+}
+$$
+
+Ces deux conditions assurent également la continuité du courant.
+
+::: {.callout-note title="Exception utile : potentiel delta"}
+Pour
+
+$$
+V(x)=g\delta(x-x_0),
+$$
+
+la fonction d'onde reste continue, mais sa dérivée saute :
+
+$$
+\boxed{
+\phi'(x_0^+)-\phi'(x_0^-)
+=
+\frac{2mg}{\hbar^2}\phi(x_0).
+}
+$$
+
+Le saut n'est donc pas une règle arbitraire : il provient du terme singulier présent dans l'équation.
+:::
+
+# 6. Particule libre : spectre continu et paquets d'ondes
+
+Pour $V=0$, l'équation stationnaire donne
+
+$$
+E=\frac{\hbar^2k^2}{2m}.
+$$
+
+Les solutions généralisées sont
+
+$$
+\phi_k(x)=\frac1{\sqrt{2\pi}}e^{ikx}.
+$$
+
+Elles ne sont pas dans $L^2(\mathbb R)$, mais elles sont normalisées au sens de Dirac. Un état physique normalisable est un paquet :
+
+$$
+\psi(x,t)
+=
+\frac1{\sqrt{2\pi}}
+\int_{\mathbb R}
+\widetilde\psi(k,0)
+ e^{ikx-i\hbar k^2t/(2m)}\,dk.
+$$
+
+La relation de dispersion
+
+$$
+\omega(k)=\frac{\hbar k^2}{2m}
+$$
+
+donne
+
+$$
+v_{\mathrm{phase}}=\frac{\omega}{k}=\frac{\hbar k}{2m},
+\qquad
+v_{\mathrm{groupe}}=\frac{d\omega}{dk}=\frac{\hbar k}{m}.
+$$
+
+La vitesse de groupe coïncide avec $p/m$. La courbure de $\omega(k)$ fait aussi disperser le paquet, comme étudié au carnet 13.
+
+# 7. Le puits infini : les conditions aux bords quantifient l'énergie
+
+## 7.1 Définition du modèle
+
+Considérons
+
+$$
+V(x)=
+\begin{cases}
+0,&0<x<L,\\
++\infty,&\text{sinon}.
+\end{cases}
+$$
+
+L'espace de Hilbert est $L^2(0,L)$ et les parois imposent
+
+$$
+\phi(0)=\phi(L)=0.
+$$
+
+Le Hamiltonien est le Laplacien de Dirichlet :
+
+$$
+H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2},
+\qquad
+D(H)=H^2(0,L)\cap H_0^1(0,L).
+$$
+
+## 7.2 Calcul des fonctions propres
+
+À l'intérieur,
+
+$$
+\phi''+k^2\phi=0,
+\qquad
+E=\frac{\hbar^2k^2}{2m}.
+$$
+
+La solution générale est
+
+$$
+\phi(x)=A\sin(kx)+B\cos(kx).
+$$
+
+La condition en $x=0$ donne
+
+$$
+\phi(0)=B=0.
+$$
+
+La condition en $x=L$ donne
+
+$$
+A\sin(kL)=0.
+$$
+
+Pour une solution non nulle, $A\neq0$, donc
+
+$$
+kL=n\pi,
+\qquad
+n=1,2,3,\ldots
+$$
+
+Ainsi,
+
+$$
+\boxed{
+k_n=\frac{n\pi}{L},
+\qquad
+E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}.
+}
+$$
+
+## 7.3 Normalisation
+
+Nous imposons
+
+$$
+1
+=|A|^2\int_0^L\sin^2\left(\frac{n\pi x}{L}\right)dx.
+$$
+
+Comme
+
+$$
+\int_0^L\sin^2\left(\frac{n\pi x}{L}\right)dx
+=\frac L2,
+$$
+
+on obtient
+
+$$
+\boxed{
+\phi_n(x)
+=\sqrt{\frac2L}
+\sin\left(\frac{n\pi x}{L}\right).
+}
+$$
+
+![Les quatre premiers modes du puits infini sont décalés verticalement à leur énergie. Le nombre de nœuds augmente avec n.](assets/15-puits-infini-modes.png){fig-alt="Quatre sinusoïdes dans un intervalle, décalées aux niveaux d'énergie proportionnels à n carré." width="92%"}
+
+## 7.4 Exemple dynamique : superposition des deux premiers niveaux
+
+Prenons
+
+$$
+\psi(x,0)
+=\frac1{\sqrt2}
+\left(\phi_1(x)+\phi_2(x)\right).
+$$
+
+Alors
+
+$$
+\psi(x,t)
+=\frac1{\sqrt2}
+\left(
+\phi_1(x)e^{-iE_1t/\hbar}
++
+\phi_2(x)e^{-iE_2t/\hbar}
+\right).
+$$
+
+Les fonctions propres sont réelles, donc
+
+$$
+\begin{aligned}
+|\psi(x,t)|^2
+&=\frac12\phi_1(x)^2
++\frac12\phi_2(x)^2\\
+&\quad+
+\phi_1(x)\phi_2(x)
+\cos\left(\frac{E_2-E_1}{\hbar}t\right).
+\end{aligned}
+$$
+
+Ici
+
+$$
+E_2-E_1
+=\frac{3\pi^2\hbar^2}{2mL^2}.
+$$
+
+La densité oscille donc avec la période
+
+$$
+\boxed{
+T
+=\frac{2\pi\hbar}{E_2-E_1}
+=\frac{4mL^2}{3\pi\hbar}.
+}
+$$
+
+Chaque composante d'énergie est stationnaire, mais leur superposition ne l'est pas.
+
+# 8. La marche de potentiel
+
+Considérons
+
+$$
+V(x)=
+\begin{cases}
+0,&x<0,\\
+V_0,&x>0,
+\end{cases}
+\qquad V_0>0.
+$$
+
+Une onde arrive de la gauche. La marche permet de comprendre séparément deux phénomènes : la réflexion quantique lorsque $E>V_0$, puis la pénétration évanescente lorsque $E<V_0$.
+
+## 8.1 Cas $E>V_0$
+
+Définissons
+
+$$
+k_1=\frac{\sqrt{2mE}}{\hbar},
+\qquad
+k_2=\frac{\sqrt{2m(E-V_0)}}{\hbar}.
+$$
+
+À gauche, il y a une onde incidente et une onde réfléchie :
+
+$$
+\phi_I(x)=Ae^{ik_1x}+Be^{-ik_1x}.
+$$
+
+À droite, nous supposons qu'aucune onde n'arrive depuis $+\infty$ :
+
+$$
+\phi_{II}(x)=Ce^{ik_2x}.
+$$
+
+Les raccordements en $x=0$ donnent
+
+$$
+A+B=C,
+$$
+
+$$
+k_1(A-B)=k_2C.
+$$
+
+Posons
+
+$$
+r=\frac BA,
+\qquad
+t=\frac CA.
+$$
+
+Après division par $A$,
+
+$$
+1+r=t,
+$$
+
+$$
+k_1(1-r)=k_2t.
+$$
+
+En remplaçant $t=1+r$ dans la seconde équation,
+
+$$
+k_1-k_1r=k_2+k_2r,
+$$
+
+donc
+
+$$
+(k_1-k_2)=(k_1+k_2)r.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+r=\frac{k_1-k_2}{k_1+k_2},
+\qquad
+t=1+r=\frac{2k_1}{k_1+k_2}.
+}
+$$
+
+## 8.2 Les probabilités se calculent avec les courants
+
+Les courants sont
+
+$$
+j_{\mathrm{inc}}
+=\frac{\hbar k_1}{m}|A|^2,
+$$
+
+$$
+j_{\mathrm{refl}}
+=-\frac{\hbar k_1}{m}|B|^2,
+$$
+
+$$
+j_{\mathrm{trans}}
+=\frac{\hbar k_2}{m}|C|^2.
+$$
+
+Le coefficient de réflexion est le rapport des modules des flux :
+
+$$
+R
+=\frac{|j_{\mathrm{refl}}|}{j_{\mathrm{inc}}}
+=\left|\frac BA\right|^2
+=|r|^2.
+$$
+
+Le coefficient de transmission est
+
+$$
+T
+=\frac{j_{\mathrm{trans}}}{j_{\mathrm{inc}}}
+=\frac{k_2}{k_1}|t|^2.
+$$
+
+Nous obtenons
+
+$$
+\boxed{
+R=\left(\frac{k_1-k_2}{k_1+k_2}\right)^2,
+}
+$$
+
+$$
+\boxed{
+T=\frac{4k_1k_2}{(k_1+k_2)^2}.
+}
+$$
+
+Vérifions la conservation :
+
+$$
+\begin{aligned}
+R+T
+&=\frac{(k_1-k_2)^2+4k_1k_2}{(k_1+k_2)^2}\\
+&=\frac{k_1^2+2k_1k_2+k_2^2}{(k_1+k_2)^2}\\
+&=1.
+\end{aligned}
+$$
+
+::: {.callout-important title="Amplitude transmise et probabilité transmise"}
+En général,
+
+$$
+T\neq|t|^2.
+$$
+
+Le facteur $k_2/k_1$ compare les vitesses de flux dans les deux régions. Les amplitudes seules ne sont pas des probabilités.
+:::
+
+## 8.3 Exemple numérique : $E=1{,}25V_0$
+
+Alors
+
+$$
+\frac{k_2}{k_1}
+=\sqrt{\frac{E-V_0}{E}}
+=\sqrt{\frac{0{,}25}{1{,}25}}
+=\frac1{\sqrt5}.
+$$
+
+Donc
+
+$$
+R
+=\left(
+\frac{1-1/\sqrt5}{1+1/\sqrt5}
+\right)^2
+\simeq0{,}146,
+$$
+
+et
+
+$$
+T\simeq0{,}854.
+$$
+
+Une particule classique avec $E>V_0$ franchirait toujours la marche. L'onde quantique se réfléchit partiellement parce que le nombre d'onde change brutalement.
+
+![Sous le seuil, la marche réfléchit tout le flux ; au-dessus, la transmission augmente progressivement mais la réflexion ne disparaît qu'asymptotiquement.](assets/15-marche-coefficients.png){fig-alt="Courbes des coefficients de réflexion et de transmission en fonction de E sur V0 pour une marche de potentiel." width="92%"}
+
+## 8.4 Cas $0<E<V_0$ : onde évanescente
+
+À gauche,
+
+$$
+\phi_I(x)=Ae^{ikx}+Be^{-ikx},
+\qquad
+k=\frac{\sqrt{2mE}}{\hbar}.
+$$
+
+À droite, la solution qui ne diverge pas lorsque $x\to+\infty$ est
+
+$$
+\phi_{II}(x)=Ce^{-\kappa x},
+\qquad
+\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}.
+$$
+
+Les raccordements donnent
+
+$$
+A+B=C,
+$$
+
+$$
+ik(A-B)=-\kappa C.
+$$
+
+Avec $r=B/A$ et $t=C/A$,
+
+$$
+1+r=t,
+$$
+
+$$
+ik(1-r)=-\kappa t.
+$$
+
+En éliminant $t$,
+
+$$
+ik-ikr=-\kappa-\kappa r,
+$$
+
+$$
+(\kappa+ik)=(ik-\kappa)r.
+$$
+
+Une forme équivalente et plus lisible est
+
+$$
+\boxed{
+r=\frac{k-i\kappa}{k+i\kappa}.
+}
+$$
+
+Son module vaut
+
+$$
+|r|^2
+=\frac{k^2+\kappa^2}{k^2+\kappa^2}
+=1.
+$$
+
+Donc
+
+$$
+\boxed{R=1.}
+$$
+
+Pourtant, $\phi$ n'est pas nulle dans $x>0$. Elle décroît sur la longueur
+
+$$
+\boxed{\ell=\frac1\kappa.}
+$$
+
+Comme $Ce^{-\kappa x}$ peut être choisi avec une phase globale constante,
+
+$$
+j_{II}=0.
+$$
+
+La marche semi-infinie possède donc une pénétration évanescente mais aucun flux transmis à l'infini. Une barrière de largeur finie changera ce résultat, car l'amplitude peut atteindre une seconde interface.
+
+# 9. La barrière rectangulaire et l'effet tunnel
+
+Considérons
+
+$$
+V(x)=
+\begin{cases}
+0,&x<0,\\
+V_0,&0<x<a,\\
+0,&x>a.
+\end{cases}
+$$
+
+Nous commençons par le cas $0<E<V_0$.
+
+## 9.1 Les trois solutions
+
+Posons
+
+$$
+k=\frac{\sqrt{2mE}}{\hbar},
+\qquad
+\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}.
+$$
+
+Les fonctions d'onde stationnaires sont
+
+$$
+\phi_I(x)=Ae^{ikx}+Be^{-ikx},
+$$
+
+$$
+\phi_{II}(x)=Ce^{\kappa x}+De^{-\kappa x},
+$$
+
+$$
+\phi_{III}(x)=Fe^{ikx}.
+$$
+
+Il n'y a pas d'onde incidente venant de la droite.
+
+## 9.2 Raccordement à la seconde interface {.parcours-section data-parcours="mathematique"}
+
+En $x=a$,
+
+$$
+Ce^{\kappa a}+De^{-\kappa a}=Fe^{ika},
+$$
+
+$$
+\kappa Ce^{\kappa a}-\kappa De^{-\kappa a}=ikFe^{ika}.
+$$
+
+En additionnant et soustrayant les deux équations,
+
+$$
+Ce^{\kappa a}
+=\frac{Fe^{ika}}2
+\left(1+\frac{ik}{\kappa}\right),
+$$
+
+$$
+De^{-\kappa a}
+=\frac{Fe^{ika}}2
+\left(1-\frac{ik}{\kappa}\right).
+$$
+
+Donc
+
+$$
+C
+=\frac{Fe^{ika-\kappa a}}2
+\left(1+\frac{ik}{\kappa}\right),
+$$
+
+$$
+D
+=\frac{Fe^{ika+\kappa a}}2
+\left(1-\frac{ik}{\kappa}\right).
+$$
+
+## 9.3 Raccordement à la première interface {.parcours-section data-parcours="mathematique"}
+
+En $x=0$,
+
+$$
+A+B=C+D,
+$$
+
+$$
+ik(A-B)=\kappa(C-D).
+$$
+
+Pour isoler $A$, additionnons la première équation à la seconde divisée par $ik$ :
+
+$$
+2A
+=C+D+\frac{\kappa}{ik}(C-D).
+$$
+
+En remplaçant $C$ et $D$ par les expressions précédentes puis en regroupant les exponentielles en $\cosh$ et $\sinh$, on obtient
+
+$$
+A
+=Fe^{ika}
+\left[
+\cosh(\kappa a)
++i\frac{\kappa^2-k^2}{2k\kappa}
+\sinh(\kappa a)
+\right].
+$$
+
+L'amplitude de transmission est donc
+
+$$
+\boxed{
+t=\frac FA
+=
+\frac{e^{-ika}}
+{\cosh(\kappa a)
++i\dfrac{\kappa^2-k^2}{2k\kappa}
+\sinh(\kappa a)}.
+}
+$$
+
+Les potentiels sont identiques à gauche et à droite, donc les vitesses de flux sont les mêmes et
+
+$$
+T=|t|^2.
+$$
+
+## 9.4 Calcul de $T$ {.parcours-section data-parcours="mathematique"}
+
+Le module carré du dénominateur vaut
+
+$$
+\cosh^2(\kappa a)
++
+\frac{(\kappa^2-k^2)^2}{4k^2\kappa^2}
+\sinh^2(\kappa a).
+$$
+
+Avec
+
+$$
+\cosh^2u=1+\sinh^2u,
+$$
+
+le coefficient de $\sinh^2$ devient
+
+$$
+1+
+\frac{(\kappa^2-k^2)^2}{4k^2\kappa^2}
+=
+\frac{(\kappa^2+k^2)^2}{4k^2\kappa^2}.
+$$
+
+Or
+
+$$
+k^2=\frac{2mE}{\hbar^2},
+\qquad
+\kappa^2=\frac{2m(V_0-E)}{\hbar^2},
+$$
+
+donc
+
+$$
+\frac{(\kappa^2+k^2)^2}{4k^2\kappa^2}
+=
+\frac{V_0^2}{4E(V_0-E)}.
+$$
+
+Finalement,
+
+$$
+\boxed{
+T
+=
+\left[
+1+
+\frac{V_0^2}{4E(V_0-E)}
+\sinh^2(\kappa a)
+\right]^{-1},
+\qquad 0<E<V_0.
+}
+$$
+
+Cette quantité est strictement positive pour toute largeur finie $a$.
+
+## 9.5 Barrière opaque
+
+Si
+
+$$
+\kappa a\gg1,
+$$
+
+alors
+
+$$
+\sinh^2(\kappa a)
+\simeq\frac14e^{2\kappa a}.
+$$
+
+Si le terme exponentiel domine le $1$ du dénominateur,
+
+$$
+\boxed{
+T
+\simeq
+\frac{16E(V_0-E)}{V_0^2}
+ e^{-2\kappa a}.
+}
+$$
+
+L'exponentielle explique la grande sensibilité de l'effet tunnel à la masse, à la hauteur et à la largeur de la barrière.
+
+### Exemple
+
+Prenons
+
+$$
+E=0{,}4V_0,
+\qquad
+\kappa a=2.
+$$
+
+Alors
+
+$$
+\frac{V_0^2}{4E(V_0-E)}
+=\frac1{4\times0{,}4\times0{,}6}
+\simeq1{,}042,
+$$
+
+et
+
+$$
+T
+=\frac1{1+1{,}042\sinh^2(2)}
+\simeq0{,}068.
+$$
+
+Environ $6{,}8\%$ du flux est transmis.
+
+## 9.6 Cas $E>V_0$ et résonances
+
+Posons
+
+$$
+q=\frac{\sqrt{2m(E-V_0)}}{\hbar}.
+$$
+
+La région centrale devient oscillatoire. Le remplacement analytique
+
+$$
+\kappa\mapsto iq
+$$
+
+transforme $\sinh(\kappa a)$ en $i\sin(qa)$. On obtient
+
+$$
+\boxed{
+T
+=
+\left[
+1+
+\frac{V_0^2}{4E(E-V_0)}
+\sin^2(qa)
+\right]^{-1},
+\qquad E>V_0.
+}
+$$
+
+Lorsque
+
+$$
+qa=n\pi,
+$$
+
+on a
+
+$$
+\boxed{T=1.}
+$$
+
+La barrière devient parfaitement transparente à certaines énergies. Ce sont des résonances d'interférence dans la région centrale.
+
+![La transmission dépend exponentiellement de la largeur sous la barrière et oscille au-dessus en raison des résonances.](assets/15-barriere-transmission.png){fig-alt="Trois courbes de transmission d'une barrière rectangulaire pour trois largeurs différentes, avec tunnel sous le seuil et oscillations au-dessus." width="92%"}
+
+# 10. Mini-lab 1 — Tracer $R$ et $T$ {.parcours-section data-parcours="physique"}
+
+Le code suivant vérifie numériquement les formules de la marche et de la barrière en unités réduites $V_0=1$ et $2m/\hbar^2=1$.
+
+```python
+#| label: fig-coefficients-diffusion
+#| fig-cap: "Coefficients de transmission d'une marche et d'une barrière rectangulaire."
+#| fig-alt: "Courbes numériques de réflexion et de transmission en fonction de l'énergie réduite."
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+E = np.linspace(0.02, 3.0, 1800)
+V0 = 1.0
+a = 1.5
+
+# Marche
+R_step = np.ones_like(E)
+T_step = np.zeros_like(E)
+above = E > V0
+k1 = np.sqrt(E[above])
+k2 = np.sqrt(E[above] - V0)
+R_step[above] = ((k1 - k2) / (k1 + k2))**2
+T_step[above] = 4 * k1 * k2 / (k1 + k2)**2
+
+# Barrière
+T_barrier = np.empty_like(E)
+below = E < V0
+kappa = np.sqrt(V0 - E[below])
+T_barrier[below] = 1 / (
+    1
+    + V0**2 * np.sinh(kappa * a)**2
+    / (4 * E[below] * (V0 - E[below]))
+)
+q = np.sqrt(E[above] - V0)
+T_barrier[above] = 1 / (
+    1
+    + V0**2 * np.sin(q * a)**2
+    / (4 * E[above] * (E[above] - V0))
+)
+
+fig, ax = plt.subplots(figsize=(9, 4.8))
+ax.plot(E, R_step, label="R, marche")
+ax.plot(E, T_step, label="T, marche")
+ax.plot(E, T_barrier, label="T, barrière")
+ax.axvline(V0, linestyle="--", linewidth=1)
+ax.set(xlabel="E/V0", ylabel="coefficient", ylim=(-0.03, 1.03))
+ax.grid(alpha=0.2)
+ax.legend()
+plt.show()
+
+print("Erreur maximale de conservation pour la marche :",
+      np.max(np.abs(R_step + T_step - 1)))
+```
+
+La dernière ligne doit donner une erreur proche de la précision machine.
+
+# 11. Le puits fini symétrique
+
+Considérons
+
+$$
+V(x)=
+\begin{cases}
+-V_0,&|x|<a,\\
+0,&|x|>a,
+\end{cases}
+\qquad V_0>0.
+$$
+
+Nous cherchons des états liés. Ils doivent satisfaire
+
+$$
+-V_0<E<0.
+$$
+
+À l'intérieur du puits, $E+V_0>0$, donc les solutions oscillent. À l'extérieur, $E<0$, donc elles décroissent exponentiellement.
+
+## 11.1 Deux nombres d'onde reliés
+
+Posons
+
+$$
+k=\frac{\sqrt{2m(E+V_0)}}{\hbar},
+$$
+
+$$
+\kappa=\frac{\sqrt{-2mE}}{\hbar}.
+$$
+
+Alors
+
+$$
+\boxed{
+k^2+\kappa^2
+=\frac{2mV_0}{\hbar^2}.
+}
+$$
+
+Le potentiel est pair. Comme le Hamiltonien commute avec la parité, les états liés peuvent être choisis pairs ou impairs.
+
+## 11.2 États pairs {.parcours-section data-parcours="mathematique"}
+
+À l'intérieur,
+
+$$
+\phi(x)=A\cos(kx),
+\qquad |x|<a.
+$$
+
+À droite,
+
+$$
+\phi(x)=Be^{-\kappa x},
+\qquad x>a.
+$$
+
+La partie gauche est obtenue par parité.
+
+À $x=a$, la continuité donne
+
+$$
+A\cos(ka)=Be^{-\kappa a}.
+$$
+
+La continuité de la dérivée donne
+
+$$
+-Ak\sin(ka)=-\kappa Be^{-\kappa a}.
+$$
+
+En divisant la seconde équation par la première,
+
+$$
+\boxed{
+k\tan(ka)=\kappa.
+}
+$$
+
+## 11.3 États impairs {.parcours-section data-parcours="mathematique"}
+
+À l'intérieur,
+
+$$
+\phi(x)=A\sin(kx).
+$$
+
+À droite,
+
+$$
+\phi(x)=Be^{-\kappa x}.
+$$
+
+Les raccordements donnent
+
+$$
+A\sin(ka)=Be^{-\kappa a},
+$$
+
+$$
+Ak\cos(ka)=-\kappa Be^{-\kappa a}.
+$$
+
+En divisant,
+
+$$
+\boxed{
+-k\cot(ka)=\kappa.
+}
+$$
+
+## 11.4 Forme sans dimension {.parcours-section data-parcours="mathematique"}
+
+Définissons
+
+$$
+z=ka,
+\qquad
+y=\kappa a,
+\qquad
+z_0=a\frac{\sqrt{2mV_0}}{\hbar}.
+$$
+
+La relation $k^2+\kappa^2=2mV_0/\hbar^2$ devient
+
+$$
+z^2+y^2=z_0^2.
+$$
+
+Les équations de quantification sont donc
+
+$$
+\boxed{
+z\tan z=\sqrt{z_0^2-z^2}
+\quad\text{(états pairs)},
+}
+$$
+
+$$
+\boxed{
+-z\cot z=\sqrt{z_0^2-z^2}
+\quad\text{(états impairs)}.
+}
+$$
+
+Elles sont transcendantes : on ne peut généralement pas isoler $z$ par des fonctions élémentaires.
+
+![Les intersections de la courbe circulaire avec les branches trigonométriques donnent les états liés pairs et impairs.](assets/15-puits-fini-quantification.png){fig-alt="Graphique des équations transcendantes du puits fini pour z0 égal à 5, montrant quatre intersections." width="92%"}
+
+## 11.5 Exemple : $z_0=5$ {.parcours-section data-parcours="mathematique"}
+
+Les racines numériques sont approximativement
+
+$$
+\begin{array}{c|c|c}
+\text{parité}&z& E/V_0\\
+\hline
+\text{paire}&1{,}30644&-0{,}93173\\
+\text{impaire}&2{,}59574&-0{,}73049\\
+\text{paire}&3{,}83747&-0{,}41095\\
+\text{impaire}&4{,}90630&-0{,}03713
+\end{array}
+$$
+
+La conversion vient de
+
+$$
+E+V_0
+=\frac{\hbar^2k^2}{2m},
+$$
+
+donc
+
+$$
+\frac{E}{V_0}
+=\frac{z^2}{z_0^2}-1.
+$$
+
+Le dernier état est très faiblement lié : son énergie est proche de zéro et sa queue exponentielle s'étend loin hors du puits.
+
+## 11.6 Ce qui distingue le puits fini du puits infini
+
+Dans le puits infini, la fonction d'onde s'annule aux parois. Dans le puits fini :
+
+- $\phi$ et $\phi'$ restent continues ;
+- la fonction d'onde pénètre dans la région extérieure ;
+- le nombre d'états liés est fini ;
+- au-dessus de $E=0$ commence un spectre continu d'états de diffusion.
+
+Le spectre du puits fini possède donc une partie discrète négative et une partie continue positive.
+
+# 12. États liés, états de diffusion et spectre
+
+## 12.1 États liés
+
+Un état lié satisfait
+
+$$
+\phi\in L^2(\mathbb R).
+$$
+
+Pour un potentiel qui tend vers zéro à l'infini, il possède généralement une énergie
+
+$$
+E<0.
+$$
+
+Sa fonction d'onde décroît exponentiellement à l'extérieur de la région d'interaction. Les énergies liées forment une liste discrète.
+
+## 12.2 États de diffusion
+
+Pour
+
+$$
+E>0,
+$$
+
+les solutions sont oscillatoires à l'infini. Elles ne sont pas normalisables dans $L^2$, mais servent d'états propres généralisés. Un état physique de diffusion est un paquet d'ondes construit comme superposition d'énergies ou d'impulsions.
+
+Les coefficients $R(E)$ et $T(E)$ sont définis pour les modes stationnaires, puis interprétés expérimentalement avec des paquets suffisamment étroits en énergie.
+
+## 12.3 Non-dégénérescence des états liés en une dimension {.parcours-section data-parcours="mathematique"}
+
+Supposons que $\phi_1$ et $\phi_2$ soient deux états liés de même énergie. Leur wronskien
+
+$$
+W(x)=\phi_1\phi_2'-\phi_1'\phi_2
+$$
+
+vérifie
+
+$$
+W'(x)=0
+$$
+
+car les deux fonctions satisfont la même équation de Schrödinger sans terme en dérivée première.
+
+Donc $W$ est constant. Comme les deux fonctions et leurs dérivées tendent vers zéro à l'infini pour un état lié,
+
+$$
+W=0.
+$$
+
+Deux solutions dont le wronskien est nul sont linéairement dépendantes. Ainsi, les états liés d'un potentiel unidimensionnel régulier sont non dégénérés.
+
+# 13. Résolution numérique par différences finies {.parcours-section data-parcours="physique"}
+
+Les équations transcendantes ne sont disponibles que pour quelques potentiels simples. Pour un potentiel général, on discrétise l'opérateur.
+
+## 13.1 Dérivée seconde centrée
+
+Sur une grille
+
+$$
+x_j=x_{\min}+j\Delta x,
+$$
+
+on approxime
+
+$$
+\phi''(x_j)
+\simeq
+\frac{\phi_{j+1}-2\phi_j+\phi_{j-1}}{\Delta x^2}.
+$$
+
+Ainsi,
+
+$$
+-\frac{\hbar^2}{2m}\phi''(x_j)
+\simeq
+-\frac{\hbar^2}{2m\Delta x^2}\phi_{j+1}
++
+\frac{\hbar^2}{m\Delta x^2}\phi_j
+-
+\frac{\hbar^2}{2m\Delta x^2}\phi_{j-1}.
+$$
+
+La matrice du Hamiltonien est tridiagonale :
+
+$$
+H_{jj}
+=
+\frac{\hbar^2}{m\Delta x^2}+V(x_j),
+$$
+
+$$
+H_{j,j\pm1}
+=
+-\frac{\hbar^2}{2m\Delta x^2}.
+$$
+
+Les bords de la boîte numérique imposent ici des conditions de Dirichlet. Ils doivent être assez éloignés pour ne pas déformer les états liés étudiés.
+
+## 13.2 Mini-lab 2 — États liés d'un puits fini
+
+```python
+#| label: fig-puits-fini-numerique-lab
+#| fig-cap: "États liés d'un puits fini calculés par différences finies."
+#| fig-alt: "Puits carré négatif et trois fonctions propres décalées à leurs énergies négatives."
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.linalg import eigh_tridiagonal
+
+# Unités : hbar^2/(2m) = 1
+L = 8.0
+N = 1600
+x = np.linspace(-L, L, N)
+dx = x[1] - x[0]
+
+a = 1.5
+V0 = 10.0
+V = np.where(np.abs(x) < a, -V0, 0.0)
+
+main = 2 / dx**2 + V
+off = -np.ones(N - 1) / dx**2
+
+energies, states = eigh_tridiagonal(
+    main,
+    off,
+    select="v",
+    select_range=(-V0, -1e-8),
+)
+
+# La diagonalisation euclidienne donne sum |v_j|^2 = 1.
+# On renormalise pour approcher integral |psi|^2 dx = 1.
+for n in range(states.shape[1]):
+    norm = np.sqrt(np.trapezoid(np.abs(states[:, n])**2, x))
+    states[:, n] /= norm
+
+print("Énergies liées :", energies)
+
+fig, ax = plt.subplots(figsize=(9, 5.4))
+ax.plot(x, V, label="V(x)")
+for n, energy in enumerate(energies):
+    ax.plot(x, energy + 1.2 * states[:, n],
+            label=f"E{n} = {energy:.4f}")
+ax.axhline(0, linestyle="--", linewidth=1)
+ax.set(xlim=(-5, 5), xlabel="x", ylabel="énergie")
+ax.grid(alpha=0.2)
+ax.legend()
+plt.show()
+```
+
+![La discrétisation retrouve trois états liés pour les paramètres choisis. Les fonctions alternent en parité paire et impaire.](assets/15-puits-fini-numerique.png){fig-alt="Puits fini carré et trois états liés numériques de parités alternées." width="92%"}
+
+## 13.3 Contrôles indispensables
+
+Un résultat numérique ne doit pas être accepté à partir d'un seul maillage. Il faut vérifier :
+
+1. la convergence lorsque $\Delta x$ diminue ;
+2. la stabilité lorsque la boîte numérique s'agrandit ;
+3. la normalisation des vecteurs propres ;
+4. l'orthogonalité des états ;
+5. la parité attendue si le potentiel est pair ;
+6. l'accord avec une limite exactement soluble.
+
+# 14. Propagation d'un paquet sur une barrière
+
+Les coefficients stationnaires décrivent une énergie précise. Une expérience prépare plutôt un paquet centré autour d'une impulsion $p_0$ avec une dispersion $\Delta p$.
+
+## 14.1 Décomposition spectrale {.parcours-section data-parcours="mathematique"}
+
+Si le paquet est étroit en énergie, les fractions transmises et réfléchies sont approximativement
+
+$$
+P_{\mathrm T}\simeq T(E_0),
+\qquad
+P_{\mathrm R}\simeq R(E_0).
+$$
+
+Pour un paquet large, chaque composante d'énergie possède son propre coefficient. Il faut intégrer :
+
+$$
+P_{\mathrm T}
+\simeq
+\int T(E(p))|\widetilde\psi(p)|^2\,dp
+$$
+
+lorsque les composantes sont essentiellement dirigées vers la droite.
+
+## 14.2 Méthode spectrale à pas fractionnés {.parcours-section data-parcours="mathematique"}
+
+Écrivons
+
+$$
+H=T+V,
+\qquad
+T=\frac{P^2}{2m}.
+$$
+
+Pour un petit pas $\Delta t$, la décomposition symétrique de Strang donne
+
+$$
+\boxed{
+e^{-iH\Delta t/\hbar}
+=
+e^{-iV\Delta t/(2\hbar)}
+e^{-iT\Delta t/\hbar}
+e^{-iV\Delta t/(2\hbar)}
++O(\Delta t^3).
+}
+$$
+
+- $V$ est multiplicatif en position.
+- $T$ est multiplicatif en impulsion.
+- Fourier permet de passer de l'un à l'autre.
+
+Chaque facteur est unitaire pour un potentiel réel. La méthode conserve donc très bien la norme.
+
+## 14.3 Mini-lab 3 — Séparation réfléchie/transmise {.parcours-section data-parcours="physique"}
+
+```python
+#| label: fig-paquet-barriere-lab
+#| fig-cap: "Propagation d'un paquet gaussien à travers une barrière rectangulaire."
+#| fig-alt: "Trois instantanés d'une densité gaussienne avant, pendant et après sa rencontre avec une barrière."
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Unités réduites : hbar = m = 1
+N = 2048
+L = 80.0
+x = np.linspace(-L/2, L/2, N, endpoint=False)
+dx = x[1] - x[0]
+k = 2 * np.pi * np.fft.fftfreq(N, d=dx)
+
+V0 = 2.2
+width = 2.0
+V = np.where(np.abs(x) < width/2, V0, 0.0)
+
+sigma = 2.0
+x0 = -18.0
+k0 = 2.3
+psi = np.exp(-(x - x0)**2 / (4 * sigma**2)) * np.exp(1j * k0 * x)
+psi /= np.sqrt(np.sum(np.abs(psi)**2) * dx)
+
+dt = 0.012
+phase_V = np.exp(-0.5j * V * dt)
+phase_T = np.exp(-0.5j * k**2 * dt)  # p^2/(2m) = k^2/2
+
+snapshot_steps = [0, 650, 1250]
+snapshots = []
+
+for step in range(max(snapshot_steps) + 1):
+    if step in snapshot_steps:
+        snapshots.append((step * dt, (np.abs(psi)**2).copy()))
+    psi = phase_V * psi
+    psi = np.fft.ifft(phase_T * np.fft.fft(psi))
+    psi = phase_V * psi
+
+norm = np.sum(np.abs(psi)**2) * dx
+print("Norme finale :", norm)
+
+fig, axes = plt.subplots(3, 1, figsize=(9, 7), sharex=True)
+for ax, (time, density) in zip(axes, snapshots):
+    ax.plot(x, density, label=f"t = {time:.2f}")
+    ax.fill_between(x, 0, 0.22 * V / V0, alpha=0.15)
+    ax.set_ylabel("|psi|^2")
+    ax.legend()
+    ax.grid(alpha=0.18)
+axes[-1].set_xlabel("x")
+plt.show()
+```
+
+![Après la collision, le paquet possède une partie réfléchie et une partie transmise. Une onde plane stationnaire cachait cette séparation spatiale.](assets/15-paquet-barriere.png){fig-alt="Trois instantanés d'un paquet d'ondes rencontrant une barrière et se séparant en deux paquets." width="92%"}
+
+::: {.callout-warning title="Boîte périodique numérique"}
+La FFT impose implicitement une boîte périodique. Il faut arrêter la simulation avant que les paquets atteignent les bords, ou ajouter des couches absorbantes. Sinon, une onde sortant à droite réapparaît artificiellement à gauche.
+:::
+
+# 15. Exercices progressifs
+
+## Exercice 1 — Courant d'une superposition d'ondes planes {.parcours-section data-parcours="physique"}
+
+**Énoncé.** Soit
+
+$$
+\psi(x)=Ae^{ikx}+Be^{-ikx}.
+$$
+
+Calculer le courant et montrer que les termes d'interférence ne contribuent pas au flux net.
+
+### Correction
+
+La dérivée est
+
+$$
+\psi'=ikAe^{ikx}-ikBe^{-ikx}.
+$$
+
+Calculons
+
+$$
+\overline\psi\,\psi'
+=
+(\overline A e^{-ikx}+\overline B e^{ikx})
+(ikAe^{ikx}-ikBe^{-ikx}).
+$$
+
+En développant,
+
+$$
+\overline\psi\,\psi'
+=
+ik|A|^2-ik|B|^2
+-ik\overline A B e^{-2ikx}
++ik\overline B A e^{2ikx}.
+$$
+
+Les deux derniers termes forment une quantité réelle : si
+
+$$
+z=\overline B A e^{2ikx},
+$$
+
+ils valent
+
+$$
+ik(z-\overline z)
+=-2k\operatorname{Im}z,
+$$
+
+qui est réel. Ils ne contribuent donc pas à la partie imaginaire. Ainsi,
+
+$$
+\boxed{
+j
+=\frac{\hbar k}{m}
+\left(|A|^2-|B|^2\right).
+}
+$$
+
+La densité possède des franges d'interférence, mais le flux net est la différence des flux droit et gauche.
+
+## Exercice 2 — Potentiel complexe et perte de probabilité {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Reprendre la dérivation de l'équation de continuité pour
+
+$$
+V=V_R+iV_I.
+$$
+
+### Correction
+
+L'équation conjuguée contient $\overline V=V_R-iV_I$. Les termes de potentiel ne s'annulent plus :
+
+$$
+-\frac{i}{\hbar}V|\psi|^2
++
+\frac{i}{\hbar}\overline V|\psi|^2
+=
+\frac{i}{\hbar}(\overline V-V)|\psi|^2.
+$$
+
+Or
+
+$$
+\overline V-V=-2iV_I.
+$$
+
+Donc
+
+$$
+\boxed{
+\partial_t\rho+\partial_xj
+=
+\frac{2V_I}{\hbar}\rho.
+}
+$$
+
+Si $V_I<0$, le potentiel absorbe de la probabilité. Un Hamiltonien avec potentiel complexe n'est pas auto-adjoint et l'évolution n'est pas unitaire.
+
+## Exercice 3 — Énergie et période dans le puits infini {.parcours-section data-parcours="physique"}
+
+**Énoncé.** Pour une particule dans $0<x<L$, calculer la période de la densité pour
+
+$$
+\psi(x,0)=\frac{\phi_2(x)+i\phi_3(x)}{\sqrt2}.
+$$
+
+### Correction
+
+L'évolution est
+
+$$
+\psi(x,t)
+=\frac1{\sqrt2}
+\left(
+\phi_2e^{-iE_2t/\hbar}
++i\phi_3e^{-iE_3t/\hbar}
+\right).
+$$
+
+La densité contient un terme croisé oscillant à la pulsation
+
+$$
+\omega=\frac{E_3-E_2}{\hbar}.
+$$
+
+Comme
+
+$$
+E_n=\frac{n^2\pi^2\hbar^2}{2mL^2},
+$$
+
+$$
+E_3-E_2
+=\frac{5\pi^2\hbar^2}{2mL^2}.
+$$
+
+La période est
+
+$$
+\boxed{
+T=\frac{2\pi}{\omega}
+=\frac{4mL^2}{5\pi\hbar}.
+}
+$$
+
+Le facteur $i$ initial déplace la phase des oscillations mais ne change pas leur période.
+
+## Exercice 4 — Marche avec $E=2V_0$ {.parcours-section data-parcours="physique"}
+
+**Énoncé.** Calculer $R$ et $T$ pour une onde arrivant sur une marche avec $E=2V_0$.
+
+### Correction
+
+Nous avons
+
+$$
+\frac{k_2}{k_1}
+=\sqrt{\frac{E-V_0}{E}}
+=\frac1{\sqrt2}.
+$$
+
+Donc
+
+$$
+R
+=\left(
+\frac{1-1/\sqrt2}{1+1/\sqrt2}
+\right)^2
+=\left(\frac{\sqrt2-1}{\sqrt2+1}\right)^2.
+$$
+
+En rationalisant,
+
+$$
+\frac{\sqrt2-1}{\sqrt2+1}
+=(\sqrt2-1)^2
+=3-2\sqrt2.
+$$
+
+Ainsi,
+
+$$
+\boxed{R=(3-2\sqrt2)^2\simeq0{,}0294.}
+$$
+
+Puis
+
+$$
+\boxed{T=1-R\simeq0{,}9706.}
+$$
+
+## Exercice 5 — Profondeur de pénétration {.parcours-section data-parcours="physique"}
+
+**Énoncé.** Une particule d'énergie $E<V_0$ rencontre une marche. À quelle distance $d$ la densité dans la région interdite est-elle divisée par $e$ ?
+
+### Correction
+
+L'amplitude décroît comme
+
+$$
+\phi(x)=Ce^{-\kappa x}.
+$$
+
+La densité décroît donc comme
+
+$$
+|\phi(x)|^2=|C|^2e^{-2\kappa x}.
+$$
+
+Nous cherchons $d$ tel que
+
+$$
+e^{-2\kappa d}=e^{-1}.
+$$
+
+Donc
+
+$$
+\boxed{
+d=\frac1{2\kappa}
+=\frac{\hbar}{2\sqrt{2m(V_0-E)}}.
+}
+$$
+
+La longueur $1/\kappa$ caractérise la décroissance de l'amplitude ; la densité décroît deux fois plus vite dans l'exposant.
+
+## Exercice 6 — Sensibilité exponentielle du tunnel {.parcours-section data-parcours="physique"}
+
+**Énoncé.** Dans l'approximation opaque, comparer les transmissions de deux barrières identiques sauf que la seconde a une largeur $a+\Delta a$.
+
+### Correction
+
+Dans cette approximation,
+
+$$
+T(a)\simeq C e^{-2\kappa a},
+$$
+
+où $C$ ne dépend pas de $a$. Donc
+
+$$
+\frac{T(a+\Delta a)}{T(a)}
+=e^{-2\kappa\Delta a}.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+T(a+\Delta a)
+=T(a)e^{-2\kappa\Delta a}.
+}
+$$
+
+Une augmentation de largeur égale à $1/\kappa$ divise la transmission par $e^2\simeq7{,}39$.
+
+## Exercice 7 — Un état lié du potentiel delta attractif {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Considérons
+
+$$
+V(x)=-g\delta(x),
+\qquad g>0.
+$$
+
+Montrer qu'il existe un unique état lié et calculer son énergie.
+
+### Correction
+
+Pour $x\neq0$ et $E<0$, écrivons
+
+$$
+E=-\frac{\hbar^2\kappa^2}{2m},
+\qquad \kappa>0.
+$$
+
+La solution normalisable et paire est
+
+$$
+\phi(x)=A e^{-\kappa|x|}.
+$$
+
+Le saut de dérivée pour un potentiel $-g\delta$ est
+
+$$
+\phi'(0^+)-\phi'(0^-)
+=-\frac{2mg}{\hbar^2}\phi(0).
+$$
+
+Or
+
+$$
+\phi'(0^+)=-\kappa A,
+\qquad
+\phi'(0^-)=\kappa A.
+$$
+
+Donc
+
+$$
+-2\kappa A
+=-\frac{2mg}{\hbar^2}A.
+$$
+
+Pour $A\neq0$,
+
+$$
+\kappa=\frac{mg}{\hbar^2}.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+E
+=-\frac{\hbar^2\kappa^2}{2m}
+=-\frac{mg^2}{2\hbar^2}.
+}
+$$
+
+La normalisation donne
+
+$$
+1
+=2|A|^2\int_0^\infty e^{-2\kappa x}dx
+=\frac{|A|^2}{\kappa},
+$$
+
+donc
+
+$$
+A=\sqrt\kappa
+$$
+
+à une phase globale près.
+
+## Exercice 8 — Équations du puits fini {.parcours-section data-parcours="mathematique"}
+
+**Énoncé.** Vérifier ou réfuter l’affirmation suivante : « un état pair très faiblement lié satisfait approximativement
+
+$$
+ka\simeq\frac\pi2
+$$
+
+lorsque son énergie tend vers $0^-$ et qu’il appartient à la première branche paire excitée. »
+
+### Correction
+
+Pour un état pair,
+
+$$
+k\tan(ka)=\kappa.
+$$
+
+Lorsque $E\to0^-$,
+
+$$
+\kappa\to0^+.
+$$
+
+Il faut donc
+
+$$
+k\tan(ka)\to0.
+$$
+
+Sur une branche où $k\neq0$, cela impose
+
+$$
+\tan(ka)\to0,
+$$
+
+soit
+
+$$
+ka\to n\pi.
+$$
+
+La formulation proposée dans l'énoncé est donc fausse pour une branche paire : $ka\simeq\pi/2$ correspond à un pôle de $\tan$, pas à un membre de droite nul.
+
+Pour un état **impair**, l'équation est
+
+$$
+-k\cot(ka)=\kappa\to0,
+$$
+
+ce qui impose
+
+$$
+\cot(ka)\to0,
+$$
+
+donc
+
+$$
+ka\to\frac\pi2+n\pi.
+$$
+
+::: {.callout-tip title="Pourquoi inclure un énoncé à corriger ?"}
+À l'oral, une approximation plausible peut être incompatible avec l'équation transcendante. Tester la limite dans l'équation évite de mémoriser une règle de branche incorrecte.
+:::
+
+# 16. Synthèse
+
+## 16.1 La dynamique locale
+
+L'équation de Schrödinger
+
+$$
+i\hbar\partial_t\psi
+=
+\left(-\frac{\hbar^2}{2m}\partial_x^2+V\right)\psi
+$$
+
+implique, pour un potentiel réel,
+
+$$
+\partial_t|\psi|^2+\partial_xj=0,
+$$
+
+avec
+
+$$
+j=\frac{\hbar}{m}\operatorname{Im}(\overline\psi\,\partial_x\psi).
+$$
+
+## 16.2 Les solutions stationnaires
+
+Pour un potentiel indépendant du temps,
+
+$$
+\psi_E(x,t)=\phi_E(x)e^{-iEt/\hbar},
+$$
+
+et
+
+$$
+H\phi_E=E\phi_E.
+$$
+
+Dans une région de potentiel constant :
+
+$$
+E>V
+\Rightarrow
+\text{solutions oscillantes},
+$$
+
+$$
+E<V
+\Rightarrow
+\text{solutions exponentielles}.
+$$
+
+## 16.3 Les interfaces
+
+Pour un potentiel fini par morceaux,
+
+$$
+\phi\text{ et }\phi'
+\text{ sont continues}.
+$$
+
+Ces raccordements déterminent les amplitudes de réflexion et de transmission.
+
+## 16.4 Diffusion et confinement
+
+- Une marche produit une réflexion même pour $E>V_0$.
+- Une marche avec $E<V_0$ produit une queue évanescente mais aucun flux transmis à l'infini.
+- Une barrière finie autorise l'effet tunnel.
+- Une barrière peut devenir transparente par résonance.
+- Un puits infini possède une infinité d'énergies discrètes.
+- Un puits fini possède un nombre fini d'états liés et un continuum de diffusion.
+
+La même équation différentielle conduit donc à des spectres et à des phénomènes différents selon le potentiel, les conditions aux bords et le comportement imposé à l'infini.
+
+# 17. Vers le carnet 16
+
+Les potentiels rectangulaires sont exactement solubles parce que l'équation possède des coefficients constants par morceaux. Deux difficultés restent ouvertes.
+
+Premièrement, un potentiel lisse comme
+
+$$
+V(x)=\frac12m\omega^2x^2
+$$
+
+ne se résout pas par simple raccordement d'exponentielles. L'oscillateur harmonique introduira une méthode algébrique fondée sur les opérateurs de création et d'annihilation :
+
+$$
+H=\hbar\omega\left(a^\dagger a+\frac12\right).
+$$
+
+Deuxièmement, la plupart des Hamiltoniens réels ne sont pas exactement solubles. On les écrit sous la forme
+
+$$
+H=H_0+\lambda W
+$$
+
+et l'on cherche comment les énergies et les états changent lorsque $\lambda$ est petit.
+
+Le carnet 16 réunira donc :
+
+- l'oscillateur harmonique en représentation position ;
+- la méthode des opérateurs $a$ et $a^\dagger$ ;
+- les états cohérents ;
+- les perturbations stationnaires non dégénérées et dégénérées ;
+- une introduction aux perturbations dépendantes du temps.
+
+# Repères terminologiques français–anglais
+
+| Français | English |
+|---|---|
+| équation de Schrödinger dépendant du temps | time-dependent Schrödinger equation |
+| équation stationnaire | time-independent Schrödinger equation |
+| densité de probabilité | probability density |
+| courant de probabilité | probability current |
+| équation de continuité | continuity equation |
+| état stationnaire | stationary state |
+| état lié | bound state |
+| état de diffusion | scattering state |
+| région classiquement permise | classically allowed region |
+| région classiquement interdite | classically forbidden region |
+| condition de raccordement | matching condition |
+| coefficient de réflexion | reflection coefficient |
+| coefficient de transmission | transmission coefficient |
+| onde évanescente | evanescent wave |
+| effet tunnel | tunnelling effect |
+| profondeur de pénétration | penetration depth |
+| puits infini | infinite square well |
+| puits fini | finite square well |
+| barrière rectangulaire | rectangular barrier |
+| résonance de transmission | transmission resonance |
+| différences finies | finite differences |
+| méthode à pas fractionnés | split-step method |
+
+# Sources et prolongements
+
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I, Hermann.
+- D. J. Griffiths et D. F. Schroeter, *Introduction to Quantum Mechanics*, Cambridge University Press.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*, Cambridge University Press.
+- R. Shankar, *Principles of Quantum Mechanics*, Springer.
+- B. C. Hall, *Quantum Theory for Mathematicians*, Springer.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, vol. II: Fourier Analysis, Self-Adjointness*, Academic Press.
+- R. P. Feynman, R. B. Leighton et M. Sands, *The Feynman Lectures on Physics*, volume III.
+- W. H. Press et al., *Numerical Recipes*, sections sur les problèmes aux valeurs propres et les méthodes spectrales.

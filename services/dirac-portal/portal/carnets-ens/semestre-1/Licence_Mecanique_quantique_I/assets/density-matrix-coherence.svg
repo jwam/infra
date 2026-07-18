@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">Populations et cohérences dans une matrice densité</title>
+<desc id="desc">Une matrice deux par deux montre les populations sur la diagonale et les cohérences hors diagonale.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#1f2937}.h{font-size:28px;font-weight:700}.t{font-size:23px}.m{font-size:28px}.pop{fill:#ecfdf5;stroke:#047857;stroke-width:2}.coh{fill:#eef2ff;stroke:#4338ca;stroke-width:2}.line{stroke:#475569;stroke-width:2}</style>
+<text x="450" y="42" text-anchor="middle" class="h">Une matrice densité de qubit</text>
+<text x="160" y="145" class="m">ρ =</text>
+<path d="M235 90 Q215 90 215 110 L215 320 Q215 340 235 340" fill="none" class="line"/>
+<path d="M665 90 Q685 90 685 110 L685 320 Q685 340 665 340" fill="none" class="line"/>
+<rect x="250" y="105" width="185" height="95" rx="12" class="pop"/>
+<rect x="465" y="105" width="185" height="95" rx="12" class="coh"/>
+<rect x="250" y="230" width="185" height="95" rx="12" class="coh"/>
+<rect x="465" y="230" width="185" height="95" rx="12" class="pop"/>
+<text x="342" y="162" text-anchor="middle" class="m">|α|²</text>
+<text x="557" y="162" text-anchor="middle" class="m">αβ*</text>
+<text x="342" y="287" text-anchor="middle" class="m">α*β</text>
+<text x="557" y="287" text-anchor="middle" class="m">|β|²</text>
+<text x="450" y="382" text-anchor="middle" class="t">diagonale : populations · hors diagonale : cohérences</text>
+</svg>

@@ -1,0 +1,23 @@
+---
+title: "Physique du vivant"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce cours regarde les systemes biologiques comme des objets physiques complexes, bruites, actifs et hors-equilibre.
+Il montre comment les lois physiques s'expriment dans la matiere vivante et comment le vivant pousse a formuler de nouveaux concepts.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Printemps - Eté
+- **Enseignants** : [Aleksandra Walczak](https://www.phys.ens.psl.eu/fr/annuaire/113/aleksandra-walczak){target="_blank" rel="noopener"}, [Thierry Mora](https://www.phys.ens.psl.eu/fr/annuaire/56/thierry-mora){target="_blank" rel="noopener"}, [Jean-François Allemand](https://www.phys.ens.psl.eu/fr/annuaire/13/jean-francois-allemand){target="_blank" rel="noopener"}, Daniel Amor
+- **Page ENS** : [Physique du vivant](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/physique-du-vivant){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Comprendre comment fluctuation, bruit, information et non-equilibre apparaissent dans les systemes biologiques.
+- Voir des exemples ou la physique aide a formuler les questions du vivant.
+- Relier modelisation, donnees biologiques et intuition statistique.
+

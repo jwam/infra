@@ -1,0 +1,1275 @@
+---
+title: "Mesurer avant d’intégrer"
+subtitle: "De la quantité répartie à l’intégrale de Lebesgue"
+description: "Pourquoi l’intégration doit commencer par une théorie de la taille des ensembles, et comment la mesure rend légitimes les passages à la limite de la physique."
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Une densité n’est jamais observée point par point. On mesure une masse dans une région, une charge recueillie par un détecteur, une énergie contenue dans un volume ou une probabilité associée à un ensemble d’états.
+
+Avant de demander comment intégrer une fonction, il faut donc poser une question plus primitive :
+
+> **À quels ensembles peut-on attribuer une taille, et quelles règles cette taille doit-elle respecter pour survivre aux découpages et aux passages à la limite ?**
+:::
+
+# La grandeur physique vient avant la fonction
+
+Considérons une tige mince occupant l’intervalle $[0,L]$. Sa masse volumique linéique est décrite par une fonction $\rho(x)$, et sa masse totale par
+
+$$
+M=\int_0^L \rho(x)\,dx.
+$$
+
+Cette écriture paraît élémentaire. Elle cache pourtant plusieurs choix.
+
+Que signifie exactement $\rho(x)$ ? Une mesure physique ne donne jamais la masse « au point $x$ ». Elle donne la masse contenue dans une petite région autour de $x$. Si $I\subset[0,L]$ est un intervalle, l’expérience fournit plutôt une quantité
+
+$$
+m(I),
+$$
+
+la masse de la portion $I$.
+
+La densité est ensuite reconstruite à partir de ces mesures locales. Dans le cas le plus régulier,
+
+$$
+m(I)=\int_I \rho(x)\,dx.
+$$
+
+Le véritable objet physique n’est donc pas nécessairement la fonction $\rho$ prise isolément. C’est d’abord la règle qui associe à chaque région $A$ la quantité de matière qu’elle contient :
+
+$$
+A\longmapsto m(A).
+$$
+
+Cette remarque devient décisive dès que la matière n’est pas répartie de manière régulière.
+
+## Une mesure expérimentale est toujours régionale
+
+Imaginons que la tige soit composée de plusieurs matériaux. Sur une première portion, la densité vaut $\rho_1$ ; sur une seconde, elle vaut $\rho_2$ ; une fine couche de colle occupe l’interface. On peut décrire l’ensemble par une fonction constante par morceaux, mais la valeur exacte attribuée aux points de jonction ne change aucune masse mesurable.
+
+De même :
+
+- un détecteur compte les particules qui entrent dans une certaine fenêtre ;
+- un calorimètre mesure une énergie déposée dans une cellule ;
+- une caméra enregistre une intensité sur un pixel ;
+- un histogramme regroupe les observations dans des classes ;
+- une expérience probabiliste attribue une fréquence à un ensemble de résultats.
+
+Dans tous ces cas, la donnée première est une quantité attachée à une **région**, et non une valeur attachée à un point.
+
+Cette idée nous éloigne déjà de l’image naïve de « l’aire sous une courbe ». L’intégration devra devenir une méthode générale pour additionner les contributions d’une observable sur des ensembles mesurables.
+
+# Premier obstacle : une quantité peut se concentrer
+
+Reprenons une famille de densités sur $[0,1]$ :
+
+$$
+\rho_n(x)=n\,\mathbf 1_{[0,1/n]}(x).
+$$
+
+La notation $\mathbf 1_A$ désigne la fonction indicatrice de l’ensemble $A$ :
+
+$$
+\mathbf 1_A(x)=
+\begin{cases}
+1,&x\in A,\\
+0,&x\notin A.
+\end{cases}
+$$
+
+La masse totale de $\rho_n$ vaut
+
+$$
+\int_0^1\rho_n(x)\,dx
+=
+n\frac1n
+=
+1.
+$$
+
+Lorsque $n$ augmente, toute la masse est comprimée dans une région de plus en plus étroite autour de l’origine. Pour tout point fixé $x>0$, on a pourtant
+
+$$
+\rho_n(x)\longrightarrow0.
+$$
+
+La limite point par point est donc nulle presque partout, alors que chaque densité porte une masse totale égale à $1$.
+
+La masse n’a pas disparu. Elle s’est concentrée.
+
+Ce phénomène peut représenter :
+
+- une particule dont la taille est négligée à l’échelle d’observation ;
+- une charge localisée sur une électrode très mince ;
+- une impulsion mécanique appliquée pendant un temps très court ;
+- une source thermique concentrée dans une petite région.
+
+Une théorie de l’intégration adaptée à la physique doit pouvoir distinguer la disparition d’une quantité de sa concentration.
+
+## Le problème n’est pas seulement d’intégrer des fonctions irrégulières
+
+Il serait trompeur de présenter l’intégrale de Lebesgue comme une simple extension destinée aux fonctions discontinues. L’intégrale de Riemann sait déjà traiter beaucoup de fonctions discontinues, notamment les fonctions constantes par morceaux rencontrées dans les modèles élémentaires.
+
+La difficulté plus profonde est la suivante :
+
+> **Comment construire une intégrale assez stable pour être compatible avec les suites d’approximations, les ensembles négligeables et les quantités qui ne sont pas distribuées par une densité ordinaire ?**
+
+Pour répondre, il faut cesser de prendre la fonction comme point de départ absolu. Il faut commencer par la taille des ensembles.
+
+# Avant d’intégrer : mesurer les ensembles
+
+Sur la droite, la longueur d’un intervalle est évidente :
+
+$$
+\ell([a,b])=b-a.
+$$
+
+Dans l’espace, on sait de même attribuer un volume à un pavé. Mais une région physique n’est pas toujours un intervalle ou un pavé. Elle peut être une union de morceaux, le complément d’une zone interdite, une limite d’ensembles de plus en plus fins ou l’ensemble des états satisfaisant une condition expérimentale.
+
+Nous cherchons donc une application
+
+$$
+\mu:A\longmapsto\mu(A)
+$$
+
+qui attribue une taille à certains ensembles $A$.
+
+Cette taille devra respecter trois idées élémentaires.
+
+## Une région vide ne contient rien
+
+On exige
+
+$$
+\mu(\varnothing)=0.
+$$
+
+## Une taille ne peut pas être négative
+
+Pour tout ensemble mesurable $A$,
+
+$$
+\mu(A)\geq0.
+$$
+
+## Les contributions de régions disjointes s’additionnent
+
+Si $A$ et $B$ ne se recouvrent pas, on veut
+
+$$
+\mu(A\cup B)=\mu(A)+\mu(B).
+$$
+
+Mais la physique et l’analyse utilisent des découpages qui comportent un nombre arbitrairement grand de pièces. Il ne suffit donc pas de demander l’additivité pour deux ou pour un nombre fini d’ensembles.
+
+Si $(A_k)_{k\geq1}$ est une famille d’ensembles deux à deux disjoints, on exige
+
+$$
+\mu\left(\bigcup_{k=1}^{\infty}A_k\right)
+=
+\sum_{k=1}^{\infty}\mu(A_k).
+$$
+
+Cette propriété est l’**additivité dénombrable**, ou $\sigma$-additivité.
+
+## Pourquoi l’additivité dénombrable est-elle nécessaire ?
+
+Découpons l’intervalle $(0,1]$ en morceaux
+
+$$
+A_k=\left(\frac1{k+1},\frac1k\right].
+$$
+
+Ces ensembles sont deux à deux disjoints et
+
+$$
+(0,1]=\bigcup_{k=1}^{\infty}A_k.
+$$
+
+La cohérence de la longueur impose alors
+
+$$
+1
+=
+\sum_{k=1}^{\infty}
+\left(
+\frac1k-\frac1{k+1}
+\right).
+$$
+
+La somme télescopique retrouve bien la longueur totale.
+
+La décomposition dénombrable n’est pas un raffinement artificiel. Elle apparaît dès que l’on affine indéfiniment une résolution, que l’on partitionne un ensemble selon des valeurs possibles ou que l’on décrit une limite par une suite de régions.
+
+# Quels ensembles avons-nous le droit de mesurer ?
+
+On pourrait souhaiter attribuer une taille à toute partie de l’espace. Ce souhait est incompatible, en général, avec toutes les propriétés naturelles que l’on veut conserver simultanément, notamment la translation, la normalisation de la longueur et l’additivité dénombrable.
+
+La solution n’est pas de renoncer à mesurer, mais de sélectionner une famille d’ensembles suffisamment riche pour les applications et suffisamment stable pour les opérations usuelles.
+
+## Les questions expérimentales doivent être stables
+
+Soit $X$ l’ensemble de tous les états possibles. Une famille $\mathcal A$ de parties de $X$ est une **tribu**, ou $\sigma$-algèbre, si :
+
+1. $X\in\mathcal A$ ;
+2. si $A\in\mathcal A$, alors son complémentaire $X\setminus A$ appartient à $\mathcal A$ ;
+3. si $A_1,A_2,\ldots$ appartiennent à $\mathcal A$, alors leur union dénombrable appartient à $\mathcal A$.
+
+Ces règles ont une lecture concrète.
+
+- Si la question « l’état appartient-il à $A$ ? » est mesurable, alors la question contraire doit l’être aussi.
+- Si chaque événement $A_k$ est mesurable, alors l’événement « au moins l’un des $A_k$ se produit » doit également l’être.
+- Les intersections dénombrables deviennent automatiquement mesurables par passage au complémentaire.
+
+Une tribu ne décrit donc pas une collection arbitraire de sous-ensembles. Elle décrit l’ensemble des questions auxquelles la théorie sait attribuer une taille cohérente.
+
+## Les boréliens
+
+Sur $\mathbb R$, on veut au minimum mesurer les intervalles ouverts. La plus petite tribu contenant tous les ouverts est appelée la **tribu borélienne**, notée
+
+$$
+\mathcal B(\mathbb R).
+$$
+
+Ses éléments sont les ensembles boréliens.
+
+En pratique, la plupart des régions décrites par un nombre fini ou dénombrable d’inégalités, d’unions, d’intersections et de passages au complémentaire sont boréliennes.
+
+La mesure de Lebesgue complète ensuite cette tribu en y ajoutant tous les sous-ensembles des ensembles de mesure nulle. Cette complétion est précisément ce qui permet de modifier une fonction sur un ensemble négligeable sans sortir du cadre mesurable.
+
+# La définition d’une mesure
+
+Nous pouvons maintenant formaliser la structure recherchée.
+
+Soit $(X,\mathcal A)$ un espace muni d’une tribu. Une **mesure** sur $(X,\mathcal A)$ est une application
+
+$$
+\mu:\mathcal A\longrightarrow[0,+\infty]
+$$
+
+telle que
+
+$$
+\mu(\varnothing)=0
+$$
+
+et, pour toute famille $(A_k)_{k\geq1}$ d’ensembles mesurables deux à deux disjoints,
+
+$$
+\mu\left(\bigcup_{k=1}^{\infty}A_k\right)
+=
+\sum_{k=1}^{\infty}\mu(A_k).
+$$
+
+Le triplet
+
+$$
+(X,\mathcal A,\mu)
+$$
+
+est appelé **espace mesuré**.
+
+La valeur $+\infty$ est autorisée. L’espace entier peut avoir un volume infini, tout en contenant des régions de mesure finie.
+
+::: {.callout-note title="Pourquoi la définition vient seulement maintenant"}
+Les mots « tribu », « mesure » et « $\sigma$-additivité » peuvent sembler très abstraits lorsqu’ils sont présentés en premier. Ils codent pourtant trois nécessités simples :
+
+- savoir quelles régions sont admissibles ;
+- pouvoir prendre leurs compléments et leurs limites dénombrables ;
+- garantir que les quantités de régions disjointes s’additionnent encore après un découpage infini.
+:::
+
+# Une même structure pour plusieurs grandeurs physiques
+
+La mesure n’est pas synonyme de longueur. Elle constitue une forme abstraite de quantité extensive.
+
+## La mesure de Lebesgue : longueur, aire et volume
+
+Sur $\mathbb R^d$, la mesure de Lebesgue, souvent notée $\lambda$ ou simplement $dx$, généralise la longueur, l’aire et le volume. Pour un pavé
+
+$$
+R=\prod_{j=1}^d[a_j,b_j],
+$$
+
+elle donne
+
+$$
+\lambda(R)
+=
+\prod_{j=1}^d(b_j-a_j).
+$$
+
+Écrire
+
+$$
+\int_{\mathbb R^d}f(x)\,dx
+$$
+
+revient à intégrer par rapport à cette mesure de volume.
+
+## La mesure de comptage
+
+Pour un ensemble fini ou dénombrable, on peut définir
+
+$$
+\mu(A)=\#A,
+$$
+
+le nombre d’éléments de $A$.
+
+L’intégrale par rapport à la mesure de comptage devient une somme :
+
+$$
+\int_X f\,d\mu
+=
+\sum_{x\in X}f(x).
+$$
+
+Sommes et intégrales ne sont donc pas deux opérations sans rapport. Ce sont deux réalisations d’une même construction.
+
+## Une mesure pondérée par une densité
+
+Si $\rho(x)\geq0$ est une densité, on peut définir
+
+$$
+\mu_\rho(A)
+=
+\int_A\rho(x)\,dx.
+$$
+
+La mesure $\mu_\rho(A)$ peut représenter une masse, une quantité de matière ou un nombre attendu de particules dans la région $A$. Pour une grandeur susceptible de changer de signe, comme une charge électrique nette, on intègre plutôt une densité signée par rapport à une mesure positive, ou l’on utilise l’extension naturelle que constitue une mesure signée.
+
+Dans ce cas, la mesure est répartie par rapport au volume. On dit qu’elle possède une densité $\rho$ relativement à $dx$.
+
+## La mesure de Dirac : une quantité ponctuelle
+
+Pour un point $x_0\in X$, la mesure de Dirac en $x_0$ est définie par
+
+$$
+\delta_{x_0}(A)
+=
+\begin{cases}
+1,&x_0\in A,\\
+0,&x_0\notin A.
+\end{cases}
+$$
+
+Une masse ponctuelle $m$ située en $x_0$ est décrite par la mesure
+
+$$
+m\,\delta_{x_0}.
+$$
+
+Cette mesure ne possède pas de densité ordinaire par rapport au volume. Elle attribue toute la masse à un ensemble réduit à un point, alors qu’un point a une mesure de Lebesgue nulle.
+
+On peut aussi décrire un système mixte :
+
+$$
+\mu
+=
+\rho(x)\,dx
++
+m\,\delta_{x_0}.
+$$
+
+Il contient une partie répartie dans l’espace et une masse ponctuelle.
+
+Cette écriture résout exactement le problème de concentration rencontré plus haut. Les densités
+
+$$
+\rho_n(x)\,dx
+$$
+
+peuvent tendre, dans un sens adapté, vers la mesure $\delta_0$. La limite existe, mais elle n’est plus représentée par une fonction ordinaire.
+
+::: {.callout-important title="Premier changement de point de vue"}
+Une densité est une manière particulière de représenter une mesure. Elle n’est pas toujours l’objet le plus fondamental.
+
+La mesure permet de parler dans un même langage d’une quantité continue, d’une collection discrète et d’une contribution ponctuelle.
+:::
+
+## Une mesure de probabilité
+
+Une mesure $\mathbb P$ telle que
+
+$$
+\mathbb P(X)=1
+$$
+
+est une mesure de probabilité.
+
+Un événement $A$ reçoit la taille $\mathbb P(A)$. Une variable aléatoire sera une fonction mesurable sur cet espace, et son espérance sera une intégrale.
+
+La théorie moderne des probabilités n’est donc pas parallèle à la théorie de la mesure : elle en est une application particulière.
+
+# Ensembles négligeables et égalité presque partout
+
+Un ensemble $N$ est dit **négligeable** si
+
+$$
+\mu(N)=0.
+$$
+
+Sur la droite munie de la mesure de Lebesgue :
+
+- un point est négligeable ;
+- tout ensemble fini est négligeable ;
+- tout ensemble dénombrable est négligeable.
+
+Un ensemble non dénombrable peut lui aussi être de mesure nulle. La petitesse en cardinalité et la petitesse en mesure sont deux notions différentes.
+
+## Pourquoi ignorer des points peut être légitime
+
+Supposons que deux densités $f$ et $g$ ne diffèrent qu’en un point. Aucun instrument mesurant une quantité intégrée sur une région de volume non nul ne distinguera cette différence.
+
+On écrit
+
+$$
+f=g
+\qquad
+\mu\text{-presque partout}
+$$
+
+si l’ensemble
+
+$$
+\{x\in X:f(x)\neq g(x)\}
+$$
+
+est de mesure nulle.
+
+Cette notion ne prétend pas que les fonctions sont identiques point par point. Elle affirme qu’elles sont indiscernables pour les opérations intégrales construites à partir de $\mu$.
+
+C’est une première indication de ce qui se produira dans les espaces $L^p$ : les véritables éléments de ces espaces seront des classes de fonctions égales presque partout.
+
+## Attention : négligeable ne signifie pas impossible
+
+En probabilité, un événement de probabilité nulle n’est pas nécessairement logiquement impossible. Choisir au hasard un réel dans $[0,1]$ donne à chaque valeur particulière une probabilité nulle, alors qu’une valeur est effectivement obtenue.
+
+De même, en physique, une singularité située sur un ensemble de volume nul peut avoir un effet important si elle porte une mesure propre, comme une masse surfacique ou ponctuelle.
+
+Il faut donc distinguer :
+
+- un ensemble négligeable pour la mesure de référence ;
+- une quantité physique éventuellement concentrée sur cet ensemble.
+
+# Quelles fonctions peut-on intégrer ?
+
+Une mesure attribue une taille aux ensembles. Pour intégrer une fonction $f:X\to\mathbb R$, il faut que les régions définies par ses valeurs soient mesurables.
+
+Considérons une question expérimentale simple :
+
+> Dans quels états l’observable $f$ dépasse-t-elle le seuil $a$ ?
+
+L’ensemble correspondant est
+
+$$
+\{x\in X:f(x)>a\}.
+$$
+
+Pour pouvoir lui attribuer une taille, cet ensemble doit appartenir à la tribu.
+
+## Définition d’une fonction mesurable
+
+Une fonction
+
+$$
+f:(X,\mathcal A)\longrightarrow(\mathbb R,\mathcal B(\mathbb R))
+$$
+
+est **mesurable** si, pour tout borélien $B\subset\mathbb R$,
+
+$$
+f^{-1}(B)\in\mathcal A.
+$$
+
+Il suffit en fait de vérifier, par exemple, que
+
+$$
+\{x:f(x)>a\}\in\mathcal A
+$$
+
+pour tout $a\in\mathbb R$.
+
+La mesurabilité signifie donc que toute question portant sur une plage de valeurs de l’observable définit un événement auquel la mesure sait répondre.
+
+## Quelques faits rassurants
+
+Les fonctions continues sont mesurables. Les fonctions constantes par morceaux construites sur des ensembles mesurables le sont également. Les sommes, produits et limites ponctuelles de fonctions mesurables restent mesurables sous les hypothèses usuelles.
+
+La mesurabilité est bien moins restrictive que la continuité. Elle est conçue pour résister aux opérations de limite.
+
+# Construire l’intégrale par étapes
+
+Nous pouvons maintenant intégrer. La construction suit une progression naturelle : commencer par les fonctions qui décrivent directement des régions, puis augmenter peu à peu la complexité.
+
+## Les fonctions indicatrices : intégrer, c’est mesurer
+
+Pour un ensemble mesurable $A$, on pose
+
+$$
+\int_X \mathbf 1_A\,d\mu
+=
+\mu(A).
+$$
+
+Cette formule contient le principe entier : l’intégrale d’une fonction qui vaut $1$ sur une région et $0$ ailleurs est la taille de cette région.
+
+Si une quantité constante $a\geq0$ est répartie sur $A$, alors
+
+$$
+\int_X a\,\mathbf 1_A\,d\mu
+=
+a\,\mu(A).
+$$
+
+## Les fonctions simples : additionner des couches homogènes
+
+Une fonction simple positive est une fonction prenant un nombre fini de valeurs positives. Elle peut s’écrire
+
+$$
+s(x)
+=
+\sum_{k=1}^{N}a_k\mathbf 1_{A_k}(x),
+$$
+
+où les $A_k$ sont mesurables et les $a_k\geq0$.
+
+On définit
+
+$$
+\int_X s\,d\mu
+=
+\sum_{k=1}^{N}a_k\,\mu(A_k).
+$$
+
+Cette formule correspond exactement au calcul d’une quantité totale dans un milieu composé de régions homogènes.
+
+### Exemple travaillé : une tige composite
+
+Une tige de longueur $L=3$ est composée de trois portions :
+
+$$
+\rho(x)=
+\begin{cases}
+2,&0\leq x<1,\\
+5,&1\leq x<2,\\
+3,&2\leq x\leq3.
+\end{cases}
+$$
+
+On peut écrire
+
+$$
+\rho
+=
+2\mathbf 1_{[0,1)}
++
+5\mathbf 1_{[1,2)}
++
+3\mathbf 1_{[2,3]}.
+$$
+
+Sa masse vaut donc
+
+$$
+M
+=
+2\,\lambda([0,1))
++
+5\,\lambda([1,2))
++
+3\,\lambda([2,3])
+=
+2+5+3
+=
+10.
+$$
+
+La valeur choisie aux interfaces $x=1$ et $x=2$ ne change pas le résultat, car ces points sont de mesure nulle.
+
+## Les fonctions positives : approcher par en dessous
+
+Soit $f:X\to[0,+\infty]$ une fonction mesurable. On considère toutes les fonctions simples positives $s$ telles que
+
+$$
+0\leq s\leq f.
+$$
+
+L’intégrale de Lebesgue de $f$ est définie par
+
+$$
+\int_X f\,d\mu
+=
+\sup
+\left\{
+\int_X s\,d\mu
+\; ;\;
+s\text{ simple mesurable et }0\leq s\leq f
+\right\}.
+$$
+
+Cette définition mérite d’être lue lentement.
+
+On ne cherche pas d’abord une primitive. On ne découpe pas nécessairement l’axe des positions en intervalles égaux. On remplace $f$ par des fonctions à étages dont on sait calculer exactement l’intégrale, puis on prend la meilleure approximation par en dessous.
+
+Une fonction positive mesurable peut être approchée par une suite croissante de fonctions simples :
+
+$$
+0\leq s_1\leq s_2\leq\cdots\leq f,
+\qquad
+s_n(x)\longrightarrow f(x).
+$$
+
+L’intégrale est alors la limite croissante
+
+$$
+\int_X f\,d\mu
+=
+\lim_{n\to\infty}\int_X s_n\,d\mu.
+$$
+
+## Les fonctions signées et complexes
+
+Pour une fonction réelle $f$, on définit ses parties positive et négative :
+
+$$
+f^+(x)=\max(f(x),0),
+\qquad
+f^-(x)=\max(-f(x),0).
+$$
+
+Alors
+
+$$
+f=f^+-f^-,
+\qquad
+|f|=f^++f^-.
+$$
+
+Si
+
+$$
+\int_X f^+\,d\mu<+\infty
+\qquad\text{et}\qquad
+\int_X f^-\,d\mu<+\infty,
+$$
+
+on définit
+
+$$
+\int_X f\,d\mu
+=
+\int_X f^+\,d\mu
+-
+\int_X f^-\,d\mu.
+$$
+
+La condition équivalente est
+
+$$
+\int_X|f|\,d\mu<+\infty.
+$$
+
+On dit alors que $f$ est **intégrable**.
+
+Pour une fonction complexe $f=u+iv$, on pose
+
+$$
+\int_X f\,d\mu
+=
+\int_Xu\,d\mu
++
+i\int_Xv\,d\mu,
+$$
+
+à condition que $u$ et $v$ soient intégrables.
+
+::: {.callout-warning title="Pourquoi ne pas autoriser immédiatement $+\infty-\infty$ ?"}
+Une fonction positive peut avoir une intégrale infinie sans contradiction. Mais, pour une fonction signée, l’expression
+
+$$
++\infty-\infty
+$$
+
+n’a pas de valeur définie. Des réarrangements différents peuvent produire des réponses différentes.
+
+L’intégrabilité absolue évite cette ambiguïté.
+:::
+
+# Riemann et Lebesgue : deux organisations du même calcul
+
+On résume parfois la différence par le slogan :
+
+> Riemann découpe le domaine ; Lebesgue regroupe les points selon les valeurs de la fonction.
+
+Cette image est utile, à condition de ne pas en faire une opposition trop rigide.
+
+## Le découpage de Riemann
+
+Sur un intervalle $[a,b]$, Riemann choisit une partition
+
+$$
+a=x_0<x_1<\cdots<x_N=b
+$$
+
+et forme des sommes du type
+
+$$
+\sum_{k=1}^{N}
+f(\xi_k)(x_k-x_{k-1}),
+\qquad
+\xi_k\in[x_{k-1},x_k].
+$$
+
+La finesse est organisée selon la position $x$.
+
+## Le découpage de Lebesgue
+
+Lebesgue peut approcher la fonction par tranches de valeurs. Pour un pas $\Delta y$, on considère des ensembles comme
+
+$$
+A_k
+=
+\{x:k\Delta y\leq f(x)<(k+1)\Delta y\}.
+$$
+
+Une approximation simple est alors
+
+$$
+s(x)
+=
+\sum_k
+k\Delta y\,\mathbf 1_{A_k}(x),
+$$
+
+et son intégrale vaut
+
+$$
+\int_Xs\,d\mu
+=
+\sum_k
+k\Delta y\,\mu(A_k).
+$$
+
+La finesse est organisée selon les valeurs de $f$, tandis que la mesure calcule la taille des régions où ces valeurs sont prises.
+
+## Lebesgue ne remplace pas Riemann dans les cas réguliers
+
+Lorsqu’une fonction est Riemann-intégrable sur un intervalle compact, son intégrale de Lebesgue existe et les deux valeurs coïncident.
+
+Un théorème remarquable précise même la frontière : une fonction bornée sur $[a,b]$ est Riemann-intégrable si et seulement si l’ensemble de ses points de discontinuité est de mesure de Lebesgue nulle.
+
+Ainsi, une fonction avec un nombre fini de sauts ne met pas Riemann en difficulté. L’avantage de Lebesgue se manifeste surtout par :
+
+- la stabilité sous les limites ;
+- le traitement naturel des modifications sur des ensembles nuls ;
+- l’intégration sur des espaces mesurés généraux ;
+- la possibilité d’intégrer par rapport à des mesures singulières ou discrètes.
+
+# Un test extrême : la fonction de Dirichlet
+
+Nous pouvons maintenant revenir à un exemple volontairement pathologique :
+
+$$
+f(x)=\mathbf 1_{\mathbb Q}(x)
+\qquad\text{sur }[0,1].
+$$
+
+Tout intervalle contient des rationnels et des irrationnels. Les sommes inférieures de Riemann valent donc $0$, tandis que les sommes supérieures valent $1$. La fonction n’est pas Riemann-intégrable.
+
+Mais $\mathbb Q\cap[0,1]$ est dénombrable, donc de mesure de Lebesgue nulle. Par conséquent,
+
+$$
+f=0
+\qquad\text{presque partout},
+$$
+
+et
+
+$$
+\int_0^1\mathbf 1_{\mathbb Q}(x)\,dx
+=
+\lambda(\mathbb Q\cap[0,1])
+=
+0.
+$$
+
+Cet exemple ne constitue pas la raison physique d’introduire Lebesgue. Il sert de test de cohérence : la théorie reconnaît qu’une fonction peut être discontinue en tout point tout en étant nulle presque partout du point de vue de la mesure.
+
+# Intégrer par rapport à une mesure générale
+
+Une fois la mesure choisie, l’intégrale dépend autant de $\mu$ que de la fonction $f$.
+
+Pour la mesure mixte
+
+$$
+\mu
+=
+\rho(x)\,dx
++
+m\,\delta_{x_0},
+$$
+
+on obtient
+
+$$
+\int_X f\,d\mu
+=
+\int_X f(x)\rho(x)\,dx
++
+m f(x_0).
+$$
+
+Cette formule rassemble une contribution continue et une contribution ponctuelle.
+
+Elle permet par exemple de calculer l’énergie potentielle d’un système constitué d’un milieu réparti et d’une particule ponctuelle dans un potentiel $V$ :
+
+$$
+E
+=
+\int_XV(x)\rho(x)\,dx
++
+mV(x_0).
+$$
+
+La mesure choisie encode donc **où se trouve la quantité physique** ; la fonction intégrée encode **quelle observable est évaluée sur cette quantité**.
+
+::: {.callout-tip title="Deux rôles à ne pas confondre"}
+Dans
+
+$$
+\int_X f\,d\mu,
+$$
+
+- $\mu$ décrit la manière dont le poids, la masse ou la probabilité est réparti ;
+- $f$ décrit la valeur de l’observable en chaque état.
+
+Changer $f$ et changer $\mu$ sont deux opérations conceptuellement différentes.
+:::
+
+# Les théorèmes de convergence deviennent lisibles
+
+La fiche précédente a montré que l’écriture
+
+$$
+\lim_{n\to\infty}\int f_n\,d\mu
+\stackrel{?}{=}
+\int\lim_{n\to\infty}f_n\,d\mu
+$$
+
+est dangereuse.
+
+La construction de Lebesgue permet maintenant de comprendre les hypothèses qui rendent ce passage légitime.
+
+## Convergence monotone : ajouter sans jamais retirer
+
+Soit $(f_n)$ une suite de fonctions mesurables positives telle que
+
+$$
+f_1\leq f_2\leq\cdots
+$$
+
+et
+
+$$
+f_n(x)\longrightarrow f(x).
+$$
+
+Le théorème de convergence monotone affirme que
+
+$$
+\int_X f_n\,d\mu
+\longrightarrow
+\int_X f\,d\mu.
+$$
+
+On peut écrire
+
+$$
+\int_X f\,d\mu
+=
+\sup_n\int_Xf_n\,d\mu.
+$$
+
+L’intuition est simple : chaque approximation ajoute de la quantité sans en retirer ailleurs. Aucune annulation cachée ne peut fausser la limite.
+
+Ce théorème n’est pas seulement compatible avec la définition de l’intégrale positive : il en exprime la logique profonde.
+
+## Le lemme de Fatou : ce qui subsiste sans domination
+
+Pour une suite $(f_n)$ de fonctions mesurables positives,
+
+$$
+\int_X\liminf_{n\to\infty}f_n\,d\mu
+\leq
+\liminf_{n\to\infty}\int_Xf_n\,d\mu.
+$$
+
+L’inégalité indique qu’une partie de la quantité peut s’échapper dans la limite, mais qu’une quantité positive ne peut pas apparaître gratuitement du côté gauche.
+
+Fatou fournit souvent une estimation lorsque l’égalité complète est hors de portée.
+
+## Convergence dominée : empêcher les pics incontrôlés
+
+Supposons que
+
+$$
+f_n(x)\longrightarrow f(x)
+$$
+
+presque partout et qu’il existe une fonction intégrable $g$ telle que
+
+$$
+|f_n(x)|\leq g(x)
+$$
+
+pour tout $n$ et presque tout $x$.
+
+Alors
+
+$$
+\int_X|f_n-f|\,d\mu
+\longrightarrow0,
+$$
+
+et en particulier
+
+$$
+\int_Xf_n\,d\mu
+\longrightarrow
+\int_Xf\,d\mu.
+$$
+
+La fonction $g$ impose une enveloppe intégrable commune. Elle interdit qu’une masse finie soit cachée dans des pics de plus en plus hauts et de plus en plus étroits.
+
+La suite
+
+$$
+\rho_n=n\mathbf 1_{[0,1/n]}
+$$
+
+ne peut pas être dominée par une même fonction intégrable. C’est précisément pourquoi la convergence presque partout vers zéro ne suffit pas à conserver son intégrale.
+
+### Une propriété physique de l’intégrabilité
+
+Si $f\in L^1(\mu)$, alors les ensembles de très petite mesure portent une quantité intégrée très petite : pour tout $\varepsilon>0$, il existe $\delta>0$ tel que
+
+$$
+\mu(A)<\delta
+\quad\Longrightarrow\quad
+\int_A|f|\,d\mu<\varepsilon.
+$$
+
+Cette propriété est appelée **continuité absolue de l’intégrale**.
+
+Pour une densité intégrable fixée, une région de volume suffisamment petit ne peut donc contenir une quantité macroscopique. Les suites concentrantes contournent cette propriété parce que la densité change avec $n$ et devient de plus en plus grande.
+
+# Exemple travaillé : des histogrammes aux densités
+
+Supposons qu’une expérience répartisse les valeurs d’une grandeur $x$ dans des classes
+
+$$
+I_1,\ldots,I_N.
+$$
+
+Si $p_k$ est la fréquence observée dans la classe $I_k$, on construit une densité en escalier
+
+$$
+h_N(x)
+=
+\sum_{k=1}^{N}
+\frac{p_k}{\lambda(I_k)}
+\mathbf 1_{I_k}(x).
+$$
+
+Alors
+
+$$
+\int_{I_k}h_N(x)\,dx=p_k
+$$
+
+et
+
+$$
+\int_{\mathbb R}h_N(x)\,dx
+=
+\sum_{k=1}^{N}p_k
+=
+1.
+$$
+
+L’histogramme est donc une fonction simple normalisée. Lorsque les classes sont affinées, on espère qu’il approche une densité limite.
+
+Mais la donnée physique fondamentale reste la probabilité attribuée à chaque région :
+
+$$
+\mathbb P(A).
+$$
+
+La densité $p(x)$, lorsqu’elle existe, est une représentation de cette mesure :
+
+$$
+\mathbb P(A)
+=
+\int_Ap(x)\,dx.
+$$
+
+Cette distinction prépare la physique statistique : certaines lois ont une densité continue, d’autres sont discrètes, et d’autres encore mélangent les deux.
+
+# Ce que la mesure rend possible au-delà de la droite réelle
+
+La construction précédente ne dépend pas essentiellement de l’intervalle $[0,1]$.
+
+On peut intégrer sur :
+
+- un domaine de $\mathbb R^3$ ;
+- une surface munie de son aire ;
+- un espace des phases ;
+- un ensemble dénombrable d’états ;
+- un espace de configurations ;
+- un espace de résultats expérimentaux.
+
+La question n’est plus « quelle est la variable $x$ ? », mais :
+
+> Quel est l’espace des états, quels événements y sont mesurables et quelle mesure décrit la quantité physique pertinente ?
+
+Ce cadre sera repris sous plusieurs formes :
+
+- en probabilités, avec une mesure normalisée ;
+- en physique statistique, avec des mesures sur l’espace des phases ;
+- en mécanique quantique, avec des probabilités associées aux résultats de mesure ;
+- dans les milieux continus, avec des densités volumiques, surfaciques ou linéiques ;
+- dans l’étude des sources singulières, avec des mesures ponctuelles ou concentrées sur des sous-variétés.
+
+# Pourquoi cette théorie est apparue historiquement
+
+L’intégration n’est pas née d’un seul geste. Elle s’est transformée chaque fois que les objets à mesurer devenaient plus irréguliers ou que les passages à la limite exigeaient davantage de stabilité.
+
+## Des aires aux sommes infinies
+
+Depuis l’Antiquité, le calcul des aires et des volumes repose sur des approximations par des figures plus simples. La méthode d’exhaustion consiste déjà à encadrer une grandeur par des suites de quantités calculables.
+
+Au XVIIe siècle, le calcul infinitésimal relie les problèmes d’aire, de vitesse et de variation. L’intégrale acquiert une relation systématique avec la dérivée, mais la notion de fonction et les conditions de validité restent encore éloignées de leur formulation moderne.
+
+## Riemann : intégrer par subdivisions du domaine
+
+Au XIXe siècle, Bernhard Riemann formalise l’intégration par partitions de l’intervalle. Sa construction convient remarquablement aux fonctions régulières et reste idéale pour de nombreux calculs élémentaires.
+
+Mais l’analyse considère progressivement des suites de fonctions dont les limites sont plus irrégulières que les fonctions de départ. Les ensembles de discontinuités, les limites point par point et les échanges entre limite et intégrale deviennent des problèmes centraux.
+
+## Jordan et la mesure des ensembles
+
+Camille Jordan développe à la fin du XIXe siècle une notion de contenu adaptée aux ensembles bornés dont la frontière est suffisamment régulière. Cette théorie clarifie le lien entre la géométrie d’un ensemble et son intégrabilité au sens de Riemann.
+
+Elle reste toutefois fondée sur des approximations finies et se comporte mal sous certaines opérations dénombrables. Or les limites de l’analyse produisent naturellement des unions et intersections infinies.
+
+## Borel : organiser les ensembles par opérations dénombrables
+
+Émile Borel étudie les ensembles obtenus à partir des intervalles ouverts par compléments et unions dénombrables. Cette organisation fournit la tribu borélienne et prépare une notion de mesure compatible avec les limites.
+
+Le passage du fini au dénombrable est essentiel : une théorie conçue pour l’analyse doit rester stable lorsque l’on prend la limite d’une suite d’ensembles.
+
+## Lebesgue : reconstruire l’intégrale à partir de la mesure
+
+Dans sa thèse de 1902, Henri Lebesgue développe une intégration fondée sur la mesure des ensembles de niveaux. Son objectif n’est pas seulement d’intégrer quelques fonctions supplémentaires. Il veut obtenir une intégrale mieux adaptée aux limites de suites de fonctions.
+
+Ce déplacement rend naturels :
+
+- les ensembles de mesure nulle ;
+- l’égalité presque partout ;
+- l’approximation par fonctions simples ;
+- les théorèmes de convergence monotone et dominée.
+
+La théorie permet de conserver l’information globale pertinente tout en tolérant une grande irrégularité ponctuelle.
+
+## Radon et l’intégration par rapport à des mesures générales
+
+Johann Radon étend au début du XXe siècle l’intégration à des fonctionnelles définies sur les fonctions continues et à des mesures sur des espaces plus généraux. La mesure cesse définitivement d’être seulement un autre nom du volume euclidien.
+
+Cette extension est décisive pour la physique : masses ponctuelles, charges surfaciques, probabilités et distributions de matière peuvent être traitées dans un langage commun.
+
+## Kolmogorov : les probabilités deviennent une théorie de la mesure
+
+En 1933, Andreï Kolmogorov formule les probabilités sur un espace mesuré normalisé. Les événements sont des ensembles mesurables, les probabilités sont leurs mesures et les espérances sont des intégrales.
+
+La théorie de la mesure devient ainsi le socle commun de l’analyse et des probabilités modernes.
+
+::: {.callout-note title="Repères historiques"}
+- B. Riemann, mémoire d’habilitation, 1854.
+- C. Jordan, *Cours d’analyse de l’École polytechnique*, fin du XIXe siècle.
+- É. Borel, travaux sur la mesure des ensembles de nombres, 1898.
+- H. Lebesgue, *Intégrale, longueur, aire*, thèse, 1902.
+- J. Radon, travaux sur les fonctionnelles linéaires et les mesures, 1913.
+- A. Kolmogorov, *Grundbegriffe der Wahrscheinlichkeitsrechnung*, 1933.
+
+Ces dates donnent des jalons, non une succession isolée d’inventions. La théorie moderne résulte d’un réseau de problèmes portant sur les ensembles, les fonctions, les limites et les probabilités.
+:::
+
+# Pièges fréquents
+
+::: {.callout-warning title="1. Croire que Lebesgue est nécessaire dès qu’une fonction a un saut"}
+Une fonction constante par morceaux avec un nombre fini de sauts est généralement Riemann-intégrable. Le gain principal de Lebesgue est la stabilité sous les limites et la généralité de la mesure, non le simple traitement des discontinuités ordinaires.
+:::
+
+::: {.callout-warning title="2. Confondre mesure et densité"}
+Une densité $\rho$ permet de construire une mesure $\rho(x)\,dx$, mais toute mesure ne possède pas une densité par rapport au volume. La mesure de Dirac en est l’exemple fondamental.
+:::
+
+::: {.callout-warning title="3. Oublier de préciser la mesure"}
+L’expression
+
+$$
+\int_Xf
+$$
+
+est incomplète lorsque plusieurs mesures sont possibles. La même fonction peut avoir des intégrales différentes selon que l’on utilise le volume, le comptage, une probabilité ou une mesure ponctuelle.
+:::
+
+::: {.callout-warning title="4. Penser que presque partout signifie partout"}
+Deux représentants égaux presque partout peuvent différer sur un ensemble non vide. Une propriété ponctuelle, comme la continuité en un point, ne se déduit pas automatiquement d’une égalité presque partout.
+:::
+
+::: {.callout-warning title="5. Croire qu’un événement de mesure nulle est impossible"}
+La mesure nulle exprime une petitesse relative à la mesure choisie. Elle ne signifie pas nécessairement contradiction logique ni absence de réalisation.
+:::
+
+::: {.callout-warning title="6. Appliquer la convergence dominée avec une domination dépendant de $n$"}
+Il faut une seule fonction $g\in L^1$ telle que $|f_n|\leq g$ pour toute la suite. Une famille d’enveloppes $g_n$ ne suffit pas.
+:::
+
+::: {.callout-warning title="7. Manipuler $+\infty-\infty$"}
+Pour une fonction signée, l’intégrale n’est définie sans ambiguïté que si les parties positive et négative ne sont pas simultanément infinies. L’intégrabilité absolue est la condition sûre.
+:::
+
+# Mini-lab : construire une intégrale par fonctions simples
+
+Le mini-lab suivant visualise une fonction positive et des approximations à étages obtenues en quantifiant ses valeurs. Il ne cherche pas à améliorer la résolution spatiale : il construit des fonctions simples par en dessous, comme dans la définition de l’intégrale de Lebesgue.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0.0, 1.0, 2000)
+
+f = (
+    0.4
+    + 1.6 * np.exp(-80.0 * (x - 0.28) ** 2)
+    + 0.9 * (x > 0.62)
+)
+
+plt.figure(figsize=(8, 5))
+plt.plot(x, f, linewidth=2.5, label=r"$f$")
+
+for levels in [2, 4, 8, 16]:
+    step = f.max() / levels
+    simple = step * np.floor(f / step)
+    plt.step(
+        x,
+        simple,
+        where="mid",
+        alpha=0.65,
+        label=f"{levels} niveaux",
+    )
+
+plt.xlabel("x")
+plt.ylabel("densité")
+plt.title("Approximation par fonctions simples")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+Pour chaque nombre de niveaux, l’approximation $s_N$ vérifie
+
+$$
+0\leq s_N\leq f.
+$$
+
+Lorsque le nombre de niveaux augmente, les intégrales
+
+$$
+\int_0^1s_N(x)\,dx
+$$
+
+croissent vers
+
+$$
+\int_0^1f(x)\,dx.
+$$
+
+Le point important est conceptuel : les marches sont définies par les **valeurs** de la fonction, et leurs supports sont des ensembles mesurables.
+
+# Ce qu’il faut retenir
+
+La théorie de la mesure inverse l’ordre naïf des questions.
+
+On ne commence pas par demander comment calculer l’aire sous une fonction quelconque. On commence par déterminer :
+
+1. quels ensembles représentent des régions ou des événements admissibles ;
+2. comment leur attribuer une taille additive ;
+3. quelles fonctions transforment les ensembles mesurables en ensembles mesurables ;
+4. comment intégrer d’abord les indicatrices, puis les fonctions simples, positives et enfin signées.
+
+Une mesure peut décrire :
+
+- un volume ;
+- une masse répartie ;
+- un comptage discret ;
+- une probabilité ;
+- une quantité concentrée en un point.
+
+L’intégrale
+
+$$
+\int_Xf\,d\mu
+$$
+
+additionne alors les valeurs de l’observable $f$ selon la répartition encodée par $\mu$.
+
+> **Lebesgue ne cherche pas seulement à intégrer davantage de fonctions. Il construit une intégrale capable de vivre avec les ensembles négligeables, les mesures générales et les passages à la limite.**
+
+# Vers les autres fiches
+
+Cette fiche s’insère entre la notion de convergence et la géométrie des espaces de fonctions :
+
+- [Passer à la limite](Convergences_en_analyse.qmd), pour comprendre pourquoi l’échange entre limite et intégrale exige des hypothèses ;
+- [Mesurer l’écart](Espaces_Lp.qmd), où l’intégrale de $|f|^p$ devient une norme et où les fonctions égales presque partout sont identifiées ;
+- **Probabilités et variables aléatoires**, où une probabilité est une mesure normalisée et une espérance une intégrale ;
+- **Mesures singulières et sources ponctuelles**, pour comparer la mesure de Dirac aux objets plus généraux agissant sur des fonctions tests ;
+- **Intégration dans $\mathbb R^n$**, pour relier mesure, changement de variables, jacobiens et géométrie des domaines.
+
+::: {.callout-tip title="Question à emporter"}
+Lorsqu’une expression physique contient une intégrale, demandez non seulement :
+
+> Quelle fonction est intégrée ?
+
+mais aussi :
+
+> **Quelle mesure décrit la manière dont la quantité est répartie ?**
+
+C’est souvent dans cette seconde question que se cache la véritable structure du problème.
+:::
+
+# Sources et prolongements
+
+- [Page officielle du cours « Mathématiques pour physiciens » — ENS-PSL](https://www.phys.ens.psl.eu/fr/cours/mathematiques-pour-physiciens)
+- Bernhard Riemann, mémoire d’habilitation, 1854.
+- Camille Jordan, *Cours d’analyse de l’École polytechnique*.
+- Émile Borel, *Leçons sur la théorie des fonctions*, 1898.
+- Henri Lebesgue, *Intégrale, longueur, aire*, 1902.
+- Johann Radon, « Theorie und Anwendungen der absolut additiven Mengenfunktionen », 1913.
+- Andreï Kolmogorov, *Grundbegriffe der Wahrscheinlichkeitsrechnung*, 1933.

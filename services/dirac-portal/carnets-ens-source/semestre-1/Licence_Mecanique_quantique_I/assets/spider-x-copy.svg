@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-labelledby="title desc">
+  <title id="title">Le spider X copie la base plus moins</title>
+  <desc id="desc">Un nœud rouge avec une entrée et deux sorties représente delta X. Il copie les états plus et moins.</desc>
+  <rect width="1000" height="380" fill="white"/>
+  <style>text{font-family:Arial,sans-serif;fill:#111}.label{font-size:25px}.small{font-size:21px}.wire{stroke:#222;stroke-width:4}.spider{fill:#df5a64;stroke:#8f1f28;stroke-width:4}.hbox{fill:#f3d76b;stroke:#8a741d;stroke-width:3}</style>
+  <text x="35" y="45" class="label">δX : la même structure dans la base X</text>
+  <line x1="90" y1="185" x2="430" y2="185" class="wire"/>
+  <circle cx="500" cy="185" r="42" class="spider"/>
+  <line x1="542" y1="185" x2="650" y2="120" class="wire"/>
+  <line x1="542" y1="185" x2="650" y2="250" class="wire"/>
+  <text x="95" y="165" class="small">|±⟩</text>
+  <text x="675" y="125" class="small">|±⟩</text>
+  <text x="675" y="255" class="small">|±⟩</text>
+  <text x="35" y="315" class="label">δX|+⟩ = |++⟩,   δX|−⟩ = |−−⟩</text>
+  <text x="35" y="355" class="small">Algébriquement : δX = (H⊗H) δZ H.</text>
+</svg>

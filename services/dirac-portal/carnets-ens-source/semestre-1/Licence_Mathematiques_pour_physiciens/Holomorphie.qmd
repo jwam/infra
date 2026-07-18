@@ -1,0 +1,725 @@
+---
+title: 'Holomorphie'
+subtitle: 'Quand dériver devient extraordinairement rigide'
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+
+> **Idée directrice.** Une fonction de variable complexe n’est pas simplement une fonction de deux variables réelles. Exiger qu’elle soit dérivable de manière indépendante de la direction d’approche impose une structure si rigide que dérivabilité, intégration, séries entières et géométrie deviennent intimement liées.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Nous voudrions définir une dérivée complexe par le quotient
+
+$$
+\frac{f(z+h)-f(z)}{h}.
+$$
+
+Le danger est que $h$ peut tendre vers zéro selon une infinité de directions dans le plan. Pour que la limite soit unique, les variations selon les directions réelle et imaginaire doivent être compatibles. Les équations de Cauchy-Riemann expriment cette compatibilité.
+:::
+
+# Le plan complexe comme espace géométrique
+
+## Deux lectures d’un nombre complexe
+
+Un nombre complexe
+
+$$
+z=x+iy
+$$
+
+peut être vu comme :
+
+- un point $(x,y)$ du plan réel ;
+- un nombre sur lequel multiplication et division sont définies ;
+- une amplitude accompagnée d’une phase :
+
+$$
+z=re^{i\theta}.
+$$
+
+La multiplication par $z$ combine une dilatation de facteur $r$ et une rotation d’angle $\theta$.
+
+## Une fonction complexe est une application du plan vers le plan
+
+Écrivons
+
+$$
+f(z)=u(x,y)+iv(x,y).
+$$
+
+Alors
+
+$$
+f:\mathbb R^2\to\mathbb R^2,
+$$
+
+avec
+
+$$
+(x,y)\longmapsto(u(x,y),v(x,y)).
+$$
+
+Elle possède donc, si elle est différentiable au sens réel, une jacobienne
+
+$$
+J_f=
+\begin{pmatrix}
+u_x&u_y\\
+v_x&v_y
+\end{pmatrix}.
+$$
+
+La dérivabilité complexe exigera que cette application linéaire locale soit elle-même une multiplication complexe.
+
+# Dérivabilité complexe
+
+## Définition
+
+On dit que $f$ est dérivable en $z_0$ si la limite
+
+$$
+\boxed{
+f'(z_0)
+=
+\lim_{h\to0}
+\frac{f(z_0+h)-f(z_0)}{h}
+}
+$$
+
+existe dans $\mathbb C$.
+
+La limite doit être la même quelle que soit la direction selon laquelle $h$ tend vers zéro.
+
+## Première contrainte : approche horizontale
+
+Prenons $h\in\mathbb R$. Alors
+
+$$
+\frac{f(z+h)-f(z)}{h}
+=
+\frac{u(x+h,y)-u(x,y)}h
++i\frac{v(x+h,y)-v(x,y)}h.
+$$
+
+Si la limite existe,
+
+$$
+f'(z)=u_x+iv_x.
+$$
+
+## Deuxième contrainte : approche verticale
+
+Prenons $h=ik$ avec $k\in\mathbb R$. Alors
+
+$$
+\frac{f(z+ik)-f(z)}{ik}
+=
+\frac1i
+\left[
+\frac{u(x,y+k)-u(x,y)}k
++i\frac{v(x,y+k)-v(x,y)}k
+\right].
+$$
+
+Comme $1/i=-i$,
+
+$$
+f'(z)=v_y-iu_y.
+$$
+
+Pour que les deux expressions coïncident,
+
+$$
+\boxed{
+u_x=v_y,
+\qquad
+u_y=-v_x.
+}
+$$
+
+Ce sont les équations de Cauchy-Riemann.
+
+# Interprétation linéaire des équations de Cauchy-Riemann
+
+## La multiplication complexe comme matrice
+
+Multiplier par
+
+$$
+a+ib
+$$
+
+correspond, dans $\mathbb R^2$, à la matrice
+
+$$
+\begin{pmatrix}
+a&-b\\
+b&a
+\end{pmatrix}.
+$$
+
+Si les équations de Cauchy-Riemann sont satisfaites,
+
+$$
+J_f
+=
+\begin{pmatrix}
+u_x&-v_x\\
+v_x&u_x
+\end{pmatrix}.
+$$
+
+La différentielle réelle est donc exactement la multiplication par
+
+$$
+f'(z)=u_x+iv_x.
+$$
+
+## Conséquence géométrique locale
+
+Si $f'(z_0)\neq0$, la différentielle locale est une rotation-dilatation. Elle conserve donc les angles orientés au premier ordre.
+
+Une fonction holomorphe de dérivée non nulle est **conforme** localement.
+
+::: {.callout-warning title="Conforme ne signifie pas isométrique"}
+Les angles sont conservés, mais les longueurs sont généralement multipliées par $|f'(z_0)|$.
+:::
+
+# Exemples et contre-exemples
+
+## Polynômes
+
+Pour
+
+$$
+f(z)=z^n,
+$$
+
+les règles algébriques ordinaires donnent
+
+$$
+f'(z)=nz^{n-1}.
+$$
+
+Les polynômes sont holomorphes sur tout $\mathbb C$ : ils sont **entiers**.
+
+## Exponentielle
+
+Définie par la série
+
+$$
+e^z=\sum_{n=0}^\infty\frac{z^n}{n!},
+$$
+
+elle vérifie
+
+$$
+\frac{d}{dz}e^z=e^z.
+$$
+
+Pour $z=x+iy$,
+
+$$
+e^z=e^x(\cos y+i\sin y).
+$$
+
+## Conjugaison
+
+Considérons
+
+$$
+f(z)=\overline z=x-iy.
+$$
+
+Alors
+
+$$
+u=x,
+\qquad v=-y.
+$$
+
+On a
+
+$$
+u_x=1,
+\qquad v_y=-1,
+$$
+
+et les équations de Cauchy-Riemann échouent. La conjugaison n’est dérivable nulle part au sens complexe.
+
+## Module carré
+
+Pour
+
+$$
+f(z)=|z|^2=x^2+y^2,
+$$
+
+les équations de Cauchy-Riemann ne sont satisfaites qu’en $z=0$. La fonction est dérivable en ce point, mais n’est holomorphe sur aucun voisinage de l’origine.
+
+::: {.callout-note title="Dérivable en un point ou holomorphe ?"}
+Être dérivable en un point est une propriété ponctuelle. Être holomorphe signifie être dérivable dans un voisinage ouvert. La théorie puissante commence avec l’holomorphie.
+:::
+
+# Dérivées de Wirtinger
+
+On définit
+
+$$
+\frac{\partial}{\partial z}
+=
+\frac12\left(
+\frac{\partial}{\partial x}
+-i\frac{\partial}{\partial y}
+\right),
+$$
+
+et
+
+$$
+\frac{\partial}{\partial\overline z}
+=
+\frac12\left(
+\frac{\partial}{\partial x}
++i\frac{\partial}{\partial y}
+\right).
+$$
+
+Pour une fonction $C^1$,
+
+$$
+\boxed{
+f\text{ holomorphe}
+\iff
+\frac{\partial f}{\partial\overline z}=0.
+}
+$$
+
+Cette notation sépare la dépendance holomorphe en $z$ de la dépendance antiholomorphe en $\overline z$.
+
+# Parties réelle et imaginaire : fonctions harmoniques
+
+Si
+
+$$
+f=u+iv
+$$
+
+est holomorphe et suffisamment régulière, alors les équations de Cauchy-Riemann donnent
+
+$$
+u_x=v_y,
+\qquad u_y=-v_x.
+$$
+
+En dérivant,
+
+$$
+u_{xx}=v_{yx},
+$$
+
+$$
+u_{yy}=-v_{xy}.
+$$
+
+Comme les dérivées croisées commutent,
+
+$$
+\boxed{\Delta u=u_{xx}+u_{yy}=0.}
+$$
+
+De même,
+
+$$
+\boxed{\Delta v=0.}
+$$
+
+Les parties réelle et imaginaire d’une fonction holomorphe sont harmoniques.
+
+## Harmonique conjuguée
+
+Si $u$ est harmonique sur un domaine simplement connexe, on peut souvent chercher $v$ tel que
+
+$$
+v_y=u_x,
+\qquad
+v_x=-u_y.
+$$
+
+Alors $f=u+iv$ est holomorphe.
+
+## Exemple
+
+Prenons
+
+$$
+u(x,y)=x^2-y^2.
+$$
+
+On a
+
+$$
+\Delta u=2-2=0.
+$$
+
+Les équations de Cauchy-Riemann imposent
+
+$$
+v_y=2x,
+\qquad
+v_x=2y.
+$$
+
+Une solution est
+
+$$
+v(x,y)=2xy+C.
+$$
+
+Ainsi,
+
+$$
+f(z)=z^2+iC.
+$$
+
+# Intégrales le long d’un chemin
+
+## Définition
+
+Soit un chemin $C^1$ par morceaux
+
+$$
+\gamma:[a,b]\to\mathbb C.
+$$
+
+On définit
+
+$$
+\boxed{
+\int_\gamma f(z)\,dz
+=
+\int_a^b f(\gamma(t))\gamma'(t)\,dt.
+}
+$$
+
+L’intégrale dépend en général du chemin.
+
+## Exemple direct
+
+Pour le segment de $0$ à $1+i$,
+
+$$
+\gamma(t)=t(1+i),
+\qquad0\leq t\leq1.
+$$
+
+Alors
+
+$$
+\int_\gamma z\,dz
+=
+\int_0^1t(1+i)(1+i)dt.
+$$
+
+Comme
+
+$$
+(1+i)^2=2i,
+$$
+
+on obtient
+
+$$
+\int_\gamma z\,dz
+=2i\int_0^1t\,dt=i.
+$$
+
+Ce résultat coïncide avec
+
+$$
+\frac12(1+i)^2=i,
+$$
+
+car $z$ possède la primitive $z^2/2$.
+
+# Primitives et indépendance du chemin
+
+Si $F'=f$, alors
+
+$$
+\int_\gamma f(z)dz
+=
+F(\gamma(b))-F(\gamma(a)).
+$$
+
+L’intégrale ne dépend que des extrémités.
+
+Sur un domaine approprié, les propriétés suivantes sont liées :
+
+- $f$ possède une primitive ;
+- les intégrales sur les lacets sont nulles ;
+- les intégrales sont indépendantes du chemin.
+
+Le problème est donc de savoir quand une fonction holomorphe possède une primitive.
+
+# Théorème de Cauchy
+
+Dans une version classique : si $f$ est holomorphe sur un domaine simplement connexe $\Omega$, alors pour tout lacet fermé $\gamma$ dans $\Omega$,
+
+$$
+\boxed{
+\oint_\gamma f(z)dz=0.
+}
+$$
+
+Cette annulation est extraordinairement forte. Elle ne découle pas d’une petite astuce de calcul : elle est une conséquence globale de l’holomorphie.
+
+## Une intuition par Green
+
+Écrivons
+
+$$
+f=u+iv,
+\qquad dz=dx+i\,dy.
+$$
+
+Alors
+
+$$
+f\,dz
+=(u\,dx-v\,dy)+i(v\,dx+u\,dy).
+$$
+
+Le théorème de Green transforme l’intégrale sur le bord en intégrales de dérivées dans le domaine. Les équations de Cauchy-Riemann les annulent.
+
+Cette preuve demande des hypothèses de régularité et une géométrie simple du domaine, mais elle révèle le mécanisme.
+
+# Formule intégrale de Cauchy
+
+Si $f$ est holomorphe sur un domaine contenant un disque fermé et si $z_0$ est à l’intérieur du contour $\gamma$, alors
+
+$$
+\boxed{
+f(z_0)
+=
+\frac1{2\pi i}
+\oint_\gamma
+\frac{f(z)}{z-z_0}\,dz.
+}
+$$
+
+La valeur au centre est entièrement déterminée par les valeurs sur le bord.
+
+::: {.callout-important title="Une rigidité non réelle"}
+Pour une fonction réelle lisse, connaître les valeurs sur le bord d’un domaine ne détermine pas en général toutes les valeurs intérieures. Pour une fonction holomorphe, la formule de Cauchy impose une contrainte globale.
+:::
+
+## Formules pour les dérivées
+
+En dérivant sous l’intégrale,
+
+$$
+\boxed{
+f^{(n)}(z_0)
+=
+\frac{n!}{2\pi i}
+\oint_\gamma
+\frac{f(z)}{(z-z_0)^{n+1}}\,dz.
+}
+$$
+
+Une fonction holomorphe possède donc automatiquement des dérivées de tout ordre.
+
+# Holomorphie implique analyticité
+
+La formule de Cauchy permet de développer $f$ autour de $z_0$ :
+
+$$
+\boxed{
+f(z)
+=
+\sum_{n=0}^\infty
+\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n
+}
+$$
+
+à l’intérieur du disque allant jusqu’à la singularité la plus proche.
+
+En analyse réelle, une fonction peut être $C^\infty$ sans être égale à sa série de Taylor. En analyse complexe, l’holomorphie force l’analyticité.
+
+# Théorème d’identité et prolongement analytique
+
+Si deux fonctions holomorphes coïncident sur un ensemble ayant un point d’accumulation intérieur, alors elles coïncident partout sur la composante connexe du domaine.
+
+En particulier, une fonction holomorphe qui possède une infinité de zéros s’accumulant à l’intérieur du domaine est identiquement nulle.
+
+Cette propriété rend possible le prolongement analytique : une fonction définie initialement par une série ou une intégrale sur une région peut parfois être prolongée de manière unique au-delà de cette région.
+
+# Théorème de Liouville et théorème fondamental de l’algèbre
+
+## Liouville
+
+Toute fonction entière bornée est constante.
+
+L’idée vient des estimations de Cauchy : si $|f|\leq M$ sur des cercles de rayon arbitrairement grand,
+
+$$
+|f'(z_0)|\leq\frac MR.
+$$
+
+En faisant $R\to\infty$,
+
+$$
+f'(z_0)=0.
+$$
+
+## Théorème fondamental de l’algèbre
+
+Supposons qu’un polynôme non constant $P$ n’ait aucun zéro. Alors $1/P$ serait entière. Comme $|P(z)|\to\infty$ quand $|z|\to\infty$, la fonction $1/P$ serait bornée, donc constante par Liouville. Contradiction.
+
+Ainsi, tout polynôme complexe non constant possède au moins une racine.
+
+# Singularités déjà visibles
+
+La fonction
+
+$$
+f(z)=\frac1z
+$$
+
+est holomorphe sur $\mathbb C\setminus\{0\}$, mais
+
+$$
+\oint_{|z|=R}\frac{dz}{z}=2\pi i.
+$$
+
+L’annulation de Cauchy échoue parce que le domaine intérieur au contour contient une singularité.
+
+Le carnet suivant étudiera précisément la manière dont une singularité isolée laisse une empreinte mesurable dans une intégrale de contour.
+
+# Applications physiques
+
+## Potentiel électrostatique en deux dimensions
+
+Dans une région sans charge,
+
+$$
+\Delta V=0.
+$$
+
+On peut chercher une fonction holomorphe
+
+$$
+F(z)=V(x,y)+i\Psi(x,y),
+$$
+
+où $V$ et $\Psi$ sont harmoniques conjuguées. Les lignes équipotentielles et les lignes de champ sont orthogonales.
+
+## Écoulement potentiel
+
+Pour un fluide incompressible et irrotationnel en deux dimensions, le potentiel de vitesse et la fonction de courant forment les parties réelle et imaginaire d’un potentiel complexe.
+
+## Transformations conformes
+
+Une transformation holomorphe peut transporter un domaine géométrique compliqué vers un domaine simple tout en préservant localement les angles. Les problèmes de Laplace peuvent alors être résolus dans le domaine transformé.
+
+# Mini-lab : visualiser une transformation complexe
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+lines = np.linspace(-1.5, 1.5, 13)
+t = np.linspace(-1.5, 1.5, 500)
+
+fig, ax = plt.subplots(figsize=(7, 7))
+
+for a in lines:
+    z = t + 1j*a
+    w = z**2
+    ax.plot(w.real, w.imag, linewidth=0.8)
+
+for b in lines:
+    z = b + 1j*t
+    w = z**2
+    ax.plot(w.real, w.imag, linewidth=0.8)
+
+ax.set_aspect("equal")
+ax.set_xlabel("Re(w)")
+ax.set_ylabel("Im(w)")
+ax.set_title("Image d’une grille par $w=z^2$")
+plt.show()
+```
+
+# Synthèse
+
+::: {.callout-important title="À retenir"}
+- La dérivabilité complexe exige une limite indépendante de la direction.
+- Les équations de Cauchy-Riemann caractérisent localement une multiplication complexe.
+- Une fonction holomorphe de dérivée non nulle est conforme.
+- Les parties réelle et imaginaire sont harmoniques.
+- Le théorème de Cauchy annule les intégrales sur les lacets dans un domaine sans singularité.
+- La formule de Cauchy détermine les valeurs et toutes les dérivées à partir du bord.
+- Toute fonction holomorphe est analytique.
+- Les singularités empêchent l’annulation des intégrales de contour.
+:::
+
+# Vers le carnet suivant
+
+[Lire le carnet suivant : Résidus et intégrales complexes](Residus_integrales_complexes.qmd).
+
+Le prochain carnet partira d’un fait surprenant : lorsqu’un contour entoure une singularité isolée, toute l’intégrale dépend d’un seul coefficient du développement local de Laurent.
+
+Ce coefficient est le résidu.
+
+# Exercices guidés
+
+## Exercice 1 — Cauchy-Riemann
+
+Étudier l’holomorphie de
+
+$$
+f(z)=x^2-y^2+i2xy.
+$$
+
+## Exercice 2 — Harmonique conjuguée
+
+Trouver une harmonique conjuguée de
+
+$$
+u(x,y)=e^x\cos y.
+$$
+
+## Exercice 3 — Intégrale de contour
+
+Calculer
+
+$$
+\int_\gamma z^2dz
+$$
+
+entre $0$ et $1+i$ par deux chemins différents.
+
+## Exercice 4 — Formule de Cauchy
+
+Calculer
+
+$$
+\oint_{|z|=2}\frac{e^z}{z-1}dz.
+$$
+
+## Exercice 5 — Liouville
+
+Montrer qu’une fonction entière dont la partie réelle est bornée supérieurement est constante.

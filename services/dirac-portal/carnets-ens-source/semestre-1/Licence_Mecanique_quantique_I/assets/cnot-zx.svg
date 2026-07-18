@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-labelledby="title desc">
+  <title id="title">Décomposition de CNOT avec deux spiders</title>
+  <desc id="desc">Le fil supérieur traverse un spider Z vert, relié verticalement à un spider X rouge sur le fil inférieur. Avec les conventions normalisées, le diagramme vaut CNOT divisé par racine de deux.</desc>
+  <rect width="1000" height="390" fill="white"/>
+  <style>text{font-family:Arial,sans-serif;fill:#111}.label{font-size:25px}.small{font-size:20px}.wire{stroke:#222;stroke-width:4}.z{fill:#50b765;stroke:#1b6b2a;stroke-width:4}.x{fill:#df5a64;stroke:#8f1f28;stroke-width:4}</style>
+  <text x="35" y="45" class="label">Interaction des structures Z et X</text>
+  <line x1="90" y1="135" x2="910" y2="135" class="wire"/>
+  <line x1="90" y1="265" x2="910" y2="265" class="wire"/>
+  <circle cx="500" cy="135" r="38" class="z"/>
+  <circle cx="500" cy="265" r="38" class="x"/>
+  <line x1="500" y1="173" x2="500" y2="227" class="wire"/>
+  <text x="95" y="115" class="small">contrôle</text>
+  <text x="95" y="245" class="small">cible</text>
+  <text x="590" y="335" class="label">CNOT = √2 × ce diagramme</text>
+  <text x="35" y="375" class="small">Le facteur √2 vient du choix d’un Hadamard unitaire et de spiders non normalisés.</text>
+</svg>

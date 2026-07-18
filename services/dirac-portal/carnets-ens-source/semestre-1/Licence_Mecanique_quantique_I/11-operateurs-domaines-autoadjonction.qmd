@@ -1,0 +1,2765 @@
+---
+title: "Opérateurs, domaines et auto-adjonction"
+subtitle: "Une formule différentielle suffit-elle à définir une observable ?"
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 10 · De C^N à l’espace de Hilbert infini](10-hilbert-dimension-infinie.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[12 · Théorème spectral et mesures quantiques →](12-theoreme-spectral-mesures.qmd)
+:::
+::::
+
+# Entrée dans le carnet {.parcours-section data-parcours="commun"}
+
+> **Question directrice**
+>
+> Une formule comme
+> $$
+> -i\hbar\frac{d}{dx}
+> $$
+> suffit-elle à définir l'observable impulsion ?
+
+Le carnet précédent a construit l'espace des états d'une particule sur une droite :
+
+$$
+\mathcal H=L^2(\mathbb R).
+$$
+
+Il a aussi distingué trois objets qu'il ne faut pas confondre :
+
+- le vecteur abstrait $|\psi\rangle$ ;
+- sa représentation en position $\psi(x)$ ;
+- les symboles généralisés $|x\rangle$, qui ne sont pas des vecteurs ordinaires de $L^2$.
+
+Nous voulons maintenant définir correctement les observables de position, d'impulsion et d'énergie. En dimension finie, une matrice agit sur toutes les colonnes de l'espace. Sur $L^2$, cette simplicité disparaît.
+
+La formule
+
+$$
+(P\psi)(x)=-i\hbar\psi'(x)
+$$
+
+soulève immédiatement trois questions :
+
+1. toute fonction de $L^2$ possède-t-elle une dérivée ?
+2. lorsque la dérivée existe, appartient-elle encore à $L^2$ ?
+3. sur un intervalle, que faut-il imposer aux extrémités ?
+
+Ces questions ne sont pas des raffinements secondaires. Elles déterminent l'opérateur, son adjoint, son spectre et la physique qu'il décrit.
+
+La progression sera :
+
+$$
+\boxed{
+\text{translations}
+\longrightarrow
+\text{impulsion comme dérivée}
+\longrightarrow
+\text{non-bornitude}
+\longrightarrow
+\text{domaine}
+\longrightarrow
+\text{adjoint}
+\longrightarrow
+\text{terme de bord}
+\longrightarrow
+\text{auto-adjonction}
+\longrightarrow
+\text{spectre}.
+}
+$$
+
+::: {.callout-important title="L'idée centrale"}
+Un opérateur non borné n'est pas seulement une formule. C'est un triplet :
+
+$$
+\boxed{
+\text{espace de Hilbert}
++
+\text{domaine}
++
+\text{règle d'action}.
+}
+$$
+
+Deux opérateurs peuvent avoir la même expression différentielle et néanmoins être différents parce que leurs domaines ne sont pas les mêmes.
+:::
+
+```{=html}
+<div class="parcours-selector" data-parcours-selector data-default-parcours="complet"><noscript>JavaScript est désactivé : le cours complet reste affiché.</noscript></div>
+```
+
+Le **parcours physique** retient pourquoi les domaines et l’auto-adjonction changent les prédictions. Le **parcours mathématique** construit les adjoints, extensions et conditions aux bords. Le **cours complet** ajoute tous les calculs spectraux et exercices.
+
+## Conventions
+
+Nous utilisons la convention physique :
+
+$$
+\langle\phi|\psi\rangle
+=
+\int \overline{\phi(x)}\psi(x)\,dx
+$$
+
+est antilinéaire en $\phi$ et linéaire en $\psi$.
+
+Sur un intervalle $[0,L]$, $H^1(0,L)$ désigne l'espace des fonctions de $L^2(0,L)$ dont la dérivée faible appartient à $L^2(0,L)$. Ces fonctions possèdent des valeurs aux bords bien définies au sens des traces.
+
+![La même expression locale peut agir sur la droite, un anneau ou un segment. Les conditions globales ne sont pas les mêmes.](assets/11-trois-geometries.png){fig-alt="Trois schémas : une droite entière sans bord, un anneau dont les extrémités sont identifiées et un segment avec deux bords. Sous les trois schémas apparaît l'expression moins i h barre d sur dx." width="95%"}
+
+# 1. Pourquoi l'impulsion s'écrit-elle comme une dérivée ?
+
+La formule
+
+$$
+P=-i\hbar\frac{d}{dx}
+$$
+
+ne doit pas être introduite comme une convention arbitraire. Elle résulte du rôle physique de l'impulsion : **l'impulsion est le générateur des translations spatiales**.
+
+## 1.1 Déplacer un état vers la droite
+
+Soit $\psi(x)$ la représentation en position d'un état. Déplacer tout le paquet d'une distance $a>0$ vers la droite produit la fonction
+
+$$
+(T(a)\psi)(x)=\psi(x-a).
+$$
+
+Le signe peut être vérifié sur un paquet centré en $x=0$. Si $\psi$ est maximale en $0$, alors $T(a)\psi$ est maximale lorsque
+
+$$
+x-a=0,
+$$
+
+c'est-à-dire en $x=a$.
+
+L'opérateur $T(a)$ est unitaire. En effet,
+
+$$
+\begin{aligned}
+\|T(a)\psi\|_2^2
+&=
+\int_{\mathbb R}|\psi(x-a)|^2\,dx.
+\end{aligned}
+$$
+
+En posant $u=x-a$, donc $du=dx$,
+
+$$
+\|T(a)\psi\|_2^2
+=
+\int_{\mathbb R}|\psi(u)|^2\,du
+=
+\|\psi\|_2^2.
+$$
+
+Une translation conserve donc la normalisation et les produits scalaires.
+
+## 1.2 Une petite translation fait apparaître la dérivée
+
+Supposons $\psi$ suffisamment régulière. Pour un petit déplacement $a$,
+
+$$
+\psi(x-a)
+=
+\psi(x)-a\psi'(x)+O(a^2).
+$$
+
+Ainsi,
+
+$$
+T(a)
+=
+I-a\frac{d}{dx}+O(a^2).
+$$
+
+La dérivée apparaît parce qu'elle mesure la variation infinitésimale de la fonction lorsque son argument est déplacé.
+
+## 1.3 Un groupe unitaire continu possède un générateur
+
+Les translations satisfont
+
+$$
+T(a)T(b)=T(a+b),
+\qquad
+T(0)=I,
+\qquad
+T(a)^{-1}=T(-a).
+$$
+
+Elles forment un groupe unitaire continu. Comme pour l'évolution temporelle
+
+$$
+U(t)=e^{-iHt/\hbar},
+$$
+
+on écrit un groupe de translations sous la forme
+
+$$
+\boxed{
+T(a)=e^{-iaP/\hbar},
+}
+$$
+
+où $P$ est son générateur auto-adjoint.
+
+Pour $a$ petit,
+
+$$
+T(a)
+=
+I-\frac{ia}{\hbar}P+O(a^2).
+$$
+
+Comparons avec le développement obtenu directement :
+
+$$
+I-\frac{ia}{\hbar}P
+=
+I-a\frac{d}{dx}.
+$$
+
+Après simplification par $-a$,
+
+$$
+\frac{i}{\hbar}P
+=
+\frac{d}{dx}.
+$$
+
+Donc
+
+$$
+\boxed{
+P=-i\hbar\frac{d}{dx}.
+}
+$$
+
+Le facteur $-i$ transforme un générateur anti-hermitien de déplacement en un opérateur auto-adjoint. Le facteur $\hbar$ donne à l'opérateur la dimension d'une impulsion.
+
+::: {.callout-note title="Ce raisonnement utilise déjà une idée profonde"}
+L'identification rigoureuse du générateur d'un groupe unitaire continu est donnée par le théorème de Stone. Nous n'en avons pas encore besoin sous sa forme générale. Ici, le calcul infinitésimal suffit à expliquer pourquoi la dérivée apparaît.
+:::
+
+## 1.4 Vérification sur une onde plane
+
+Considérons formellement
+
+$$
+\psi_k(x)=e^{ikx}.
+$$
+
+Alors
+
+$$
+\frac{d}{dx}e^{ikx}=ik e^{ikx},
+$$
+
+donc
+
+$$
+P\psi_k
+=
+-i\hbar(ik)e^{ikx}
+=
+\hbar k\,e^{ikx}.
+$$
+
+L'onde plane est donc un état généralisé d'impulsion
+
+$$
+\boxed{p=\hbar k.}
+$$
+
+Cette relation est la relation de de Broglie. Sur la droite entière, $e^{ikx}$ n'est pas normalisable dans $L^2(\mathbb R)$ ; elle ne constitue donc pas un état ordinaire pris isolément. Le calcul indique néanmoins correctement la valeur spectrale associée au nombre d'onde $k$.
+
+## 1.5 Le commutateur position-impulsion vient aussi des translations
+
+Soit $X$ l'opérateur de position :
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Une translation vers la droite doit transformer la position moyenne en position moyenne plus $a$. Au niveau des opérateurs,
+
+$$
+T(a)^\dagger X T(a)=X+aI.
+$$
+
+Vérifions-le directement. Comme $T(a)^\dagger=T(-a)$,
+
+$$
+\begin{aligned}
+(T(a)^\dagger XT(a)\psi)(x)
+&=
+T(-a)\big[x\psi(x-a)\big](x)
+\\
+&=
+(x+a)\psi(x)
+\\
+&=
+((X+aI)\psi)(x).
+\end{aligned}
+$$
+
+Développons maintenant à l'ordre un en $a$ :
+
+$$
+T(a)=I-\frac{ia}{\hbar}P+O(a^2),
+$$
+
+$$
+T(a)^\dagger=I+\frac{ia}{\hbar}P+O(a^2).
+$$
+
+Donc
+
+$$
+\begin{aligned}
+T(a)^\dagger XT(a)
+&=
+\left(I+\frac{ia}{\hbar}P\right)
+X
+\left(I-\frac{ia}{\hbar}P\right)
++O(a^2)
+\\
+&=
+X+\frac{ia}{\hbar}(PX-XP)+O(a^2)
+\\
+&=
+X+\frac{ia}{\hbar}[P,X]+O(a^2).
+\end{aligned}
+$$
+
+En comparant avec $X+aI$, on obtient
+
+$$
+\frac{i}{\hbar}[P,X]=I,
+$$
+
+soit
+
+$$
+\boxed{[X,P]=i\hbar I.}
+$$
+
+L'expression différentielle de l'impulsion, la relation de de Broglie et le commutateur canonique décrivent donc trois aspects cohérents de la même structure de translation.
+
+# 2. De la grille finie à une dérivée non bornée {.parcours-section data-parcours="mathematique"}
+
+Le carnet 10 est parti d'un détecteur découpé en cellules. Reprenons cette idée, mais appliquons-la maintenant à une dérivée.
+
+## 2.1 Dérivée sur une grille périodique
+
+Considérons $N$ points espacés de
+
+$$
+\Delta x=\frac{L}{N}
+$$
+
+sur un anneau de longueur $L$. Une approximation centrée de la dérivée est
+
+$$
+(D_{\Delta x}\psi)_j
+=
+\frac{\psi_{j+1}-\psi_{j-1}}{2\Delta x},
+$$
+
+avec indices pris modulo $N$.
+
+Pour chaque $N$ fixé, $D_{\Delta x}$ est une matrice $N\times N$. Elle est donc bornée.
+
+Prenons un mode discret
+
+$$
+\psi_j^{(m)}=e^{ik_mx_j},
+\qquad
+k_m=\frac{2\pi m}{L}.
+$$
+
+Alors
+
+$$
+\begin{aligned}
+(D_{\Delta x}\psi^{(m)})_j
+&=
+\frac{e^{ik_m(x_j+\Delta x)}-e^{ik_m(x_j-\Delta x)}}{2\Delta x}
+\\
+&=
+e^{ik_mx_j}
+\frac{e^{ik_m\Delta x}-e^{-ik_m\Delta x}}{2\Delta x}
+\\
+&=
+e^{ik_mx_j}
+\frac{2i\sin(k_m\Delta x)}{2\Delta x}
+\\
+&=
+\frac{i\sin(k_m\Delta x)}{\Delta x}\psi_j^{(m)}.
+\end{aligned}
+$$
+
+Les valeurs propres de la matrice de dérivation sont donc
+
+$$
+\lambda_m
+=
+\frac{i\sin(k_m\Delta x)}{\Delta x}.
+$$
+
+Leur module est majoré par
+
+$$
+|\lambda_m|\leq \frac{1}{\Delta x}.
+$$
+
+Lorsque la grille est raffinée,
+
+$$
+\Delta x\longrightarrow0,
+$$
+
+la meilleure borne possible croît comme
+
+$$
+\frac1{\Delta x}\longrightarrow\infty.
+$$
+
+Chaque matrice finie est bornée, mais la famille n'est pas uniformément bornée lorsque nous tendons vers le continuum. C'est ainsi qu'un opérateur différentiel non borné apparaît comme limite de matrices de plus en plus grandes.
+
+::: {.callout-warning title="Ce que signifie non borné"}
+Cela ne signifie pas que $P\psi$ est infini pour tout état $\psi$.
+
+Cela signifie qu'il n'existe aucune constante $C$ telle que
+
+$$
+\|P\psi\|\leq C\|\psi\|
+$$
+
+pour tous les états du domaine.
+:::
+
+# 3. Une dérivée n'agit pas sur tout $L^2$
+
+L'espace $L^2$ a été choisi parce que la norme
+
+$$
+\|\psi\|_2^2=\int|\psi(x)|^2dx
+$$
+
+contrôle les probabilités. Cette norme ne contrôle pas automatiquement les variations rapides, les sauts ni les singularités des fonctions.
+
+![Quatre exemples illustrent que la régularité pertinente pour la dérivation n'est pas la simple appartenance à $L^2$.](assets/11-regularite-domaines.png){fig-alt="Quatre graphiques : une gaussienne régulière, une fonction triangulaire avec un coin, une fonction indicatrice avec deux sauts, puis racine de x et sa dérivée divergente près de zéro." width="95%"}
+
+## 3.1 Une gaussienne : aucun problème
+
+Considérons
+
+$$
+\psi(x)=e^{-x^2}.
+$$
+
+Elle appartient à $L^2(\mathbb R)$ car
+
+$$
+\int_{\mathbb R}e^{-2x^2}\,dx<\infty.
+$$
+
+Sa dérivée est
+
+$$
+\psi'(x)=-2xe^{-x^2}.
+$$
+
+Elle appartient elle aussi à $L^2$ puisque
+
+$$
+\int_{\mathbb R}4x^2e^{-2x^2}\,dx<\infty.
+$$
+
+Cette fonction appartient donc au domaine naturel de l'impulsion.
+
+## 3.2 Une fonction triangulaire : un coin n'est pas fatal
+
+Sur $[-1,1]$, posons
+
+$$
+\psi(x)=1-|x|.
+$$
+
+La fonction est continue, mais elle n'est pas dérivable classiquement en $x=0$. Sa dérivée presque partout vaut
+
+$$
+\psi'(x)=
+\begin{cases}
+1,&-1<x<0,\\
+-1,&0<x<1.
+\end{cases}
+$$
+
+Cette dérivée appartient à $L^2(-1,1)$ :
+
+$$
+\int_{-1}^1|\psi'(x)|^2dx
+=
+\int_{-1}^1 1\,dx
+=2.
+$$
+
+Le coin en un point ne pose pas de problème pour la dérivée faible. La fonction appartient à $H^1(-1,1)$.
+
+## 3.3 Une fonction indicatrice : le saut produit une distribution
+
+Considérons
+
+$$
+\psi(x)=\mathbf 1_{[0,1]}(x).
+$$
+
+Cette fonction appartient à $L^2(\mathbb R)$, avec
+
+$$
+\|\psi\|_2^2=1.
+$$
+
+Mais sa dérivée au sens des distributions est
+
+$$
+\psi'=\delta_0-\delta_1.
+$$
+
+Cette dérivée n'est pas une fonction de $L^2$. L'indicatrice n'appartient donc pas à $H^1(\mathbb R)$.
+
+Le fait qu'elle soit un état admissible de $L^2$ ne signifie pas que l'impulsion peut agir sur elle comme un opérateur de $L^2$ vers $L^2$.
+
+## 3.4 Une fonction continue dont la dérivée est trop singulière
+
+Sur $(0,1)$, posons
+
+$$
+\psi(x)=\sqrt{x}.
+$$
+
+Elle appartient à $L^2(0,1)$, car
+
+$$
+\int_0^1|\psi(x)|^2dx
+=
+\int_0^1x\,dx
+=
+\frac12.
+$$
+
+Sa dérivée classique pour $x>0$ est
+
+$$
+\psi'(x)=\frac{1}{2\sqrt{x}}.
+$$
+
+Mais
+
+$$
+\int_0^1|\psi'(x)|^2dx
+=
+\frac14\int_0^1\frac{dx}{x}
+=
+\infty.
+$$
+
+La fonction est donc dans $L^2$ mais pas dans $H^1$.
+
+# 4. Le domaine naturel de l'impulsion
+
+## 4.1 Dérivée faible
+
+Une fonction $\psi\in L^2(0,L)$ possède une dérivée faible $g\in L^2(0,L)$ si
+
+$$
+\int_0^L\psi(x)\eta'(x)\,dx
+=
+-\int_0^Lg(x)\eta(x)\,dx
+$$
+
+pour toute fonction test $\eta\in C_c^\infty(0,L)$.
+
+On écrit alors
+
+$$
+g=\psi'.
+$$
+
+L'espace
+
+$$
+\boxed{
+H^1(0,L)
+=
+\{\psi\in L^2(0,L):\psi'\in L^2(0,L)\}
+}
+$$
+
+fournit un premier domaine naturel pour la dérivation.
+
+## 4.2 Un opérateur est une action munie d'un domaine
+
+Nous devons désormais écrire
+
+$$
+P:D(P)\subset L^2(0,L)\longrightarrow L^2(0,L),
+$$
+
+avec
+
+$$
+(P\psi)(x)=-i\hbar\psi'(x).
+$$
+
+Le choix de $D(P)$ doit préciser :
+
+- la régularité de $\psi$ ;
+- les éventuelles conditions aux bords ;
+- les propriétés souhaitées de l'opérateur.
+
+Par exemple, les trois domaines suivants ne définissent pas le même opérateur :
+
+$$
+D_0
+=
+\{\psi\in H^1(0,L):\psi(0)=\psi(L)=0\},
+$$
+
+$$
+D_{\mathrm{per}}
+=
+\{\psi\in H^1(0,L):\psi(L)=\psi(0)\},
+$$
+
+$$
+D_\theta
+=
+\{\psi\in H^1(0,L):\psi(L)=e^{i\theta}\psi(0)\}.
+$$
+
+La formule locale est identique. La manière dont une fonction se referme globalement ne l'est pas.
+
+# 5. Opérateurs bornés et non bornés
+
+## 5.1 Exemple borné : multiplication par une fonction bornée
+
+Soit
+
+$$
+m(x)=\tanh x.
+$$
+
+Comme
+
+$$
+|\tanh x|\leq1,
+$$
+
+l'opérateur
+
+$$
+(M_m\psi)(x)=m(x)\psi(x)
+$$
+
+est défini sur tout $L^2(\mathbb R)$. Calculons :
+
+$$
+\begin{aligned}
+\|M_m\psi\|_2^2
+&=
+\int_{\mathbb R}|m(x)|^2|\psi(x)|^2dx
+\\
+&\leq
+\int_{\mathbb R}|\psi(x)|^2dx
+\\
+&=
+\|\psi\|_2^2.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\|M_m\psi\|_2\leq\|\psi\|_2.
+$$
+
+L'opérateur est borné et
+
+$$
+\|M_m\|=1.
+$$
+
+## 5.2 La position est non bornée
+
+Sur $L^2(\mathbb R)$, définissons formellement
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Prenons la fonction normalisée
+
+$$
+\psi_n(x)=\mathbf 1_{[n,n+1]}(x).
+$$
+
+Sa norme vaut
+
+$$
+\|\psi_n\|_2^2
+=
+\int_n^{n+1}1\,dx
+=1.
+$$
+
+Calculons la norme de $X\psi_n$ :
+
+$$
+\begin{aligned}
+\|X\psi_n\|_2^2
+&=
+\int_n^{n+1}x^2dx
+\\
+&=
+\left[\frac{x^3}{3}\right]_n^{n+1}
+\\
+&=
+\frac{(n+1)^3-n^3}{3}
+\\
+&=
+n^2+n+\frac13.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\|X\psi_n\|_2
+=
+\sqrt{n^2+n+\frac13}
+\longrightarrow\infty,
+$$
+
+tandis que $\|\psi_n\|_2=1$ pour tout $n$.
+
+Il n'existe donc aucune constante $C$ telle que
+
+$$
+\|X\psi\|_2\leq C\|\psi\|_2.
+$$
+
+## 5.3 L'impulsion est non bornée
+
+Sur un anneau de longueur $L$, considérons les états normalisés
+
+$$
+\psi_n(x)=\frac1{\sqrt L}e^{2\pi inx/L},
+\qquad n\in\mathbb Z.
+$$
+
+La normalisation est immédiate :
+
+$$
+\int_0^L|\psi_n(x)|^2dx
+=
+\int_0^L\frac1Ldx
+=1.
+$$
+
+Appliquons l'impulsion :
+
+$$
+\begin{aligned}
+P\psi_n
+&=
+-i\hbar\frac{d}{dx}
+\left(
+\frac1{\sqrt L}e^{2\pi inx/L}
+\right)
+\\
+&=
+-i\hbar
+\frac{2\pi in}{L}
+\frac1{\sqrt L}e^{2\pi inx/L}
+\\
+&=
+\frac{2\pi\hbar n}{L}\psi_n.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\|P\psi_n\|_2
+=
+\frac{2\pi\hbar|n|}{L}.
+$$
+
+Cette quantité tend vers l'infini lorsque $|n|\to\infty$.
+
+![La position devient grande sur des paquets translatés ; l'impulsion devient grande sur des fonctions de plus en plus oscillantes.](assets/11-non-bornitude.png){fig-alt="À gauche, plusieurs densités de paquets identiques déplacés vers des positions croissantes. À droite, plusieurs cosinus dont la fréquence augmente." width="95%"}
+
+## 5.4 Le domaine maximal de la position
+
+La bonne définition est
+
+$$
+\boxed{
+D(X)
+=
+\{\psi\in L^2(\mathbb R):x\psi(x)\in L^2(\mathbb R)\}.
+}
+$$
+
+Tous les états de $L^2$ ne satisfont pas cette condition.
+
+Considérons
+
+$$
+\psi(x)=\frac{1}{\sqrt2(1+|x|)}.
+$$
+
+Vérifions la normalisation :
+
+$$
+\begin{aligned}
+\|\psi\|_2^2
+&=
+\frac12\int_{\mathbb R}\frac{dx}{(1+|x|)^2}
+\\
+&=
+\int_0^\infty\frac{dx}{(1+x)^2}
+\\
+&=
+\left[-\frac1{1+x}\right]_0^\infty
+\\
+&=1.
+\end{aligned}
+$$
+
+Mais
+
+$$
+|x\psi(x)|^2
+=
+\frac{x^2}{2(1+|x|)^2}
+\longrightarrow\frac12
+$$
+
+lorsque $|x|\to\infty$. Par conséquent,
+
+$$
+\int_{\mathbb R}|x\psi(x)|^2dx=\infty.
+$$
+
+Cet état est dans $L^2$ mais pas dans $D(X)$.
+
+# 6. Pourquoi le domaine doit être dense {.parcours-section data-parcours="mathematique"}
+
+Pour définir l'adjoint d'un opérateur, nous devons pouvoir tester son action contre suffisamment de vecteurs.
+
+Un sous-espace $D(A)\subset\mathcal H$ est dense si toute fonction de $\mathcal H$ peut être approchée, dans la norme de $\mathcal H$, par des fonctions de $D(A)$.
+
+Par exemple,
+
+$$
+C_c^\infty(0,L)
+$$
+
+est dense dans $L^2(0,L)$.
+
+Si $D(A)$ n'était pas dense, un vecteur orthogonal à tout $D(A)$ pourrait être ajouté à un candidat pour $A^\dagger\phi$ sans modifier les produits scalaires avec les éléments du domaine. L'adjoint ne serait pas déterminé de manière unique.
+
+Nous supposerons donc désormais les opérateurs densément définis.
+
+# 7. L'adjoint en dimension infinie {.parcours-section data-parcours="mathematique"}
+
+## 7.1 Rappel en dimension finie
+
+Pour une matrice $A$ sur $\mathbb C^N$, l'adjoint $A^\dagger$ est la transposée conjuguée et satisfait
+
+$$
+\langle\phi|A\psi\rangle
+=
+\langle A^\dagger\phi|\psi\rangle
+$$
+
+pour tous $\phi,\psi\in\mathbb C^N$.
+
+Tous les vecteurs sont admissibles. Il n'y a donc aucun domaine à calculer.
+
+## 7.2 Définition pour un opérateur non borné
+
+Soit
+
+$$
+A:D(A)\subset\mathcal H\to\mathcal H
+$$
+
+densément défini.
+
+Un vecteur $\phi\in\mathcal H$ appartient à $D(A^\dagger)$ s'il existe un vecteur $\eta\in\mathcal H$ tel que
+
+$$
+\langle\phi|A\psi\rangle
+=
+\langle\eta|\psi\rangle
+$$
+
+pour tout $\psi\in D(A)$.
+
+On définit alors
+
+$$
+A^\dagger\phi=\eta.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+D(A^\dagger)
+=
+\left\{
+\phi\in\mathcal H:
+\exists\eta\in\mathcal H,
+\ \langle\phi|A\psi\rangle
+=
+\langle\eta|\psi\rangle
+\ \forall\psi\in D(A)
+\right\}.
+}
+$$
+
+Le domaine de l'adjoint est donc une partie de sa définition, et il dépend du domaine initial de $A$.
+
+# 8. Le terme de bord pour l'impulsion
+
+Considérons
+
+$$
+P=-i\hbar\frac{d}{dx}
+$$
+
+sur $L^2(0,L)$. Pour $\phi,\psi\in H^1(0,L)$,
+
+$$
+\begin{aligned}
+\langle\phi|P\psi\rangle
+&=
+\int_0^L\overline{\phi(x)}
+\left(-i\hbar\psi'(x)\right)dx
+\\
+&=
+-i\hbar\int_0^L\overline{\phi(x)}\psi'(x)dx.
+\end{aligned}
+$$
+
+Intégrons par parties :
+
+$$
+\int_0^L\overline\phi\,\psi'\,dx
+=
+\left[\overline\phi\,\psi\right]_0^L
+-
+\int_0^L\overline{\phi'}\,\psi\,dx.
+$$
+
+Donc
+
+$$
+\begin{aligned}
+\langle\phi|P\psi\rangle
+&=
+-i\hbar
+\left[\overline\phi\,\psi\right]_0^L
++i\hbar\int_0^L\overline{\phi'}\psi\,dx.
+\end{aligned}
+$$
+
+Or
+
+$$
+P\phi=-i\hbar\phi',
+$$
+
+donc
+
+$$
+\overline{P\phi}=i\hbar\overline{\phi'}.
+$$
+
+Par conséquent,
+
+$$
+\langle P\phi|\psi\rangle
+=
+ i\hbar\int_0^L\overline{\phi'}\psi\,dx.
+$$
+
+Nous obtenons la formule fondamentale :
+
+$$
+\boxed{
+\langle\phi|P\psi\rangle
+-
+\langle P\phi|\psi\rangle
+=
+-i\hbar
+\left[
+\overline{\phi(x)}\psi(x)
+\right]_0^L.
+}
+$$
+
+Autrement dit,
+
+$$
+\boxed{
+\langle\phi|P\psi\rangle
+-
+\langle P\phi|\psi\rangle
+=
+-i\hbar
+\big(
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)
+\big).
+}
+$$
+
+Le problème de l'adjonction est donc entièrement concentré dans les valeurs aux extrémités.
+
+# 9. Symétrique n'est pas auto-adjoint
+
+## 9.1 Opérateur symétrique
+
+Un opérateur $A$ est symétrique si
+
+$$
+\langle\phi|A\psi\rangle
+=
+\langle A\phi|\psi\rangle
+$$
+
+pour tous $\phi,\psi\in D(A)$.
+
+Cela équivaut à
+
+$$
+A\subset A^\dagger,
+$$
+
+c'est-à-dire :
+
+$$
+D(A)\subset D(A^\dagger)
+$$
+
+et
+
+$$
+A^\dagger\psi=A\psi
+$$
+
+pour tout $\psi\in D(A)$.
+
+Pour un opérateur symétrique, l'espérance est réelle. En effet,
+
+$$
+\langle\psi|A\psi\rangle
+=
+\langle A\psi|\psi\rangle
+=
+\overline{\langle\psi|A\psi\rangle}.
+$$
+
+## 9.2 Opérateur auto-adjoint
+
+Un opérateur est auto-adjoint si
+
+$$
+\boxed{A=A^\dagger.}
+$$
+
+Cette égalité signifie simultanément :
+
+$$
+A\psi=A^\dagger\psi
+$$
+
+et
+
+$$
+\boxed{D(A)=D(A^\dagger).}
+$$
+
+La différence entre symétrie et auto-adjonction est donc une différence de domaine.
+
+::: {.callout-important title="Pourquoi la distinction compte"}
+La symétrie garantit des espérances réelles sur le domaine choisi.
+
+L'auto-adjonction garantit en plus une théorie spectrale complète et, pour un générateur, une évolution unitaire définie pour tous les paramètres réels.
+:::
+
+# 10. Premier calcul d'adjoint : fonctions nulles aux deux bords {.parcours-section data-parcours="mathematique"}
+
+Définissons l'opérateur minimal
+
+$$
+P_0=-i\hbar\frac{d}{dx}
+$$
+
+sur
+
+$$
+D(P_0)=H_0^1(0,L)
+=
+\{\psi\in H^1(0,L):\psi(0)=\psi(L)=0\}.
+$$
+
+## 10.1 $P_0$ est symétrique
+
+Pour $\phi,\psi\in D(P_0)$,
+
+$$
+\phi(0)=\phi(L)=\psi(0)=\psi(L)=0.
+$$
+
+Le terme de bord vaut donc zéro :
+
+$$
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)
+=0.
+$$
+
+Ainsi,
+
+$$
+\langle\phi|P_0\psi\rangle
+=
+\langle P_0\phi|\psi\rangle.
+$$
+
+L'opérateur est symétrique.
+
+## 10.2 Calcul de son adjoint
+
+Prenons maintenant $\phi\in H^1(0,L)$ sans imposer de condition aux bords. Pour tout $\psi\in D(P_0)$, les valeurs de $\psi$ aux bords sont nulles. Le terme de bord disparaît donc encore :
+
+$$
+\langle\phi|P_0\psi\rangle
+=
+\langle -i\hbar\phi'|\psi\rangle.
+$$
+
+Ainsi, tout $\phi\in H^1(0,L)$ appartient au domaine de l'adjoint, et
+
+$$
+P_0^\dagger\phi=-i\hbar\phi'.
+$$
+
+On obtient
+
+$$
+\boxed{D(P_0^\dagger)=H^1(0,L).}
+$$
+
+Mais
+
+$$
+H_0^1(0,L)\neq H^1(0,L).
+$$
+
+Par conséquent,
+
+$$
+\boxed{P_0\text{ est symétrique mais pas auto-adjoint}.}
+$$
+
+C'est un exemple complet où l'expression différentielle de $P_0$ et de $P_0^\dagger$ est la même, mais où les opérateurs sont différents parce que leurs domaines diffèrent.
+
+# 11. Les extensions auto-adjointes de l'impulsion {.parcours-section data-parcours="mathematique"}
+
+Cherchons maintenant un domaine pour lequel l'opérateur coïncide avec son adjoint.
+
+Fixons un angle
+
+$$
+\theta\in[0,2\pi)
+$$
+
+et définissons
+
+$$
+D(P_\theta)
+=
+\{\psi\in H^1(0,L):\psi(L)=e^{i\theta}\psi(0)\}.
+$$
+
+L'opérateur agit par
+
+$$
+P_\theta\psi=-i\hbar\psi'.
+$$
+
+## 11.1 Symétrie
+
+Pour $\phi,\psi\in D(P_\theta)$,
+
+$$
+\psi(L)=e^{i\theta}\psi(0),
+\qquad
+\phi(L)=e^{i\theta}\phi(0).
+$$
+
+Donc
+
+$$
+\overline{\phi(L)}
+=
+e^{-i\theta}\overline{\phi(0)}.
+$$
+
+Calculons le terme de bord :
+
+$$
+\begin{aligned}
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)
+&=
+\left(e^{-i\theta}\overline{\phi(0)}\right)
+\left(e^{i\theta}\psi(0)\right)
+-
+\overline{\phi(0)}\psi(0)
+\\
+&=
+\overline{\phi(0)}\psi(0)
+-
+\overline{\phi(0)}\psi(0)
+\\
+&=0.
+\end{aligned}
+$$
+
+Ainsi, $P_\theta$ est symétrique.
+
+## 11.2 Domaine de l'adjoint
+
+Pour déterminer $D(P_\theta^\dagger)$, prenons $\phi\in H^1(0,L)$ et exigeons que le terme de bord s'annule pour tout $\psi\in D(P_\theta)$ :
+
+$$
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)=0.
+$$
+
+Comme
+
+$$
+\psi(L)=e^{i\theta}\psi(0),
+$$
+
+nous obtenons
+
+$$
+\left(
+\overline{\phi(L)}e^{i\theta}
+-
+\overline{\phi(0)}
+\right)\psi(0)=0.
+$$
+
+La valeur $\psi(0)$ peut être choisie arbitrairement. Il faut donc
+
+$$
+\overline{\phi(L)}e^{i\theta}
+=
+\overline{\phi(0)}.
+$$
+
+En conjuguant,
+
+$$
+\phi(L)e^{-i\theta}
+=
+\phi(0),
+$$
+
+soit
+
+$$
+\boxed{\phi(L)=e^{i\theta}\phi(0).}
+$$
+
+La condition obtenue pour le domaine de l'adjoint est exactement la condition initiale. Par conséquent,
+
+$$
+D(P_\theta^\dagger)=D(P_\theta)
+$$
+
+et
+
+$$
+\boxed{P_\theta=P_\theta^\dagger.}
+$$
+
+L'opérateur est auto-adjoint.
+
+# 12. Calcul complet du spectre de $P_\theta$ {.parcours-section data-parcours="mathematique"}
+
+Résolvons l'équation propre
+
+$$
+P_\theta\psi=p\psi.
+$$
+
+Elle s'écrit
+
+$$
+-i\hbar\psi'(x)=p\psi(x).
+$$
+
+## 12.1 Résolution de l'équation différentielle
+
+Divisons par $-i\hbar$ :
+
+$$
+\psi'(x)=\frac{ip}{\hbar}\psi(x).
+$$
+
+La solution générale est
+
+$$
+\psi(x)=Ce^{ipx/\hbar}.
+$$
+
+## 12.2 Condition au bord
+
+Imposons
+
+$$
+\psi(L)=e^{i\theta}\psi(0).
+$$
+
+Or
+
+$$
+\psi(L)=Ce^{ipL/\hbar},
+\qquad
+\psi(0)=C.
+$$
+
+Pour une solution non nulle, $C\neq0$, donc
+
+$$
+ e^{ipL/\hbar}=e^{i\theta}.
+$$
+
+Deux phases complexes sont égales si leurs arguments diffèrent d'un multiple de $2\pi$ :
+
+$$
+\frac{pL}{\hbar}=\theta+2\pi n,
+\qquad n\in\mathbb Z.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+p_n(\theta)
+=
+\frac{\hbar}{L}(2\pi n+\theta),
+\qquad n\in\mathbb Z.
+}
+$$
+
+## 12.3 Normalisation des fonctions propres
+
+La fonction propre correspondante est
+
+$$
+\psi_n^{(\theta)}(x)
+=
+C e^{i(2\pi n+\theta)x/L}.
+$$
+
+Comme son module vaut $|C|$,
+
+$$
+\begin{aligned}
+1
+&=
+\int_0^L|\psi_n^{(\theta)}(x)|^2dx
+\\
+&=
+|C|^2L.
+\end{aligned}
+$$
+
+Nous choisissons
+
+$$
+C=\frac1{\sqrt L}.
+$$
+
+Donc
+
+$$
+\boxed{
+\psi_n^{(\theta)}(x)
+=
+\frac1{\sqrt L}
+ e^{i(2\pi n+\theta)x/L}.
+}
+$$
+
+## 12.4 Orthogonalité
+
+Pour $m\neq n$,
+
+$$
+\begin{aligned}
+\langle\psi_m^{(\theta)}|\psi_n^{(\theta)}\rangle
+&=
+\frac1L
+\int_0^L
+ e^{-i(2\pi m+\theta)x/L}
+ e^{i(2\pi n+\theta)x/L}dx
+\\
+&=
+\frac1L
+\int_0^L
+ e^{2\pi i(n-m)x/L}dx
+\\
+&=
+\frac1L
+\left[
+\frac{L}{2\pi i(n-m)}
+ e^{2\pi i(n-m)x/L}
+\right]_0^L
+\\
+&=
+0.
+\end{aligned}
+$$
+
+La phase $\theta$ disparaît dans le produit scalaire. Les fonctions propres forment une base orthonormée décalée de la base de Fourier périodique.
+
+![Lorsque la phase de raccordement change, toute l'échelle des impulsions admissibles est décalée.](assets/11-spectre-impulsion-theta.png){fig-alt="Trois colonnes de niveaux d'impulsion pour theta égal zéro, pi sur deux et pi. Les niveaux sont régulièrement espacés mais décalés verticalement." width="88%"}
+
+## 12.5 Interprétation physique
+
+- $\theta=0$ correspond à des fonctions périodiques :
+  $$
+  \psi(L)=\psi(0).
+  $$
+
+- $\theta=\pi$ correspond à des fonctions antipériodiques :
+  $$
+  \psi(L)=-\psi(0).
+  $$
+
+- une valeur générale de $\theta$ représente une phase acquise lors d'un tour complet.
+
+Sur un anneau traversé par un flux magnétique, cette phase peut coder l'effet global du potentiel vecteur. Le domaine n'est donc pas seulement une contrainte analytique : il peut enregistrer une information physique sur la topologie et le couplage du système.
+
+# 13. Droite, anneau et segment : trois situations différentes
+
+## 13.1 Sur la droite entière
+
+Sur $L^2(\mathbb R)$, l'impulsion est définie sur
+
+$$
+D(P)=H^1(\mathbb R)
+$$
+
+par
+
+$$
+P\psi=-i\hbar\psi'.
+$$
+
+Il n'y a pas de bord fini. Pour des fonctions de $H^1(\mathbb R)$, les termes de bord à l'infini disparaissent dans le sens approprié. L'opérateur est auto-adjoint.
+
+Son spectre est continu et égal à $\mathbb R$. Les solutions formelles
+
+$$
+ e^{ipx/\hbar}
+$$
+
+ne sont pas dans $L^2(\mathbb R)$ ; elles seront traitées comme vecteurs généralisés dans les carnets suivants.
+
+## 13.2 Sur un anneau
+
+L'espace de configuration est compact et sans bord. Une coordonnée $x\in[0,L]$ est utilisée, mais les points $0$ et $L$ représentent le même point physique.
+
+Les conditions quasi périodiques
+
+$$
+\psi(L)=e^{i\theta}\psi(0)
+$$
+
+donnent des impulsions discrètes
+
+$$
+p_n=\frac{\hbar}{L}(2\pi n+\theta).
+$$
+
+## 13.3 Sur un segment avec parois
+
+Un segment $[0,L]$ possède deux bords distincts. Imposer
+
+$$
+\psi(0)=\psi(L)=0
+$$
+
+rend l'expression de l'impulsion symétrique, mais pas auto-adjointe. Une particule strictement enfermée entre deux parois n'admet donc pas automatiquement l'impulsion usuelle comme observable auto-adjointe indépendante.
+
+En revanche, son énergie cinétique, qui dépend de la dérivée seconde, possède une réalisation auto-adjointe naturelle avec conditions de Dirichlet. Cette différence sera calculée ci-dessous.
+
+# 14. L'énergie cinétique et la forme de bord du Laplacien {.parcours-section data-parcours="mathematique"}
+
+Considérons
+
+$$
+H_0
+=
+-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}
+$$
+
+sur $L^2(0,L)$.
+
+Pour $\phi,\psi\in H^2(0,L)$,
+
+$$
+\langle\phi|H_0\psi\rangle
+=
+-\frac{\hbar^2}{2m}
+\int_0^L\overline\phi\,\psi''dx.
+$$
+
+Intégrons deux fois par parties :
+
+$$
+\int_0^L\overline\phi\,\psi''dx
+=
+\left[\overline\phi\,\psi'\right]_0^L
+-
+\int_0^L\overline{\phi'}\psi'dx,
+$$
+
+et
+
+$$
+\int_0^L\overline{\phi'}\psi'dx
+=
+\left[\overline{\phi'}\psi\right]_0^L
+-
+\int_0^L\overline{\phi''}\psi dx.
+$$
+
+Donc
+
+$$
+\int_0^L\overline\phi\,\psi''dx
+=
+\left[
+\overline\phi\,\psi'
+-
+\overline{\phi'}\psi
+\right]_0^L
++
+\int_0^L\overline{\phi''}\psi dx.
+$$
+
+Par conséquent,
+
+$$
+\boxed{
+\langle\phi|H_0\psi\rangle
+-
+\langle H_0\phi|\psi\rangle
+=
+-\frac{\hbar^2}{2m}
+\left[
+\overline\phi\,\psi'
+-
+\overline{\phi'}\psi
+\right]_0^L.
+}
+$$
+
+La dérivée seconde produit une forme de bord qui dépend à la fois des valeurs de la fonction et de celles de sa dérivée.
+
+# 15. Trois réalisations auto-adjointes de l'énergie cinétique {.parcours-section data-parcours="mathematique"}
+
+## 15.1 Conditions de Dirichlet
+
+Le domaine est
+
+$$
+D(H_D)
+=
+\{\psi\in H^2(0,L):\psi(0)=\psi(L)=0\}.
+$$
+
+Le terme de bord s'annule car $\phi$ et $\psi$ sont nulles aux extrémités.
+
+Résolvons
+
+$$
+-\frac{\hbar^2}{2m}\psi''=E\psi.
+$$
+
+Pour $E>0$, posons
+
+$$
+k^2=\frac{2mE}{\hbar^2}.
+$$
+
+L'équation devient
+
+$$
+\psi''+k^2\psi=0,
+$$
+
+dont la solution générale est
+
+$$
+\psi(x)=A\sin(kx)+B\cos(kx).
+$$
+
+La condition $\psi(0)=0$ donne
+
+$$
+B=0.
+$$
+
+La condition $\psi(L)=0$ donne
+
+$$
+A\sin(kL)=0.
+$$
+
+Pour une solution non nulle, $A\neq0$, donc
+
+$$
+kL=n\pi,
+\qquad n=1,2,3,\ldots
+$$
+
+Ainsi,
+
+$$
+\boxed{
+k_n=\frac{n\pi}{L}}
+$$
+
+et
+
+$$
+\boxed{
+E_n^{(D)}
+=
+\frac{\hbar^2\pi^2n^2}{2mL^2},
+\qquad n\geq1.
+}
+$$
+
+La normalisation utilise
+
+$$
+\int_0^L\sin^2\left(\frac{n\pi x}{L}\right)dx
+=
+\frac L2.
+$$
+
+Donc
+
+$$
+\boxed{
+\psi_n^{(D)}(x)
+=
+\sqrt{\frac2L}
+\sin\left(\frac{n\pi x}{L}\right).
+}
+$$
+
+Il n'existe pas de niveau d'énergie nulle : une fonction constante ne satisfait pas les conditions de Dirichlet, sauf si elle est nulle.
+
+## 15.2 Conditions de Neumann
+
+Le domaine est
+
+$$
+D(H_N)
+=
+\{\psi\in H^2(0,L):\psi'(0)=\psi'(L)=0\}.
+$$
+
+La solution générale reste
+
+$$
+\psi(x)=A\sin(kx)+B\cos(kx).
+$$
+
+Sa dérivée est
+
+$$
+\psi'(x)=Ak\cos(kx)-Bk\sin(kx).
+$$
+
+La condition $\psi'(0)=0$ donne
+
+$$
+Ak=0.
+$$
+
+Pour $k>0$, on obtient $A=0$. La seconde condition devient
+
+$$
+-Bk\sin(kL)=0.
+$$
+
+Pour une solution non nulle,
+
+$$
+kL=n\pi,
+\qquad n=1,2,\ldots
+$$
+
+Les états excités sont donc
+
+$$
+\psi_n^{(N)}(x)
+=
+\sqrt{\frac2L}
+\cos\left(\frac{n\pi x}{L}\right),
+\qquad n\geq1,
+$$
+
+avec
+
+$$
+E_n^{(N)}
+=
+\frac{\hbar^2\pi^2n^2}{2mL^2}.
+$$
+
+Mais il existe aussi le cas $k=0$. L'équation devient
+
+$$
+\psi''=0,
+$$
+
+donc
+
+$$
+\psi(x)=Ax+B.
+$$
+
+Les conditions de Neumann imposent $A=0$. La fonction constante normalisée
+
+$$
+\boxed{
+\psi_0^{(N)}(x)=\frac1{\sqrt L}
+}
+$$
+
+possède l'énergie
+
+$$
+\boxed{E_0^{(N)}=0.}
+$$
+
+## 15.3 Conditions périodiques
+
+Le domaine est
+
+$$
+D(H_{\mathrm{per}})
+=
+\left\{
+\psi\in H^2(0,L):
+\psi(L)=\psi(0),
+\ \psi'(L)=\psi'(0)
+\right\}.
+$$
+
+Les modes complexes
+
+$$
+\psi_n^{(\mathrm{per})}(x)
+=
+\frac1{\sqrt L}e^{2\pi inx/L},
+\qquad n\in\mathbb Z,
+$$
+
+satisfont les deux conditions.
+
+Comme
+
+$$
+\frac{d^2}{dx^2}e^{2\pi inx/L}
+=
+-\left(\frac{2\pi n}{L}\right)^2
+ e^{2\pi inx/L},
+$$
+
+on obtient
+
+$$
+\boxed{
+E_n^{(\mathrm{per})}
+=
+\frac{\hbar^2}{2m}
+\left(\frac{2\pi n}{L}\right)^2,
+\qquad n\in\mathbb Z.
+}
+$$
+
+Le niveau $n=0$ est nul. Pour $n\neq0$, les niveaux $n$ et $-n$ ont la même énergie : ils correspondent à deux sens de circulation opposés.
+
+![Les conditions de Dirichlet, de Neumann et périodiques donnent des spectres différents pour la même expression différentielle.](assets/11-spectres-laplacien.png){fig-alt="Trois colonnes de niveaux d'énergie pour les conditions de Dirichlet, Neumann et périodiques. Neumann et périodique possèdent un niveau zéro, Dirichlet non." width="88%"}
+
+## 15.4 Ce que montre la comparaison
+
+La formule
+
+$$
+-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}
+$$
+
+ne détermine pas à elle seule les niveaux d'énergie.
+
+| Domaine | État fondamental | Énergie fondamentale | Dégénérescence |
+|---|---:|---:|---:|
+| Dirichlet | $\sin(\pi x/L)$ | $\hbar^2\pi^2/(2mL^2)$ | non |
+| Neumann | constante | $0$ | non |
+| périodique | constante | $0$ | niveaux $n\neq0$ doublés |
+
+Les conditions aux bords font partie du modèle physique.
+
+::: {.callout-note title="Approfondissement d'analyse fonctionnelle"}
+Les sections 16 et 17 donnent les outils qui contrôlent les limites d'opérateurs et la classification des extensions auto-adjointes. Elles sont essentielles à la formulation complète, mais ne sont pas requises pour conserver le fil physique vers le théorème spectral et les potentiels unidimensionnels.
+:::
+
+# 16. Opérateur fermé et norme du graphe {.parcours-section data-parcours="mathematique"}
+
+Pour un opérateur non borné, la convergence de $\psi_n$ ne suffit pas à contrôler la convergence de $A\psi_n$.
+
+Le graphe de $A$ est
+
+$$
+\mathcal G(A)
+=
+\{(\psi,A\psi):\psi\in D(A)\}
+\subset\mathcal H\times\mathcal H.
+$$
+
+L'opérateur est fermé si
+
+$$
+\psi_n\to\psi
+$$
+
+et
+
+$$
+A\psi_n\to\eta
+$$
+
+impliquent
+
+$$
+\psi\in D(A)
+\quad\text{et}\quad
+A\psi=\eta.
+$$
+
+Sur $D(A)$, on introduit la norme du graphe
+
+$$
+\boxed{
+\|\psi\|_A^2
+=
+\|\psi\|^2+\|A\psi\|^2.
+}
+$$
+
+Cette norme contrôle simultanément l'état et son image par l'opérateur. Un opérateur est fermé si et seulement si son domaine est complet pour cette norme.
+
+Pour l'impulsion,
+
+$$
+\|\psi\|_P^2
+=
+\|\psi\|_2^2
++
+\hbar^2\|\psi'\|_2^2.
+$$
+
+À un facteur près, c'est précisément la norme de $H^1$.
+
+# 17. Extensions et auto-adjonction essentielle {.parcours-section data-parcours="mathematique"}
+
+## 17.1 Extension
+
+Un opérateur $B$ étend un opérateur $A$ si
+
+$$
+D(A)\subset D(B)
+$$
+
+et
+
+$$
+B\psi=A\psi
+$$
+
+pour tout $\psi\in D(A)$.
+
+On note
+
+$$
+A\subset B.
+$$
+
+L'opérateur $P_\theta$ est une extension de l'opérateur défini initialement sur $C_c^\infty(0,L)$.
+
+## 17.2 Indices de déficience de l'impulsion sur un intervalle
+
+Cette partie peut être lue comme un premier aperçu de la théorie de von Neumann.
+
+Partons de
+
+$$
+P_0=-i\hbar\frac{d}{dx}
+$$
+
+sur $H_0^1(0,L)$. Nous avons trouvé
+
+$$
+P_0^\dagger=-i\hbar\frac{d}{dx}
+$$
+
+sur $H^1(0,L)$.
+
+Fixons un paramètre $\mu>0$ ayant la dimension d'une impulsion. Les espaces de déficience sont
+
+$$
+\mathcal N_+
+=
+\ker(P_0^\dagger-i\mu I),
+$$
+
+$$
+\mathcal N_-
+=
+\ker(P_0^\dagger+i\mu I).
+$$
+
+### Calcul de $\mathcal N_+$
+
+L'équation est
+
+$$
+-i\hbar\phi'=i\mu\phi.
+$$
+
+En divisant par $-i\hbar$,
+
+$$
+\phi'=-\frac\mu\hbar\phi.
+$$
+
+Donc
+
+$$
+\phi_+(x)=Ce^{-\mu x/\hbar}.
+$$
+
+Sur un intervalle fini, cette fonction est dans $L^2(0,L)$. Ainsi,
+
+$$
+\dim\mathcal N_+=1.
+$$
+
+### Calcul de $\mathcal N_-$
+
+L'équation est
+
+$$
+-i\hbar\phi'=-i\mu\phi,
+$$
+
+donc
+
+$$
+\phi'=\frac\mu\hbar\phi.
+$$
+
+Ainsi,
+
+$$
+\phi_-(x)=Ce^{\mu x/\hbar},
+$$
+
+qui appartient également à $L^2(0,L)$ puisque l'intervalle est fini. Donc
+
+$$
+\dim\mathcal N_-=1.
+$$
+
+Les indices de déficience sont
+
+$$
+\boxed{(n_+,n_-)=(1,1).}
+$$
+
+L'égalité des deux indices permet des extensions auto-adjointes. Le choix d'une application unitaire entre deux espaces de dimension un est un choix de phase $e^{i\theta}$, ce qui explique la famille
+
+$$
+\psi(L)=e^{i\theta}\psi(0).
+$$
+
+## 17.3 Sur la droite entière
+
+Sur $\mathbb R$, les mêmes solutions exponentielles ne sont pas dans $L^2(\mathbb R)$ :
+
+- $e^{-\mu x/\hbar}$ diverge lorsque $x\to-\infty$ ;
+- $e^{\mu x/\hbar}$ diverge lorsque $x\to+\infty$.
+
+Les deux espaces de déficience sont donc nuls. L'impulsion définie initialement sur $C_c^\infty(\mathbb R)$ est essentiellement auto-adjointe : sa fermeture fournit une unique réalisation auto-adjointe.
+
+# 18. Pourquoi une observable doit être auto-adjointe
+
+## 18.1 Valeurs spectrales réelles
+
+Un opérateur auto-adjoint possède un spectre contenu dans $\mathbb R$. Les résultats possibles d'une grandeur physique peuvent donc être associés à des nombres réels.
+
+## 18.2 Mesure spectrale
+
+L'auto-adjonction permet de construire une mesure à valeurs projecteurs
+
+$$
+E_A(\Delta)
+$$
+
+pour les ensembles mesurables $\Delta\subset\mathbb R$. La probabilité d'obtenir une valeur dans $\Delta$ est
+
+$$
+\mathbb P_\psi(A\in\Delta)
+=
+\langle\psi|E_A(\Delta)|\psi\rangle.
+$$
+
+Cette construction sera le sujet du carnet 12.
+
+## 18.3 Générateur d'une évolution unitaire
+
+Si $A$ est auto-adjoint, alors
+
+$$
+U(t)=e^{-itA}
+$$
+
+est un groupe unitaire. Pour un Hamiltonien,
+
+$$
+U(t)=e^{-iHt/\hbar}
+$$
+
+conserve la norme de l'état.
+
+Une simple symétrie formelle ne suffit pas toujours à garantir que cette évolution existe pour tout temps et soit unique.
+
+# 19. Mini-labs numériques
+
+Les mini-labs suivants illustrent les résultats sans remplacer les démonstrations.
+
+## 19.1 Croissance de la norme d'une matrice de dérivation {.parcours-section data-parcours="physique"}
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+L = 1.0
+Ns = np.array([16, 32, 64, 128, 256, 512])
+normes = []
+
+for N in Ns:
+    dx = L / N
+    # Valeurs propres de la différence centrée périodique.
+    m = np.arange(N)
+    k = 2 * np.pi * m / L
+    valeurs = np.sin(k * dx) / dx
+    normes.append(np.max(np.abs(valeurs)))
+
+plt.figure(figsize=(7.5, 4.5))
+plt.loglog(Ns, normes, "o-", label="norme spectrale")
+plt.loglog(Ns, Ns / L, "--", label=r"croissance $1/\Delta x=N/L$")
+plt.xlabel("nombre de points N")
+plt.ylabel("norme de la dérivation discrète")
+plt.legend()
+plt.grid(True, which="both", alpha=0.25)
+plt.show()
+```
+
+La norme de chaque matrice est finie, mais elle diverge lorsque $N$ augmente.
+
+## 19.2 Spectre de l'impulsion quasi périodique {.parcours-section data-parcours="mathematique"}
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+hbar = 1.0
+L = 1.0
+theta = np.pi / 3
+n = np.arange(-6, 7)
+p = hbar * (2 * np.pi * n + theta) / L
+
+plt.figure(figsize=(8, 3.8))
+plt.stem(n, p)
+plt.xlabel("indice n")
+plt.ylabel(r"$p_n$")
+plt.title(rf"Spectre pour $\theta={theta:.2f}$")
+plt.grid(True, alpha=0.25)
+plt.show()
+```
+
+Modifier $\theta$ translate tous les niveaux sans changer leur espacement
+
+$$
+\Delta p=\frac{2\pi\hbar}{L}.
+$$
+
+## 19.3 Vérification numérique d'un terme de bord {.parcours-section data-parcours="mathematique"}
+
+```python
+import numpy as np
+
+L = 1.0
+hbar = 1.0
+N = 200_001
+x = np.linspace(0, L, N)
+
+phi = 1 + x + 1j * x**2
+psi = 2 - x + 0.5j * x
+
+phi_prime = 1 + 2j * x
+psi_prime = -1 + 0.5j * np.ones_like(x)
+
+inner_phi_Ppsi = np.trapezoid(np.conj(phi) * (-1j * hbar * psi_prime), x)
+inner_Pphi_psi = np.trapezoid(np.conj(-1j * hbar * phi_prime) * psi, x)
+boundary = -1j * hbar * (
+    np.conj(phi[-1]) * psi[-1]
+    - np.conj(phi[0]) * psi[0]
+)
+
+print("différence des produits scalaires :", inner_phi_Ppsi - inner_Pphi_psi)
+print("terme de bord                 :", boundary)
+```
+
+Les deux nombres doivent coïncider à l'erreur numérique près.
+
+# 20. Exercices progressifs corrigés
+
+## Exercice 1 — Multiplication bornée {.parcours-section data-parcours="physique"}
+
+Soit
+
+$$
+(M\psi)(x)=\frac{x}{1+|x|}\psi(x)
+$$
+
+sur $L^2(\mathbb R)$.
+
+1. Montrer que $M$ est borné.
+2. Déterminer sa norme.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Pour tout $x$,
+
+$$
+\left|\frac{x}{1+|x|}\right|<1.
+$$
+
+Donc
+
+$$
+\begin{aligned}
+\|M\psi\|_2^2
+&=
+\int_{\mathbb R}
+\frac{x^2}{(1+|x|)^2}|\psi(x)|^2dx
+\\
+&\leq
+\int_{\mathbb R}|\psi(x)|^2dx
+\\
+&=
+\|\psi\|_2^2.
+\end{aligned}
+$$
+
+Ainsi $\|M\|\leq1$.
+
+La borne est optimale car
+
+$$
+\frac{|x|}{1+|x|}\longrightarrow1
+$$
+
+lorsque $|x|\to\infty$. En choisissant des fonctions normalisées concentrées très loin de l'origine, le rapport
+
+$$
+\frac{\|M\psi\|}{\|\psi\|}
+$$
+
+peut être rendu arbitrairement proche de $1$. Donc
+
+$$
+\boxed{\|M\|=1.}
+$$
+:::
+
+## Exercice 2 — Domaine de la position {.parcours-section data-parcours="physique"}
+
+Pour
+
+$$
+\psi_\alpha(x)=\frac{C_\alpha}{(1+|x|)^\alpha},
+$$
+
+déterminer les valeurs de $\alpha$ pour lesquelles :
+
+1. $\psi_\alpha\in L^2(\mathbb R)$ ;
+2. $\psi_\alpha\in D(X)$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+À l'infini,
+
+$$
+|\psi_\alpha(x)|^2
+\sim
+\frac{|C_\alpha|^2}{|x|^{2\alpha}}.
+$$
+
+L'intégrale
+
+$$
+\int_1^\infty x^{-2\alpha}dx
+$$
+
+converge si et seulement si
+
+$$
+2\alpha>1,
+$$
+
+soit
+
+$$
+\boxed{\alpha>\frac12.}
+$$
+
+Pour appartenir à $D(X)$, il faut aussi
+
+$$
+x\psi_\alpha\in L^2.
+$$
+
+À l'infini,
+
+$$
+|x\psi_\alpha(x)|^2
+\sim
+x^{2-2\alpha}.
+$$
+
+L'intégrale
+
+$$
+\int_1^\infty x^{2-2\alpha}dx
+$$
+
+converge si et seulement si
+
+$$
+2-2\alpha<-1,
+$$
+
+donc
+
+$$
+\boxed{\alpha>\frac32.}
+$$
+
+Ainsi, pour
+
+$$
+\frac12<\alpha\leq\frac32,
+$$
+
+la fonction est un état de $L^2$ mais n'appartient pas au domaine de la position.
+:::
+
+## Exercice 3 — Pourquoi $\sqrt{x}$ n'est pas dans $H^1$ {.parcours-section data-parcours="mathematique"}
+
+Normaliser
+
+$$
+\psi(x)=C\sqrt{x}
+$$
+
+sur $(0,1)$, puis calculer formellement $\langle P^2\rangle$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+La normalisation impose
+
+$$
+1
+=
+|C|^2\int_0^1x\,dx
+=
+\frac{|C|^2}{2}.
+$$
+
+On peut choisir
+
+$$
+C=\sqrt2.
+$$
+
+La dérivée vaut
+
+$$
+\psi'(x)=\frac{1}{\sqrt{2x}}.
+$$
+
+La norme de $P\psi$ serait
+
+$$
+\begin{aligned}
+\|P\psi\|_2^2
+&=
+\hbar^2\int_0^1|\psi'(x)|^2dx
+\\
+&=
+\frac{\hbar^2}{2}\int_0^1\frac{dx}{x}
+\\
+&=\infty.
+\end{aligned}
+$$
+
+La fonction n'appartient pas au domaine de $P$. L'écriture formelle de l'espérance de $P^2$ diverge ; elle ne définit pas un moment fini de la distribution d'impulsion.
+:::
+
+## Exercice 4 — Adjoint de l'impulsion minimale {.parcours-section data-parcours="mathematique"}
+
+Soit
+
+$$
+P_0=-i\hbar\frac{d}{dx}
+$$
+
+sur
+
+$$
+D(P_0)=H_0^1(0,L).
+$$
+
+Retrouver $D(P_0^\dagger)$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Pour $\phi\in H^1(0,L)$ et $\psi\in H_0^1(0,L)$,
+
+$$
+\langle\phi|P_0\psi\rangle
+-
+\langle P\phi|\psi\rangle
+=
+-i\hbar
+\left[
+\overline\phi\psi
+\right]_0^L.
+$$
+
+Comme
+
+$$
+\psi(0)=\psi(L)=0,
+$$
+
+le terme de bord est nul sans imposer aucune condition à $\phi$. Donc tout $\phi\in H^1(0,L)$ appartient au domaine de l'adjoint et
+
+$$
+P_0^\dagger\phi=-i\hbar\phi'.
+$$
+
+Réciproquement, la condition définissant l'adjoint impose précisément une dérivée faible dans $L^2$. Ainsi,
+
+$$
+\boxed{D(P_0^\dagger)=H^1(0,L).}
+$$
+:::
+
+## Exercice 5 — Condition quasi périodique {.parcours-section data-parcours="mathematique"}
+
+Pour
+
+$$
+D(P_\theta)
+=
+\{\psi\in H^1(0,L):\psi(L)=e^{i\theta}\psi(0)\},
+$$
+
+montrer directement que $D(P_\theta^\dagger)=D(P_\theta)$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Pour $\phi\in D(P_\theta^\dagger)$, le terme de bord doit s'annuler pour tout $\psi\in D(P_\theta)$ :
+
+$$
+\overline{\phi(L)}\psi(L)
+-
+\overline{\phi(0)}\psi(0)=0.
+$$
+
+En remplaçant $\psi(L)$ par $e^{i\theta}\psi(0)$,
+
+$$
+\left[
+\overline{\phi(L)}e^{i\theta}
+-
+\overline{\phi(0)}
+\right]\psi(0)=0.
+$$
+
+Comme $\psi(0)$ est arbitraire,
+
+$$
+\overline{\phi(L)}e^{i\theta}
+=
+\overline{\phi(0)}.
+$$
+
+Après conjugaison,
+
+$$
+\phi(L)=e^{i\theta}\phi(0).
+$$
+
+Le domaine de l'adjoint est donc le même :
+
+$$
+\boxed{D(P_\theta^\dagger)=D(P_\theta).}
+$$
+:::
+
+## Exercice 6 — Espacement du spectre de l'impulsion {.parcours-section data-parcours="mathematique"}
+
+À partir de
+
+$$
+p_n=\frac\hbar L(2\pi n+\theta),
+$$
+
+calculer $p_{n+1}-p_n$ et commenter le rôle de $L$.
+
+::: {.callout-tip title="Correction" collapse="true"}
+On a
+
+$$
+\begin{aligned}
+p_{n+1}-p_n
+&=
+\frac\hbar L
+\left[
+2\pi(n+1)+\theta-(2\pi n+\theta)
+\right]
+\\
+&=
+\frac{2\pi\hbar}{L}.
+\end{aligned}
+$$
+
+Donc
+
+$$
+\boxed{\Delta p=\frac{2\pi\hbar}{L}.}
+$$
+
+Plus l'anneau est grand, plus les valeurs d'impulsion sont rapprochées. Dans la limite formelle $L\to\infty$, l'espacement tend vers zéro et le spectre discret se rapproche d'un continuum.
+:::
+
+## Exercice 7 — Laplacien avec conditions mixtes {.parcours-section data-parcours="mathematique"}
+
+Résoudre
+
+$$
+-\psi''=k^2\psi
+$$
+
+sur $[0,L]$ avec
+
+$$
+\psi(0)=0,
+\qquad
+\psi'(L)=0.
+$$
+
+::: {.callout-tip title="Correction" collapse="true"}
+La solution générale est
+
+$$
+\psi(x)=A\sin(kx)+B\cos(kx).
+$$
+
+La condition $\psi(0)=0$ impose
+
+$$
+B=0.
+$$
+
+Donc
+
+$$
+\psi(x)=A\sin(kx).
+$$
+
+Sa dérivée est
+
+$$
+\psi'(x)=Ak\cos(kx).
+$$
+
+La condition $\psi'(L)=0$ donne
+
+$$
+Ak\cos(kL)=0.
+$$
+
+Pour une solution non nulle et $k>0$,
+
+$$
+\cos(kL)=0.
+$$
+
+Donc
+
+$$
+kL=\left(n+\frac12\right)\pi,
+\qquad n=0,1,2,\ldots
+$$
+
+Ainsi,
+
+$$
+\boxed{
+k_n=\frac{(n+1/2)\pi}{L}.}
+$$
+
+Pour l'énergie cinétique,
+
+$$
+\boxed{
+E_n
+=
+\frac{\hbar^2\pi^2}{2mL^2}
+\left(n+\frac12\right)^2.
+}
+$$
+
+La normalisation donne
+
+$$
+\psi_n(x)
+=
+\sqrt{\frac2L}
+\sin\left(
+\frac{(n+1/2)\pi x}{L}
+\right).
+$$
+:::
+
+## Exercice 8 — Symétrie et espérance réelle {.parcours-section data-parcours="physique"}
+
+Montrer qu'un opérateur symétrique possède une espérance réelle sur son domaine.
+
+::: {.callout-tip title="Correction" collapse="true"}
+Pour $\psi\in D(A)$, la symétrie donne
+
+$$
+\langle\psi|A\psi\rangle
+=
+\langle A\psi|\psi\rangle.
+$$
+
+Par conjugaison du produit scalaire,
+
+$$
+\langle A\psi|\psi\rangle
+=
+\overline{\langle\psi|A\psi\rangle}.
+$$
+
+Ainsi,
+
+$$
+\langle\psi|A\psi\rangle
+=
+\overline{\langle\psi|A\psi\rangle}.
+$$
+
+Un nombre complexe égal à son conjugué est réel. Donc
+
+$$
+\boxed{
+\langle\psi|A\psi\rangle\in\mathbb R.
+}
+$$
+
+Cette propriété ne suffit toutefois pas à prouver l'auto-adjonction, car elle ne compare pas les domaines de $A$ et de $A^\dagger$.
+:::
+
+# 21. Ce qui a été acquis
+
+L'impulsion s'écrit comme une dérivée parce qu'elle engendre les translations spatiales :
+
+$$
+T(a)=e^{-iaP/\hbar},
+\qquad
+(T(a)\psi)(x)=\psi(x-a),
+$$
+
+ce qui impose
+
+$$
+\boxed{P=-i\hbar\frac{d}{dx}.}
+$$
+
+Mais cette expression ne définit pas encore un opérateur. Il faut préciser
+
+$$
+P:D(P)\subset\mathcal H\to\mathcal H.
+$$
+
+Les principaux résultats sont :
+
+- une dérivée n'agit pas sur tout $L^2$ ;
+- les opérateurs de position et d'impulsion sont non bornés ;
+- le domaine d'un opérateur fait partie de sa définition ;
+- l'adjoint possède son propre domaine ;
+- l'intégration par parties fait apparaître une forme de bord ;
+- un opérateur symétrique peut ne pas être auto-adjoint ;
+- les conditions
+  $$
+  \psi(L)=e^{i\theta}\psi(0)
+  $$
+  définissent une famille d'impulsions auto-adjointes ;
+- leur spectre est
+  $$
+  p_n=\frac\hbar L(2\pi n+\theta) ;
+  $$
+- la même expression du Laplacien produit des spectres différents avec Dirichlet, Neumann ou périodicité.
+
+La leçon générale est :
+
+$$
+\boxed{
+\text{une formule différentielle}
+\neq
+\text{un opérateur complet}.
+}
+$$
+
+# 22. Vers le carnet 12
+
+Nous savons maintenant ce qu'est une observable auto-adjointe en dimension infinie. Il reste à comprendre comment la « diagonaliser » lorsque ses valeurs propres ne forment pas une simple liste de vecteurs normalisables.
+
+En dimension finie,
+
+$$
+A=\sum_n a_n|a_n\rangle\langle a_n|.
+$$
+
+Pour la position ou l'impulsion sur la droite, le spectre est continu et les symboles $|x\rangle$ ou $|p\rangle$ ne sont pas des vecteurs ordinaires de $L^2$.
+
+Le carnet suivant construira la bonne généralisation :
+
+$$
+\boxed{
+A
+=
+\int_{\mathbb R}\lambda\,dE_A(\lambda),
+}
+$$
+
+où $E_A$ est une mesure à valeurs projecteurs. Cette formulation donnera directement les probabilités de mesure avant toute utilisation des bases impropres.
+
+# Repères terminologiques français–anglais
+
+| Français | English |
+|---|---|
+| opérateur borné | bounded operator |
+| opérateur non borné | unbounded operator |
+| domaine | domain |
+| domaine dense | dense domain |
+| dérivée faible | weak derivative |
+| espace de Sobolev | Sobolev space |
+| adjoint | adjoint |
+| opérateur symétrique | symmetric operator |
+| opérateur auto-adjoint | self-adjoint operator |
+| essentiellement auto-adjoint | essentially self-adjoint |
+| extension auto-adjointe | self-adjoint extension |
+| terme / forme de bord | boundary term / boundary form |
+| condition de Dirichlet | Dirichlet boundary condition |
+| condition de Neumann | Neumann boundary condition |
+| condition périodique | periodic boundary condition |
+| condition quasi périodique | quasi-periodic boundary condition |
+| graphe d'un opérateur | graph of an operator |
+| opérateur fermé | closed operator |
+| norme du graphe | graph norm |
+| indice de déficience | deficiency index |
+| générateur des translations | generator of translations |
+
+# Sources et prolongements
+
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I, chapitres sur les observables, la représentation position et les translations.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*, sections sur les translations et les générateurs.
+- B. C. Hall, *Quantum Theory for Mathematicians*, chapitres sur les opérateurs non bornés et le théorème spectral.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, vol. I: Functional Analysis*, chapitres VIII et suivants.
+- J. von Neumann, *Mathematical Foundations of Quantum Mechanics*.
+- K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*.
+- M. Bonneau, J. Faraut et G. Valent, « Self-adjoint extensions of operators and the teaching of quantum mechanics », *American Journal of Physics* 69, 322–331 (2001).

@@ -1,0 +1,10 @@
+.quarto/
+_site/
+_drafts/
+.jupyter_cache/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+
+/.quarto/
+**/*.quarto_ipynb

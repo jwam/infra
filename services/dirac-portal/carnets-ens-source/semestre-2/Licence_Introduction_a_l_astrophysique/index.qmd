@@ -1,0 +1,23 @@
+---
+title: "Introduction à l'astrophysique"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce cours donne une vue d'ensemble de l'astrophysique contemporaine, depuis l'observation jusqu'aux etoiles, au milieu interstellaire et a la cosmologie.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Printemps - Eté
+- **Langue** : français
+- **Enseignants** : [François Levrier](https://www.phys.ens.psl.eu/fr/annuaire/78/francois-levrier){target="_blank" rel="noopener"}, [Andrea Bracco](https://www.phys.ens.psl.eu/fr/annuaire/344/andrea-bracco){target="_blank" rel="noopener"}
+- **Page ENS** : [Introduction à l'astrophysique](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/introduction-lastrophysique){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Comprendre les instruments et grandeurs de l'observation astronomique.
+- Relier rayonnement, transfert radiatif et information astrophysique.
+- Parcourir etoiles, objets compacts, milieu interstellaire, formation stellaire et cosmologie.
+

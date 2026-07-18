@@ -1,0 +1,1621 @@
+---
+title: "Les bases impropres"
+subtitle: "États généralisés de position et d’impulsion"
+description: "Pourquoi les kets de position et d’impulsion ne sont pas des vecteurs ordinaires de L², comment le triplet de Gelfand les rend rigoureux, et dans quel sens les résolutions continues de l’identité sont valides."
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+En mécanique quantique, on écrit
+
+$$
+\psi(x)=\langle x|\psi\rangle,
+$$
+
+puis
+
+$$
+\int_{\mathbb R}|x\rangle\langle x|\,dx=I.
+$$
+
+Ces formules sont extraordinairement efficaces — mais elles ne peuvent pas être comprises dans le seul espace $L^2(\mathbb R)$.
+
+Le ket $|x\rangle$ n’est pas un vecteur normalisable. L’onde plane $|p\rangle$ non plus. Ce sont des vecteurs généralisés appartenant à un dual plus large.
+
+> **Le formalisme de Dirac devient rigoureux lorsque l’on distingue clairement l’espace de Hilbert, un espace de vecteurs très réguliers, et son dual de distributions.**
+:::
+
+# Le point de départ : une vraie base orthonormée
+
+Commençons par le cas le plus simple.
+
+Soit $H$ un espace de Hilbert séparable et
+
+$$
+(e_n)_{n\in\mathbb N}
+$$
+
+une base hilbertienne orthonormée.
+
+Chaque vecteur
+
+$$
+\psi\in H
+$$
+
+possède un développement
+
+$$
+\psi
+=
+\sum_{n=0}^{\infty}
+\langle e_n,\psi\rangle e_n,
+$$
+
+où la série converge dans la norme de $H$.
+
+En notation de Dirac,
+
+$$
+|\psi\rangle
+=
+\sum_n
+|e_n\rangle
+\langle e_n|\psi\rangle.
+$$
+
+La famille vérifie
+
+$$
+\langle e_n|e_m\rangle
+=
+\delta_{nm},
+$$
+
+et
+
+$$
+\sum_n
+|e_n\rangle\langle e_n|
+=
+I.
+$$
+
+Ici, tout est parfaitement classique :
+
+- chaque $|e_n\rangle$ appartient à $H$ ;
+- chaque vecteur possède une norme finie ;
+- chaque coefficient $\langle e_n|\psi\rangle$ est un produit scalaire ordinaire ;
+- la résolution de l’identité est une somme convergente au sens approprié.
+
+# Pourquoi veut-on une base de position ?
+
+En mécanique quantique sur la droite, un état est représenté par
+
+$$
+\psi\in L^2(\mathbb R).
+$$
+
+On aimerait associer à cet état sa fonction d’onde en position :
+
+$$
+x\longmapsto\psi(x).
+$$
+
+La notation de Dirac écrit
+
+$$
+\psi(x)
+=
+\langle x|\psi\rangle.
+$$
+
+Cette écriture suggère que, pour chaque $x$, il existe un bra
+
+$$
+\langle x|
+$$
+
+qui extrait la valeur de $\psi$ au point $x$.
+
+Mais un problème apparaît immédiatement.
+
+# L’évaluation ponctuelle n’existe pas sur $L^2$
+
+Un élément de $L^2(\mathbb R)$ n’est pas une fonction particulière.
+
+C’est une classe d’équivalence de fonctions égales presque partout.
+
+Deux représentants d’un même élément peuvent différer en un point.
+
+Par conséquent,
+
+$$
+\psi\longmapsto\psi(x_0)
+$$
+
+n’est pas bien définie sur $L^2$.
+
+Même si l’on se restreint provisoirement à des fonctions continues, l’évaluation n’est pas continue pour la norme $L^2$.
+
+## Une suite de pointes
+
+Fixons $x_0=0$ et choisissons une fonction lisse $\eta$ telle que
+
+$$
+\eta(0)=1
+$$
+
+et
+
+$$
+\operatorname{supp}\eta\subset[-1,1].
+$$
+
+Définissons
+
+$$
+\eta_n(x)
+=
+n^{1/2}\eta(nx).
+$$
+
+Alors
+
+$$
+\eta_n(0)
+=
+n^{1/2}.
+$$
+
+Mais
+
+$$
+\|\eta_n\|_2^2
+=
+\int_{\mathbb R}
+n|\eta(nx)|^2\,dx.
+$$
+
+Avec le changement de variable
+
+$$
+u=nx,
+\qquad
+dx=\frac{du}{n},
+$$
+
+on obtient
+
+$$
+\|\eta_n\|_2^2
+=
+\int_{\mathbb R}
+|\eta(u)|^2\,du.
+$$
+
+La norme $L^2$ reste constante, tandis que
+
+$$
+|\eta_n(0)|
+\longrightarrow\infty.
+$$
+
+Il n’existe donc pas de constante $C$ telle que
+
+$$
+|\psi(0)|
+\leq
+C\|\psi\|_2.
+$$
+
+Ainsi,
+
+$$
+\delta_0
+\notin
+(L^2)^*.
+$$
+
+::: {.callout-warning title="Première conclusion"}
+Le bra $\langle x|$ ne peut pas être une forme linéaire continue sur tout $L^2$.
+
+Il faut choisir un espace de départ plus régulier.
+:::
+
+# Le triplet de Gelfand
+
+Pour donner un sens rigoureux aux états de position, on choisit un espace test plus régulier que $L^2$ :
+
+$$
+\Phi=\mathcal S(\mathbb R).
+$$
+
+Il est dense dans
+
+$$
+H=L^2(\mathbb R)
+$$
+
+et stable par les opérations de position, de dérivation et, plus tard, de Fourier.
+
+Du côté des kets, on agrandit alors $H$ vers le dual de l’espace conjugué :
+
+$$
+\boxed{
+\Phi
+\subset
+H
+\subset
+(\overline\Phi)'.
+}
+$$
+
+Cet espace élargi est souvent noté
+
+$$
+\Phi^\times\simeq(\overline\Phi)'.
+$$
+
+Il contient :
+
+- les kets ordinaires de $L^2$ ;
+- les kets de position $|x\rangle$ ;
+- les kets d’impulsion $|p\rangle$ ;
+- plus généralement, les vecteurs propres généralisés associés au spectre continu.
+
+Le point essentiel est que les kets généralisés ne sont pas placés dans le dual ordinaire $\Phi'$ des fonctions tests, mais dans le dual de leur espace conjugué.
+
+# Où vivent le bra et le ket de position ?
+
+Fixons
+
+$$
+x_0\in\mathbb R.
+$$
+
+Il faut distinguer deux objets.
+
+## Le bra de position
+
+Le bra agit sur un ket test
+
+$$
+\varphi\in\Phi.
+$$
+
+Il est défini par
+
+$$
+\boxed{
+\langle x_0|\varphi\rangle
+=
+\varphi(x_0).
+}
+$$
+
+Il s’agit de la distribution de Dirac au point $x_0$ :
+
+$$
+\langle x_0|
+=
+\delta_{x_0}
+\in
+\Phi'.
+$$
+
+Ainsi, le bra de position appartient au dual ordinaire de l’espace test :
+
+$$
+\boxed{
+\langle x_0|\in\Phi'.
+}
+$$
+
+## Le ket de position
+
+À chaque fonction test $\varphi$, le produit hermitien associe un bra test
+
+$$
+\langle\varphi|.
+$$
+
+L’ensemble de ces bras tests est naturellement identifié à l’espace conjugué
+
+$$
+\overline\Phi.
+$$
+
+Le ket de position est une forme linéaire sur cet espace de bras tests :
+
+$$
+\boxed{
+|x_0\rangle
+\in
+(\overline\Phi)'.
+}
+$$
+
+Son action est
+
+$$
+\boxed{
+\langle\varphi|x_0\rangle
+=
+\overline{\varphi(x_0)}.
+}
+$$
+
+Cette écriture se lit littéralement de gauche à droite :
+
+$$
+\langle\varphi|
+\longmapsto
+\langle\varphi|x_0\rangle.
+$$
+
+Le ket $|x_0\rangle$ agit donc sur le **bra test** $\langle\varphi|$, et non directement sur un ket test.
+
+::: {.callout-important title="La notation devient cohérente"}
+
+$$
+\boxed{
+\begin{aligned}
+\langle x_0|&\in\Phi',
+&
+\langle x_0|\varphi\rangle&=\varphi(x_0),
+\\[2mm]
+|x_0\rangle&\in(\overline\Phi)',
+&
+\langle\varphi|x_0\rangle&=\overline{\varphi(x_0)}.
+\end{aligned}
+}
+$$
+
+Le bra agit sur les kets tests ; le ket agit sur les bras tests conjugués.
+:::
+
+# La distribution $\delta_{x_0}$ associée au ket de position
+
+Nous savons déjà ce qu’est le ket généralisé de position :
+
+$$
+|x_0\rangle
+\in
+(\overline\Phi)'.
+$$
+
+Il est entièrement déterminé par son action sur les bras tests :
+
+$$
+\boxed{
+\langle\varphi|x_0\rangle
+=
+\overline{\varphi(x_0)}.
+}
+$$
+
+Cette action est représentée par la distribution de Dirac au point $x_0$, notée
+
+$$
+\boxed{
+\delta_{x_0}.
+}
+$$
+
+La notation $\delta_{x_0}$ désigne la distribution elle-même.
+
+Elle est caractérisée par
+
+$$
+\delta_{x_0}(\varphi)
+=
+\varphi(x_0)
+$$
+
+pour toute fonction test $\varphi$.
+
+Du côté du ket, elle agit sur le bras test conjugué selon
+
+$$
+\boxed{
+\langle\varphi|x_0\rangle
+=
+\delta_{x_0}(\overline\varphi)
+=
+\overline{\varphi(x_0)}.
+}
+$$
+
+Ainsi, le ket généralisé $|x_0\rangle$ est représenté, dans la variable de position, par la distribution
+
+$$
+\delta_{x_0}.
+$$
+
+# La représentation en position de $|x_0\rangle$
+
+Pour un ket ordinaire $|\psi\rangle$, la quantité
+
+$$
+\langle x|\psi\rangle
+$$
+
+est sa représentation en position.
+
+On prolonge cette idée aux kets généralisés : leur représentation en position n’est plus nécessairement une fonction, mais peut être une distribution.
+
+Pour le ket $|x_0\rangle$, on définit donc la distribution $\langle x|x_0\rangle$ par son action sur toute fonction test $\eta$ :
+
+$$
+\boxed{
+\left\langle
+\langle x|x_0\rangle,\eta
+\right\rangle
+:=
+\langle\overline\eta|x_0\rangle.
+}
+$$
+
+Or, par définition du ket de position,
+
+$$
+\langle\overline\eta|x_0\rangle
+=
+\eta(x_0).
+$$
+
+Mais la distribution de Dirac $\delta_{x_0}$ est précisément caractérisée par
+
+$$
+\langle\delta_{x_0},\eta\rangle
+=
+\eta(x_0).
+$$
+
+Les deux distributions ont donc la même action sur toute fonction test :
+
+$$
+\boxed{
+\langle x|x_0\rangle
+=
+\delta_{x_0}
+}
+$$
+
+au sens des distributions en la variable $x$.
+
+Sous une intégrale, cette identité s’écrit traditionnellement
+
+$$
+\boxed{
+\langle x|x_0\rangle
+=
+\delta(x-x_0).
+}
+$$
+
+Cela signifie simplement que, pour toute fonction test $\eta$,
+
+$$
+\int_{\mathbb R}
+\eta(x)\,
+\langle x|x_0\rangle\,dx
+=
+\eta(x_0).
+$$
+
+::: {.callout-important title="Une identité distributionnelle"}
+L’expression
+
+$$
+\langle x|x_0\rangle
+$$
+
+n’est pas un nombre complexe obtenu par un produit scalaire ordinaire.
+
+Elle désigne la distribution qui représente le ket $|x_0\rangle$ dans la variable de position $x$.
+:::
+
+# L’opérateur position
+
+Sur un domaine convenable de $L^2$, l’opérateur position est défini par
+
+$$
+(X\psi)(x)
+=
+x\psi(x).
+$$
+
+L’espace de Schwartz est stable sous cette opération :
+
+$$
+X:\mathcal S\to\mathcal S.
+$$
+
+On peut donc définir son action duale
+
+$$
+X^\times:\mathcal S^\times\to\mathcal S^\times.
+$$
+
+Pour un vecteur généralisé $F$, on pose
+
+$$
+\langle X^\times F,\varphi\rangle
+=
+\langle F,X\varphi\rangle.
+$$
+
+Appliquons cette définition à $|x_0\rangle$ :
+
+$$
+\langle X^\times x_0,\varphi\rangle
+=
+\langle x_0,X\varphi\rangle.
+$$
+
+Or
+
+$$
+(X\varphi)(x_0)
+=
+x_0\varphi(x_0).
+$$
+
+Donc
+
+$$
+\langle X^\times x_0,\varphi\rangle
+=
+x_0\langle x_0,\varphi\rangle.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+X^\times|x_0\rangle
+=
+x_0|x_0\rangle.
+}
+$$
+
+Le ket $|x_0\rangle$ est un vecteur propre généralisé de l’opérateur position.
+
+Il n’est pas un vecteur propre dans $L^2$, car aucune fonction non nulle de $L^2$ ne peut être supportée sur un unique point.
+
+# Pourquoi parle-t-on de valeur propre généralisée ?
+
+Dans un espace de Hilbert ordinaire, une valeur propre $\lambda$ d’un opérateur $A$ est associée à un vecteur non nul
+
+$$
+\psi\in H
+$$
+
+tel que
+
+$$
+A\psi=\lambda\psi.
+$$
+
+Pour l’opérateur position sur $L^2(\mathbb R)$, aucun vecteur non nul de $L^2$ ne vérifie
+
+$$
+X\psi=x_0\psi.
+$$
+
+En effet,
+
+$$
+(x-x_0)\psi(x)=0
+$$
+
+presque partout.
+
+Donc $\psi$ doit être nulle presque partout hors de $\{x_0\}$.
+
+Comme ce point est de mesure nulle,
+
+$$
+\psi=0
+$$
+
+dans $L^2$.
+
+Le spectre de $X$ est pourtant tout $\mathbb R$.
+
+Les objets $|x_0\rangle$ permettent de représenter ce spectre continu dans le dual élargi.
+
+# Du symbole de Kronecker à la distribution de Dirac
+
+Dans une base discrète,
+
+$$
+\langle e_n|e_m\rangle
+=
+\delta_{nm}.
+$$
+
+Le symbole de Kronecker possède la propriété
+
+$$
+\sum_m
+\delta_{nm}c_m
+=
+c_n.
+$$
+
+Dans une famille continue, la somme devient une intégrale et le symbole de Kronecker devient une Dirac :
+
+$$
+\int_{\mathbb R}
+\delta(x-x')f(x)\,dx
+=
+f(x').
+$$
+
+La correspondance formelle est donc
+
+$$
+\sum_n
+\longleftrightarrow
+\int dx,
+$$
+
+et
+
+$$
+\delta_{nm}
+\longleftrightarrow
+\delta(x-x').
+$$
+
+Cette analogie est exacte au niveau de la propriété de reproduction.
+
+Elle ne signifie pas qu’une Dirac est un nombre infini placé sur la diagonale.
+
+# Résolution continue de l’identité
+
+La notation de Dirac écrit
+
+$$
+\boxed{
+\int_{\mathbb R}
+|x\rangle\langle x|\,dx
+=
+I.
+}
+$$
+
+Cette formule ne doit pas être comprise comme une intégrale d’opérateurs bornés au sens ordinaire.
+
+Elle doit être comprise par son action sur des vecteurs tests.
+
+Soit
+
+$$
+\psi\in\mathcal S.
+$$
+
+On écrit formellement
+
+$$
+|\psi\rangle
+=
+\int_{\mathbb R}
+|x\rangle
+\langle x|\psi\rangle
+\,dx.
+$$
+
+Comme
+
+$$
+\langle x|\psi\rangle
+=
+\psi(x),
+$$
+
+cela devient
+
+$$
+|\psi\rangle
+=
+\int_{\mathbb R}
+\psi(x)|x\rangle\,dx.
+$$
+
+## Vérification faible
+
+Contractons avec $\langle x'|$ :
+
+$$
+\left\langle
+x'
+\left|
+\int
+\psi(x)|x\rangle\,dx
+\right.
+\right\rangle
+=
+\int
+\psi(x)
+\langle x'|x\rangle
+\,dx.
+$$
+
+Or
+
+$$
+\langle x'|x\rangle
+=
+\delta(x'-x).
+$$
+
+Donc
+
+$$
+\int
+\psi(x)
+\delta(x'-x)
+\,dx
+=
+\psi(x').
+$$
+
+On retrouve
+
+$$
+\langle x'|\psi\rangle.
+$$
+
+La résolution de l’identité est donc valide au sens faible.
+
+# Une base impropre n’est pas une base hilbertienne
+
+La famille
+
+$$
+(|x\rangle)_{x\in\mathbb R}
+$$
+
+n’est pas une base orthonormée de $L^2$ au sens strict.
+
+En effet :
+
+- $|x\rangle\notin L^2$ ;
+- sa norme n’est pas finie ;
+- la famille est indexée continûment ;
+- l’orthogonalité est exprimée par une distribution ;
+- les développements sont des intégrales faibles.
+
+On parle de **base impropre**, de **base continue** ou de **famille complète de vecteurs propres généralisés**.
+
+Cette famille permet néanmoins :
+
+- de représenter les états ;
+- de diagonaliser formellement l’opérateur position ;
+- d’écrire une résolution continue de l’identité ;
+- de calculer des amplitudes.
+
+# L’opérateur quantité de mouvement
+
+Sur l’espace de Schwartz, l’opérateur quantité de mouvement est défini par
+
+$$
+(P\psi)(x)
+=
+-i\hbar
+\frac{d\psi}{dx}(x).
+$$
+
+L’espace $\mathcal S$ est stable par dérivation, donc
+
+$$
+P:\mathcal S\to\mathcal S.
+$$
+
+Cherchons formellement une solution de
+
+$$
+P\psi=p\psi.
+$$
+
+L’équation différentielle est
+
+$$
+-i\hbar\psi'(x)
+=
+p\psi(x).
+$$
+
+Donc
+
+$$
+\psi'(x)
+=
+\frac{ip}{\hbar}\psi(x).
+$$
+
+La solution générale est
+
+$$
+\psi(x)
+=
+C e^{ipx/\hbar}.
+$$
+
+L’onde plane n’est pas dans $L^2(\mathbb R)$, car
+
+$$
+|\psi(x)|=|C|
+$$
+
+est constant.
+
+Mais elle définit une distribution tempérée.
+
+# Le ket généralisé d’impulsion
+
+On choisit la convention de normalisation
+
+$$
+\boxed{
+\langle x|p\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{ipx/\hbar}.
+}
+$$
+
+Le ket $|p\rangle$ est un vecteur généralisé de $\mathcal S^\times$.
+
+Vérifions l’équation propre dans la représentation de position :
+
+$$
+-i\hbar
+\frac{d}{dx}
+\langle x|p\rangle
+=
+-i\hbar
+\frac{d}{dx}
+\left(
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{ipx/\hbar}
+\right).
+$$
+
+Or
+
+$$
+\frac{d}{dx}
+e^{ipx/\hbar}
+=
+\frac{ip}{\hbar}
+e^{ipx/\hbar}.
+$$
+
+Donc
+
+$$
+-i\hbar
+\frac{d}{dx}
+\langle x|p\rangle
+=
+p\langle x|p\rangle.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+P^\times|p\rangle
+=
+p|p\rangle.
+}
+$$
+
+# Normalisation des états d’impulsion
+
+On veut obtenir
+
+$$
+\langle p|p'\rangle
+=
+\delta(p-p').
+$$
+
+Avec la convention choisie,
+
+$$
+\langle p|x\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{-ipx/\hbar}.
+$$
+
+Insérons formellement la résolution de l’identité en position :
+
+$$
+\langle p|p'\rangle
+=
+\int_{\mathbb R}
+\langle p|x\rangle
+\langle x|p'\rangle
+\,dx.
+$$
+
+Donc
+
+$$
+\langle p|p'\rangle
+=
+\frac{1}{2\pi\hbar}
+\int_{\mathbb R}
+e^{-ipx/\hbar}
+e^{ip'x/\hbar}
+\,dx.
+$$
+
+Ainsi,
+
+$$
+\langle p|p'\rangle
+=
+\frac{1}{2\pi\hbar}
+\int_{\mathbb R}
+e^{i(p'-p)x/\hbar}
+\,dx.
+$$
+
+Cette intégrale n’est pas convergente au sens ordinaire.
+
+Elle représente la distribution
+
+$$
+\boxed{
+\frac{1}{2\pi\hbar}
+\int_{\mathbb R}
+e^{i(p'-p)x/\hbar}
+\,dx
+=
+\delta(p'-p).
+}
+$$
+
+Le calcul est donc distributionnel.
+
+# Résolution de l’identité en impulsion
+
+La famille généralisée $|p\rangle$ vérifie formellement
+
+$$
+\boxed{
+\int_{\mathbb R}
+|p\rangle\langle p|\,dp
+=
+I.
+}
+$$
+
+Pour un état $\psi$,
+
+$$
+|\psi\rangle
+=
+\int_{\mathbb R}
+|p\rangle
+\langle p|\psi\rangle
+\,dp.
+$$
+
+On définit
+
+$$
+\widetilde\psi(p)
+=
+\langle p|\psi\rangle.
+$$
+
+La fonction $\widetilde\psi$ est la représentation de l’état dans la base d’impulsion.
+
+# Passage entre représentations
+
+En insérant la résolution de l’identité en position,
+
+$$
+\widetilde\psi(p)
+=
+\langle p|\psi\rangle
+=
+\int_{\mathbb R}
+\langle p|x\rangle
+\langle x|\psi\rangle
+\,dx.
+$$
+
+Donc
+
+$$
+\widetilde\psi(p)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{-ipx/\hbar}
+\psi(x)\,dx.
+$$
+
+Réciproquement,
+
+$$
+\psi(x)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{ipx/\hbar}
+\widetilde\psi(p)\,dp.
+$$
+
+Ces deux formules annoncent la transformation de Fourier.
+
+Le prochain carnet développera cette transformation pour elle-même, dans plusieurs espaces fonctionnels.
+
+# Spectre discret et spectre continu
+
+Considérons un opérateur auto-adjoint $A$.
+
+## Spectre discret
+
+Dans le cas discret, on possède des vecteurs propres normalisables
+
+$$
+|n\rangle\in H
+$$
+
+tels que
+
+$$
+A|n\rangle
+=
+a_n|n\rangle.
+$$
+
+La résolution de l’identité prend la forme
+
+$$
+I
+=
+\sum_n
+|n\rangle\langle n|.
+$$
+
+## Spectre continu
+
+Dans le cas continu, les vecteurs propres généralisés
+
+$$
+|\lambda\rangle
+$$
+
+ne sont généralement pas dans $H$.
+
+Ils vérifient dans le dual élargi
+
+$$
+A^\times|\lambda\rangle
+=
+\lambda|\lambda\rangle.
+$$
+
+La résolution de l’identité devient
+
+$$
+I
+=
+\int
+|\lambda\rangle\langle\lambda|
+\,d\mu(\lambda).
+$$
+
+La mesure $d\mu(\lambda)$ dépend de l’opérateur et de la normalisation choisie.
+
+## Spectre mixte
+
+Un opérateur peut posséder simultanément :
+
+- une partie discrète ;
+- une partie continue.
+
+La résolution spectrale combine alors une somme et une intégrale :
+
+$$
+I
+=
+\sum_n
+|n\rangle\langle n|
++
+\int
+|\lambda\rangle\langle\lambda|
+\,d\mu(\lambda).
+$$
+
+# Exemple physique : particule libre
+
+Pour une particule libre en dimension un,
+
+$$
+H
+=
+\frac{P^2}{2m}.
+$$
+
+Les états généralisés d’impulsion vérifient
+
+$$
+P|p\rangle
+=
+p|p\rangle.
+$$
+
+Donc
+
+$$
+H|p\rangle
+=
+\frac{p^2}{2m}|p\rangle.
+$$
+
+L’énergie appartient au spectre continu :
+
+$$
+E=\frac{p^2}{2m}.
+$$
+
+Les ondes planes
+
+$$
+\langle x|p\rangle
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+e^{ipx/\hbar}
+$$
+
+ne sont pas normalisables.
+
+Un état physique normalisable est construit par superposition :
+
+$$
+|\psi\rangle
+=
+\int
+\widetilde\psi(p)|p\rangle\,dp,
+$$
+
+avec
+
+$$
+\widetilde\psi\in L^2(\mathbb R).
+$$
+
+Le paquet d’ondes est normalisable, même si ses constituants généralisés ne le sont pas.
+
+# Exemple mathématique : paquet gaussien
+
+Prenons en impulsion
+
+$$
+\widetilde\psi(p)
+=
+\frac{1}{(2\pi\sigma_p^2)^{1/4}}
+\exp\left(
+-\frac{(p-p_0)^2}{4\sigma_p^2}
+\right).
+$$
+
+Cette fonction appartient à $L^2(\mathbb R)$.
+
+L’état est
+
+$$
+|\psi\rangle
+=
+\int_{\mathbb R}
+\widetilde\psi(p)|p\rangle\,dp.
+$$
+
+Dans la représentation de position,
+
+$$
+\psi(x)
+=
+\frac{1}{\sqrt{2\pi\hbar}}
+\int_{\mathbb R}
+e^{ipx/\hbar}
+\widetilde\psi(p)\,dp.
+$$
+
+L’intégrale produit une gaussienne modulée par une onde plane.
+
+Le paquet possède :
+
+- une position non parfaitement déterminée ;
+- une impulsion centrée en $p_0$ ;
+- une norme finie ;
+- une largeur spatiale inversement liée à $\sigma_p$.
+
+Les états propres généralisés constituent donc des briques de décomposition, non des états physiques normalisables pris isolément.
+
+# Une boîte : comment le continu redevient discret
+
+Considérons une particule confinée dans une boîte de longueur $L$ avec conditions périodiques.
+
+Les impulsions permises sont
+
+$$
+p_n
+=
+\frac{2\pi\hbar n}{L}.
+$$
+
+Les fonctions propres sont
+
+$$
+\psi_n(x)
+=
+\frac{1}{\sqrt L}
+e^{2\pi i n x/L}.
+$$
+
+Cette fois,
+
+$$
+\psi_n\in L^2([0,L]).
+$$
+
+Elles vérifient
+
+$$
+\langle p_n|p_m\rangle
+=
+\delta_{nm}.
+$$
+
+Lorsque $L\to\infty$, l’écart entre deux impulsions successives vaut
+
+$$
+\Delta p
+=
+\frac{2\pi\hbar}{L}
+\longrightarrow0.
+$$
+
+La somme discrète devient progressivement une intégrale.
+
+Ce passage donne une intuition concrète de la correspondance
+
+$$
+\delta_{nm}
+\longrightarrow
+\delta(p-p').
+$$
+
+# Ce que signifie réellement « compléter une base continue »
+
+Dans une base discrète, la complétude signifie
+
+$$
+\psi
+=
+\sum_n
+\langle e_n|\psi\rangle e_n.
+$$
+
+Dans une base continue, elle signifie
+
+$$
+\psi
+=
+\int
+\langle\lambda|\psi\rangle
+|\lambda\rangle
+\,d\mu(\lambda),
+$$
+
+au sens faible ou spectral approprié.
+
+La complétude n’est donc pas l’affirmation que les $|\lambda\rangle$ forment une base algébrique.
+
+Elle signifie que les coefficients généralisés
+
+$$
+\langle\lambda|\psi\rangle
+$$
+
+permettent de reconstruire l’état.
+
+# Les noyaux d’opérateurs
+
+La notation des bases impropres permet de représenter un opérateur par un noyau.
+
+Pour un opérateur $A$, on définit formellement
+
+$$
+A(x,x')
+=
+\langle x|A|x'\rangle.
+$$
+
+Alors
+
+$$
+(A\psi)(x)
+=
+\int_{\mathbb R}
+A(x,x')
+\psi(x')
+\,dx'.
+$$
+
+## Exemple : l’identité
+
+Pour $A=I$,
+
+$$
+I(x,x')
+=
+\langle x|x'\rangle
+=
+\delta(x-x').
+$$
+
+Donc
+
+$$
+(I\psi)(x)
+=
+\int
+\delta(x-x')
+\psi(x')
+\,dx'
+=
+\psi(x).
+$$
+
+## Exemple : l’opérateur position
+
+Pour $X$,
+
+$$
+\langle x|X|x'\rangle
+=
+x'\delta(x-x').
+$$
+
+Comme
+
+$$
+x'\delta(x-x')
+=
+x\delta(x-x')
+$$
+
+au sens des distributions, on peut aussi écrire
+
+$$
+\langle x|X|x'\rangle
+=
+x\delta(x-x').
+$$
+
+## Exemple : l’opérateur impulsion
+
+Pour $P=-i\hbar\partial_x$,
+
+$$
+\langle x|P|x'\rangle
+=
+-i\hbar
+\frac{\partial}{\partial x}
+\delta(x-x').
+$$
+
+Cette formule doit être comprise par son action sur une fonction test.
+
+# Les erreurs que la notation de Dirac peut masquer
+
+::: {.callout-warning title="1. Croire que $|x\rangle\in L^2$"}
+Le ket $|x\rangle$ est un vecteur généralisé du dual riggé.
+
+Il n’a pas de norme finie dans $L^2$.
+:::
+
+::: {.callout-warning title="2. Écrire $\delta(0)$ comme un nombre"}
+L’expression
+
+$$
+\langle x|x\rangle=\delta(0)
+$$
+
+n’est pas une égalité numérique.
+
+La Dirac n’a pas de valeur ponctuelle ordinaire.
+:::
+
+::: {.callout-warning title="3. Confondre $\langle x|$ et $\langle x|\psi\rangle$"}
+Le premier est un covecteur généralisé.
+
+Le second est le scalaire obtenu par contraction :
+
+$$
+\langle x|\psi\rangle=\psi(x).
+$$
+:::
+
+::: {.callout-warning title="4. Croire que l’intégrale des projecteurs est une intégrale ordinaire"}
+La formule
+
+$$
+\int|x\rangle\langle x|\,dx=I
+$$
+
+est une identité faible ou spectrale.
+:::
+
+::: {.callout-warning title="5. Traiter une onde plane comme un état normalisé"}
+Une onde plane est un vecteur propre généralisé.
+
+Un état physique normalisable est un paquet d’ondes.
+:::
+
+::: {.callout-warning title="6. Oublier les conventions de normalisation"}
+Les facteurs
+
+$$
+2\pi,
+\qquad
+\hbar,
+\qquad
+\sqrt{2\pi\hbar}
+$$
+
+dépendent de la convention de Fourier choisie.
+:::
+
+::: {.callout-warning title="7. Identifier trop vite bra et ket"}
+Le passage du ket au bra est antilinéaire dans un espace complexe.
+
+Dans le cadre riggé, il faut distinguer dual et anti-dual.
+:::
+
+# Mini-lab : une base discrète qui approche le continu
+
+Le mini-lab suivant montre comment les impulsions d’une boîte deviennent de plus en plus denses lorsque $L$ augmente.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+hbar = 1.0
+n = np.arange(-8, 9)
+
+plt.figure(figsize=(8, 4))
+
+for j, L in enumerate([5.0, 10.0, 25.0]):
+    p = 2.0 * np.pi * hbar * n / L
+    y = np.full_like(p, j, dtype=float)
+    plt.scatter(p, y, label=f"L={L:g}")
+
+plt.yticks([0, 1, 2], ["L=5", "L=10", "L=25"])
+plt.xlabel("p")
+plt.title("Du spectre discret au spectre quasi continu")
+plt.tight_layout()
+plt.show()
+```
+
+# Mini-lab : paquet gaussien en impulsion
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+p0 = 5.0
+sigma_p = 0.8
+
+p = np.linspace(-1.0, 11.0, 2000)
+psi_p = (1.0 / (2.0 * np.pi * sigma_p**2))**0.25
+psi_p *= np.exp(-(p - p0)**2 / (4.0 * sigma_p**2))
+
+plt.figure(figsize=(8, 4))
+plt.plot(p, np.abs(psi_p)**2)
+plt.xlabel("p")
+plt.ylabel(r"$|\widetilde\psi(p)|^2$")
+plt.title("Distribution d’impulsion d’un paquet gaussien")
+plt.tight_layout()
+plt.show()
+```
+
+# Ce qu’il faut retenir
+
+- Une base hilbertienne discrète est constituée de vrais vecteurs de $L^2$.
+- L’évaluation ponctuelle n’est pas continue sur $L^2$.
+- Le triplet
+
+  $$
+  \mathcal S
+  \subset
+  L^2
+  \subset
+  \mathcal S^\times
+  $$
+
+  élargit l’espace de manière contrôlée.
+- Le bra $\langle x|$ est l’évaluation $\delta_x$ sur $\mathcal S$.
+- Le ket $|x\rangle$ est un vecteur propre généralisé de l’opérateur position.
+- L’onde plane $|p\rangle$ est un vecteur propre généralisé de l’opérateur impulsion.
+- Les relations
+
+  $$
+  \langle x|x'\rangle
+  =
+  \delta(x-x')
+  $$
+
+  et
+
+  $$
+  \langle p|p'\rangle
+  =
+  \delta(p-p')
+  $$
+
+  sont des identités distributionnelles.
+- Les résolutions continues de l’identité sont valides au sens faible ou spectral.
+- Un état physique normalisable est une superposition de vecteurs propres généralisés.
+- Le passage entre représentations position et impulsion annonce la transformée de Fourier.
+
+> **Les bases impropres ne sont pas de mauvaises bases de $L^2$. Ce sont des familles de vecteurs propres généralisés vivant dans un dual adapté au spectre continu.**
+
+# Vers les autres fiches
+
+Cette fiche prolonge directement :
+
+- [Pourquoi $L^2$ est un espace de Hilbert](Espace_L2.qmd) ;
+- [Le dual](Dualite.qmd) ;
+- [Les distributions](Distributions.qmd).
+
+Elle prépare :
+
+- [Fourier](Transformee_de_Fourier.qmd), où les représentations position et impulsion seront reliées systématiquement ;
+- **Opérateurs et domaines**, où les notions de spectre, d’adjoint et d’auto-adjonction seront développées rigoureusement.
+
+::: {.callout-tip title="Question à emporter"}
+Lorsque vous rencontrez une relation comme
+
+$$
+A|\lambda\rangle=\lambda|\lambda\rangle,
+$$
+
+demandez toujours :
+
+> **Dans quel espace vit réellement $|\lambda\rangle$ : dans le Hilbert ou dans son dual riggé ?**
+:::
+
+# Sources et prolongements
+
+- I. M. Gel'fand et N. Ya. Vilenkin, *Generalized Functions*.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, Vol. I*.
+- J. von Neumann, *Mathematical Foundations of Quantum Mechanics*.
+- P. A. M. Dirac, *The Principles of Quantum Mechanics*.
+- A. Bohm, *Quantum Mechanics: Foundations and Applications*.

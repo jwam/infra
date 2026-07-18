@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
+<title id="title">Mesure sélective et non sélective</title>
+<desc id="desc">Une mesure sur A produit plusieurs branches. Quand le résultat est connu, B possède un état conditionnel. Quand le résultat est ignoré, la moyenne des branches redonne le même état réduit de B.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#1f2937}.h{font-size:28px;font-weight:700}.t{font-size:21px}.s{font-size:18px}.box{fill:#f8fafc;stroke:#334155;stroke-width:2}.sel{fill:#ecfdf5;stroke:#047857;stroke-width:2}.nsel{fill:#eef2ff;stroke:#4338ca;stroke-width:2}.branch{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<text x="560" y="42" text-anchor="middle" class="h">Mesurer localement : conserver ou ignorer le résultat</text>
+<rect x="430" y="85" width="260" height="90" rx="18" class="box"/>
+<text x="560" y="122" text-anchor="middle" class="h">État global ρAB</text>
+<text x="560" y="154" text-anchor="middle" class="s">mesure projective sur A</text>
+<path d="M500 175 C450 230 330 230 270 285" class="branch"/>
+<path d="M620 175 C670 230 790 230 850 285" class="branch"/>
+<rect x="65" y="300" width="410" height="145" rx="18" class="sel"/>
+<text x="270" y="340" text-anchor="middle" class="h">Résultat a connu</text>
+<text x="270" y="378" text-anchor="middle" class="t">ρB|a = TrA(ρAB|a)</text>
+<text x="270" y="414" text-anchor="middle" class="s">description conditionnelle</text>
+<rect x="645" y="300" width="410" height="145" rx="18" class="nsel"/>
+<text x="850" y="340" text-anchor="middle" class="h">Résultat ignoré</text>
+<text x="850" y="378" text-anchor="middle" class="t">ρB' = Σa p(a)ρB|a = ρB</text>
+<text x="850" y="414" text-anchor="middle" class="s">description non sélective</text>
+<text x="560" y="482" text-anchor="middle" class="s">Le conditionnement utilise une information classique.</text>
+<text x="560" y="510" text-anchor="middle" class="s">Sans cette information, les statistiques locales de B restent inchangées.</text>
+</svg>

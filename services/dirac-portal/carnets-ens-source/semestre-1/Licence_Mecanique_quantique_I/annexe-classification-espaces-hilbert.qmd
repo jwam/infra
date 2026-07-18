@@ -1,0 +1,1589 @@
+---
+title: "Annexe — Il n’y a que deux types d’espaces de Hilbert"
+subtitle: 'De la fonction d’onde aux suites de coefficients'
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    smooth-scroll: true
+    html-math-method: mathjax
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 10 · Hilbert en dimension infinie](10-hilbert-dimension-infinie.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[11 · Opérateurs et domaines →](11-operateurs-domaines-autoadjonction.qmd)
+:::
+::::
+
+# La destination
+
+Nous allons partir de la définition d’un espace de Hilbert, puis examiner trois exemples dans un ordre volontairement concret :
+
+$$
+L^2(\mathbb R),
+\qquad
+\ell^2(\mathbb N),
+\qquad
+\mathbb C^N.
+$$
+
+Le premier est familier en mécanique quantique : une fonction d’onde $\psi(x)$ appartient à $L^2(\mathbb R)$. Le deuxième est moins visible au début des études : ses vecteurs sont des suites infinies de nombres complexes. Le troisième est celui des qubits, des spins et des matrices finies.
+
+Ces espaces paraissent très différents. Le but du carnet est de comprendre pourquoi, du seul point de vue de leur géométrie hilbertienne, ils conduisent pourtant à une conclusion presque caricaturale :
+
+::: {.callout-important title="Le résultat vers lequel nous allons"}
+Dans la mécanique quantique usuelle, il n’existe essentiellement que deux types d’espaces de Hilbert complexes :
+
+$$
+\boxed{
+\text{dimension finie : }\mathbb C^N
+\qquad\text{ou}\qquad
+\text{dimension infinie : }\ell^2(\mathbb N).
+}
+$$
+
+La conséquence surprenante sera
+
+$$
+\boxed{
+L^2(\mathbb R)\simeq\ell^2(\mathbb N).
+}
+$$
+:::
+
+Nous allons préciser chaque mot, démontrer les affirmations utiles et surtout comprendre ce que cet isomorphisme change — et ne change pas — dans la lecture physique d’une fonction d’onde.
+
+# 1. Qu’est-ce qu’un espace de Hilbert ?
+
+## 1.1 Un espace vectoriel complexe
+
+Un espace vectoriel complexe $H$ contient des objets que l’on peut additionner et multiplier par des nombres complexes. Si $\phi,\psi\in H$ et $\alpha,\beta\in\mathbb C$, alors
+
+$$
+\alpha\phi+\beta\psi\in H.
+$$
+
+Cette structure autorise les superpositions, mais elle ne permet pas encore de parler de longueur, d’angle ou de probabilité.
+
+## 1.2 Le produit scalaire complexe est sesquilinéaire
+
+Sur un espace vectoriel réel, le produit scalaire est bilinéaire. Sur un espace complexe, une forme bilinéaire ne pourrait pas rester positive : elle donnerait
+
+$$
+\langle i\psi|i\psi\rangle
+=
+i^2\langle\psi|\psi\rangle
+=
+-\langle\psi|\psi\rangle.
+$$
+
+La conjugaison d’une des deux variables corrige ce problème. Un produit scalaire complexe est donc **sesquilinéaire** : linéaire par rapport à une variable et antilinéaire par rapport à l’autre.
+
+Avec la convention physique, il est linéaire dans le second argument. Pour $\alpha,\beta\in\mathbb C$,
+
+$$
+\boxed{
+\langle\phi|\alpha\psi+\beta\chi\rangle
+=
+\alpha\langle\phi|\psi\rangle
++
+\beta\langle\phi|\chi\rangle,
+}
+$$
+
+tandis que
+
+$$
+\boxed{
+\langle\alpha\phi+\beta\chi|\psi\rangle
+=
+\overline\alpha\langle\phi|\psi\rangle
++
+\overline\beta\langle\chi|\psi\rangle.
+}
+$$
+
+Il doit en outre vérifier la symétrie hermitienne
+
+$$
+\langle\phi|\psi\rangle
+=
+\overline{\langle\psi|\phi\rangle}
+$$
+
+et la positivité définie
+
+$$
+\langle\psi|\psi\rangle\geq0,
+\qquad
+\langle\psi|\psi\rangle=0
+\Longleftrightarrow
+\psi=0.
+$$
+
+Ces quatre propriétés constituent la définition du produit scalaire complexe.
+
+## 1.3 Vérifier la définition sur les produits scalaires usuels
+
+Les trois exemples du carnet utilisent tous la même structure :
+
+$$
+\langle\phi|\psi\rangle
+=
+\sum_k\overline{\phi_k}\psi_k
+$$
+
+pour des colonnes ou des suites, et
+
+$$
+\langle\phi|\psi\rangle
+=
+\int\overline{\phi(x)}\psi(x)\,dx
+$$
+
+pour des fonctions.
+
+Vérifions la sesquilinéarité dans le cas intégral. La linéarité de l’intégrale donne
+
+$$
+\begin{aligned}
+\langle\phi|\alpha\psi+\beta\chi\rangle
+&=
+\int
+\overline{\phi(x)}
+\bigl(\alpha\psi(x)+\beta\chi(x)\bigr)\,dx\\
+&=
+\alpha\langle\phi|\psi\rangle
++
+\beta\langle\phi|\chi\rangle.
+\end{aligned}
+$$
+
+Dans le premier argument, la conjugaison transforme les coefficients :
+
+$$
+\begin{aligned}
+\langle\alpha\phi+\beta\chi|\psi\rangle
+&=
+\int
+\overline{\alpha\phi(x)+\beta\chi(x)}
+\,\psi(x)\,dx\\
+&=
+\overline\alpha\langle\phi|\psi\rangle
++
+\overline\beta\langle\chi|\psi\rangle.
+\end{aligned}
+$$
+
+Enfin,
+
+$$
+\overline{\langle\psi|\phi\rangle}
+=
+\overline{
+\int\overline{\psi(x)}\phi(x)\,dx
+}
+=
+\int\overline{\phi(x)}\psi(x)\,dx
+=
+\langle\phi|\psi\rangle,
+$$
+
+et
+
+$$
+\langle\psi|\psi\rangle
+=
+\int|\psi(x)|^2\,dx
+\geq0.
+$$
+
+Cette quantité est nulle exactement lorsque $\psi=0$ presque partout, c’est-à-dire lorsque $\psi$ est le vecteur nul de $L^2$. La même vérification, avec une somme à la place de l’intégrale, prouve que les formules utilisées dans $\mathbb C^N$ et $\ell^2$ sont bien des produits scalaires.
+
+::: {.callout-note title="Deux conventions, une même géométrie"}
+Les mathématiciens choisissent parfois la linéarité dans le premier argument. Ce choix modifie l’emplacement des conjugaisons, mais aucune propriété géométrique ni physique.
+:::
+
+## 1.4 Cauchy–Schwarz : la conséquence fondamentale
+
+Le produit scalaire satisfait
+
+$$
+\boxed{
+|\langle\phi|\psi\rangle|
+\leq
+\|\phi\|\,\|\psi\|.
+}
+$$
+
+Pour le démontrer, supposons $\psi\neq0$ et retirons à $\phi$ sa projection sur $\psi$ :
+
+$$
+r
+=
+\phi
+-
+\frac{\langle\psi|\phi\rangle}{\|\psi\|^2}\psi.
+$$
+
+Comme $\|r\|^2\geq0$, un développement utilisant la sesquilinéarité donne
+
+$$
+0
+\leq
+\|r\|^2
+=
+\|\phi\|^2
+-
+\frac{|\langle\psi|\phi\rangle|^2}{\|\psi\|^2}.
+$$
+
+Après multiplication par $\|\psi\|^2$,
+
+$$
+|\langle\psi|\phi\rangle|^2
+\leq
+\|\psi\|^2\|\phi\|^2.
+$$
+
+Cette inégalité garantit notamment que les produits scalaires définis par une somme ou une intégrale convergent dès que les deux vecteurs ont une norme finie.
+
+## 1.5 La complétude autorise les limites infinies
+
+En dimension infinie, un état est souvent obtenu comme limite de superpositions de plus en plus longues. Il faut donc empêcher qu’une suite d’approximations convergente « sorte » de l’espace.
+
+Une suite $(\psi_m)$ est de Cauchy si ses termes finissent par être arbitrairement proches :
+
+$$
+\forall\varepsilon>0,\quad
+\exists M,\quad
+m,n\geq M
+\Longrightarrow
+\|\psi_m-\psi_n\|<\varepsilon.
+$$
+
+L’espace est **complet** si toute suite de Cauchy possède une limite dans l’espace.
+
+::: {.callout-note title="Définition d’un espace de Hilbert"}
+Un **espace de Hilbert** est un espace vectoriel complexe muni d’un produit scalaire et complet pour la norme associée.
+:::
+
+La complétude paraît technique. Son rôle est pourtant concret : si une famille d’états approchés possède une limite en norme, cette limite doit encore être un état admissible.
+
+## 1.6 De Pythagore à Parseval
+
+Soit $(e_n)$ une famille orthonormée et posons
+
+$$
+c_n=\langle e_n|\psi\rangle,
+\qquad
+S_N=\sum_{n=0}^{N}c_ne_n.
+$$
+
+L’orthonormalité donne d’abord le théorème de Pythagore :
+
+$$
+\|S_N\|^2
+=
+\sum_{n=0}^{N}|c_n|^2.
+$$
+
+Le reste
+
+$$
+r_N=\psi-S_N
+$$
+
+est orthogonal à chacun des $e_0,\ldots,e_N$, car
+
+$$
+\langle e_k|r_N\rangle
+=
+\langle e_k|\psi\rangle-c_k
+=
+0.
+$$
+
+Puisque $\psi=S_N+r_N$ avec $S_N\perp r_N$, Pythagore donne encore
+
+$$
+\boxed{
+\|\psi\|^2
+=
+\sum_{n=0}^{N}|c_n|^2
++
+\|r_N\|^2.
+}
+$$
+
+On en déduit l’inégalité de Bessel,
+
+$$
+\sum_{n=0}^{N}|c_n|^2
+\leq
+\|\psi\|^2.
+$$
+
+Si la famille $(e_n)$ est une base hilbertienne complète, alors $S_N\to\psi$ en norme, donc $\|r_N\|\to0$. Le passage à la limite fournit enfin la formule de Parseval :
+
+$$
+\boxed{
+\|\psi\|^2
+=
+\sum_{n=0}^{\infty}
+|\langle e_n|\psi\rangle|^2.
+}
+$$
+
+Parseval n’est donc rien d’autre que Pythagore appliqué à une base orthonormée complète, avec une infinité de directions.
+
+La dimension hilbertienne est le nombre d’éléments d’une telle base. C’est cette notion de dimension — et non le nombre de points sur lesquels une fonction est définie — qui classera nos exemples.
+
+# 2. Premier exemple : l’espace des fonctions d’onde $L^2(\mathbb R)$
+
+## 2.1 Quels sont ses vecteurs ?
+
+L’espace $L^2(\mathbb R)$ contient les fonctions complexes de carré intégrable :
+
+$$
+\int_{\mathbb R}|\psi(x)|^2\,dx<\infty.
+$$
+
+Plus précisément, un vecteur de $L^2$ est une classe de fonctions égales presque partout. Modifier une fonction en un point, ou sur un ensemble de mesure nulle, ne modifie pas le vecteur.
+
+Le produit scalaire est
+
+$$
+\langle\phi|\psi\rangle
+=
+\int_{\mathbb R}
+\overline{\phi(x)}\psi(x)\,dx,
+$$
+
+et la norme vaut
+
+$$
+\|\psi\|_{L^2}^2
+=
+\int_{\mathbb R}|\psi(x)|^2\,dx.
+$$
+
+Pour une fonction d’onde normalisée,
+
+$$
+\|\psi\|_{L^2}=1.
+$$
+
+La probabilité de trouver la particule dans une région $A$ est alors
+
+$$
+P(x\in A)
+=
+\int_A|\psi(x)|^2\,dx.
+$$
+
+## 2.2 Pourquoi est-ce un espace de Hilbert ?
+
+La stabilité par combinaison linéaire découle de l’inégalité triangulaire :
+
+$$
+\|\alpha\psi+\beta\phi\|_{L^2}
+\leq
+|\alpha|\,\|\psi\|_{L^2}
++
+|\beta|\,\|\phi\|_{L^2}.
+$$
+
+La section 1.3 a vérifié que l’intégrale définit bien un produit scalaire sesquilinéaire, hermitien et positif.
+
+Pour la complétude, nous utiliserons le théorème de Riesz–Fischer : toute suite de Cauchy pour la norme $L^2$ converge, dans cette norme, vers un élément de $L^2$. La preuve construit une limite presque partout à partir d’une sous-suite, puis vérifie qu’elle est aussi la limite en norme. Elle relève de la théorie de l’intégration et ne sera pas détaillée ici.
+
+Ces trois faits — stabilité linéaire, produit scalaire et complétude — montrent que $L^2(\mathbb R)$ est un espace de Hilbert.
+
+## 2.3 Pourquoi sa dimension est-elle infinie ?
+
+Considérons les fonctions indicatrices des intervalles successifs
+
+$$
+u_n(x)
+=
+\mathbf 1_{[n,n+1)}(x),
+\qquad
+n\in\mathbb N.
+$$
+
+Chaque fonction possède la norme $1$, et deux fonctions différentes ont des supports disjoints. Par conséquent,
+
+$$
+\langle u_m|u_n\rangle
+=
+\delta_{mn}.
+$$
+
+Nous avons construit une famille orthonormée contenant une infinité de vecteurs. Aucun espace de dimension finie ne peut contenir une telle famille. Donc
+
+$$
+\boxed{
+\dim L^2(\mathbb R)=\infty.
+}
+$$
+
+Ce raisonnement ne fournit pas encore une base complète de $L^2$, mais il suffit à exclure toute dimension finie.
+
+## 2.4 Deux exemples et un non-exemple
+
+La gaussienne
+
+$$
+\psi(x)
+=
+\pi^{-1/4}e^{-x^2/2}
+$$
+
+est normalisée dans $L^2(\mathbb R)$.
+
+La fonction
+
+$$
+\phi(x)
+=
+\frac1{1+x^2}
+$$
+
+appartient aussi à $L^2(\mathbb R)$.
+
+En revanche, l’onde plane
+
+$$
+e^{ikx}
+$$
+
+n’est pas dans $L^2(\mathbb R)$, car son module vaut $1$ sur toute la droite. Elle sera traitée plus tard comme un vecteur généralisé, et non comme un état normalisable.
+
+# 3. Deuxième exemple : l’espace des suites $\ell^2(\mathbb N)$
+
+## 3.1 Des colonnes infinies, mais contrôlées
+
+L’espace $\ell^2(\mathbb N)$ contient les suites complexes
+
+$$
+c=(c_0,c_1,c_2,\ldots)
+$$
+
+telles que
+
+$$
+\boxed{
+\sum_{n=0}^{\infty}|c_n|^2<\infty.
+}
+$$
+
+Le produit scalaire est
+
+$$
+\langle d|c\rangle_{\ell^2}
+=
+\sum_{n=0}^{\infty}\overline{d_n}c_n,
+$$
+
+et
+
+$$
+\|c\|_{\ell^2}^2
+=
+\sum_{n=0}^{\infty}|c_n|^2.
+$$
+
+Si $c,d\in\ell^2$, alors
+
+$$
+\|\alpha c+\beta d\|_{\ell^2}
+\leq
+|\alpha|\,\|c\|_{\ell^2}
++
+|\beta|\,\|d\|_{\ell^2},
+$$
+
+donc les combinaisons linéaires restent dans $\ell^2$.
+
+En appliquant Cauchy–Schwarz aux sommes partielles puis en passant à la limite, on obtient
+
+$$
+\sum_{n=0}^{\infty}|\overline{d_n}c_n|
+\leq
+\|d\|_{\ell^2}\,\|c\|_{\ell^2}.
+$$
+
+Le produit scalaire est donc bien défini. Sa sesquilinéarité, sa symétrie hermitienne et sa positivité se vérifient comme à la section 1.3.
+
+La suite
+
+$$
+c_n=\frac1{n+1}
+$$
+
+appartient à $\ell^2$, car $\sum_n(n+1)^{-2}$ converge. En revanche,
+
+$$
+d_n=\frac1{\sqrt{n+1}}
+$$
+
+n’y appartient pas, car $\sum_n|d_n|^2$ est la série harmonique.
+
+## 3.2 Pourquoi $\ell^2$ est-il complet ? — grandes lignes
+
+Soit $(c^{(m)})$ une suite de Cauchy dans $\ell^2$. Pour chaque indice fixé $n$,
+
+$$
+|c_n^{(p)}-c_n^{(q)}|
+\leq
+\|c^{(p)}-c^{(q)}\|_{\ell^2}.
+$$
+
+Chaque coordonnée converge donc dans $\mathbb C$ vers un nombre $c_n$. La borne de Cauchy, appliquée d’abord aux sommes finies puis passée à la limite, montre simultanément que $(c_n)\in\ell^2$ et que
+
+$$
+\|c^{(m)}-c\|_{\ell^2}\longrightarrow0.
+$$
+
+L’idée est ainsi la même qu’en dimension finie — faire converger les coordonnées — avec un contrôle supplémentaire sur la somme infinie de leurs carrés. Cela établit la complétude de $\ell^2$.
+
+## 3.3 Démontrer que sa dimension est infinie
+
+Définissons les suites canoniques
+
+$$
+e_0=(1,0,0,\ldots),
+$$
+
+$$
+e_1=(0,1,0,\ldots),
+$$
+
+et ainsi de suite. Elles vérifient
+
+$$
+\langle e_m|e_n\rangle=\delta_{mn}.
+$$
+
+La famille $(e_n)_{n\in\mathbb N}$ est donc une famille orthonormée infinie. Elle est même complète, puisque tout $c\in\ell^2$ s’écrit
+
+$$
+c
+=
+\sum_{n=0}^{\infty}c_ne_n
+$$
+
+avec convergence dans $\ell^2$.
+
+Par conséquent,
+
+$$
+\boxed{
+\dim\ell^2(\mathbb N)=\infty.
+}
+$$
+
+La différence avec $L^2$ est seulement visible dans la nature des objets : ici, les coordonnées sont déjà données sous la forme d’une suite.
+
+# 4. Troisième exemple : $\mathbb C^2$ et $\mathbb C^N$
+
+## 4.1 L’espace des colonnes finies
+
+Un vecteur de $\mathbb C^N$ est une colonne
+
+$$
+z=
+\begin{pmatrix}
+z_1\\
+\vdots\\
+z_N
+\end{pmatrix}.
+$$
+
+Le produit scalaire usuel vaut
+
+$$
+\langle w|z\rangle
+=
+\sum_{k=1}^{N}\overline{w_k}z_k,
+$$
+
+et
+
+$$
+\|z\|^2
+=
+\sum_{k=1}^{N}|z_k|^2.
+$$
+
+Les sommes et multiples se calculent coordonnée par coordonnée : $\mathbb C^N$ est manifestement stable par combinaison linéaire. La vérification de la section 1.3 montre que la formule précédente définit bien un produit scalaire.
+
+Pour $N=2$, c’est l’espace d’un qubit ou d’un spin $1/2$ :
+
+$$
+|\psi\rangle
+=
+\alpha|0\rangle+\beta|1\rangle,
+\qquad
+|\alpha|^2+|\beta|^2=1.
+$$
+
+## 4.2 Pourquoi $\mathbb C^N$ est-il complet ? — grandes lignes
+
+Si $(z^{(m)})$ est de Cauchy dans $\mathbb C^N$, chacune de ses $N$ coordonnées est de Cauchy dans $\mathbb C$ et possède donc une limite. Comme le nombre de coordonnées est fini, ces limites se rassemblent en un vecteur $z\in\mathbb C^N$ et
+
+$$
+\|z^{(m)}-z\|^2
+=
+\sum_{k=1}^{N}|z_k^{(m)}-z_k|^2
+\longrightarrow0.
+$$
+
+La complétude de $\mathbb C^N$ vient donc directement de celle de $\mathbb C$.
+
+## 4.3 Démontrer que sa dimension vaut $N$
+
+Les vecteurs canoniques
+
+$$
+e_1=(1,0,\ldots,0),
+\quad\ldots,\quad
+e_N=(0,\ldots,0,1)
+$$
+
+sont orthonormés et engendrent tout l’espace :
+
+$$
+z
+=
+\sum_{k=1}^{N}z_ke_k.
+$$
+
+Ils forment une base contenant exactement $N$ vecteurs. Ainsi,
+
+$$
+\boxed{
+\dim\mathbb C^N=N.
+}
+$$
+
+## 4.4 Ce qui est automatiquement vrai en dimension finie
+
+Tout espace de Hilbert abstrait de dimension finie $N$ partage les propriétés suivantes :
+
+| propriété | conséquence |
+|---|---|
+| il possède une base orthonormée de $N$ vecteurs | chaque état est une colonne de $N$ coefficients après choix d’une base |
+| il est automatiquement complet | aucune difficulté nouvelle n’apparaît lors des limites |
+| tous ses sous-espaces vectoriels sont fermés | les projections orthogonales sont toujours bien définies |
+| toute application linéaire est continue et bornée | tout opérateur est représenté par une matrice finie |
+| les ensembles fermés et bornés sont compacts | toute suite bornée possède une sous-suite convergente |
+| tout opérateur auto-adjoint est diagonalisable dans une base orthonormée | le spectre est une liste finie de valeurs propres |
+| un opérateur agit sur tout l’espace | les problèmes de domaine n’existent pas |
+
+::: {.callout-warning title="Ce confort disparaît en dimension infinie"}
+En dimension infinie, certains sous-espaces ne sont pas fermés, des opérateurs peuvent être non bornés, leur domaine devient essentiel, et une suite bornée ne possède pas nécessairement de sous-suite convergente en norme.
+:::
+
+# 5. Ce que les trois exemples nous apprennent
+
+Nous pouvons maintenant comparer les espaces sans nous laisser distraire par la forme de leurs éléments.
+
+| espace | vecteurs représentés par | norme | dimension |
+|---|---|---|---|
+| $\mathbb C^N$ | colonnes finies | $\sum_{k=1}^{N}|z_k|^2$ | finie, égale à $N$ |
+| $\ell^2(\mathbb N)$ | suites | $\sum_{n=0}^{\infty}|c_n|^2$ | infinie |
+| $L^2(\mathbb R)$ | fonctions | $\int_{\mathbb R}|\psi(x)|^2dx$ | infinie |
+
+Dans les trois cas, la norme est une somme — ou une intégrale — de modules carrés. Dans les trois cas, le produit scalaire mesure les projections. Ce qui change visiblement est le langage des coordonnées.
+
+Le pas suivant consiste à oublier provisoirement ce langage pour ne garder que la géométrie abstraite.
+
+# 6. La caricature utile : seulement deux types
+
+::: {.callout-important title="La version à retenir"}
+Pour les espaces de Hilbert complexes rencontrés habituellement en mécanique quantique :
+
+1. **type fini** : l’espace ressemble à $\mathbb C^N$ pour un certain $N$ ;
+2. **type infini** : l’espace ressemble à $\ell^2(\mathbb N)$.
+:::
+
+Le mot « ressemble » signifie ici **est isomorphe unitairement** : il existe une application linéaire bijective qui préserve le produit scalaire.
+
+::: {.callout-note title="La petite réserve de rigueur : la séparabilité"}
+L’énoncé précédent concerne les espaces de Hilbert séparables, c’est-à-dire ceux qui possèdent une base orthonormée finie ou dénombrable. Cette hypothèse est généralement satisfaite dans la mécanique quantique usuelle, notamment pour $\mathbb C^N$, $\ell^2(\mathbb N)$ et les espaces $L^2$ standards.
+
+Il existe des Hilbert non séparables, mais ils ne sont pas nécessaires pour comprendre le cours présent.
+:::
+
+La caricature devient donc mathématiquement précise :
+
+$$
+\boxed{
+H\simeq\mathbb C^N
+\quad\text{ou}\quad
+H\simeq\ell^2(\mathbb N).
+}
+$$
+
+Puisque $L^2(\mathbb R)$ est de dimension infinie et appartient au cadre usuel, il doit être du second type. Nous pouvons déjà annoncer
+
+$$
+\boxed{
+L^2(\mathbb R)\simeq\ell^2(\mathbb N).
+}
+$$
+
+Il reste à comprendre et à démontrer cet isomorphisme.
+
+# 7. Pourquoi tout Hilbert fini ressemble à $\mathbb C^N$
+
+Soit $H$ un espace de Hilbert de dimension $N$, et choisissons une base orthonormée
+
+$$
+(e_1,\ldots,e_N).
+$$
+
+## 7.1 De l’espace abstrait vers la colonne
+
+Définissons
+
+$$
+U:H\longrightarrow\mathbb C^N
+$$
+
+par
+
+$$
+\boxed{
+U\psi
+=
+\begin{pmatrix}
+\langle e_1|\psi\rangle\\
+\vdots\\
+\langle e_N|\psi\rangle
+\end{pmatrix}.
+}
+$$
+
+Vérifions la linéarité, indispensable pour parler d’isomorphisme. Pour $\alpha,\beta\in\mathbb C$,
+
+$$
+\begin{aligned}
+U(\alpha\psi+\beta\phi)
+&=
+\bigl(
+\langle e_k|\alpha\psi+\beta\phi\rangle
+\bigr)_{k=1}^{N}\\
+&=
+\bigl(
+\alpha\langle e_k|\psi\rangle
++
+\beta\langle e_k|\phi\rangle
+\bigr)_{k=1}^{N}\\
+&=
+\alpha U\psi+\beta U\phi.
+\end{aligned}
+$$
+
+La formule de Parseval, construite à la section 1.6, donne
+
+$$
+\|U\psi\|_{\mathbb C^N}^2
+=
+\sum_{k=1}^{N}
+|\langle e_k|\psi\rangle|^2
+=
+\|\psi\|_H^2.
+$$
+
+Plus généralement, en développant $\phi$ et $\psi$ dans la base,
+
+$$
+\langle U\phi|U\psi\rangle_{\mathbb C^N}
+=
+\sum_{k=1}^{N}
+\overline{\langle e_k|\phi\rangle}
+\langle e_k|\psi\rangle
+=
+\langle\phi|\psi\rangle_H.
+$$
+
+L’application linéaire $U$ préserve donc tout le produit scalaire.
+
+## 7.2 De la colonne vers l’espace abstrait
+
+Pour une colonne $z=(z_1,\ldots,z_N)$, définissons
+
+$$
+Wz
+=
+\sum_{k=1}^{N}z_ke_k.
+$$
+
+Cette application est elle aussi linéaire :
+
+$$
+W(\alpha z+\beta y)
+=
+\sum_{k=1}^{N}
+(\alpha z_k+\beta y_k)e_k
+=
+\alpha Wz+\beta Wy.
+$$
+
+Dans un sens, la reconstruction dans la base donne
+
+$$
+W(U\psi)
+=
+\sum_{k=1}^{N}
+\langle e_k|\psi\rangle e_k
+=
+\psi.
+$$
+
+Dans l’autre, la $j$-ième coordonnée vaut
+
+$$
+\begin{aligned}
+\bigl(U(Wz)\bigr)_j
+&=
+\left\langle
+e_j\middle|
+\sum_{k=1}^{N}z_ke_k
+\right\rangle\\
+&=
+\sum_{k=1}^{N}z_k\delta_{jk}
+=
+z_j.
+\end{aligned}
+$$
+
+Les deux applications sont inverses. Ainsi,
+
+$$
+\boxed{
+H\simeq\mathbb C^N.
+}
+$$
+
+L’espace abstrait n’est pas littéralement un ensemble de colonnes. Il devient un espace de colonnes dès qu’une base orthonormée a été choisie.
+
+# 8. Pourquoi tout Hilbert infini usuel ressemble à $\ell^2$
+
+Soit maintenant $H$ un espace de Hilbert de dimension infinie possédant une base orthonormée dénombrable
+
+$$
+(e_0,e_1,e_2,\ldots).
+$$
+
+## 8.1 De l’espace abstrait vers la suite
+
+Définissons
+
+$$
+U:H\longrightarrow\ell^2(\mathbb N)
+$$
+
+par
+
+$$
+\boxed{
+U\psi
+=
+\bigl(
+\langle e_0|\psi\rangle,
+\langle e_1|\psi\rangle,\ldots
+\bigr).
+}
+$$
+
+La linéarité dans le second argument du produit scalaire donne, coordonnée par coordonnée,
+
+$$
+\begin{aligned}
+U(\alpha\psi+\beta\phi)
+&=
+\bigl(
+\langle e_n|\alpha\psi+\beta\phi\rangle
+\bigr)_{n\in\mathbb N}\\
+&=
+\alpha U\psi+\beta U\phi.
+\end{aligned}
+$$
+
+Parseval montre simultanément que cette suite appartient à $\ell^2$ et que
+
+$$
+\|U\psi\|_{\ell^2}
+=
+\|\psi\|_H.
+$$
+
+En développant les deux vecteurs dans la base orthonormée, on obtient aussi
+
+$$
+\langle U\phi|U\psi\rangle_{\ell^2}
+=
+\sum_{n=0}^{\infty}
+\overline{\langle e_n|\phi\rangle}
+\langle e_n|\psi\rangle
+=
+\langle\phi|\psi\rangle_H.
+$$
+
+## 8.2 De la suite vers l’espace abstrait
+
+Pour toute suite $(c_n)\in\ell^2$, considérons
+
+$$
+W(c_n)
+=
+\sum_{n=0}^{\infty}c_ne_n.
+$$
+
+La synthèse est linéaire. En effet, la continuité de l’addition et de la multiplication scalaire permet de passer des sommes partielles à la limite :
+
+$$
+W(\alpha c+\beta d)
+=
+\sum_{n=0}^{\infty}
+(\alpha c_n+\beta d_n)e_n
+=
+\alpha Wc+\beta Wd.
+$$
+
+Pourquoi cette série converge-t-elle ? Pour $M>N$,
+
+$$
+\left\|
+\sum_{n=N+1}^{M}c_ne_n
+\right\|^2
+=
+\sum_{n=N+1}^{M}|c_n|^2.
+$$
+
+Le membre de droite tend vers zéro parce que $(c_n)\in\ell^2$. Les sommes partielles sont donc de Cauchy. La complétude de $H$ garantit leur convergence vers un vecteur de $H$.
+
+Dans un sens, la complétude de la base donne
+
+$$
+W(U\psi)
+=
+\sum_{n=0}^{\infty}
+\langle e_n|\psi\rangle e_n
+=
+\psi.
+$$
+
+Dans l’autre, l’orthonormalité permet de lire chaque coordonnée. Le passage du produit scalaire à la limite est justifié par Cauchy–Schwarz :
+
+$$
+\begin{aligned}
+\bigl(U(Wc)\bigr)_m
+&=
+\left\langle
+e_m\middle|
+\sum_{n=0}^{\infty}c_ne_n
+\right\rangle\\
+&=
+\sum_{n=0}^{\infty}c_n\delta_{mn}
+=
+c_m.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+H\simeq\ell^2(\mathbb N).
+}
+$$
+
+::: {.callout-tip title="Le mécanisme commun aux deux preuves"}
+Choisir une base orthonormée transforme un vecteur en ses coordonnées. En dimension finie, les coordonnées forment une colonne ; en dimension infinie usuelle, elles forment une suite de carré sommable.
+:::
+
+# 9. La surprise centrale : $L^2(\mathbb R)\simeq\ell^2(\mathbb N)$
+
+Nous savons maintenant pourquoi l’isomorphisme doit exister. Pour le voir concrètement, il faut choisir une base orthonormée complète de $L^2(\mathbb R)$.
+
+## 9.1 Une base explicite : les fonctions de Hermite
+
+Les fonctions de Hermite normalisées
+
+$$
+h_n(x)
+=
+\frac{1}{\pi^{1/4}\sqrt{2^n n!}}
+H_n(x)e^{-x^2/2},
+\qquad
+n\geq0,
+$$
+
+forment une base hilbertienne de $L^2(\mathbb R)$.
+
+Les premières sont
+
+$$
+h_0(x)=\pi^{-1/4}e^{-x^2/2},
+$$
+
+$$
+h_1(x)=\sqrt2\,x\,\pi^{-1/4}e^{-x^2/2},
+$$
+
+et
+
+$$
+h_2(x)
+=
+\frac{2x^2-1}{\sqrt2\,\pi^{1/4}}e^{-x^2/2}.
+$$
+
+Nous admettons ici le théorème affirmant que cette famille est complète. Son origine physique apparaîtra avec l’oscillateur harmonique dans le [carnet 16](16-oscillateur-perturbations.qmd).
+
+![](assets/annexe-hilbert-fonction-suite.svg){fig-alt="Un même vecteur abstrait représenté par une fonction de L2 de R ou par une suite de l2 de N" fig-cap="Après choix d’une base, une fonction et une suite deviennent deux systèmes de coordonnées pour le même vecteur abstrait." width=96%}
+
+## 9.2 Fonction vers suite : l’analyse
+
+Définissons
+
+$$
+U:L^2(\mathbb R)\longrightarrow\ell^2(\mathbb N)
+$$
+
+par
+
+$$
+\boxed{
+U\psi
+=
+(c_0,c_1,\ldots),
+\qquad
+c_n
+=
+\langle h_n|\psi\rangle
+=
+\int_{\mathbb R}
+\overline{h_n(x)}\psi(x)\,dx.
+}
+$$
+
+Cette application est linéaire. Pour chaque $n$,
+
+$$
+\begin{aligned}
+\bigl(U(\alpha\psi+\beta\phi)\bigr)_n
+&=
+\langle h_n|\alpha\psi+\beta\phi\rangle\\
+&=
+\alpha\langle h_n|\psi\rangle
++
+\beta\langle h_n|\phi\rangle\\
+&=
+\bigl(\alpha U\psi+\beta U\phi\bigr)_n.
+\end{aligned}
+$$
+
+Parseval donne alors
+
+$$
+\boxed{
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\sum_{n=0}^{\infty}|c_n|^2.
+}
+$$
+
+La norme de la fonction est exactement la norme de la suite.
+
+## 9.3 Suite vers fonction : la synthèse
+
+Pour $(c_n)\in\ell^2$, définissons
+
+$$
+\boxed{
+W(c_n)
+=
+\sum_{n=0}^{\infty}c_nh_n.
+}
+$$
+
+La synthèse est également linéaire :
+
+$$
+\begin{aligned}
+W(\alpha c+\beta d)
+&=
+\sum_{n=0}^{\infty}
+(\alpha c_n+\beta d_n)h_n\\
+&=
+\alpha Wc+\beta Wd.
+\end{aligned}
+$$
+
+La série converge dans la norme $L^2$. La complétude de la famille de Hermite donne, dans le sens fonction vers suite puis fonction,
+
+$$
+W(U\psi)
+=
+\sum_{n=0}^{\infty}
+\langle h_n|\psi\rangle h_n
+=
+\psi.
+$$
+
+Dans le sens suite vers fonction puis suite, l’orthonormalité donne le résultat suivant ; ici encore, Cauchy–Schwarz autorise le passage à la limite :
+
+$$
+\begin{aligned}
+\bigl(U(Wc)\bigr)_m
+&=
+\left\langle
+h_m\middle|
+\sum_{n=0}^{\infty}c_nh_n
+\right\rangle\\
+&=
+\sum_{n=0}^{\infty}c_n\delta_{mn}
+=
+c_m.
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+W\circ U=I_{L^2(\mathbb R)},
+\qquad
+U\circ W=I_{\ell^2(\mathbb N)}.
+$$
+
+L’analyse et la synthèse sont inverses : aucune information n’est perdue.
+
+::: {.callout-note title="En passant — l’isomorphisme dépend de la base"}
+Les fonctions de Hermite ne sont pas l’unique base possible de $L^2(\mathbb R)$. Une autre base produirait une autre suite de coefficients, reliée à la première par une transformation unitaire. Cette non-canonicité est importante pour choisir une représentation efficace, mais elle ne modifie pas le théorème de classification.
+:::
+
+::: {.callout-warning title="La convergence est d’abord une convergence $L^2$"}
+L’égalité $\psi=\sum_n c_nh_n$ signifie que les sommes partielles convergent vers $\psi$ pour la norme $L^2$. Elle ne promet pas automatiquement une convergence en chaque point $x$.
+:::
+
+## 9.4 Exemples dans les deux représentations
+
+La gaussienne $h_0$ correspond à la première suite canonique :
+
+$$
+h_0(x)
+\quad\longleftrightarrow\quad
+(1,0,0,\ldots).
+$$
+
+Pour
+
+$$
+\psi(x)
+=
+\frac{h_0(x)+i\,h_2(x)}{\sqrt2},
+$$
+
+la suite de coefficients est
+
+$$
+U\psi
+=
+\left(
+\frac1{\sqrt2},
+0,
+\frac{i}{\sqrt2},
+0,\ldots
+\right).
+$$
+
+Les deux écritures donnent la même norme :
+
+$$
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\frac12+\frac12
+=
+\sum_{n=0}^{\infty}|c_n|^2
+=
+1.
+$$
+
+La fonction et la suite ne sont pas deux états. Elles sont deux représentations du même état.
+
+# 10. Ce que l’isomorphisme permet de comprendre
+
+## 10.1 Une variable continue ne signifie pas une base non dénombrable
+
+La fonction $\psi(x)$ utilise un nombre réel $x$, mais $x$ n’indexe pas une base hilbertienne de vecteurs normalisables. L’espace $L^2(\mathbb R)$ peut être entièrement décrit par la suite dénombrable de ses coefficients $(c_n)$.
+
+C’est le premier éclairage important :
+
+> le continu appartient à la représentation en position, pas à la taille d’une base hilbertienne.
+
+## 10.2 Un opérateur devient une matrice infinie
+
+Dans $L^2(\mathbb R)$, la position agit par multiplication :
+
+$$
+(X\psi)(x)=x\psi(x).
+$$
+
+Dans la base de Hermite,
+
+$$
+x h_n
+=
+\sqrt{\frac n2}\,h_{n-1}
++
+\sqrt{\frac{n+1}{2}}\,h_{n+1}.
+$$
+
+La même opération devient donc une matrice infinie tridiagonale sur $\ell^2$ :
+
+$$
+\bigl(UXU^{-1}c\bigr)_n
+=
+\sqrt{\frac n2}\,c_{n-1}
++
+\sqrt{\frac{n+1}{2}}\,c_{n+1},
+$$
+
+avec $c_{-1}=0$.
+
+Inversement, l’Hamiltonien de l’oscillateur harmonique est diagonal dans la base de Hermite. Une représentation n’est donc pas meilleure en soi : elle rend certaines questions plus simples.
+
+## 10.3 Les calculs numériques tronquent la suite
+
+Si
+
+$$
+\psi
+=
+\sum_{n=0}^{\infty}c_nh_n,
+$$
+
+on peut approcher l’état par
+
+$$
+\psi_N
+=
+\sum_{n=0}^{N}c_nh_n.
+$$
+
+L’erreur vérifie
+
+$$
+\|\psi-\psi_N\|_{L^2}^2
+=
+\sum_{n=N+1}^{\infty}|c_n|^2.
+$$
+
+Cette égalité donne un contrôle direct de l’approximation. De nombreux calculs numériques de mécanique quantique consistent précisément à remplacer un problème sur $L^2$ par une grande matrice agissant sur les premiers coefficients.
+
+## 10.4 Et les symboles $|x\rangle$ ?
+
+On écrit souvent
+
+$$
+\psi(x)=\langle x|\psi\rangle.
+$$
+
+Les $|x\rangle$ ne constituent pas une base hilbertienne ordinaire de $L^2(\mathbb R)$, car
+
+$$
+|x\rangle\notin L^2(\mathbb R).
+$$
+
+Ce sont des vecteurs généralisés associés au spectre continu de la position. Le [carnet 14](14-bases-impropres-x-p.qmd) donnera un sens précis à cette notation.
+
+# 11. Pourquoi ce résultat a un sens historique
+
+La mécanique ondulatoire de Schrödinger représente les états par des fonctions. La mécanique matricielle de Heisenberg, Born et Jordan les représente par des tableaux de coefficients. À première vue, ces deux formulations paraissent construire deux théories différentes.
+
+Le cadre abstrait des espaces de Hilbert, systématisé en mécanique quantique par von Neumann, sépare l’état de sa représentation. La fonction d’onde et la suite de coefficients deviennent deux manières de décrire un même vecteur ; les opérateurs sont transportés d’un langage à l’autre.
+
+L’isomorphisme
+
+$$
+L^2(\mathbb R)\simeq\ell^2(\mathbb N)
+$$
+
+est donc une version mathématique de l’unité entre mécanique ondulatoire et mécanique matricielle.
+
+# 12. Exercices guidés
+
+## Exercice 1 — Une famille orthonormée dans $L^2$
+
+Pour
+
+$$
+u_n=\mathbf 1_{[n,n+1)},
+$$
+
+calculer $\|u_n\|$ et $\langle u_m|u_n\rangle$. Expliquer pourquoi cette famille prouve que $L^2(\mathbb R)$ est de dimension infinie.
+
+::: {.callout-note collapse="true" title="Correction"}
+On a
+
+$$
+\|u_n\|^2
+=
+\int_n^{n+1}1\,dx
+=
+1.
+$$
+
+Pour $m\neq n$, les supports sont disjoints, donc
+
+$$
+\langle u_m|u_n\rangle=0.
+$$
+
+La famille est orthonormée et infinie. Un espace de dimension finie ne peut pas contenir une famille orthonormée infinie.
+:::
+
+## Exercice 2 — Appartenir à $\ell^2$
+
+Parmi les suites
+
+$$
+a_n=\frac1{n+1},
+\qquad
+b_n=\frac1{\sqrt{n+1}},
+\qquad
+c_n=2^{-n},
+$$
+
+lesquelles appartiennent à $\ell^2$ ?
+
+::: {.callout-note collapse="true" title="Correction"}
+On examine les carrés. Les séries
+
+$$
+\sum_n\frac1{(n+1)^2}
+\qquad\text{et}\qquad
+\sum_n4^{-n}
+$$
+
+convergent : $a,c\in\ell^2$. En revanche,
+
+$$
+\sum_n\frac1{n+1}
+$$
+
+diverge : $b\notin\ell^2$.
+:::
+
+## Exercice 3 — Vérifier la sesquilinéarité dans $\mathbb C^2$
+
+Pour
+
+$$
+\langle w|z\rangle
+=
+\overline{w_1}z_1+\overline{w_2}z_2,
+$$
+
+vérifier explicitement que
+
+$$
+\langle w|\alpha z+\beta y\rangle
+=
+\alpha\langle w|z\rangle
++
+\beta\langle w|y\rangle
+$$
+
+et
+
+$$
+\langle\alpha w+\beta v|z\rangle
+=
+\overline\alpha\langle w|z\rangle
++
+\overline\beta\langle v|z\rangle.
+$$
+
+::: {.callout-note collapse="true" title="Correction"}
+Dans le second argument,
+
+$$
+\begin{aligned}
+\langle w|\alpha z+\beta y\rangle
+&=
+\overline{w_1}(\alpha z_1+\beta y_1)
++
+\overline{w_2}(\alpha z_2+\beta y_2)\\
+&=
+\alpha\langle w|z\rangle
++
+\beta\langle w|y\rangle.
+\end{aligned}
+$$
+
+Dans le premier argument, les coefficients sont conjugués :
+
+$$
+\begin{aligned}
+\langle\alpha w+\beta v|z\rangle
+&=
+\overline{\alpha w_1+\beta v_1}\,z_1
++
+\overline{\alpha w_2+\beta v_2}\,z_2\\
+&=
+\overline\alpha\langle w|z\rangle
++
+\overline\beta\langle v|z\rangle.
+\end{aligned}
+$$
+:::
+
+## Exercice 4 — Fonction et suite de coefficients
+
+Soit
+
+$$
+\psi
+=
+\frac12h_0
++
+\frac{i}{2}h_1
++
+\frac1{\sqrt2}h_3.
+$$
+
+1. Donner $U\psi$.
+2. Vérifier la normalisation par Parseval.
+3. Écrire l’approximation obtenue en ne gardant que $h_0$ et $h_1$ et calculer l’erreur en norme.
+
+::: {.callout-note collapse="true" title="Correction"}
+La suite est
+
+$$
+U\psi
+=
+\left(
+\frac12,
+\frac{i}{2},
+0,
+\frac1{\sqrt2},
+0,\ldots
+\right).
+$$
+
+Sa norme vaut
+
+$$
+\frac14+\frac14+\frac12=1.
+$$
+
+L’approximation est
+
+$$
+\psi_1
+=
+\frac12h_0+\frac{i}{2}h_1.
+$$
+
+L’erreur vaut
+
+$$
+\|\psi-\psi_1\|^2
+=
+\frac12,
+\qquad
+\|\psi-\psi_1\|
+=
+\frac1{\sqrt2}.
+$$
+:::
+
+# 13. La carte mentale finale
+
+Un espace de Hilbert réunit trois ingrédients :
+
+$$
+\boxed{
+\text{espace vectoriel}
++
+\text{produit scalaire}
++
+\text{complétude}.
+}
+$$
+
+Les trois exemples fondamentaux sont :
+
+$$
+\mathbb C^N
+\quad\text{(colonnes finies)},
+$$
+
+$$
+\ell^2(\mathbb N)
+\quad\text{(suites de carré sommable)},
+$$
+
+$$
+L^2(\mathbb R)
+\quad\text{(fonctions de carré intégrable)}.
+$$
+
+Après choix d’une base orthonormée :
+
+- un Hilbert de dimension finie devient $\mathbb C^N$ ;
+- un Hilbert de dimension infinie usuel devient $\ell^2(\mathbb N)$.
+
+La phrase volontairement caricaturale est donc :
+
+> **Il n’y a que deux types d’espaces de Hilbert : les colonnes finies et les colonnes infinies de carré sommable.**
+
+Enfin, une base de fonctions de Hermite transforme toute fonction d’onde en une suite :
+
+$$
+\psi(x)
+\longleftrightarrow
+(c_0,c_1,c_2,\ldots),
+$$
+
+avec
+
+$$
+\int_{\mathbb R}|\psi(x)|^2\,dx
+=
+\sum_{n=0}^{\infty}|c_n|^2.
+$$
+
+C’est pourquoi
+
+$$
+\boxed{
+L^2(\mathbb R)\simeq\ell^2(\mathbb N).
+}
+$$
+
+L’espace abstrait est le même ; seule la manière de rendre les états et les observables visibles a changé.
+
+# Références
+
+- J. von Neumann, *Mathematical Foundations of Quantum Mechanics*.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, I: Functional Analysis*.
+- B. C. Hall, *Quantum Theory for Mathematicians*.
+- J. B. Conway, *A Course in Functional Analysis*.
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.

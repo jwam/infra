@@ -1,0 +1,23 @@
+---
+title: "Projet de physique expérimentale"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce module met les etudiants en situation de projet experimental : concevoir, realiser, exploiter et presenter une experience en vraie grandeur.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 3
+- **Saison** : Printemps - Eté
+- **Langue** : français
+- **Enseignant** : [Tarik Yefsah](https://www.phys.ens.psl.eu/fr/annuaire/117/tarik-yefsah){target="_blank" rel="noopener"}
+- **Page ENS** : [Projet de physique expérimentale](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/projet-de-physique-experimentale-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Travailler en binome sur un montage experimental.
+- Prendre des decisions de mesure et d'analyse.
+- Rediger un rapport qui articule protocole, resultats et interpretation.
+

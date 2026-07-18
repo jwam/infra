@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" role="img" aria-labelledby="title desc">
+<title id="title">Comparaison de deux sources corrélées</title>
+<desc id="desc">La source classique émet aléatoirement HH ou VV. La source quantique émet une superposition cohérente. Les résultats sont identiques dans la base HV mais différents dans la base DA.</desc>
+<style>
+text{font-family:Arial,sans-serif;fill:#1f2937}.h{font-size:28px;font-weight:700}.t{font-size:21px}.s{font-size:18px}.box{fill:#f8fafc;stroke:#334155;stroke-width:2}.src{fill:#eef2ff;stroke:#4338ca;stroke-width:2}.ok{fill:#ecfdf5;stroke:#047857;stroke-width:2}.diff{fill:#fff7ed;stroke:#c2410c;stroke-width:2}.arrow{stroke:#475569;stroke-width:3;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<text x="550" y="42" text-anchor="middle" class="h">Deux sources, deux niveaux de description</text>
+<rect x="55" y="85" width="430" height="120" rx="16" class="src"/>
+<text x="270" y="122" text-anchor="middle" class="h">Source C</text>
+<text x="270" y="158" text-anchor="middle" class="t">HH avec probabilité 1/2</text>
+<text x="270" y="188" text-anchor="middle" class="t">VV avec probabilité 1/2</text>
+<rect x="615" y="85" width="430" height="120" rx="16" class="src"/>
+<text x="830" y="122" text-anchor="middle" class="h">Source Q</text>
+<text x="830" y="165" text-anchor="middle" class="t">|Φ⁺⟩ = (|HH⟩ + |VV⟩)/√2</text>
+<path d="M270 205 L270 268" class="arrow"/><path d="M830 205 L830 268" class="arrow"/>
+<rect x="55" y="275" width="430" height="100" rx="16" class="ok"/>
+<text x="270" y="311" text-anchor="middle" class="h">Mesure H/V</text>
+<text x="270" y="347" text-anchor="middle" class="t">HH : 1/2 ; VV : 1/2</text>
+<rect x="615" y="275" width="430" height="100" rx="16" class="ok"/>
+<text x="830" y="311" text-anchor="middle" class="h">Mesure H/V</text>
+<text x="830" y="347" text-anchor="middle" class="t">HH : 1/2 ; VV : 1/2</text>
+<text x="550" y="408" text-anchor="middle" class="t">Même table de probabilités dans cette base</text>
+<path d="M270 375 L270 443" class="arrow"/><path d="M830 375 L830 443" class="arrow"/>
+<rect x="55" y="450" width="430" height="80" rx="16" class="diff"/>
+<text x="270" y="480" text-anchor="middle" class="h">Mesure D/A</text>
+<text x="270" y="512" text-anchor="middle" class="s">DD, DA, AD, AA : 1/4 chacun</text>
+<rect x="615" y="450" width="430" height="80" rx="16" class="diff"/>
+<text x="830" y="480" text-anchor="middle" class="h">Mesure D/A</text>
+<text x="830" y="512" text-anchor="middle" class="s">DD : 1/2 ; AA : 1/2</text>
+</svg>

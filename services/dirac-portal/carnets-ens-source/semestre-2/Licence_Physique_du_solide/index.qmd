@@ -1,0 +1,24 @@
+---
+title: "Physique du solide"
+---
+
+[← Retour au Semestre 2](../index.qmd){.nav-return}
+
+Ce cours introduit la physique de la matiere cristalline, des proprietes electroniques aux modeles de magnetisme.
+Il articule des aspects d'equilibre et de hors-equilibre.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 9
+- **Saison** : Printemps - Eté
+- **Langue** : français
+- **Enseignant** : [Jesper Jacobsen](https://www.phys.ens.psl.eu/fr/annuaire/72/jesper-jacobsen){target="_blank" rel="noopener"}
+- **Page ENS** : [Physique du solide](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/physique-du-solide-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Comprendre reseaux cristallins, bandes et proprietes electroniques.
+- Relier structure microscopique et reponse macroscopique.
+- Introduire des modeles de magnetisme et des exemples de recherche actuelle.
+

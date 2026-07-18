@@ -1,0 +1,1347 @@
+---
+title: "Les distributions"
+subtitle: "Du dual des fonctions lisses aux sources singulières"
+description: "Une introduction progressive aux distributions ordinaires et tempérées, fondée sur la dualité, la dérivation faible, Dirac, les sauts et la convergence dans les espaces duaux."
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Une fonction est un profil. Une distribution est un covecteur porté par un espace de profils.
+
+Les deux objets ont un statut mathématique propre. Ils ne vivent simplement pas dans le même espace.
+
+La question centrale de cette fiche sera :
+
+> **Quel espace de profils faut-il choisir pour que les objets singuliers de la physique — masses ponctuelles, interfaces, impulsions, ondes planes — deviennent des éléments légitimes de son dual ?**
+:::
+
+# Deux objets face à face : espace et dual
+
+Dans un espace vectoriel de dimension finie, nous avons rencontré deux objets distincts :
+
+$$
+V
+\qquad\text{et}\qquad
+V^*.
+$$
+
+Le vecteur est ce qui est : une direction, un état, une variation.
+
+Le covecteur est ce qui mesure : une règle graduée linéaire.
+
+Leur relation naturelle est la contraction
+
+$$
+V^*\times V
+\longrightarrow
+\mathbb K,
+\qquad
+(\alpha,v)
+\longmapsto
+\alpha(v).
+$$
+
+Cette contraction ne réduit pas le covecteur à une simple procédure extérieure. Elle est l’opération naturelle qui relie deux espaces placés face à face.
+
+Pour un espace de fonctions $E$, le même schéma réapparaît :
+
+$$
+E
+\qquad\text{et}\qquad
+E'.
+$$
+
+Les éléments de $E$ sont des profils. Les éléments de $E'$ sont des mesureurs linéaires continus sur ces profils.
+
+La contraction s’écrit
+
+$$
+E'\times E
+\longrightarrow
+\mathbb K,
+\qquad
+(T,\varphi)
+\longmapsto
+\langle T,\varphi\rangle.
+$$
+
+Une distribution est un tel élément dual.
+
+Elle n’est donc pas une fonction mal définie, ni une notation destinée à masquer une limite divergente. Elle appartient à un espace vectoriel topologique précis.
+
+::: {.callout-note title="Le fil directeur"}
+Nous allons construire les distributions comme on construit un dual :
+
+1. choisir un espace de départ ;
+2. préciser sa topologie ;
+3. prendre son dual continu ;
+4. comprendre quels objets vivent dans ce dual ;
+5. définir les opérations par dualité.
+:::
+
+# Ce que la dimension infinie change
+
+En dimension finie, beaucoup de distinctions restent invisibles.
+
+Si $V$ est un espace vectoriel normé de dimension finie :
+
+- toute forme linéaire est continue ;
+- toutes les normes sont équivalentes ;
+- le dual algébrique et le dual topologique coïncident ;
+- $\dim V^*=\dim V$ ;
+- $V$ est canoniquement isomorphe à $V^{**}$.
+
+En dimension infinie, ces propriétés se séparent.
+
+## Dual algébrique et dual continu
+
+Le dual algébrique contient toutes les formes linéaires :
+
+$$
+V^\#
+=
+\operatorname{Hom}_{\mathbb K}(V,\mathbb K).
+$$
+
+Le dual topologique ne conserve que les formes linéaires continues :
+
+$$
+V'
+=
+\left\{
+\ell:V\to\mathbb K
+\; ;\;
+\ell\text{ linéaire et continue}
+\right\}.
+$$
+
+La continuité signifie que la contraction respecte les limites :
+
+$$
+v_n\longrightarrow v
+\quad\Longrightarrow\quad
+\ell(v_n)\longrightarrow\ell(v).
+$$
+
+Dans un problème physique, cela signifie qu’une petite perturbation de l’état ne doit pas produire une variation arbitrairement grande de la mesure.
+
+## Le dual dépend de la topologie
+
+Un même ensemble de fonctions peut recevoir plusieurs topologies.
+
+Selon la topologie choisie, une même formule peut être continue ou non.
+
+Par exemple, l’évaluation ponctuelle
+
+$$
+f\longmapsto f(a)
+$$
+
+est continue sur $C([0,1])$ muni de la norme uniforme, puisque
+
+$$
+|f(a)|
+\leq
+\|f\|_\infty.
+$$
+
+Mais elle n’est pas définie sur $L^2([0,1])$, car un élément de $L^2$ est une classe de fonctions égales presque partout.
+
+Le dual ne dépend donc pas seulement des objets de départ. Il dépend de la manière dont on définit leurs approximations.
+
+## La dimension infinie agrandit les possibilités
+
+En dimension finie, le dual a la même dimension que l’espace initial.
+
+En dimension infinie, le dual topologique peut avoir une structure très différente de celle de l’espace de départ.
+
+Par exemple,
+
+$$
+(\ell^1)^*=\ell^\infty.
+$$
+
+L’espace $\ell^1$ est séparable, tandis que $\ell^\infty$ ne l’est pas.
+
+Le passage au dual peut donc modifier profondément les propriétés topologiques de l’espace.
+
+# Choisir l’espace de départ, c’est choisir le dual
+
+Il n’existe pas un unique espace de distributions.
+
+Il existe plusieurs espaces de profils, chacun muni d’une topologie adaptée à certaines opérations. Leur dual contient alors les objets compatibles avec cette structure.
+
+## Le cas de $L^2$
+
+Le théorème de Riesz donne
+
+$$
+(L^2)^*\simeq L^2.
+$$
+
+Toute forme linéaire continue sur $L^2$ s’écrit
+
+$$
+\ell_g(f)
+=
+\int \overline g\,f
+$$
+
+pour un unique $g\in L^2$.
+
+Le dual de $L^2$ ne contient donc pas d’objet plus singulier que $L^2$ lui-même.
+
+En particulier, Dirac n’appartient pas à $(L^2)^*$.
+
+## Le cas des fonctions continues
+
+Sur un espace localement compact, le dual de
+
+$$
+C_0(\Omega)
+$$
+
+muni de la norme uniforme est l’espace des mesures de Radon finies :
+
+$$
+C_0(\Omega)^*
+\simeq
+\mathcal M(\Omega).
+$$
+
+La Dirac y apparaît naturellement :
+
+$$
+\delta_a(\varphi)=\varphi(a).
+$$
+
+Une mesure peut donc être diffuse, atomique, ou combiner les deux.
+
+Par exemple,
+
+$$
+\mu=2\,dx+3\delta_a
+$$
+
+définit
+
+$$
+\langle\mu,\varphi\rangle
+=
+2\int\varphi(x)\,dx
++
+3\varphi(a).
+$$
+
+## Le cas des fonctions lisses à support compact
+
+Pour construire une théorie locale, stable par dérivation, on choisit
+
+$$
+\mathcal D(\Omega)
+=
+C_c^\infty(\Omega).
+$$
+
+Son dual continu est
+
+$$
+\mathcal D'(\Omega).
+$$
+
+C’est l’espace des distributions ordinaires.
+
+## Le cas des fonctions de Schwartz
+
+Pour les problèmes globaux sur $\mathbb R^n$, on choisit l’espace de Schwartz
+
+$$
+\mathcal S(\mathbb R^n).
+$$
+
+Son dual continu est
+
+$$
+\mathcal S'(\mathbb R^n),
+$$
+
+l’espace des distributions tempérées.
+
+Cette comparaison peut se résumer ainsi :
+
+| Espace de départ | Ce qu’il contrôle | Dual |
+|---|---|---|
+| $L^2$ | énergie quadratique | $L^2$ |
+| $C_0$ | continuité uniforme | mesures de Radon |
+| $\mathcal D$ | régularité locale et support compact | distributions ordinaires |
+| $\mathcal S$ | régularité et décroissance rapide | distributions tempérées |
+
+Le reste de cette fiche sera centré sur $\mathcal D'$ et $\mathcal S'$.
+
+# Fonctions et distributions ont le même statut
+
+Une fonction localement intégrable
+
+$$
+f\in L^1_{\mathrm{loc}}(\Omega)
+$$
+
+définit une distribution $T_f$ par
+
+$$
+\langle T_f,\varphi\rangle
+=
+\int_\Omega f(x)\varphi(x)\,dx.
+$$
+
+Cette formule définit une application linéaire
+
+$$
+L^1_{\mathrm{loc}}(\Omega)
+\longrightarrow
+\mathcal D'(\Omega).
+$$
+
+Elle est injective : si
+
+$$
+\int_\Omega f(x)\varphi(x)\,dx=0
+$$
+
+pour toute fonction test $\varphi$, alors
+
+$$
+f=0
+$$
+
+presque partout.
+
+On peut donc écrire
+
+$$
+\boxed{
+L^1_{\mathrm{loc}}(\Omega)
+\hookrightarrow
+\mathcal D'(\Omega).
+}
+$$
+
+Les fonctions localement intégrables forment ainsi une sous-classe des distributions.
+
+## Distributions régulières
+
+Une distribution de la forme $T_f$ est dite régulière.
+
+Par exemple, la fonction
+
+$$
+f(x)=|x|
+$$
+
+définit
+
+$$
+\langle T_f,\varphi\rangle
+=
+\int_{\mathbb R}|x|\varphi(x)\,dx.
+$$
+
+## Distributions singulières
+
+Une distribution qui ne provient d’aucune fonction localement intégrable est dite singulière.
+
+La Dirac en est le premier exemple.
+
+Il n’existe pas de fonction localement intégrable $f$ telle que
+
+$$
+\int f(x)\varphi(x)\,dx
+=
+\varphi(0)
+$$
+
+pour toute fonction test $\varphi$.
+
+La distinction essentielle n’est donc pas entre objets véritables et objets formels.
+
+Elle est entre :
+
+$$
+\text{distributions représentables par une densité}
+$$
+
+et
+
+$$
+\text{distributions non représentables par une densité}.
+$$
+
+# Les distributions ordinaires
+
+On définit
+
+$$
+\mathcal D(\Omega)
+=
+C_c^\infty(\Omega).
+$$
+
+Une distribution sur $\Omega$ est une forme linéaire continue
+
+$$
+T:\mathcal D(\Omega)\to\mathbb K.
+$$
+
+L’espace de toutes ces distributions est noté
+
+$$
+\mathcal D'(\Omega).
+$$
+
+## Pourquoi des fonctions infiniment lisses ?
+
+La régularité infinie est choisie pour que toutes les dérivées des fonctions tests existent.
+
+Nous pourrons alors définir toutes les dérivées d’une distribution en transférant la dérivation de l’objet dual vers la fonction test.
+
+Si les fonctions tests n’étaient que $C^k$, cette procédure s’arrêterait après $k$ dérivées.
+
+## Pourquoi un support compact ?
+
+Le support compact donne à la théorie un caractère local.
+
+Une fonction test $\varphi$ sélectionne une région bornée de $\Omega$. Le comportement à l’infini n’intervient pas.
+
+Le support compact permet également de faire disparaître les termes de bord lors des intégrations par parties.
+
+## Que signifie la continuité sur $\mathcal D$ ?
+
+La topologie de $\mathcal D$ n’est pas donnée par une seule norme.
+
+Une suite $\varphi_n$ converge vers $0$ si :
+
+1. tous les supports sont contenus dans un même compact $K$ ;
+2. pour tout multi-indice $\alpha$,
+
+   $$
+   \sup_{x\in K}
+   |\partial^\alpha\varphi_n(x)|
+   \longrightarrow0.
+   $$
+
+Une distribution $T$ est continue si
+
+$$
+\varphi_n\to0
+\quad\Longrightarrow\quad
+\langle T,\varphi_n\rangle\to0.
+$$
+
+Cette topologie enregistre simultanément :
+
+- la localisation ;
+- la taille des fonctions ;
+- la taille de toutes leurs dérivées.
+
+# Les distributions tempérées
+
+Les distributions ordinaires sont adaptées à une théorie locale.
+
+Pour préparer Fourier, il faut un espace global sur $\mathbb R^n$.
+
+On choisit l’espace de Schwartz
+
+$$
+\mathcal S(\mathbb R^n).
+$$
+
+Une fonction $\varphi$ appartient à $\mathcal S$ si elle est $C^\infty$ et si
+
+$$
+\sup_{x\in\mathbb R^n}
+\left|
+x^\alpha\partial^\beta\varphi(x)
+\right|
+<\infty
+$$
+
+pour tous multi-indices $\alpha,\beta$.
+
+Autrement dit :
+
+- $\varphi$ est infiniment dérivable ;
+- $\varphi$ décroît plus vite que toute puissance inverse ;
+- toutes ses dérivées possèdent la même propriété.
+
+Le dual continu de $\mathcal S$ est noté
+
+$$
+\mathcal S'(\mathbb R^n).
+$$
+
+Ses éléments sont les distributions tempérées.
+
+## Pourquoi cette décroissance rapide ?
+
+Elle permet de contracter les fonctions de Schwartz avec des objets qui croissent polynomialement.
+
+Par exemple, le polynôme
+
+$$
+P(x)=x^3
+$$
+
+définit
+
+$$
+\langle T_P,\varphi\rangle
+=
+\int_{\mathbb R}x^3\varphi(x)\,dx.
+$$
+
+Pour montrer la continuité, écrivons
+
+$$
+|x^3\varphi(x)|
+=
+\frac{1}{1+x^2}
+\left|
+(1+x^2)x^3\varphi(x)
+\right|.
+$$
+
+Ainsi,
+
+$$
+|\langle T_P,\varphi\rangle|
+\leq
+\left(
+\int_{\mathbb R}
+\frac{dx}{1+x^2}
+\right)
+\sup_{y\in\mathbb R}
+\left|
+(1+y^2)y^3\varphi(y)
+\right|.
+$$
+
+Comme
+
+$$
+\int_{\mathbb R}\frac{dx}{1+x^2}
+=
+\pi,
+$$
+
+on obtient
+
+$$
+|\langle T_P,\varphi\rangle|
+\leq
+\pi
+\sup_{y\in\mathbb R}
+\left|
+(1+y^2)y^3\varphi(y)
+\right|.
+$$
+
+Donc $x^3$ définit une distribution tempérée.
+
+Plus généralement, toute fonction à croissance au plus polynomiale définit une distribution tempérée.
+
+## Une distribution ordinaire qui n’est pas tempérée
+
+La fonction
+
+$$
+f(x)=e^{x^2}
+$$
+
+définit une distribution ordinaire, car toute fonction de $\mathcal D$ a un support compact.
+
+En revanche, elle ne définit pas une distribution tempérée par la formule
+
+$$
+\varphi\longmapsto
+\int_{\mathbb R}e^{x^2}\varphi(x)\,dx,
+$$
+
+car la décroissance d’une fonction de Schwartz n’est pas nécessairement assez forte pour compenser $e^{x^2}$.
+
+Ainsi,
+
+$$
+\mathcal S'
+\subsetneq
+\mathcal D'.
+$$
+
+## Application physique : l’onde plane
+
+L’onde plane
+
+$$
+e^{ikx}
+$$
+
+n’appartient pas à $L^2(\mathbb R)$ :
+
+$$
+\int_{\mathbb R}|e^{ikx}|^2\,dx
+=
+\infty.
+$$
+
+Mais elle définit une distribution tempérée :
+
+$$
+\langle e^{ikx},\varphi\rangle
+=
+\int_{\mathbb R}e^{ikx}\varphi(x)\,dx.
+$$
+
+La décroissance rapide de $\varphi$ rend cette intégrale convergente.
+
+Cette observation préparera les états de quantité de mouvement et les bases impropres.
+
+# Dirac comme covecteur singulier
+
+Fixons $a\in\Omega$.
+
+La distribution de Dirac en $a$ est définie par
+
+$$
+\boxed{
+\langle\delta_a,\varphi\rangle
+=
+\varphi(a).
+}
+$$
+
+Dirac est donc le covecteur d’évaluation au point $a$ sur l’espace $\mathcal D$.
+
+## Linéarité
+
+Pour $\lambda,\mu\in\mathbb K$,
+
+$$
+\langle\delta_a,\lambda\varphi+\mu\psi\rangle
+=
+\lambda\varphi(a)+\mu\psi(a).
+$$
+
+Donc
+
+$$
+\langle\delta_a,\lambda\varphi+\mu\psi\rangle
+=
+\lambda\langle\delta_a,\varphi\rangle
++
+\mu\langle\delta_a,\psi\rangle.
+$$
+
+## Continuité
+
+Si $\varphi_n\to0$ dans $\mathcal D$, alors les supports sont contenus dans un compact commun et
+
+$$
+\sup|\varphi_n|\to0.
+$$
+
+En particulier,
+
+$$
+|\varphi_n(a)|
+\leq
+\sup|\varphi_n|
+\longrightarrow0.
+$$
+
+Donc $\delta_a$ est continue.
+
+## Dirac n’est pas une fonction
+
+Supposons qu’il existe $f\in L^1_{\mathrm{loc}}$ telle que
+
+$$
+\int f(x)\varphi(x)\,dx
+=
+\varphi(a)
+$$
+
+pour toute $\varphi$.
+
+Prenons des fonctions tests nulles au voisinage de $a$. On obtient alors
+
+$$
+\int f\varphi=0
+$$
+
+pour toute fonction test supportée hors de $a$.
+
+Cela impose
+
+$$
+f=0
+$$
+
+presque partout hors de $\{a\}$.
+
+Mais un point est de mesure nulle, donc $f=0$ presque partout.
+
+La distribution associée serait alors nulle, contradiction.
+
+Dirac est donc une distribution singulière.
+
+## Application physique : masse ponctuelle
+
+Une masse ponctuelle $m$ placée en $a$ est représentée par
+
+$$
+m\delta_a.
+$$
+
+Sa contraction avec un profil $\varphi$ vaut
+
+$$
+\langle m\delta_a,\varphi\rangle
+=
+m\varphi(a).
+$$
+
+Si $\varphi$ représente un potentiel, cette contraction extrait l’énergie associée à la masse localisée.
+
+# Dérivation par dualité
+
+Considérons d’abord une fonction régulière $f$.
+
+Une intégration par parties donne
+
+$$
+\int f'(x)\varphi(x)\,dx
+=
+-\int f(x)\varphi'(x)\,dx,
+$$
+
+car $\varphi$ est à support compact.
+
+Cette identité suggère de définir la dérivée d’une distribution $T$ par
+
+$$
+\boxed{
+\langle T',\varphi\rangle
+=
+-\langle T,\varphi'\rangle.
+}
+$$
+
+En dimension $n$, pour un multi-indice $\alpha$,
+
+$$
+\boxed{
+\langle\partial^\alpha T,\varphi\rangle
+=
+(-1)^{|\alpha|}
+\langle T,\partial^\alpha\varphi\rangle.
+}
+$$
+
+## Pourquoi cette définition est naturelle
+
+La dérivation est transférée de l’objet dual vers le profil de départ.
+
+Elle ne demande aucune valeur ponctuelle de $T$.
+
+Elle prolonge la dérivée classique : si $T=T_f$ et si $f$ est régulière, alors
+
+$$
+\partial T_f
+=
+T_{\partial f}.
+$$
+
+## Dérivée de Dirac
+
+La dérivée $\delta_a'$ est définie par
+
+$$
+\langle\delta_a',\varphi\rangle
+=
+-\varphi'(a).
+$$
+
+Ce nouvel objet n’est pas une mesure.
+
+Il mesure la variation locale du profil au point $a$.
+
+## Application physique : dipôle ponctuel
+
+En dimension trois, une densité de dipôle ponctuel de moment $p$ s’écrit
+
+$$
+\rho
+=
+-p\cdot\nabla\delta_0.
+$$
+
+Sa contraction avec $\varphi$ vaut
+
+$$
+\langle\rho,\varphi\rangle
+=
+p\cdot\nabla\varphi(0).
+$$
+
+Le monopôle mesure la valeur du profil.
+
+Le dipôle mesure sa variation première.
+
+Les dérivées d’ordre supérieur de Dirac décrivent les multipôles plus élevés.
+
+# Heaviside, sauts et sources surfaciques
+
+Considérons la fonction de Heaviside
+
+$$
+H(x)
+=
+\begin{cases}
+0,&x<0,\\
+1,&x>0.
+\end{cases}
+$$
+
+Elle est localement intégrable et définit donc une distribution régulière.
+
+Calculons sa dérivée distributionnelle :
+
+$$
+\langle H',\varphi\rangle
+=
+-\langle H,\varphi'\rangle.
+$$
+
+Donc
+
+$$
+\langle H',\varphi\rangle
+=
+-\int_0^\infty\varphi'(x)\,dx.
+$$
+
+Comme $\varphi$ est à support compact,
+
+$$
+\varphi(x)=0
+$$
+
+pour $x$ assez grand.
+
+Ainsi,
+
+$$
+-\int_0^\infty\varphi'(x)\,dx
+=
+-\left[
+\varphi(x)
+\right]_0^\infty
+=
+\varphi(0).
+$$
+
+Donc
+
+$$
+\boxed{
+H'=\delta_0.
+}
+$$
+
+La dérivée d’un saut est une masse ponctuelle.
+
+## Fonction régulière par morceaux
+
+Supposons que $f$ soit $C^1$ par morceaux et possède des sauts en des points $a_j$.
+
+Alors
+
+$$
+Df
+=
+f'_{\mathrm{classique}}
++
+\sum_j
+[f]_{a_j}\delta_{a_j},
+$$
+
+où
+
+$$
+[f]_{a_j}
+=
+f(a_j^+)-f(a_j^-).
+$$
+
+La dérivée distributionnelle contient :
+
+- la variation régulière sur chaque intervalle ;
+- une contribution singulière à chaque saut.
+
+## Interface entre deux milieux
+
+Considérons
+
+$$
+\rho(x)
+=
+\rho_-\mathbf 1_{x<0}
++
+\rho_+\mathbf 1_{x>0}.
+$$
+
+Alors
+
+$$
+D\rho
+=
+(\rho_+-\rho_-)\delta_0.
+$$
+
+L’interface est concentrée dans le terme de Dirac.
+
+## Sources surfaciques
+
+En dimension trois, si une grandeur saute à travers une surface $\Sigma$, sa dérivée distributionnelle contient une contribution supportée sur $\Sigma$.
+
+Schématiquement,
+
+$$
+\nabla f
+=
+\nabla f_{\mathrm{régulier}}
++
+[f]_\Sigma\,n\,\delta_\Sigma,
+$$
+
+où $n$ est la normale à la surface.
+
+Cette structure apparaît dans :
+
+- les charges surfaciques en électromagnétisme ;
+- les interfaces de matériaux ;
+- les chocs en mécanique des fluides ;
+- les lois de conservation en milieux continus.
+
+# Convergence dans un dual
+
+Une suite de distributions $(T_n)$ converge vers $T$ dans $\mathcal D'$ si
+
+$$
+\boxed{
+\langle T_n,\varphi\rangle
+\longrightarrow
+\langle T,\varphi\rangle
+}
+$$
+
+pour toute fonction test $\varphi\in\mathcal D$.
+
+La convergence est donc définie par les contractions avec tous les profils de l’espace de départ.
+
+Dans $\mathcal S'$, on utilise de la même manière toutes les fonctions de Schwartz.
+
+## Concentration vers Dirac
+
+Posons
+
+$$
+\rho_n(x)
+=
+n\mathbf 1_{[0,1/n]}(x).
+$$
+
+Pour toute fonction test $\varphi$,
+
+$$
+\langle\rho_n,\varphi\rangle
+=
+n\int_0^{1/n}\varphi(x)\,dx.
+$$
+
+Avec le changement de variable
+
+$$
+x=\frac yn,
+$$
+
+on obtient
+
+$$
+\langle\rho_n,\varphi\rangle
+=
+\int_0^1
+\varphi\left(\frac yn\right)dy.
+$$
+
+Comme $\varphi$ est continue,
+
+$$
+\varphi\left(\frac yn\right)
+\longrightarrow
+\varphi(0)
+$$
+
+uniformément pour $y\in[0,1]$.
+
+Donc
+
+$$
+\langle\rho_n,\varphi\rangle
+\longrightarrow
+\int_0^1\varphi(0)\,dy
+=
+\varphi(0).
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\rho_n\longrightarrow\delta_0
+}
+$$
+
+dans $\mathcal D'$.
+
+La masse ne disparaît pas. Elle se concentre et devient un objet singulier du dual.
+
+# La chaîne des espaces
+
+Nous pouvons maintenant réunir les espaces rencontrés.
+
+On a les inclusions continues et denses
+
+$$
+\mathcal D(\mathbb R^n)
+\subset
+\mathcal S(\mathbb R^n)
+\subset
+L^2(\mathbb R^n).
+$$
+
+Le passage au dual renverse les flèches :
+
+$$
+(L^2)'
+\subset
+\mathcal S'
+\subset
+\mathcal D'.
+$$
+
+Le théorème de Riesz identifie
+
+$$
+(L^2)'
+\simeq
+L^2.
+$$
+
+On obtient donc
+
+$$
+\boxed{
+\mathcal D
+\subset
+\mathcal S
+\subset
+L^2
+\subset
+\mathcal S'
+\subset
+\mathcal D'.
+}
+$$
+
+Chaque inclusion a un sens précis.
+
+- $\mathcal D\subset\mathcal S$ : une fonction lisse à support compact décroît rapidement.
+- $\mathcal S\subset L^2$ : une fonction à décroissance rapide est de carré intégrable.
+- $L^2\subset\mathcal S'$ : toute fonction de $L^2$ définit une forme continue sur $\mathcal S$.
+- $\mathcal S'\subset\mathcal D'$ : toute distribution tempérée peut être restreinte aux fonctions tests compactes.
+
+::: {.callout-important title="Le principe de renversement"}
+Plus l’espace de départ impose de régularité et de décroissance, plus son dual peut accueillir des objets singuliers.
+
+Ce principe doit toujours être lu avec la topologie choisie : ce n’est pas seulement l’ensemble sous-jacent qui compte.
+:::
+
+# Ce que l’on peut faire — et ce qui résiste encore
+
+## Multiplier par une fonction lisse
+
+Si $a\in C^\infty(\Omega)$ et $T\in\mathcal D'(\Omega)$, on définit
+
+$$
+\langle aT,\varphi\rangle
+=
+\langle T,a\varphi\rangle.
+$$
+
+Cette opération est bien définie parce que
+
+$$
+a\varphi\in\mathcal D(\Omega).
+$$
+
+## Multiplier deux distributions
+
+Il n’existe pas de produit canonique de deux distributions arbitraires.
+
+L’expression
+
+$$
+\delta^2
+$$
+
+n’a pas de sens général dans la théorie classique.
+
+Cette obstruction est profonde : les régularisations possibles peuvent conduire à des limites différentes.
+
+## Support d’une distribution
+
+Une distribution $T$ est nulle sur un ouvert $U$ si
+
+$$
+\langle T,\varphi\rangle=0
+$$
+
+pour toute fonction test supportée dans $U$.
+
+Le support de $T$ est le complémentaire du plus grand ouvert sur lequel elle est nulle.
+
+Par exemple,
+
+$$
+\operatorname{supp}\delta_a=\{a\}.
+$$
+
+Le support permet de parler précisément de sources ponctuelles, linéiques ou surfaciques.
+
+# Ouverture vers les bases impropres
+
+Le prochain carnet utilisera la chaîne
+
+$$
+\mathcal S
+\subset
+L^2
+\subset
+\mathcal S'.
+$$
+
+Cette structure permettra de comprendre les objets
+
+$$
+|x\rangle
+\qquad\text{et}\qquad
+|p\rangle.
+$$
+
+Ils ne sont pas des vecteurs ordinaires de $L^2$.
+
+Ils appartiennent à un espace dual plus large, où l’évaluation ponctuelle et les ondes planes deviennent des objets légitimes.
+
+L’idée essentielle sera la suivante :
+
+- $L^2$ contient les états normalisables ;
+- $\mathcal S$ contient des états particulièrement réguliers ;
+- $\mathcal S'$ contient des états généralisés ;
+- les contractions entre ces espaces donnent un sens aux amplitudes formelles.
+
+# Pourquoi ces concepts sont apparus historiquement
+
+## Les sources ponctuelles avant la théorie
+
+Bien avant la formulation moderne, la physique utilisait des masses ponctuelles, des charges concentrées et des impulsions idéales.
+
+La notation de Dirac a fourni un calcul extrêmement efficace, mais encore informel.
+
+## Sobolev et les dérivées faibles
+
+Dans les années 1930, Sergueï Sobolev développe l’idée de dérivée faible pour étudier des équations différentielles dont les solutions ne sont pas suffisamment régulières au sens classique.
+
+## Schwartz et la théorie générale
+
+Laurent Schwartz construit à la fin des années 1940 une théorie cohérente des distributions.
+
+Son idée essentielle consiste à définir les objets généralisés comme des formes linéaires continues sur des espaces de fonctions tests soigneusement choisis.
+
+La dérivation devient alors toujours possible, tandis que les difficultés sont déplacées vers le choix de l’espace de départ et de sa topologie.
+
+## De la théorie locale à Fourier
+
+L’espace $\mathcal D'$ fournit une théorie locale très générale.
+
+L’espace $\mathcal S'$ est ensuite conçu pour que la transformation de Fourier s’étende naturellement aux objets généralisés.
+
+Le choix de l’espace de Schwartz n’est donc pas un raffinement gratuit. Il prépare une opération fondamentale de la physique mathématique.
+
+# Pièges fréquents
+
+::: {.callout-warning title="1. Parler de « la » distribution sans préciser l’espace"}
+Une distribution appartient toujours au dual d’un espace de départ.
+
+Il faut distinguer au minimum $\mathcal D'$ et $\mathcal S'$.
+:::
+
+::: {.callout-warning title="2. Confondre distribution et fonction singulière"}
+Certaines fonctions singulières sont localement intégrables et définissent des distributions régulières.
+
+Dirac, en revanche, ne provient d’aucune fonction localement intégrable.
+:::
+
+::: {.callout-warning title="3. Écrire une valeur ponctuelle de distribution"}
+Une distribution générale n’a pas de valeur $T(x)$.
+
+Son objet naturel est la contraction
+
+$$
+\langle T,\varphi\rangle.
+$$
+:::
+
+::: {.callout-warning title="4. Oublier le signe dans la dérivation"}
+Par définition,
+
+$$
+\langle T',\varphi\rangle
+=
+-\langle T,\varphi'\rangle.
+$$
+
+Chaque dérivée transférée apporte un facteur $-1$.
+:::
+
+::: {.callout-warning title="5. Croire que toute distribution est tempérée"}
+Une distribution tempérée est une distribution ordinaire, mais la réciproque est fausse.
+
+Une croissance trop rapide à l’infini peut empêcher la continuité sur $\mathcal S$.
+:::
+
+::: {.callout-warning title="6. Multiplier librement les distributions"}
+La dérivation est toujours définie.
+
+La multiplication de deux distributions arbitraires ne l’est pas.
+:::
+
+# Mini-lab : concentration vers Dirac
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0.0, 1.0, 2000)
+
+plt.figure(figsize=(8, 4))
+
+for n in [2, 5, 10, 30]:
+    rho = np.where(x <= 1.0 / n, n, 0.0)
+    plt.plot(x, rho, label=f"n={n}")
+
+plt.xlabel("x")
+plt.ylabel(r"$\rho_n(x)$")
+plt.title("Concentration d’une masse unité")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+On peut vérifier la contraction avec
+
+$$
+\varphi(x)=e^{-x^2}.
+$$
+
+```python
+import numpy as np
+
+def phi(x):
+    return np.exp(-x**2)
+
+for n in [10, 30, 100, 300, 1000]:
+    y = np.linspace(0.0, 1.0 / n, 10000)
+    value = n * np.trapz(phi(y), y)
+    print(f"n={n:4d}  <rho_n, phi> ≈ {value:.10f}")
+
+print("phi(0) =", phi(0.0))
+```
+
+# Ce qu’il faut retenir
+
+Une distribution est un covecteur appartenant au dual continu d’un espace de profils.
+
+- Le choix de l’espace de départ détermine le dual.
+- $L^2$ est auto-dual par Riesz.
+- Le dual de $C_0$ contient les mesures de Radon.
+- $\mathcal D'$ est le dual des fonctions lisses à support compact.
+- $\mathcal S'$ est le dual des fonctions de Schwartz.
+- Les fonctions localement intégrables s’injectent dans $\mathcal D'$.
+- Dirac est un covecteur singulier, non une fonction.
+- La dérivation est définie par dualité.
+- Les sauts produisent des Dirac.
+- La convergence distributionnelle est définie par toutes les contractions avec les fonctions tests.
+- La chaîne
+
+  $$
+  \mathcal D
+  \subset
+  \mathcal S
+  \subset
+  L^2
+  \subset
+  \mathcal S'
+  \subset
+  \mathcal D'
+  $$
+
+  organise les passages entre profils réguliers, états normalisables et objets généralisés.
+
+> **Une distribution n’est pas moins réelle qu’une fonction. Elle appartient simplement à l’autre côté de la dualité.**
+
+# Vers les autres fiches
+
+Cette fiche prolonge :
+
+- [Le dual](Dualite.qmd).
+
+Elle prépare directement :
+
+- [Les bases impropres $|x\rangle$ et $|p\rangle$](Bases_impropres.qmd) ;
+- [Fourier](Transformee_de_Fourier.qmd) ;
+- **Dérivées faibles et Sobolev**.
+
+::: {.callout-tip title="Question à emporter"}
+Face à un objet singulier, demandez :
+
+> **Quel espace de profils possède cet objet dans son dual continu ?**
+:::
+
+# Sources et prolongements
+
+- L. Schwartz, *Théorie des distributions*.
+- F. G. Friedlander et M. Joshi, *Introduction to the Theory of Distributions*.
+- H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*.
+- W. Rudin, *Functional Analysis*.
+- M. Reed et B. Simon, *Methods of Modern Mathematical Physics, Vol. I*.

@@ -1,0 +1,38 @@
+---
+title: "Théorème de Liouville"
+subtitle: "Éléments de mécanique analytique"
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Le theoreme de Liouville dit que le flot hamiltonien conserve le volume dans l'espace des phases. C'est un pont direct entre mecanique analytique et physique statistique.
+:::
+
+## Enonce intuitif
+
+Prenons un paquet de conditions initiales dans l'espace des phases. Sous l'evolution hamiltonienne, ce paquet peut s'etirer et se plier, mais son volume total reste constant.
+
+## Pourquoi c'est vrai
+
+Le champ de vecteurs hamiltonien a une divergence nulle dans les coordonnees canoniques. Cette propriete exprime la structure symplectique de la dynamique.
+
+## Importance physique
+
+La conservation du volume de phase fonde l'idee que la dynamique hamiltonienne ne cree ni ne detruit de micro-etats. Elle est essentielle pour :
+
+- ensembles microcanoniques ;
+- ergodicite ;
+- interpretation statistique ;
+- irreversibilite apparente.
+
+## A retenir
+
+- Le flot hamiltonien conserve les volumes de phase.
+- Cette conservation ne signifie pas que les trajectoires ne divergent pas.
+- Liouville est une brique de la physique statistique.
+
+## Liens utiles
+
+- [Espace des phases](Espace_des_phases.qmd)
+- [Formalisme hamiltonien](Formalisme_hamiltonien.qmd)

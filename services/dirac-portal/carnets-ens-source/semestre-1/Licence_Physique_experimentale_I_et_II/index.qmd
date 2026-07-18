@@ -1,0 +1,25 @@
+---
+title: "Physique expérimentale I et II"
+---
+
+[← Retour au Semestre 1](../index.qmd){.nav-return}
+
+Ce cours donne une place centrale a l'experience : montage, mesure, incertitudes, instrumentation et interpretation.
+Il complete les cours theoriques en rappelant que les objets physiques sont aussi des signaux, des appareils et des protocoles.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Automne - Hiver
+- **Langue** : français
+- **Enseignant** : [Jakob Reichel](https://www.phys.ens.psl.eu/fr/annuaire/41/jakob-reichel){target="_blank" rel="noopener"}
+- **Page ENS** : [Physique expérimentale I et II](https://www.phys.ens.psl.eu/fr/cours/physique-experimentale-i-et-ii){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Apprendre a transformer une question physique en protocole mesurable.
+- Quantifier les incertitudes et distinguer bruit, biais et resolution.
+- Relier modelisation et donnees experimentales.
+- Garder un lien concret avec les laboratoires du departement.
+Des carnets utiles pourraient porter sur les incertitudes, les ajustements ou l'analyse de signaux.

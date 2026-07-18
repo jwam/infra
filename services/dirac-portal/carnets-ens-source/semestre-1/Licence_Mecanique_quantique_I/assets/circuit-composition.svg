@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350" role="img" aria-labelledby="title desc">
+  <title id="title">Composition séquentielle et composition parallèle</title>
+  <desc id="desc">En haut, un système traverse U puis V. En bas, deux systèmes traversent en parallèle A et B.</desc>
+  <rect width="1000" height="350" fill="white"/>
+  <style>text{font-family:Arial,sans-serif;fill:#111}.label{font-size:24px}.small{font-size:20px}.wire{stroke:#222;stroke-width:4}.box{fill:#f3f3f3;stroke:#222;stroke-width:3;rx:8}</style>
+  <text x="40" y="48" class="label">Composition séquentielle : V ∘ U</text>
+  <line x1="90" y1="110" x2="900" y2="110" class="wire"/>
+  <rect x="300" y="75" width="100" height="70" class="box"/>
+  <text x="342" y="119" class="label">U</text>
+  <rect x="600" y="75" width="100" height="70" class="box"/>
+  <text x="642" y="119" class="label">V</text>
+  <text x="80" y="145" class="small">entrée</text>
+  <text x="850" y="145" class="small">sortie</text>
+  <text x="40" y="225" class="label">Composition parallèle : A ⊗ B</text>
+  <line x1="90" y1="275" x2="900" y2="275" class="wire"/>
+  <line x1="90" y1="325" x2="900" y2="325" class="wire"/>
+  <rect x="445" y="245" width="90" height="55" class="box"/>
+  <text x="477" y="282" class="label">A</text>
+  <rect x="445" y="297" width="90" height="48" class="box"/>
+  <text x="477" y="330" class="label">B</text>
+</svg>

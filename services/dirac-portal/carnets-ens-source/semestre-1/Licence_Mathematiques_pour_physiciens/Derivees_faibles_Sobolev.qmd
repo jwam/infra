@@ -1,0 +1,869 @@
+---
+title: 'Dérivées faibles, espaces de Sobolev et méthodes variationnelles'
+subtitle: 'Résoudre sans dériver classiquement'
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+
+> **Idée directrice.** Une solution d’EDP peut exister et porter une physique parfaitement cohérente sans posséder toutes les dérivées classiques demandées par l’équation. On transfère alors les dérivées vers des fonctions tests et l’on cherche la solution dans un espace où l’énergie reste finie.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Nous voudrions résoudre des équations différentielles même lorsque les données sont irrégulières, les solutions présentent des angles ou les dérivées classiques n’existent pas. Le danger est de confondre absence de régularité classique et absence de solution.
+
+La structure qui rend l’opération légitime est la dérivée faible, puis les espaces de Sobolev et les formulations variationnelles.
+:::
+
+# Pourquoi les solutions classiques ne suffisent pas
+
+## Un angle
+
+La fonction
+
+$$
+u(x)=|x|
+$$
+
+est continue, mais n’est pas dérivable classiquement en $0$.
+
+Pourtant, sa pente vaut presque partout
+
+$$
+u'(x)=
+\begin{cases}
+-1,&x<0,\\
+1,&x>0.
+\end{cases}
+$$
+
+Cette dérivée appartient à $L^\infty$. Il serait artificiel d’exclure $|x|$ de toute théorie différentielle.
+
+## Une source ponctuelle
+
+La fonction
+
+$$
+G(x)=\frac12|x|
+$$
+
+satisfait
+
+$$
+G''=\delta_0
+$$
+
+au sens des distributions.
+
+Elle est donc la fonction de Green de la dérivée seconde en dimension un, bien qu’elle ne soit pas deux fois dérivable classiquement.
+
+## Les limites de suites régulières
+
+Une suite de solutions lisses peut converger dans une norme d’énergie vers une fonction non lisse. Si l’espace de solutions classiques n’est pas complet pour cette norme, il faut l’agrandir.
+
+C’est le même motif que dans les premiers carnets : compléter l’espace pour que les limites nécessaires restent admissibles.
+
+# Dérivée faible
+
+## Intégration par parties comme définition
+
+Pour une fonction lisse $u$ et une fonction test $\varphi\in C_c^\infty(\Omega)$,
+
+$$
+\int_\Omega u'(x)\varphi(x)dx
+=
+-\int_\Omega u(x)\varphi'(x)dx.
+$$
+
+Le terme de bord disparaît car $\varphi$ est à support compact.
+
+Cette identité ne fait intervenir la dérivée de $u$ que dans le membre de gauche. Nous pouvons donc la retourner.
+
+## Définition
+
+Une fonction $v\in L^1_{\mathrm{loc}}(\Omega)$ est la dérivée faible de $u\in L^1_{\mathrm{loc}}(\Omega)$ si
+
+$$
+\boxed{
+\int_\Omega u\,\varphi'
+=
+-\int_\Omega v\,\varphi
+}
+$$
+
+pour toute $\varphi\in C_c^\infty(\Omega)$.
+
+On écrit
+
+$$
+v=D_weak u.
+$$
+
+La dérivée est définie par son action sous intégrale.
+
+# Exemples fondamentaux
+
+## La fonction $|x|$
+
+Posons
+
+$$
+v(x)=\operatorname{sgn}(x)
+$$
+
+presque partout. Pour une fonction test,
+
+$$
+\int_{\mathbb R}|x|\varphi'(x)dx
+=
+\int_{-\infty}^0(-x)\varphi'(x)dx
++
+\int_0^\infty x\varphi'(x)dx.
+$$
+
+Une intégration par parties sur chaque demi-droite donne
+
+$$
+\int|x|\varphi'
+=
+\int_{-\infty}^0\varphi(x)dx
+-
+\int_0^\infty\varphi(x)dx.
+$$
+
+Donc
+
+$$
+\int|x|\varphi'
+=
+-\int\operatorname{sgn}(x)\varphi(x)dx.
+$$
+
+Ainsi,
+
+$$
+\boxed{D_weak|x|=\operatorname{sgn}(x).}
+$$
+
+## Heaviside
+
+Pour $H$, on a
+
+$$
+\langle H',\varphi\rangle
+=-\langle H,\varphi'\rangle
+=-\int_0^\infty\varphi'(x)dx
+=
+\varphi(0).
+$$
+
+Donc
+
+$$
+H'=\delta_0
+$$
+
+au sens des distributions.
+
+Mais $\delta_0$ n’est pas une fonction $L^p$. Ainsi, $H$ possède une dérivée distributionnelle, mais pas une dérivée faible appartenant à $L^p$.
+
+::: {.callout-warning title="Dérivée distributionnelle et dérivée faible"}
+Toute dérivée faible est une dérivée distributionnelle représentée par une fonction. Une dérivée distributionnelle peut être plus singulière et ne pas appartenir à un espace $L^p$.
+:::
+
+# Espaces de Sobolev
+
+## Définition de $W^{1,p}$
+
+Pour $1\leq p\leq\infty$,
+
+$$
+W^{1,p}(\Omega)
+=
+\{u\in L^p(\Omega):D_i u\in L^p(\Omega),\ i=1,\dots,n\},
+$$
+
+où les dérivées sont prises au sens faible.
+
+La norme est
+
+$$
+\|u\|_{W^{1,p}}
+=
+\|u\|_{L^p}
++
+\sum_i\|D_i u\|_{L^p}.
+$$
+
+## Ordre supérieur
+
+Pour un multi-indice $\alpha$,
+
+$$
+W^{k,p}(\Omega)
+=
+\{u\in L^p:D^\alpha u\in L^p,\ |\alpha|\leq k\}.
+$$
+
+## Cas hilbertien
+
+Lorsque $p=2$, on écrit
+
+$$
+H^k(\Omega)=W^{k,2}(\Omega).
+$$
+
+Le produit scalaire de $H^1$ est
+
+$$
+\langle u,v\rangle_{H^1}
+=
+\int_\Omega u\overline v
++
+\int_\Omega\nabla u\cdot\overline{\nabla v}.
+$$
+
+Les espaces $H^k$ sont des espaces de Hilbert.
+
+# Fourier et Sobolev sur $\mathbb R^n$
+
+Avec la convention symétrique, la dérivation devient multiplication :
+
+$$
+\widehat{D^\alpha u}(\xi)
+=(i\xi)^\alpha\widehat u(\xi).
+$$
+
+On peut caractériser
+
+$$
+H^s(\mathbb R^n)
+=
+\left\{
+u\in\mathcal S':
+(1+|\xi|^2)^{s/2}\widehat u(\xi)\in L^2
+\right\}.
+$$
+
+La norme est
+
+$$
+\boxed{
+\|u\|_{H^s}^2
+=
+\int_{\mathbb R^n}(1+|\xi|^2)^s|\widehat u(\xi)|^2d\xi.
+}
+$$
+
+Cette formule relie régularité en position et décroissance spectrale.
+
+# Complétude et approximation
+
+Les espaces de Sobolev sont complets. Une suite de fonctions lisses de Cauchy pour la norme $W^{1,p}$ converge vers une fonction dont les dérivées faibles restent dans $L^p$.
+
+Sous des hypothèses adaptées sur le domaine, les fonctions lisses sont denses dans $W^{1,p}$ ou dans des sous-espaces associés aux conditions aux bords.
+
+La régularisation par convolution avec une mollificatrice
+
+$$
+\rho_\varepsilon(x)
+=
+\varepsilon^{-n}\rho(x/\varepsilon)
+$$
+
+fournit
+
+$$
+u_\varepsilon=\rho_\varepsilon*u.
+$$
+
+Les fonctions $u_\varepsilon$ sont lisses et convergent vers $u$ dans les normes appropriées.
+
+# Traces et conditions aux bords
+
+Une fonction de $L^2$ n’a pas de valeur bien définie sur le bord : modifier une fonction sur un ensemble de mesure nulle ne change pas sa classe.
+
+Pour $u\in H^1(\Omega)$ et un domaine régulier, un opérateur de trace permet cependant de définir
+
+$$
+\gamma u=u|_{\partial\Omega}
+$$
+
+dans un espace de bord adapté.
+
+On définit alors
+
+$$
+H_0^1(\Omega)
+$$
+
+comme l’adhérence de $C_c^\infty(\Omega)$ dans $H^1$. Les éléments ont une trace nulle au bord.
+
+::: {.callout-note title="Pourquoi les conditions de Dirichlet deviennent un espace"}
+Au lieu d’écrire seulement $u=0$ sur le bord, on choisit l’espace $H_0^1(\Omega)$. La condition au bord est incorporée dans l’espace des fonctions admissibles.
+:::
+
+# Inégalité de Poincaré
+
+Sur un domaine borné régulier, pour $u\in H_0^1(\Omega)$,
+
+$$
+\boxed{
+\|u\|_{L^2}
+\leq C\|\nabla u\|_{L^2}.
+}
+$$
+
+La norme du gradient contrôle alors toute la norme $H^1$ :
+
+$$
+\|u\|_{H^1}
+\sim
+\|\nabla u\|_{L^2}.
+$$
+
+L’inégalité élimine le mode constant grâce à la condition de bord nulle.
+
+# Pourquoi les injections de Sobolev sont surprenantes
+
+Une fonction de $H^1$ n’est définie a priori que presque partout. Pourtant, en dimension suffisamment faible ou avec suffisamment de dérivées, elle possède un représentant plus régulier.
+
+Schématiquement,
+
+$$
+W^{k,p}(\Omega)
+\hookrightarrow
+C^0(\overline\Omega)
+$$
+
+si
+
+$$
+kp>n
+$$
+
+sous des hypothèses adaptées.
+
+La dimension compte : une dérivée intégrable contrôle davantage une fonction en dimension un qu’en dimension élevée.
+
+# De l’équation forte à la formulation faible
+
+Considérons le problème de Poisson
+
+$$
+-\Delta u=f
+\quad\text{dans }\Omega,
+$$
+
+avec
+
+$$
+u=0
+\quad\text{sur }\partial\Omega.
+$$
+
+Supposons d’abord $u$ lisse. Multiplions par une fonction test $v\in C_c^\infty(\Omega)$ :
+
+$$
+\int_\Omega(-\Delta u)v
+=
+\int_\Omega fv.
+$$
+
+Une intégration par parties donne
+
+$$
+\int_\Omega\nabla u\cdot\nabla v
+=
+\int_\Omega fv.
+$$
+
+Cette dernière formule ne demande plus de dérivées secondes de $u$.
+
+## Formulation faible
+
+Chercher
+
+$$
+u\in H_0^1(\Omega)
+$$
+
+tel que
+
+$$
+\boxed{
+\int_\Omega\nabla u\cdot\nabla v
+=
+\int_\Omega fv
+\qquad
+\forall v\in H_0^1(\Omega).
+}
+$$
+
+La dérivée a été transférée vers les fonctions tests.
+
+# Formes bilinéaires
+
+Posons
+
+$$
+a(u,v)
+=
+\int_\Omega\nabla u\cdot\nabla v,
+$$
+
+et
+
+$$
+\ell(v)
+=
+\int_\Omega fv.
+$$
+
+Le problème faible devient
+
+$$
+\boxed{a(u,v)=\ell(v)\quad\forall v\in H_0^1(\Omega).}
+$$
+
+Nous avons transformé une EDP en une équation dans le dual d’un espace de Hilbert.
+
+# Théorème de Lax-Milgram
+
+Soit $V$ un espace de Hilbert. Supposons que $a:V\times V\to\mathbb R$ soit :
+
+- bilinéaire et continue :
+
+$$
+|a(u,v)|\leq C\|u\|_V\|v\|_V;
+$$
+
+- coercive :
+
+$$
+a(v,v)\geq\alpha\|v\|_V^2
+$$
+
+pour un $\alpha>0$.
+
+Alors, pour tout $\ell\in V^*$, il existe un unique $u\in V$ tel que
+
+$$
+\boxed{a(u,v)=\ell(v)\quad\forall v\in V.}
+$$
+
+## Application à Poisson
+
+Sur $V=H_0^1(\Omega)$,
+
+$$
+a(u,v)=\int\nabla u\cdot\nabla v
+$$
+
+est continue par Cauchy-Schwarz.
+
+La coercivité vient de Poincaré :
+
+$$
+a(v,v)=\|\nabla v\|_2^2
+\geq c\|v\|_{H^1}^2.
+$$
+
+Si $f\in L^2$, alors
+
+$$
+|\ell(v)|
+=
+\left|\int fv\right|
+\leq
+\|f\|_2\|v\|_2
+\leq C\|f\|_2\|v\|_{H^1}.
+$$
+
+Il existe donc une unique solution faible.
+
+# Méthode variationnelle
+
+## Énergie de Dirichlet
+
+Définissons
+
+$$
+J(u)
+=
+\frac12\int_\Omega|\nabla u|^2
+-
+\int_\Omega fu.
+$$
+
+Pour une variation $u+\varepsilon v$,
+
+$$
+\frac d{d\varepsilon}J(u+\varepsilon v)\bigg|_{\varepsilon=0}
+=
+\int_\Omega\nabla u\cdot\nabla v
+-
+\int_\Omega fv.
+$$
+
+La condition stationnaire
+
+$$
+DJ(u)[v]=0
+$$
+
+pour tout $v$ donne exactement la formulation faible de Poisson.
+
+## Minimisation
+
+La coercivité et la convexité stricte de $J$ assurent l’existence et l’unicité du minimiseur dans $H_0^1$.
+
+L’EDP est donc équivalente à un problème de minimisation d’énergie.
+
+::: {.callout-important title="Deux langages pour un même objet"}
+- langage opérateur : $Au=f$ ;
+- langage faible : $a(u,v)=\ell(v)$ ;
+- langage variationnel : $u$ minimise $J$.
+
+Le passage d’un langage à l’autre permet d’utiliser la structure la mieux adaptée.
+:::
+
+# Exemple complet en dimension un
+
+Résolvons
+
+$$
+-u''=1
+\quad\text{sur }(0,1),
+$$
+
+avec
+
+$$
+u(0)=u(1)=0.
+$$
+
+## Solution classique
+
+On intègre :
+
+$$
+u''=-1,
+$$
+
+$$
+u'(x)=-x+C,
+$$
+
+$$
+u(x)=-\frac{x^2}{2}+Cx+D.
+$$
+
+Les conditions aux bords donnent
+
+$$
+D=0,
+\qquad
+C=\frac12.
+$$
+
+Donc
+
+$$
+\boxed{
+u(x)=\frac12x(1-x).}
+$$
+
+## Formulation faible
+
+Chercher $u\in H_0^1(0,1)$ tel que
+
+$$
+\int_0^1u'v'\,dx
+=
+\int_0^1v\,dx
+$$
+
+pour tout $v\in H_0^1(0,1)$.
+
+La solution classique satisfait cette identité. Réciproquement, la formulation faible garde un sens même pour une donnée $f$ moins régulière.
+
+# Donnée de Dirac
+
+Considérons
+
+$$
+-u''=\delta_{x_0}
+$$
+
+sur $(0,1)$ avec conditions de Dirichlet.
+
+La formulation faible est
+
+$$
+\int_0^1u'v'\,dx
+=
+v(x_0).
+$$
+
+En dimension un, l’évaluation ponctuelle est continue sur $H_0^1(0,1)$, ce qui rend le membre de droite légitime.
+
+La solution est continue, affine de chaque côté de $x_0$, avec un saut de pente :
+
+$$
+u'(x_0^+)-u'(x_0^-)=-1.
+$$
+
+La source ponctuelle se manifeste par une discontinuité de dérivée.
+
+# Méthode de Galerkin
+
+Choisissons un sous-espace de dimension finie
+
+$$
+V_N=\operatorname{span}(\phi_1,\dots,\phi_N)
+\subset V.
+$$
+
+On cherche
+
+$$
+u_N=\sum_{j=1}^Nc_j\phi_j
+$$
+
+tel que
+
+$$
+a(u_N,v_N)=\ell(v_N)
+$$
+
+pour tout $v_N\in V_N$.
+
+En prenant successivement $v_N=\phi_i$, on obtient le système linéaire
+
+$$
+\sum_j a(\phi_j,\phi_i)c_j
+=
+\ell(\phi_i).
+$$
+
+La matrice
+
+$$
+K_{ij}=a(\phi_j,\phi_i)
+$$
+
+est la matrice de rigidité.
+
+La méthode des éléments finis est une réalisation locale de cette idée.
+
+# Céa : l’erreur vient du meilleur approximant
+
+Sous les hypothèses de Lax-Milgram, la solution de Galerkin vérifie une estimation de la forme
+
+$$
+\|u-u_N\|_V
+\leq
+\frac C\alpha
+\inf_{v_N\in V_N}\|u-v_N\|_V.
+$$
+
+La méthode numérique est presque aussi bonne que la meilleure approximation disponible dans l’espace choisi.
+
+# Régularité elliptique : aperçu
+
+La formulation faible donne l’existence dans $H_0^1$. Sous des hypothèses supplémentaires sur le domaine et la donnée, l’équation peut ensuite améliorer la régularité :
+
+$$
+f\in L^2
+\quad\Longrightarrow\quad
+u\in H^2
+$$
+
+pour des domaines suffisamment réguliers.
+
+La stratégie moderne sépare donc :
+
+1. existence faible ;
+2. unicité ;
+3. régularité supplémentaire.
+
+# Équations d’évolution
+
+Pour l’équation de la chaleur,
+
+$$
+\partial_tu-\Delta u=f,
+$$
+
+on peut chercher
+
+$$
+u(t)\in H_0^1(\Omega)
+$$
+
+et écrire, pour tout $v\in H_0^1$,
+
+$$
+\langle\partial_tu,v\rangle
++
+\int_\Omega\nabla u\cdot\nabla v
+=
+\int_\Omega fv.
+$$
+
+La dérivée temporelle peut vivre dans un espace dual, tandis que la régularité spatiale est portée par $H_0^1$.
+
+Cette structure relie espaces de Hilbert, dualité et opérateurs non bornés.
+
+# Mini-lab : approximation variationnelle en dimension un
+
+On approche la solution de
+
+$$
+-u''=1,
+\qquad u(0)=u(1)=0
+$$
+
+par éléments finis linéaires.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 30
+x = np.linspace(0, 1, N+1)
+h = 1/N
+
+K = np.zeros((N-1, N-1))
+b = np.full(N-1, h)
+
+for i in range(N-1):
+    K[i, i] += 2/h
+    if i > 0:
+        K[i, i-1] += -1/h
+    if i < N-2:
+        K[i, i+1] += -1/h
+
+u_inner = np.linalg.solve(K, b)
+u = np.concatenate(([0.0], u_inner, [0.0]))
+uexact = 0.5*x*(1-x)
+
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.plot(x, u, marker="o", label="approximation faible")
+ax.plot(x, uexact, label="solution exacte")
+ax.set_xlabel("x")
+ax.set_ylabel("u(x)")
+ax.set_title("Méthode variationnelle discrétisée")
+ax.legend()
+plt.show()
+```
+
+# Synthèse de la collection
+
+Les seize carnets suivent une seule nécessité : rendre légitimes des opérations que la physique utilise spontanément.
+
+$$
+\begin{aligned}
+&\text{passer à la limite}
+&&\longrightarrow&&
+\text{convergences et mesure},\\
+&\text{mesurer des fonctions}
+&&\longrightarrow&&
+L^p\text{ et }L^2,\\
+&\text{mesurer des vecteurs}
+&&\longrightarrow&&
+\text{dualité},\\
+&\text{dériver des objets singuliers}
+&&\longrightarrow&&
+\text{distributions},\\
+&\text{traiter un spectre continu}
+&&\longrightarrow&&
+\text{bases impropres et Fourier},\\
+&\text{linéariser localement}
+&&\longrightarrow&&
+\text{différentielle et jacobienne},\\
+&\text{transformer des volumes}
+&&\longrightarrow&&
+\text{déterminant et intégrales multiples},\\
+&\text{mesurer l’incertain}
+&&\longrightarrow&&
+\text{probabilités},\\
+&\text{comprendre les lois limites}
+&&\longrightarrow&&
+\text{gaussienne et Fourier},\\
+&\text{exploiter la rigidité complexe}
+&&\longrightarrow&&
+\text{Cauchy et résidus},\\
+&\text{donner un sens aux dérivées comme opérateurs}
+&&\longrightarrow&&
+\text{domaines et auto-adjonction},\\
+&\text{résoudre sans régularité classique}
+&&\longrightarrow&&
+\text{Sobolev et formulations faibles}.
+\end{aligned}
+$$
+
+::: {.callout-important title="Le fil rouge final"}
+Une formule n’est jamais légitime par sa seule familiarité. Il faut toujours demander :
+
+1. dans quel espace vivent les objets ?
+2. quel sens de convergence est utilisé ?
+3. quelle dualité donne un sens à l’action ?
+4. quel domaine autorise l’opérateur ?
+5. quelle norme rend les limites stables ?
+
+C’est cette architecture, plus que la collection de résultats, qui constitue le véritable langage des mathématiques pour physiciens.
+:::
+
+# Exercices guidés
+
+## Exercice 1 — Dérivée faible
+
+Montrer que la fonction
+
+$$
+u(x)=x_+=\max(x,0)
+$$
+
+possède pour dérivée faible $H$.
+
+## Exercice 2 — Appartenance à Sobolev
+
+Déterminer pour quels $p$ la fonction $|x|^\alpha$ appartient à $W^{1,p}(-1,1)$.
+
+## Exercice 3 — Formulation faible
+
+Établir la formulation faible de
+
+$$
+-\nabla\cdot(a(x)\nabla u)+c(x)u=f
+$$
+
+avec condition de Dirichlet homogène.
+
+## Exercice 4 — Coercivité
+
+Donner des hypothèses simples sur $a$ et $c$ garantissant la coercivité de la forme bilinéaire associée.
+
+## Exercice 5 — Énergie
+
+Montrer que la solution faible de Poisson minimise
+
+$$
+J(u)=\frac12\int|\nabla u|^2-\int fu.
+$$
+
+## Exercice 6 — Dirac en dimension supérieure
+
+Étudier pourquoi l’évaluation ponctuelle est continue sur $H^1(0,1)$ mais pas, en général, sur $H^1(\Omega)$ lorsque la dimension augmente.

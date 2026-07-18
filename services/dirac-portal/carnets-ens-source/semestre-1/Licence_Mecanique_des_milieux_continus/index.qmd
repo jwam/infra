@@ -1,0 +1,24 @@
+---
+title: "Mécanique des milieux continus"
+---
+
+[← Retour au Semestre 1](../index.qmd){.nav-return}
+
+Ce cours introduit la description continue de la matiere : champs, deformations, contraintes, ondes et instabilites.
+Il fait le lien entre mecanique, hydrodynamique, elasticite et phenomenes collectifs.
+
+## Repere officiel
+
+- **Parcours** : L3
+- **ECTS** : 6
+- **Saison** : Automne - Hiver
+- **Langue** : français
+- **Enseignant** : [Christophe Gissinger](https://www.phys.ens.psl.eu/fr/annuaire/77/christophe-gissinger){target="_blank" rel="noopener"}
+- **Page ENS** : [Mécanique des milieux continus](https://www.phys.ens.psl.eu/index%2ephp/fr/cours/mecanique-des-milieux-continus-0){target="_blank" rel="noopener"}
+
+## Ce qu'on vient y chercher
+
+- Manipuler des champs plutot que des particules isolees.
+- Comprendre le role des tenseurs en physique.
+- Relier lois locales, symetries, conservation et conditions aux limites.
+- Identifier comment apparaissent ondes, instabilites et phenomenes collectifs.

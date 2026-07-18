@@ -1,0 +1,705 @@
+---
+title: 'Gaussienne, lois limites et fonctions caractéristiques'
+subtitle: 'Pourquoi la courbe en cloche apparaît-elle partout ?'
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+    smooth-scroll: true
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+
+> **Idée directrice.** La gaussienne apparaît parce qu’elle est compatible avec plusieurs opérations fondamentales : addition d’effets indépendants, convolution, transformée de Fourier, diffusion et maximisation d’entropie sous contrainte de variance.
+
+::: {.callout-important title="La question qui guide ce carnet"}
+Pourquoi des mécanismes microscopiques très différents produisent-ils souvent la même forme macroscopique ?
+
+La réponse ne vient pas d’un détail particulier de chaque mécanisme. Elle vient d’une structure universelle : lorsqu’on additionne un grand nombre de petites contributions indépendantes, correctement recentrées et renormalisées, seules les informations de premier et deuxième ordre survivent dans la limite.
+:::
+
+# La gaussienne comme loi
+
+## Définition
+
+La loi normale de moyenne $\mu$ et de variance $\sigma^2>0$ possède la densité
+
+$$
+\boxed{
+\rho_{\mu,\sigma}(x)
+=
+\frac1{\sqrt{2\pi\sigma^2}}
+\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+}
+$$
+
+On note
+
+$$
+X\sim\mathcal N(\mu,\sigma^2).
+$$
+
+## Normalisation
+
+Le calcul gaussien du carnet 10 donne
+
+$$
+\int_{\mathbb R}e^{-x^2/2}\,dx=\sqrt{2\pi}.
+$$
+
+Par le changement de variable
+
+$$
+y=\frac{x-\mu}{\sigma},
+$$
+
+on obtient
+
+$$
+\int_{\mathbb R}\rho_{\mu,\sigma}(x)dx=1.
+$$
+
+## Moyenne et variance
+
+Par symétrie,
+
+$$
+\mathbb E[X]=\mu.
+$$
+
+En posant $Y=(X-\mu)/\sigma$,
+
+$$
+\operatorname{Var}(X)
+=\sigma^2\mathbb E[Y^2]
+=\sigma^2.
+$$
+
+# La fonction caractéristique
+
+## Définition
+
+Pour une variable aléatoire réelle $X$, sa fonction caractéristique est
+
+$$
+\boxed{
+\varphi_X(t)
+=
+\mathbb E[e^{itX}]
+=
+\int_{\mathbb R}e^{itx}\,d\mu_X(x).
+}
+$$
+
+C’est la transformée de Fourier de la loi, avec une convention probabiliste.
+
+Elle existe toujours, car
+
+$$
+|e^{itX}|=1.
+$$
+
+## Premières propriétés
+
+On a
+
+$$
+\varphi_X(0)=1,
+$$
+
+$$
+|\varphi_X(t)|\leq1,
+$$
+
+et
+
+$$
+\varphi_X(-t)=\overline{\varphi_X(t)}.
+$$
+
+Si $X$ possède des moments suffisants,
+
+$$
+\varphi_X'(0)=i\mathbb E[X],
+$$
+
+$$
+\varphi_X''(0)=-\mathbb E[X^2].
+$$
+
+Plus généralement,
+
+$$
+\varphi_X^{(n)}(0)=i^n\mathbb E[X^n].
+$$
+
+## Sommes indépendantes
+
+Si $X$ et $Y$ sont indépendantes,
+
+$$
+\varphi_{X+Y}(t)
+=
+\mathbb E[e^{itX}e^{itY}]
+=
+\mathbb E[e^{itX}]\mathbb E[e^{itY}].
+$$
+
+Donc
+
+$$
+\boxed{
+\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t).
+}
+$$
+
+La fonction caractéristique transforme la convolution des lois en produit.
+
+# Fonction caractéristique de la gaussienne
+
+## Calcul par équation différentielle
+
+Pour $Z\sim\mathcal N(0,1)$,
+
+$$
+\varphi_Z(t)
+=
+\frac1{\sqrt{2\pi}}
+\int_{\mathbb R}e^{itx}e^{-x^2/2}\,dx.
+$$
+
+Dérivons sous le signe intégral :
+
+$$
+\varphi_Z'(t)
+=
+\frac{i}{\sqrt{2\pi}}
+\int_{\mathbb R}x e^{itx}e^{-x^2/2}\,dx.
+$$
+
+Or
+
+$$
+x e^{-x^2/2}
+=-\frac{d}{dx}e^{-x^2/2}.
+$$
+
+Donc
+
+$$
+\varphi_Z'(t)
+=
+-\frac{i}{\sqrt{2\pi}}
+\int e^{itx}\frac{d}{dx}e^{-x^2/2}\,dx.
+$$
+
+Une intégration par parties donne
+
+$$
+\varphi_Z'(t)
+=
+-\frac{i}{\sqrt{2\pi}}
+\left(
+-it\int e^{itx}e^{-x^2/2}\,dx
+\right).
+$$
+
+Ainsi,
+
+$$
+\varphi_Z'(t)=-t\varphi_Z(t).
+$$
+
+Avec
+
+$$
+\varphi_Z(0)=1,
+$$
+
+la solution est
+
+$$
+\boxed{
+\varphi_Z(t)=e^{-t^2/2}.
+}
+$$
+
+Pour $X=\mu+\sigma Z$,
+
+$$
+\boxed{
+\varphi_X(t)
+=
+\exp\left(i\mu t-\frac12\sigma^2t^2\right).
+}
+$$
+
+# Stabilité par addition
+
+Soient
+
+$$
+X\sim\mathcal N(\mu_1,\sigma_1^2),
+\qquad
+Y\sim\mathcal N(\mu_2,\sigma_2^2),
+$$
+
+indépendantes. Alors
+
+$$
+\varphi_{X+Y}(t)
+=
+\exp\left(i(\mu_1+\mu_2)t
+-
+\frac12(\sigma_1^2+\sigma_2^2)t^2
+\right).
+$$
+
+Donc
+
+$$
+\boxed{
+X+Y
+\sim
+\mathcal N(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2).
+}
+$$
+
+La gaussienne est stable par convolution : les moyennes s’additionnent, les variances aussi.
+
+# Loi faible des grands nombres
+
+Soient $X_1,X_2,\dots$ indépendantes, de même loi, avec
+
+$$
+\mathbb E[X_i]=\mu,
+\qquad
+\operatorname{Var}(X_i)=\sigma^2<\infty.
+$$
+
+La moyenne empirique est
+
+$$
+\overline X_n
+=
+\frac1n\sum_{k=1}^nX_k.
+$$
+
+On a
+
+$$
+\mathbb E[\overline X_n]=\mu,
+$$
+
+et, par indépendance,
+
+$$
+\operatorname{Var}(\overline X_n)
+=
+\frac1{n^2}\sum_{k=1}^n\sigma^2
+=
+\frac{\sigma^2}{n}.
+$$
+
+Par Tchebychev,
+
+$$
+\mathbb P(|\overline X_n-\mu|>\varepsilon)
+\leq
+\frac{\sigma^2}{n\varepsilon^2}.
+$$
+
+Ainsi,
+
+$$
+\boxed{
+\overline X_n\to\mu
+\quad\text{en probabilité}.
+}
+$$
+
+La moyenne empirique se concentre autour de la moyenne théorique.
+
+# Pourquoi la loi des grands nombres ne suffit pas
+
+La loi des grands nombres indique que
+
+$$
+\overline X_n-\mu\to0.
+$$
+
+Mais elle ne décrit pas la forme des fluctuations. Leur taille typique est de l’ordre
+
+$$
+\frac1{\sqrt n},
+$$
+
+car
+
+$$
+\operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n}.
+$$
+
+Pour obtenir une limite non triviale, il faut donc considérer
+
+$$
+Z_n
+=
+\frac{\sqrt n(\overline X_n-\mu)}{\sigma}
+=
+\frac{X_1+\cdots+X_n-n\mu}{\sigma\sqrt n}.
+$$
+
+# Théorème central limite
+
+Sous des hypothèses classiques d’indépendance, identité de loi et variance finie,
+
+$$
+\boxed{
+\frac{X_1+\cdots+X_n-n\mu}{\sigma\sqrt n}
+\Rightarrow
+\mathcal N(0,1).
+}
+$$
+
+## Preuve par fonctions caractéristiques : le mécanisme
+
+Posons
+
+$$
+Y_k=\frac{X_k-\mu}{\sigma}.
+$$
+
+Alors
+
+$$
+\mathbb E[Y_k]=0,
+\qquad
+\mathbb E[Y_k^2]=1.
+$$
+
+Près de $0$, la fonction caractéristique possède le développement
+
+$$
+\varphi_Y(u)
+=
+1-rac{u^2}{2}+o(u^2).
+$$
+
+Pour
+
+$$
+Z_n=\frac1{\sqrt n}\sum_{k=1}^nY_k,
+$$
+
+l’indépendance donne
+
+$$
+\varphi_{Z_n}(t)
+=
+\left[
+\varphi_Y\left(\frac t{\sqrt n}\right)
+\right]^n.
+$$
+
+Or
+
+$$
+\varphi_Y\left(\frac t{\sqrt n}\right)
+=
+1-rac{t^2}{2n}+o\left(\frac1n\right).
+$$
+
+Donc
+
+$$
+\varphi_{Z_n}(t)
+=
+\left[
+1-rac{t^2}{2n}+o\left(\frac1n\right)
+\right]^n
+\longrightarrow
+e^{-t^2/2}.
+$$
+
+C’est la fonction caractéristique de $\mathcal N(0,1)$.
+
+Le théorème de continuité de Lévy permet alors de conclure à la convergence en loi.
+
+::: {.callout-note title="Pourquoi seuls les deux premiers moments survivent"}
+Dans le développement à petite fréquence, le terme constant impose la normalisation, le terme linéaire est supprimé par le centrage et le terme quadratique est fixé par la variance. Les termes d’ordre supérieur sont écrasés par la renormalisation en $1/\sqrt n$.
+:::
+
+# Exemple : marche aléatoire
+
+Soient $\varepsilon_k$ indépendantes avec
+
+$$
+\mathbb P(\varepsilon_k=1)
+=
+\mathbb P(\varepsilon_k=-1)
+=
+\frac12.
+$$
+
+La position après $n$ pas est
+
+$$
+S_n=\sum_{k=1}^n\varepsilon_k.
+$$
+
+On a
+
+$$
+\mathbb E[S_n]=0,
+\qquad
+\operatorname{Var}(S_n)=n.
+$$
+
+Le TCL donne
+
+$$
+\frac{S_n}{\sqrt n}
+\Rightarrow
+\mathcal N(0,1).
+$$
+
+La distribution binomiale discrète devient donc, à grande échelle, une gaussienne continue.
+
+# La gaussienne et l’équation de la chaleur
+
+L’équation
+
+$$
+\partial_tu=D\partial_x^2u
+$$
+
+possède pour donnée initiale de Dirac la solution fondamentale
+
+$$
+\boxed{
+G_t(x)
+=
+\frac1{\sqrt{4\pi Dt}}
+\exp\left(-\frac{x^2}{4Dt}\right).
+}
+$$
+
+Pour une donnée initiale $u_0$,
+
+$$
+u(x,t)=(G_t*u_0)(x).
+$$
+
+La propriété de semi-groupe
+
+$$
+G_t*G_s=G_{t+s}
+$$
+
+exprime la stabilité gaussienne par convolution. Les variances s’additionnent :
+
+$$
+2Dt+2Ds=2D(t+s).
+$$
+
+La diffusion continue est ainsi l’analogue macroscopique d’une somme de petits déplacements aléatoires.
+
+# Maximum d’entropie sous variance fixée
+
+Pour une densité $\rho$, l’entropie différentielle est
+
+$$
+H(\rho)
+=-\int\rho(x)\log\rho(x)\,dx.
+$$
+
+Sous les contraintes
+
+$$
+\int\rho=1,
+$$
+
+$$
+\int x\rho(x)dx=\mu,
+$$
+
+$$
+\int(x-\mu)^2\rho(x)dx=\sigma^2,
+$$
+
+la densité qui maximise $H$ est gaussienne.
+
+Une variation sous contraintes conduit à
+
+$$
+\log\rho(x)=a+bx+cx^2,
+$$
+
+avec $c<0$. Après normalisation,
+
+$$
+\rho(x)
+=
+\frac1{\sqrt{2\pi\sigma^2}}
+\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).
+$$
+
+La gaussienne représente donc aussi la loi la moins informative compatible avec une moyenne et une variance données.
+
+# Gaussienne multidimensionnelle
+
+Pour $X\in\mathbb R^n$, une gaussienne de moyenne $m$ et matrice de covariance $\Sigma$ définie positive possède la densité
+
+$$
+\rho(x)
+=
+\frac1{(2\pi)^{n/2}(\det\Sigma)^{1/2}}
+\exp\left[
+-\frac12(x-m)^T\Sigma^{-1}(x-m)
+\right].
+$$
+
+Les surfaces de niveau sont des ellipsoïdes :
+
+$$
+(x-m)^T\Sigma^{-1}(x-m)=c.
+$$
+
+La covariance encode les directions principales et les échelles de fluctuation.
+
+Sa fonction caractéristique est
+
+$$
+\boxed{
+\varphi_X(t)
+=
+\exp\left(
+ i t^Tm-rac12t^T\Sigma t
+\right).
+}
+$$
+
+# Fonction génératrice des cumulants
+
+Lorsque l’espérance exponentielle existe, on définit
+
+$$
+K_X(t)=\log\mathbb E[e^{tX}].
+$$
+
+Ses dérivées à l’origine sont les cumulants :
+
+$$
+\kappa_1=\mathbb E[X],
+$$
+
+$$
+\kappa_2=\operatorname{Var}(X).
+$$
+
+Pour des variables indépendantes,
+
+$$
+K_{X+Y}=K_X+K_Y.
+$$
+
+Pour une gaussienne, tous les cumulants d’ordre supérieur à deux sont nuls. C’est une autre formulation de sa simplicité structurelle.
+
+# Limites et hypothèses
+
+## Variance infinie
+
+Le TCL classique exige une variance finie. Si les queues de distribution sont trop lourdes, d’autres lois stables peuvent apparaître, comme les lois de Lévy.
+
+## Indépendance imparfaite
+
+Des dépendances faibles peuvent encore conduire à un comportement gaussien, mais elles exigent des hypothèses supplémentaires de mélange ou de décroissance des corrélations.
+
+## Convergence en loi seulement
+
+Le TCL ne dit pas que les variables $Z_n$ convergent point par point vers une variable gaussienne. Il affirme la convergence de leurs lois.
+
+# Mini-lab : émergence de la gaussienne
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(2026)
+N = 100_000
+n_terms = [1, 2, 5, 20]
+
+for n in n_terms:
+    samples = rng.uniform(-np.sqrt(3), np.sqrt(3), size=(N, n)).sum(axis=1) / np.sqrt(n)
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.hist(samples, bins=100, density=True, alpha=0.65)
+    x = np.linspace(-4, 4, 500)
+    gaussian = np.exp(-x**2/2) / np.sqrt(2*np.pi)
+    ax.plot(x, gaussian, linewidth=2)
+    ax.set_title(f"Somme normalisée de {n} variables uniformes")
+    ax.set_xlabel("x")
+    ax.set_ylabel("densité")
+    plt.show()
+```
+
+# Synthèse
+
+::: {.callout-important title="À retenir"}
+- La fonction caractéristique est la transformée de Fourier d’une loi.
+- L’indépendance transforme la fonction caractéristique d’une somme en produit.
+- La gaussienne est stable par addition et par convolution.
+- La loi des grands nombres décrit la concentration de la moyenne.
+- Le théorème central limite décrit la forme des fluctuations de taille $1/\sqrt n$.
+- La même gaussienne apparaît comme noyau de la chaleur et comme maximum d’entropie à variance fixée.
+- Le TCL classique dépend d’hypothèses : variance finie et indépendance suffisante.
+:::
+
+# Vers le carnet suivant
+
+[Lire le carnet suivant : Holomorphie](Holomorphie.qmd).
+
+Les fonctions caractéristiques utilisent l’exponentielle complexe, mais le carnet 08 les traite surtout comme outils d’analyse harmonique. Le prochain mouvement étudiera la variable complexe elle-même.
+
+La dérivabilité complexe impose des contraintes beaucoup plus fortes que la dérivabilité réelle. De cette rigidité naîtront le théorème de Cauchy, les séries entières, le prolongement analytique et, plus tard, la méthode des résidus.
+
+# Exercices guidés
+
+## Exercice 1 — Bernoulli
+
+Calculer la fonction caractéristique d’une variable de Bernoulli de paramètre $p$.
+
+## Exercice 2 — Somme binomiale
+
+Retrouver la fonction caractéristique d’une loi binomiale à partir d’une somme de Bernoulli indépendantes.
+
+## Exercice 3 — Gaussienne affine
+
+À partir de $Z\sim\mathcal N(0,1)$, calculer la fonction caractéristique de $aZ+b$.
+
+## Exercice 4 — Marche aléatoire
+
+Montrer que
+
+$$
+\varphi_{S_n/\sqrt n}(t)
+=
+\left[\cos\left(\frac t{\sqrt n}\right)\right]^n
+$$
+
+et calculer sa limite.
+
+## Exercice 5 — Diffusion
+
+Vérifier directement que $G_t$ satisfait l’équation de la chaleur et que
+
+$$
+\int_{\mathbb R}G_t(x)dx=1.
+$$

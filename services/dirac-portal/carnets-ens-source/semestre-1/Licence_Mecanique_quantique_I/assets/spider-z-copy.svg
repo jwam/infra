@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-labelledby="title desc">
+  <title id="title">Le spider Z copie la base calculatoire</title>
+  <desc id="desc">Un nœud vert avec une entrée et deux sorties représente delta Z. Il envoie zéro sur zéro zéro et un sur un un, mais ne clone pas une superposition générale.</desc>
+  <rect width="1000" height="380" fill="white"/>
+  <style>text{font-family:Arial,sans-serif;fill:#111}.label{font-size:25px}.small{font-size:21px}.wire{stroke:#222;stroke-width:4}.spider{fill:#50b765;stroke:#1b6b2a;stroke-width:4}</style>
+  <text x="35" y="45" class="label">δZ : une entrée, deux sorties</text>
+  <line x1="90" y1="185" x2="430" y2="185" class="wire"/>
+  <circle cx="500" cy="185" r="42" class="spider"/>
+  <line x1="542" y1="185" x2="650" y2="120" class="wire"/>
+  <line x1="542" y1="185" x2="650" y2="250" class="wire"/>
+  <text x="95" y="165" class="small">|j⟩</text>
+  <text x="675" y="125" class="small">|j⟩</text>
+  <text x="675" y="255" class="small">|j⟩</text>
+  <text x="35" y="315" class="label">δZ|0⟩ = |00⟩,   δZ|1⟩ = |11⟩</text>
+  <text x="35" y="355" class="small">Pour α|0⟩+β|1⟩, la sortie est α|00⟩+β|11⟩, pas deux copies en général.</text>
+</svg>

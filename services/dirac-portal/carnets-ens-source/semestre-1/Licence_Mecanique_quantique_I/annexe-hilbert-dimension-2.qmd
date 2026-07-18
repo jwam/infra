@@ -1,0 +1,1794 @@
+---
+title: "Annexe — L’espace de Hilbert de dimension 2"
+subtitle: 'Le dictionnaire entre $\mathbb C^2$, la sphère de Bloch et les systèmes à deux états'
+author: "Carnets ENS"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    smooth-scroll: true
+    html-math-method: mathjax
+    section-divs: true
+---
+
+:::: {.carnet-sequence aria-label="Navigation dans la série"}
+::: {.carnet-prev}
+[← 09 · Simplifier un circuit quantique](09-circuits-calcul-zx.qmd)
+:::
+::: {.carnet-overview}
+[Vue d’ensemble](index.qmd)
+:::
+::: {.carnet-next}
+[10 · De $\mathbb C^N$ à l’espace de Hilbert infini →](10-hilbert-dimension-infinie.qmd)
+:::
+::::
+
+# Un espace abstrait, plusieurs systèmes physiques
+
+Un système quantique possède un espace d’états de dimension $2$ lorsque deux amplitudes complexes suffisent pour décrire chacun de ses états purs. Après le choix d’une base orthonormée $\{|0\rangle,|1\rangle\}$, un état s’écrit
+
+$$
+|\psi\rangle
+=\alpha|0\rangle+\beta|1\rangle.
+$$
+
+La même structure décrit des objets physiquement très différents : la polarisation d’un photon, un spin $1/2$, deux niveaux d’un atome, les deux configurations d’une molécule, deux chemins optiques ou deux modes couplés. Les symboles $|0\rangle$ et $|1\rangle$ ne prennent un sens physique qu’après avoir précisé ce que l’appareil prépare et mesure.
+
+::: {.callout-important title="La distinction centrale"}
+L’espace abstrait est un espace de Hilbert $\mathcal H$ de dimension $2$.
+
+Le choix d’une base orthonormée permet de l’identifier à $\mathbb C^2$. La colonne $\binom{\alpha}{\beta}$ est alors la **représentation** du vecteur $|\psi\rangle$ dans cette base, et non le vecteur indépendamment de tout choix de coordonnées.
+:::
+
+## Quatre objets, quatre besoins
+
+On n’introduit pas vecteurs, sphère, projecteurs et matrices densité pour donner quatre noms au même calcul. Chaque objet répond à une question différente.
+
+1. Les deux amplitudes $\alpha$ et $\beta$ décrivent une **superposition** dans une base choisie.
+2. Après normalisation et suppression de la phase globale, deux angles suffisent : l’état pur devient un point de la **sphère de Bloch**.
+3. Pour demander « l’état est-il dans cette direction ? », il faut une application qui conserve cette composante et élimine la composante orthogonale : un **projecteur**.
+4. Si la préparation est aléatoire, aucun ket unique ne convient. On moyenne alors les projecteurs ; on obtient une **matrice densité**. La **trace** permet d’en extraire les probabilités sans privilégier une base.
+
+La progression naturelle est donc
+
+$$
+\boxed{
+\text{amplitudes}
+\longrightarrow
+\text{coordonnées sphériques}
+\longrightarrow
+\text{projecteurs}
+\longrightarrow
+\text{matrices densité et trace}.
+}
+$$
+
+![](assets/annexe-c2-dictionnaire.svg){fig-alt="Une chaîne relie un système physique à deux états, un ket normalisé, ses coordonnées sphériques et son point sur la sphère de Bloch, puis le projecteur associé, la matrice densité et les prédictions obtenues par la trace." fig-cap="Chaque nouvel objet résout un problème précis : représenter une superposition, supprimer la phase globale, formuler une question binaire ou décrire une préparation statistique." width=94%}
+
+# 1. Pourquoi $\mathbb C^2$ est un espace de Hilbert
+
+## 1.1 Deux dimensions signifient deux vecteurs de base
+
+Un espace vectoriel complexe de dimension $2$ possède une base $(|e_0\rangle,|e_1\rangle)$. Tout vecteur admet alors une décomposition unique
+
+$$
+|\psi\rangle
+=c_0|e_0\rangle+c_1|e_1\rangle,
+\qquad
+c_0,c_1\in\mathbb C.
+$$
+
+L’addition des vecteurs et la multiplication par un complexe rendent possible la superposition : si $|\psi\rangle$ et $|\phi\rangle$ sont admissibles, alors
+
+$$
+\alpha|\psi\rangle+\beta|\phi\rangle
+$$
+
+est encore un vecteur de l’espace. Il n’est pas nécessairement normalisé, mais il peut être normalisé s’il n’est pas nul.
+
+La dimension ne compte pas le nombre total d’états : il existe une infinité continue de superpositions. Elle compte le nombre minimal de vecteurs indépendants nécessaires pour engendrer l’espace.
+
+## 1.2 Le produit scalaire ajoute longueur, orthogonalité et probabilité
+
+Dans une base orthonormée, les colonnes
+
+$$
+|\psi\rangle=\begin{pmatrix}\alpha\\ \beta\end{pmatrix},
+\qquad
+|\phi\rangle=\begin{pmatrix}\gamma\\ \delta\end{pmatrix}
+$$
+
+ont pour produit scalaire
+
+$$
+\boxed{
+\langle\phi|\psi\rangle
+=\overline\gamma\,\alpha+\overline\delta\,\beta.
+}
+$$
+
+Avec la convention physique, ce produit est antilinéaire dans le premier argument et linéaire dans le second :
+
+$$
+\langle a\phi+b\chi|\psi\rangle
+=\overline a\langle\phi|\psi\rangle
++\overline b\langle\chi|\psi\rangle.
+$$
+
+La norme associée est
+
+$$
+\|\psi\|
+=\sqrt{\langle\psi|\psi\rangle}
+=\sqrt{|\alpha|^2+|\beta|^2}.
+$$
+
+Deux vecteurs sont orthogonaux lorsque $\langle\phi|\psi\rangle=0$. Pour deux états normalisés, l’inégalité de Cauchy–Schwarz donne
+
+$$
+0\leq |\langle\phi|\psi\rangle|^2\leq1.
+$$
+
+Cette quantité devient la probabilité de trouver l’état $|\phi\rangle$ lors d’une mesure qui contient $|\phi\rangle$ parmi ses résultats.
+
+## 1.3 La complétude est automatique ici
+
+Un espace de Hilbert est un espace vectoriel muni d’un produit scalaire et complet pour la norme associée : toute suite de Cauchy doit converger vers un vecteur de l’espace.
+
+Tous les espaces vectoriels normés de dimension finie sont complets. Il n’y a donc aucun vecteur manquant à ajouter à $\mathbb C^2$. Cette propriété, presque invisible ici, deviendra essentielle pour les fonctions d’onde et les séries infinies.
+
+## 1.4 Bras, kets et produits extérieurs
+
+Au ket colonne
+
+$$
+|\psi\rangle
+=\begin{pmatrix}\alpha\\ \beta\end{pmatrix}
+$$
+
+correspond le bra adjoint
+
+$$
+\langle\psi|
+=\begin{pmatrix}\overline\alpha&\overline\beta\end{pmatrix}.
+$$
+
+Le produit scalaire identifie ainsi chaque ket à un bra, de façon antilinéaire. Réciproquement, toute forme linéaire $f$ sur $\mathcal H$ s’écrit de manière unique
+
+$$
+f(|\psi\rangle)=\langle\phi|\psi\rangle
+$$
+
+pour un certain $|\phi\rangle$. C’est, en dimension finie, le théorème de représentation de Riesz.
+
+Le produit $\langle\phi|\psi\rangle$ est un nombre complexe. Dans l’ordre opposé, le produit extérieur $|\psi\rangle\langle\phi|$ est un opérateur :
+
+$$
+|\psi\rangle\langle\phi|
+=
+\begin{pmatrix}
+\alpha\overline\gamma & \alpha\overline\delta\\
+\beta\overline\gamma & \beta\overline\delta
+\end{pmatrix}.
+$$
+
+Une base orthonormée vérifie la résolution de l’identité
+
+$$
+\boxed{
+|0\rangle\langle0|+|1\rangle\langle1|=I_2.
+}
+$$
+
+Insérée devant un état, elle restitue sa décomposition :
+
+$$
+|\psi\rangle
+=I_2|\psi\rangle
+=|0\rangle\langle0|\psi\rangle
++|1\rangle\langle1|\psi\rangle.
+$$
+
+Les coordonnées sont donc des produits scalaires,
+
+$$
+\alpha=\langle0|\psi\rangle,
+\qquad
+\beta=\langle1|\psi\rangle,
+$$
+
+et la normalisation devient l’identité de Parseval
+
+$$
+|\langle0|\psi\rangle|^2
++|\langle1|\psi\rangle|^2=1.
+$$
+
+# 2. Des coordonnées à la sphère de Bloch
+
+## 2.1 Normalisation, rayon et phase globale
+
+Une préparation pure est d’abord représentée par un vecteur non nul. Or multiplier toutes ses coordonnées par le même complexe non nul ne change pas la direction qu’il définit. L’état physique est donc le **rayon**
+
+$$
+[|\psi\rangle]
+=\{\lambda|\psi\rangle:\lambda\in\mathbb C,\ \lambda\neq0\}.
+$$
+
+On choisit en pratique un représentant normalisé. Deux représentants normalisés d’un même rayon ne peuvent alors différer que par un complexe de module $1$ :
+
+$$
+|\psi'\rangle=e^{i\gamma}|\psi\rangle.
+$$
+
+Toutes les probabilités sont inchangées, car
+
+$$
+|\langle\phi|e^{i\gamma}\psi\rangle|^2
+=|e^{i\gamma}|^2|\langle\phi|\psi\rangle|^2
+=|\langle\phi|\psi\rangle|^2.
+$$
+
+::: {.callout-warning title="Phase globale et phase relative"}
+La phase globale $e^{i\gamma}$ multiplie toutes les amplitudes et n’est pas observable.
+
+La phase relative entre $\alpha$ et $\beta$ modifie les interférences. Les états $(|0\rangle+|1\rangle)/\sqrt2$ et $(|0\rangle+i|1\rangle)/\sqrt2$ ne représentent pas le même rayon.
+:::
+
+Le vecteur nul ne représente aucun état : il ne définit aucune direction et ne peut pas être normalisé.
+
+## 2.2 Les coordonnées sphériques apparaissent directement
+
+Écrivons un état normalisé
+
+$$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,
+\qquad
+|\alpha|^2+|\beta|^2=1.
+$$
+
+Une phase globale permet de choisir $\alpha$ réel et non négatif. Les deux modules vérifiant l’équation d’un cercle, on peut poser
+
+$$
+|\alpha|=\cos\frac\theta2,
+\qquad
+|\beta|=\sin\frac\theta2,
+\qquad
+0\leq\theta\leq\pi.
+$$
+
+Il reste la phase relative $\varphi$ de $\beta$ par rapport à $\alpha$. Tout rayon possède donc un représentant
+
+$$
+\boxed{
+|\psi(\theta,\varphi)\rangle
+=\cos\frac\theta2\,|0\rangle
++e^{i\varphi}\sin\frac\theta2\,|1\rangle,
+}
+$$
+
+avec $0\leq\varphi<2\pi$. Aux pôles $\theta=0$ et $\theta=\pi$, la longitude $\varphi$ n’a plus d’effet, exactement comme pour des coordonnées sphériques ordinaires.
+
+Le demi-angle $\theta/2$ n’est pas une convention gratuite. Il assure que
+
+$$
+|\alpha|^2-|\beta|^2
+=\cos^2\frac\theta2-\sin^2\frac\theta2
+=\cos\theta,
+$$
+
+qui sera précisément la hauteur du point sur la sphère. Lorsque $\theta$ va de $0$ à $\pi$, on passe ainsi du pôle $|0\rangle$ au pôle antipodal $|1\rangle$.
+
+À ces deux angles associons directement le vecteur réel
+
+$$
+\boxed{
+\mathbf r(\theta,\varphi)
+=
+\begin{pmatrix}
+\sin\theta\cos\varphi\\
+\sin\theta\sin\varphi\\
+\cos\theta
+\end{pmatrix},
+\qquad
+\|\mathbf r\|=1.
+}
+$$
+
+Nous obtenons une sphère unité : la **sphère de Bloch**. Aucune matrice ni aucun projecteur n’est nécessaire pour la faire apparaître ; elle vient simplement des deux coordonnées sphériques qui restent après normalisation et suppression de la phase globale.
+
+Mathématiquement, l’ensemble des rayons est la droite projective complexe $\mathbb{CP}^1$ ; cette paramétrisation réalise l’identification géométrique
+
+$$
+\mathbb{CP}^1\simeq S^2.
+$$
+
+![](assets/bloch-sphere.svg){fig-alt="Une sphère munie des axes x, y et z porte un vecteur r défini directement par les angles theta et phi. Le pôle nord est l’état zéro, le pôle sud l’état un, et la longitude représente la phase relative." fig-cap="La colatitude $\theta$ règle la répartition entre les deux états de base ; la longitude $\varphi$ est leur phase relative." width=72%}
+
+Les six directions cartésiennes donnent des repères utiles :
+
+::: {.table-responsive}
+| point de la sphère | angles | état |
+|---|---|---|
+| $+z$ | $\theta=0$ | $|0\rangle$ |
+| $-z$ | $\theta=\pi$ | $|1\rangle$ |
+| $+x$ | $\theta=\pi/2,\ \varphi=0$ | $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ |
+| $-x$ | $\theta=\pi/2,\ \varphi=\pi$ | $|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$ |
+| $+y$ | $\theta=\pi/2,\ \varphi=\pi/2$ | $|+i\rangle=(|0\rangle+i|1\rangle)/\sqrt2$ |
+| $-y$ | $\theta=\pi/2,\ \varphi=3\pi/2$ | $|-i\rangle=(|0\rangle-i|1\rangle)/\sqrt2$ |
+:::
+
+## 2.3 Ce qu’une mesure dans la base $|0\rangle,|1\rangle$ voit
+
+Dans la base de référence, les probabilités sont
+
+$$
+\boxed{
+p_0=|\alpha|^2=\cos^2\frac\theta2=\frac{1+r_z}{2},
+\qquad
+p_1=|\beta|^2=\sin^2\frac\theta2=\frac{1-r_z}{2}.
+}
+$$
+
+Cette mesure détermine la hauteur $r_z=\cos\theta$, donc la latitude du point. Elle ne donne aucune information sur la longitude $\varphi$.
+
+::: {.callout-note title="Pourquoi deux probabilités ne déterminent-elles pas l’état ?"}
+Les amplitudes complexes $\alpha$ et $\beta$ déterminent le vecteur dans une base. Une mesure dans cette base ne livre cependant que leurs modules carrés.
+
+Comme $p_0+p_1=1$, ces deux probabilités ne contiennent qu’un paramètre indépendant. Un rayon de $\mathbb C^2$ en possède deux : la phase relative manque. Par exemple, $|+\rangle$, $|-\rangle$ et $|+i\rangle$ donnent tous $(1/2,1/2)$ dans la base $|0\rangle,|1\rangle$, mais occupent trois longitudes différentes sur l’équateur.
+:::
+
+## 2.4 La géométrie de la sphère a un sens expérimental
+
+Soient deux états purs représentés par les points $\mathbf r$ et $\mathbf s$. Si $\Theta$ est l’angle ordinaire entre ces deux vecteurs réels, un calcul direct à partir des coordonnées sphériques donne
+
+$$
+\boxed{
+|\langle\psi_{\mathbf r}|\psi_{\mathbf s}\rangle|^2
+=\frac{1+\mathbf r\cdot\mathbf s}{2}
+=\cos^2\frac\Theta2.
+}
+$$
+
+La géométrie se lit donc immédiatement :
+
+- le même point donne une probabilité de transition égale à $1$ ;
+- deux points antipodaux représentent des états orthogonaux ;
+- un quart de grand cercle, soit $\Theta=\pi/2$, donne une probabilité $1/2$.
+
+La distance de Fubini–Study entre les deux rayons peut s’écrire
+
+$$
+d_{\mathrm{FS}}(\psi,\phi)
+=\arccos|\langle\psi|\phi\rangle|
+=\frac\Theta2,
+\qquad
+0\leq d_{\mathrm{FS}}\leq\frac\pi2.
+$$
+
+## 2.5 Un projecteur est d’abord un filtre
+
+Prenons une direction normalisée $|u\rangle$. Tout vecteur $|\phi\rangle$ se décompose en une composante parallèle à cette direction et une composante orthogonale :
+
+$$
+|\phi\rangle
+=\underbrace{\langle u|\phi\rangle\,|u\rangle}_{\text{composante parallèle}}
++|\phi_\perp\rangle,
+\qquad
+\langle u|\phi_\perp\rangle=0.
+$$
+
+L’application qui conserve la première composante et élimine la seconde est
+
+$$
+\boxed{
+P_u=|u\rangle\langle u|,
+\qquad
+P_u|\phi\rangle
+=\langle u|\phi\rangle\,|u\rangle.
+}
+$$
+
+C’est le **projecteur orthogonal** sur la droite engendrée par $|u\rangle$. Il vérifie
+
+$$
+P_u^\dagger=P_u,
+\qquad
+P_u^2=P_u.
+$$
+
+La seconde égalité dit qu’une deuxième projection ne change plus rien. Les valeurs propres sont $1$ sur la direction conservée et $0$ sur la direction éliminée.
+
+Exemple :
+
+$$
+P_0=|0\rangle\langle0|
+=\begin{pmatrix}1&0\\0&0\end{pmatrix},
+\qquad
+P_0
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=\begin{pmatrix}\alpha\\0\end{pmatrix}.
+$$
+
+Un polariseur idéal ou un analyseur de spin réalise physiquement ce type de question binaire : « la composante transmise est-elle celle qui correspond à $|u\rangle$ ? »
+
+::: {.callout-important title="Le projecteur n’est pas introduit pour compliquer la notation"}
+Il est introduit parce qu’une direction seule ne dit pas encore comment agir sur un état quelconque. Le projecteur transforme la direction $|u\rangle$ en une opération : conserver cette composante et supprimer l’orthogonale.
+:::
+
+## 2.6 Pourquoi un projecteur peut-il aussi représenter un état pur ?
+
+Un état pur est un rayon, donc une droite complexe. Or une droite possède un unique projecteur orthogonal. Au rayon de $|\psi\rangle$ correspond ainsi
+
+$$
+\boxed{
+P_\psi=|\psi\rangle\langle\psi|.
+}
+$$
+
+La phase globale disparaît automatiquement :
+
+$$
+P_{e^{i\gamma}\psi}
+=|e^{i\gamma}\psi\rangle\langle e^{i\gamma}\psi|
+=|\psi\rangle\langle\psi|
+=P_\psi.
+$$
+
+Réciproquement, l’espace sur lequel $P_\psi$ projette permet de retrouver le rayon. Le ket normalisé, le rayon et le projecteur de rang $1$ contiennent donc la même information physique, mais le projecteur a trois avantages :
+
+1. il ne contient plus la phase globale redondante ;
+2. il permet d’écrire directement les questions de mesure ;
+3. contrairement aux kets, les projecteurs peuvent être moyennés pour décrire une préparation statistique.
+
+Dans la base $|0\rangle,|1\rangle$,
+
+$$
+P_\psi
+=
+\begin{pmatrix}
+|\alpha|^2 & \alpha\overline\beta\\
+\overline\alpha\beta & |\beta|^2
+\end{pmatrix}.
+$$
+
+Avec les coordonnées sphériques,
+
+$$
+P_\psi
+=
+\begin{pmatrix}
+\cos^2(\theta/2) &
+\tfrac12e^{-i\varphi}\sin\theta\\
+\tfrac12e^{i\varphi}\sin\theta &
+\sin^2(\theta/2)
+\end{pmatrix}.
+$$
+
+Les termes diagonaux contiennent les deux probabilités dans la base de référence ; les termes hors diagonale conservent la phase relative, donc la longitude sur la sphère.
+
+::: {.callout-note title="Même forme mathématique, deux rôles physiques"}
+$P_\psi$ représente la direction **préparée** lorsqu’il décrit l’état.
+
+$P_u$ représente la réponse « oui » à la question « l’état est-il selon $|u\rangle$ ? » lorsqu’il décrit une mesure.
+
+Le rôle vient du dispositif expérimental, pas de la seule formule $|u\rangle\langle u|$.
+:::
+
+La composante transmise est $P_u|\psi\rangle$. Sa norme au carré donne la probabilité de transmission :
+
+$$
+\boxed{
+p(u\mid\psi)
+=\|P_u|\psi\rangle\|^2
+=\langle\psi|P_u|\psi\rangle
+=|\langle u|\psi\rangle|^2.
+}
+$$
+
+## 2.7 La trace additionne les contributions diagonales
+
+Pour une matrice
+
+$$
+M=\begin{pmatrix}m_{00}&m_{01}\\m_{10}&m_{11}\end{pmatrix},
+$$
+
+la trace est simplement
+
+$$
+\boxed{
+\operatorname{tr}M=m_{00}+m_{11}.
+}
+$$
+
+Cette somme paraît dépendre de la base dans laquelle la matrice est écrite. La propriété cyclique
+
+$$
+\operatorname{tr}(AB)=\operatorname{tr}(BA)
+$$
+
+montre pourtant qu’elle est inchangée par un changement de base unitaire :
+
+$$
+\operatorname{tr}(U^\dagger MU)
+=\operatorname{tr}(MUU^\dagger)
+=\operatorname{tr}M.
+$$
+
+La trace fournit donc un nombre attaché à l’opérateur lui-même. L’identité essentielle est
+
+$$
+\boxed{
+\operatorname{tr}(|a\rangle\langle b|)
+=\langle b|a\rangle.
+}
+$$
+
+En effet, dans n’importe quelle base orthonormée $\{|e_j\rangle\}$,
+
+$$
+\begin{aligned}
+\operatorname{tr}(|a\rangle\langle b|)
+&=\sum_j\langle e_j|a\rangle\langle b|e_j\rangle\\
+&=\langle b|
+\left(\sum_j|e_j\rangle\langle e_j|\right)
+|a\rangle\\
+&=\langle b|a\rangle.
+\end{aligned}
+$$
+
+En particulier,
+
+$$
+\operatorname{tr}P_\psi
+=\operatorname{tr}(|\psi\rangle\langle\psi|)
+=\langle\psi|\psi\rangle
+=1.
+$$
+
+Plus généralement, la trace d’un projecteur orthogonal est son rang : elle compte le nombre de directions indépendantes qu’il conserve. Ici, $P_\psi$ projette sur une droite, donc son rang et sa trace valent $1$.
+
+Regardons maintenant ce que calcule $\operatorname{tr}(P_\psi P_0)$. On a
+
+$$
+P_\psi P_0
+=
+\begin{pmatrix}
+|\alpha|^2&0\\
+\overline\alpha\beta&0
+\end{pmatrix},
+$$
+
+donc
+
+$$
+\operatorname{tr}(P_\psi P_0)=|\alpha|^2=p_0.
+$$
+
+De même, $\operatorname{tr}(P_\psi P_1)=|\beta|^2$. Plus généralement,
+
+$$
+\boxed{
+\operatorname{tr}(P_\psi P_u)
+=|\langle u|\psi\rangle|^2.
+}
+$$
+
+La trace additionne ici les contributions compatibles entre l’état préparé et le résultat testé. Comme $P_0+P_1=I_2$,
+
+$$
+\operatorname{tr}\!\left[P_\psi(P_0+P_1)\right]
+=\operatorname{tr}P_\psi
+=1,
+$$
+
+ce qui exprime que la probabilité totale vaut $1$.
+
+Enfin, si une observable s’écrit
+
+$$
+A=a_0P_0+a_1P_1,
+$$
+
+alors sa moyenne est
+
+$$
+\langle A\rangle_\psi
+=a_0p_0+a_1p_1
+=\operatorname{tr}(P_\psi A).
+$$
+
+::: {.callout-warning title="La trace n’est pas, à elle seule, une probabilité"}
+$\operatorname{tr}M$ peut être négative ou complexe pour une matrice arbitraire. Elle devient une probabilité dans l’expression $\operatorname{tr}(P_\psi P_u)$ parce que les deux projecteurs ont les propriétés physiques requises. La section 6 étendra ce même mécanisme aux préparations statistiques.
+:::
+
+# 3. Bases, matrices et changements de point de vue
+
+## 3.1 Une base est liée à une question expérimentale
+
+Choisir la base $\{|0\rangle,|1\rangle\}$ revient souvent à choisir une mesure de référence : polarisation horizontale ou verticale, spin vers le haut ou le bas, état fondamental ou excité.
+
+Une autre base orthonormée $\{|e'_0\rangle,|e'_1\rangle\}$ est reliée à la première par une matrice unitaire $U$ :
+
+$$
+|e'_j\rangle
+=\sum_{k=0}^1|e_k\rangle U_{kj},
+\qquad
+U^\dagger U=I_2.
+$$
+
+Si $c$ est la colonne des coordonnées dans l’ancienne base et $c'$ celle dans la nouvelle, alors
+
+$$
+\boxed{c'=U^\dagger c.}
+$$
+
+Le vecteur abstrait n’a pas changé ; seules ses coordonnées ont changé.
+
+## 3.2 Changement passif ou transformation active
+
+Deux calculs utilisent souvent la même matrice unitaire mais ne décrivent pas la même opération.
+
+::: {.table-responsive}
+| opération | état physique | base | coordonnées |
+|---|---|---|---|
+| changement passif de base | inchangé | $|e_j\rangle\mapsto|e'_j\rangle$ | $c\mapsto U^\dagger c$ |
+| transformation active | $|\psi\rangle\mapsto U|\psi\rangle$ | inchangée | $c\mapsto Uc$ |
+:::
+
+Dans une expérience, tourner l’analyseur change la base de mesure ; placer une lame d’onde ou appliquer une impulsion radiofréquence transforme activement l’état. On peut souvent transférer mathématiquement la rotation de l’appareil vers l’état, mais il faut préciser quel point de vue est adopté.
+
+## 3.3 Une égalité d’opérateurs doit être indépendante de la base
+
+Si un opérateur abstrait $A$ possède la matrice $[A]$ dans une base et $[A]'$ dans la base transformée par $U$, alors
+
+$$
+[A]'=U^\dagger[A]U.
+$$
+
+Les coefficients changent, mais les valeurs propres, la trace et le déterminant restent inchangés :
+
+$$
+\operatorname{tr}(U^\dagger AU)=\operatorname{tr}A,
+\qquad
+\det(U^\dagger AU)=\det A.
+$$
+
+Ces quantités sont attachées à l’opérateur, pas à sa matrice dans une base particulière.
+
+# 4. Tous les opérateurs tiennent dans la base de Pauli
+
+## 4.1 Quatre matrices forment une base
+
+L’espace des applications linéaires de $\mathbb C^2$ vers lui-même a dimension complexe $4$. Introduisons les quatre matrices
+
+$$
+I_2=\begin{pmatrix}1&0\\0&1\end{pmatrix},
+\qquad
+\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad
+\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},
+\qquad
+\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+$$
+
+Elles forment une base orthogonale pour le produit de Hilbert–Schmidt
+
+$$
+\langle A,B\rangle_{\mathrm{HS}}
+=\operatorname{tr}(A^\dagger B).
+$$
+
+Tout opérateur $M$ s’écrit donc de manière unique
+
+$$
+\boxed{
+M=m_0I_2+\mathbf m\cdot\boldsymbol\sigma,
+}
+$$
+
+avec des coefficients complexes donnés par
+
+$$
+m_0=\frac12\operatorname{tr}M,
+\qquad
+m_j=\frac12\operatorname{tr}(M\sigma_j).
+$$
+
+## 4.2 Retrouver la sphère dans les coefficients de Pauli
+
+Reprenons le projecteur obtenu à partir des coordonnées sphériques :
+
+$$
+P_\psi
+=
+\begin{pmatrix}
+\cos^2(\theta/2) &
+\tfrac12e^{-i\varphi}\sin\theta\\
+\tfrac12e^{i\varphi}\sin\theta &
+\sin^2(\theta/2)
+\end{pmatrix}.
+$$
+
+En utilisant
+
+$$
+\cos^2\frac\theta2=\frac{1+\cos\theta}{2},
+\qquad
+\sin^2\frac\theta2=\frac{1-\cos\theta}{2},
+$$
+
+et $e^{i\varphi}=\cos\varphi+i\sin\varphi$, cette matrice devient
+
+$$
+\boxed{
+P_\psi
+=\frac12
+\left[
+I_2
++\sin\theta\cos\varphi\,\sigma_x
++\sin\theta\sin\varphi\,\sigma_y
++\cos\theta\,\sigma_z
+\right].
+}
+$$
+
+Le vecteur réel qui multiplie les matrices de Pauli est précisément
+
+$$
+\mathbf r
+=
+\begin{pmatrix}
+\sin\theta\cos\varphi\\
+\sin\theta\sin\varphi\\
+\cos\theta
+\end{pmatrix}.
+$$
+
+On peut donc condenser l’écriture en
+
+$$
+\boxed{
+P_\psi
+=\frac12(I_2+\mathbf r\cdot\boldsymbol\sigma),
+\qquad
+\|\mathbf r\|=1.
+}
+$$
+
+Cette formule ne sert pas à **définir** la sphère de Bloch : la sphère est déjà apparue à partir de $\theta$ et $\varphi$. Elle traduit simplement la même géométrie dans la base matricielle de Pauli. Les trois coordonnées de $\mathbf r$ sont aussi
+
+$$
+r_x=2\operatorname{Re}(\overline\alpha\beta),
+\qquad
+r_y=2\operatorname{Im}(\overline\alpha\beta),
+\qquad
+r_z=|\alpha|^2-|\beta|^2.
+$$
+
+## 4.3 Le petit formulaire de Pauli
+
+Les identités fondamentales sont
+
+$$
+\sigma_i\sigma_j
+=\delta_{ij}I_2+i\sum_k\varepsilon_{ijk}\sigma_k,
+$$
+
+donc, pour deux vecteurs réels $\mathbf a$ et $\mathbf b$,
+
+$$
+\boxed{
+(\mathbf a\cdot\boldsymbol\sigma)
+(\mathbf b\cdot\boldsymbol\sigma)
+=(\mathbf a\cdot\mathbf b)I_2
++i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma.
+}
+$$
+
+On en déduit
+
+$$
+(\mathbf a\cdot\boldsymbol\sigma)^2
+=\|\mathbf a\|^2I_2,
+$$
+
+L’identité se prolonge aussi à des coefficients complexes si les produits scalaire et vectoriel y sont compris par bilinéarité, sans conjugaison. Pour les vecteurs réels utilisés dans les observables et sur la sphère de Bloch, $\mathbf a\cdot\mathbf a=\|\mathbf a\|^2$.
+
+$$
+[\mathbf a\cdot\boldsymbol\sigma,
+\mathbf b\cdot\boldsymbol\sigma]
+=2i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma,
+$$
+
+et
+
+$$
+\{\mathbf a\cdot\boldsymbol\sigma,
+\mathbf b\cdot\boldsymbol\sigma\}
+=2(\mathbf a\cdot\mathbf b)I_2.
+$$
+
+Enfin,
+
+$$
+\operatorname{tr}\sigma_i=0,
+\qquad
+\operatorname{tr}(\sigma_i\sigma_j)=2\delta_{ij}.
+$$
+
+Ces quelques relations remplacent de nombreuses multiplications de matrices $2\times2$.
+
+## 4.4 Adjoint et grandes classes d’opérateurs
+
+Pour une matrice $M$, l’adjoint est la transposée conjuguée
+
+$$
+M^\dagger=\overline M^{\,T}.
+$$
+
+::: {.table-responsive}
+| propriété | équation | rôle physique |
+|---|---|---|
+| hermitien | $A^\dagger=A$ | observable ou Hamiltonien |
+| unitaire | $U^\dagger U=UU^\dagger=I_2$ | évolution réversible, changement de base |
+| positif | $\langle\psi|E|\psi\rangle\geq0$ | probabilité ou état statistique |
+| projecteur orthogonal | $P^2=P=P^\dagger$ | événement de mesure, sous-espace |
+| normal | $N^\dagger N=NN^\dagger$ | diagonalisable dans une base orthonormée |
+:::
+
+Un opérateur hermitien ou unitaire est normal. Une matrice arbitraire ne l’est pas nécessairement.
+
+# 5. Observables et mesures
+
+## 5.1 Toute observable est un axe et deux nombres
+
+Les coefficients de Pauli d’un opérateur hermitien sont réels. Toute observable de dimension $2$ s’écrit
+
+$$
+A=a_0I_2+\mathbf a\cdot\boldsymbol\sigma,
+\qquad
+a_0\in\mathbb R,
+\quad
+\mathbf a\in\mathbb R^3.
+$$
+
+Pour une matrice écrite directement sous la forme
+
+$$
+A=
+\begin{pmatrix}
+u&z\\
+\overline z&v
+\end{pmatrix},
+\qquad
+u,v\in\mathbb R,
+$$
+
+le passage à la base de Pauli donne
+
+$$
+a_0=\frac{u+v}{2},
+\qquad
+\mathbf a=
+\left(
+\operatorname{Re}z,
+-\operatorname{Im}z,
+\frac{u-v}{2}
+\right).
+$$
+
+On lit aussi
+
+$$
+\operatorname{tr}A=2a_0,
+\qquad
+\det A=a_0^2-\|\mathbf a\|^2.
+$$
+
+Si $\mathbf a\neq0$, posons
+
+$$
+a=\|\mathbf a\|,
+\qquad
+\mathbf n=\frac{\mathbf a}{a}.
+$$
+
+Comme $(\mathbf n\cdot\boldsymbol\sigma)^2=I_2$, ses valeurs propres sont $+1$ et $-1$. L’observable $A$ possède donc
+
+$$
+\boxed{
+a_+=a_0+a,
+\qquad
+a_-=a_0-a
+}
+$$
+
+comme résultats possibles, avec les projecteurs
+
+$$
+\boxed{
+P_\pm
+=\frac12\left(I_2\pm\mathbf n\cdot\boldsymbol\sigma\right).
+}
+$$
+
+Sa décomposition spectrale est
+
+$$
+A=a_+P_++a_-P_-.
+$$
+
+Ainsi, une observable non dégénérée de dimension $2$ est entièrement déterminée par deux valeurs réelles et un axe de la sphère de Bloch. Si $\mathbf a=0$, alors $A=a_0I_2$ : les deux valeurs coïncident et aucun axe n’est privilégié.
+
+## 5.2 Règle de Born sur la sphère
+
+Considérons d’abord un état pur de vecteur de Bloch $\mathbf r$, donc
+
+$$
+P_\psi=\frac12(I_2+\mathbf r\cdot\boldsymbol\sigma).
+$$
+
+Pour une mesure selon l’axe $\mathbf n$, la règle de Born donne
+
+$$
+\boxed{
+p_\pm
+=\langle\psi|P_\pm|\psi\rangle
+=\operatorname{tr}(P_\psi P_\pm)
+=\frac{1\pm\mathbf r\cdot\mathbf n}{2}.
+}
+$$
+
+La formule résume toute la géométrie d’une mesure binaire :
+
+- si $\mathbf r=\mathbf n$, le résultat $+$ est certain ;
+- si $\mathbf r=-\mathbf n$, le résultat $-$ est certain ;
+- si $\mathbf r\perp\mathbf n$, les deux résultats ont probabilité $1/2$.
+
+## 5.3 Moyenne et dispersion
+
+Pour ce même état pur, la valeur moyenne d’une observable vaut
+
+$$
+\boxed{
+\langle A\rangle_\psi
+=\langle\psi|A|\psi\rangle
+=\operatorname{tr}(P_\psi A)
+=a_0+\mathbf a\cdot\mathbf r.
+}
+$$
+
+Sa variance est
+
+$$
+\boxed{
+(\Delta A)^2
+=\langle A^2\rangle_\psi-\langle A\rangle_\psi^2
+=\|\mathbf a\|^2-(\mathbf a\cdot\mathbf r)^2.
+}
+$$
+
+Le terme $a_0I_2$ déplace tous les résultats de la même quantité et ne contribue donc pas à la dispersion.
+
+## 5.4 Mesures incompatibles et incertitude
+
+Pour
+
+$$
+A=a_0I_2+\mathbf a\cdot\boldsymbol\sigma,
+\qquad
+B=b_0I_2+\mathbf b\cdot\boldsymbol\sigma,
+$$
+
+le commutateur est
+
+$$
+[A,B]
+=2i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma.
+$$
+
+Deux observables non dégénérées commutent exactement lorsque leurs axes sont parallèles ou antiparallèles. Dans l’état pur de vecteur de Bloch $\mathbf r$, la relation de Robertson devient
+
+$$
+\boxed{
+\Delta A\,\Delta B
+\geq
+|\mathbf r\cdot(\mathbf a\times\mathbf b)|.
+}
+$$
+
+L’incompatibilité n’est donc pas une propriété vague : elle est mesurée par le produit vectoriel des deux axes d’observation.
+
+## 5.5 État après une mesure projective
+
+Si le résultat $s\in\{+,-\}$ est lu et conservé, le ket conditionnel est
+
+$$
+|\psi\rangle
+\longmapsto
+\frac{P_s|\psi\rangle}
+{\sqrt{\langle\psi|P_s|\psi\rangle}}.
+$$
+
+En dimension $2$, $P_s$ est de rang $1$. Dès que $p_s\neq0$, l’état final est donc le rayon propre associé au résultat $s$.
+
+Si le résultat n’est pas conservé, la source produit désormais l’état $+$ avec la probabilité $p_+$ et l’état $-$ avec la probabilité $p_-$. Il ne reste aucun ket unique qui représente cette préparation : une superposition des deux kets réintroduirait une phase relative qui n’existe pas dans cette expérience.
+
+Ce cas fournit précisément le besoin physique qui conduit à la matrice densité dans la section suivante.
+
+# 6. Pourquoi faut-il des matrices densité ?
+
+## 6.1 Une expérience qu’aucun ket ne décrit
+
+Supposons qu’une source choisisse au hasard :
+
+- une fois sur deux, elle prépare $|0\rangle$ ;
+- une fois sur deux, elle prépare $|1\rangle$.
+
+Dans la base $|0\rangle,|1\rangle$, les fréquences sont donc $(1/2,1/2)$. On pourrait être tenté de remplacer cette préparation par le ket
+
+$$
+|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},
+$$
+
+qui donne les mêmes fréquences dans cette base. Ce serait pourtant un autre état physique. Dans la base $x$, $|+\rangle$ donne toujours le résultat $+$, tandis que la source aléatoire donne $+$ ou $-$ avec probabilité $1/2$.
+
+Une ignorance classique sur la préparation n’est pas une phase cohérente. Il faut donc un objet qui retienne à la fois les états possibles et leurs probabilités, sans inventer de phase relative entre eux.
+
+Le même besoin apparaît lorsqu’un qubit appartient à un système intriqué dont l’autre partie n’est pas observée : localement, l’information perdue ne peut plus être représentée par un ket unique.
+
+## 6.2 La matrice densité est une moyenne de projecteurs
+
+Si la source prépare $|\psi_j\rangle$ avec la probabilité classique $p_j$, on associe à chaque état pur son projecteur $P_{\psi_j}$ et l’on forme
+
+$$
+\boxed{
+\rho
+=\sum_jp_jP_{\psi_j}
+=\sum_jp_j|\psi_j\rangle\langle\psi_j|,
+\qquad
+p_j\geq0,
+\quad
+\sum_jp_j=1.
+}
+$$
+
+Voilà l’avantage décisif de la représentation par projecteurs : on peut **moyenner des projecteurs**, alors que moyenner des kets produirait une nouvelle superposition et donc une autre expérience.
+
+Un état pur est le cas particulier où un seul terme intervient :
+
+$$
+\rho=P_\psi=|\psi\rangle\langle\psi|.
+$$
+
+Considérons maintenant un résultat de mesure représenté par un projecteur $P_u$. La probabilité observée sur l’ensemble préparé est la moyenne classique des probabilités quantiques :
+
+$$
+\begin{aligned}
+p(u)
+&=\sum_jp_j\,|\langle u|\psi_j\rangle|^2\\
+&=\sum_jp_j\,\operatorname{tr}(P_{\psi_j}P_u)\\
+&=\operatorname{tr}\!\left(
+\sum_jp_jP_{\psi_j}\,P_u
+\right).
+\end{aligned}
+$$
+
+Ainsi,
+
+$$
+\boxed{
+p(u)=\operatorname{tr}(\rho P_u).
+}
+$$
+
+La moyenne d’une observable est, de la même façon,
+
+$$
+\boxed{
+\langle A\rangle_\rho=\operatorname{tr}(\rho A).
+}
+$$
+
+La trace n’est donc pas un artifice ajouté après coup : elle est exactement l’opération qui transforme la moyenne des projecteurs préparés en moyenne des probabilités mesurées.
+
+### Mesure dont on oublie le résultat
+
+Revenons à une mesure projective selon $\mathbf n$. Si le résultat n’est pas conservé, l’état devient
+
+$$
+\boxed{
+\rho'
+=P_+\rho P_+
++P_-\rho P_-.
+}
+$$
+
+Sur la boule de Bloch, cette opération efface la composante transverse :
+
+$$
+\mathbf r
+\longmapsto
+(\mathbf r\cdot\mathbf n)\mathbf n.
+$$
+
+Le point quitte donc généralement la surface de la sphère : l’oubli d’un résultat pur peut produire un état mixte.
+
+## 6.3 Que signifient les trois conditions sur $\rho$ ?
+
+Une matrice densité vérifie
+
+$$
+\boxed{
+\rho^\dagger=\rho,
+\qquad
+\rho\geq0,
+\qquad
+\operatorname{tr}\rho=1.
+}
+$$
+
+Ces conditions ont chacune un sens concret.
+
+### Hermiticité
+
+Chaque projecteur $P_{\psi_j}$ est hermitien ; leur moyenne l’est aussi. Dans la base $|0\rangle,|1\rangle$, on peut donc écrire
+
+$$
+\rho=
+\begin{pmatrix}
+p&c\\
+\overline c&1-p
+\end{pmatrix}.
+$$
+
+Les coefficients diagonaux sont réels, et les deux termes hors diagonale sont conjugués.
+
+### Trace égale à $1$
+
+Par linéarité,
+
+$$
+\operatorname{tr}\rho
+=\sum_jp_j\operatorname{tr}P_{\psi_j}
+=\sum_jp_j
+=1.
+$$
+
+Dans la base de référence,
+
+$$
+\rho_{00}
+=\operatorname{tr}(\rho P_0)
+=p(0),
+\qquad
+\rho_{11}
+=\operatorname{tr}(\rho P_1)
+=p(1).
+$$
+
+La trace $\rho_{00}+\rho_{11}=1$ est donc simplement la somme des probabilités de deux résultats exhaustifs.
+
+### Positivité
+
+Pour tout ket $|\phi\rangle$,
+
+$$
+\langle\phi|\rho|\phi\rangle
+=\sum_jp_j|\langle\phi|\psi_j\rangle|^2
+\geq0.
+$$
+
+Cette condition empêche la règle de Born de produire une probabilité négative. Pour la matrice précédente, elle impose
+
+$$
+0\leq p\leq1,
+\qquad
+|c|^2\leq p(1-p).
+$$
+
+Les diagonales $p$ et $1-p$ sont les **populations** dans la base choisie. Le terme $c$ est une **cohérence** : il contient l’information de phase qui peut produire des interférences dans une autre base.
+
+::: {.callout-note title="Le mot « densité »"}
+La matrice densité n’est pas une densité spatiale comme $|\psi(x)|^2$. C’est le nom historique de l’opérateur qui rassemble toutes les probabilités accessibles à une préparation, pure ou statistique. On l’appelle aussi **opérateur d’état**.
+:::
+
+Réciproquement, toute matrice hermitienne, positive et de trace $1$ peut être diagonalisée sous la forme
+
+$$
+\rho=\lambda_+|\lambda_+\rangle\langle\lambda_+|
++\lambda_-|\lambda_-\rangle\langle\lambda_-|,
+$$
+
+avec $\lambda_\pm\geq0$ et $\lambda_++\lambda_-=1$. Elle décrit donc bien un mélange d’états purs.
+
+## 6.4 Des états purs à la boule de Bloch
+
+Puisque $\rho$ est hermitienne et de trace $1$, sa décomposition dans la base de Pauli prend la forme
+
+$$
+\boxed{
+\rho=\frac12(I_2+\mathbf r\cdot\boldsymbol\sigma),
+\qquad
+\mathbf r\in\mathbb R^3.
+}
+$$
+
+Ses valeurs propres sont
+
+$$
+\lambda_\pm=\frac{1\pm\|\mathbf r\|}{2}.
+$$
+
+La positivité $\lambda_\pm\geq0$ équivaut donc à
+
+$$
+\boxed{\|\mathbf r\|\leq1.}
+$$
+
+La sphère des états purs devient ainsi la frontière d’une boule :
+
+- $\|\mathbf r\|=1$ : un projecteur de rang $1$, donc un état pur ;
+- $0<\|\mathbf r\|<1$ : un état mixte ;
+- $\mathbf r=0$ : $\rho_*=I_2/2$, l’état maximalement mélangé.
+
+On obtient aussi
+
+$$
+\det\rho=\frac{1-\|\mathbf r\|^2}{4},
+$$
+
+et
+
+$$
+\boxed{
+\operatorname{tr}(\rho^2)
+=\frac{1+\|\mathbf r\|^2}{2}.
+}
+$$
+
+Ainsi,
+
+$$
+\rho\text{ pur}
+\Longleftrightarrow
+\rho^2=\rho
+\Longleftrightarrow
+\operatorname{tr}(\rho^2)=1
+\Longleftrightarrow
+\|\mathbf r\|=1.
+$$
+
+La quantité $\operatorname{tr}(\rho^2)$ est la **pureté**. Elle varie de $1/2$ pour $I_2/2$ à $1$ pour un état pur.
+
+L’entropie de von Neumann dépend seulement des deux valeurs propres :
+
+$$
+S(\rho)
+=-\operatorname{tr}(\rho\log\rho)
+=-\sum_{s=\pm}\lambda_s\log\lambda_s.
+$$
+
+Elle vaut $0$ pour un état pur et $\log2$ pour $I_2/2$.
+
+## 6.5 Superposition et mélange donnent des prédictions différentes
+
+Considérons l’état pur
+
+$$
+|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},
+\qquad
+\rho_{+x}=P_{+x}
+=\frac12
+\begin{pmatrix}
+1&1\\1&1
+\end{pmatrix},
+$$
+
+et le mélange équiprobable
+
+$$
+\rho_{\mathrm{mix}}
+=\frac12P_0+\frac12P_1
+=\frac12
+\begin{pmatrix}
+1&0\\0&1
+\end{pmatrix}.
+$$
+
+Les deux donnent $1/2$ et $1/2$ dans la base $z$. Mais dans la base $x$,
+
+$$
+p_x(+\mid\rho_{+x})=1,
+\qquad
+p_x(+\mid\rho_{\mathrm{mix}})=\frac12.
+$$
+
+Les termes hors diagonale de $\rho_{+x}$ conservent la cohérence nécessaire à cette interférence. Leur absence dans $\rho_{\mathrm{mix}}$ exprime qu’aucune phase relative n’a été préparée.
+
+![](assets/density-matrix-coherence.svg){fig-alt="Une matrice densité deux par deux sépare ses populations diagonales de ses cohérences hors diagonale." fig-cap="Populations et cohérences sont définies relativement à une base. Un changement de base peut transformer des termes diagonaux en termes hors diagonale, et réciproquement." width=82%}
+
+::: {.callout-note title="Un même état mixte, plusieurs préparations"}
+La décomposition $\rho=\sum_jp_j|\psi_j\rangle\langle\psi_j|$ n’est généralement pas unique. Par exemple,
+
+$$
+\frac12I_2
+=\frac12P_0+\frac12P_1
+=\frac12P_{+x}+\frac12P_{-x}.
+$$
+
+La matrice densité, et non une décomposition particulière en ensembles, contient toutes les prédictions accessibles au système.
+:::
+
+## 6.6 Au-delà des mesures projectives
+
+Une fois la matrice densité comprise, la généralisation des mesures devient concise. Une mesure générale est décrite par des effets positifs $E_k$ satisfaisant
+
+$$
+E_k\geq0,
+\qquad
+\sum_kE_k=I_2.
+$$
+
+La probabilité du résultat $k$ est
+
+$$
+\boxed{
+p_k=\operatorname{tr}(\rho E_k).
+}
+$$
+
+L’ensemble $(E_k)$ est une **POVM**. Pour décrire aussi l’état après le résultat, on peut choisir des opérateurs de mesure $M_k$ tels que $E_k=M_k^\dagger M_k$ :
+
+$$
+\rho_k
+=\frac{M_k\rho M_k^\dagger}{p_k}.
+$$
+
+La mesure projective correspond au cas particulier $M_k=E_k=P_k$.
+
+Les effets $E_k$ fixent les probabilités mais ne fixent pas, à eux seuls, la perturbation de l’état. Plusieurs dispositifs physiques peuvent réaliser la même POVM avec des opérateurs de mesure différents.
+
+# 7. Transformations unitaires et dynamique
+
+## 7.1 Forme générale d’une unitaire
+
+Toute matrice unitaire $2\times2$ peut s’écrire
+
+$$
+\boxed{
+U
+=e^{i\chi}
+\left(
+\cos\frac\vartheta2\,I_2
+-i\sin\frac\vartheta2\,\mathbf n\cdot\boldsymbol\sigma
+\right),
+}
+$$
+
+où $\mathbf n$ est un vecteur unitaire. Sous l’action
+
+$$
+\rho\longmapsto U\rho U^\dagger,
+$$
+
+le vecteur de Bloch tourne d’un angle $\vartheta$ autour de l’axe $\mathbf n$. Les matrices $U$ et $-U$ produisent la même rotation de la sphère : le groupe $SU(2)$ est un double revêtement du groupe des rotations $SO(3)$.
+
+La phase $e^{i\chi}$ n’a aucun effet sur le rayon d’un état isolé. Elle peut cependant devenir une phase relative observable si cette opération n’est appliquée qu’à une branche d’un système plus grand.
+
+## 7.2 Portes usuelles et rotations
+
+::: {.table-responsive}
+| unitaire | action sur les kets ou la sphère de Bloch |
+|---|---|
+| $X=\sigma_x$ | échange $|0\rangle$ et $|1\rangle$ ; demi-tour autour de $x$ à une phase globale près |
+| $Z=\sigma_z$ | change le signe de $|1\rangle$ ; demi-tour autour de $z$ à une phase globale près |
+| $S=\operatorname{diag}(1,i)$ | ajoute une phase relative $\pi/2$ ; quart de tour autour de $z$ |
+| $H=(\sigma_x+\sigma_z)/\sqrt2$ | échange les bases $z$ et $x$ ; envoie $y$ sur $-y$ |
+| $R_{\mathbf n}(\vartheta)=e^{-i\vartheta\mathbf n\cdot\boldsymbol\sigma/2}$ | rotation d’angle $\vartheta$ autour de $\mathbf n$ |
+:::
+
+## 7.3 Hamiltonien général
+
+Tout Hamiltonien à deux niveaux s’écrit
+
+$$
+\boxed{
+H=h_0I_2+\frac{\hbar\Omega}{2}\,
+\mathbf n\cdot\boldsymbol\sigma.
+}
+$$
+
+Ici $h_0\in\mathbb R$, $\Omega\geq0$ a la dimension d’une fréquence angulaire et $\mathbf n$ est un vecteur unitaire.
+
+Lorsque $\Omega=0$, l’axe $\mathbf n$ est arbitraire et le Hamiltonien est proportionnel à l’identité.
+
+S’il est indépendant du temps,
+
+$$
+\begin{aligned}
+U(t)
+&=e^{-iHt/\hbar}\\
+&=e^{-ih_0t/\hbar}
+\left[
+\cos\frac{\Omega t}{2}\,I_2
+-i\sin\frac{\Omega t}{2}\,
+\mathbf n\cdot\boldsymbol\sigma
+\right].
+\end{aligned}
+$$
+
+Le facteur $e^{-ih_0t/\hbar}$ est une phase globale pour un système isolé. La partie proportionnelle à $\mathbf n\cdot\boldsymbol\sigma$ fait tourner le vecteur de Bloch autour de $\mathbf n$ à la vitesse angulaire $\Omega$.
+
+L’équation de Schrödinger devient ainsi l’équation de Bloch
+
+$$
+\boxed{
+\dot{\mathbf r}
+=\Omega\,\mathbf n\times\mathbf r.
+}
+$$
+
+## 7.4 Exemple : précession autour de $z$
+
+Prenons
+
+$$
+H=\frac{\hbar\omega}{2}\sigma_z,
+\qquad
+|\psi(0)\rangle=|+\rangle.
+$$
+
+Alors
+
+$$
+|\psi(t)\rangle
+=\frac{e^{-i\omega t/2}|0\rangle
++e^{i\omega t/2}|1\rangle}{\sqrt2}.
+$$
+
+Après retrait de la phase globale $e^{-i\omega t/2}$,
+
+$$
+|\psi(t)\rangle
+\sim
+\frac{|0\rangle+e^{i\omega t}|1\rangle}{\sqrt2}.
+$$
+
+Le vecteur de Bloch est
+
+$$
+\mathbf r(t)
+=(\cos\omega t,\sin\omega t,0).
+$$
+
+Une phase relative qui croît linéairement devient donc une rotation observable dans le plan équatorial.
+
+::: {.callout-warning title="Hamiltonien dépendant du temps"}
+Si $H(t)$ ne commute pas avec lui-même à des instants différents, on ne peut pas écrire simplement
+
+$$
+U(t)=\exp\left[-\frac{i}{\hbar}\int_0^tH(s)\,ds\right].
+$$
+
+Il faut tenir compte de l’ordre temporel. La représentation de Bloch reste valable, mais l’axe instantané de rotation change au cours du temps.
+:::
+
+# 8. Reconstruire expérimentalement l’état
+
+Une seule mesure sur un seul exemplaire ne révèle pas l’état. Il faut répéter la même préparation sur de nombreux systèmes et mesurer plusieurs observables.
+
+Pour un qubit,
+
+$$
+r_x=\langle\sigma_x\rangle,
+\qquad
+r_y=\langle\sigma_y\rangle,
+\qquad
+r_z=\langle\sigma_z\rangle.
+$$
+
+Chaque composante est la différence des fréquences des deux résultats dans la base correspondante :
+
+$$
+r_j=p_j(+)-p_j(-).
+$$
+
+Les trois mesures reconstruisent
+
+$$
+\boxed{
+\rho
+=\frac12
+\left(
+I_2+r_x\sigma_x+r_y\sigma_y+r_z\sigma_z
+\right).
+}
+$$
+
+C’est la tomographie complète d’un qubit. Les données expérimentales doivent satisfaire $\|\mathbf r\|\leq1$ ; les fluctuations statistiques peuvent donner une estimation brute légèrement extérieure à la boule, qu’une reconstruction physique doit alors corriger.
+
+## Comptage des paramètres réels
+
+::: {.table-responsive}
+| objet | paramètres avant contraintes | contraintes ou redondances | paramètres physiques |
+|---|---:|---:|---:|
+| ket pur de $\mathbb C^2$ | $4$ | norme $1$ et phase globale | $2$ |
+| matrice densité | $4$ pour une hermitienne | trace $1$ ; positivité borne le domaine | $3$ |
+| observable hermitienne | $4$ | aucune | $4$ |
+| unitaire de $U(2)$ | $4$ | phase globale ignorée sur un état isolé | $3$ pour la rotation |
+:::
+
+La surface à deux paramètres décrit les états purs ; la boule à trois paramètres décrit tous les états.
+
+# 9. Le même $\mathbb C^2$ dans plusieurs expériences
+
+::: {.table-responsive}
+| système | base de référence | axe $z$ | autres axes ou transformations |
+|---|---|---|---|
+| polarisation d’un photon | $|H\rangle,|V\rangle$ | analyseur $H/V$ | $x$ : $D/A$ ; $y$ : polarisations circulaires ; lames d’onde : unitaires |
+| spin $1/2$ | $|+z\rangle,|-z\rangle$ | Stern–Gerlach selon $z$ | $\mathbf n\cdot\boldsymbol\sigma$ : mesure selon $\mathbf n$ ; champ magnétique : précession |
+| atome à deux niveaux | $|g\rangle,|e\rangle$ | population fondamentale/excitée | champ résonant : rotations de Rabi |
+| molécule à double puits | $|L\rangle,|R\rangle$ | localisation gauche/droite | tunnel : terme en $\sigma_x$ ; biais : terme en $\sigma_z$ |
+| deux chemins optiques | $|0\rangle,|1\rangle$ | détecteur de chemin | séparateur : mélange des amplitudes ; déphaseur : rotation autour de $z$ |
+:::
+
+::: {.callout-note title="La sphère de Bloch est parfois physique, parfois abstraite"}
+Pour un spin $1/2$, l’axe de Bloch est directement relié à une direction de polarisation du spin dans l’espace physique.
+
+Pour deux niveaux atomiques ou deux chemins, les axes de Bloch décrivent des superpositions et des phases dans un espace de contrôle abstrait. Ils ne sont pas des directions géométriques parcourues par la particule.
+:::
+
+# 10. Ce que la dimension $2$ ne doit pas faire oublier
+
+## 10.1 Un qubit n’est pas un bit classique
+
+Un bit classique pur possède seulement deux états, $0$ et $1$. Un qubit pur possède une sphère continue de rayons et des bases de mesure incompatibles. Une probabilité classique entre $0$ et $1$ correspond seulement au segment $z$ de la boule de Bloch ; elle ne contient pas les cohérences selon $x$ et $y$.
+
+## 10.2 Un seul $\mathbb C^2$ ne contient pas d’intrication
+
+L’intrication demande une décomposition en sous-systèmes. Deux qubits vivent dans
+
+$$
+\mathcal H_A\otimes\mathcal H_B
+\simeq\mathbb C^2\otimes\mathbb C^2
+\simeq\mathbb C^4.
+$$
+
+Un vecteur de ce produit peut ne pas être factorisable. À l’inverse, un seul système à quatre niveaux vit aussi dans un espace isomorphe à $\mathbb C^4$, mais cette seule dimension ne fournit pas automatiquement une notion de sous-systèmes ni d’intrication. La structure tensorielle doit être précisée physiquement.
+
+## 10.3 Une évolution ouverte n’est pas toujours unitaire
+
+Une unitaire décrit un système fermé. Si le qubit interagit avec un environnement non observé, son état peut se contracter vers l’intérieur de la boule de Bloch. L’évolution générale d’une matrice densité est alors un canal quantique, c’est-à-dire une application linéaire complètement positive et préservant la trace.
+
+La décohérence, la relaxation et le bruit ne sont donc pas des rotations ordinaires de la sphère.
+
+## 10.4 Ce qu’apportent les amplitudes complexes
+
+Si l’on n’autorisait que des amplitudes réelles, les états accessibles resteraient sur un grand cercle de la sphère. La phase relative complexe fournit la direction $y$, les polarisations circulaires et toute la géométrie tridimensionnelle de Bloch.
+
+# 11. Formulaire compact
+
+::: {.table-responsive}
+| question | formule |
+|---|---|
+| normaliser $\binom{\alpha}{\beta}$ | $|\alpha|^2+|\beta|^2=1$ |
+| même état pur ? | $|\phi\rangle=e^{i\gamma}|\psi\rangle$ pour des représentants normalisés |
+| coordonnées dans une base | $c_j=\langle e_j|\psi\rangle$ |
+| projeter selon $|u\rangle$ | $P_u=|u\rangle\langle u|$, $P_u^2=P_u=P_u^\dagger$ |
+| état pur comme opérateur | $\rho=P_\psi=|\psi\rangle\langle\psi|$ |
+| trace | $\operatorname{tr}\!\begin{pmatrix}a&b\\c&d\end{pmatrix}=a+d$ |
+| état général | $\rho=\sum_jp_jP_{\psi_j}=\tfrac12(I_2+\mathbf r\cdot\boldsymbol\sigma)$, $\|\mathbf r\|\leq1$ |
+| règle de Born | $p(k)=\operatorname{tr}(\rho E_k)$ |
+| pureté | $\operatorname{tr}\rho^2=(1+\|\mathbf r\|^2)/2$ |
+| décomposer un opérateur | $M=\tfrac12\operatorname{tr}(M)I_2+\tfrac12\sum_j\operatorname{tr}(M\sigma_j)\sigma_j$ |
+| spectre de $A=a_0I_2+\mathbf a\cdot\boldsymbol\sigma$ | $a_0\pm\|\mathbf a\|$ |
+| projecteurs spectraux | $P_\pm=\tfrac12(I_2\pm\widehat{\mathbf a}\cdot\boldsymbol\sigma)$ |
+| probabilité selon $\mathbf n$ | $p_\pm=(1\pm\mathbf r\cdot\mathbf n)/2$ |
+| moyenne de $A$ | $\langle A\rangle=a_0+\mathbf a\cdot\mathbf r$ |
+| variance de $A$ | $(\Delta A)^2=\|\mathbf a\|^2-(\mathbf a\cdot\mathbf r)^2$ |
+| rotation d’angle $\vartheta$ autour de $\mathbf n$ | $U=e^{-i\vartheta\mathbf n\cdot\boldsymbol\sigma/2}$ |
+| évolution de Bloch | $\dot{\mathbf r}=\Omega\mathbf n\times\mathbf r$ |
+| recouvrement de deux états purs | $|\langle\psi_{\mathbf r}|\psi_{\mathbf s}\rangle|^2=(1+\mathbf r\cdot\mathbf s)/2$ |
+:::
+
+## Les dix confusions à éviter
+
+1. **Vecteur abstrait et colonne** : la colonne dépend de la base.
+2. **Vecteur normalisé et rayon** : le vecteur conserve une phase globale redondante.
+3. **Phase globale et phase relative** : seule la seconde modifie les interférences.
+4. **Direction et projecteur** : $|u\rangle$ nomme une direction ; $P_u$ est l’opération qui projette sur elle.
+5. **Projecteur d’état et projecteur de mesure** : la même forme $|u\rangle\langle u|$ peut décrire la direction préparée ou le résultat testé ; le dispositif fixe son rôle.
+6. **Trace et probabilité** : la trace d’une matrice arbitraire n’est pas une probabilité ; $\operatorname{tr}(\rho E)$ en est une grâce aux propriétés de $\rho$ et de $E$.
+7. **Transpose et adjoint** : sur $\mathbb C$, l’adjoint conjugue puis transpose.
+8. **Observable et résultat** : l’observable est un opérateur ; ses valeurs propres sont les résultats.
+9. **Changement de base et évolution** : l’un change les coordonnées, l’autre change l’état physique.
+10. **Superposition et mélange** : un ket cohérent et une matrice densité diagonale peuvent donner les mêmes statistiques dans une base, mais pas dans toutes.
+
+## Une procédure de résolution en cinq lignes
+
+Pour un nouveau problème à deux états :
+
+1. identifier les deux états de base et ce que mesure l’appareil ;
+2. décider si la préparation est pure ou statistique, puis écrire $P_\psi$ ou $\rho$ ;
+3. écrire $\rho$, $H$ et les observables dans la base $I_2,\sigma_x,\sigma_y,\sigma_z$ ;
+4. lire les axes de Bloch, les valeurs propres et les projecteurs, puis calculer les probabilités avec $\operatorname{tr}(\rho P)$ ;
+5. traiter la dynamique comme une rotation lorsque le système est fermé.
+
+# 12. Six tests rapides
+
+## Test 1 — Deux kets représentent-ils le même état ?
+
+Comparer
+
+$$
+|\psi\rangle=\frac{|0\rangle+i|1\rangle}{\sqrt2},
+\qquad
+|\phi\rangle=\frac{i|0\rangle-|1\rangle}{\sqrt2}.
+$$
+
+::: {.callout-note collapse="true" title="Correction"}
+On a
+
+$$
+i|\psi\rangle
+=\frac{i|0\rangle-|1\rangle}{\sqrt2}
+=|\phi\rangle.
+$$
+
+Les deux kets normalisés diffèrent par la phase globale $i$ et représentent donc le même rayon.
+:::
+
+## Test 2 — Que fait réellement un projecteur ?
+
+Dans la base $|0\rangle,|1\rangle$,
+
+$$
+P_{+x}=|+\rangle\langle+|
+=\frac12
+\begin{pmatrix}
+1&1\\1&1
+\end{pmatrix}.
+$$
+
+Calculer son action sur $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$.
+
+::: {.callout-note collapse="true" title="Correction"}
+La multiplication donne
+
+$$
+P_{+x}|\psi\rangle
+=\frac{\alpha+\beta}{2}
+\begin{pmatrix}1\\1\end{pmatrix}
+=\frac{\alpha+\beta}{\sqrt2}|+\rangle.
+$$
+
+Le vecteur final est bien parallèle à $|+\rangle$ : toute composante selon $|-\rangle$ a disparu. La probabilité de transmission est
+
+$$
+\|P_{+x}|\psi\rangle\|^2
+=\frac{|\alpha+\beta|^2}{2}.
+$$
+:::
+
+## Test 3 — Mesurer selon un axe incliné
+
+Un état pur possède le vecteur de Bloch $\mathbf r=(0,0,1)$. On mesure selon
+
+$$
+\mathbf n=(\sin\theta,0,\cos\theta).
+$$
+
+Calculer $p_+$.
+
+::: {.callout-note collapse="true" title="Correction"}
+Le produit scalaire géométrique vaut $\mathbf r\cdot\mathbf n=\cos\theta$. Donc
+
+$$
+p_+
+=\frac{1+\cos\theta}{2}
+=\cos^2\frac\theta2.
+$$
+:::
+
+## Test 4 — Construire une matrice densité et utiliser la trace
+
+Une source prépare $|0\rangle$ avec probabilité $1/2$ et $|1\rangle$ avec probabilité $1/2$. Construire $\rho$ et calculer la probabilité du résultat $+x$.
+
+::: {.callout-note collapse="true" title="Correction"}
+La matrice densité est la moyenne des deux projecteurs :
+
+$$
+\rho
+=\frac12P_0+\frac12P_1
+=\frac12I_2.
+$$
+
+Comme
+
+$$
+P_{+x}
+=\frac12
+\begin{pmatrix}1&1\\1&1\end{pmatrix},
+$$
+
+la règle de Born donne
+
+$$
+p(+x)
+=\operatorname{tr}(\rho P_{+x})
+=\frac12\operatorname{tr}P_{+x}
+=\frac12.
+$$
+
+La trace de $P_{+x}$ vaut $1$ parce qu’il projette sur une droite.
+:::
+
+## Test 5 — Diagonaliser sans déterminant
+
+Trouver le spectre de
+
+$$
+A=3I_2+2\sigma_x-2\sigma_z.
+$$
+
+::: {.callout-note collapse="true" title="Correction"}
+Ici $a_0=3$ et $\mathbf a=(2,0,-2)$, donc $\|\mathbf a\|=2\sqrt2$. Les valeurs propres sont
+
+$$
+a_\pm=3\pm2\sqrt2.
+$$
+
+L’axe propre est $\mathbf n=(1,0,-1)/\sqrt2$ et les projecteurs sont $(I_2\pm\mathbf n\cdot\boldsymbol\sigma)/2$.
+:::
+
+## Test 6 — Pur ou mixte ?
+
+Soit
+
+$$
+\rho=\frac12(I_2+0{,}6\,\sigma_x+0{,}8\,\sigma_z).
+$$
+
+L’état est-il pur ?
+
+::: {.callout-note collapse="true" title="Correction"}
+Le vecteur de Bloch est $\mathbf r=(0{,}6,0,0{,}8)$ et
+
+$$
+\|\mathbf r\|^2=0{,}6^2+0{,}8^2=1.
+$$
+
+L’état est donc pur. Sa matrice vérifie $\rho^2=\rho$ et $\operatorname{tr}(\rho^2)=1$.
+:::
+
+# 13. Ce qui survivra au passage à la dimension infinie
+
+La structure conceptuelle ne sera pas abandonnée :
+
+::: {.table-responsive}
+| notion | en dimension $2$ | en dimension infinie |
+|---|---|---|
+| état | vecteur ou matrice densité | même principe |
+| produit scalaire | somme de deux termes | série ou intégrale |
+| base | deux vecteurs | famille souvent infinie |
+| observable | matrice hermitienne partout définie | opérateur auto-adjoint, parfois non borné et défini sur un domaine |
+| spectre | au plus deux valeurs propres | spectre discret, continu ou mixte |
+| identité | somme finie de projecteurs | série convergente ou mesure spectrale |
+| complétude | automatique | condition structurante |
+:::
+
+Le [carnet 10](10-hilbert-dimension-infinie.qmd) conservera donc états, produits scalaires, bases, observables et règle de Born. Il devra en revanche donner un sens précis aux limites, aux fonctions d’onde, aux séries infinies et au spectre continu.
+
+# Références
+
+- Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.
+- B. Zwiebach, [*Quantum Physics II — Lecture Notes*](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/pages/lecture-notes/), MIT OpenCourseWare, sections sur le spin $1/2$, l’algèbre linéaire et les systèmes à deux états.
+- J. Preskill, [*Lecture Notes for Physics 219 / Computer Science 219*](https://www.preskill.caltech.edu/ph219/chap2_15.pdf), Caltech, chapitres sur les qubits, matrices densité et mesures.
+- C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.
+- J. J. Sakurai et J. Napolitano, *Modern Quantum Mechanics*.
+- M. A. Nielsen et I. L. Chuang, *Quantum Computation and Quantum Information*.

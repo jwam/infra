@@ -1,0 +1,1387 @@
+---
+title: "Mesurer l’écart"
+subtitle: "Les espaces L^p, de l’intégrale à la géométrie"
+description: "Comment une intégrale devient une distance entre profils physiques, pourquoi plusieurs normes sont nécessaires, et pourquoi la complétude rend les approximations fiables."
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-fold: true
+    code-summary: "Afficher le mini-lab"
+execute:
+  enabled: false
+---
+
+[← Retour au cours](index.qmd){.nav-return}
+
+::: {.hero-block}
+Une expérience produit un profil. Un modèle en prédit un autre. Une simulation remplace une fonction exacte par une approximation.
+
+Dire que les deux profils sont « proches » ne suffit pas. Proches où ? En moyenne ? Partout ? Pour l’énergie qu’ils transportent ? Pour la pire erreur qu’ils peuvent provoquer ?
+
+La question qui guidera cette fiche est donc :
+
+> **Quelle quantité voulons-nous contrôler lorsque nous mesurons l’écart entre deux fonctions ?**
+:::
+
+# Le problème vient avant la définition
+
+Supposons qu’une grandeur physique soit décrite sur une région $X$ par une fonction $f$. Il peut s’agir d’une densité de masse, d’une température, d’une concentration, d’une vitesse ou d’une probabilité.
+
+Un modèle ou une mesure approchée fournit une seconde fonction $g$. Leur différence
+
+$$
+e=f-g
+$$
+
+est le **profil d’erreur**.
+
+On voudrait réduire toute cette fonction à un seul nombre indiquant la qualité de l’approximation. La première idée serait d’intégrer l’erreur :
+
+$$
+\int_X e\,d\mu.
+$$
+
+Mais ce nombre peut être nul alors que l’erreur est grande.
+
+Sur $[0,1]$, considérons par exemple
+
+$$
+e(x)=
+\begin{cases}
+1,&0\leq x<\frac12,\\[4pt]
+-1,&\frac12\leq x\leq1.
+\end{cases}
+$$
+
+On a
+
+$$
+\int_0^1e(x)\,dx=0.
+$$
+
+L’approximation surestime la grandeur sur une moitié du domaine et la sous-estime sur l’autre. Les deux erreurs se compensent dans l’intégrale, mais elles ne disparaissent pas.
+
+La quantité
+
+$$
+\left|\int e\,d\mu\right|
+$$
+
+ne mesure donc que le **biais global**. Elle ne mesure pas la taille de l’erreur.
+
+Pour empêcher les compensations, on peut intégrer la valeur absolue :
+
+$$
+\int_X|e|\,d\mu.
+$$
+
+On peut aussi pénaliser plus fortement les grandes erreurs :
+
+$$
+\int_X|e|^2\,d\mu.
+$$
+
+Ou refuser toute grande erreur, même très localisée :
+
+$$
+\sup_X|e|.
+$$
+
+Trois manières de mesurer une même différence apparaissent déjà. Elles ne répondent pas à la même question physique.
+
+::: {.callout-note title="Le fil directeur de cette fiche"}
+Une norme n’est pas choisie parce qu’elle est familière ou facile à calculer.
+
+Elle est choisie parce qu’elle rend continue l’opération que l’on veut préserver : masse totale, énergie, couplage avec une observable, contrôle ponctuel ou stabilité d’une approximation.
+:::
+
+# Une erreur brève ou une erreur diffuse ?
+
+Considérons deux profils d’erreur sur $[0,1]$ :
+
+$$
+e_{\mathrm{loc}}(x)
+=
+\mathbf 1_{[0,\,1/25]}(x),
+$$
+
+et
+
+$$
+e_{\mathrm{diff}}(x)
+=
+\frac1{10}.
+$$
+
+La première erreur vaut $1$, mais seulement sur $4\,\%$ du domaine. La seconde vaut $0{,}1$ partout.
+
+Quelle approximation est la meilleure ?
+
+## Si l’on mesure l’erreur totale
+
+On trouve
+
+$$
+\int_0^1|e_{\mathrm{loc}}(x)|\,dx
+=
+\frac1{25}
+=
+0{,}04,
+$$
+
+tandis que
+
+$$
+\int_0^1|e_{\mathrm{diff}}(x)|\,dx
+=
+\frac1{10}
+=
+0{,}1.
+$$
+
+L’erreur localisée est meilleure : sa quantité totale est plus petite.
+
+## Si l’on mesure l’erreur quadratique
+
+On trouve
+
+$$
+\left(
+\int_0^1|e_{\mathrm{loc}}(x)|^2\,dx
+\right)^{1/2}
+=
+\frac15
+=
+0{,}2,
+$$
+
+tandis que
+
+$$
+\left(
+\int_0^1|e_{\mathrm{diff}}(x)|^2\,dx
+\right)^{1/2}
+=
+\frac1{10}
+=
+0{,}1.
+$$
+
+Cette fois, l’erreur diffuse est meilleure. Le carré a davantage pénalisé le pic de hauteur $1$.
+
+## Si l’on regarde la pire erreur
+
+Enfin,
+
+$$
+\sup_{x\in[0,1]}|e_{\mathrm{loc}}(x)|=1,
+$$
+
+alors que
+
+$$
+\sup_{x\in[0,1]}|e_{\mathrm{diff}}(x)|=\frac1{10}.
+$$
+
+Le verdict est encore plus sévère envers l’erreur localisée.
+
+Une même paire d’approximations peut donc être classée différemment selon la quantité que l’on cherche à contrôler.
+
+::: {.callout-important title="Leçon conceptuelle"}
+Il n’existe pas une distance universelle entre deux profils physiques.
+
+Une norme encode un choix de sensibilité :
+
+- tolérer ou non les erreurs localisées ;
+- pénaliser plus ou moins fortement les grandes amplitudes ;
+- contrôler une quantité moyenne ou la pire situation possible.
+:::
+
+# Une famille continue de mesures d’erreur
+
+L’exemple précédent suggère d’introduire, pour $1\leq p<\infty$,
+
+$$
+\|f\|_p
+=
+\left(
+\int_X|f(x)|^p\,d\mu(x)
+\right)^{1/p}.
+$$
+
+Pour comparer deux fonctions $f$ et $g$, on utilise la distance
+
+$$
+d_p(f,g)=\|f-g\|_p.
+$$
+
+Le cas limite qui contrôle la plus grande valeur est noté
+
+$$
+\|f\|_\infty
+=
+\operatorname*{ess\,sup}_{x\in X}|f(x)|.
+$$
+
+Le mot « essentiel » sera expliqué plus loin.
+
+## Ce que fait varier l’exposant $p$
+
+Prenons une fonction constante de valeur $A$ sur un ensemble $E$ et nulle ailleurs :
+
+$$
+f=A\mathbf 1_E.
+$$
+
+Alors, pour $1\leq p<\infty$,
+
+$$
+\|f\|_p
+=
+|A|\,\mu(E)^{1/p},
+$$
+
+tandis que
+
+$$
+\|f\|_\infty=|A|.
+$$
+
+Cette formule sépare deux caractéristiques :
+
+- l’amplitude $|A|$ ;
+- la taille $\mu(E)$ de la région où cette amplitude est présente.
+
+Pour $p=1$, la taille de la région compte directement :
+
+$$
+\|f\|_1=|A|\mu(E).
+$$
+
+Lorsque $p$ augmente, le facteur $\mu(E)^{1/p}$ se rapproche de $1$. La petite taille du support compense de moins en moins la grande amplitude.
+
+On peut donc lire $p$ comme un réglage de sensibilité aux pics.
+
+- $L^1$ mesure surtout une quantité totale.
+- $L^2$ accorde davantage de poids aux grandes amplitudes.
+- $L^\infty$ ne retient que l’amplitude maximale, à des ensembles négligeables près.
+
+Cette interprétation n’est pas absolue : les unités physiques, la mesure choisie et la grandeur étudiée comptent également. Mais elle fournit une première boussole.
+
+# De quelles fonctions parle-t-on ?
+
+Nous disposons maintenant d’une formule de norme. Encore faut-il déterminer sur quelles fonctions elle est finie.
+
+Soit $(X,\mathcal A,\mu)$ un espace mesuré. Pour $1\leq p<\infty$, on considère les fonctions mesurables telles que
+
+$$
+\int_X|f|^p\,d\mu<\infty.
+$$
+
+On note provisoirement cet ensemble
+
+$$
+\mathcal L^p(X,\mu).
+$$
+
+Pour $p=\infty$, on demande que $f$ soit essentiellement bornée : il doit exister un nombre $M$ tel que
+
+$$
+|f(x)|\leq M
+$$
+
+pour presque tout $x$.
+
+Mais une subtilité apparaît immédiatement.
+
+# Deux fonctions différentes peuvent être à distance nulle
+
+Supposons que $f$ et $g$ ne diffèrent qu’en un point. Sur un espace continu muni de la mesure de Lebesgue, un point a une mesure nulle. Par conséquent,
+
+$$
+\int_X|f-g|^p\,d\mu=0,
+$$
+
+et donc
+
+$$
+\|f-g\|_p=0.
+$$
+
+Une distance ordinaire devrait pourtant vérifier
+
+$$
+d(f,g)=0\Longrightarrow f=g.
+$$
+
+Ici, la formule intégrale ne distingue pas deux fonctions qui diffèrent seulement sur un ensemble de mesure nulle.
+
+Ce n’est pas un défaut accidentel. Une grandeur intégrée ne voit pas ces différences. Elles sont invisibles à la structure que nous avons choisi d’utiliser.
+
+## Le changement de point de vue
+
+On introduit la relation d’équivalence
+
+$$
+f\sim g
+\quad\Longleftrightarrow\quad
+f=g\quad\mu\text{-presque partout}.
+$$
+
+L’espace $L^p(X,\mu)$ n’est pas exactement un espace de fonctions. C’est l’espace des **classes d’équivalence** de fonctions de $\mathcal L^p$ pour cette relation :
+
+$$
+L^p(X,\mu)
+=
+\mathcal L^p(X,\mu)\big/\sim.
+$$
+
+Une notation comme $f\in L^p$ désigne donc, rigoureusement, toute une classe de fonctions égales presque partout. Dans les calculs, on choisit un représentant et on continue à l’appeler $f$.
+
+::: {.callout-warning title="Une valeur en un point n’est généralement pas définie dans $L^p$"}
+Si $f$ est seulement un élément de $L^p$, l’écriture $f(x_0)$ n’a pas de sens intrinsèque.
+
+Un autre représentant de la même classe peut prendre une valeur différente en $x_0$.
+
+Pour parler de valeurs ponctuelles, il faut une structure supplémentaire : continuité, régularité de Sobolev suffisante, choix d’un représentant particulier, ou autre information.
+:::
+
+# Pourquoi la norme $L^\infty$ utilise un supremum essentiel
+
+Considérons sur $[0,1]$ une fonction définie par
+
+$$
+f(0)=10^{100},
+\qquad
+f(x)=0\quad\text{pour }x>0.
+$$
+
+Son supremum ordinaire vaut $10^{100}$. Mais elle est égale presque partout à la fonction nulle.
+
+Pour que la norme soit bien définie sur les classes d’équivalence, elle doit ignorer le point exceptionnel. On pose donc
+
+$$
+\|f\|_\infty
+=
+\operatorname*{ess\,sup}|f|
+=
+\inf\left\{
+M\geq0:
+|f|\leq M\ \text{presque partout}
+\right\}.
+$$
+
+Dans cet exemple,
+
+$$
+\|f\|_\infty=0.
+$$
+
+Le supremum essentiel n’est pas une correction technique ajoutée après coup. Il est imposé par la décision d’identifier les fonctions égales presque partout.
+
+# Lire une singularité avec les espaces $L^p$
+
+Les espaces $L^p$ fournissent un langage précis pour dire qu’une singularité est acceptable ou trop forte.
+
+Considérons sur $(0,1)$
+
+$$
+f(x)=\frac1{x^\alpha},
+\qquad \alpha>0.
+$$
+
+On a
+
+$$
+|f(x)|^p=x^{-\alpha p}.
+$$
+
+Ainsi
+
+$$
+f\in L^p(0,1)
+$$
+
+si et seulement si
+
+$$
+\int_0^1x^{-\alpha p}\,dx<\infty.
+$$
+
+Or
+
+$$
+\int_0^1x^{-\alpha p}\,dx
+=
+\frac1{1-\alpha p}
+$$
+
+lorsque $\alpha p<1$, tandis que l’intégrale diverge lorsque $\alpha p\geq1$.
+
+Nous obtenons donc le critère
+
+$$
+\boxed{
+x^{-\alpha}\in L^p(0,1)
+\quad\Longleftrightarrow\quad
+\alpha p<1.
+}
+$$
+
+Une fonction peut être non bornée tout en appartenant à certains espaces $L^p$.
+
+Par exemple,
+
+$$
+x^{-1/3}\in L^2(0,1),
+$$
+
+car
+
+$$
+\frac13\times2<1,
+$$
+
+mais
+
+$$
+x^{-1/3}\notin L^3(0,1),
+$$
+
+car l’exposant critique vaut alors $1$.
+
+## Singularité locale et décroissance à l’infini
+
+Sur un domaine non borné, une autre question apparaît : la fonction décroît-elle assez vite à l’infini ?
+
+Pour
+
+$$
+f(x)=\frac1{(1+x)^\beta}
+\qquad\text{sur }[0,\infty),
+$$
+
+on trouve
+
+$$
+f\in L^p([0,\infty))
+\quad\Longleftrightarrow\quad
+\beta p>1.
+$$
+
+Les deux critères sont complémentaires :
+
+- près d’une singularité, l’exposant ne doit pas être trop grand ;
+- à l’infini, la décroissance doit être suffisamment rapide.
+
+::: {.callout-tip title="Réflexe utile"}
+Pour décider si une fonction appartient à $L^p$, il faut examiner séparément :
+
+1. ses singularités locales ;
+2. son comportement à l’infini ;
+3. la mesure du domaine.
+
+Une fonction régulière peut ne pas être intégrable parce que le domaine est trop grand. Une fonction non bornée peut être intégrable parce que sa singularité est suffisamment faible.
+:::
+
+# Une norme doit résister à l’addition
+
+Pour qu’une formule mesure réellement une taille, elle doit satisfaire trois propriétés :
+
+$$
+\|f\|\geq0,
+$$
+
+avec égalité seulement pour l’élément nul,
+
+$$
+\|\lambda f\|=|\lambda|\,\|f\|,
+$$
+
+et surtout
+
+$$
+\|f+g\|\leq\|f\|+\|g\|.
+$$
+
+La dernière propriété est l’**inégalité triangulaire**.
+
+Elle exprime une exigence physique simple : l’erreur résultant de deux perturbations ne doit pas être estimée par une quantité supérieure à la somme de leurs tailles séparées.
+
+Pour les normes $L^p$, cette propriété n’est pas évidente. Elle repose sur deux inégalités fondamentales.
+
+# Hölder : contrôler un produit
+
+De nombreuses quantités physiques prennent la forme
+
+$$
+\int_X f(x)g(x)\,d\mu(x).
+$$
+
+On peut y voir :
+
+- le couplage entre un champ et une source ;
+- une moyenne pondérée ;
+- l’action d’un profil de mesure $g$ sur un signal $f$ ;
+- le travail d’une force contre un déplacement ;
+- la comparaison d’une erreur avec une fonction test.
+
+La question est :
+
+> Si $f$ et $g$ sont contrôlées séparément, dans quelles conditions leur produit est-il intégrable ?
+
+## Exposants conjugués
+
+Deux nombres $p,q\in[1,\infty]$ sont dits conjugués lorsque
+
+$$
+\frac1p+\frac1q=1.
+$$
+
+Pour $1<p<\infty$,
+
+$$
+q=\frac p{p-1}.
+$$
+
+Les cas extrêmes sont
+
+$$
+p=1,\quad q=\infty,
+$$
+
+et réciproquement.
+
+## L’inégalité de Hölder
+
+Si $f\in L^p$ et $g\in L^q$, alors
+
+$$
+fg\in L^1
+$$
+
+et
+
+$$
+\boxed{
+\int_X|fg|\,d\mu
+\leq
+\|f\|_p\|g\|_q.
+}
+$$
+
+Hölder dit que $L^q$ fournit exactement la classe naturelle de profils capables de tester continûment les fonctions de $L^p$ par une intégrale.
+
+## Pourquoi les exposants conjugués apparaissent-ils ?
+
+L’origine algébrique est l’inégalité de Young :
+
+$$
+ab
+\leq
+\frac{a^p}{p}
++
+\frac{b^q}{q},
+\qquad
+a,b\geq0,
+$$
+
+lorsque
+
+$$
+\frac1p+\frac1q=1.
+$$
+
+Supposons $f$ et $g$ non nulles, puis normalisons-les :
+
+$$
+F=\frac{|f|}{\|f\|_p},
+\qquad
+G=\frac{|g|}{\|g\|_q}.
+$$
+
+On a
+
+$$
+\int_XF^p\,d\mu=1,
+\qquad
+\int_XG^q\,d\mu=1.
+$$
+
+Young donne point par point
+
+$$
+FG
+\leq
+\frac{F^p}{p}
++
+\frac{G^q}{q}.
+$$
+
+Après intégration,
+
+$$
+\int_XFG\,d\mu
+\leq
+\frac1p+\frac1q
+=1.
+$$
+
+En remultipliant par les normes, on obtient Hölder.
+
+::: {.callout-note title="Le cas $p=q=2$"}
+Lorsque $p=q=2$, Hölder devient l’inégalité de Cauchy–Schwarz :
+
+$$
+\left|
+\int_X\overline f\,g\,d\mu
+\right|
+\leq
+\|f\|_2\|g\|_2.
+$$
+
+Cette symétrie particulière entre les deux facteurs annonce la géométrie propre à $L^2$.
+:::
+
+# Minkowski : additionner les profils
+
+Nous pouvons maintenant justifier l’inégalité triangulaire :
+
+$$
+\boxed{
+\|f+g\|_p
+\leq
+\|f\|_p+\|g\|_p.
+}
+$$
+
+C’est l’inégalité de Minkowski.
+
+Pour $p=1$, elle découle directement de
+
+$$
+|f+g|\leq|f|+|g|.
+$$
+
+Pour $1<p<\infty$, posons
+
+$$
+h=f+g.
+$$
+
+Alors
+
+$$
+\|h\|_p^p
+=
+\int_X|h|^p\,d\mu.
+$$
+
+Comme
+
+$$
+|h|^p
+=
+|h|\,|h|^{p-1}
+\leq
+|f|\,|h|^{p-1}
++
+|g|\,|h|^{p-1},
+$$
+
+Hölder donne
+
+$$
+\|h\|_p^p
+\leq
+\left(\|f\|_p+\|g\|_p\right)
+\left\||h|^{p-1}\right\|_q.
+$$
+
+Avec
+
+$$
+q=\frac p{p-1},
+$$
+
+on a
+
+$$
+\left\||h|^{p-1}\right\|_q
+=
+\|h\|_p^{p-1}.
+$$
+
+Lorsque $\|h\|_p\neq0$, on peut diviser et obtenir
+
+$$
+\|h\|_p
+\leq
+\|f\|_p+\|g\|_p.
+$$
+
+L’inégalité de Minkowski est donc le résultat qui transforme une intégrale de puissance en une véritable géométrie métrique.
+
+# Définition formelle des espaces $L^p$
+
+Nous pouvons maintenant rassembler les éléments.
+
+Pour $1\leq p<\infty$,
+
+$$
+L^p(X,\mu)
+=
+\left\{
+f:X\to\mathbb K
+\text{ mesurable}:
+\int_X|f|^p\,d\mu<\infty
+\right\}
+\big/\sim,
+$$
+
+où $\mathbb K=\mathbb R$ ou $\mathbb C$ et
+
+$$
+f\sim g
+\quad\Longleftrightarrow\quad
+f=g\quad\mu\text{-presque partout}.
+$$
+
+La norme est
+
+$$
+\|f\|_p
+=
+\left(
+\int_X|f|^p\,d\mu
+\right)^{1/p}.
+$$
+
+Pour $p=\infty$,
+
+$$
+L^\infty(X,\mu)
+=
+\left\{
+f:X\to\mathbb K
+\text{ mesurable et essentiellement bornée}
+\right\}
+\big/\sim,
+$$
+
+avec
+
+$$
+\|f\|_\infty
+=
+\operatorname*{ess\,sup}|f|.
+$$
+
+Grâce à Minkowski, ces expressions satisfont bien les axiomes d’une norme.
+
+::: {.callout-warning title="Pourquoi commence-t-on à $p=1$ ?"}
+Pour $0<p<1$, la formule
+
+$$
+\left(\int|f|^p\,d\mu\right)^{1/p}
+$$
+
+reste utile, mais elle ne satisfait pas l’inégalité triangulaire ordinaire.
+
+Elle définit une quasi-norme, pas une norme. La géométrie est différente et les outils des espaces de Banach ne s’appliquent plus directement.
+:::
+
+# Les inclusions dépendent de la taille de l’espace
+
+Sur un ensemble de mesure finie, un contrôle par une puissance élevée implique un contrôle par une puissance plus faible.
+
+Si
+
+$$
+1\leq p<q\leq\infty
+$$
+
+et
+
+$$
+\mu(X)<\infty,
+$$
+
+alors
+
+$$
+L^q(X,\mu)\subset L^p(X,\mu).
+$$
+
+Plus précisément,
+
+$$
+\boxed{
+\|f\|_p
+\leq
+\mu(X)^{\frac1p-\frac1q}
+\|f\|_q.
+}
+$$
+
+Pour comprendre l’origine du facteur de volume, écrivons
+
+$$
+\int_X|f|^p\,d\mu
+=
+\int_X|f|^p\cdot1\,d\mu
+$$
+
+et appliquons Hölder avec les exposants
+
+$$
+\frac qp
+\qquad\text{et}\qquad
+\frac q{q-p}.
+$$
+
+## Pourquoi cela peut échouer sur un domaine infini
+
+Sur $\mathbb R$, la fonction
+
+$$
+f(x)=\frac1{1+|x|}
+$$
+
+appartient à $L^2(\mathbb R)$, car son carré décroît comme $|x|^{-2}$, mais elle n’appartient pas à $L^1(\mathbb R)$.
+
+Ainsi,
+
+$$
+L^2(\mathbb R)\not\subset L^1(\mathbb R).
+$$
+
+Réciproquement, on peut construire des fonctions de $L^1(\mathbb R)$ qui ne sont pas dans $L^2(\mathbb R)$ en utilisant des pics hauts et très étroits.
+
+Il n’existe donc pas d’inclusion générale entre $L^p$ et $L^q$ sur un espace de mesure infinie.
+
+::: {.callout-warning title="Un piège de contexte"}
+L’affirmation
+
+$$
+q>p\Longrightarrow L^q\subset L^p
+$$
+
+n’est vraie que sous des hypothèses supplémentaires, notamment lorsque la mesure totale de l’espace est finie.
+
+Toujours préciser le domaine et la mesure.
+:::
+
+# Une approximation cohérente doit-elle avoir une limite ?
+
+Les normes permettent de dire que deux approximations sont proches. Elles permettent aussi de définir une suite de Cauchy.
+
+Une suite $(f_n)$ est de Cauchy dans $L^p$ si
+
+$$
+\forall\varepsilon>0,
+\quad
+\exists N,
+\quad
+m,n\geq N
+\Longrightarrow
+\|f_n-f_m\|_p<\varepsilon.
+$$
+
+Les termes finissent par devenir arbitrairement proches les uns des autres.
+
+Mais cela ne garantit pas, dans un espace quelconque, qu’ils convergent vers un élément de cet espace.
+
+Les nombres rationnels fournissent l’exemple classique : une suite rationnelle peut être de Cauchy tout en convergeant vers $\sqrt2$, qui n’est pas rationnel.
+
+Le même problème se pose pour les espaces de fonctions.
+
+# Un espace de fonctions peut manquer de limites
+
+Considérons l’espace $C([0,1])$ des fonctions continues, mais mesurons les distances avec la norme $L^p$.
+
+Définissons une suite continue $u_n$ par
+
+$$
+u_n(x)=
+\begin{cases}
+0,
+&x\leq\frac12,\\[4pt]
+n\left(x-\frac12\right),
+&\frac12<x<\frac12+\frac1n,\\[4pt]
+1,
+&x\geq\frac12+\frac1n.
+\end{cases}
+$$
+
+Ces fonctions approchent la fonction en escalier
+
+$$
+u(x)=
+\begin{cases}
+0,&x\leq\frac12,\\[4pt]
+1,&x>\frac12.
+\end{cases}
+$$
+
+La différence $|u_n-u|$ est bornée par $1$ et n’est non nulle que sur un intervalle de longueur $1/n$. Par conséquent,
+
+$$
+\|u_n-u\|_p
+\leq
+n^{-1/p}
+\longrightarrow0.
+$$
+
+La suite $(u_n)$ est donc de Cauchy pour la norme $L^p$. Pourtant, sa limite naturelle n’est pas continue.
+
+L’espace $C([0,1])$, muni de la norme $L^p$, ne contient pas toutes les limites de ses suites de Cauchy. Il n’est pas complet pour cette norme.
+
+Le problème n’est pas que les approximations soient mauvaises. C’est l’espace choisi qui est trop étroit.
+
+# La complétude de $L^p$
+
+Un espace vectoriel normé dans lequel toute suite de Cauchy converge est appelé **espace de Banach**.
+
+Le théorème fondamental est :
+
+::: {.callout-important title="Théorème de Riesz–Fischer"}
+Pour tout espace mesuré $(X,\mathcal A,\mu)$ et tout
+
+$$
+1\leq p\leq\infty,
+$$
+
+l’espace $L^p(X,\mu)$ est complet.
+
+Autrement dit, tout $L^p$ est un espace de Banach.
+:::
+
+Cette propriété est essentielle pour la physique mathématique.
+
+Une méthode numérique, une procédure variationnelle ou une suite d’approximations peut produire des fonctions de plus en plus proches sans fournir immédiatement une formule pour la limite. La complétude garantit que, si la suite est de Cauchy dans la norme choisie, l’objet limite appartient encore à l’espace.
+
+> **La complétude empêche une approximation cohérente de tomber hors de l’univers mathématique dans lequel on travaille.**
+
+## Idée de la preuve pour $1\leq p<\infty$
+
+Soit $(f_n)$ une suite de Cauchy dans $L^p$. On peut extraire une sous-suite $(f_{n_k})$ telle que
+
+$$
+\|f_{n_{k+1}}-f_{n_k}\|_p
+\leq
+2^{-k}.
+$$
+
+Posons
+
+$$
+g_k=f_{n_{k+1}}-f_{n_k}.
+$$
+
+Alors
+
+$$
+\sum_{k=1}^{\infty}\|g_k\|_p<\infty.
+$$
+
+Minkowski montre que les sommes partielles
+
+$$
+\sum_{k=1}^{N}|g_k|
+$$
+
+restent contrôlées dans $L^p$. À la limite, la série
+
+$$
+\sum_{k=1}^{\infty}|g_k(x)|
+$$
+
+est finie pour presque tout $x$.
+
+La série télescopique
+
+$$
+f_{n_1}(x)+\sum_{k=1}^{\infty}g_k(x)
+$$
+
+définit donc presque partout une fonction $f$. On montre ensuite que
+
+$$
+f_{n_k}\longrightarrow f
+\quad\text{dans }L^p.
+$$
+
+Enfin, puisque la suite initiale est de Cauchy, toute la suite converge vers le même $f$.
+
+Cette preuve révèle le rôle de la mesure : elle permet de transformer un contrôle global en convergence presque partout d’une sous-suite convenablement choisie.
+
+# Approcher sans perdre l’objet limite
+
+La complétude garantit l’existence des limites. Une autre propriété rend les espaces $L^p$ maniables : on peut approcher leurs éléments par des fonctions simples.
+
+Pour $1\leq p<\infty$, les fonctions simples intégrables sont denses dans $L^p$. Cela signifie que pour tout $f\in L^p$ et tout $\varepsilon>0$, il existe une fonction
+
+$$
+s=\sum_{k=1}^{N}a_k\mathbf 1_{A_k}
+$$
+
+telle que
+
+$$
+\|f-s\|_p<\varepsilon.
+$$
+
+Sur des domaines usuels de $\mathbb R^d$, on peut ensuite approcher par des fonctions en escalier, puis par des fonctions régulières à support compact.
+
+Cette densité explique pourquoi les histogrammes, les maillages et les discrétisations sont si utiles : ils ne reproduisent pas chaque valeur ponctuelle, mais peuvent devenir arbitrairement précis dans une norme adaptée.
+
+::: {.callout-note title="Approximation et complétude jouent des rôles opposés"}
+- La densité dit que des objets simples peuvent approcher les objets compliqués.
+- La complétude dit que les limites de ces approximations existent dans l’espace.
+
+L’une permet de calculer ; l’autre garantit que le calcul ne vise pas un objet absent.
+:::
+
+# Pourquoi $L^2$ est différent
+
+Tous les espaces $L^p$ sont des espaces de Banach. Mais $L^2$ possède une structure supplémentaire.
+
+On peut y définir
+
+$$
+\langle f,g\rangle
+=
+\int_X\overline{f(x)}\,g(x)\,d\mu(x),
+$$
+
+et la norme vérifie
+
+$$
+\|f\|_2^2
+=
+\langle f,f\rangle.
+$$
+
+La norme provient donc d’un produit scalaire.
+
+Cela permet de parler d’orthogonalité, d’angles, de projections et de meilleure approximation, comme dans la géométrie euclidienne.
+
+## Comment reconnaître une norme issue d’un produit scalaire ?
+
+Toute norme provenant d’un produit scalaire satisfait l’identité du parallélogramme :
+
+$$
+\|f+g\|^2+\|f-g\|^2
+=
+2\|f\|^2+2\|g\|^2.
+$$
+
+Regardons l’espace à deux points, qui revient à $\mathbb R^2$ muni de la norme
+
+$$
+\|(x_1,x_2)\|_p
+=
+\left(|x_1|^p+|x_2|^p\right)^{1/p}.
+$$
+
+Avec
+
+$$
+e_1=(1,0),
+\qquad
+e_2=(0,1),
+$$
+
+on obtient
+
+$$
+\|e_1+e_2\|_p
+=
+\|e_1-e_2\|_p
+=
+2^{1/p}.
+$$
+
+Le membre de gauche de l’identité du parallélogramme vaut donc
+
+$$
+2^{1+2/p},
+$$
+
+tandis que le membre de droite vaut
+
+$$
+4.
+$$
+
+L’égalité n’a lieu que pour
+
+$$
+p=2.
+$$
+
+Cette singularité géométrique explique pourquoi $L^2$ joue un rôle central en mécanique quantique, en théorie spectrale, dans les problèmes de projection et dans de nombreuses théories de l’énergie.
+
+Nous n’exploiterons pas encore cette structure ici. Elle sera le sujet du carnet suivant.
+
+# Pourquoi ces espaces sont apparus historiquement
+
+## Mesurer les erreurs avant de construire les espaces
+
+Bien avant la notation $L^p$, les scientifiques devaient comparer des observations et des modèles.
+
+Au début du XIXe siècle, la méthode des moindres carrés systématise l’idée de minimiser une somme d’erreurs quadratiques :
+
+$$
+\sum_{k=1}^{N}|e_k|^2.
+$$
+
+Le carré possède plusieurs avantages : il empêche les compensations de signe, pénalise les grandes erreurs et conduit à des équations différentiables faciles à traiter.
+
+Mais il ne s’agit pas de l’unique choix possible. Minimiser une somme de valeurs absolues,
+
+$$
+\sum_{k=1}^{N}|e_k|,
+$$
+
+rend l’ajustement moins sensible aux erreurs extrêmes. Les différences modernes entre régression quadratique et méthodes robustes prolongent ce choix ancien entre géométries de l’erreur.
+
+## Hölder et Minkowski : rendre les puissances compatibles avec la géométrie
+
+À la fin du XIXe siècle, les inégalités associées aux noms de Hölder et Minkowski clarifient la manière dont les puissances moyennes se comportent sous les produits et les sommes.
+
+Hölder fournit le contrôle des couplages :
+
+$$
+\int|fg|
+\leq
+\|f\|_p\|g\|_q.
+$$
+
+Minkowski fournit l’inégalité triangulaire :
+
+$$
+\|f+g\|_p
+\leq
+\|f\|_p+\|g\|_p.
+$$
+
+Ces résultats montrent que les intégrales de puissances ne sont pas seulement des quantités utiles : elles organisent une véritable géométrie des fonctions.
+
+## Lebesgue : donner à ces espaces leur domaine naturel
+
+L’intégrale de Lebesgue rend les espaces $L^p$ stables sous des limites beaucoup plus générales que ne le permet l’intégrale classique.
+
+La notion d’égalité presque partout devient alors structurelle. Elle ne signifie pas que l’on néglige arbitrairement certains points ; elle signifie que l’espace est construit à partir des informations effectivement visibles par l’intégrale.
+
+## Riesz et Fischer : découvrir la complétude
+
+Au début du XXe siècle, les travaux de Frigyes Riesz et Ernst Fischer montrent que les espaces quadratiques possèdent la propriété décisive de complétude. Les approximations convergentes en moyenne quadratique ont une limite dans le même univers.
+
+Cette idée s’étend ensuite à la famille des espaces $L^p$.
+
+## Banach : abstraire la structure commune
+
+Dans les années 1920 et 1930, Stefan Banach isole la notion générale d’espace vectoriel normé complet.
+
+Les espaces $L^p$ deviennent alors des exemples centraux d’une théorie plus vaste : l’analyse fonctionnelle. Une grande diversité de problèmes — équations, approximation, optimisation, mécanique quantique — peut être étudiée à partir de la même structure abstraite.
+
+::: {.callout-note title="Le mouvement historique"}
+Le chemin n’a pas été
+
+$$
+\text{définition abstraite}
+\longrightarrow
+\text{applications}.
+$$
+
+Il a plutôt été
+
+$$
+\text{mesurer des erreurs}
+\longrightarrow
+\text{contrôler sommes et produits}
+\longrightarrow
+\text{absorber les limites}
+\longrightarrow
+\text{reconnaître une structure générale}.
+$$
+:::
+
+# Pièges fréquents
+
+::: {.callout-warning title="1. Confondre $\int f$ et $\|f\|_1$"}
+L’intégrale
+
+$$
+\int f\,d\mu
+$$
+
+peut contenir des compensations entre valeurs positives et négatives.
+
+La norme est
+
+$$
+\|f\|_1=\int|f|\,d\mu.
+$$
+:::
+
+::: {.callout-warning title="2. Oublier les classes d’équivalence"}
+Dans $L^p$, deux fonctions égales presque partout représentent le même élément.
+
+Une propriété portant sur la valeur en un point n’est donc généralement pas une propriété de l’élément de $L^p$.
+:::
+
+::: {.callout-warning title="3. Remplacer le supremum essentiel par le supremum ordinaire"}
+La norme $L^\infty$ doit être invariante lorsque l’on modifie une fonction sur un ensemble de mesure nulle.
+
+C’est pourquoi elle utilise le supremum essentiel.
+:::
+
+::: {.callout-warning title="4. Croire que $q>p$ implique toujours $L^q\subset L^p$"}
+Cette inclusion est vraie sur un espace de mesure finie, mais elle peut échouer sur $\mathbb R^d$ ou sur tout espace de mesure infinie.
+:::
+
+::: {.callout-warning title="5. Dire qu’une fonction non bornée n’appartient à aucun $L^p$"}
+Une singularité peut être intégrable.
+
+La fonction $x^{-\alpha}$ appartient à $L^p(0,1)$ dès que $\alpha p<1$.
+:::
+
+::: {.callout-warning title="6. Utiliser $0<p<1$ comme si l’on avait une norme"}
+Pour $p<1$, l’inégalité triangulaire ordinaire échoue. On obtient une quasi-norme et une géométrie différente.
+:::
+
+::: {.callout-warning title="7. Confondre complétude et compacité"}
+La complétude affirme que les suites de Cauchy convergent.
+
+La compacité affirme, grossièrement, que toute suite possède une sous-suite convergente. C’est une propriété beaucoup plus forte, et les boules fermées de $L^p$ ne sont généralement pas compactes en dimension infinie.
+:::
+
+# Mini-lab : quand les normes ne donnent pas le même verdict
+
+Le premier graphique représente l’erreur localisée et l’erreur diffuse étudiées au début de la fiche.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0.0, 1.0, 2000)
+
+e_localisee = np.where(x <= 1.0 / 25.0, 1.0, 0.0)
+e_diffuse = np.full_like(x, 0.1)
+
+plt.figure(figsize=(8, 4))
+plt.plot(x, e_localisee, label="erreur localisée")
+plt.plot(x, e_diffuse, label="erreur diffuse")
+plt.xlabel("x")
+plt.ylabel("amplitude de l’erreur")
+plt.title("Deux profils d’erreur")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+Le second graphique montre comment la norme de l’erreur localisée varie avec $p$ :
+
+$$
+\|e_{\mathrm{loc}}\|_p
+=
+\left(\frac1{25}\right)^{1/p}.
+$$
+
+La norme de l’erreur diffuse reste égale à $0{,}1$ pour tout $p$, puisque le domaine a une mesure égale à $1$.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+p = np.linspace(1.0, 20.0, 500)
+
+norme_localisee = (1.0 / 25.0) ** (1.0 / p)
+norme_diffuse = np.full_like(p, 0.1)
+
+plt.figure(figsize=(8, 4))
+plt.plot(p, norme_localisee, label=r"$\|e_{\mathrm{loc}}\|_p$")
+plt.plot(p, norme_diffuse, label=r"$\|e_{\mathrm{diff}}\|_p$")
+plt.xlabel("p")
+plt.ylabel(r"norme $L^p$")
+plt.title("La sensibilité aux pics augmente avec p")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
+Pour $p=1$, l’erreur localisée est jugée plus petite :
+
+$$
+0{,}04<0{,}1.
+$$
+
+Dès que $p$ augmente suffisamment, le pic devient dominant et l’erreur diffuse est jugée meilleure.
+
+Le graphique ne désigne pas une norme correcte et une norme incorrecte. Il montre que le verdict dépend de la question posée.
+
+# Ce qu’il faut retenir
+
+Une intégrale peut devenir une notion de taille :
+
+$$
+\|f\|_p
+=
+\left(
+\int|f|^p\,d\mu
+\right)^{1/p}.
+$$
+
+Cette taille transforme les fonctions mesurables en espaces géométriques.
+
+- $L^1$ contrôle une quantité totale.
+- Les valeurs plus grandes de $p$ pénalisent davantage les pics.
+- $L^\infty$ contrôle la pire amplitude, hors ensembles négligeables.
+- Les éléments de $L^p$ sont des classes de fonctions égales presque partout.
+- Hölder rend les produits et les couplages contrôlables.
+- Minkowski garantit l’inégalité triangulaire.
+- La complétude de $L^p$ assure que les suites d’approximations cohérentes possèdent une limite dans l’espace.
+- $L^2$ est exceptionnel parce que sa norme provient d’un produit scalaire.
+
+> **Choisir un espace $L^p$, c’est choisir quelle forme d’erreur doit rester petite et quelles opérations doivent rester continues.**
+
+# Vers les autres fiches
+
+Cette fiche prolonge directement :
+
+- [Passer à la limite](Convergences_en_analyse.qmd), où plusieurs notions de convergence ont été distinguées ;
+- [Mesurer avant d’intégrer](Mesure_et_integration.qmd), qui construit la mesure et l’intégrale de Lebesgue.
+
+Elle mène naturellement vers :
+
+- [Pourquoi $L^2$ est un espace de Hilbert](Espace_L2.qmd), pour introduire produit scalaire, orthogonalité, projection et bases ;
+- **Le dual et les observables linéaires**, où Hölder devient le point de départ de la dualité entre $L^p$ et $L^q$ ;
+- **Les distributions**, qui élargissent encore la notion d’objet limite ;
+- **Dérivées faibles et espaces de Sobolev**, où l’on ajoute aux normes $L^p$ le contrôle des dérivées ;
+- **Méthodes variationnelles**, où complétude, convexité et semi-continuité permettent de construire des solutions.
+
+::: {.callout-tip title="Question à emporter"}
+Face à une approximation $g$ d’un profil $f$, ne demandez pas seulement :
+
+> Quelle est l’erreur ?
+
+Demandez :
+
+> **Quelle opération physique doit être peu sensible à cette erreur ?**
+
+La réponse indique souvent la norme pertinente.
+:::
+
+# Sources et prolongements
+
+- H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*.
+- E. M. Stein et R. Shakarchi, *Real Analysis: Measure Theory, Integration, and Hilbert Spaces*.
+- W. Rudin, *Real and Complex Analysis*.
+- F. Riesz et B. Sz.-Nagy, *Functional Analysis*.
+- S. Banach, *Théorie des opérations linéaires*, 1932.

@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Pourquoi l’intégration doit commencer par une théorie de la taille des ensembles, et comment la mesure rend légitimes les passages à la limite de la physique.">
+
+<title>Mesurer avant d’intégrer – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#la-grandeur-physique-vient-avant-la-fonction" id="toc-la-grandeur-physique-vient-avant-la-fonction" class="nav-link active" data-scroll-target="#la-grandeur-physique-vient-avant-la-fonction">La grandeur physique vient avant la fonction</a>
+  <ul class="collapse">
+  <li><a href="#une-mesure-expérimentale-est-toujours-régionale" id="toc-une-mesure-expérimentale-est-toujours-régionale" class="nav-link" data-scroll-target="#une-mesure-expérimentale-est-toujours-régionale">Une mesure expérimentale est toujours régionale</a></li>
+  </ul></li>
+  <li><a href="#premier-obstacle-une-quantité-peut-se-concentrer" id="toc-premier-obstacle-une-quantité-peut-se-concentrer" class="nav-link" data-scroll-target="#premier-obstacle-une-quantité-peut-se-concentrer">Premier obstacle : une quantité peut se concentrer</a>
+  <ul class="collapse">
+  <li><a href="#le-problème-nest-pas-seulement-dintégrer-des-fonctions-irrégulières" id="toc-le-problème-nest-pas-seulement-dintégrer-des-fonctions-irrégulières" class="nav-link" data-scroll-target="#le-problème-nest-pas-seulement-dintégrer-des-fonctions-irrégulières">Le problème n’est pas seulement d’intégrer des fonctions irrégulières</a></li>
+  </ul></li>
+  <li><a href="#avant-dintégrer-mesurer-les-ensembles" id="toc-avant-dintégrer-mesurer-les-ensembles" class="nav-link" data-scroll-target="#avant-dintégrer-mesurer-les-ensembles">Avant d’intégrer : mesurer les ensembles</a>
+  <ul class="collapse">
+  <li><a href="#une-région-vide-ne-contient-rien" id="toc-une-région-vide-ne-contient-rien" class="nav-link" data-scroll-target="#une-région-vide-ne-contient-rien">Une région vide ne contient rien</a></li>
+  <li><a href="#une-taille-ne-peut-pas-être-négative" id="toc-une-taille-ne-peut-pas-être-négative" class="nav-link" data-scroll-target="#une-taille-ne-peut-pas-être-négative">Une taille ne peut pas être négative</a></li>
+  <li><a href="#les-contributions-de-régions-disjointes-sadditionnent" id="toc-les-contributions-de-régions-disjointes-sadditionnent" class="nav-link" data-scroll-target="#les-contributions-de-régions-disjointes-sadditionnent">Les contributions de régions disjointes s’additionnent</a></li>
+  <li><a href="#pourquoi-ladditivité-dénombrable-est-elle-nécessaire" id="toc-pourquoi-ladditivité-dénombrable-est-elle-nécessaire" class="nav-link" data-scroll-target="#pourquoi-ladditivité-dénombrable-est-elle-nécessaire">Pourquoi l’additivité dénombrable est-elle nécessaire ?</a></li>
+  </ul></li>
+  <li><a href="#quels-ensembles-avons-nous-le-droit-de-mesurer" id="toc-quels-ensembles-avons-nous-le-droit-de-mesurer" class="nav-link" data-scroll-target="#quels-ensembles-avons-nous-le-droit-de-mesurer">Quels ensembles avons-nous le droit de mesurer ?</a>
+  <ul class="collapse">
+  <li><a href="#les-questions-expérimentales-doivent-être-stables" id="toc-les-questions-expérimentales-doivent-être-stables" class="nav-link" data-scroll-target="#les-questions-expérimentales-doivent-être-stables">Les questions expérimentales doivent être stables</a></li>
+  <li><a href="#les-boréliens" id="toc-les-boréliens" class="nav-link" data-scroll-target="#les-boréliens">Les boréliens</a></li>
+  </ul></li>
+  <li><a href="#la-définition-dune-mesure" id="toc-la-définition-dune-mesure" class="nav-link" data-scroll-target="#la-définition-dune-mesure">La définition d’une mesure</a></li>
+  <li><a href="#une-même-structure-pour-plusieurs-grandeurs-physiques" id="toc-une-même-structure-pour-plusieurs-grandeurs-physiques" class="nav-link" data-scroll-target="#une-même-structure-pour-plusieurs-grandeurs-physiques">Une même structure pour plusieurs grandeurs physiques</a>
+  <ul class="collapse">
+  <li><a href="#la-mesure-de-lebesgue-longueur-aire-et-volume" id="toc-la-mesure-de-lebesgue-longueur-aire-et-volume" class="nav-link" data-scroll-target="#la-mesure-de-lebesgue-longueur-aire-et-volume">La mesure de Lebesgue : longueur, aire et volume</a></li>
+  <li><a href="#la-mesure-de-comptage" id="toc-la-mesure-de-comptage" class="nav-link" data-scroll-target="#la-mesure-de-comptage">La mesure de comptage</a></li>
+  <li><a href="#une-mesure-pondérée-par-une-densité" id="toc-une-mesure-pondérée-par-une-densité" class="nav-link" data-scroll-target="#une-mesure-pondérée-par-une-densité">Une mesure pondérée par une densité</a></li>
+  <li><a href="#la-mesure-de-dirac-une-quantité-ponctuelle" id="toc-la-mesure-de-dirac-une-quantité-ponctuelle" class="nav-link" data-scroll-target="#la-mesure-de-dirac-une-quantité-ponctuelle">La mesure de Dirac : une quantité ponctuelle</a></li>
+  <li><a href="#une-mesure-de-probabilité" id="toc-une-mesure-de-probabilité" class="nav-link" data-scroll-target="#une-mesure-de-probabilité">Une mesure de probabilité</a></li>
+  </ul></li>
+  <li><a href="#ensembles-négligeables-et-égalité-presque-partout" id="toc-ensembles-négligeables-et-égalité-presque-partout" class="nav-link" data-scroll-target="#ensembles-négligeables-et-égalité-presque-partout">Ensembles négligeables et égalité presque partout</a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-ignorer-des-points-peut-être-légitime" id="toc-pourquoi-ignorer-des-points-peut-être-légitime" class="nav-link" data-scroll-target="#pourquoi-ignorer-des-points-peut-être-légitime">Pourquoi ignorer des points peut être légitime</a></li>
+  <li><a href="#attention-négligeable-ne-signifie-pas-impossible" id="toc-attention-négligeable-ne-signifie-pas-impossible" class="nav-link" data-scroll-target="#attention-négligeable-ne-signifie-pas-impossible">Attention : négligeable ne signifie pas impossible</a></li>
+  </ul></li>
+  <li><a href="#quelles-fonctions-peut-on-intégrer" id="toc-quelles-fonctions-peut-on-intégrer" class="nav-link" data-scroll-target="#quelles-fonctions-peut-on-intégrer">Quelles fonctions peut-on intégrer ?</a>
+  <ul class="collapse">
+  <li><a href="#définition-dune-fonction-mesurable" id="toc-définition-dune-fonction-mesurable" class="nav-link" data-scroll-target="#définition-dune-fonction-mesurable">Définition d’une fonction mesurable</a></li>
+  <li><a href="#quelques-faits-rassurants" id="toc-quelques-faits-rassurants" class="nav-link" data-scroll-target="#quelques-faits-rassurants">Quelques faits rassurants</a></li>
+  </ul></li>
+  <li><a href="#construire-lintégrale-par-étapes" id="toc-construire-lintégrale-par-étapes" class="nav-link" data-scroll-target="#construire-lintégrale-par-étapes">Construire l’intégrale par étapes</a>
+  <ul class="collapse">
+  <li><a href="#les-fonctions-indicatrices-intégrer-cest-mesurer" id="toc-les-fonctions-indicatrices-intégrer-cest-mesurer" class="nav-link" data-scroll-target="#les-fonctions-indicatrices-intégrer-cest-mesurer">Les fonctions indicatrices : intégrer, c’est mesurer</a></li>
+  <li><a href="#les-fonctions-simples-additionner-des-couches-homogènes" id="toc-les-fonctions-simples-additionner-des-couches-homogènes" class="nav-link" data-scroll-target="#les-fonctions-simples-additionner-des-couches-homogènes">Les fonctions simples : additionner des couches homogènes</a>
+  <ul class="collapse">
+  <li><a href="#exemple-travaillé-une-tige-composite" id="toc-exemple-travaillé-une-tige-composite" class="nav-link" data-scroll-target="#exemple-travaillé-une-tige-composite">Exemple travaillé : une tige composite</a></li>
+  </ul></li>
+  <li><a href="#les-fonctions-positives-approcher-par-en-dessous" id="toc-les-fonctions-positives-approcher-par-en-dessous" class="nav-link" data-scroll-target="#les-fonctions-positives-approcher-par-en-dessous">Les fonctions positives : approcher par en dessous</a></li>
+  <li><a href="#les-fonctions-signées-et-complexes" id="toc-les-fonctions-signées-et-complexes" class="nav-link" data-scroll-target="#les-fonctions-signées-et-complexes">Les fonctions signées et complexes</a></li>
+  </ul></li>
+  <li><a href="#riemann-et-lebesgue-deux-organisations-du-même-calcul" id="toc-riemann-et-lebesgue-deux-organisations-du-même-calcul" class="nav-link" data-scroll-target="#riemann-et-lebesgue-deux-organisations-du-même-calcul">Riemann et Lebesgue : deux organisations du même calcul</a>
+  <ul class="collapse">
+  <li><a href="#le-découpage-de-riemann" id="toc-le-découpage-de-riemann" class="nav-link" data-scroll-target="#le-découpage-de-riemann">Le découpage de Riemann</a></li>
+  <li><a href="#le-découpage-de-lebesgue" id="toc-le-découpage-de-lebesgue" class="nav-link" data-scroll-target="#le-découpage-de-lebesgue">Le découpage de Lebesgue</a></li>
+  <li><a href="#lebesgue-ne-remplace-pas-riemann-dans-les-cas-réguliers" id="toc-lebesgue-ne-remplace-pas-riemann-dans-les-cas-réguliers" class="nav-link" data-scroll-target="#lebesgue-ne-remplace-pas-riemann-dans-les-cas-réguliers">Lebesgue ne remplace pas Riemann dans les cas réguliers</a></li>
+  </ul></li>
+  <li><a href="#un-test-extrême-la-fonction-de-dirichlet" id="toc-un-test-extrême-la-fonction-de-dirichlet" class="nav-link" data-scroll-target="#un-test-extrême-la-fonction-de-dirichlet">Un test extrême : la fonction de Dirichlet</a></li>
+  <li><a href="#intégrer-par-rapport-à-une-mesure-générale" id="toc-intégrer-par-rapport-à-une-mesure-générale" class="nav-link" data-scroll-target="#intégrer-par-rapport-à-une-mesure-générale">Intégrer par rapport à une mesure générale</a></li>
+  <li><a href="#les-théorèmes-de-convergence-deviennent-lisibles" id="toc-les-théorèmes-de-convergence-deviennent-lisibles" class="nav-link" data-scroll-target="#les-théorèmes-de-convergence-deviennent-lisibles">Les théorèmes de convergence deviennent lisibles</a>
+  <ul class="collapse">
+  <li><a href="#convergence-monotone-ajouter-sans-jamais-retirer" id="toc-convergence-monotone-ajouter-sans-jamais-retirer" class="nav-link" data-scroll-target="#convergence-monotone-ajouter-sans-jamais-retirer">Convergence monotone : ajouter sans jamais retirer</a></li>
+  <li><a href="#le-lemme-de-fatou-ce-qui-subsiste-sans-domination" id="toc-le-lemme-de-fatou-ce-qui-subsiste-sans-domination" class="nav-link" data-scroll-target="#le-lemme-de-fatou-ce-qui-subsiste-sans-domination">Le lemme de Fatou : ce qui subsiste sans domination</a></li>
+  <li><a href="#convergence-dominée-empêcher-les-pics-incontrôlés" id="toc-convergence-dominée-empêcher-les-pics-incontrôlés" class="nav-link" data-scroll-target="#convergence-dominée-empêcher-les-pics-incontrôlés">Convergence dominée : empêcher les pics incontrôlés</a>
+  <ul class="collapse">
+  <li><a href="#une-propriété-physique-de-lintégrabilité" id="toc-une-propriété-physique-de-lintégrabilité" class="nav-link" data-scroll-target="#une-propriété-physique-de-lintégrabilité">Une propriété physique de l’intégrabilité</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#exemple-travaillé-des-histogrammes-aux-densités" id="toc-exemple-travaillé-des-histogrammes-aux-densités" class="nav-link" data-scroll-target="#exemple-travaillé-des-histogrammes-aux-densités">Exemple travaillé : des histogrammes aux densités</a></li>
+  <li><a href="#ce-que-la-mesure-rend-possible-au-delà-de-la-droite-réelle" id="toc-ce-que-la-mesure-rend-possible-au-delà-de-la-droite-réelle" class="nav-link" data-scroll-target="#ce-que-la-mesure-rend-possible-au-delà-de-la-droite-réelle">Ce que la mesure rend possible au-delà de la droite réelle</a></li>
+  <li><a href="#pourquoi-cette-théorie-est-apparue-historiquement" id="toc-pourquoi-cette-théorie-est-apparue-historiquement" class="nav-link" data-scroll-target="#pourquoi-cette-théorie-est-apparue-historiquement">Pourquoi cette théorie est apparue historiquement</a>
+  <ul class="collapse">
+  <li><a href="#des-aires-aux-sommes-infinies" id="toc-des-aires-aux-sommes-infinies" class="nav-link" data-scroll-target="#des-aires-aux-sommes-infinies">Des aires aux sommes infinies</a></li>
+  <li><a href="#riemann-intégrer-par-subdivisions-du-domaine" id="toc-riemann-intégrer-par-subdivisions-du-domaine" class="nav-link" data-scroll-target="#riemann-intégrer-par-subdivisions-du-domaine">Riemann : intégrer par subdivisions du domaine</a></li>
+  <li><a href="#jordan-et-la-mesure-des-ensembles" id="toc-jordan-et-la-mesure-des-ensembles" class="nav-link" data-scroll-target="#jordan-et-la-mesure-des-ensembles">Jordan et la mesure des ensembles</a></li>
+  <li><a href="#borel-organiser-les-ensembles-par-opérations-dénombrables" id="toc-borel-organiser-les-ensembles-par-opérations-dénombrables" class="nav-link" data-scroll-target="#borel-organiser-les-ensembles-par-opérations-dénombrables">Borel : organiser les ensembles par opérations dénombrables</a></li>
+  <li><a href="#lebesgue-reconstruire-lintégrale-à-partir-de-la-mesure" id="toc-lebesgue-reconstruire-lintégrale-à-partir-de-la-mesure" class="nav-link" data-scroll-target="#lebesgue-reconstruire-lintégrale-à-partir-de-la-mesure">Lebesgue : reconstruire l’intégrale à partir de la mesure</a></li>
+  <li><a href="#radon-et-lintégration-par-rapport-à-des-mesures-générales" id="toc-radon-et-lintégration-par-rapport-à-des-mesures-générales" class="nav-link" data-scroll-target="#radon-et-lintégration-par-rapport-à-des-mesures-générales">Radon et l’intégration par rapport à des mesures générales</a></li>
+  <li><a href="#kolmogorov-les-probabilités-deviennent-une-théorie-de-la-mesure" id="toc-kolmogorov-les-probabilités-deviennent-une-théorie-de-la-mesure" class="nav-link" data-scroll-target="#kolmogorov-les-probabilités-deviennent-une-théorie-de-la-mesure">Kolmogorov : les probabilités deviennent une théorie de la mesure</a></li>
+  </ul></li>
+  <li><a href="#pièges-fréquents" id="toc-pièges-fréquents" class="nav-link" data-scroll-target="#pièges-fréquents">Pièges fréquents</a></li>
+  <li><a href="#mini-lab-construire-une-intégrale-par-fonctions-simples" id="toc-mini-lab-construire-une-intégrale-par-fonctions-simples" class="nav-link" data-scroll-target="#mini-lab-construire-une-intégrale-par-fonctions-simples">Mini-lab : construire une intégrale par fonctions simples</a></li>
+  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">Ce qu’il faut retenir</a></li>
+  <li><a href="#vers-les-autres-fiches" id="toc-vers-les-autres-fiches" class="nav-link" data-scroll-target="#vers-les-autres-fiches">Vers les autres fiches</a></li>
+  <li><a href="#sources-et-prolongements" id="toc-sources-et-prolongements" class="nav-link" data-scroll-target="#sources-et-prolongements">Sources et prolongements</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mesurer avant d’intégrer</h1>
+<p class="subtitle lead">De la quantité répartie à l’intégrale de Lebesgue</p>
+</div>
+
+<div>
+  <div class="description">
+    Pourquoi l’intégration doit commencer par une théorie de la taille des ensembles, et comment la mesure rend légitimes les passages à la limite de la physique.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/index.html" class="nav-return">← Retour au cours</a></p>
+<div class="hero-block">
+<p>Une densité n’est jamais observée point par point. On mesure une masse dans une région, une charge recueillie par un détecteur, une énergie contenue dans un volume ou une probabilité associée à un ensemble d’états.</p>
+<p>Avant de demander comment intégrer une fonction, il faut donc poser une question plus primitive :</p>
+<blockquote class="blockquote">
+<p><strong>À quels ensembles peut-on attribuer une taille, et quelles règles cette taille doit-elle respecter pour survivre aux découpages et aux passages à la limite ?</strong></p>
+</blockquote>
+</div>
+<section id="la-grandeur-physique-vient-avant-la-fonction" class="level1">
+<h1>La grandeur physique vient avant la fonction</h1>
+<p>Considérons une tige mince occupant l’intervalle <span class="math inline">\([0,L]\)</span>. Sa masse volumique linéique est décrite par une fonction <span class="math inline">\(\rho(x)\)</span>, et sa masse totale par</p>
+<p><span class="math display">\[
+M=\int_0^L \rho(x)\,dx.
+\]</span></p>
+<p>Cette écriture paraît élémentaire. Elle cache pourtant plusieurs choix.</p>
+<p>Que signifie exactement <span class="math inline">\(\rho(x)\)</span> ? Une mesure physique ne donne jamais la masse « au point <span class="math inline">\(x\)</span> ». Elle donne la masse contenue dans une petite région autour de <span class="math inline">\(x\)</span>. Si <span class="math inline">\(I\subset[0,L]\)</span> est un intervalle, l’expérience fournit plutôt une quantité</p>
+<p><span class="math display">\[
+m(I),
+\]</span></p>
+<p>la masse de la portion <span class="math inline">\(I\)</span>.</p>
+<p>La densité est ensuite reconstruite à partir de ces mesures locales. Dans le cas le plus régulier,</p>
+<p><span class="math display">\[
+m(I)=\int_I \rho(x)\,dx.
+\]</span></p>
+<p>Le véritable objet physique n’est donc pas nécessairement la fonction <span class="math inline">\(\rho\)</span> prise isolément. C’est d’abord la règle qui associe à chaque région <span class="math inline">\(A\)</span> la quantité de matière qu’elle contient :</p>
+<p><span class="math display">\[
+A\longmapsto m(A).
+\]</span></p>
+<p>Cette remarque devient décisive dès que la matière n’est pas répartie de manière régulière.</p>
+<section id="une-mesure-expérimentale-est-toujours-régionale" class="level2">
+<h2 class="anchored" data-anchor-id="une-mesure-expérimentale-est-toujours-régionale">Une mesure expérimentale est toujours régionale</h2>
+<p>Imaginons que la tige soit composée de plusieurs matériaux. Sur une première portion, la densité vaut <span class="math inline">\(\rho_1\)</span> ; sur une seconde, elle vaut <span class="math inline">\(\rho_2\)</span> ; une fine couche de colle occupe l’interface. On peut décrire l’ensemble par une fonction constante par morceaux, mais la valeur exacte attribuée aux points de jonction ne change aucune masse mesurable.</p>
+<p>De même :</p>
+<ul>
+<li>un détecteur compte les particules qui entrent dans une certaine fenêtre ;</li>
+<li>un calorimètre mesure une énergie déposée dans une cellule ;</li>
+<li>une caméra enregistre une intensité sur un pixel ;</li>
+<li>un histogramme regroupe les observations dans des classes ;</li>
+<li>une expérience probabiliste attribue une fréquence à un ensemble de résultats.</li>
+</ul>
+<p>Dans tous ces cas, la donnée première est une quantité attachée à une <strong>région</strong>, et non une valeur attachée à un point.</p>
+<p>Cette idée nous éloigne déjà de l’image naïve de « l’aire sous une courbe ». L’intégration devra devenir une méthode générale pour additionner les contributions d’une observable sur des ensembles mesurables.</p>
+</section>
+</section>
+<section id="premier-obstacle-une-quantité-peut-se-concentrer" class="level1">
+<h1>Premier obstacle : une quantité peut se concentrer</h1>
+<p>Reprenons une famille de densités sur <span class="math inline">\([0,1]\)</span> :</p>
+<p><span class="math display">\[
+\rho_n(x)=n\,\mathbf 1_{[0,1/n]}(x).
+\]</span></p>
+<p>La notation <span class="math inline">\(\mathbf 1_A\)</span> désigne la fonction indicatrice de l’ensemble <span class="math inline">\(A\)</span> :</p>
+<p><span class="math display">\[
+\mathbf 1_A(x)=
+\begin{cases}
+1,&amp;x\in A,\\
+0,&amp;x\notin A.
+\end{cases}
+\]</span></p>
+<p>La masse totale de <span class="math inline">\(\rho_n\)</span> vaut</p>
+<p><span class="math display">\[
+\int_0^1\rho_n(x)\,dx
+=
+n\frac1n
+=
+1.
+\]</span></p>
+<p>Lorsque <span class="math inline">\(n\)</span> augmente, toute la masse est comprimée dans une région de plus en plus étroite autour de l’origine. Pour tout point fixé <span class="math inline">\(x&gt;0\)</span>, on a pourtant</p>
+<p><span class="math display">\[
+\rho_n(x)\longrightarrow0.
+\]</span></p>
+<p>La limite point par point est donc nulle presque partout, alors que chaque densité porte une masse totale égale à <span class="math inline">\(1\)</span>.</p>
+<p>La masse n’a pas disparu. Elle s’est concentrée.</p>
+<p>Ce phénomène peut représenter :</p>
+<ul>
+<li>une particule dont la taille est négligée à l’échelle d’observation ;</li>
+<li>une charge localisée sur une électrode très mince ;</li>
+<li>une impulsion mécanique appliquée pendant un temps très court ;</li>
+<li>une source thermique concentrée dans une petite région.</li>
+</ul>
+<p>Une théorie de l’intégration adaptée à la physique doit pouvoir distinguer la disparition d’une quantité de sa concentration.</p>
+<section id="le-problème-nest-pas-seulement-dintégrer-des-fonctions-irrégulières" class="level2">
+<h2 class="anchored" data-anchor-id="le-problème-nest-pas-seulement-dintégrer-des-fonctions-irrégulières">Le problème n’est pas seulement d’intégrer des fonctions irrégulières</h2>
+<p>Il serait trompeur de présenter l’intégrale de Lebesgue comme une simple extension destinée aux fonctions discontinues. L’intégrale de Riemann sait déjà traiter beaucoup de fonctions discontinues, notamment les fonctions constantes par morceaux rencontrées dans les modèles élémentaires.</p>
+<p>La difficulté plus profonde est la suivante :</p>
+<blockquote class="blockquote">
+<p><strong>Comment construire une intégrale assez stable pour être compatible avec les suites d’approximations, les ensembles négligeables et les quantités qui ne sont pas distribuées par une densité ordinaire ?</strong></p>
+</blockquote>
+<p>Pour répondre, il faut cesser de prendre la fonction comme point de départ absolu. Il faut commencer par la taille des ensembles.</p>
+</section>
+</section>
+<section id="avant-dintégrer-mesurer-les-ensembles" class="level1">
+<h1>Avant d’intégrer : mesurer les ensembles</h1>
+<p>Sur la droite, la longueur d’un intervalle est évidente :</p>
+<p><span class="math display">\[
+\ell([a,b])=b-a.
+\]</span></p>
+<p>Dans l’espace, on sait de même attribuer un volume à un pavé. Mais une région physique n’est pas toujours un intervalle ou un pavé. Elle peut être une union de morceaux, le complément d’une zone interdite, une limite d’ensembles de plus en plus fins ou l’ensemble des états satisfaisant une condition expérimentale.</p>
+<p>Nous cherchons donc une application</p>
+<p><span class="math display">\[
+\mu:A\longmapsto\mu(A)
+\]</span></p>
+<p>qui attribue une taille à certains ensembles <span class="math inline">\(A\)</span>.</p>
+<p>Cette taille devra respecter trois idées élémentaires.</p>
+<section id="une-région-vide-ne-contient-rien" class="level2">
+<h2 class="anchored" data-anchor-id="une-région-vide-ne-contient-rien">Une région vide ne contient rien</h2>
+<p>On exige</p>
+<p><span class="math display">\[
+\mu(\varnothing)=0.
+\]</span></p>
+</section>
+<section id="une-taille-ne-peut-pas-être-négative" class="level2">
+<h2 class="anchored" data-anchor-id="une-taille-ne-peut-pas-être-négative">Une taille ne peut pas être négative</h2>
+<p>Pour tout ensemble mesurable <span class="math inline">\(A\)</span>,</p>
+<p><span class="math display">\[
+\mu(A)\geq0.
+\]</span></p>
+</section>
+<section id="les-contributions-de-régions-disjointes-sadditionnent" class="level2">
+<h2 class="anchored" data-anchor-id="les-contributions-de-régions-disjointes-sadditionnent">Les contributions de régions disjointes s’additionnent</h2>
+<p>Si <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span> ne se recouvrent pas, on veut</p>
+<p><span class="math display">\[
+\mu(A\cup B)=\mu(A)+\mu(B).
+\]</span></p>
+<p>Mais la physique et l’analyse utilisent des découpages qui comportent un nombre arbitrairement grand de pièces. Il ne suffit donc pas de demander l’additivité pour deux ou pour un nombre fini d’ensembles.</p>
+<p>Si <span class="math inline">\((A_k)_{k\geq1}\)</span> est une famille d’ensembles deux à deux disjoints, on exige</p>
+<p><span class="math display">\[
+\mu\left(\bigcup_{k=1}^{\infty}A_k\right)
+=
+\sum_{k=1}^{\infty}\mu(A_k).
+\]</span></p>
+<p>Cette propriété est l’<strong>additivité dénombrable</strong>, ou <span class="math inline">\(\sigma\)</span>-additivité.</p>
+</section>
+<section id="pourquoi-ladditivité-dénombrable-est-elle-nécessaire" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-ladditivité-dénombrable-est-elle-nécessaire">Pourquoi l’additivité dénombrable est-elle nécessaire ?</h2>
+<p>Découpons l’intervalle <span class="math inline">\((0,1]\)</span> en morceaux</p>
+<p><span class="math display">\[
+A_k=\left(\frac1{k+1},\frac1k\right].
+\]</span></p>
+<p>Ces ensembles sont deux à deux disjoints et</p>
+<p><span class="math display">\[
+(0,1]=\bigcup_{k=1}^{\infty}A_k.
+\]</span></p>
+<p>La cohérence de la longueur impose alors</p>
+<p><span class="math display">\[
+1
+=
+\sum_{k=1}^{\infty}
+\left(
+\frac1k-\frac1{k+1}
+\right).
+\]</span></p>
+<p>La somme télescopique retrouve bien la longueur totale.</p>
+<p>La décomposition dénombrable n’est pas un raffinement artificiel. Elle apparaît dès que l’on affine indéfiniment une résolution, que l’on partitionne un ensemble selon des valeurs possibles ou que l’on décrit une limite par une suite de régions.</p>
+</section>
+</section>
+<section id="quels-ensembles-avons-nous-le-droit-de-mesurer" class="level1">
+<h1>Quels ensembles avons-nous le droit de mesurer ?</h1>
+<p>On pourrait souhaiter attribuer une taille à toute partie de l’espace. Ce souhait est incompatible, en général, avec toutes les propriétés naturelles que l’on veut conserver simultanément, notamment la translation, la normalisation de la longueur et l’additivité dénombrable.</p>
+<p>La solution n’est pas de renoncer à mesurer, mais de sélectionner une famille d’ensembles suffisamment riche pour les applications et suffisamment stable pour les opérations usuelles.</p>
+<section id="les-questions-expérimentales-doivent-être-stables" class="level2">
+<h2 class="anchored" data-anchor-id="les-questions-expérimentales-doivent-être-stables">Les questions expérimentales doivent être stables</h2>
+<p>Soit <span class="math inline">\(X\)</span> l’ensemble de tous les états possibles. Une famille <span class="math inline">\(\mathcal A\)</span> de parties de <span class="math inline">\(X\)</span> est une <strong>tribu</strong>, ou <span class="math inline">\(\sigma\)</span>-algèbre, si :</p>
+<ol type="1">
+<li><span class="math inline">\(X\in\mathcal A\)</span> ;</li>
+<li>si <span class="math inline">\(A\in\mathcal A\)</span>, alors son complémentaire <span class="math inline">\(X\setminus A\)</span> appartient à <span class="math inline">\(\mathcal A\)</span> ;</li>
+<li>si <span class="math inline">\(A_1,A_2,\ldots\)</span> appartiennent à <span class="math inline">\(\mathcal A\)</span>, alors leur union dénombrable appartient à <span class="math inline">\(\mathcal A\)</span>.</li>
+</ol>
+<p>Ces règles ont une lecture concrète.</p>
+<ul>
+<li>Si la question « l’état appartient-il à <span class="math inline">\(A\)</span> ? » est mesurable, alors la question contraire doit l’être aussi.</li>
+<li>Si chaque événement <span class="math inline">\(A_k\)</span> est mesurable, alors l’événement « au moins l’un des <span class="math inline">\(A_k\)</span> se produit » doit également l’être.</li>
+<li>Les intersections dénombrables deviennent automatiquement mesurables par passage au complémentaire.</li>
+</ul>
+<p>Une tribu ne décrit donc pas une collection arbitraire de sous-ensembles. Elle décrit l’ensemble des questions auxquelles la théorie sait attribuer une taille cohérente.</p>
+</section>
+<section id="les-boréliens" class="level2">
+<h2 class="anchored" data-anchor-id="les-boréliens">Les boréliens</h2>
+<p>Sur <span class="math inline">\(\mathbb R\)</span>, on veut au minimum mesurer les intervalles ouverts. La plus petite tribu contenant tous les ouverts est appelée la <strong>tribu borélienne</strong>, notée</p>
+<p><span class="math display">\[
+\mathcal B(\mathbb R).
+\]</span></p>
+<p>Ses éléments sont les ensembles boréliens.</p>
+<p>En pratique, la plupart des régions décrites par un nombre fini ou dénombrable d’inégalités, d’unions, d’intersections et de passages au complémentaire sont boréliennes.</p>
+<p>La mesure de Lebesgue complète ensuite cette tribu en y ajoutant tous les sous-ensembles des ensembles de mesure nulle. Cette complétion est précisément ce qui permet de modifier une fonction sur un ensemble négligeable sans sortir du cadre mesurable.</p>
+</section>
+</section>
+<section id="la-définition-dune-mesure" class="level1">
+<h1>La définition d’une mesure</h1>
+<p>Nous pouvons maintenant formaliser la structure recherchée.</p>
+<p>Soit <span class="math inline">\((X,\mathcal A)\)</span> un espace muni d’une tribu. Une <strong>mesure</strong> sur <span class="math inline">\((X,\mathcal A)\)</span> est une application</p>
+<p><span class="math display">\[
+\mu:\mathcal A\longrightarrow[0,+\infty]
+\]</span></p>
+<p>telle que</p>
+<p><span class="math display">\[
+\mu(\varnothing)=0
+\]</span></p>
+<p>et, pour toute famille <span class="math inline">\((A_k)_{k\geq1}\)</span> d’ensembles mesurables deux à deux disjoints,</p>
+<p><span class="math display">\[
+\mu\left(\bigcup_{k=1}^{\infty}A_k\right)
+=
+\sum_{k=1}^{\infty}\mu(A_k).
+\]</span></p>
+<p>Le triplet</p>
+<p><span class="math display">\[
+(X,\mathcal A,\mu)
+\]</span></p>
+<p>est appelé <strong>espace mesuré</strong>.</p>
+<p>La valeur <span class="math inline">\(+\infty\)</span> est autorisée. L’espace entier peut avoir un volume infini, tout en contenant des régions de mesure finie.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Pourquoi la définition vient seulement maintenant">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pourquoi la définition vient seulement maintenant
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les mots « tribu », « mesure » et « <span class="math inline">\(\sigma\)</span>-additivité » peuvent sembler très abstraits lorsqu’ils sont présentés en premier. Ils codent pourtant trois nécessités simples :</p>
+<ul>
+<li>savoir quelles régions sont admissibles ;</li>
+<li>pouvoir prendre leurs compléments et leurs limites dénombrables ;</li>
+<li>garantir que les quantités de régions disjointes s’additionnent encore après un découpage infini.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="une-même-structure-pour-plusieurs-grandeurs-physiques" class="level1">
+<h1>Une même structure pour plusieurs grandeurs physiques</h1>
+<p>La mesure n’est pas synonyme de longueur. Elle constitue une forme abstraite de quantité extensive.</p>
+<section id="la-mesure-de-lebesgue-longueur-aire-et-volume" class="level2">
+<h2 class="anchored" data-anchor-id="la-mesure-de-lebesgue-longueur-aire-et-volume">La mesure de Lebesgue : longueur, aire et volume</h2>
+<p>Sur <span class="math inline">\(\mathbb R^d\)</span>, la mesure de Lebesgue, souvent notée <span class="math inline">\(\lambda\)</span> ou simplement <span class="math inline">\(dx\)</span>, généralise la longueur, l’aire et le volume. Pour un pavé</p>
+<p><span class="math display">\[
+R=\prod_{j=1}^d[a_j,b_j],
+\]</span></p>
+<p>elle donne</p>
+<p><span class="math display">\[
+\lambda(R)
+=
+\prod_{j=1}^d(b_j-a_j).
+\]</span></p>
+<p>Écrire</p>
+<p><span class="math display">\[
+\int_{\mathbb R^d}f(x)\,dx
+\]</span></p>
+<p>revient à intégrer par rapport à cette mesure de volume.</p>
+</section>
+<section id="la-mesure-de-comptage" class="level2">
+<h2 class="anchored" data-anchor-id="la-mesure-de-comptage">La mesure de comptage</h2>
+<p>Pour un ensemble fini ou dénombrable, on peut définir</p>
+<p><span class="math display">\[
+\mu(A)=\#A,
+\]</span></p>
+<p>le nombre d’éléments de <span class="math inline">\(A\)</span>.</p>
+<p>L’intégrale par rapport à la mesure de comptage devient une somme :</p>
+<p><span class="math display">\[
+\int_X f\,d\mu
+=
+\sum_{x\in X}f(x).
+\]</span></p>
+<p>Sommes et intégrales ne sont donc pas deux opérations sans rapport. Ce sont deux réalisations d’une même construction.</p>
+</section>
+<section id="une-mesure-pondérée-par-une-densité" class="level2">
+<h2 class="anchored" data-anchor-id="une-mesure-pondérée-par-une-densité">Une mesure pondérée par une densité</h2>
+<p>Si <span class="math inline">\(\rho(x)\geq0\)</span> est une densité, on peut définir</p>
+<p><span class="math display">\[
+\mu_\rho(A)
+=
+\int_A\rho(x)\,dx.
+\]</span></p>
+<p>La mesure <span class="math inline">\(\mu_\rho(A)\)</span> peut représenter une masse, une quantité de matière ou un nombre attendu de particules dans la région <span class="math inline">\(A\)</span>. Pour une grandeur susceptible de changer de signe, comme une charge électrique nette, on intègre plutôt une densité signée par rapport à une mesure positive, ou l’on utilise l’extension naturelle que constitue une mesure signée.</p>
+<p>Dans ce cas, la mesure est répartie par rapport au volume. On dit qu’elle possède une densité <span class="math inline">\(\rho\)</span> relativement à <span class="math inline">\(dx\)</span>.</p>
+</section>
+<section id="la-mesure-de-dirac-une-quantité-ponctuelle" class="level2">
+<h2 class="anchored" data-anchor-id="la-mesure-de-dirac-une-quantité-ponctuelle">La mesure de Dirac : une quantité ponctuelle</h2>
+<p>Pour un point <span class="math inline">\(x_0\in X\)</span>, la mesure de Dirac en <span class="math inline">\(x_0\)</span> est définie par</p>
+<p><span class="math display">\[
+\delta_{x_0}(A)
+=
+\begin{cases}
+1,&amp;x_0\in A,\\
+0,&amp;x_0\notin A.
+\end{cases}
+\]</span></p>
+<p>Une masse ponctuelle <span class="math inline">\(m\)</span> située en <span class="math inline">\(x_0\)</span> est décrite par la mesure</p>
+<p><span class="math display">\[
+m\,\delta_{x_0}.
+\]</span></p>
+<p>Cette mesure ne possède pas de densité ordinaire par rapport au volume. Elle attribue toute la masse à un ensemble réduit à un point, alors qu’un point a une mesure de Lebesgue nulle.</p>
+<p>On peut aussi décrire un système mixte :</p>
+<p><span class="math display">\[
+\mu
+=
+\rho(x)\,dx
++
+m\,\delta_{x_0}.
+\]</span></p>
+<p>Il contient une partie répartie dans l’espace et une masse ponctuelle.</p>
+<p>Cette écriture résout exactement le problème de concentration rencontré plus haut. Les densités</p>
+<p><span class="math display">\[
+\rho_n(x)\,dx
+\]</span></p>
+<p>peuvent tendre, dans un sens adapté, vers la mesure <span class="math inline">\(\delta_0\)</span>. La limite existe, mais elle n’est plus représentée par une fonction ordinaire.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Premier changement de point de vue">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Premier changement de point de vue
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une densité est une manière particulière de représenter une mesure. Elle n’est pas toujours l’objet le plus fondamental.</p>
+<p>La mesure permet de parler dans un même langage d’une quantité continue, d’une collection discrète et d’une contribution ponctuelle.</p>
+</div>
+</div>
+</section>
+<section id="une-mesure-de-probabilité" class="level2">
+<h2 class="anchored" data-anchor-id="une-mesure-de-probabilité">Une mesure de probabilité</h2>
+<p>Une mesure <span class="math inline">\(\mathbb P\)</span> telle que</p>
+<p><span class="math display">\[
+\mathbb P(X)=1
+\]</span></p>
+<p>est une mesure de probabilité.</p>
+<p>Un événement <span class="math inline">\(A\)</span> reçoit la taille <span class="math inline">\(\mathbb P(A)\)</span>. Une variable aléatoire sera une fonction mesurable sur cet espace, et son espérance sera une intégrale.</p>
+<p>La théorie moderne des probabilités n’est donc pas parallèle à la théorie de la mesure : elle en est une application particulière.</p>
+</section>
+</section>
+<section id="ensembles-négligeables-et-égalité-presque-partout" class="level1">
+<h1>Ensembles négligeables et égalité presque partout</h1>
+<p>Un ensemble <span class="math inline">\(N\)</span> est dit <strong>négligeable</strong> si</p>
+<p><span class="math display">\[
+\mu(N)=0.
+\]</span></p>
+<p>Sur la droite munie de la mesure de Lebesgue :</p>
+<ul>
+<li>un point est négligeable ;</li>
+<li>tout ensemble fini est négligeable ;</li>
+<li>tout ensemble dénombrable est négligeable.</li>
+</ul>
+<p>Un ensemble non dénombrable peut lui aussi être de mesure nulle. La petitesse en cardinalité et la petitesse en mesure sont deux notions différentes.</p>
+<section id="pourquoi-ignorer-des-points-peut-être-légitime" class="level2">
+<h2 class="anchored" data-anchor-id="pourquoi-ignorer-des-points-peut-être-légitime">Pourquoi ignorer des points peut être légitime</h2>
+<p>Supposons que deux densités <span class="math inline">\(f\)</span> et <span class="math inline">\(g\)</span> ne diffèrent qu’en un point. Aucun instrument mesurant une quantité intégrée sur une région de volume non nul ne distinguera cette différence.</p>
+<p>On écrit</p>
+<p><span class="math display">\[
+f=g
+\qquad
+\mu\text{-presque partout}
+\]</span></p>
+<p>si l’ensemble</p>
+<p><span class="math display">\[
+\{x\in X:f(x)\neq g(x)\}
+\]</span></p>
+<p>est de mesure nulle.</p>
+<p>Cette notion ne prétend pas que les fonctions sont identiques point par point. Elle affirme qu’elles sont indiscernables pour les opérations intégrales construites à partir de <span class="math inline">\(\mu\)</span>.</p>
+<p>C’est une première indication de ce qui se produira dans les espaces <span class="math inline">\(L^p\)</span> : les véritables éléments de ces espaces seront des classes de fonctions égales presque partout.</p>
+</section>
+<section id="attention-négligeable-ne-signifie-pas-impossible" class="level2">
+<h2 class="anchored" data-anchor-id="attention-négligeable-ne-signifie-pas-impossible">Attention : négligeable ne signifie pas impossible</h2>
+<p>En probabilité, un événement de probabilité nulle n’est pas nécessairement logiquement impossible. Choisir au hasard un réel dans <span class="math inline">\([0,1]\)</span> donne à chaque valeur particulière une probabilité nulle, alors qu’une valeur est effectivement obtenue.</p>
+<p>De même, en physique, une singularité située sur un ensemble de volume nul peut avoir un effet important si elle porte une mesure propre, comme une masse surfacique ou ponctuelle.</p>
+<p>Il faut donc distinguer :</p>
+<ul>
+<li>un ensemble négligeable pour la mesure de référence ;</li>
+<li>une quantité physique éventuellement concentrée sur cet ensemble.</li>
+</ul>
+</section>
+</section>
+<section id="quelles-fonctions-peut-on-intégrer" class="level1">
+<h1>Quelles fonctions peut-on intégrer ?</h1>
+<p>Une mesure attribue une taille aux ensembles. Pour intégrer une fonction <span class="math inline">\(f:X\to\mathbb R\)</span>, il faut que les régions définies par ses valeurs soient mesurables.</p>
+<p>Considérons une question expérimentale simple :</p>
+<blockquote class="blockquote">
+<p>Dans quels états l’observable <span class="math inline">\(f\)</span> dépasse-t-elle le seuil <span class="math inline">\(a\)</span> ?</p>
+</blockquote>
+<p>L’ensemble correspondant est</p>
+<p><span class="math display">\[
+\{x\in X:f(x)&gt;a\}.
+\]</span></p>
+<p>Pour pouvoir lui attribuer une taille, cet ensemble doit appartenir à la tribu.</p>
+<section id="définition-dune-fonction-mesurable" class="level2">
+<h2 class="anchored" data-anchor-id="définition-dune-fonction-mesurable">Définition d’une fonction mesurable</h2>
+<p>Une fonction</p>
+<p><span class="math display">\[
+f:(X,\mathcal A)\longrightarrow(\mathbb R,\mathcal B(\mathbb R))
+\]</span></p>
+<p>est <strong>mesurable</strong> si, pour tout borélien <span class="math inline">\(B\subset\mathbb R\)</span>,</p>
+<p><span class="math display">\[
+f^{-1}(B)\in\mathcal A.
+\]</span></p>
+<p>Il suffit en fait de vérifier, par exemple, que</p>
+<p><span class="math display">\[
+\{x:f(x)&gt;a\}\in\mathcal A
+\]</span></p>
+<p>pour tout <span class="math inline">\(a\in\mathbb R\)</span>.</p>
+<p>La mesurabilité signifie donc que toute question portant sur une plage de valeurs de l’observable définit un événement auquel la mesure sait répondre.</p>
+</section>
+<section id="quelques-faits-rassurants" class="level2">
+<h2 class="anchored" data-anchor-id="quelques-faits-rassurants">Quelques faits rassurants</h2>
+<p>Les fonctions continues sont mesurables. Les fonctions constantes par morceaux construites sur des ensembles mesurables le sont également. Les sommes, produits et limites ponctuelles de fonctions mesurables restent mesurables sous les hypothèses usuelles.</p>
+<p>La mesurabilité est bien moins restrictive que la continuité. Elle est conçue pour résister aux opérations de limite.</p>
+</section>
+</section>
+<section id="construire-lintégrale-par-étapes" class="level1">
+<h1>Construire l’intégrale par étapes</h1>
+<p>Nous pouvons maintenant intégrer. La construction suit une progression naturelle : commencer par les fonctions qui décrivent directement des régions, puis augmenter peu à peu la complexité.</p>
+<section id="les-fonctions-indicatrices-intégrer-cest-mesurer" class="level2">
+<h2 class="anchored" data-anchor-id="les-fonctions-indicatrices-intégrer-cest-mesurer">Les fonctions indicatrices : intégrer, c’est mesurer</h2>
+<p>Pour un ensemble mesurable <span class="math inline">\(A\)</span>, on pose</p>
+<p><span class="math display">\[
+\int_X \mathbf 1_A\,d\mu
+=
+\mu(A).
+\]</span></p>
+<p>Cette formule contient le principe entier : l’intégrale d’une fonction qui vaut <span class="math inline">\(1\)</span> sur une région et <span class="math inline">\(0\)</span> ailleurs est la taille de cette région.</p>
+<p>Si une quantité constante <span class="math inline">\(a\geq0\)</span> est répartie sur <span class="math inline">\(A\)</span>, alors</p>
+<p><span class="math display">\[
+\int_X a\,\mathbf 1_A\,d\mu
+=
+a\,\mu(A).
+\]</span></p>
+</section>
+<section id="les-fonctions-simples-additionner-des-couches-homogènes" class="level2">
+<h2 class="anchored" data-anchor-id="les-fonctions-simples-additionner-des-couches-homogènes">Les fonctions simples : additionner des couches homogènes</h2>
+<p>Une fonction simple positive est une fonction prenant un nombre fini de valeurs positives. Elle peut s’écrire</p>
+<p><span class="math display">\[
+s(x)
+=
+\sum_{k=1}^{N}a_k\mathbf 1_{A_k}(x),
+\]</span></p>
+<p>où les <span class="math inline">\(A_k\)</span> sont mesurables et les <span class="math inline">\(a_k\geq0\)</span>.</p>
+<p>On définit</p>
+<p><span class="math display">\[
+\int_X s\,d\mu
+=
+\sum_{k=1}^{N}a_k\,\mu(A_k).
+\]</span></p>
+<p>Cette formule correspond exactement au calcul d’une quantité totale dans un milieu composé de régions homogènes.</p>
+<section id="exemple-travaillé-une-tige-composite" class="level3">
+<h3 class="anchored" data-anchor-id="exemple-travaillé-une-tige-composite">Exemple travaillé : une tige composite</h3>
+<p>Une tige de longueur <span class="math inline">\(L=3\)</span> est composée de trois portions :</p>
+<p><span class="math display">\[
+\rho(x)=
+\begin{cases}
+2,&amp;0\leq x&lt;1,\\
+5,&amp;1\leq x&lt;2,\\
+3,&amp;2\leq x\leq3.
+\end{cases}
+\]</span></p>
+<p>On peut écrire</p>
+<p><span class="math display">\[
+\rho
+=
+2\mathbf 1_{[0,1)}
++
+5\mathbf 1_{[1,2)}
++
+3\mathbf 1_{[2,3]}.
+\]</span></p>
+<p>Sa masse vaut donc</p>
+<p><span class="math display">\[
+M
+=
+2\,\lambda([0,1))
++
+5\,\lambda([1,2))
++
+3\,\lambda([2,3])
+=
+2+5+3
+=
+10.
+\]</span></p>
+<p>La valeur choisie aux interfaces <span class="math inline">\(x=1\)</span> et <span class="math inline">\(x=2\)</span> ne change pas le résultat, car ces points sont de mesure nulle.</p>
+</section>
+</section>
+<section id="les-fonctions-positives-approcher-par-en-dessous" class="level2">
+<h2 class="anchored" data-anchor-id="les-fonctions-positives-approcher-par-en-dessous">Les fonctions positives : approcher par en dessous</h2>
+<p>Soit <span class="math inline">\(f:X\to[0,+\infty]\)</span> une fonction mesurable. On considère toutes les fonctions simples positives <span class="math inline">\(s\)</span> telles que</p>
+<p><span class="math display">\[
+0\leq s\leq f.
+\]</span></p>
+<p>L’intégrale de Lebesgue de <span class="math inline">\(f\)</span> est définie par</p>
+<p><span class="math display">\[
+\int_X f\,d\mu
+=
+\sup
+\left\{
+\int_X s\,d\mu
+\; ;\;
+s\text{ simple mesurable et }0\leq s\leq f
+\right\}.
+\]</span></p>
+<p>Cette définition mérite d’être lue lentement.</p>
+<p>On ne cherche pas d’abord une primitive. On ne découpe pas nécessairement l’axe des positions en intervalles égaux. On remplace <span class="math inline">\(f\)</span> par des fonctions à étages dont on sait calculer exactement l’intégrale, puis on prend la meilleure approximation par en dessous.</p>
+<p>Une fonction positive mesurable peut être approchée par une suite croissante de fonctions simples :</p>
+<p><span class="math display">\[
+0\leq s_1\leq s_2\leq\cdots\leq f,
+\qquad
+s_n(x)\longrightarrow f(x).
+\]</span></p>
+<p>L’intégrale est alors la limite croissante</p>
+<p><span class="math display">\[
+\int_X f\,d\mu
+=
+\lim_{n\to\infty}\int_X s_n\,d\mu.
+\]</span></p>
+</section>
+<section id="les-fonctions-signées-et-complexes" class="level2">
+<h2 class="anchored" data-anchor-id="les-fonctions-signées-et-complexes">Les fonctions signées et complexes</h2>
+<p>Pour une fonction réelle <span class="math inline">\(f\)</span>, on définit ses parties positive et négative :</p>
+<p><span class="math display">\[
+f^+(x)=\max(f(x),0),
+\qquad
+f^-(x)=\max(-f(x),0).
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+f=f^+-f^-,
+\qquad
+|f|=f^++f^-.
+\]</span></p>
+<p>Si</p>
+<p><span class="math display">\[
+\int_X f^+\,d\mu&lt;+\infty
+\qquad\text{et}\qquad
+\int_X f^-\,d\mu&lt;+\infty,
+\]</span></p>
+<p>on définit</p>
+<p><span class="math display">\[
+\int_X f\,d\mu
+=
+\int_X f^+\,d\mu
+-
+\int_X f^-\,d\mu.
+\]</span></p>
+<p>La condition équivalente est</p>
+<p><span class="math display">\[
+\int_X|f|\,d\mu&lt;+\infty.
+\]</span></p>
+<p>On dit alors que <span class="math inline">\(f\)</span> est <strong>intégrable</strong>.</p>
+<p>Pour une fonction complexe <span class="math inline">\(f=u+iv\)</span>, on pose</p>
+<p><span class="math display">\[
+\int_X f\,d\mu
+=
+\int_Xu\,d\mu
++
+i\int_Xv\,d\mu,
+\]</span></p>
+<p>à condition que <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> soient intégrables.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Pourquoi ne pas autoriser immédiatement $+\infty-\infty$ ?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Pourquoi ne pas autoriser immédiatement <span class="math inline">\(+\infty-\infty\)</span> ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une fonction positive peut avoir une intégrale infinie sans contradiction. Mais, pour une fonction signée, l’expression</p>
+<p><span class="math display">\[
++\infty-\infty
+\]</span></p>
+<p>n’a pas de valeur définie. Des réarrangements différents peuvent produire des réponses différentes.</p>
+<p>L’intégrabilité absolue évite cette ambiguïté.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="riemann-et-lebesgue-deux-organisations-du-même-calcul" class="level1">
+<h1>Riemann et Lebesgue : deux organisations du même calcul</h1>
+<p>On résume parfois la différence par le slogan :</p>
+<blockquote class="blockquote">
+<p>Riemann découpe le domaine ; Lebesgue regroupe les points selon les valeurs de la fonction.</p>
+</blockquote>
+<p>Cette image est utile, à condition de ne pas en faire une opposition trop rigide.</p>
+<section id="le-découpage-de-riemann" class="level2">
+<h2 class="anchored" data-anchor-id="le-découpage-de-riemann">Le découpage de Riemann</h2>
+<p>Sur un intervalle <span class="math inline">\([a,b]\)</span>, Riemann choisit une partition</p>
+<p><span class="math display">\[
+a=x_0&lt;x_1&lt;\cdots&lt;x_N=b
+\]</span></p>
+<p>et forme des sommes du type</p>
+<p><span class="math display">\[
+\sum_{k=1}^{N}
+f(\xi_k)(x_k-x_{k-1}),
+\qquad
+\xi_k\in[x_{k-1},x_k].
+\]</span></p>
+<p>La finesse est organisée selon la position <span class="math inline">\(x\)</span>.</p>
+</section>
+<section id="le-découpage-de-lebesgue" class="level2">
+<h2 class="anchored" data-anchor-id="le-découpage-de-lebesgue">Le découpage de Lebesgue</h2>
+<p>Lebesgue peut approcher la fonction par tranches de valeurs. Pour un pas <span class="math inline">\(\Delta y\)</span>, on considère des ensembles comme</p>
+<p><span class="math display">\[
+A_k
+=
+\{x:k\Delta y\leq f(x)&lt;(k+1)\Delta y\}.
+\]</span></p>
+<p>Une approximation simple est alors</p>
+<p><span class="math display">\[
+s(x)
+=
+\sum_k
+k\Delta y\,\mathbf 1_{A_k}(x),
+\]</span></p>
+<p>et son intégrale vaut</p>
+<p><span class="math display">\[
+\int_Xs\,d\mu
+=
+\sum_k
+k\Delta y\,\mu(A_k).
+\]</span></p>
+<p>La finesse est organisée selon les valeurs de <span class="math inline">\(f\)</span>, tandis que la mesure calcule la taille des régions où ces valeurs sont prises.</p>
+</section>
+<section id="lebesgue-ne-remplace-pas-riemann-dans-les-cas-réguliers" class="level2">
+<h2 class="anchored" data-anchor-id="lebesgue-ne-remplace-pas-riemann-dans-les-cas-réguliers">Lebesgue ne remplace pas Riemann dans les cas réguliers</h2>
+<p>Lorsqu’une fonction est Riemann-intégrable sur un intervalle compact, son intégrale de Lebesgue existe et les deux valeurs coïncident.</p>
+<p>Un théorème remarquable précise même la frontière : une fonction bornée sur <span class="math inline">\([a,b]\)</span> est Riemann-intégrable si et seulement si l’ensemble de ses points de discontinuité est de mesure de Lebesgue nulle.</p>
+<p>Ainsi, une fonction avec un nombre fini de sauts ne met pas Riemann en difficulté. L’avantage de Lebesgue se manifeste surtout par :</p>
+<ul>
+<li>la stabilité sous les limites ;</li>
+<li>le traitement naturel des modifications sur des ensembles nuls ;</li>
+<li>l’intégration sur des espaces mesurés généraux ;</li>
+<li>la possibilité d’intégrer par rapport à des mesures singulières ou discrètes.</li>
+</ul>
+</section>
+</section>
+<section id="un-test-extrême-la-fonction-de-dirichlet" class="level1">
+<h1>Un test extrême : la fonction de Dirichlet</h1>
+<p>Nous pouvons maintenant revenir à un exemple volontairement pathologique :</p>
+<p><span class="math display">\[
+f(x)=\mathbf 1_{\mathbb Q}(x)
+\qquad\text{sur }[0,1].
+\]</span></p>
+<p>Tout intervalle contient des rationnels et des irrationnels. Les sommes inférieures de Riemann valent donc <span class="math inline">\(0\)</span>, tandis que les sommes supérieures valent <span class="math inline">\(1\)</span>. La fonction n’est pas Riemann-intégrable.</p>
+<p>Mais <span class="math inline">\(\mathbb Q\cap[0,1]\)</span> est dénombrable, donc de mesure de Lebesgue nulle. Par conséquent,</p>
+<p><span class="math display">\[
+f=0
+\qquad\text{presque partout},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\int_0^1\mathbf 1_{\mathbb Q}(x)\,dx
+=
+\lambda(\mathbb Q\cap[0,1])
+=
+0.
+\]</span></p>
+<p>Cet exemple ne constitue pas la raison physique d’introduire Lebesgue. Il sert de test de cohérence : la théorie reconnaît qu’une fonction peut être discontinue en tout point tout en étant nulle presque partout du point de vue de la mesure.</p>
+</section>
+<section id="intégrer-par-rapport-à-une-mesure-générale" class="level1">
+<h1>Intégrer par rapport à une mesure générale</h1>
+<p>Une fois la mesure choisie, l’intégrale dépend autant de <span class="math inline">\(\mu\)</span> que de la fonction <span class="math inline">\(f\)</span>.</p>
+<p>Pour la mesure mixte</p>
+<p><span class="math display">\[
+\mu
+=
+\rho(x)\,dx
++
+m\,\delta_{x_0},
+\]</span></p>
+<p>on obtient</p>
+<p><span class="math display">\[
+\int_X f\,d\mu
+=
+\int_X f(x)\rho(x)\,dx
++
+m f(x_0).
+\]</span></p>
+<p>Cette formule rassemble une contribution continue et une contribution ponctuelle.</p>
+<p>Elle permet par exemple de calculer l’énergie potentielle d’un système constitué d’un milieu réparti et d’une particule ponctuelle dans un potentiel <span class="math inline">\(V\)</span> :</p>
+<p><span class="math display">\[
+E
+=
+\int_XV(x)\rho(x)\,dx
++
+mV(x_0).
+\]</span></p>
+<p>La mesure choisie encode donc <strong>où se trouve la quantité physique</strong> ; la fonction intégrée encode <strong>quelle observable est évaluée sur cette quantité</strong>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Deux rôles à ne pas confondre">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Deux rôles à ne pas confondre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dans</p>
+<p><span class="math display">\[
+\int_X f\,d\mu,
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\mu\)</span> décrit la manière dont le poids, la masse ou la probabilité est réparti ;</li>
+<li><span class="math inline">\(f\)</span> décrit la valeur de l’observable en chaque état.</li>
+</ul>
+<p>Changer <span class="math inline">\(f\)</span> et changer <span class="math inline">\(\mu\)</span> sont deux opérations conceptuellement différentes.</p>
+</div>
+</div>
+</section>
+<section id="les-théorèmes-de-convergence-deviennent-lisibles" class="level1">
+<h1>Les théorèmes de convergence deviennent lisibles</h1>
+<p>La fiche précédente a montré que l’écriture</p>
+<p><span class="math display">\[
+\lim_{n\to\infty}\int f_n\,d\mu
+\stackrel{?}{=}
+\int\lim_{n\to\infty}f_n\,d\mu
+\]</span></p>
+<p>est dangereuse.</p>
+<p>La construction de Lebesgue permet maintenant de comprendre les hypothèses qui rendent ce passage légitime.</p>
+<section id="convergence-monotone-ajouter-sans-jamais-retirer" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-monotone-ajouter-sans-jamais-retirer">Convergence monotone : ajouter sans jamais retirer</h2>
+<p>Soit <span class="math inline">\((f_n)\)</span> une suite de fonctions mesurables positives telle que</p>
+<p><span class="math display">\[
+f_1\leq f_2\leq\cdots
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+f_n(x)\longrightarrow f(x).
+\]</span></p>
+<p>Le théorème de convergence monotone affirme que</p>
+<p><span class="math display">\[
+\int_X f_n\,d\mu
+\longrightarrow
+\int_X f\,d\mu.
+\]</span></p>
+<p>On peut écrire</p>
+<p><span class="math display">\[
+\int_X f\,d\mu
+=
+\sup_n\int_Xf_n\,d\mu.
+\]</span></p>
+<p>L’intuition est simple : chaque approximation ajoute de la quantité sans en retirer ailleurs. Aucune annulation cachée ne peut fausser la limite.</p>
+<p>Ce théorème n’est pas seulement compatible avec la définition de l’intégrale positive : il en exprime la logique profonde.</p>
+</section>
+<section id="le-lemme-de-fatou-ce-qui-subsiste-sans-domination" class="level2">
+<h2 class="anchored" data-anchor-id="le-lemme-de-fatou-ce-qui-subsiste-sans-domination">Le lemme de Fatou : ce qui subsiste sans domination</h2>
+<p>Pour une suite <span class="math inline">\((f_n)\)</span> de fonctions mesurables positives,</p>
+<p><span class="math display">\[
+\int_X\liminf_{n\to\infty}f_n\,d\mu
+\leq
+\liminf_{n\to\infty}\int_Xf_n\,d\mu.
+\]</span></p>
+<p>L’inégalité indique qu’une partie de la quantité peut s’échapper dans la limite, mais qu’une quantité positive ne peut pas apparaître gratuitement du côté gauche.</p>
+<p>Fatou fournit souvent une estimation lorsque l’égalité complète est hors de portée.</p>
+</section>
+<section id="convergence-dominée-empêcher-les-pics-incontrôlés" class="level2">
+<h2 class="anchored" data-anchor-id="convergence-dominée-empêcher-les-pics-incontrôlés">Convergence dominée : empêcher les pics incontrôlés</h2>
+<p>Supposons que</p>
+<p><span class="math display">\[
+f_n(x)\longrightarrow f(x)
+\]</span></p>
+<p>presque partout et qu’il existe une fonction intégrable <span class="math inline">\(g\)</span> telle que</p>
+<p><span class="math display">\[
+|f_n(x)|\leq g(x)
+\]</span></p>
+<p>pour tout <span class="math inline">\(n\)</span> et presque tout <span class="math inline">\(x\)</span>.</p>
+<p>Alors</p>
+<p><span class="math display">\[
+\int_X|f_n-f|\,d\mu
+\longrightarrow0,
+\]</span></p>
+<p>et en particulier</p>
+<p><span class="math display">\[
+\int_Xf_n\,d\mu
+\longrightarrow
+\int_Xf\,d\mu.
+\]</span></p>
+<p>La fonction <span class="math inline">\(g\)</span> impose une enveloppe intégrable commune. Elle interdit qu’une masse finie soit cachée dans des pics de plus en plus hauts et de plus en plus étroits.</p>
+<p>La suite</p>
+<p><span class="math display">\[
+\rho_n=n\mathbf 1_{[0,1/n]}
+\]</span></p>
+<p>ne peut pas être dominée par une même fonction intégrable. C’est précisément pourquoi la convergence presque partout vers zéro ne suffit pas à conserver son intégrale.</p>
+<section id="une-propriété-physique-de-lintégrabilité" class="level3">
+<h3 class="anchored" data-anchor-id="une-propriété-physique-de-lintégrabilité">Une propriété physique de l’intégrabilité</h3>
+<p>Si <span class="math inline">\(f\in L^1(\mu)\)</span>, alors les ensembles de très petite mesure portent une quantité intégrée très petite : pour tout <span class="math inline">\(\varepsilon&gt;0\)</span>, il existe <span class="math inline">\(\delta&gt;0\)</span> tel que</p>
+<p><span class="math display">\[
+\mu(A)&lt;\delta
+\quad\Longrightarrow\quad
+\int_A|f|\,d\mu&lt;\varepsilon.
+\]</span></p>
+<p>Cette propriété est appelée <strong>continuité absolue de l’intégrale</strong>.</p>
+<p>Pour une densité intégrable fixée, une région de volume suffisamment petit ne peut donc contenir une quantité macroscopique. Les suites concentrantes contournent cette propriété parce que la densité change avec <span class="math inline">\(n\)</span> et devient de plus en plus grande.</p>
+</section>
+</section>
+</section>
+<section id="exemple-travaillé-des-histogrammes-aux-densités" class="level1">
+<h1>Exemple travaillé : des histogrammes aux densités</h1>
+<p>Supposons qu’une expérience répartisse les valeurs d’une grandeur <span class="math inline">\(x\)</span> dans des classes</p>
+<p><span class="math display">\[
+I_1,\ldots,I_N.
+\]</span></p>
+<p>Si <span class="math inline">\(p_k\)</span> est la fréquence observée dans la classe <span class="math inline">\(I_k\)</span>, on construit une densité en escalier</p>
+<p><span class="math display">\[
+h_N(x)
+=
+\sum_{k=1}^{N}
+\frac{p_k}{\lambda(I_k)}
+\mathbf 1_{I_k}(x).
+\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[
+\int_{I_k}h_N(x)\,dx=p_k
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+\int_{\mathbb R}h_N(x)\,dx
+=
+\sum_{k=1}^{N}p_k
+=
+1.
+\]</span></p>
+<p>L’histogramme est donc une fonction simple normalisée. Lorsque les classes sont affinées, on espère qu’il approche une densité limite.</p>
+<p>Mais la donnée physique fondamentale reste la probabilité attribuée à chaque région :</p>
+<p><span class="math display">\[
+\mathbb P(A).
+\]</span></p>
+<p>La densité <span class="math inline">\(p(x)\)</span>, lorsqu’elle existe, est une représentation de cette mesure :</p>
+<p><span class="math display">\[
+\mathbb P(A)
+=
+\int_Ap(x)\,dx.
+\]</span></p>
+<p>Cette distinction prépare la physique statistique : certaines lois ont une densité continue, d’autres sont discrètes, et d’autres encore mélangent les deux.</p>
+</section>
+<section id="ce-que-la-mesure-rend-possible-au-delà-de-la-droite-réelle" class="level1">
+<h1>Ce que la mesure rend possible au-delà de la droite réelle</h1>
+<p>La construction précédente ne dépend pas essentiellement de l’intervalle <span class="math inline">\([0,1]\)</span>.</p>
+<p>On peut intégrer sur :</p>
+<ul>
+<li>un domaine de <span class="math inline">\(\mathbb R^3\)</span> ;</li>
+<li>une surface munie de son aire ;</li>
+<li>un espace des phases ;</li>
+<li>un ensemble dénombrable d’états ;</li>
+<li>un espace de configurations ;</li>
+<li>un espace de résultats expérimentaux.</li>
+</ul>
+<p>La question n’est plus « quelle est la variable <span class="math inline">\(x\)</span> ? », mais :</p>
+<blockquote class="blockquote">
+<p>Quel est l’espace des états, quels événements y sont mesurables et quelle mesure décrit la quantité physique pertinente ?</p>
+</blockquote>
+<p>Ce cadre sera repris sous plusieurs formes :</p>
+<ul>
+<li>en probabilités, avec une mesure normalisée ;</li>
+<li>en physique statistique, avec des mesures sur l’espace des phases ;</li>
+<li>en mécanique quantique, avec des probabilités associées aux résultats de mesure ;</li>
+<li>dans les milieux continus, avec des densités volumiques, surfaciques ou linéiques ;</li>
+<li>dans l’étude des sources singulières, avec des mesures ponctuelles ou concentrées sur des sous-variétés.</li>
+</ul>
+</section>
+<section id="pourquoi-cette-théorie-est-apparue-historiquement" class="level1">
+<h1>Pourquoi cette théorie est apparue historiquement</h1>
+<p>L’intégration n’est pas née d’un seul geste. Elle s’est transformée chaque fois que les objets à mesurer devenaient plus irréguliers ou que les passages à la limite exigeaient davantage de stabilité.</p>
+<section id="des-aires-aux-sommes-infinies" class="level2">
+<h2 class="anchored" data-anchor-id="des-aires-aux-sommes-infinies">Des aires aux sommes infinies</h2>
+<p>Depuis l’Antiquité, le calcul des aires et des volumes repose sur des approximations par des figures plus simples. La méthode d’exhaustion consiste déjà à encadrer une grandeur par des suites de quantités calculables.</p>
+<p>Au XVIIe siècle, le calcul infinitésimal relie les problèmes d’aire, de vitesse et de variation. L’intégrale acquiert une relation systématique avec la dérivée, mais la notion de fonction et les conditions de validité restent encore éloignées de leur formulation moderne.</p>
+</section>
+<section id="riemann-intégrer-par-subdivisions-du-domaine" class="level2">
+<h2 class="anchored" data-anchor-id="riemann-intégrer-par-subdivisions-du-domaine">Riemann : intégrer par subdivisions du domaine</h2>
+<p>Au XIXe siècle, Bernhard Riemann formalise l’intégration par partitions de l’intervalle. Sa construction convient remarquablement aux fonctions régulières et reste idéale pour de nombreux calculs élémentaires.</p>
+<p>Mais l’analyse considère progressivement des suites de fonctions dont les limites sont plus irrégulières que les fonctions de départ. Les ensembles de discontinuités, les limites point par point et les échanges entre limite et intégrale deviennent des problèmes centraux.</p>
+</section>
+<section id="jordan-et-la-mesure-des-ensembles" class="level2">
+<h2 class="anchored" data-anchor-id="jordan-et-la-mesure-des-ensembles">Jordan et la mesure des ensembles</h2>
+<p>Camille Jordan développe à la fin du XIXe siècle une notion de contenu adaptée aux ensembles bornés dont la frontière est suffisamment régulière. Cette théorie clarifie le lien entre la géométrie d’un ensemble et son intégrabilité au sens de Riemann.</p>
+<p>Elle reste toutefois fondée sur des approximations finies et se comporte mal sous certaines opérations dénombrables. Or les limites de l’analyse produisent naturellement des unions et intersections infinies.</p>
+</section>
+<section id="borel-organiser-les-ensembles-par-opérations-dénombrables" class="level2">
+<h2 class="anchored" data-anchor-id="borel-organiser-les-ensembles-par-opérations-dénombrables">Borel : organiser les ensembles par opérations dénombrables</h2>
+<p>Émile Borel étudie les ensembles obtenus à partir des intervalles ouverts par compléments et unions dénombrables. Cette organisation fournit la tribu borélienne et prépare une notion de mesure compatible avec les limites.</p>
+<p>Le passage du fini au dénombrable est essentiel : une théorie conçue pour l’analyse doit rester stable lorsque l’on prend la limite d’une suite d’ensembles.</p>
+</section>
+<section id="lebesgue-reconstruire-lintégrale-à-partir-de-la-mesure" class="level2">
+<h2 class="anchored" data-anchor-id="lebesgue-reconstruire-lintégrale-à-partir-de-la-mesure">Lebesgue : reconstruire l’intégrale à partir de la mesure</h2>
+<p>Dans sa thèse de 1902, Henri Lebesgue développe une intégration fondée sur la mesure des ensembles de niveaux. Son objectif n’est pas seulement d’intégrer quelques fonctions supplémentaires. Il veut obtenir une intégrale mieux adaptée aux limites de suites de fonctions.</p>
+<p>Ce déplacement rend naturels :</p>
+<ul>
+<li>les ensembles de mesure nulle ;</li>
+<li>l’égalité presque partout ;</li>
+<li>l’approximation par fonctions simples ;</li>
+<li>les théorèmes de convergence monotone et dominée.</li>
+</ul>
+<p>La théorie permet de conserver l’information globale pertinente tout en tolérant une grande irrégularité ponctuelle.</p>
+</section>
+<section id="radon-et-lintégration-par-rapport-à-des-mesures-générales" class="level2">
+<h2 class="anchored" data-anchor-id="radon-et-lintégration-par-rapport-à-des-mesures-générales">Radon et l’intégration par rapport à des mesures générales</h2>
+<p>Johann Radon étend au début du XXe siècle l’intégration à des fonctionnelles définies sur les fonctions continues et à des mesures sur des espaces plus généraux. La mesure cesse définitivement d’être seulement un autre nom du volume euclidien.</p>
+<p>Cette extension est décisive pour la physique : masses ponctuelles, charges surfaciques, probabilités et distributions de matière peuvent être traitées dans un langage commun.</p>
+</section>
+<section id="kolmogorov-les-probabilités-deviennent-une-théorie-de-la-mesure" class="level2">
+<h2 class="anchored" data-anchor-id="kolmogorov-les-probabilités-deviennent-une-théorie-de-la-mesure">Kolmogorov : les probabilités deviennent une théorie de la mesure</h2>
+<p>En 1933, Andreï Kolmogorov formule les probabilités sur un espace mesuré normalisé. Les événements sont des ensembles mesurables, les probabilités sont leurs mesures et les espérances sont des intégrales.</p>
+<p>La théorie de la mesure devient ainsi le socle commun de l’analyse et des probabilités modernes.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Repères historiques">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Repères historiques
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>B. Riemann, mémoire d’habilitation, 1854.</li>
+<li>C. Jordan, <em>Cours d’analyse de l’École polytechnique</em>, fin du XIXe siècle.</li>
+<li>É. Borel, travaux sur la mesure des ensembles de nombres, 1898.</li>
+<li>H. Lebesgue, <em>Intégrale, longueur, aire</em>, thèse, 1902.</li>
+<li>J. Radon, travaux sur les fonctionnelles linéaires et les mesures, 1913.</li>
+<li>A. Kolmogorov, <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em>, 1933.</li>
+</ul>
+<p>Ces dates donnent des jalons, non une succession isolée d’inventions. La théorie moderne résulte d’un réseau de problèmes portant sur les ensembles, les fonctions, les limites et les probabilités.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="pièges-fréquents" class="level1">
+<h1>Pièges fréquents</h1>
+<div class="callout callout-style-default callout-warning callout-titled" title="1. Croire que Lebesgue est nécessaire dès qu’une fonction a un saut">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Croire que Lebesgue est nécessaire dès qu’une fonction a un saut
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une fonction constante par morceaux avec un nombre fini de sauts est généralement Riemann-intégrable. Le gain principal de Lebesgue est la stabilité sous les limites et la généralité de la mesure, non le simple traitement des discontinuités ordinaires.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="2. Confondre mesure et densité">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Confondre mesure et densité
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une densité <span class="math inline">\(\rho\)</span> permet de construire une mesure <span class="math inline">\(\rho(x)\,dx\)</span>, mais toute mesure ne possède pas une densité par rapport au volume. La mesure de Dirac en est l’exemple fondamental.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="3. Oublier de préciser la mesure">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Oublier de préciser la mesure
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’expression</p>
+<p><span class="math display">\[
+\int_Xf
+\]</span></p>
+<p>est incomplète lorsque plusieurs mesures sont possibles. La même fonction peut avoir des intégrales différentes selon que l’on utilise le volume, le comptage, une probabilité ou une mesure ponctuelle.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="4. Penser que presque partout signifie partout">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Penser que presque partout signifie partout
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Deux représentants égaux presque partout peuvent différer sur un ensemble non vide. Une propriété ponctuelle, comme la continuité en un point, ne se déduit pas automatiquement d’une égalité presque partout.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="5. Croire qu’un événement de mesure nulle est impossible">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Croire qu’un événement de mesure nulle est impossible
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La mesure nulle exprime une petitesse relative à la mesure choisie. Elle ne signifie pas nécessairement contradiction logique ni absence de réalisation.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="6. Appliquer la convergence dominée avec une domination dépendant de $n$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Appliquer la convergence dominée avec une domination dépendant de <span class="math inline">\(n\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Il faut une seule fonction <span class="math inline">\(g\in L^1\)</span> telle que <span class="math inline">\(|f_n|\leq g\)</span> pour toute la suite. Une famille d’enveloppes <span class="math inline">\(g_n\)</span> ne suffit pas.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="7. Manipuler $+\infty-\infty$">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Manipuler <span class="math inline">\(+\infty-\infty\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour une fonction signée, l’intégrale n’est définie sans ambiguïté que si les parties positive et négative ne sont pas simultanément infinies. L’intégrabilité absolue est la condition sûre.</p>
+</div>
+</div>
+</section>
+<section id="mini-lab-construire-une-intégrale-par-fonctions-simples" class="level1">
+<h1>Mini-lab : construire une intégrale par fonctions simples</h1>
+<p>Le mini-lab suivant visualise une fonction positive et des approximations à étages obtenues en quantifiant ses valeurs. Il ne cherche pas à améliorer la résolution spatiale : il construit des fonctions simples par en dessous, comme dans la définition de l’intégrale de Lebesgue.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="fl">0.0</span>, <span class="fl">1.0</span>, <span class="dv">2000</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> (</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.4</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> <span class="fl">1.6</span> <span class="op">*</span> np.exp(<span class="op">-</span><span class="fl">80.0</span> <span class="op">*</span> (x <span class="op">-</span> <span class="fl">0.28</span>) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> (x <span class="op">&gt;</span> <span class="fl">0.62</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>plt.plot(x, f, linewidth<span class="op">=</span><span class="fl">2.5</span>, label<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="vs">f</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> levels <span class="kw">in</span> [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>]:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    step <span class="op">=</span> f.<span class="bu">max</span>() <span class="op">/</span> levels</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    simple <span class="op">=</span> step <span class="op">*</span> np.floor(f <span class="op">/</span> step)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    plt.step(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        x,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        simple,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        where<span class="op">=</span><span class="st">"mid"</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.65</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>levels<span class="sc">}</span><span class="ss"> niveaux"</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"x"</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"densité"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Approximation par fonctions simples"</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pour chaque nombre de niveaux, l’approximation <span class="math inline">\(s_N\)</span> vérifie</p>
+<p><span class="math display">\[
+0\leq s_N\leq f.
+\]</span></p>
+<p>Lorsque le nombre de niveaux augmente, les intégrales</p>
+<p><span class="math display">\[
+\int_0^1s_N(x)\,dx
+\]</span></p>
+<p>croissent vers</p>
+<p><span class="math display">\[
+\int_0^1f(x)\,dx.
+\]</span></p>
+<p>Le point important est conceptuel : les marches sont définies par les <strong>valeurs</strong> de la fonction, et leurs supports sont des ensembles mesurables.</p>
+</section>
+<section id="ce-quil-faut-retenir" class="level1">
+<h1>Ce qu’il faut retenir</h1>
+<p>La théorie de la mesure inverse l’ordre naïf des questions.</p>
+<p>On ne commence pas par demander comment calculer l’aire sous une fonction quelconque. On commence par déterminer :</p>
+<ol type="1">
+<li>quels ensembles représentent des régions ou des événements admissibles ;</li>
+<li>comment leur attribuer une taille additive ;</li>
+<li>quelles fonctions transforment les ensembles mesurables en ensembles mesurables ;</li>
+<li>comment intégrer d’abord les indicatrices, puis les fonctions simples, positives et enfin signées.</li>
+</ol>
+<p>Une mesure peut décrire :</p>
+<ul>
+<li>un volume ;</li>
+<li>une masse répartie ;</li>
+<li>un comptage discret ;</li>
+<li>une probabilité ;</li>
+<li>une quantité concentrée en un point.</li>
+</ul>
+<p>L’intégrale</p>
+<p><span class="math display">\[
+\int_Xf\,d\mu
+\]</span></p>
+<p>additionne alors les valeurs de l’observable <span class="math inline">\(f\)</span> selon la répartition encodée par <span class="math inline">\(\mu\)</span>.</p>
+<blockquote class="blockquote">
+<p><strong>Lebesgue ne cherche pas seulement à intégrer davantage de fonctions. Il construit une intégrale capable de vivre avec les ensembles négligeables, les mesures générales et les passages à la limite.</strong></p>
+</blockquote>
+</section>
+<section id="vers-les-autres-fiches" class="level1">
+<h1>Vers les autres fiches</h1>
+<p>Cette fiche s’insère entre la notion de convergence et la géométrie des espaces de fonctions :</p>
+<ul>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html">Passer à la limite</a>, pour comprendre pourquoi l’échange entre limite et intégrale exige des hypothèses ;</li>
+<li><a href="../../semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html">Mesurer l’écart</a>, où l’intégrale de <span class="math inline">\(|f|^p\)</span> devient une norme et où les fonctions égales presque partout sont identifiées ;</li>
+<li><strong>Probabilités et variables aléatoires</strong>, où une probabilité est une mesure normalisée et une espérance une intégrale ;</li>
+<li><strong>Mesures singulières et sources ponctuelles</strong>, pour comparer la mesure de Dirac aux objets plus généraux agissant sur des fonctions tests ;</li>
+<li><strong>Intégration dans <span class="math inline">\(\mathbb R^n\)</span></strong>, pour relier mesure, changement de variables, jacobiens et géométrie des domaines.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Question à emporter">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Question à emporter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lorsqu’une expression physique contient une intégrale, demandez non seulement :</p>
+<blockquote class="blockquote">
+<p>Quelle fonction est intégrée ?</p>
+</blockquote>
+<p>mais aussi :</p>
+<blockquote class="blockquote">
+<p><strong>Quelle mesure décrit la manière dont la quantité est répartie ?</strong></p>
+</blockquote>
+<p>C’est souvent dans cette seconde question que se cache la véritable structure du problème.</p>
+</div>
+</div>
+</section>
+<section id="sources-et-prolongements" class="level1">
+<h1>Sources et prolongements</h1>
+<ul>
+<li><a href="https://www.phys.ens.psl.eu/fr/cours/mathematiques-pour-physiciens">Page officielle du cours « Mathématiques pour physiciens » — ENS-PSL</a></li>
+<li>Bernhard Riemann, mémoire d’habilitation, 1854.</li>
+<li>Camille Jordan, <em>Cours d’analyse de l’École polytechnique</em>.</li>
+<li>Émile Borel, <em>Leçons sur la théorie des fonctions</em>, 1898.</li>
+<li>Henri Lebesgue, <em>Intégrale, longueur, aire</em>, 1902.</li>
+<li>Johann Radon, « Theorie und Anwendungen der absolut additiven Mengenfunktionen », 1913.</li>
+<li>Andreï Kolmogorov, <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em>, 1933.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="760" viewBox="0 0 760 760" role="img" aria-labelledby="title desc">
+<title id="title">Sphère de Bloch</title>
+<desc id="desc">Une sphère avec les axes x, y et z, un vecteur r sur la surface, un angle polaire theta et un angle azimutal phi.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}.axis{stroke:#334155;stroke-width:3;marker-end:url(#a)}.hidden{stroke:#94a3b8;stroke-width:2;stroke-dasharray:8 7;fill:none}.sphere{stroke:#334155;stroke-width:3;fill:#f8fafc;fill-opacity:.65}.equator{stroke:#64748b;stroke-width:2;fill:none}.vec{stroke:#2563eb;stroke-width:6;marker-end:url(#b)}.proj{stroke:#2563eb;stroke-width:2;stroke-dasharray:7 6}.ang{stroke:#d97706;stroke-width:4;fill:none}.label{font-size:25px}.small{font-size:21px}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#334155"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/></marker></defs>
+<ellipse cx="380" cy="380" rx="245" ry="245" class="sphere"/>
+<ellipse cx="380" cy="380" rx="245" ry="76" class="equator"/>
+<path d="M135 380 C180 306 580 306 625 380" class="hidden"/>
+<line x1="380" y1="680" x2="380" y2="72" class="axis"/><text x="397" y="82" class="label">z</text>
+<line x1="110" y1="522" x2="650" y2="236" class="axis"/><text x="657" y="235" class="label">x</text>
+<line x1="120" y1="256" x2="650" y2="520" class="axis"/><text x="656" y="536" class="label">y</text>
+<line x1="380" y1="380" x2="510" y2="180" class="vec"/><circle cx="510" cy="180" r="8" fill="#2563eb"/><text x="527" y="173" class="label">r</text>
+<line x1="510" y1="180" x2="510" y2="420" class="proj"/><line x1="380" y1="380" x2="510" y2="420" class="proj"/>
+<path d="M380 292 A88 88 0 0 1 428 305" class="ang"/><text x="431" y="286" class="label">θ</text>
+<path d="M438 398 A65 25 0 0 1 485 419" class="ang"/><text x="470" y="453" class="label">φ</text>
+<text x="395" y="113" class="small">|+z⟩</text><text x="395" y="675" class="small">|−z⟩</text>
+<text x="585" y="365" class="small">|+x⟩</text><text x="176" y="410" class="small">|−x⟩</text>
+</svg>
