@@ -1,6 +1,6 @@
 ---
 title: "L’ammoniac, système à deux états"
-subtitle: "Du spectre aux oscillations"
+subtitle: "Du spectre réel à la dynamique"
 author: "Carnets ENS"
 lang: fr
 format:
@@ -30,182 +30,567 @@ execute:
 :::
 ::::
 
-La molécule d’ammoniac possède deux configurations équivalentes : l’atome d’azote peut se trouver de l’un ou de l’autre côté du plan formé par les trois hydrogènes. Une barrière sépare ces deux formes. Classiquement, une molécule de faible énergie devrait rester dans le minimum où elle a été placée.
+Les deux premiers carnets ont introduit les amplitudes, la règle de Born et les observables. Ils répondaient surtout à une question : **quels résultats une mesure peut-elle produire, et avec quelles probabilités ?**
 
-Son spectre micro-onde raconte une autre histoire. Il révèle deux états d’énergie séparés par une fréquence très précise. Ces états ne correspondent pas à « azote à gauche » et « azote à droite » : chacun combine les deux configurations. Une préparation localisée n’est donc pas immobile.
+Une nouvelle question apparaît maintenant. Entre la préparation et la mesure, le temps s’écoule. L’état quantique reste-t-il inchangé ? Peut-on prévoir son évolution ? Peut-on agir sur elle ?
 
-Trois expériences guideront le carnet : balayer la fréquence d’un champ micro-onde, laisser évoluer une préparation, puis varier la durée d’une impulsion. Elles feront apparaître successivement l’**énergie**, le **Hamiltonien**, l’équation de Schrödinger et le contrôle cohérent d’un système à deux états.
+L’ammoniac fournit un exemple concret pour répondre à ces questions. Une raie de son spectre permet d’isoler deux états. Nous construirons deux bases de ce même espace :
 
-# 1. Deux formes pour une même molécule
+- la **base localisée** $(|q_-\rangle,|q_+\rangle)$, qui part des deux minima d’un double puits ;
+- la **base d’énergie**, formée des deux modes stationnaires que nous allons dériver.
 
-## 1.1 La coordonnée d’inversion
+Nous attendrons d’avoir compris pourquoi ces modes sont une somme et une différence des états localisés avant de leur donner leurs noms spectroscopiques. Un bref détour par deux oscillateurs classiques couplés nous donnera l’intuition. Nous introduirons ensuite l’équation de Schrödinger, puis une commande micro-onde capable de transférer de manière cohérente l’amplitude entre les deux états.
 
-Dans $\mathrm{NH_3}$, les trois hydrogènes forment approximativement un plan. L’atome d’azote peut se trouver au-dessus ou au-dessous de ce plan. Nous noterons les deux configurations idéalisées
-
-$$
-|L\rangle
-\qquad\text{et}\qquad
-|R\rangle.
-$$
-
-![](assets/ammonia-inversion.svg){fig-alt="Deux configurations pyramidales symétriques de la molécule d’ammoniac. Dans l’état L, l’azote est au-dessus du plan des hydrogènes ; dans l’état R, il est au-dessous." fig-cap="Les deux configurations localisées sont reliées par le mouvement d’inversion de l’atome d’azote à travers le plan des hydrogènes." width="92%"}
-
-Une coordonnée $q$ permet de décrire ce mouvement : $q<0$ dans une configuration, $q>0$ dans l’autre et $q=0$ lorsque l’azote traverse le plan. L’énergie potentielle $V(q)$ possède deux minima symétriques séparés par une barrière.
-
-## 1.2 La prévision classique
-
-Dans l’image classique, une molécule dont l’énergie est inférieure au sommet de la barrière ne peut pas passer d’un minimum à l’autre. Elle reste localisée en $L$ ou en $R$.
-
-En mécanique quantique, une amplitude peut traverser une région classiquement interdite. L’effet tunnel relie alors les deux configurations. Cela ne signifie pas encore que l’on voit l’azote suivre une trajectoire à travers la barrière : il faut demander quelles grandeurs sont effectivement mesurées.
-
-::: {.callout-note title="Deux bases, deux questions"}
-Les états $|L\rangle$ et $|R\rangle$ répondent à une question de **localisation** : de quel côté du plan trouverait-on l’azote lors d’une mesure idéale ?
-
-La spectroscopie répond à une autre question : **quelle énergie** possède la molécule ? Nous allons découvrir que les états d’énergie ne sont ni $|L\rangle$ ni $|R\rangle$.
+::: {.callout-important title="La question du carnet"}
+Comment deux vecteurs suffisent-ils à décrire un système physique, son évolution libre et son contrôle ?
 :::
 
-## 1.3 Expérience réelle et lecture idéale
+# 1. Isoler un système à deux états
 
-Les transitions entre états d’énergie de l’ammoniac sont directement observées par spectroscopie micro-onde. En revanche, préparer puis mesurer parfaitement une configuration $L$ ou $R$ est surtout une expérience de pensée commode pour comprendre le modèle à deux états.
+## 1.1 Une expérience de spectroscopie
 
-Nous distinguerons donc deux niveaux de description :
+Un générateur envoie une onde micro-onde dans un guide contenant de l’ammoniac gazeux à faible pression. Le détecteur placé à l’autre extrémité mesure la puissance transmise $P_{\mathrm{trans}}$.
 
-- les **comptages spectroscopiques**, qui donnent accès aux populations des niveaux d’énergie ;
-- la **mesure idéale $L/R$**, qui permet de visualiser la conséquence temporelle de l’effet tunnel.
+![](assets/ammonia-absorption-setup.svg){fig-alt="Un générateur micro-onde réglable alimente un guide d’onde contenant une cellule d’ammoniac, puis un détecteur mesure la puissance transmise pendant le balayage de fréquence." fig-cap="On fait varier une seule commande, la fréquence $\nu$, et on mesure la puissance transmise." width="100%"}
 
-Cette distinction évite de prendre une base mathématique utile pour la photographie littérale d’un dispositif réel.
+À presque toutes les fréquences, la puissance transmise varie peu. À certaines fréquences très précises, les molécules absorbent de l’énergie et le signal diminue. Chaque creux constitue une **raie d’absorption**.
 
-# 2. Un écart d’énergie révélé par les micro-ondes
+Le spectre réel contient plusieurs raies parce qu’une molécule d’ammoniac possède plusieurs états de rotation. Ils sont traditionnellement repérés par deux nombres quantiques $J_{\mathrm{rot}}$ et $K$. Nous n’aurons pas besoin de construire ces états ici : ils servent seulement à identifier la raie sur laquelle nous allons effectuer notre zoom.
 
-## 2.1 Balayer la fréquence
+![](assets/ammonia-spectrum-observed.svg){fig-alt="Spectre micro-onde de l’ammoniac entre 16,8 et 39,9 gigahertz, reconstruit à partir de fréquences et coefficients d’absorption observés. La raie 3,3 à 23,87011 gigahertz est mise en évidence." fig-cap="Spectre construit à partir des valeurs expérimentales de Kisliuk et Townes. Nous isolons la raie $(3,3)$." width="100%"}
 
-Nous noterons $|g\rangle$ le niveau d’énergie inférieur et $|e\rangle$ le niveau supérieur. Considérons le dispositif simplifié qui servira tout au long du carnet. Une source fournit des molécules ; une première étape prépare $|g\rangle$ ; une zone micro-onde applique un champ de pulsation $\omega$ pendant une durée $\tau$ ; enfin, une analyse d’énergie sépare les résultats $g$ et $e$ avant le comptage.
+La transition choisie possède la fréquence
 
-![](assets/ammonia-microwave-experiment.svg){fig-alt="Une source d’ammoniac est suivie d’une préparation dans l’état g, d’une zone micro-onde réglable, puis d’une analyse d’énergie et de deux détecteurs. Deux graphiques montrent un pic lorsqu’on balaie la fréquence et des oscillations lorsqu’on balaie la durée à résonance." fig-cap="Un même dispositif fournit deux informations différentes : le balayage en fréquence localise la transition ; le balayage en durée révèle la dynamique cohérente des populations." width="100%"}
+$$
+(J_{\mathrm{rot}},K)=(3,3),
+\qquad
+\nu_{33}=23{,}870\,11\ \mathrm{GHz}.
+$$
 
-Fixons l’amplitude et la durée du champ, puis changeons seulement sa fréquence. La durée est choisie de façon à produire presque un transfert complet lorsque le champ est à résonance. Pour $1200$ molécules détectées à chaque réglage, une série schématique peut donner :
+Un enregistrement réel montre une composante centrale et de petites composantes voisines. Pour construire le modèle le plus simple, nous conservons la fréquence centrale et laissons de côté cette structure fine.
 
-| fréquence appliquée | résultats $e$ | résultats $g$ | fréquence de $e$ |
-|---|---:|---:|---:|
-| loin sous la résonance | $26$ | $1174$ | $0{,}022$ |
-| un peu sous la résonance | $331$ | $869$ | $0{,}276$ |
-| au centre de la résonance | $1188$ | $12$ | $0{,}990$ |
-| un peu au-dessus | $309$ | $891$ | $0{,}258$ |
-| loin au-dessus | $24$ | $1176$ | $0{,}020$ |
+![](assets/ammonia-33-oscilloscope.png){fig-alt="Trace d’oscilloscope mesurée de la raie d’inversion 3,3 de l’ammoniac. Un pic central est accompagné de petites composantes hyperfines symétriques." fig-cap="Raie $(3,3)$ mesurée à faible pression. Le pic est orienté vers le haut parce que l’électronique inverse le creux d’absorption." width="82%"}
 
-Ces nombres sont illustratifs : la largeur et la hauteur exactes du pic dépendent de l’intensité du champ, de la durée de l’interaction, des collisions et de l’appareil. Le fait robuste est l’existence d’une pulsation particulière $\omega_0$ pour laquelle le transfert devient important.
+Nous ne prétendons donc pas que toute la molécule est un système à deux états. Nous avons sélectionné **un doublet particulier** au sein d’un spectre plus riche. C’est ce zoom physique qui définit le système étudié dans la suite.
 
-Dans un montage réel, la préparation et la lecture peuvent être réalisées par sélection d’états dans un faisceau moléculaire, ou la transition peut être observée par absorption dans une cellule ou une cavité. Le schéma ci-dessus isole la logique commune : préparer, agir, puis compter les deux populations.
+## 1.2 Une raie révèle une différence d’énergie
 
-## 2.2 Ce que signifie la résonance
-
-Le champ micro-onde échange des quanta d’énergie $\hbar\omega$ avec la molécule. Une transition devient résonante lorsque cette énergie correspond à l’écart entre les deux niveaux :
+Une molécule absorbe un quantum micro-onde d’énergie $h\nu$. La raie choisie relie donc deux niveaux séparés par
 
 $$
 \boxed{
-E_e-E_g=\hbar\omega_0.
+\Delta E=h\nu_{33}=\hbar\omega_0,
+\qquad
+\omega_0=2\pi\nu_{33}.
 }
 $$
 
-Nous notons $|g\rangle$ l’état d’énergie inférieure et $|e\rangle$ l’état d’énergie supérieure. Si la molécule est préparée dans $|g\rangle$, une mesure de l’énergie avant l’impulsion donne $E_g$ avec certitude. Une impulsion résonante peut ensuite transférer la population vers $|e\rangle$.
+À ce stade, nous savons seulement trois choses :
 
-::: {.callout-note collapse="true" title="Le spectre réel de l’ammoniac"}
-Une molécule réelle possède aussi des degrés de liberté de rotation, de vibration et des structures hyperfines. Chaque niveau rotationnel pertinent peut présenter son propre doublet d’inversion. Le modèle de ce carnet isole **un seul** de ces doublets et néglige les autres niveaux.
+1. il existe deux états d’énergie certaine dans le doublet sélectionné ;
+2. l’un possède une énergie plus basse que l’autre ;
+3. leur écart vaut $\Delta E$.
 
-Cette structure fine du spectre d’inversion et son utilisation dans le maser sont décrites dans les travaux historiques de spectroscopie de l’ammoniac, notamment [Jauch, *Physical Review* 72, 715 (1947)](https://doi.org/10.1103/PhysRev.72.715) et [Gordon, Zeiger et Townes, *Physical Review* 95, 282 (1954)](https://doi.org/10.1103/PhysRev.95.282).
-:::
+Nous ne savons pas encore à quoi ressemblent leurs fonctions d’onde ni pourquoi leurs énergies diffèrent. Nous ne leur donnerons donc pas encore de nom.
 
-## 2.3 Les états d’énergie
+Une seule fréquence de transition relie ainsi deux états d’énergie. Le spectromètre mesure leur **écart**, pas leurs deux énergies séparément.
 
-La molécule isolée est symétrique sous l’échange des configurations $L\leftrightarrow R$. Ses états d’énergie peuvent donc être choisis avec une symétrie bien définie. Les deux combinaisons normalisées sont
+## 1.3 Ce que le spectre ne dit pas encore
+
+La raie nous autorise à travailler dans un espace de dimension deux, mais elle ne construit pas ses vecteurs de base à notre place. Pour comprendre l’origine physique des deux niveaux, nous devons répondre à deux questions :
+
+- quels états simples peut-on associer aux deux minima de la molécule ?
+- quelles combinaisons de ces états restent stationnaires lorsque les deux minima sont couplés ?
+
+Nous allons donc repartir de la géométrie de la molécule. Les deux énergies et leurs états apparaîtront seulement au terme de cette construction.
+
+# 2. Construire la base localisée $q$
+
+## 2.1 Une coordonnée pour décrire la déformation
+
+Les trois hydrogènes de $\mathrm{NH_3}$ forment approximativement un triangle. L’atome d’azote se trouve hors de leur plan : la molécule est pyramidale.
+
+Pour décrire le mouvement interne le plus important ici, on choisit une coordonnée réelle $q$. Elle mesure de quel côté du plan se trouve l’azote dans un repère attaché à la molécule :
+
+| valeur de $q$ | géométrie |
+|---:|---|
+| $q=-q_0$ | première configuration pyramidale d’équilibre |
+| $q=0$ | configuration plane |
+| $q=+q_0$ | seconde configuration pyramidale d’équilibre |
+
+![](assets/ammonia-inversion-coordinate.svg){fig-alt="Trois configurations de l’ammoniac montrent une pyramide pour q négatif, la géométrie plane pour q nul et la pyramide inversée pour q positif." fig-cap="$q$ est une coordonnée interne : elle repère la déformation de la molécule le long du mouvement d’inversion." width="100%"}
+
+Dans la suite, nous noterons simplement
+
+$$
+q_-=-q_0,
+\qquad
+q_+=+q_0.
+$$
+
+Les indices $-$ et $+$ rappellent donc le signe de la coordonnée au voisinage de chacun des deux minima.
+
+Il faut bien distinguer trois objets :
+
+1. $q$ est un **nombre** qui décrit une configuration ;
+2. $q_-$ et $q_+$ désignent les deux valeurs proches des minima ;
+3. $|q_-\rangle$ et $|q_+\rangle$ sont des **vecteurs d’état**.
+
+Le symbole $|q_-\rangle$ ne signifie donc pas que le ket est « égal à une position ». Il désigne un état dont la fonction d’onde est principalement concentrée autour du minimum $q=-q_0$. De même, $|q_+\rangle$ est concentré autour de $q=+q_0$.
+
+## 2.2 Du double puits à deux vecteurs
+
+L’énergie potentielle $V(q)$ possède deux minima séparés par une barrière. À basse énergie, la fonction d’onde peut être concentrée principalement dans le puits de gauche du graphe ou dans celui de droite.
+
+Nous retenons les deux paquets correspondants :
+
+$$
+|q_-\rangle,
+\qquad
+|q_+\rangle.
+$$
+
+Dans l’approximation à deux états, nous les prenons normalisés et orthogonaux :
+
+$$
+\langle q_-|q_-\rangle=1,
+\qquad
+\langle q_+|q_+\rangle=1,
+\qquad
+\langle q_-|q_+\rangle=0.
+$$
+
+Ils forment alors une base du sous-espace étudié. Cela signifie que tout état de ce modèle possède une décomposition unique
 
 $$
 \boxed{
-|g\rangle
-=
-\frac{|L\rangle+|R\rangle}{\sqrt2},
-\qquad
-|e\rangle
-=
-\frac{|L\rangle-|R\rangle}{\sqrt2}.
+|\psi\rangle=a|q_-\rangle+b|q_+\rangle.
 }
 $$
 
-Dans le plus bas doublet, la combinaison symétrique ne change pas de signe entre les deux puits. La combinaison antisymétrique doit au contraire s’annuler entre eux et varier plus rapidement ; cette variation spatiale supplémentaire augmente son énergie cinétique. L’état symétrique $|g\rangle$ est donc le plus bas et l’état antisymétrique $|e\rangle$ le plus haut. Écrivons
+La normalisation impose
 
 $$
-E_g=E_0-J,
+|a|^2+|b|^2=1.
+$$
+
+Dans la base ordonnée $(|q_-\rangle,|q_+\rangle)$, les trois vecteurs s’écrivent
+
+$$
+|q_-\rangle
+\longleftrightarrow
+\begin{pmatrix}1\\0\end{pmatrix},
 \qquad
-E_e=E_0+J,
+|q_+\rangle
+\longleftrightarrow
+\begin{pmatrix}0\\1\end{pmatrix},
 \qquad
-J>0.
+|\psi\rangle
+\longleftrightarrow
+\begin{pmatrix}a\\b\end{pmatrix}.
 $$
 
-L’écart mesuré vaut alors
+Les deux nombres $a$ et $b$ sont les **coordonnées de l’état dans la base $q$**. Ils ne sont pas deux états supplémentaires : ils indiquent combien de chaque vecteur de base intervient dans $|\psi\rangle$.
 
-$$
-\boxed{
-E_e-E_g=2J=\hbar\omega_0.
-}
-$$
+Trois exemples permettent de lire immédiatement ces coordonnées :
 
-![](assets/double-well-levels.svg){fig-alt="À gauche, un potentiel symétrique à deux minima représente les configurations L et R. À droite, deux niveaux d’énergie correctement ordonnés montrent l’état symétrique g en bas et l’état antisymétrique e en haut, séparés de deux J égal hbar omega zéro." fig-cap="Le couplage tunnel lève la dégénérescence : les configurations localisées ne sont pas des états d’énergie ; leurs combinaisons symétrique et antisymétrique le sont." width="100%"}
-
-Les deux bases organisent donc le même espace selon deux questions différentes :
-
-| base | question posée | états certains |
+| état | colonne dans la base $q$ | lecture |
 |---|---|---|
-| $L/R$ | de quel côté trouver l’azote ? | $|L\rangle$, $|R\rangle$ |
-| $g/e$ | quelle énergie mesurer ? | $|g\rangle$, $|e\rangle$ |
+| $|q_-\rangle$ | $(1,0)^{\mathsf T}$ | seule l’amplitude associée à $q_-$ est non nulle |
+| $|q_+\rangle$ | $(0,1)^{\mathsf T}$ | seule l’amplitude associée à $q_+$ est non nulle |
+| $(|q_-\rangle+|q_+\rangle)/\sqrt2$ | $(1/\sqrt2,1/\sqrt2)^{\mathsf T}$ | les deux amplitudes ont le même module |
 
-La situation est analogue aux bases $z$ et $x$ du spin. Un état $|g\rangle$ ou $|e\rangle$ donne les deux localisations avec la même probabilité ; un état $|L\rangle$ ou $|R\rangle$ contient les deux énergies avec la même probabilité. Les signes relatifs distinguent pourtant les deux états dans chaque paire.
+::: {.callout-important title="La base $q$ en une phrase"}
+Choisir la base $(|q_-\rangle,|q_+\rangle)$, c’est décrire chaque état par ses amplitudes associées aux deux paquets localisés du double puits.
+:::
 
-# 3. L’énergie devient Hamiltonien
+## 2.3 Une base est un choix de coordonnées
 
-## 3.1 Construire l’observable énergie
+Le système physique ne change pas lorsque nous changeons de base. Seule sa description change.
 
-Le carnet 02 a construit une observable à partir des états qui rendent ses valeurs certaines. Pour l’énergie de l’ammoniac, les faits sont
+Le vecteur $|\psi\rangle$ peut être décrit :
+
+- par ses coordonnées $(a,b)$ dans la base localisée $(|q_-\rangle,|q_+\rangle)$ ;
+- par d’autres coordonnées dans une base différente, que nous n’avons pas encore construite.
+
+C’est exactement comme un vecteur géométrique du plan : ses composantes dépendent des axes choisis, mais le vecteur lui-même reste le même.
+
+La base $q$ sera utile pour comprendre **d’où vient le couplage**. La base d’énergie sera utile pour comprendre **ce que mesure le spectromètre** et **comment l’état évolue**.
+
+Avant de passer de l’une à l’autre, regardons comment le même problème apparaît dans un système classique familier.
+
+## 2.4 Deux oscillateurs classiques couplés
+
+Considérons deux masses identiques $m$, reliées chacune à un mur par un ressort de raideur $k$ et reliées entre elles par un ressort de raideur $\kappa$.
+
+![](assets/coupled-oscillators-modes.svg){fig-alt="Deux masses identiques reliées aux murs par des ressorts et couplées par un ressort central. Dans le mode symétrique, les masses se déplacent dans le même sens et la coordonnée relative Y est nulle. Dans le mode antisymétrique, elles se déplacent en sens opposés et la coordonnée collective X est nulle." fig-cap="Le couplage sélectionne deux mouvements simples : $Y=0$ dans le mode en phase, $X=0$ dans le mode en opposition." width="100%"}
+
+Les déplacements $x_1$ et $x_2$ vérifient
 
 $$
-|g\rangle\longleftrightarrow E_g,
-\qquad
-|e\rangle\longleftrightarrow E_e.
+\begin{aligned}
+m\ddot x_1+(k+\kappa)x_1-\kappa x_2&=0,\\
+m\ddot x_2+(k+\kappa)x_2-\kappa x_1&=0.
+\end{aligned}
 $$
 
-L’opérateur qui représente l’énergie est appelé **Hamiltonien** et noté $H$. Son action sur les deux états certains est
+Chaque équation fait intervenir les deux positions : les coordonnées $x_1$ et $x_2$ sont parlantes, mais les mouvements restent couplés. Pour découvrir les mouvements simples, le geste naturel consiste à **additionner** et à **soustraire** les deux équations.
+
+Introduisons donc les coordonnées
 
 $$
 \boxed{
-H|g\rangle=E_g|g\rangle,
+X=\frac{x_1+x_2}{\sqrt2},
 \qquad
-H|e\rangle=E_e|e\rangle.
+Y=\frac{x_1-x_2}{\sqrt2}.
 }
 $$
 
-Dans la base ordonnée $(|e\rangle,|g\rangle)$, ces deux relations donnent
+Le facteur $1/\sqrt2$ ne change pas leur sens physique ; il normalise seulement le changement de coordonnées.
+
+- $X$ est proportionnel à la position du centre de masse : il décrit le déplacement collectif des deux masses ;
+- $Y$ mesure leur déplacement relatif : il est proportionnel à la déformation du ressort central.
+
+En additionnant les deux équations, les termes de couplage s’annulent :
 
 $$
 \boxed{
-[H]_{e/g}
+m\ddot X+kX=0.
+}
+$$
+
+En les soustrayant, ils s’ajoutent :
+
+$$
+\boxed{
+m\ddot Y+(k+2\kappa)Y=0.
+}
+$$
+
+Le changement de coordonnées a donc séparé le système en deux oscillateurs indépendants :
+
+$$
+\omega_s^2=\frac{k}{m},
+\qquad
+\omega_a^2=\frac{k+2\kappa}{m}.
+$$
+
+Dans le **mode symétrique**, $x_1(t)=x_2(t)$ à tout instant. Par conséquent,
+
+$$
+Y=\frac{x_1-x_2}{\sqrt2}=0.
+$$
+
+Seule la coordonnée collective $X$ oscille. Le centre de masse se déplace, mais le ressort central conserve sa longueur. Le mode possède la pulsation la plus basse $\omega_s$.
+
+Dans le **mode antisymétrique**, $x_1(t)=-x_2(t)$ à tout instant. Par conséquent,
+
+$$
+X=\frac{x_1+x_2}{\sqrt2}=0.
+$$
+
+Le centre de masse reste fixe et seule la coordonnée relative $Y$ oscille. Le ressort central est alternativement étiré et comprimé ; la force de rappel est plus grande et $\omega_a>\omega_s$.
+
+Sous forme de colonnes, ces deux mouvements sont
+
+$$
+\mathbf u_s
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+\mathbf u_a
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+
+Le passage des positions locales aux coordonnées normales s’écrit donc
+
+$$
+\boxed{
+\begin{pmatrix}X\\Y\end{pmatrix}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1&1\\
+1&-1
+\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}.
+}
+$$
+
+Déplacer seulement la première masse, avec $x_1=A$ et $x_2=0$, donne
+
+$$
+X=Y=\frac{A}{\sqrt2}.
+$$
+
+Une excitation localisée excite donc les deux modes propres à parts égales :
+
+$$
+\boxed{
+\begin{pmatrix}1\\0\end{pmatrix}
+=
+\frac{\mathbf u_s+\mathbf u_a}{\sqrt2}.
+}
+$$
+
+Comme leurs pulsations sont différentes, les deux modes se déphasent et le mouvement passe progressivement d’une masse à l’autre : ce sont les battements.
+
+Gardons deux idées pour la molécule :
+
+1. les états localisés sont les plus intuitifs, mais le couplage les empêche d’être stationnaires ;
+2. les modes stationnaires sont la somme en phase et la différence en opposition de phase.
+
+Nous pouvons maintenant construire le Hamiltonien quantique et vérifier si cette prédiction est correcte.
+
+# 3. Du couplage à la base d’énergie
+
+## 3.1 Si les deux puits étaient isolés
+
+Imaginons d’abord une barrière infinie. Les deux paquets ne pourraient jamais communiquer. Par symétrie, ils auraient la même énergie moyenne $E_0$ :
+
+$$
+H|q_-\rangle=E_0|q_-\rangle,
+\qquad
+H|q_+\rangle=E_0|q_+\rangle.
+$$
+
+Dans la base $q$, le Hamiltonien serait simplement
+
+$$
+[H]_q
 =
 \begin{pmatrix}
-E_e&0\\
-0&E_g
+E_0&0\\
+0&E_0
 \end{pmatrix}
-=
-E_0I+J\sigma_z.
+=E_0I.
+$$
+
+Les deux états auraient exactement la même énergie. Il n’y aurait aucun doublet à observer.
+
+## 3.2 Une barrière finie couple les deux états
+
+La barrière réelle est finie. Une amplitude initialement associée à un puits peut donc contribuer à l’autre. Nous représentons ce couplage par une énergie positive $J_{\mathrm{tun}}$ :
+
+$$
+\boxed{
+\begin{aligned}
+H|q_-\rangle
+&=E_0|q_-\rangle-J_{\mathrm{tun}}|q_+\rangle,\\
+H|q_+\rangle
+&=-J_{\mathrm{tun}}|q_-\rangle+E_0|q_+\rangle.
+\end{aligned}
 }
 $$
 
-La matrice est diagonale parce que la base a précisément été choisie parmi les états d’énergie certaine.
+Ces deux lignes sont la traduction la plus directe du modèle :
 
-Pour un état normalisé
+- le terme $E_0$ conserve chaque paquet ;
+- le terme $-J_{\mathrm{tun}}$ mélange les deux paquets.
+
+Pour construire la matrice, on place dans chaque colonne les coordonnées du résultat obtenu en faisant agir $H$ sur le vecteur de base correspondant. Dans l’ordre $(|q_-\rangle,|q_+\rangle)$,
 
 $$
-|\psi\rangle=c_g|g\rangle+c_e|e\rangle,
+\boxed{
+[H]_q
+=
+\begin{pmatrix}
+E_0&-J_{\mathrm{tun}}\\
+-J_{\mathrm{tun}}&E_0
+\end{pmatrix}.
+}
 $$
 
-la règle de Born donne
+Le Hamiltonien n’est pas diagonal dans la base $q$. Cela signifie que les états localisés ne sont pas des états d’énergie certaine lorsque le couplage est présent.
+
+## 3.3 Chercher les états d’énergie certaine
+
+Le Hamiltonien traite les deux puits de manière symétrique, exactement comme les équations des deux oscillateurs classiques. L’analogie nous fait donc essayer d’abord le mode en phase :
+
+$$
+|\psi_{\mathrm{s}}\rangle
+=
+\frac{|q_-\rangle+|q_+\rangle}{\sqrt2}.
+$$
+
+En utilisant les deux relations précédentes,
+
+$$
+\begin{aligned}
+H|\psi_{\mathrm{s}}\rangle
+&=
+\frac{H|q_-\rangle+H|q_+\rangle}{\sqrt2}\\
+&=
+(E_0-J_{\mathrm{tun}})
+\frac{|q_-\rangle+|q_+\rangle}{\sqrt2}.
+\end{aligned}
+$$
+
+La somme conserve sa forme lorsque $H$ agit sur elle. C’est donc un état d’énergie certaine, d’énergie
+
+$$
+\boxed{
+E_{\mathrm{s}}=E_0-J_{\mathrm{tun}}.
+}
+$$
+
+Essayons maintenant le mode en opposition de phase :
+
+$$
+|\psi_{\mathrm{a}}\rangle
+=
+\frac{|q_-\rangle-|q_+\rangle}{\sqrt2}.
+$$
+
+Le même calcul montre que la différence conserve elle aussi sa forme, avec l’énergie
+
+$$
+\boxed{
+E_{\mathrm{a}}=E_0+J_{\mathrm{tun}}.
+}
+$$
+
+Nous pouvons maintenant — et seulement maintenant — donner leurs noms spectroscopiques :
+
+- le mode symétrique est le membre inférieur du doublet : $|\psi_{\mathrm{s}}\rangle=|g\rangle$ et $E_{\mathrm{s}}=E_g$ ;
+- le mode antisymétrique est le membre supérieur : $|\psi_{\mathrm{a}}\rangle=|e\rangle$ et $E_{\mathrm{a}}=E_e$.
+
+La lettre $g$ vient de *ground* et la lettre $e$ de *excited*. Elles désignent ici le niveau inférieur et le niveau supérieur du **doublet sélectionné**, pas nécessairement les deux niveaux les plus bas de toute la molécule.
+
+Nous avons donc obtenu
+
+$$
+\boxed{
+\begin{aligned}
+|g\rangle
+&=\frac{|q_-\rangle+|q_+\rangle}{\sqrt2},
+&
+E_g&=E_0-J_{\mathrm{tun}},\\
+|e\rangle
+&=\frac{|q_-\rangle-|q_+\rangle}{\sqrt2},
+&
+E_e&=E_0+J_{\mathrm{tun}}.
+\end{aligned}
+}
+$$
+
+Pourquoi le mode antisymétrique est-il plus haut ? Dans le modèle classique, le mouvement en opposition étire le ressort central. Dans le double puits quantique, la fonction d’onde antisymétrique doit changer de signe et posséder un nœud entre les puits. Elle varie donc plus rapidement, ce qui augmente son énergie cinétique. La fonction symétrique, plus lisse sous la barrière, possède l’énergie la plus basse.
+
+On peut résumer la correspondance ainsi :
+
+| deux oscillateurs classiques | double puits quantique |
+|---|---|
+| déplacement localisé $(1,0)^{\mathsf T}$ | état localisé $|q_-\rangle$ |
+| mode en phase $(1,1)^{\mathsf T}/\sqrt2$ | état symétrique $|g\rangle$ |
+| mode en opposition $(1,-1)^{\mathsf T}/\sqrt2$ | état antisymétrique $|e\rangle$ |
+| écart de pulsations $\omega_a-\omega_s$ | écart d’énergies $(E_e-E_g)/\hbar$ |
+
+![](assets/double-well-levels.svg){fig-alt="Un potentiel à deux minima porte deux paquets localisés q moins et q plus. Le couplage produit un état symétrique g plus bas et un état antisymétrique e plus haut, séparés par deux J tunnel." fig-cap="Le couplage transforme deux états localisés de même énergie en deux états d’énergie séparés." width="100%"}
+
+## 3.4 Deux bases pour le même espace
+
+Les relations précédentes peuvent être inversées :
+
+$$
+\boxed{
+|q_-\rangle
+=
+\frac{|g\rangle+|e\rangle}{\sqrt2},
+\qquad
+|q_+\rangle
+=
+\frac{|g\rangle-|e\rangle}{\sqrt2}.
+}
+$$
+
+Prenons maintenant un état quelconque écrit dans la base localisée :
+
+$$
+|\psi\rangle
+=
+a|q_-\rangle+b|q_+\rangle.
+$$
+
+En remplaçant $|q_-\rangle$ et $|q_+\rangle$ par les relations précédentes,
+
+$$
+|\psi\rangle
+=
+\frac{a+b}{\sqrt2}|g\rangle
++
+\frac{a-b}{\sqrt2}|e\rangle.
+$$
+
+Ses coordonnées dans la base d’énergie sont donc
+
+$$
+\boxed{
+c_g=\frac{a+b}{\sqrt2},
+\qquad
+c_e=\frac{a-b}{\sqrt2}.
+}
+$$
+
+Autrement dit,
+
+$$
+\boxed{
+\begin{pmatrix}c_g\\c_e\end{pmatrix}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1&1\\
+1&-1
+\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}.
+}
+$$
+
+C’est exactement le même changement de coordonnées que pour les oscillateurs classiques :
+
+| situation | somme | différence |
+|---|---|---|
+| oscillateurs classiques | $X=(x_1+x_2)/\sqrt2$ | $Y=(x_1-x_2)/\sqrt2$ |
+| amplitudes quantiques | $c_g=(a+b)/\sqrt2$ | $c_e=(a-b)/\sqrt2$ |
+
+Cette écriture rend les deux modes transparents :
+
+- dans l’état symétrique, $a=b$, donc $c_e=0$ : seule la composante $g$ subsiste ;
+- dans l’état antisymétrique, $a=-b$, donc $c_g=0$ : seule la composante $e$ subsiste ;
+- dans l’état localisé $|q_-\rangle$, $a=1$ et $b=0$, donc $c_g=c_e=1/\sqrt2$ : les deux modes d’énergie sont présents à parts égales.
+
+Les objets n’ont toutefois pas la même nature : $X$ et $Y$ sont des coordonnées mécaniques, tandis que $c_g$ et $c_e$ sont des amplitudes quantiques. Ce qui est commun est le changement de base par la somme et la différence.
+
+Nous pouvons maintenant comparer les deux descriptions :
+
+| base | vecteurs | forme de $H$ | question rendue simple |
+|---|---|---|---|
+| localisée | $(|q_-\rangle,|q_+\rangle)$ | non diagonale | comment les deux puits sont-ils couplés ? |
+| énergie | $(|g\rangle,|e\rangle)$ | diagonale | quelles énergies mesure-t-on ? |
+
+Dans la base ordonnée $(|g\rangle,|e\rangle)$,
+
+$$
+\boxed{
+[H]_{g/e}
+=
+\begin{pmatrix}
+E_g&0\\
+0&E_e
+\end{pmatrix}.
+}
+$$
+
+Le changement de base conserve la norme. La condition $|a|^2+|b|^2=1$ devient donc
+
+$$
+|c_g|^2+|c_e|^2=1.
+$$
+
+Une mesure de l’énergie donne
 
 $$
 P(E_g\mid\psi)=|c_g|^2,
@@ -213,90 +598,73 @@ P(E_g\mid\psi)=|c_g|^2,
 P(E_e\mid\psi)=|c_e|^2.
 $$
 
-Le Hamiltonien indique les valeurs physiques $E_g$ et $E_e$ ; les produits scalaires avec $|g\rangle$ et $|e\rangle$ fournissent leurs probabilités.
+Nous retrouvons enfin la structure des deux premiers carnets :
 
-::: {.callout-note collapse="true" title="La forme en projecteurs"}
-Les projecteurs sur les deux niveaux sont
+| système | base adaptée à la mesure | deux résultats |
+|---|---|---|
+| photon polarisé | $(|H\rangle,|V\rangle)$ | $H$ ou $V$ |
+| spin $1/2$ mesuré selon $z$ | $(|+z\rangle,|-z\rangle)$ | $+\hbar/2$ ou $-\hbar/2$ |
+| doublet de l’ammoniac | $(|g\rangle,|e\rangle)$ | $E_g$ ou $E_e$ |
+
+Avec les matrices de Pauli du carnet 02, les deux écritures sont
 
 $$
-P_g=|g\rangle\langle g|,
+[H]_q=E_0I-J_{\mathrm{tun}}\sigma_x,
 \qquad
-P_e=|e\rangle\langle e|.
+[H]_{g/e}=E_0I-J_{\mathrm{tun}}\sigma_z.
 $$
 
-La forme spectrale du Hamiltonien est donc
+Ici, chaque matrice de Pauli est l’écriture du Hamiltonien **dans la base explicitement indiquée**. Les matrices changent lorsque les coordonnées changent ; l’opérateur physique $H$, lui, reste le même.
+
+## 3.5 La raie mesure le couplage
+
+La séparation des deux niveaux vaut
 
 $$
-H=E_gP_g+E_eP_e.
-$$
-
-Elle vérifie immédiatement $H|g\rangle=E_g|g\rangle$ et $H|e\rangle=E_e|e\rangle$.
-:::
-
-## 3.2 Le même opérateur dans la base $L/R$
-
-Les relations de la section précédente s’inversent :
-
-$$
-|L\rangle
+E_e-E_g
 =
-\frac{|g\rangle+|e\rangle}{\sqrt2},
-\qquad
-|R\rangle
-=
-\frac{|g\rangle-|e\rangle}{\sqrt2}.
+(E_0+J_{\mathrm{tun}})
+-(E_0-J_{\mathrm{tun}})
+=2J_{\mathrm{tun}}.
 $$
 
-Appliquons $H$ au premier état :
+La spectroscopie avait mesuré $\Delta E=h\nu_{33}$ sans encore nommer les niveaux. Maintenant que les états sont construits, nous pouvons identifier
 
 $$
-\begin{aligned}
-H|L\rangle
-&=
-\frac{E_g|g\rangle+E_e|e\rangle}{\sqrt2}\\
-&=E_0|L\rangle-J|R\rangle.
-\end{aligned}
+\Delta E=E_e-E_g.
 $$
 
-De même,
-
-$$
-H|R\rangle=-J|L\rangle+E_0|R\rangle.
-$$
-
-Les coordonnées de ces deux images forment les colonnes de la matrice dans la base $(|L\rangle,|R\rangle)$ :
+Par conséquent,
 
 $$
 \boxed{
-[H]_{L/R}
-=
-\begin{pmatrix}
-E_0&-J\\
--J&E_0
-\end{pmatrix}
-=
-E_0I-J\sigma_x.
+2J_{\mathrm{tun}}
+=h\nu_{33}
+=\hbar\omega_0.
 }
 $$
 
-Les deux termes diagonaux sont égaux parce que les configurations $L$ et $R$ sont physiquement équivalentes ; une préparation idéale $L$ ou $R$ possède la même énergie moyenne $E_0$. Les termes hors diagonale relient $L$ à $R$ : ils portent l’effet tunnel.
+La raie réelle fixe donc la valeur du paramètre de couplage du modèle à deux états. Nous avons relié une observation expérimentale, une matrice $2\times2$ et deux vecteurs propres.
 
-::: {.callout-important title="Un opérateur, deux matrices"}
-Le Hamiltonien n’a pas changé lorsque nous sommes passés de la base $g/e$ à la base $L/R$.
+Le suffixe « rot » de $J_{\mathrm{rot}}$ et le suffixe « tun » de $J_{\mathrm{tun}}$ sont importants : le premier symbole repère un état de rotation, tandis que le second mesure une énergie de couplage.
 
-- Dans la base d’énergie, sa matrice est diagonale et les valeurs mesurables se lisent directement.
-- Dans la base localisée, les termes hors diagonale montrent que les deux configurations sont couplées.
+Jusqu’ici, le Hamiltonien a joué le rôle d’une observable : ses valeurs propres sont les énergies mesurables. Il possède maintenant un second rôle, nouveau dans cette série.
 
-La matrice dépend des coordonnées choisies ; l’opérateur et ses prédictions physiques n’en dépendent pas.
-:::
+# 4. Le Hamiltonien fait évoluer l’état
 
-# 4. L’état entre deux mesures
+## 4.1 Une question absente des deux premiers carnets
 
-## 4.1 La loi d’évolution
+Dans les carnets 01 et 02, nous avons surtout comparé une préparation et une mesure. Nous savons calculer les probabilités des résultats à partir d’un état donné.
 
-La définition d’une observable répond à une question de mesure : quelles valeurs peut-on obtenir et dans quels états sont-elles certaines ? Elle ne dit pas, à elle seule, comment un état préparé à l’instant $0$ devient un état à l’instant $t$.
+Nous voulons désormais relier deux instants :
 
-Pour un système isolé, la mécanique quantique ajoute une loi dynamique :
+$$
+|\psi(0)\rangle
+\quad\longrightarrow\quad
+|\psi(t)\rangle.
+$$
+
+Pour un système isolé, la loi qui réalise ce passage est l’équation de Schrödinger :
 
 $$
 \boxed{
@@ -306,93 +674,94 @@ H|\psi(t)\rangle.
 }
 $$
 
-C’est l’équation de Schrödinger. Le Hamiltonien possède ainsi deux rôles liés mais distincts :
-
-1. comme observable, ses valeurs propres sont les énergies mesurables ;
-2. comme générateur de l’évolution, il détermine comment les amplitudes changent avec le temps.
-
-La seconde propriété est un postulat dynamique. Elle ne se déduit pas de la seule définition d’une observable.
-
-::: {.callout-note collapse="true" title="Conservation de la norme"}
-Le Hamiltonien est hermitien : $H^\dagger=H$. L’équation de Schrödinger et son adjointe donnent
-
-$$
-\frac{d}{dt}\langle\psi|\psi\rangle
-=
-\frac{i}{\hbar}\langle\psi|H|\psi\rangle
--\frac{i}{\hbar}\langle\psi|H|\psi\rangle
-=0.
-$$
-
-La somme des probabilités reste donc égale à $1$. L’évolution d’un système fermé est unitaire.
+::: {.callout-important title="Les deux rôles du Hamiltonien"}
+Comme observable, $H$ donne les résultats possibles d’une mesure d’énergie. Comme générateur de l’évolution, le même opérateur détermine comment l’état change avec le temps.
 :::
 
-## 4.2 Ce que devient un état d’énergie certaine
+## 4.2 Faire évoluer un état d’énergie
 
-Supposons que l’état reste dirigé selon $|g\rangle$ et écrivons
-
-$$
-|\psi(t)\rangle=c_g(t)|g\rangle.
-$$
-
-En utilisant $H|g\rangle=E_g|g\rangle$, l’équation de Schrödinger devient
+Commençons par l’état $|g\rangle$. Comme
 
 $$
-i\hbar\frac{dc_g}{dt}=E_gc_g.
+H|g\rangle=E_g|g\rangle,
 $$
 
-Sa solution, pour $c_g(0)=1$, est
+l’équation de Schrödinger donne
 
 $$
 \boxed{
-|g,t\rangle=e^{-iE_gt/\hbar}|g\rangle.
+|g,t\rangle
+=
+e^{-iE_gt/\hbar}|g\rangle.
 }
 $$
 
-La direction physique de l’état ne change pas : seul apparaît un facteur de phase globale. Une mesure de l’énergie donne donc encore $E_g$ avec certitude. De même,
+Le coefficient a acquis une phase, mais le vecteur reste dirigé selon $|g\rangle$. Une mesure d’énergie donne donc encore $E_g$ avec certitude.
+
+De même,
 
 $$
-|e,t\rangle=e^{-iE_et/\hbar}|e\rangle.
+|e,t\rangle
+=
+e^{-iE_et/\hbar}|e\rangle.
 $$
 
-Pour une superposition, les deux phases évoluent à des vitesses différentes :
+Un état d’énergie certaine est ainsi **stationnaire** : ses probabilités ne changent pas au cours du temps.
+
+## 4.3 Faire évoluer une superposition
+
+Considérons maintenant
+
+$$
+|\psi(0)\rangle
+=
+c_g|g\rangle+c_e|e\rangle.
+$$
+
+Chaque composante d’énergie évolue avec sa propre phase :
 
 $$
 \boxed{
-c_g|g\rangle+c_e|e\rangle
-\longmapsto
+|\psi(t)\rangle
+=
 c_ge^{-iE_gt/\hbar}|g\rangle
 +c_ee^{-iE_et/\hbar}|e\rangle.
 }
 $$
 
-La phase globale commune est invisible, mais la phase relative tourne à la pulsation
+Les modules $|c_g|$ et $|c_e|$ ne changent pas. Une mesure de l’énergie conserve donc les mêmes probabilités :
 
 $$
-\frac{E_e-E_g}{\hbar}=\omega_0.
-$$
-
-On résume cette évolution par l’opérateur
-
-$$
-U(t)=e^{-iHt/\hbar},
+P(E_g)=|c_g|^2,
 \qquad
-|\psi(t)\rangle=U(t)|\psi(0)\rangle.
+P(E_e)=|c_e|^2.
 $$
 
-L’exponentielle de l’opérateur est définie ici par son action simple sur les états d’énergie : elle multiplie $|g\rangle$ par $e^{-iE_gt/\hbar}$ et $|e\rangle$ par $e^{-iE_et/\hbar}$.
-
-## 4.3 Une préparation localisée oscille
-
-Préparons idéalement la molécule dans
+En revanche, la phase relative entre les deux composantes évolue à la pulsation
 
 $$
-|\psi(0)\rangle=|L\rangle
+\boxed{
+\omega_0
+=
+\frac{E_e-E_g}{\hbar}.
+}
+$$
+
+La dynamique libre ne déplace donc pas les populations d’énergie. Elle fait tourner la phase relative.
+
+## 4.4 Relire cette évolution dans la base $q$
+
+Prenons un état initial localisé dans le premier puits :
+
+$$
+|\psi(0)\rangle
+=
+|q_-\rangle
 =
 \frac{|g\rangle+|e\rangle}{\sqrt2}.
 $$
 
-Chaque composante acquiert sa phase :
+Après un temps $t$,
 
 $$
 |\psi(t)\rangle
@@ -403,7 +772,7 @@ e^{-iE_gt/\hbar}|g\rangle
 }{\sqrt2}.
 $$
 
-En utilisant $E_g=E_0-J$, $E_e=E_0+J$, puis en revenant à la base $L/R$,
+En utilisant $E_g=E_0-J_{\mathrm{tun}}$, $E_e=E_0+J_{\mathrm{tun}}$, puis en revenant à la base $q$, on obtient
 
 $$
 \boxed{
@@ -411,268 +780,188 @@ $$
 =
 e^{-iE_0t/\hbar}
 \left[
-\cos\left(\frac{Jt}{\hbar}\right)|L\rangle
-+i\sin\left(\frac{Jt}{\hbar}\right)|R\rangle
+\cos\left(\frac{J_{\mathrm{tun}}t}{\hbar}\right)|q_-\rangle
++i\sin\left(\frac{J_{\mathrm{tun}}t}{\hbar}\right)|q_+\rangle
 \right].
 }
 $$
 
-La phase globale $e^{-iE_0t/\hbar}$ disparaît des probabilités. Une mesure idéale de localisation donne
+Le facteur $e^{-iE_0t/\hbar}$ est une phase globale. Les probabilités associées aux deux vecteurs de la base $q$ sont donc
 
 $$
 \boxed{
-P_L(t)=\cos^2\left(\frac{Jt}{\hbar}\right),
+P_-(t)
+=
+\cos^2\left(\frac{J_{\mathrm{tun}}t}{\hbar}\right),
 \qquad
-P_R(t)=\sin^2\left(\frac{Jt}{\hbar}\right).
+P_+(t)
+=
+\sin^2\left(\frac{J_{\mathrm{tun}}t}{\hbar}\right).
 }
 $$
 
-En posant
+![](assets/ammonia-free-oscillation.svg){fig-alt="Les probabilités associées aux états q moins et q plus oscillent en opposition au cours du temps." fig-cap="Dans la base $q$, l’évolution de la phase relative entre $g$ et $e$ devient une oscillation des probabilités." width="100%"}
 
-$$
-T=\frac{2\pi}{\omega_0}=\frac{\pi\hbar}{J},
-$$
+Cette oscillation ne décrit pas une trajectoire classique suivie par l’azote. Elle décrit l’évolution des amplitudes d’un état quantique et les probabilités que donnerait une lecture dans la base $q$.
 
-on obtient :
+## 4.5 Le mécanisme essentiel
 
-| délai | $P_L$ | $P_R$ | interprétation d’une longue série |
-|---:|---:|---:|---|
-| $0$ | $1$ | $0$ | toutes les molécules sont trouvées en $L$ |
-| $T/4$ | $1/2$ | $1/2$ | les deux résultats sont équilibrés |
-| $T/2$ | $0$ | $1$ | toutes sont trouvées en $R$ |
-| $3T/4$ | $1/2$ | $1/2$ | les deux résultats sont équilibrés |
-| $T$ | $1$ | $0$ | retour à la distribution initiale |
+Nous pouvons maintenant suivre toute la chaîne :
 
-![](assets/ammonia-free-oscillation.svg){fig-alt="Deux courbes périodiques montrent la probabilité de trouver la molécule en L et en R. Lorsque l’une vaut un, l’autre vaut zéro ; elles s’échangent avec le temps." fig-cap="L’écart d’énergie fait tourner la phase relative entre $|g\rangle$ et $|e\rangle$ ; une mesure $L/R$ transforme cette phase en populations oscillantes." width="94%"}
+1. $|q_-\rangle$ est une superposition de $|g\rangle$ et $|e\rangle$ ;
+2. les deux composantes d’énergie acquièrent des phases différentes ;
+3. leur phase relative varie à la pulsation $\omega_0$ ;
+4. le retour dans la base $q$ transforme cette phase en probabilités oscillantes.
 
-::: {.callout-important title="Ce qui oscille"}
-La formule ne décrit pas une trajectoire classique connue de l’azote. Elle prévoit les fréquences des résultats $L$ et $R$ lorsque l’on répète la même préparation et la même attente sur de nombreuses molécules. Chaque mesure fournit toujours un résultat entier : $L$ ou $R$.
-:::
+C’est le même principe que dans le carnet 01 : une phase relative devient visible lorsqu’un dispositif ou un changement de base recombine les amplitudes.
 
-::: {.callout-note collapse="true" title="Changer l’origine des énergies"}
-Remplacer $H$ par $H+cI$ ajoute la même constante $c$ aux deux énergies. L’évolution devient
+L’évolution libre est désormais comprise. Pour contrôler le système, il faut modifier son Hamiltonien.
 
-$$
-e^{-i(H+cI)t/\hbar}
-=
-e^{-ict/\hbar}e^{-iHt/\hbar}.
-$$
+# 5. Agir sur le système : le contrôle cohérent
 
-Le facteur supplémentaire est une phase globale. Les probabilités ne dépendent donc que des **différences** d’énergie, ici $E_e-E_g$.
-:::
+## 5.1 Ajouter une action extérieure
 
-# 5. Piloter la molécule avec des micro-ondes
-
-## 5.1 Fixer la fréquence, varier la durée
-
-Revenons au dispositif spectroscopique de la section 2. Cette fois, réglons le champ exactement à la résonance, $\omega=\omega_0$, et changeons la durée $\tau$ de l’impulsion.
-
-La population excitée augmente, atteint presque $1$, redescend, puis recommence. On définit la **pulsation de Rabi** $\Omega_R$ de manière que l’angle accumulé pendant une impulsion constante soit
-
-$$
-\Theta=\Omega_R\tau.
-$$
-
-Pour $1200$ molécules préparées dans $|g\rangle$ à chaque durée, une série peut donner :
-
-| aire $\Theta$ | résultats $e$ | résultats $g$ | fréquence de $e$ |
-|---:|---:|---:|---:|
-| $0$ | $4$ | $1196$ | $0{,}003$ |
-| $\pi/2$ | $601$ | $599$ | $0{,}501$ |
-| $\pi$ | $1189$ | $11$ | $0{,}991$ |
-| $3\pi/2$ | $610$ | $590$ | $0{,}508$ |
-| $2\pi$ | $7$ | $1193$ | $0{,}006$ |
-
-Le champ ne déclenche donc pas une transition irréversible à un instant aléatoire. Tant que la cohérence est conservée, il transfère périodiquement l’amplitude entre $g$ et $e$.
-
-::: {.callout-warning title="Deux pulsations à ne pas confondre"}
-- $\omega_0=(E_e-E_g)/\hbar$ est la pulsation porteuse qui met le champ micro-onde en résonance avec la molécule.
-- $\Omega_R$ est la vitesse beaucoup plus lente à laquelle les **populations** oscillent sous l’action de ce champ. Elle dépend de l’amplitude du champ et du couplage moléculaire.
-
-La première choisit la transition ; la seconde commande la durée des impulsions.
-:::
-
-## 5.2 Le modèle à résonance
-
-Le champ micro-onde couple les deux états d’énergie. Plutôt que de suivre chacune de ses oscillations rapides, on mesure les amplitudes relativement à sa phase : c’est un simple changement de coordonnées, appelé **référentiel tournant**. Exactement à résonance, le champ y paraît constant et le couplage agit selon
-
-$$
-H_{\mathrm{eff}}|g\rangle
-=
-\frac{\hbar\Omega_R}{2}|e\rangle,
-\qquad
-H_{\mathrm{eff}}|e\rangle
-=
-\frac{\hbar\Omega_R}{2}|g\rangle.
-$$
-
-Dans la base $(|e\rangle,|g\rangle)$,
+Lorsque la molécule est isolée, son évolution est gouvernée par le Hamiltonien libre $H_0$. Si on lui applique un champ micro-onde, le Hamiltonien total devient
 
 $$
 \boxed{
-H_{\mathrm{eff}}
+H(t)=H_0+H_{\mathrm{micro}}(t).
+}
+$$
+
+Le terme supplémentaire représente l’action commandée par l’expérimentateur. On peut régler :
+
+- la fréquence du champ ;
+- son amplitude ;
+- sa phase ;
+- la durée pendant laquelle il est appliqué.
+
+Le but n’est plus seulement d’observer le doublet, mais de préparer un état, d’agir pendant une durée connue, puis de mesurer l’énergie finale.
+
+## 5.2 Préparer, appliquer une impulsion, mesurer
+
+Le protocole essentiel comporte trois étapes :
+
+1. préparer la molécule dans $|g\rangle$ ;
+2. appliquer une impulsion micro-onde pendant une durée $\tau$ ;
+3. mesurer si la molécule se trouve dans $|g\rangle$ ou $|e\rangle$.
+
+![](assets/ammonia-microwave-experiment.svg){fig-alt="Un faisceau d’ammoniac est sélectionné dans l’état g, traverse une zone micro-onde de fréquence et durée contrôlées, puis un analyseur sépare les états g et e vers deux compteurs." fig-cap="La fréquence choisit la transition ; la durée de l’impulsion commande l’état final." width="100%"}
+
+Pour transférer efficacement l’amplitude, on règle la pulsation du champ sur celle de la transition :
+
+$$
+\omega=\omega_0.
+$$
+
+On dit que le champ est **à résonance**.
+
+## 5.3 Le modèle essentiel à résonance
+
+À résonance, le champ oscille au même rythme que la phase propre du doublet. Au lieu de suivre séparément chacune de ses oscillations très rapides, on décrit les amplitudes relativement à la phase du champ. Dans cette description synchronisée, l’effet utile de l’impulsion est constant.
+
+Pour transférer de la population, le Hamiltonien de commande doit transformer une composante $|g\rangle$ en composante $|e\rangle$, et réciproquement. Un terme diagonal ne ferait qu’ajouter des phases ; le couplage recherché doit donc apparaître hors de la diagonale. Dans la base ordonnée $(|g\rangle,|e\rangle)$, le modèle le plus simple est
+
+$$
+\boxed{
+[H_{\mathrm{commande}}]_{g/e}
 =
 \frac{\hbar\Omega_R}{2}
 \begin{pmatrix}
 0&1\\
 1&0
-\end{pmatrix}
-=
-\frac{\hbar\Omega_R}{2}\sigma_x.
+\end{pmatrix}.
 }
 $$
 
-Écrivons l’état sous la forme
+La pulsation $\Omega_R$ mesure la force de la commande : plus le champ est intense, plus le transfert est rapide.
 
-$$
-|\psi(t)\rangle=c_e(t)|e\rangle+c_g(t)|g\rangle.
-$$
-
-L’équation de Schrödinger fournit les deux équations couplées
-
-$$
-i\dot c_e=\frac{\Omega_R}{2}c_g,
-\qquad
-i\dot c_g=\frac{\Omega_R}{2}c_e.
-$$
-
-En dérivant la première puis en utilisant la seconde,
-
-$$
-\ddot c_e=-\frac{\Omega_R^2}{4}c_e.
-$$
-
-Pour l’état initial $|g\rangle$, on a $c_e(0)=0$ et $c_g(0)=1$. La solution est
+Pour une molécule initialement dans $|g\rangle$, l’état après une impulsion de durée $\tau$ est
 
 $$
 \boxed{
-|\psi(t)\rangle
+|\psi(\tau)\rangle
 =
-\cos\left(\frac{\Omega_Rt}{2}\right)|g\rangle
--i\sin\left(\frac{\Omega_Rt}{2}\right)|e\rangle.
+\cos\left(\frac{\Omega_R\tau}{2}\right)|g\rangle
+-i\sin\left(\frac{\Omega_R\tau}{2}\right)|e\rangle.
 }
 $$
 
-La probabilité du résultat excité est donc
+La probabilité de mesurer l’énergie excitée vaut donc
 
 $$
 \boxed{
-P_{g\rightarrow e}(t)
+P_e(\tau)
 =
-\sin^2\left(\frac{\Omega_Rt}{2}\right).
+\sin^2\left(\frac{\Omega_R\tau}{2}\right).
 }
 $$
 
-La loi calculée reproduit exactement l’alternance des comptages.
+Cette oscillation porte le nom d’**oscillation de Rabi**. Elle montre que l’impulsion ne provoque pas seulement un saut irréversible : elle transfère continûment et périodiquement l’amplitude entre les deux états.
 
-Deux durées jouent un rôle particulier :
+## 5.4 Les impulsions $\pi$ et $\pi/2$
 
-- une **impulsion $\pi$**, telle que $\Omega_R\tau=\pi$, transforme $|g\rangle$ en $-i|e\rangle$ ;
-- une **impulsion $\pi/2$**, telle que $\Omega_R\tau=\pi/2$, prépare
+On appelle **aire de l’impulsion** l’angle
 
 $$
-\boxed{
+\Theta=\Omega_R\tau.
+$$
+
+Quelques valeurs suffisent pour comprendre le contrôle :
+
+| aire $\Theta$ | état final à une phase globale près | $P_e$ | rôle |
+|---:|---|---:|---|
+| $0$ | $|g\rangle$ | $0$ | ne rien changer |
+| $\pi/2$ | $(|g\rangle-i|e\rangle)/\sqrt2$ | $1/2$ | créer une superposition équilibrée |
+| $\pi$ | $|e\rangle$ | $1$ | inverser les populations |
+| $2\pi$ | $|g\rangle$ | $0$ | revenir à l’état initial |
+
+Une impulsion $\pi$ dure
+
+$$
+\tau_\pi=\frac{\pi}{\Omega_R},
+$$
+
+et une impulsion $\pi/2$ dure
+
+$$
+\tau_{\pi/2}=\frac{\pi}{2\Omega_R}.
+$$
+
+## 5.5 Pourquoi ce contrôle est-il cohérent ?
+
+Le champ agit sur les amplitudes complexes, pas seulement sur les probabilités. Une impulsion $\pi/2$ ne prépare pas un mélange dans lequel la moitié des molécules serait dans $g$ et l’autre moitié dans $e$. Elle prépare chaque molécule dans la superposition
+
+$$
 \frac{|g\rangle-i|e\rangle}{\sqrt2}.
-}
 $$
 
-La première inverse les populations. La seconde les équilibre et crée une phase relative contrôlée.
+La relation de phase entre les deux composantes est déterminée par le champ. Elle peut être conservée, modifiée, puis convertie en comptages par une impulsion ultérieure.
 
-## 5.3 S’éloigner de la résonance
+C’est le sens de **contrôle cohérent** :
 
-Notons
+- le transfert est réversible ;
+- la durée de l’impulsion fixe l’état final ;
+- la phase créée par une impulsion peut agir lors d’une autre impulsion.
 
-$$
-\Delta=\omega_0-\omega
-$$
+## 5.6 Deux pulsations, deux rôles
 
-le désaccord entre la transition moléculaire et le champ. Dans la base $(|e\rangle,|g\rangle)$, où $\sigma_z|e\rangle=|e\rangle$ et $\sigma_z|g\rangle=-|g\rangle$, le Hamiltonien effectif devient
+Les deux pulsations introduites dans le carnet ne décrivent pas la même chose :
 
-$$
-\boxed{
-H_{\mathrm{eff}}
-=
-\frac{\hbar}{2}
-\left(
-\Delta\sigma_z+\Omega_R\sigma_x
-\right).
-}
-$$
+| symbole | signification | rôle |
+|---|---|---|
+| $\omega_0=(E_e-E_g)/\hbar$ | pulsation propre du doublet | choisir la fréquence résonante |
+| $\Omega_R$ | pulsation imposée par la commande | choisir la durée des impulsions |
 
-Pour une molécule initialement dans $|g\rangle$,
+$\omega_0$ caractérise le système libre. $\Omega_R$ caractérise la vitesse à laquelle le champ le contrôle.
 
-$$
-\boxed{
-P_{g\rightarrow e}(t)
-=
-\frac{\Omega_R^2}{\Omega_R^2+\Delta^2}
-\sin^2\left(
-\frac{\sqrt{\Omega_R^2+\Delta^2}}{2}t
-\right).
-}
-$$
+Nous avons désormais montré comment créer une superposition. Il reste à voir, brièvement, comment sa phase peut devenir un résultat mesurable.
 
-Cette formule contient deux effets distincts :
+# 6. Une lecture simple de la phase : la séquence de Ramsey
 
-1. l’oscillation se fait à la pulsation $\sqrt{\Omega_R^2+\Delta^2}$ ;
-2. son amplitude maximale est limitée à
+## 6.1 Une seule impulsion ne lit pas la phase
 
-$$
-P_{\max}
-=
-\frac{\Omega_R^2}{\Omega_R^2+\Delta^2}.
-$$
-
-À résonance, $\Delta=0$ et le transfert peut atteindre $1$. Pour $|\Delta|=\Omega_R$, il ne peut plus dépasser $1/2$ ; pour $|\Delta|=3\Omega_R$, il ne peut plus dépasser $1/10$. Le pic observé lors du balayage en fréquence est donc la signature directe de cette perte de transfert hors résonance.
-
-::: {.callout-note collapse="true" title="La description dans le référentiel tournant"}
-Après avoir retiré l’énergie moyenne, le Hamiltonien libre s’écrit dans la base $(|e\rangle,|g\rangle)$
-
-$$
-H_0=\frac{\hbar\omega_0}{2}\sigma_z.
-$$
-
-Un champ transverse circulaire de phase $\phi$ fournit
-
-$$
-H_1(t)
-=
-\frac{\hbar\Omega_R}{2}
-\left[
-\cos(\omega t+\phi)\sigma_x
-+\sin(\omega t+\phi)\sigma_y
-\right].
-$$
-
-Dans un repère qui tourne à la pulsation du champ,
-
-$$
-R(t)=e^{+i\omega t\sigma_z/2},
-\qquad
-|\psi_{\mathrm{rot}}\rangle=R(t)|\psi\rangle,
-$$
-
-la dépendance rapide en temps disparaît et
-
-$$
-H_{\mathrm{rot}}
-=
-\frac{\hbar}{2}
-\left[
-\Delta\sigma_z
-+\Omega_R
-(\cos\phi\,\sigma_x+\sin\phi\,\sigma_y)
-\right].
-$$
-
-Pour un champ linéaire, une seconde composante tourne en sens inverse. Près de la résonance, la négliger constitue l’approximation des ondes tournantes, valable lorsque $\Omega_R$ et $|\Delta|$ restent petits devant $\omega_0$.
-:::
-
-# 6. Transformer une phase en comptages
-
-## 6.1 Une impulsion ne suffit pas
-
-Une impulsion $\pi/2$ prépare
+Une première impulsion $\pi/2$ prépare
 
 $$
 |\psi_1\rangle
@@ -680,319 +969,379 @@ $$
 \frac{|g\rangle-i|e\rangle}{\sqrt2}.
 $$
 
-Si cet état évolue librement pendant une durée $T$ dans le référentiel du champ, le désaccord $\Delta$ crée une phase relative. En posant
+Les deux populations sont égales. Si le système évolue librement, les modules des deux coefficients restent égaux ; seule leur phase relative change. Une mesure immédiate de l’énergie donne donc encore $g$ et $e$ avec les mêmes probabilités.
+
+Pour lire la phase, il faut recombiner les amplitudes.
+
+## 6.2 Deux impulsions séparées
+
+La séquence de Ramsey comporte quatre étapes :
+
+1. une première impulsion $\pi/2$ crée la superposition ;
+2. le système évolue librement pendant une durée $T$ ;
+3. une seconde impulsion $\pi/2$ recombine les amplitudes ;
+4. une mesure d’énergie produit des comptages $g/e$.
+
+![](assets/ramsey-sequence.svg){fig-alt="Une première impulsion pi sur deux crée une superposition, puis le système évolue librement pendant T avant qu’une seconde impulsion pi sur deux ne recombine les amplitudes et qu’une mesure soit effectuée." fig-cap="Partager l’amplitude, accumuler une phase, recombiner, puis compter." width="100%"}
+
+Si la pulsation du champ diffère légèrement de $\omega_0$, notons
 
 $$
-\alpha=\frac{\Delta T}{2},
+\Delta=\omega_0-\omega.
 $$
 
-on peut écrire
+Pendant le temps libre, la molécule et le champ accumulent un décalage de phase
 
 $$
-|\psi_{\mathrm{libre}}\rangle
-=
-\frac{
-e^{i\alpha}|g\rangle
--i e^{-i\alpha}|e\rangle
-}{\sqrt2}.
+\varphi=\Delta T.
 $$
 
-Les deux coefficients ont toujours le module $1/\sqrt2$. Une mesure immédiate de l’énergie donne donc encore $g$ et $e$ à parts égales : la phase a changé, mais cette mesure ne la voit pas.
-
-Il faut recombiner les deux amplitudes pour transformer leur phase relative en un déséquilibre mesurable.
-
-## 6.2 Deux impulsions de Ramsey
-
-La séquence de Ramsey ajoute une seconde impulsion $\pi/2$ après le temps d’évolution libre.
-
-![](assets/ramsey-sequence.svg){fig-alt="Une première impulsion pi sur deux crée une superposition, puis le système évolue librement pendant T avant qu’une seconde impulsion pi sur deux ne recombine les amplitudes et qu’une mesure soit effectuée." fig-cap="La première impulsion partage l’amplitude ; l’évolution libre accumule une phase ; la seconde impulsion convertit cette phase en population." width="100%"}
-
-Pour une impulsion de même phase que la première,
-
-$$
-|g\rangle
-\longmapsto
-\frac{|g\rangle-i|e\rangle}{\sqrt2},
-\qquad
-|e\rangle
-\longmapsto
-\frac{|e\rangle-i|g\rangle}{\sqrt2}.
-$$
-
-Appliquons ces deux transformations à $|\psi_{\mathrm{libre}}\rangle$. Après regroupement,
-
-$$
-|\psi_{\mathrm{final}}\rangle
-=
-i\sin\alpha\,|g\rangle
--i\cos\alpha\,|e\rangle.
-$$
-
-La probabilité excitée vaut donc
+Après la seconde impulsion, cette phase devient une probabilité :
 
 $$
 \boxed{
 P_e(T)
 =
-\cos^2\left(\frac{\Delta T}{2}\right)
+\cos^2\left(\frac{\varphi}{2}\right)
 =
 \frac{1+\cos(\Delta T)}{2}.
 }
 $$
 
-Pour $1000$ molécules à chaque délai, on peut observer :
+Ainsi :
 
-| phase accumulée $\Delta T$ | résultats $e$ | résultats $g$ | probabilité idéale $P_e$ |
-|---:|---:|---:|---:|
-| $0$ | $994$ | $6$ | $1$ |
-| $\pi/2$ | $501$ | $499$ | $1/2$ |
-| $\pi$ | $6$ | $994$ | $0$ |
-| $3\pi/2$ | $493$ | $507$ | $1/2$ |
-| $2\pi$ | $997$ | $3$ | $1$ |
+- si $\Delta T=0$, les deux impulsions s’ajoutent comme une impulsion $\pi$ et $P_e=1$ ;
+- si $\Delta T=\pi$, leurs effets se compensent et $P_e=0$ ;
+- entre les deux, la probabilité oscille.
 
-Les **franges de Ramsey** convertissent une petite différence de fréquence en oscillations de population. Plus le temps libre $T$ est long, plus une petite valeur de $\Delta$ accumule une phase importante : la mesure de fréquence devient plus sensible.
+Les franges de Ramsey ne constituent donc pas un nouveau formalisme. Elles appliquent la même idée que le carnet 01 : une première opération sépare les amplitudes, une phase relative s’accumule, puis une seconde opération les recombine et rend cette phase visible dans les comptages.
 
-::: {.callout-tip title="Le même mécanisme que dans la polarisation"}
-Dans le carnet 01, une lame créait une phase relative, puis un analyseur tourné recombinait les amplitudes et rendait cette phase visible dans les comptages.
+# 7. Trois systèmes, une même structure
 
-Ramsey réalise la même opération dans le temps : une première impulsion partage l’amplitude, l’évolution libre crée la phase, la seconde impulsion recombine, puis la mesure compte.
-:::
+Nous pouvons maintenant préciser ce que partagent la polarisation, le spin et l’ammoniac :
 
-# 7. D’une molécule à un signal micro-onde
+| idée | photon polarisé | spin $1/2$ | doublet de l’ammoniac |
+|---|---|---|---|
+| espace d’états | $\mathbb C^2$ | $\mathbb C^2$ | $\mathbb C^2$ après sélection du doublet |
+| deux vecteurs de base | $|H\rangle,|V\rangle$ | $|+z\rangle,|-z\rangle$ | $|g\rangle,|e\rangle$ ou $|q_-\rangle,|q_+\rangle$ |
+| observable principale | polarisation analysée | composante du spin | énergie |
+| évolution cohérente | lame biréfringente | champ magnétique | champ micro-onde |
+| lecture d’une phase | analyse dans une autre base | rotation puis mesure | seconde impulsion de Ramsey |
 
-## 7.1 Le maser à ammoniac
+Les systèmes sont physiquement différents, mais les calculs reposent sur les mêmes opérations :
 
-Une molécule dans l’état excité $|e\rangle$ peut céder l’énergie $\hbar\omega_0$ au champ d’une cavité et passer dans $|g\rangle$. La présence d’un champ résonant favorise cette **émission stimulée**. Une molécule dans $|g\rangle$ peut au contraire absorber la même énergie.
+1. choisir une base ;
+2. écrire l’état par deux amplitudes ;
+3. représenter une observable ou une évolution par une matrice $2\times2$ ;
+4. faire évoluer les amplitudes ;
+5. convertir le résultat en probabilités de mesure.
 
-Si $N_e$ molécules occupent le niveau supérieur et $N_g$ le niveau inférieur, l’émission ne l’emporte sur l’absorption que si
-
-$$
-\boxed{N_e>N_g.}
-$$
-
-C’est une **inversion de population**. Le maser historique à ammoniac utilise un sélecteur d’états pour envoyer davantage de molécules excitées dans une cavité accordée à la transition.
-
-![](assets/ammonia-maser.svg){fig-alt="Une source de molécules d’ammoniac alimente un sélecteur d’états, puis une cavité micro-onde dans laquelle l’émission stimulée produit un signal." fig-cap="Le sélecteur prépare l’inversion de population ; la cavité renforce un mode résonant auquel les molécules excitées cèdent leur énergie." width="100%"}
-
-Le modèle à deux états explique la fréquence de transition, le couplage résonant et l’émission d’une molécule. Le fonctionnement complet du maser exige aussi de décrire le champ de la cavité, les pertes, le pompage, la saturation et le bruit.
-
-## 7.2 La même dynamique pour un spin
-
-Pour un spin $1/2$ placé dans un champ statique $B_0\mathbf e_z$,
-
-$$
-H_0=-\gamma B_0S_z.
-$$
-
-Les deux états de spin possèdent alors deux énergies séparées par la pulsation de Larmor
-
-$$
-\omega_0=|\gamma|B_0.
-$$
-
-Un champ transverse radiofréquence couple les deux niveaux comme le champ micro-onde couple $g$ et $e$ dans l’ammoniac. On retrouve les impulsions $\pi$, les oscillations de Rabi et les franges de Ramsey.
-
-Les molécules et les spins sont physiquement différents. Leur espace d’états, leurs Hamiltoniens $2\times2$ et leurs protocoles de contrôle possèdent pourtant la même structure. Le carnet suivant formulera cette structure sans dépendre d’un système particulier.
+Le carnet suivant formulera cette structure pour un espace de Hilbert de dimension finie quelconque.
 
 # 8. Exercices
 
-## Exercice 1 — lire une résonance
+## Exercice 1 — lire des coordonnées dans la base $q$
 
-Une transition présente un maximum à la fréquence $\nu_0=24{,}0\ \mathrm{GHz}$.
-
-1. Donner sa pulsation $\omega_0$.
-2. Calculer l’écart énergétique $E_e-E_g$.
-3. Expliquer pourquoi la seule position du pic ne donne pas encore la pulsation de Rabi $\Omega_R$.
-
-::: {.callout-note collapse="true" title="Correction"}
-On a
+Dans la base ordonnée $(|q_-\rangle,|q_+\rangle)$, un état est représenté par
 
 $$
-\omega_0=2\pi\nu_0
-\simeq1{,}51\times10^{11}\ \mathrm{rad\,s^{-1}}.
-$$
-
-L’écart énergétique vaut
-
-$$
-E_e-E_g
-=\hbar\omega_0
-=h\nu_0
-\simeq1{,}59\times10^{-23}\ \mathrm J
-\simeq9{,}93\times10^{-5}\ \mathrm{eV}.
-$$
-
-La position du pic fixe la fréquence propre de la transition. La pulsation de Rabi dépend en plus de l’amplitude du champ et se mesure en faisant varier la durée de l’impulsion à résonance.
-:::
-
-## Exercice 2 — construire le Hamiltonien
-
-On connaît
-
-$$
-H|g\rangle=(E_0-J)|g\rangle,
-\qquad
-H|e\rangle=(E_0+J)|e\rangle.
-$$
-
-1. Écrire la matrice de $H$ dans la base $(|e\rangle,|g\rangle)$.
-2. Utiliser $|L\rangle=(|g\rangle+|e\rangle)/\sqrt2$ et $|R\rangle=(|g\rangle-|e\rangle)/\sqrt2$ pour calculer $H|L\rangle$ et $H|R\rangle$.
-3. En déduire $[H]_{L/R}$.
-
-::: {.callout-note collapse="true" title="Correction"}
-Dans la base d’énergie,
-
-$$
-[H]_{e/g}
+[\psi]_q
 =
 \begin{pmatrix}
-E_0+J&0\\
-0&E_0-J
+\sqrt3/2\\
+i/2
 \end{pmatrix}.
 $$
 
-Dans la base localisée,
+1. Écrire $|\psi\rangle$ avec des kets.
+2. Vérifier que l’état est normalisé.
+3. Donner les probabilités associées aux deux vecteurs de la base $q$.
+4. Donner les colonnes représentant $|q_-\rangle$ et $|q_+\rangle$.
+
+::: {.callout-note collapse="true" title="Correction"}
+On lit directement
 
 $$
-H|L\rangle=E_0|L\rangle-J|R\rangle,
+|\psi\rangle
+=
+\frac{\sqrt3}{2}|q_-\rangle
++\frac{i}{2}|q_+\rangle.
+$$
+
+La norme vaut
+
+$$
+\frac34+\frac14=1.
+$$
+
+Les probabilités sont donc $P_-=3/4$ et $P_+=1/4$. Les deux vecteurs de base sont représentés par $(1,0)^{\mathsf T}$ et $(0,1)^{\mathsf T}$.
+:::
+
+## Exercice 2 — passer de la base $q$ à la base d’énergie
+
+On donne
+
+$$
+[H]_q
+=
+\begin{pmatrix}
+E_0&-J_{\mathrm{tun}}\\
+-J_{\mathrm{tun}}&E_0
+\end{pmatrix}.
+$$
+
+1. Appliquer cette matrice aux colonnes $(1,1)^{\mathsf T}/\sqrt2$ et $(1,-1)^{\mathsf T}/\sqrt2$.
+2. Identifier $|g\rangle$, $|e\rangle$, $E_g$ et $E_e$.
+3. Exprimer $|q_-\rangle$ et $|q_+\rangle$ dans la base $(|g\rangle,|e\rangle)$.
+4. Pour $|\psi\rangle=a|q_-\rangle+b|q_+\rangle$, calculer $c_g$ et $c_e$.
+5. Écrire la matrice de $H$ dans la base d’énergie.
+
+::: {.callout-note collapse="true" title="Correction"}
+Les deux vecteurs propres sont
+
+$$
+|g\rangle
+=
+\frac{|q_-\rangle+|q_+\rangle}{\sqrt2},
 \qquad
-H|R\rangle=-J|L\rangle+E_0|R\rangle,
+|e\rangle
+=
+\frac{|q_-\rangle-|q_+\rangle}{\sqrt2},
+$$
+
+avec
+
+$$
+E_g=E_0-J_{\mathrm{tun}},
+\qquad
+E_e=E_0+J_{\mathrm{tun}}.
+$$
+
+Les relations inverses sont
+
+$$
+|q_-\rangle
+=
+\frac{|g\rangle+|e\rangle}{\sqrt2},
+\qquad
+|q_+\rangle
+=
+\frac{|g\rangle-|e\rangle}{\sqrt2}.
+$$
+
+Un état quelconque devient donc
+
+$$
+|\psi\rangle
+=
+\frac{a+b}{\sqrt2}|g\rangle
++
+\frac{a-b}{\sqrt2}|e\rangle,
 $$
 
 d’où
 
 $$
-[H]_{L/R}
+c_g=\frac{a+b}{\sqrt2},
+\qquad
+c_e=\frac{a-b}{\sqrt2}.
+$$
+
+Dans l’ordre $(|g\rangle,|e\rangle)$,
+
+$$
+[H]_{g/e}
 =
 \begin{pmatrix}
-E_0&-J\\
--J&E_0
+E_g&0\\
+0&E_e
 \end{pmatrix}.
 $$
 :::
 
-## Exercice 3 — suivre une préparation localisée
+## Exercice 3 — relier le spectre au couplage
 
-Une molécule est préparée dans $|R\rangle$ à l’instant $0$.
+Pour la raie $(3,3)$,
 
-1. Exprimer $|R\rangle$ dans la base $g/e$.
-2. Faire évoluer séparément les deux composantes.
-3. Calculer $P_L(t)$ et $P_R(t)$.
-4. À quel premier instant la localisation $L$ est-elle certaine ?
+$$
+\nu_{33}=23{,}870\,11\ \mathrm{GHz}.
+$$
+
+On donne $h=6{,}626\,070\,15\times10^{-34}\ \mathrm{J\,s}$.
+
+1. Calculer $\omega_0$.
+2. Calculer $E_e-E_g$.
+3. En déduire $J_{\mathrm{tun}}$.
+4. Expliquer en une phrase pourquoi une seule raie révèle deux états.
 
 ::: {.callout-note collapse="true" title="Correction"}
-On a
+On trouve
 
 $$
-|R\rangle=\frac{|g\rangle-|e\rangle}{\sqrt2}.
+\omega_0=2\pi\nu_{33}
+\simeq1{,}500\times10^{11}\ \mathrm{rad\,s^{-1}},
 $$
 
-Après évolution et retour dans la base $L/R$,
+et
 
 $$
-P_R(t)=\cos^2\left(\frac{Jt}{\hbar}\right),
-\qquad
-P_L(t)=\sin^2\left(\frac{Jt}{\hbar}\right).
+E_e-E_g=h\nu_{33}
+\simeq1{,}582\times10^{-23}\ \mathrm J.
 $$
 
-La première certitude en $L$ apparaît pour
+Ainsi,
 
 $$
-\frac{Jt}{\hbar}=\frac{\pi}{2},
-\qquad
-t=\frac{\pi\hbar}{2J}=\frac{T}{2}.
-$$
-:::
-
-## Exercice 4 — choisir une impulsion
-
-Le système est initialement dans $|g\rangle$ et le champ est à résonance.
-
-1. Quelle durée faut-il choisir pour une impulsion $\pi$ ?
-2. Quelle est alors la probabilité $P_e$ ?
-3. Quelle durée prépare des populations égales ?
-4. Une série de $800$ molécules est soumise à cette seconde impulsion. Quels comptages moyens attend-on ?
-
-::: {.callout-note collapse="true" title="Correction"}
-Une impulsion $\pi$ vérifie
-
-$$
-\tau_\pi=\frac{\pi}{\Omega_R}
-$$
-
-et donne $P_e=1$. Les populations sont égales pour une impulsion $\pi/2$,
-
-$$
-\tau_{\pi/2}=\frac{\pi}{2\Omega_R}.
-$$
-
-On attend alors en moyenne environ $400$ résultats $g$ et $400$ résultats $e$.
-:::
-
-## Exercice 5 — transfert hors résonance
-
-Pour un désaccord $\Delta=2\Omega_R$ :
-
-1. calculer la pulsation effective des oscillations ;
-2. calculer la probabilité maximale de transition ;
-3. expliquer pourquoi augmenter seulement la durée ne permet pas d’atteindre $P_e=1$.
-
-::: {.callout-note collapse="true" title="Correction"}
-La pulsation effective vaut
-
-$$
-\sqrt{\Omega_R^2+\Delta^2}=\sqrt5\,\Omega_R.
-$$
-
-L’amplitude maximale est
-
-$$
-P_{\max}
+J_{\mathrm{tun}}
 =
-\frac{\Omega_R^2}{\Omega_R^2+4\Omega_R^2}
-=
-\frac15.
+\frac{E_e-E_g}{2}
+\simeq7{,}91\times10^{-24}\ \mathrm J.
 $$
 
-Changer la durée peut rendre le sinus égal à $1$, mais elle ne modifie pas le préfacteur $1/5$. Même au meilleur instant, une partie de la population reste donc dans $g$.
+La raie donne l’énergie du quantum nécessaire pour passer du niveau inférieur au niveau supérieur.
 :::
 
-## Exercice 6 — lire une frange de Ramsey
+## Exercice 4 — découvrir l’évolution libre
 
-Deux impulsions $\pi/2$ de même phase sont séparées par un temps $T$.
+1. Faire évoluer un état initial $|g\rangle$. Les probabilités d’énergie changent-elles ?
+2. Faire évoluer
 
-1. Donner $P_e(T)$.
-2. Pour quelles valeurs de $\Delta T$ le résultat $e$ est-il certain ?
-3. Pour quelles valeurs est-il impossible ?
-4. Lorsque l’on balaie $\Delta$, que devient la période des franges si le temps libre est doublé ?
+   $$
+   |\psi(0)\rangle
+   =
+   \frac{|g\rangle+|e\rangle}{\sqrt2}.
+   $$
+
+3. Montrer que la phase relative évolue à la pulsation $\omega_0$.
+4. Reconnaître l’état initial précédent dans la base $q$ et donner $P_-(t)$ et $P_+(t)$.
 
 ::: {.callout-note collapse="true" title="Correction"}
-La probabilité vaut
+Pour l’état $|g\rangle$,
 
 $$
-P_e(T)=\cos^2\left(\frac{\Delta T}{2}\right).
+|\psi(t)\rangle
+=
+e^{-iE_gt/\hbar}|g\rangle.
 $$
 
-Elle vaut $1$ lorsque $\Delta T=2\pi n$ et $0$ lorsque $\Delta T=(2n+1)\pi$. Si l’on balaie $\Delta$, la période des franges est $2\pi/T$ ; doubler $T$ divise donc cette période par deux et resserre les franges.
+La phase est globale et l’énergie $E_g$ reste certaine.
+
+Pour la superposition,
+
+$$
+|\psi(t)\rangle
+=
+\frac{
+e^{-iE_gt/\hbar}|g\rangle
++e^{-iE_et/\hbar}|e\rangle
+}{\sqrt2}.
+$$
+
+Le rapport des deux facteurs de phase contient
+
+$$
+e^{-i(E_e-E_g)t/\hbar}
+=e^{-i\omega_0t}.
+$$
+
+Comme l’état initial est $|q_-\rangle$,
+
+$$
+P_-(t)
+=
+\cos^2\left(\frac{J_{\mathrm{tun}}t}{\hbar}\right),
+\qquad
+P_+(t)
+=
+\sin^2\left(\frac{J_{\mathrm{tun}}t}{\hbar}\right).
+$$
+:::
+
+## Exercice 5 — choisir une impulsion
+
+Le système est préparé dans $|g\rangle$. Le champ est à résonance et
+
+$$
+\Omega_R=2\pi\times25\ \mathrm{kHz}.
+$$
+
+1. Calculer la durée d’une impulsion $\pi$.
+2. Quel état prépare-t-elle ?
+3. Calculer la durée d’une impulsion $\pi/2$.
+4. Quel état et quelles probabilités prépare-t-elle ?
+
+::: {.callout-note collapse="true" title="Correction"}
+Une impulsion $\pi$ dure
+
+$$
+\tau_\pi
+=
+\frac{\pi}{\Omega_R}
+=20\ \mu\mathrm s
+$$
+
+et prépare $|e\rangle$ à une phase globale près.
+
+Une impulsion $\pi/2$ dure
+
+$$
+\tau_{\pi/2}
+=
+\frac{\pi}{2\Omega_R}
+=10\ \mu\mathrm s.
+$$
+
+Elle prépare
+
+$$
+\frac{|g\rangle-i|e\rangle}{\sqrt2},
+$$
+
+donc $P_g=P_e=1/2$.
+:::
+
+## Exercice 6 — interpréter Ramsey
+
+Deux impulsions $\pi/2$ sont séparées par un temps libre $T$. On donne
+
+$$
+P_e(T)=\frac{1+\cos(\Delta T)}{2}.
+$$
+
+1. Quel est le rôle de la première impulsion ?
+2. Quel est le rôle du temps libre ?
+3. Quel est le rôle de la seconde impulsion ?
+4. Calculer $P_e$ pour $\Delta T=0$, $\pi/2$ et $\pi$.
+
+::: {.callout-note collapse="true" title="Correction"}
+La première impulsion crée une superposition équilibrée. Le temps libre permet à une phase relative de s’accumuler. La seconde impulsion recombine les amplitudes et convertit cette phase en populations mesurables.
+
+On obtient
+
+| $\Delta T$ | $P_e$ |
+|---:|---:|
+| $0$ | $1$ |
+| $\pi/2$ | $1/2$ |
+| $\pi$ | $0$ |
 :::
 
 # 9. À retenir
 
-1. Les configurations localisées $|L\rangle$ et $|R\rangle$ ne sont pas des états d’énergie de la molécule isolée. Le tunnel produit les états symétrique et antisymétrique $|g\rangle$ et $|e\rangle$.
-2. La spectroscopie mesure leur écart $E_e-E_g=\hbar\omega_0=2J$.
-3. Le Hamiltonien est l’observable énergie : $H|g\rangle=E_g|g\rangle$ et $H|e\rangle=E_e|e\rangle$. Sa matrice diagonale en base $g/e$ devient $E_0I-J\sigma_x$ en base $L/R$.
-4. L’équation de Schrödinger $i\hbar\,d|\psi\rangle/dt=H|\psi\rangle$ fait du Hamiltonien le générateur de l’évolution temporelle.
-5. Une différence d’énergie produit une phase relative. Dans la base $L/R$, cette phase devient une oscillation des probabilités de localisation.
-6. Un champ résonant produit des oscillations de Rabi. Sa pulsation porteuse $\omega_0$ et la pulsation des populations $\Omega_R$ jouent des rôles différents.
-7. Deux impulsions de Ramsey transforment une phase accumulée en franges de comptage.
-8. Le maser à ammoniac et la résonance magnétique réemploient cette même dynamique à deux états.
+1. Un système à deux états n’est obtenu qu’après avoir isolé un doublet précis du spectre réel de l’ammoniac.
+2. La base $q$ est formée de deux paquets localisés $|q_-\rangle$ et $|q_+\rangle$. Dans cette base, un état est décrit par deux amplitudes.
+3. Pour les oscillateurs classiques, les coordonnées $X\propto x_1+x_2$ et $Y\propto x_1-x_2$ séparent le mouvement collectif du mouvement relatif.
+4. Le même changement de base agit sur les amplitudes quantiques : $c_g=(a+b)/\sqrt2$ et $c_e=(a-b)/\sqrt2$.
+5. Le couplage $J_{\mathrm{tun}}$ produit l’état symétrique inférieur $|g\rangle$ et l’état antisymétrique supérieur $|e\rangle$.
+6. La base localisée explique le couplage ; la base d’énergie rend simples la mesure du spectre et l’évolution temporelle.
+7. L’équation de Schrödinger fait du Hamiltonien le générateur de l’évolution. Une différence d’énergie produit une évolution de phase relative.
+8. Un champ résonant permet un contrôle cohérent : une impulsion $\pi$ échange $g$ et $e$, tandis qu’une impulsion $\pi/2$ crée une superposition équilibrée.
+9. Une séquence de Ramsey convertit la phase accumulée pendant une évolution libre en probabilités mesurables.
 
-Les trois premiers carnets ont maintenant fourni trois pièces complémentaires : les amplitudes et les interférences avec la polarisation, les observables avec le spin, puis le Hamiltonien et l’évolution avec l’ammoniac. Le [carnet suivant](04-synthese-dimension-finie.qmd) rassemblera ces résultats pour un espace de Hilbert de dimension finie quelconque.
+Les trois premiers carnets ont maintenant introduit les amplitudes avec la polarisation, les observables avec le spin, puis le Hamiltonien, l’évolution et le contrôle avec l’ammoniac. Le [carnet suivant](04-synthese-dimension-finie.qmd) réunira ces notions dans une formulation commune.
 
 # Références
 
-- J. M. Jauch, « The Hyperfine Structure and the Stark Effect of the Ammonia Inversion Spectrum », *Physical Review* **72**, 715–723 (1947), [DOI 10.1103/PhysRev.72.715](https://doi.org/10.1103/PhysRev.72.715).
-- J. P. Gordon, H. J. Zeiger et C. H. Townes, « Molecular Microwave Oscillator and New Hyperfine Structure in the Microwave Spectrum of NH$_3$ », *Physical Review* **95**, 282–284 (1954), [DOI 10.1103/PhysRev.95.282](https://doi.org/10.1103/PhysRev.95.282).
+- P. Kisliuk et C. H. Townes, « Molecular Microwave Spectra Tables », *Journal of Research of the National Bureau of Standards* **44**, 611–641 (1950), [article et tables expérimentales](https://nvlpubs.nist.gov/nistpubs/jres/44/jresv44n6p611_A1b.pdf).
+- Advanced Physics Laboratory, University of Washington, *Ammonia Inversion Experiment*, [protocole et traces d’oscilloscope](https://courses.washington.edu/phys432/NH3/ammonia_inversion.pdf).
 - N. F. Ramsey, « A Molecular Beam Resonance Method with Separated Oscillating Fields », *Physical Review* **78**, 695–699 (1950), [DOI 10.1103/PhysRev.78.695](https://doi.org/10.1103/PhysRev.78.695).
-- C. H. Townes et A. L. Schawlow, *Microwave Spectroscopy*, McGraw–Hill, 1955.
 - C. Cohen-Tannoudji, B. Diu et F. Laloë, *Mécanique quantique*, tome I.

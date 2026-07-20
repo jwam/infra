@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Deux oscillateurs classiques couplés et leurs modes propres</title>
+  <desc id="desc">Deux masses identiques sont reliées aux murs par des ressorts de raideur k et entre elles par un ressort de raideur kappa. Dans le mode symétrique, les deux masses se déplacent dans le même sens et le ressort central ne se déforme pas. Dans le mode antisymétrique, elles se déplacent en sens opposés et le ressort central se déforme davantage.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#315f7d"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#b66a1f"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#26333c" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .title{font-size:34px;font-weight:760}
+    .panel-title{font-size:27px;font-weight:740}
+    .label{font-size:22px;font-weight:650}
+    .small{font-size:19px;fill:#596b76}
+    .formula{font-size:24px;font-weight:680}
+    .panel{fill:#fff;stroke:#b7c1c8;stroke-width:2.5}
+    .mass{fill:#e8f0f4;stroke:#315f7d;stroke-width:3}
+    .wall{stroke:#596b76;stroke-width:5}
+    .hatch{stroke:#9aa8b1;stroke-width:2}
+    .spring{fill:none;stroke:#596b76;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+    .coupling{fill:none;stroke:#8e5a90;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+    .blue{stroke:#315f7d;stroke-width:6;fill:none;marker-end:url(#arrow-blue)}
+    .orange{stroke:#b66a1f;stroke-width:6;fill:none;marker-end:url(#arrow-orange)}
+    .guide{stroke:#d7dee2;stroke-width:2;stroke-dasharray:7 7}
+  </style>
+
+  <rect width="1400" height="760" fill="#fbfaf7"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Le couplage sélectionne deux mouvements collectifs</text>
+
+  <!-- montage -->
+  <rect x="55" y="78" width="1290" height="220" rx="22" class="panel"/>
+  <text x="100" y="119" class="panel-title">Deux coordonnées locales : x₁ et x₂</text>
+  <line x1="125" y1="158" x2="125" y2="258" class="wall"/>
+  <line x1="1275" y1="158" x2="1275" y2="258" class="wall"/>
+  <line x1="98" y1="174" x2="125" y2="158" class="hatch"/>
+  <line x1="98" y1="201" x2="125" y2="185" class="hatch"/>
+  <line x1="98" y1="228" x2="125" y2="212" class="hatch"/>
+  <line x1="98" y1="255" x2="125" y2="239" class="hatch"/>
+  <line x1="1275" y1="158" x2="1302" y2="174" class="hatch"/>
+  <line x1="1275" y1="185" x2="1302" y2="201" class="hatch"/>
+  <line x1="1275" y1="212" x2="1302" y2="228" class="hatch"/>
+  <line x1="1275" y1="239" x2="1302" y2="255" class="hatch"/>
+  <path d="M125 210 L165 210 L180 185 L205 235 L230 185 L255 235 L280 185 L305 235 L330 210 L380 210" class="spring"/>
+  <rect x="380" y="168" width="150" height="84" rx="14" class="mass" filter="url(#shadow)"/>
+  <text x="455" y="219" text-anchor="middle" class="label">m₁</text>
+  <path d="M530 210 L575 210 L590 182 L615 238 L640 182 L665 238 L690 182 L715 238 L740 182 L765 238 L790 210 L835 210" class="coupling"/>
+  <rect x="835" y="168" width="150" height="84" rx="14" class="mass" filter="url(#shadow)"/>
+  <text x="910" y="219" text-anchor="middle" class="label">m₂</text>
+  <path d="M985 210 L1035 210 L1050 185 L1075 235 L1100 185 L1125 235 L1150 185 L1175 235 L1200 210 L1275 210" class="spring"/>
+  <text x="255" y="171" text-anchor="middle" class="label">k</text>
+  <text x="682" y="166" text-anchor="middle" class="label" fill="#8e5a90">κ</text>
+  <text x="1120" y="171" text-anchor="middle" class="label">k</text>
+  <line x1="405" y1="273" x2="505" y2="273" class="blue"/>
+  <line x1="860" y1="273" x2="960" y2="273" class="blue"/>
+  <text x="455" y="291" text-anchor="middle" class="small">x₁</text>
+  <text x="910" y="291" text-anchor="middle" class="small">x₂</text>
+
+  <!-- mode symétrique -->
+  <rect x="55" y="326" width="625" height="385" rx="22" class="panel"/>
+  <text x="367" y="370" text-anchor="middle" class="panel-title">Mode symétrique : en phase</text>
+  <text x="367" y="402" text-anchor="middle" class="formula">(x₁,x₂) ∝ (1,1)</text>
+  <line x1="105" y1="525" x2="625" y2="525" class="guide"/>
+  <rect x="190" y="483" width="125" height="84" rx="14" class="mass"/>
+  <rect x="430" y="483" width="125" height="84" rx="14" class="mass"/>
+  <text x="252" y="534" text-anchor="middle" class="label">m₁</text>
+  <text x="492" y="534" text-anchor="middle" class="label">m₂</text>
+  <path d="M315 525 L335 525 L348 501 L368 549 L388 501 L408 549 L421 525 L430 525" class="coupling"/>
+  <line x1="205" y1="456" x2="295" y2="456" class="blue"/>
+  <line x1="445" y1="456" x2="535" y2="456" class="blue"/>
+  <text x="367" y="612" text-anchor="middle" class="label">Le ressort central garde la même longueur</text>
+  <text x="367" y="648" text-anchor="middle" class="formula">ωₛ² = k/m</text>
+  <text x="367" y="680" text-anchor="middle" class="small">Y = (x₁ − x₂)/√2 = 0 ; seul X oscille</text>
+
+  <!-- mode antisymétrique -->
+  <rect x="720" y="326" width="625" height="385" rx="22" class="panel"/>
+  <text x="1032" y="370" text-anchor="middle" class="panel-title">Mode antisymétrique : opposition</text>
+  <text x="1032" y="402" text-anchor="middle" class="formula">(x₁,x₂) ∝ (1,−1)</text>
+  <line x1="770" y1="525" x2="1290" y2="525" class="guide"/>
+  <rect x="835" y="483" width="125" height="84" rx="14" class="mass"/>
+  <rect x="1105" y="483" width="125" height="84" rx="14" class="mass"/>
+  <text x="897" y="534" text-anchor="middle" class="label">m₁</text>
+  <text x="1167" y="534" text-anchor="middle" class="label">m₂</text>
+  <path d="M960 525 L978 525 L990 490 L1010 560 L1030 490 L1050 560 L1070 490 L1090 560 L1100 525 L1105 525" class="coupling"/>
+  <line x1="850" y1="456" x2="935" y2="456" class="blue"/>
+  <line x1="1215" y1="456" x2="1130" y2="456" class="orange"/>
+  <text x="1032" y="612" text-anchor="middle" class="label">Le ressort central est fortement déformé</text>
+  <text x="1032" y="648" text-anchor="middle" class="formula">ωₐ² = (k + 2κ)/m</text>
+  <text x="1032" y="680" text-anchor="middle" class="small">X = (x₁ + x₂)/√2 = 0 ; seul Y oscille</text>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="0 0 1240 620" role="img" aria-labelledby="title desc">
   <title id="title">Oscillation des probabilités de localisation</title>
-  <desc id="desc">Pour une molécule initialement préparée dans L, la probabilité de L décroît pendant que celle de R croît, puis le mouvement probabiliste s’inverse périodiquement.</desc>
+  <desc id="desc">Pour un état initialement préparé dans q moins, la probabilité de q moins décroît pendant que celle de q plus croît, puis l’évolution s’inverse périodiquement.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
       <path d="M0,0 L10,5 L0,10 Z" fill="#596b76"/>
@@ -46,7 +46,7 @@
   <text x="1105" y="540" text-anchor="middle" class="small">2T</text>
 
   <line x1="820" y1="105" x2="875" y2="105" class="left"/>
-  <text x="892" y="113" class="label" fill="#315f7d">P<tspan baseline-shift="sub" font-size="18">L</tspan>(t)</text>
+  <text x="892" y="113" class="label" fill="#315f7d">P<tspan baseline-shift="sub" font-size="18">q−</tspan>(t)</text>
   <line x1="982" y1="105" x2="1037" y2="105" class="right"/>
-  <text x="1054" y="113" class="label" fill="#b87920">P<tspan baseline-shift="sub" font-size="18">R</tspan>(t)</text>
+  <text x="1054" y="113" class="label" fill="#b87920">P<tspan baseline-shift="sub" font-size="18">q+</tspan>(t)</text>
 </svg>

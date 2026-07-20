@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="440" viewBox="0 0 1400 440" role="img" aria-labelledby="title desc">
+  <title id="title">Montage de spectroscopie micro-onde par absorption</title>
+  <desc id="desc">Un générateur micro-onde réglable alimente un guide d’onde contenant une cellule d’ammoniac. Un détecteur mesure la puissance transmise pendant le balayage de fréquence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#315f7d"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#26333c" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .head{font-size:31px;font-weight:750}.label{font-size:25px;font-weight:700}
+    .small{font-size:21px;fill:#596b76}.tiny{font-size:18px;fill:#687984}
+    .box{fill:#fff;stroke:#72828c;stroke-width:3}.cell{fill:#eef5f7;stroke:#315f7d;stroke-width:3}
+    .guide{fill:#f6f2e9;stroke:#746b5e;stroke-width:4}.beam{stroke:#315f7d;stroke-width:7;fill:none;marker-end:url(#arrow)}
+    .wave{stroke:#b87920;stroke-width:5;fill:none}.det{fill:#315f7d;stroke:#24485e;stroke-width:3}
+    .screen{fill:#fbfaf7;stroke:#72828c;stroke-width:3}.curve{stroke:#b35b21;stroke-width:5;fill:none}
+  </style>
+  <rect width="1400" height="440" fill="#fbfaf7"/>
+  <text x="700" y="48" text-anchor="middle" class="head">Balayer la fréquence et mesurer la puissance transmise</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="116" width="220" height="180" rx="20" class="box"/>
+    <rect x="375" y="145" width="445" height="122" rx="14" class="guide"/>
+    <rect x="468" y="119" width="260" height="174" rx="22" class="cell"/>
+    <rect x="925" y="116" width="180" height="180" rx="20" class="box"/>
+    <rect x="1190" y="92" width="160" height="228" rx="18" class="screen"/>
+  </g>
+
+  <text x="165" y="164" text-anchor="middle" class="label">Générateur</text>
+  <text x="165" y="199" text-anchor="middle" class="small">micro-onde</text>
+  <path d="M95 240 C112 211 129 269 146 240 C163 211 180 269 197 240 C214 211 231 269 248 240" class="wave"/>
+  <text x="165" y="281" text-anchor="middle" class="tiny">fréquence ν réglable</text>
+
+  <text x="598" y="169" text-anchor="middle" class="label">Cellule de NH₃</text>
+  <circle cx="515" cy="222" r="8" fill="#315f7d"/><circle cx="565" cy="238" r="8" fill="#315f7d"/>
+  <circle cx="620" cy="215" r="8" fill="#315f7d"/><circle cx="671" cy="235" r="8" fill="#315f7d"/>
+  <text x="598" y="274" text-anchor="middle" class="tiny">gaz à faible pression dans le guide d’onde</text>
+
+  <path d="M275 206 H355" class="beam"/><path d="M820 206 H905" class="beam"/>
+  <text x="1015" y="164" text-anchor="middle" class="label">Détecteur</text>
+  <path d="M972 218 L1010 190 L1010 246 Z" class="det"/><line x1="1018" y1="185" x2="1018" y2="251" stroke="#24485e" stroke-width="6"/>
+  <text x="1015" y="281" text-anchor="middle" class="tiny">puissance transmise P<tspan baseline-shift="sub" font-size="14">trans</tspan></text>
+  <path d="M1105 206 H1170" class="beam"/>
+
+  <line x1="1212" y1="276" x2="1328" y2="276" stroke="#596b76" stroke-width="2"/>
+  <line x1="1212" y1="276" x2="1212" y2="128" stroke="#596b76" stroke-width="2"/>
+  <path d="M1218 157 C1250 157 1255 158 1266 235 C1275 158 1293 157 1322 157" class="curve"/>
+  <text x="1270" y="305" text-anchor="middle" class="tiny">ν</text>
+  <text x="1221" y="120" class="tiny">P<tspan baseline-shift="sub" font-size="13">trans</tspan></text>
+  <text x="1267" y="346" text-anchor="middle" class="small">une absorption produit</text>
+  <text x="1267" y="374" text-anchor="middle" class="small">un creux de transmission</text>
+
+  <text x="700" y="417" text-anchor="middle" class="tiny">Contrôle expérimental : le creux disparaît lorsque la cellule est vidée de son ammoniac.</text>
+</svg>
