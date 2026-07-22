@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+  <title id="title">Mesure d’une oscillation de Rabi</title>
+  <desc id="desc">Des molécules préparées dans l’état g traversent une zone micro-onde de durée réglable, puis un analyseur Stark et deux détecteurs. Le rapport Ne sur N suit un sinus carré en fonction de la durée.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#315f7d"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#26333c" flood-opacity="0.13"/></filter>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .head{font-size:32px;font-weight:760}.label{font-size:25px;font-weight:700}.small{font-size:20px;fill:#596b76}
+    .box{fill:#fff;stroke:#72828c;stroke-width:3}.pulse{fill:#fff4e8;stroke:#b87920;stroke-width:3}
+    .analyzer{fill:#eef5f7;stroke:#315f7d;stroke-width:3}.flow{stroke:#315f7d;stroke-width:6;fill:none;marker-end:url(#arrow)}
+    .wave{stroke:#b87920;stroke-width:5;fill:none}.detg{fill:#315f7d}.dete{fill:#b35b21}
+    .panel{fill:#fff;stroke:#b7c1c8;stroke-width:2.5}.axis{stroke:#596b76;stroke-width:2.5}
+    .grid{stroke:#d6dde1;stroke-width:2;stroke-dasharray:7 7}.curve{stroke:#b35b21;stroke-width:7;fill:none}
+  </style>
+  <rect width="1400" height="700" fill="#fbfaf7"/>
+  <text x="700" y="48" text-anchor="middle" class="head">Faire varier la durée, puis compter</text>
+
+  <g filter="url(#shadow)">
+    <rect x="48" y="96" width="220" height="185" rx="22" class="box"/>
+    <rect x="355" y="80" width="330" height="217" rx="22" class="pulse"/>
+    <rect x="778" y="96" width="250" height="185" rx="22" class="analyzer"/>
+    <rect x="1110" y="86" width="240" height="205" rx="22" class="box"/>
+  </g>
+  <text x="158" y="143" text-anchor="middle" class="label">Préparation</text>
+  <text x="158" y="211" text-anchor="middle" class="head">|g⟩</text>
+  <text x="520" y="128" text-anchor="middle" class="label">Impulsion résonante</text>
+  <path d="M405 197 C430 158 455 236 480 197 C505 158 530 236 555 197 C580 158 605 236 630 197" class="wave"/>
+  <text x="520" y="259" text-anchor="middle" class="small">durée τ · pulsation de Rabi Ω<tspan baseline-shift="sub" font-size="14">R</tspan></text>
+  <text x="903" y="148" text-anchor="middle" class="label">Analyseur Stark</text>
+  <text x="903" y="207" text-anchor="middle" class="small">g et e vers deux voies</text>
+  <text x="1230" y="131" text-anchor="middle" class="label">Détecteurs</text>
+  <circle cx="1180" cy="205" r="30" class="detg"/><circle cx="1280" cy="205" r="30" class="dete"/>
+  <text x="1180" y="214" text-anchor="middle" class="label" fill="#fff">g</text>
+  <text x="1280" y="214" text-anchor="middle" class="label" fill="#fff">e</text>
+  <text x="1180" y="260" text-anchor="middle" class="small">N<tspan baseline-shift="sub" font-size="14">g</tspan></text>
+  <text x="1280" y="260" text-anchor="middle" class="small">N<tspan baseline-shift="sub" font-size="14">e</tspan></text>
+  <path d="M268 188 H337" class="flow"/><path d="M685 188 H760" class="flow"/><path d="M1028 188 H1092" class="flow"/>
+
+  <rect x="48" y="350" width="1302" height="300" rx="22" class="panel"/>
+  <text x="105" y="395" class="label">Résultat de la série</text>
+  <line x1="150" y1="590" x2="1285" y2="590" class="axis" marker-end="url(#arrow)"/>
+  <line x1="170" y1="615" x2="170" y2="415" class="axis" marker-end="url(#arrow)"/>
+  <line x1="170" y1="445" x2="1255" y2="445" class="grid"/>
+  <line x1="170" y1="518" x2="1255" y2="518" class="grid"/>
+  <text x="140" y="451" text-anchor="end" class="small">1</text>
+  <text x="140" y="525" text-anchor="end" class="small">1/2</text>
+  <text x="140" y="597" text-anchor="end" class="small">0</text>
+  <text x="112" y="423" text-anchor="middle" class="small">N<tspan baseline-shift="sub" font-size="14">e</tspan>/N</text>
+  <text x="1264" y="626" text-anchor="end" class="small">durée τ</text>
+  <path d="M170 590 C235 590 280 445 350 445 C420 445 465 590 530 590 C595 590 640 445 710 445 C780 445 825 590 890 590 C955 590 1000 445 1070 445 C1140 445 1185 590 1250 590" class="curve"/>
+  <line x1="350" y1="435" x2="350" y2="590" class="grid"/><line x1="530" y1="435" x2="530" y2="590" class="grid"/>
+  <text x="170" y="625" text-anchor="middle" class="small">0</text>
+  <text x="350" y="625" text-anchor="middle" class="small">π/Ω<tspan baseline-shift="sub" font-size="14">R</tspan></text>
+  <text x="530" y="625" text-anchor="middle" class="small">2π/Ω<tspan baseline-shift="sub" font-size="14">R</tspan></text>
+  <text x="875" y="420" class="label" fill="#b35b21">N<tspan baseline-shift="sub" font-size="17">e</tspan>/N ≃ sin²(Ω<tspan baseline-shift="sub" font-size="17">R</tspan>τ/2)</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650" role="img" aria-labelledby="title desc">
+  <title id="title">Principe de l’analyseur Stark</title>
+  <desc id="desc">Un faisceau de molécules d’ammoniac traverse un champ électrique inhomogène. Les états g et e suivent deux trajectoires distinctes, puis les détecteurs Dg et De produisent les comptages Ng et Ne.</desc>
+  <defs>
+    <linearGradient id="field" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e9f1f5"/>
+      <stop offset="1" stop-color="#f8d8b5"/>
+    </linearGradient>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#315f7d"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#b35b21"/>
+    </marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#26333c" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .head{font-size:32px;font-weight:760}.label{font-size:25px;font-weight:700}
+    .small{font-size:20px;fill:#596b76}.formula{font-size:24px;font-weight:680}
+    .panel{fill:#fff;stroke:#b7c1c8;stroke-width:2.5}.source{fill:#fff;stroke:#72828c;stroke-width:3}
+    .fieldbox{fill:url(#field);stroke:#a17a3b;stroke-width:3}.electrode{fill:#596b76}
+    .axis{stroke:#8fa0aa;stroke-width:2;stroke-dasharray:8 7}.beam{stroke:#596b76;stroke-width:6;fill:none}
+    .gpath{stroke:#315f7d;stroke-width:7;fill:none;marker-end:url(#arrow-blue)}
+    .epath{stroke:#b35b21;stroke-width:7;fill:none;marker-end:url(#arrow-orange)}
+    .forceg{stroke:#315f7d;stroke-width:5;fill:none;marker-end:url(#arrow-blue)}
+    .forcee{stroke:#b35b21;stroke-width:5;fill:none;marker-end:url(#arrow-orange)}
+    .detg{fill:#315f7d;stroke:#24485e;stroke-width:3}.dete{fill:#b35b21;stroke:#823d15;stroke-width:3}
+    .energy{stroke:#596b76;stroke-width:3;fill:none}.branchg{stroke:#315f7d;stroke-width:6;fill:none}
+    .branche{stroke:#b35b21;stroke-width:6;fill:none}
+  </style>
+  <rect width="1400" height="650" fill="#fbfaf7"/>
+  <text x="700" y="48" text-anchor="middle" class="head">Le gradient de champ transforme un état interne en une trajectoire</text>
+
+  <g filter="url(#shadow)">
+    <rect x="45" y="100" width="205" height="270" rx="22" class="source"/>
+    <rect x="330" y="86" width="575" height="300" rx="24" class="fieldbox"/>
+    <rect x="972" y="100" width="375" height="270" rx="22" class="panel"/>
+  </g>
+
+  <text x="147" y="155" text-anchor="middle" class="label">Faisceau de NH₃</text>
+  <circle cx="103" cy="235" r="9" fill="#596b76"/><circle cx="147" cy="235" r="9" fill="#596b76"/><circle cx="191" cy="235" r="9" fill="#596b76"/>
+  <text x="147" y="305" text-anchor="middle" class="small">état a|g⟩ + b|e⟩</text>
+
+  <text x="617" y="129" text-anchor="middle" class="label">Champ électrique inhomogène</text>
+  <rect x="380" y="160" width="475" height="25" rx="10" class="electrode"/>
+  <path d="M380 323 H855 L813 280 H422 Z" class="electrode"/>
+  <text x="617" y="210" text-anchor="middle" class="small">intensité ℰ croissante</text>
+  <path d="M490 245 V195" class="forceg"/><text x="474" y="270" text-anchor="end" class="small" fill="#315f7d">F<tspan baseline-shift="sub" font-size="14">g</tspan></text>
+  <path d="M745 230 V280" class="forcee"/><text x="762" y="222" class="small" fill="#b35b21">F<tspan baseline-shift="sub" font-size="14">e</tspan></text>
+
+  <path d="M250 235 H335" class="beam"/>
+  <path d="M335 235 C535 235 700 200 905 153 C938 145 958 143 986 143" class="gpath"/>
+  <path d="M335 235 C535 235 700 270 905 317 C938 325 958 327 986 327" class="epath"/>
+
+  <text x="1050" y="145" class="label" fill="#315f7d">voie g</text>
+  <text x="1050" y="329" class="label" fill="#b35b21">voie e</text>
+  <circle cx="1262" cy="143" r="38" class="detg"/><circle cx="1262" cy="327" r="38" class="dete"/>
+  <text x="1262" y="152" text-anchor="middle" class="label" fill="#fff">Dg</text>
+  <text x="1262" y="336" text-anchor="middle" class="label" fill="#fff">De</text>
+  <text x="1321" y="151" class="label">N<tspan baseline-shift="sub" font-size="17">g</tspan></text>
+  <text x="1321" y="335" class="label">N<tspan baseline-shift="sub" font-size="17">e</tspan></text>
+
+  <rect x="45" y="432" width="1302" height="170" rx="22" class="panel"/>
+  <text x="82" y="476" class="label">De l’énergie à la force</text>
+  <text x="82" y="529" class="formula">W<tspan baseline-shift="sub" font-size="17">i</tspan>(r) = W<tspan baseline-shift="sub" font-size="17">i</tspan>(ℰ(r))</text>
+  <text x="82" y="573" class="formula">F<tspan baseline-shift="sub" font-size="17">i</tspan> = −∇W<tspan baseline-shift="sub" font-size="17">i</tspan></text>
+  <line x1="470" y1="557" x2="470" y2="478" class="energy"/>
+  <line x1="470" y1="557" x2="780" y2="557" class="energy"/>
+  <path d="M485 523 C575 515 670 493 755 461" class="branche"/>
+  <path d="M485 523 C575 531 670 553 755 585" class="branchg"/>
+  <text x="774" y="468" class="small" fill="#b35b21">W<tspan baseline-shift="sub" font-size="14">e</tspan>(ℰ)</text>
+  <text x="774" y="590" class="small" fill="#315f7d">W<tspan baseline-shift="sub" font-size="14">g</tspan>(ℰ)</text>
+  <text x="758" y="552" text-anchor="end" class="small">intensité ℰ</text>
+  <text x="905" y="503" class="label">p<tspan baseline-shift="sub" font-size="17">g</tspan> ≃ N<tspan baseline-shift="sub" font-size="17">g</tspan>/N</text>
+  <text x="905" y="561" class="label">p<tspan baseline-shift="sub" font-size="17">e</tspan> ≃ N<tspan baseline-shift="sub" font-size="17">e</tspan>/N</text>
+</svg>
