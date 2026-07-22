@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="560" viewBox="0 0 1500 560" role="img" aria-labelledby="title desc">
+  <title id="title">Séquence de Ramsey avec analyseur Stark</title>
+  <desc id="desc">Des molécules préparées dans g traversent une impulsion pi sur deux, une zone d’évolution libre, une seconde impulsion pi sur deux et un analyseur Stark qui alimente les détecteurs Dg et De.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#315f7d"/></marker>
+    <marker id="arrow-o" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#b35b21"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#26333c" flood-opacity="0.13"/></filter>
+  </defs>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#26333c}
+    .head{font-size:32px;font-weight:760}.label{font-size:24px;font-weight:700}.small{font-size:19px;fill:#596b76}
+    .stage{fill:#fff;stroke:#b7c1c8;stroke-width:2.5}.pulse{fill:#315f7d;stroke:#24485e;stroke-width:2.5}
+    .free{fill:#f6f2e9;stroke:#a17a3b;stroke-width:2.5}.analyzer{fill:#eef5f7;stroke:#315f7d;stroke-width:2.5}
+    .flow{stroke:#315f7d;stroke-width:6;fill:none;marker-end:url(#arrow)}.flowe{stroke:#b35b21;stroke-width:6;fill:none;marker-end:url(#arrow-o)}
+    .phase{stroke:#b87920;stroke-width:5;fill:none}.detg{fill:#315f7d}.dete{fill:#b35b21}
+    .brace{stroke:#8fa0aa;stroke-width:2.5;fill:none}
+  </style>
+  <rect width="1500" height="560" fill="#fbfaf7"/>
+  <text x="750" y="48" text-anchor="middle" class="head">Partager · accumuler une phase · recombiner · analyser · compter</text>
+
+  <path d="M55 248 H1220" class="flow"/>
+  <g filter="url(#shadow)">
+    <rect x="50" y="172" width="150" height="152" rx="20" class="stage"/>
+    <rect x="258" y="132" width="175" height="232" rx="20" class="pulse"/>
+    <rect x="500" y="172" width="250" height="152" rx="20" class="free"/>
+    <rect x="817" y="132" width="175" height="232" rx="20" class="pulse"/>
+    <rect x="1059" y="152" width="190" height="192" rx="20" class="analyzer"/>
+    <rect x="1305" y="120" width="150" height="256" rx="20" class="stage"/>
+  </g>
+  <text x="125" y="222" text-anchor="middle" class="label">Préparer</text><text x="125" y="282" text-anchor="middle" class="head">|g⟩</text>
+  <text x="345" y="205" text-anchor="middle" class="label" fill="#fff">impulsion</text><text x="345" y="270" text-anchor="middle" class="head" fill="#fff">π/2</text><text x="345" y="326" text-anchor="middle" class="small" fill="#fff">partager</text>
+  <text x="625" y="218" text-anchor="middle" class="label">évolution libre</text><text x="625" y="290" text-anchor="middle" class="label">durée T</text>
+  <path d="M535 253 C558 217 581 289 604 253 C627 217 650 289 673 253 C696 217 719 289 742 253" class="phase"/>
+  <text x="904" y="205" text-anchor="middle" class="label" fill="#fff">impulsion</text><text x="904" y="270" text-anchor="middle" class="head" fill="#fff">π/2</text><text x="904" y="326" text-anchor="middle" class="small" fill="#fff">recombiner</text>
+  <text x="1154" y="215" text-anchor="middle" class="label">Analyseur</text><text x="1154" y="251" text-anchor="middle" class="label">Stark</text><text x="1154" y="300" text-anchor="middle" class="small">séparer g et e</text>
+
+  <path d="M1249 230 C1270 230 1279 180 1305 180" class="flow"/>
+  <path d="M1249 266 C1270 266 1279 316 1305 316" class="flowe"/>
+  <circle cx="1380" cy="180" r="30" class="detg"/><circle cx="1380" cy="316" r="30" class="dete"/>
+  <text x="1380" y="189" text-anchor="middle" class="label" fill="#fff">g</text><text x="1380" y="325" text-anchor="middle" class="label" fill="#fff">e</text>
+  <text x="1380" y="235" text-anchor="middle" class="small">N<tspan baseline-shift="sub" font-size="13">g</tspan></text><text x="1380" y="371" text-anchor="middle" class="small">N<tspan baseline-shift="sub" font-size="13">e</tspan></text>
+
+  <path d="M258 420 H992" class="brace"/><line x1="258" y1="408" x2="258" y2="432" class="brace"/><line x1="992" y1="408" x2="992" y2="432" class="brace"/>
+  <text x="625" y="464" text-anchor="middle" class="label">La phase relative accumulée vaut δT</text>
+  <text x="625" y="504" text-anchor="middle" class="small">La seconde impulsion transforme cette phase en populations.</text>
+  <text x="1270" y="464" text-anchor="middle" class="label">p<tspan baseline-shift="sub" font-size="17">e</tspan> ≃ N<tspan baseline-shift="sub" font-size="17">e</tspan>/N</text>
+  <text x="1270" y="504" text-anchor="middle" class="small">les franges apparaissent dans les comptages</text>
+</svg>
