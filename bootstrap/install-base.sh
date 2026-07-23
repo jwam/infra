@@ -1,12 +1,26 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 
-echo "==> Updating system"
-sudo apt update
-sudo apt full-upgrade -y
+log() {
+  printf '==> %s\n' "$*"
+}
 
-echo "==> Installing base packages"
-sudo apt install -y \
+apt_get() {
+  sudo env \
+    DEBIAN_FRONTEND=noninteractive \
+    NEEDRESTART_MODE=a \
+    apt-get \
+    -o Dpkg::Options::=--force-confdef \
+    -o Dpkg::Options::=--force-confold \
+    "$@"
+}
+
+log "Updating system"
+apt_get update
+apt_get full-upgrade -y
+
+log "Installing base packages"
+apt_get install -y \
   git \
   gh \
   curl \
@@ -24,6 +38,7 @@ sudo apt install -y \
   zip \
   build-essential \
   ca-certificates \
-  gnupg
+  gnupg \
+  openssh-client
 
-echo "==> Base installation complete"
+log "Base installation complete"
