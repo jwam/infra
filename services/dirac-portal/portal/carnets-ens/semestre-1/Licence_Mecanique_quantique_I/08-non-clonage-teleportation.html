@@ -8,7 +8,7 @@
 
 <meta name="author" content="Carnets ENS">
 
-<title>Non-clonage et téléportation – Carnets ENS</title>
+<title>Transférer une polarisation – Carnets ENS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -149,40 +149,34 @@ window.Quarto = {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul>
-  <li><a href="#un-qubit-inconnu-à-transmettre" id="toc-un-qubit-inconnu-à-transmettre" class="nav-link active" data-scroll-target="#un-qubit-inconnu-à-transmettre">Un qubit inconnu à transmettre</a></li>
-  <li><a href="#une-porte-qui-copie-0-et-1" id="toc-une-porte-qui-copie-0-et-1" class="nav-link" data-scroll-target="#une-porte-qui-copie-0-et-1">1. Une porte qui copie <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span></a>
+  <li><a href="#une-polarisation-portée-par-un-photon" id="toc-une-polarisation-portée-par-un-photon" class="nav-link active" data-scroll-target="#une-polarisation-portée-par-un-photon">Une polarisation portée par un photon</a></li>
+  <li><a href="#copier-les-polarisations-h-et-v" id="toc-copier-les-polarisations-h-et-v" class="nav-link" data-scroll-target="#copier-les-polarisations-h-et-v">Copier les polarisations <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span></a>
   <ul class="collapse">
-  <li><a href="#copier-un-bit-avec-une-cnot" id="toc-copier-un-bit-avec-une-cnot" class="nav-link" data-scroll-target="#copier-un-bit-avec-une-cnot">1.1 Copier un bit avec une CNOT</a></li>
-  <li><a href="#le-test-décisif-envoyer-une-superposition" id="toc-le-test-décisif-envoyer-une-superposition" class="nav-link" data-scroll-target="#le-test-décisif-envoyer-une-superposition">1.2 Le test décisif : envoyer une superposition</a></li>
+  <li><a href="#laction-linéaire-sur-la-polarisation-diagonale" id="toc-laction-linéaire-sur-la-polarisation-diagonale" class="nav-link" data-scroll-target="#laction-linéaire-sur-la-polarisation-diagonale">L’action linéaire sur la polarisation diagonale</a></li>
   </ul></li>
-  <li><a href="#pourquoi-aucun-cloneur-universel-ne-peut-fonctionner" id="toc-pourquoi-aucun-cloneur-universel-ne-peut-fonctionner" class="nav-link" data-scroll-target="#pourquoi-aucun-cloneur-universel-ne-peut-fonctionner">2. Pourquoi aucun cloneur universel ne peut fonctionner</a></li>
-  <li><a href="#ce-que-le-non-clonage-ninterdit-pas" id="toc-ce-que-le-non-clonage-ninterdit-pas" class="nav-link" data-scroll-target="#ce-que-le-non-clonage-ninterdit-pas">3. Ce que le non-clonage n’interdit pas</a></li>
-  <li><a href="#remplacer-la-copie-par-un-transfert" id="toc-remplacer-la-copie-par-un-transfert" class="nav-link" data-scroll-target="#remplacer-la-copie-par-un-transfert">4. Remplacer la copie par un transfert</a></li>
-  <li><a href="#le-calcul-qui-contient-tout-le-protocole" id="toc-le-calcul-qui-contient-tout-le-protocole" class="nav-link" data-scroll-target="#le-calcul-qui-contient-tout-le-protocole">5. Le calcul qui contient tout le protocole</a>
+  <li><a href="#le-théorème-de-non-clonage" id="toc-le-théorème-de-non-clonage" class="nav-link" data-scroll-target="#le-théorème-de-non-clonage">Le théorème de non-clonage</a></li>
+  <li><a href="#une-paire-de-bell-relie-alice-et-bob" id="toc-une-paire-de-bell-relie-alice-et-bob" class="nav-link" data-scroll-target="#une-paire-de-bell-relie-alice-et-bob">Une paire de Bell relie Alice et Bob</a>
   <ul class="collapse">
-  <li><a href="#développer-létat-initial-une-seule-fois" id="toc-développer-létat-initial-une-seule-fois" class="nav-link" data-scroll-target="#développer-létat-initial-une-seule-fois">5.1 Développer l’état initial une seule fois</a></li>
-  <li><a href="#reconnaître-quatre-versions-du-même-état" id="toc-reconnaître-quatre-versions-du-même-état" class="nav-link" data-scroll-target="#reconnaître-quatre-versions-du-même-état">5.2 Reconnaître quatre versions du même état</a></li>
+  <li><a href="#la-branche-phi" id="toc-la-branche-phi" class="nav-link" data-scroll-target="#la-branche-phi">La branche <span class="math inline">\(\Phi^+\)</span></a></li>
   </ul></li>
-  <li><a href="#mesurer-compter-puis-corriger" id="toc-mesurer-compter-puis-corriger" class="nav-link" data-scroll-target="#mesurer-compter-puis-corriger">6. Mesurer, compter, puis corriger</a></li>
-  <li><a href="#comment-effectuer-une-mesure-de-bell" id="toc-comment-effectuer-une-mesure-de-bell" class="nav-link" data-scroll-target="#comment-effectuer-une-mesure-de-bell">7. Comment effectuer une mesure de Bell</a></li>
-  <li><a href="#pourquoi-le-protocole-respecte-toutes-les-interdictions" id="toc-pourquoi-le-protocole-respecte-toutes-les-interdictions" class="nav-link" data-scroll-target="#pourquoi-le-protocole-respecte-toutes-les-interdictions">8. Pourquoi le protocole respecte toutes les interdictions</a>
+  <li><a href="#deux-relations-identifient-quatre-signatures-de-bell" id="toc-deux-relations-identifient-quatre-signatures-de-bell" class="nav-link" data-scroll-target="#deux-relations-identifient-quatre-signatures-de-bell">Deux relations identifient quatre signatures de Bell</a>
   <ul class="collapse">
-  <li><a href="#bob-doit-attendre-deux-bits-classiques" id="toc-bob-doit-attendre-deux-bits-classiques" class="nav-link" data-scroll-target="#bob-doit-attendre-deux-bits-classiques">8.1 Bob doit attendre deux bits classiques</a></li>
-  <li><a href="#létat-initial-nexiste-plus-chez-alice" id="toc-létat-initial-nexiste-plus-chez-alice" class="nav-link" data-scroll-target="#létat-initial-nexiste-plus-chez-alice">8.2 L’état initial n’existe plus chez Alice</a></li>
-  <li><a href="#la-comptabilité-des-ressources" id="toc-la-comptabilité-des-ressources" class="nav-link" data-scroll-target="#la-comptabilité-des-ressources">8.3 La comptabilité des ressources</a></li>
+  <li><a href="#lanalyse-conjointe-avec-des-photons" id="toc-lanalyse-conjointe-avec-des-photons" class="nav-link" data-scroll-target="#lanalyse-conjointe-avec-des-photons">L’analyse conjointe avec des photons</a></li>
   </ul></li>
-  <li><a href="#une-téléportation-réelle-mesurer-la-fidélité" id="toc-une-téléportation-réelle-mesurer-la-fidélité" class="nav-link" data-scroll-target="#une-téléportation-réelle-mesurer-la-fidélité">9. Une téléportation réelle : mesurer la fidélité</a></li>
-  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">10. Exercices</a>
+  <li><a href="#quatre-versions-corrigibles-chez-bob" id="toc-quatre-versions-corrigibles-chez-bob" class="nav-link" data-scroll-target="#quatre-versions-corrigibles-chez-bob">Quatre versions corrigibles chez Bob</a></li>
+  <li><a href="#le-message-classique-rend-la-correction-possible" id="toc-le-message-classique-rend-la-correction-possible" class="nav-link" data-scroll-target="#le-message-classique-rend-la-correction-possible">Le message classique rend la correction possible</a></li>
+  <li><a href="#vérifier-le-transfert-au-laboratoire" id="toc-vérifier-le-transfert-au-laboratoire" class="nav-link" data-scroll-target="#vérifier-le-transfert-au-laboratoire">Vérifier le transfert au laboratoire</a>
   <ul class="collapse">
-  <li><a href="#exercice-1-la-cnot-et-létat--rangle" id="toc-exercice-1-la-cnot-et-létat--rangle" class="nav-link" data-scroll-target="#exercice-1-la-cnot-et-létat--rangle">Exercice 1 — La CNOT et l’état <span class="math inline">\(|-\rangle\)</span></a></li>
-  <li><a href="#exercice-2-deux-états-non-orthogonaux" id="toc-exercice-2-deux-états-non-orthogonaux" class="nav-link" data-scroll-target="#exercice-2-deux-états-non-orthogonaux">Exercice 2 — Deux états non orthogonaux</a></li>
-  <li><a href="#exercice-3-vérifier-la-branche-psi-" id="toc-exercice-3-vérifier-la-branche-psi-" class="nav-link" data-scroll-target="#exercice-3-vérifier-la-branche-psi-">Exercice 3 — Vérifier la branche <span class="math inline">\(\Psi^-\)</span></a></li>
-  <li><a href="#exercice-4-les-quatre-résultats-dalice" id="toc-exercice-4-les-quatre-résultats-dalice" class="nav-link" data-scroll-target="#exercice-4-les-quatre-résultats-dalice">Exercice 4 — Les quatre résultats d’Alice</a></li>
-  <li><a href="#exercice-5-bob-avant-le-message" id="toc-exercice-5-bob-avant-le-message" class="nav-link" data-scroll-target="#exercice-5-bob-avant-le-message">Exercice 5 — Bob avant le message</a></li>
-  <li><a href="#exercice-6-téléportation-bruitée" id="toc-exercice-6-téléportation-bruitée" class="nav-link" data-scroll-target="#exercice-6-téléportation-bruitée">Exercice 6 — Téléportation bruitée</a></li>
+  <li><a href="#un-analyseur-linéaire-identifie-deux-signatures-de-bell" id="toc-un-analyseur-linéaire-identifie-deux-signatures-de-bell" class="nav-link" data-scroll-target="#un-analyseur-linéaire-identifie-deux-signatures-de-bell">Un analyseur linéaire identifie deux signatures de Bell</a></li>
   </ul></li>
-  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">11. Ce qu’il faut retenir</a></li>
-  <li><a href="#vers-la-réécriture-des-circuits" id="toc-vers-la-réécriture-des-circuits" class="nav-link" data-scroll-target="#vers-la-réécriture-des-circuits">12. Vers la réécriture des circuits</a></li>
+  <li><a href="#un-seul-photon-porte-létat-final" id="toc-un-seul-photon-porte-létat-final" class="nav-link" data-scroll-target="#un-seul-photon-porte-létat-final">Un seul photon porte l’état final</a></li>
+  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">Exercices</a>
+  <ul class="collapse">
+  <li><a href="#distinguer-trois-sorties" id="toc-distinguer-trois-sorties" class="nav-link" data-scroll-target="#distinguer-trois-sorties">Distinguer trois sorties</a></li>
+  <li><a href="#calculer-la-branche-psi-" id="toc-calculer-la-branche-psi-" class="nav-link" data-scroll-target="#calculer-la-branche-psi-">Calculer la branche <span class="math inline">\(\Psi^-\)</span></a></li>
+  <li><a href="#séparer-fidélité-et-probabilité-de-succès" id="toc-séparer-fidélité-et-probabilité-de-succès" class="nav-link" data-scroll-target="#séparer-fidélité-et-probabilité-de-succès">Séparer fidélité et probabilité de succès</a></li>
+  </ul></li>
+  <li><a href="#du-montage-optique-au-calcul-zx" id="toc-du-montage-optique-au-calcul-zx" class="nav-link" data-scroll-target="#du-montage-optique-au-calcul-zx">Du montage optique au calcul ZX</a></li>
   <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
   </ul>
 </nav>
@@ -192,8 +186,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Non-clonage et téléportation</h1>
-<p class="subtitle lead">Ce que la linéarité interdit et ce que l’intrication permet</p>
+<h1 class="title">Transférer une polarisation</h1>
+<p class="subtitle lead">Non-clonage, intrication et mesure de Bell</p>
 </div>
 
 
@@ -216,9 +210,9 @@ window.Quarto = {
 </header>
 
 
-<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-sequence" style="position: static; top: auto;" aria-label="Navigation dans la série">
 <div class="carnet-prev">
-<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html">← 07 · Le test de Bell</a></p>
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html">← 07 · Mesures corrélées</a></p>
 </div>
 <div class="carnet-overview">
 <p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
@@ -227,737 +221,555 @@ window.Quarto = {
 <p><a href="../../semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html">09 · Simplifier un circuit quantique →</a></p>
 </div>
 </div>
-<section id="un-qubit-inconnu-à-transmettre" class="level1">
-<h1>Un qubit inconnu à transmettre</h1>
-<p>Alice possède un qubit dans l’état</p>
+<section id="une-polarisation-portée-par-un-photon" class="level1">
+<h1>Une polarisation portée par un photon</h1>
+<p>Victor prépare un photon <span class="math inline">\(C\)</span> avec un polariseur et des lames retardatrices. Dans la base <span class="math inline">\(H/V\)</span>, son état s’écrit</p>
 <p><span class="math display">\[
-|\psi\rangle
-=\alpha|0\rangle+\beta|1\rangle,
-\qquad
-|\alpha|^2+|\beta|^2=1.
+\begin{aligned}
+|\psi\rangle_C&amp;=\alpha|H\rangle_C+\beta|V\rangle_C,\\
+|\alpha|^2+|\beta|^2&amp;=1.
+\end{aligned}
 \]</span></p>
-<p>Bob se trouve dans un autre laboratoire et doit recevoir exactement le même état. Le protocole recherché ne doit pas dépendre de <span class="math inline">\(\alpha\)</span> ni de <span class="math inline">\(\beta\)</span> : Alice peut ignorer leur valeur et ne dispose que de cet exemplaire physique.</p>
-<p>Pour une information classique, la solution serait immédiate : copier le message, conserver l’original et envoyer la copie. Essayons d’abord de faire la même chose avec un qubit. L’échec de cette tentative nous indiquera ce que la téléportation doit accomplir autrement.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Que signifie « état inconnu » ?">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Que signifie « état inconnu » ?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Cela ne signifie pas qu’un état quantique serait mystérieux par nature. Cela signifie que la machine doit fonctionner avec les mêmes réglages pour tout <span class="math inline">\(|\psi\rangle\)</span>, sans recevoir une description classique de ses amplitudes.</p>
-</div>
-</div>
-</section>
-<section id="une-porte-qui-copie-0-et-1" class="level1">
-<h1>1. Une porte qui copie <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span></h1>
-<section id="copier-un-bit-avec-une-cnot" class="level2">
-<h2 class="anchored" data-anchor-id="copier-un-bit-avec-une-cnot">1.1 Copier un bit avec une CNOT</h2>
-<p>La porte CNOT agit sur un qubit de contrôle et un qubit cible :</p>
+<p>Pour une polarisation linéaire d’angle <span class="math inline">\(\varphi\)</span>, <span class="math inline">\(\alpha=\cos\varphi\)</span> et <span class="math inline">\(\beta=\sin\varphi\)</span>. Des coefficients complexes décrivent aussi les polarisations elliptiques et circulaires. Victor connaît le réglage de son préparateur, mais il ne le communique ni à Alice, ni à Bob, ni à leurs appareils.</p>
+<p>Cette situation donne au mot <strong>inconnue</strong> son sens expérimental. Le photon a été préparé de façon parfaitement contrôlée ; c’est la description classique de cette préparation qui manque au dispositif chargé de le transmettre.</p>
+<p>L’objectif est opérationnel : après le protocole, le photon <span class="math inline">\(B\)</span> de Bob doit donner, dans <strong>tout</strong> analyseur de polarisation, les mêmes probabilités que le photon <span class="math inline">\(C\)</span> aurait données. Alice pourrait envoyer <span class="math inline">\(C\)</span> à Bob par une fibre. La téléportation cherche une autre transformation : obtenir cet état sur un photon déjà distant, après distribution d’une paire intriquée et sans envoyer de nouveau système quantique d’Alice vers Bob.</p>
+<p>Une mesure unique ne reconstitue pas cette description. Si Victor prépare <span class="math inline">\(D\)</span> et qu’Alice mesure en <span class="math inline">\(H/V\)</span>, elle obtient <span class="math inline">\(H\)</span> ou <span class="math inline">\(V\)</span> avec la même probabilité. Le clic donne une réponse à la question posée par cet analyseur ; il ne donne pas l’angle <span class="math inline">\(45^\circ\)</span>. Pour déterminer une polarisation, il faut répéter la préparation sur un ensemble de photons et répartir les mesures entre plusieurs bases.</p>
+<p>Alice ne dispose ici que d’un exemplaire. Un séparateur de faisceau peut l’envoyer vers l’un ou l’autre de deux chemins, mais il ne crée pas deux photons. La transformation qui produirait un second exemplaire devrait être, pour toute polarisation,</p>
 <p><span class="math display">\[
-|x,y\rangle
+|\psi\rangle_C|H\rangle_R
 \longmapsto
-|x,y\oplus x\rangle,
-\qquad x,y\in\{0,1\}.
+|\psi\rangle_C|\psi\rangle_R.
 \]</span></p>
-<p>Si la cible est initialement dans <span class="math inline">\(|0\rangle\)</span>,</p>
-<p><span class="math display">\[
-\operatorname{CNOT}|00\rangle=|00\rangle,
-\]</span></p>
-<p><span class="math display">\[
-\operatorname{CNOT}|10\rangle=|11\rangle.
-\]</span></p>
-<p>Ainsi,</p>
-<p><span class="math display">\[
-\boxed{
-\operatorname{CNOT}|x\rangle|0\rangle
-=|x\rangle|x\rangle,
-\qquad x=0,1.
-}
-\]</span></p>
-<p>La CNOT copie parfaitement les deux symboles d’une base orthonormée. Cela suffit pour copier un bit classique encodé dans cette base.</p>
+<p>Le photon auxiliaire <span class="math inline">\(R\)</span>, préparé dans l’état de référence <span class="math inline">\(H\)</span>, recevrait la seconde copie. Cette transformation conserverait la polarisation sur <span class="math inline">\(C\)</span> et la reproduirait sur <span class="math inline">\(R\)</span> : c’est le <strong>clonage</strong>.</p>
 </section>
-<section id="le-test-décisif-envoyer-une-superposition" class="level2">
-<h2 class="anchored" data-anchor-id="le-test-décisif-envoyer-une-superposition">1.2 Le test décisif : envoyer une superposition</h2>
-<p>Prenons maintenant</p>
-<p><span class="math display">\[
-|+\rangle
-=\frac{|0\rangle+|1\rangle}{\sqrt2}.
-\]</span></p>
-<p>La linéarité de la CNOT impose</p>
+<section id="copier-les-polarisations-h-et-v" class="level1">
+<h1>Copier les polarisations <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span></h1>
+<p>Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html">carnet 05</a> a introduit l’interaction contrôlée <span class="math inline">\(\mathcal C\)</span>. Avec le photon <span class="math inline">\(R\)</span> préparé dans <span class="math inline">\(H\)</span>, elle donne</p>
 <p><span class="math display">\[
 \begin{aligned}
-\operatorname{CNOT}|+0\rangle
-&amp;=
-\frac{\operatorname{CNOT}|00\rangle
-+\operatorname{CNOT}|10\rangle}{\sqrt2}\\[3pt]
-&amp;=
-\frac{|00\rangle+|11\rangle}{\sqrt2}\\[3pt]
-&amp;=|\Phi^+\rangle.
+\mathcal C\bigl(|H\rangle_C|H\rangle_R\bigr)
+&amp;=|H\rangle_C|H\rangle_R,\\
+\mathcal C\bigl(|V\rangle_C|H\rangle_R\bigr)
+&amp;=|V\rangle_C|V\rangle_R.
 \end{aligned}
 \]</span></p>
-<p>Deux copies véritables seraient</p>
+<p>Les deux polarisations orthogonales <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> sont donc recopiées parfaitement. Deux analyseurs <span class="math inline">\(H/V\)</span> placés en sortie enregistrent uniquement <span class="math inline">\(HH\)</span> pour la première préparation et uniquement <span class="math inline">\(VV\)</span> pour la seconde.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/clonage-polarisation-montage.svg" class="img-fluid figure-img" alt="Un photon C, préparé dans H, V ou D, et un photon auxiliaire R horizontal entrent dans la même interaction contrôlée. Les deux sorties sont envoyées vers des analyseurs orientables et des compteurs de coïncidences." width="520"></p>
+<figcaption>La même interaction copie <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> ; la préparation <span class="math inline">\(D\)</span> permet de tester son action sur une superposition.</figcaption>
+</figure>
+</div>
+<section id="laction-linéaire-sur-la-polarisation-diagonale" class="level2">
+<h2 class="anchored" data-anchor-id="laction-linéaire-sur-la-polarisation-diagonale">L’action linéaire sur la polarisation diagonale</h2>
+<p>Victor conserve tous les réglages de l’appareil et prépare maintenant</p>
 <p><span class="math display">\[
-|+\rangle|+\rangle
-=
-\frac{|00\rangle+|01\rangle+|10\rangle+|11\rangle}{2}.
+|D\rangle_C=\frac{|H\rangle_C+|V\rangle_C}{\sqrt2}.
 \]</span></p>
-<p>Les deux sorties se distinguent expérimentalement. Dans la base <span class="math inline">\(0/1\)</span>, l’état de Bell ne donne que <span class="math inline">\(00\)</span> ou <span class="math inline">\(11\)</span>, tandis que deux copies de <span class="math inline">\(|+\rangle\)</span> donnent les quatre résultats avec probabilité <span class="math inline">\(1/4\)</span>. De plus, chaque moitié de <span class="math inline">\(|\Phi^+\rangle\)</span> possède l’état réduit <span class="math inline">\(I/2\)</span>, alors qu’une vraie copie aurait localement l’état pur <span class="math inline">\(|+\rangle\langle+|\)</span>.</p>
-<p><img src="assets/non-clonage-cnot.svg" class="img-fluid" style="width:100.0%" data-fig-cap="La CNOT copie la base $|0\rangle,|1\rangle$. Sur une superposition, la linéarité produit généralement un état intriqué plutôt que deux copies." alt="Un qubit dans l’état alpha zéro plus beta un et un registre vierge traversent une CNOT. La sortie réelle est alpha zéro zéro plus beta un un, et non deux copies de l’état initial."></p>
-<div class="callout callout-style-default callout-important callout-titled" title="Copier une base n’est pas cloner un qubit">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Copier une base n’est pas cloner un qubit
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Une mesure classique suppose toujours un alphabet fixé de symboles distinguables. Un qubit peut aussi porter n’importe quelle superposition de ces symboles. C’est cette continuité des états, combinée à la linéarité, qui empêche une CNOT — et toute autre machine — de les copier tous.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="pourquoi-aucun-cloneur-universel-ne-peut-fonctionner" class="level1">
-<h1>2. Pourquoi aucun cloneur universel ne peut fonctionner</h1>
-<p>Supposons qu’une machine physique <span class="math inline">\(U\)</span> reçoive l’état à copier et un registre vierge <span class="math inline">\(|b\rangle\)</span>. Pour cloner tous les qubits, elle devrait vérifier</p>
-<p><span class="math display">\[
-U\bigl(|\psi\rangle|b\rangle\bigr)
-=|\psi\rangle|\psi\rangle
-\]</span></p>
-<p>pour tout <span class="math inline">\(|\psi\rangle\)</span>.</p>
-<p>Demandons-lui en particulier de cloner la base :</p>
-<p><span class="math display">\[
-U(|0\rangle|b\rangle)=|00\rangle,
-\qquad
-U(|1\rangle|b\rangle)=|11\rangle.
-\]</span></p>
-<p>Appliquons ensuite la même machine à</p>
-<p><span class="math display">\[
-|\psi\rangle
-=\alpha|0\rangle+\beta|1\rangle.
-\]</span></p>
-<p>Comme toute évolution quantique est linéaire,</p>
+<p>Deux copies de <span class="math inline">\(D\)</span> formeraient l’état produit</p>
 <p><span class="math display">\[
 \begin{aligned}
-U(|\psi\rangle|b\rangle)
-&amp;=
-\alpha U(|0\rangle|b\rangle)
-+\beta U(|1\rangle|b\rangle)\\[3pt]
-&amp;=\alpha|00\rangle+\beta|11\rangle.
+|D\rangle_C|D\rangle_R
+&amp;=\frac12\bigl(
+|HH\rangle+|HV\rangle\\
+&amp;\qquad+|VH\rangle+|VV\rangle
+\bigr).
 \end{aligned}
 \]</span></p>
-<p>Mais deux copies exigeraient</p>
+<p>Dans la base <span class="math inline">\(H/V\)</span>, les quatre coïncidences seraient alors équiprobables. Mais l’interaction <span class="math inline">\(\mathcal C\)</span> agit linéairement sur les deux amplitudes de l’entrée :</p>
 <p><span class="math display">\[
 \begin{aligned}
-|\psi\rangle|\psi\rangle
-=
-&amp;\alpha^2|00\rangle
-+\alpha\beta|01\rangle\\
-&amp;+\alpha\beta|10\rangle
-+\beta^2|11\rangle.
+\mathcal C\bigl(|D\rangle_C|H\rangle_R\bigr)
+&amp;=\frac{
+\mathcal C|HH\rangle+\mathcal C|VH\rangle
+}{\sqrt2}\\
+&amp;=\frac{|HH\rangle+|VV\rangle}{\sqrt2}
+=|\Phi^+\rangle.
 \end{aligned}
 \]</span></p>
-<p>Ces expressions ne peuvent pas coïncider pour des coefficients arbitraires. La transformation désirée ferait apparaître les produits <span class="math inline">\(\alpha^2\)</span>, <span class="math inline">\(\alpha\beta\)</span> et <span class="math inline">\(\beta^2\)</span> : elle est quadratique dans les amplitudes, alors que <span class="math inline">\(U\)</span> doit être linéaire.</p>
+<p>La sortie est la paire de Bell déjà étudiée dans les carnets précédents. Elle ne se factorise pas en un état du photon <span class="math inline">\(C\)</span> et un état du photon <span class="math inline">\(R\)</span>.</p>
+<p>Les compteurs rendent la différence directement visible. En <span class="math inline">\(H/V\)</span>, la paire <span class="math inline">\(|\Phi^+\rangle\)</span> donne seulement <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>, tandis que <span class="math inline">\(|D\rangle|D\rangle\)</span> donne aussi <span class="math inline">\(HV\)</span> et <span class="math inline">\(VH\)</span>.</p>
+<p>Une seconde série en <span class="math inline">\(D/A\)</span> précise la nature de la sortie. Elle sépare la paire cohérente d’une simple loterie qui produirait <span class="math inline">\(HH\)</span> ou <span class="math inline">\(VV\)</span> au hasard :</p>
 <p><span class="math display">\[
-\boxed{
-\text{Aucune opération quantique ne clone parfaitement tous les états inconnus d’un qubit.}
-}
+|A\rangle=\frac{|H\rangle-|V\rangle}{\sqrt2}.
 \]</span></p>
-<p>Le théorème de non-clonage n’est donc pas une limite technologique. Il découle de la structure même de la théorie.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Une preuve plus générale par le produit scalaire">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Une preuve plus générale par le produit scalaire
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Supposons qu’une même évolution unitaire clone deux états <span class="math inline">\(|\psi\rangle\)</span> et <span class="math inline">\(|\phi\rangle\)</span>. L’unitarité conserve le module du produit scalaire. Celui des entrées vaut</p>
-<p><span class="math display">\[
-|\langle\phi|\psi\rangle|,
-\]</span></p>
-<p>tandis que celui des deux copies vaut</p>
-<p><span class="math display">\[
-|\langle\phi|\psi\rangle|^2.
-\]</span></p>
-<p>L’égalité impose</p>
-<p><span class="math display">\[
-x=x^2,
-\qquad
-x=|\langle\phi|\psi\rangle|,
-\]</span></p>
-<p>donc <span class="math inline">\(x=0\)</span> ou <span class="math inline">\(x=1\)</span>. Deux états purs physiquement distincts ne peuvent être clonés par une même machine que s’ils sont orthogonaux. Inclure une mémoire ou un environnement ne contourne pas la preuve : on les ajoute au système sur lequel agit l’évolution unitaire globale.</p>
-<p>Si l’état final de la machine dépend de l’entrée, la conservation du produit scalaire donne plus précisément</p>
-<p><span class="math display">\[
-x=x^2|\langle M_\phi|M_\psi\rangle|.
-\]</span></p>
-<p>Comme <span class="math inline">\(|\langle M_\phi|M_\psi\rangle|\leq1\)</span>, cette égalité reste impossible pour <span class="math inline">\(0&lt;x&lt;1\)</span>.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="ce-que-le-non-clonage-ninterdit-pas" class="level1">
-<h1>3. Ce que le non-clonage n’interdit pas</h1>
-<p>Le mot « impossible » doit rester attaché à une tâche précise : cloner <strong>parfaitement</strong>, avec une machine <strong>universelle</strong>, un exemplaire <strong>inconnu</strong>.</p>
-<p>Une CNOT peut copier <span class="math inline">\(|0\rangle\)</span> et <span class="math inline">\(|1\rangle\)</span>, car ces états sont orthogonaux et parfaitement distinguables. Après un changement de base adapté, le même principe permet de copier n’importe quel alphabet orthonormal connu.</p>
-<p>Si Alice connaît la description classique de <span class="math inline">\(|\psi\rangle\)</span>, elle peut aussi régler une source et préparer autant d’exemplaires qu’elle le souhaite. Elle ne copie pas alors un système reçu : elle répète une recette connue.</p>
-<p>Enfin, la tomographie quantique estime l’état produit par une source répétable en mesurant de nombreux exemplaires dans plusieurs bases. Elle ne détermine pas exactement un état arbitraire à partir d’un exemplaire unique.</p>
+<p>Dans chaque cellule, les issues indiquées sont équiprobables.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 30%">
-<col style="width: 40%">
-<col style="width: 30%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>opération</th>
-<th style="text-align: right;">possible ?</th>
-<th>raison</th>
+<th>préparation en sortie</th>
+<th>signatures en <span class="math inline">\(H/V\)</span></th>
+<th>signatures en <span class="math inline">\(D/A\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>copier un état choisi dans une base orthonormée connue</td>
-<td style="text-align: right;">oui</td>
-<td>les états peuvent être distingués parfaitement</td>
+<td>paire <span class="math inline">\(|\Phi^+\rangle\)</span></td>
+<td><span class="math inline">\(HH, VV\)</span></td>
+<td><span class="math inline">\(DD, AA\)</span></td>
 </tr>
 <tr class="even">
-<td>préparer plusieurs fois un état dont la recette est connue</td>
-<td style="text-align: right;">oui</td>
-<td>la description classique est disponible</td>
+<td>produit <span class="math inline">\(|D\rangle|D\rangle\)</span></td>
+<td><span class="math inline">\(HH, HV, VH, VV\)</span></td>
+<td><span class="math inline">\(DD\)</span></td>
 </tr>
 <tr class="odd">
-<td>estimer une source à partir de nombreux exemplaires</td>
-<td style="text-align: right;">oui, statistiquement</td>
-<td>plusieurs mesures complémentaires sont possibles</td>
-</tr>
-<tr class="even">
-<td>cloner parfaitement un qubit arbitraire reçu une seule fois</td>
-<td style="text-align: right;">non</td>
-<td>la transformation contredit la linéarité</td>
+<td>loterie <span class="math inline">\(HH\)</span> ou <span class="math inline">\(VV\)</span></td>
+<td><span class="math inline">\(HH, VV\)</span></td>
+<td><span class="math inline">\(DD, DA, AD, AA\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>Le théorème laisse surtout ouverte une autre possibilité : faire disparaître l’état chez Alice tout en le faisant apparaître chez Bob.</p>
+<p>Les comptes <span class="math inline">\(H/V\)</span> établissent que la sortie n’est pas <span class="math inline">\(D\otimes D\)</span>. Les comptes <span class="math inline">\(D/A\)</span> montrent en plus que les amplitudes <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> ont conservé leur cohérence.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="De la superposition à l’intrication">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>De la superposition à l’intrication
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’interaction agit sur les amplitudes avant la mesure. Pour l’entrée <span class="math inline">\(D\)</span>, les branches <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> restent cohérentes, mais elles se répartissent entre les deux photons sous la forme <span class="math inline">\(HH+VV\)</span>. La cohérence initiale ne se trouve plus dans un photon pris séparément ; elle se manifeste dans les corrélations de la paire.</p>
+</div>
+</div>
 </section>
-<section id="remplacer-la-copie-par-un-transfert" class="level1">
-<h1>4. Remplacer la copie par un transfert</h1>
-<p>Le clonage demanderait</p>
+</section>
+<section id="le-théorème-de-non-clonage" class="level1">
+<h1>Le théorème de non-clonage</h1>
+<p>L’entrée <span class="math inline">\(D\)</span> montre que l’interaction <span class="math inline">\(\mathcal C\)</span> n’est pas un cloneur universel. Une propriété géométrique des états quantiques étend ce résultat à toute machine physique.</p>
+<p>Deux états sont d’autant plus faciles à distinguer que leur recouvrement est petit. Pour <span class="math inline">\(H\)</span> et <span class="math inline">\(D\)</span>, une copie donne</p>
 <p><span class="math display">\[
-|\psi\rangle_C|b\rangle_B
-\longmapsto
-|\psi\rangle_C|\psi\rangle_B.
+|\langle H|D\rangle|=\frac1{\sqrt2},
 \]</span></p>
-<p>La téléportation vise une autre transformation :</p>
+<p>alors que deux copies donneraient</p>
 <p><span class="math display">\[
-|\psi\rangle_C|\text{ressource}\rangle
-\longmapsto
-|\text{état consommé}\rangle_C|\psi\rangle_B.
+|\langle HH|DD\rangle|
+=|\langle H|D\rangle|^2
+=\frac12.
 \]</span></p>
-<p>Trois qubits interviennent :</p>
-<ul>
-<li><span class="math inline">\(C\)</span> porte l’état inconnu à transférer ;</li>
-<li><span class="math inline">\(A\)</span> est la moitié d’une paire de Bell détenue par Alice ;</li>
-<li><span class="math inline">\(B\)</span> est l’autre moitié, déjà placée chez Bob.</li>
-</ul>
-<p>Nous conserverons toujours l’ordre <span class="math inline">\(C,A,B\)</span>. Avant le protocole, Alice et Bob partagent</p>
+<p>Un cloneur rendrait donc <span class="math inline">\(H\)</span> et <span class="math inline">\(D\)</span> plus faciles à distinguer. Or une évolution quantique, même lorsqu’on inclut l’appareil et son environnement, conserve le produit scalaire global. Le clonage universel demanderait de changer cette géométrie.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Démonstration pour deux états quelconques">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Démonstration pour deux états quelconques
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Considérons deux polarisations distinctes <span class="math inline">\(|\psi\rangle\)</span> et <span class="math inline">\(|\phi\rangle\)</span>. Le photon auxiliaire commence dans le même état <span class="math inline">\(|s\rangle\)</span> et la machine dans le même état <span class="math inline">\(|M_0\rangle\)</span>. Un cloneur parfait réaliserait</p>
+<p><span class="math display">\[
+\begin{aligned}
+U|\psi,s,M_0\rangle&amp;=|\psi,\psi,M_\psi\rangle,\\
+U|\phi,s,M_0\rangle&amp;=|\phi,\phi,M_\phi\rangle.
+\end{aligned}
+\]</span></p>
+<p>Le symbole <span class="math inline">\(M\)</span> englobe l’appareil et tout environnement susceptible de conserver une trace. Puisque l’évolution globale <span class="math inline">\(U\)</span> est unitaire, les recouvrements d’entrée et de sortie doivent être égaux :</p>
+<p><span class="math display">\[
+\langle\psi|\phi\rangle
+=\langle\psi|\phi\rangle^2
+\langle M_\psi|M_\phi\rangle.
+\]</span></p>
+<p>Pour deux états distincts et non orthogonaux, <span class="math inline">\(0&lt;|\langle\psi|\phi\rangle|&lt;1\)</span>, tandis que <span class="math inline">\(|\langle M_\psi|M_\phi\rangle|\leq1\)</span>. Le membre de droite a donc un module strictement inférieur à celui du membre de gauche : l’égalité est impossible.</p>
+</div>
+</div>
+</div>
+<p><strong>Théorème de non-clonage.</strong> Le clonage parfait et universel est incompatible avec la conservation des recouvrements.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Portée du théorème">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Portée du théorème
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le résultat concerne une même machine, parfaite et déterministe, recevant un état arbitraire une seule fois. Copier l’alphabet orthogonal <span class="math inline">\(H/V\)</span>, refaire une préparation dont le réglage est connu, estimer l’état à partir d’une source fournissant de nombreux photons préparés identiquement ou produire des copies imparfaites sont des opérations physiquement possibles.</p>
+</div>
+</div>
+<p>Le théorème exclut une sortie où <span class="math inline">\(C\)</span> et <span class="math inline">\(R\)</span> porteraient tous deux <span class="math inline">\(|\psi\rangle\)</span>. Il autorise une sortie où seul le photon <span class="math inline">\(B\)</span> de Bob porte <span class="math inline">\(|\psi\rangle\)</span>, tandis que l’état initial n’est plus disponible sur <span class="math inline">\(C\)</span>. C’est cette opération de <strong>transfert</strong> que réalise la téléportation quantique.</p>
+</section>
+<section id="une-paire-de-bell-relie-alice-et-bob" class="level1">
+<h1>Une paire de Bell relie Alice et Bob</h1>
+<p>Avant que Victor prépare le photon <span class="math inline">\(C\)</span>, une source distribue</p>
 <p><span class="math display">\[
 |\Phi^+\rangle_{AB}
-=
-\frac{|00\rangle_{AB}+|11\rangle_{AB}}{\sqrt2}.
+=\frac{|HH\rangle_{AB}+|VV\rangle_{AB}}{\sqrt2}.
 \]</span></p>
-<p><img src="assets/teleportation-protocole.svg" class="img-fluid" style="width:100.0%" data-fig-cap="La paire intriquée est distribuée avant le protocole. Pendant celui-ci, Alice réalise une mesure de Bell, transmet deux bits classiques, puis Bob corrige son qubit." alt="Alice possède le qubit C dans l’état psi et le qubit A d’une paire de Bell. Bob possède le qubit B. Alice mesure C et A dans la base de Bell, envoie deux bits classiques et Bob applique une correction pour obtenir psi."></p>
-<p>L’état initial des trois qubits est</p>
+<p>Alice reçoit <span class="math inline">\(A\)</span> et Bob reçoit <span class="math inline">\(B\)</span>. La paire existe donc avant <span class="math inline">\(|\psi\rangle_C\)</span> et ne contient aucune information sur la préparation future de Victor.</p>
+<p>Les carnets <a href="../../semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html">06</a> et <a href="../../semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html">07</a> ont établi ses deux propriétés utiles ici. Les résultats de <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span> sont corrélés lorsqu’on compare les détections. En revanche, Bob seul obtient des fréquences <span class="math inline">\(50/50\)</span> dans toutes les bases : aucune polarisation n’est privilégiée localement.</p>
+<p>La paire apporte ainsi une relation entre deux photons éloignés. Pour relier l’état de <span class="math inline">\(C\)</span> à cette ressource, Alice réunit les deux photons qu’elle possède, <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span>, dans une mesure conjointe.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/teleportation-polarisation.svg" class="img-fluid figure-img" alt="Le photon C de polarisation inconnue et le photon A de la paire de Bell arrivent dans une mesure conjointe idéale chez Alice. Le résultat est envoyé à Bob par deux bits classiques, puis Bob corrige la polarisation du photon B avec des lames." width="520"></p>
+<figcaption>Schéma logique du protocole avec une mesure de Bell idéale. La paire <span class="math inline">\(AB\)</span> est distribuée avant l’arrivée de <span class="math inline">\(C\)</span>.</figcaption>
+</figure>
+</div>
+<section id="la-branche-phi" class="level2">
+<h2 class="anchored" data-anchor-id="la-branche-phi">La branche <span class="math inline">\(\Phi^+\)</span></h2>
+<p>Avant la mesure d’Alice, l’état des trois photons est</p>
 <p><span class="math display">\[
 |\Omega_0\rangle_{CAB}
-=
-|\psi\rangle_C|\Phi^+\rangle_{AB}.
+=|\psi\rangle_C|\Phi^+\rangle_{AB}.
 \]</span></p>
-<p>Bob possède initialement l’état réduit <span class="math inline">\(I/2\)</span>. La paire de Bell ne contient donc pas, dans son laboratoire, une copie cachée de <span class="math inline">\(|\psi\rangle\)</span>.</p>
-</section>
-<section id="le-calcul-qui-contient-tout-le-protocole" class="level1">
-<h1>5. Le calcul qui contient tout le protocole</h1>
-<p>Alice ne mesurera pas séparément <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span> dans la base <span class="math inline">\(0/1\)</span>. Elle les mesurera conjointement dans la base de Bell :</p>
+<p>Supposons qu’un analyseur idéal isole l’issue <span class="math inline">\(|\Phi^+\rangle=(|HH\rangle+|VV\rangle)/\sqrt2\)</span> pour la paire <span class="math inline">\(CA\)</span>. Cette projection conserve la superposition cohérente des alternatives <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>, donc leur phase relative. On obtient</p>
 <p><span class="math display">\[
-|\Phi^\pm\rangle
-=\frac{|00\rangle\pm|11\rangle}{\sqrt2},
-\qquad
-|\Psi^\pm\rangle
-=\frac{|01\rangle\pm|10\rangle}{\sqrt2}.
+\begin{aligned}
+{}_{CA}\!\langle\Phi^+|\Omega_0\rangle_{CAB}
+&amp;=\frac12\bigl(\alpha|H\rangle+\beta|V\rangle\bigr)_B\\
+&amp;=\frac12|\psi\rangle_B.
+\end{aligned}
 \]</span></p>
-<p>Il faut donc réécrire <span class="math inline">\(|\Omega_0\rangle\)</span> dans cette base sur les deux premiers qubits.</p>
-<section id="développer-létat-initial-une-seule-fois" class="level2">
-<h2 class="anchored" data-anchor-id="développer-létat-initial-une-seule-fois">5.1 Développer l’état initial une seule fois</h2>
-<p>Avec l’ordre <span class="math inline">\(C,A,B\)</span>,</p>
+<p>Le facteur <span class="math inline">\(1/2\)</span> indique que cette issue apparaît avec la probabilité <span class="math inline">\(1/4\)</span>. Conditionnellement à cette issue, l’état normalisé de <span class="math inline">\(B\)</span> est exactement <span class="math inline">\(|\psi\rangle_B\)</span> : il porte les coefficients <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span>, avec leur phase relative.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Développement de la projection $\Phi^+$">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Développement de la projection <span class="math inline">\(\Phi^+\)</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dans l’ordre <span class="math inline">\(C,A,B\)</span>,</p>
 <p><span class="math display">\[
 \begin{aligned}
 |\Omega_0\rangle
 =\frac1{\sqrt2}\bigl(&amp;
-\alpha|00\rangle_{CA}|0\rangle_B
-+\alpha|01\rangle_{CA}|1\rangle_B\\
-&amp;+\beta|10\rangle_{CA}|0\rangle_B
-+\beta|11\rangle_{CA}|1\rangle_B
+\alpha|HH\rangle_{CA}|H\rangle_B
++\alpha|HV\rangle_{CA}|V\rangle_B\\
+&amp;+\beta|VH\rangle_{CA}|H\rangle_B
++\beta|VV\rangle_{CA}|V\rangle_B
 \bigr).
 \end{aligned}
 \]</span></p>
-<p>Les relations inverses sont</p>
+<p>Le bra <span class="math inline">\((\langle HH|+\langle VV|)/\sqrt2\)</span> conserve le premier et le dernier terme. Il donne</p>
 <p><span class="math display">\[
-|00\rangle
-=\frac{|\Phi^+\rangle+|\Phi^-\rangle}{\sqrt2},
-\qquad
-|11\rangle
-=\frac{|\Phi^+\rangle-|\Phi^-\rangle}{\sqrt2},
+\langle\Phi^+|_{CA}|\Omega_0\rangle
+=\frac12\bigl(\alpha|H\rangle+\beta|V\rangle\bigr)_B.
 \]</span></p>
-<p><span class="math display">\[
-|01\rangle
-=\frac{|\Psi^+\rangle+|\Psi^-\rangle}{\sqrt2},
-\qquad
-|10\rangle
-=\frac{|\Psi^+\rangle-|\Psi^-\rangle}{\sqrt2}.
-\]</span></p>
-<p>Après substitution, on regroupe les termes portant le même état de Bell :</p>
-<p><span class="math display">\[
-\begin{aligned}
-|\Omega_0\rangle
-=\frac12\bigl[&amp;
-|\Phi^+\rangle_{CA}
-(\alpha|0\rangle+\beta|1\rangle)_B\\
-&amp;+|\Phi^-\rangle_{CA}
-(\alpha|0\rangle-\beta|1\rangle)_B\\
-&amp;+|\Psi^+\rangle_{CA}
-(\beta|0\rangle+\alpha|1\rangle)_B\\
-&amp;+|\Psi^-\rangle_{CA}
-(-\beta|0\rangle+\alpha|1\rangle)_B
-\bigr].
-\end{aligned}
-\]</span></p>
-</section>
-<section id="reconnaître-quatre-versions-du-même-état" class="level2">
-<h2 class="anchored" data-anchor-id="reconnaître-quatre-versions-du-même-état">5.2 Reconnaître quatre versions du même état</h2>
-<p>Les opérateurs de Pauli donnent</p>
-<p><span class="math display">\[
-Z|\psi\rangle
-=\alpha|0\rangle-\beta|1\rangle,
-\]</span></p>
-<p><span class="math display">\[
-X|\psi\rangle
-=\beta|0\rangle+\alpha|1\rangle,
-\]</span></p>
-<p><span class="math display">\[
-XZ|\psi\rangle
-=-\beta|0\rangle+\alpha|1\rangle.
-\]</span></p>
-<p>L’expression précédente devient l’identité de téléportation :</p>
-<p><span class="math display">\[
-\boxed{
-\begin{aligned}
-|\psi\rangle_C|\Phi^+\rangle_{AB}
-=\frac12\bigl(&amp;
-|\Phi^+\rangle_{CA}|\psi\rangle_B
-+|\Phi^-\rangle_{CA}Z|\psi\rangle_B\\
-&amp;+|\Psi^+\rangle_{CA}X|\psi\rangle_B
-+|\Psi^-\rangle_{CA}XZ|\psi\rangle_B
-\bigr).
-\end{aligned}
-}
-\]</span></p>
-<p>Cette égalité ne décrit encore aucune transmission instantanée. Elle dit que, si Alice mesure <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span> dans la base de Bell, chacun de ses quatre résultats sélectionnera chez Bob une version connue de <span class="math inline">\(|\psi\rangle\)</span>.</p>
-</section>
-</section>
-<section id="mesurer-compter-puis-corriger" class="level1">
-<h1>6. Mesurer, compter, puis corriger</h1>
-<p>Les quatre états de Bell sont orthogonaux. Chacune des quatre branches de l’identité précédente possède un coefficient <span class="math inline">\(1/2\)</span> et un état de Bob normalisé. Alice obtient donc</p>
-<p><span class="math display">\[
-\boxed{P(\Phi^+)=P(\Phi^-)=P(\Psi^+)=P(\Psi^-)=\frac14,}
-\]</span></p>
-<p>indépendamment de <span class="math inline">\(\alpha\)</span> et de <span class="math inline">\(\beta\)</span>.</p>
-<p>Sur <span class="math inline">\(4000\)</span> répétitions avec le même état d’entrée, les compteurs pourraient donner :</p>
-<div class="table-responsive">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>résultat de Bell</th>
-<th style="text-align: right;"><span class="math inline">\(\Phi^+\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(\Phi^-\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(\Psi^+\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(\Psi^-\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>nombre d’essais</td>
-<td style="text-align: right;"><span class="math inline">\(1008\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(991\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(1017\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(984\)</span></td>
-</tr>
-<tr class="even">
-<td>fréquence</td>
-<td style="text-align: right;"><span class="math inline">\(0{,}252\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(0{,}248\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(0{,}254\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(0{,}246\)</span></td>
-</tr>
-</tbody>
-</table>
 </div>
-<p>Ces fréquences ne révèlent rien sur l’état téléporté : elles restent proches de <span class="math inline">\(1/4\)</span> pour tout <span class="math inline">\(|\psi\rangle\)</span>.</p>
-<p>Alice associe deux bits à son résultat et les envoie à Bob. Celui-ci applique la correction indiquée :</p>
-<div class="table-responsive">
+</div>
+</div>
+</section>
+</section>
+<section id="deux-relations-identifient-quatre-signatures-de-bell" class="level1">
+<h1>Deux relations identifient quatre signatures de Bell</h1>
+<p>Une analyse séparée de <span class="math inline">\(C\)</span> en <span class="math inline">\(H/V\)</span> transformerait <span class="math inline">\(\alpha|H\rangle+\beta|V\rangle\)</span> en un résultat <span class="math inline">\(H\)</span> ou <span class="math inline">\(V\)</span>. Alice mesure à la place deux propriétés de la paire <span class="math inline">\(CA\)</span> :</p>
+<ul>
+<li>la relation « mêmes ou différentes » en <span class="math inline">\(H/V\)</span> ;</li>
+<li>la relation « mêmes ou différentes » en <span class="math inline">\(D/A\)</span>.</li>
+</ul>
+<p>Les quatre combinaisons possibles correspondent aux quatre états de Bell :</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Phi^\pm\rangle&amp;=\frac{|HH\rangle\pm|VV\rangle}{\sqrt2},\\
+|\Psi^\pm\rangle&amp;=\frac{|HV\rangle\pm|VH\rangle}{\sqrt2}.
+\end{aligned}
+\]</span></p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 18%">
-<col style="width: 25%">
-<col style="width: 18%">
-<col style="width: 18%">
-<col style="width: 18%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>résultat sur <span class="math inline">\(CA\)</span></th>
-<th style="text-align: right;">bits <span class="math inline">\(m_1m_2\)</span></th>
-<th>état de Bob avant correction</th>
-<th>correction</th>
-<th>état final</th>
+<th>signature de <span class="math inline">\(CA\)</span></th>
+<th>relation en <span class="math inline">\(H/V\)</span></th>
+<th>relation en <span class="math inline">\(D/A\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><span class="math inline">\(\Phi^+\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(00\)</span></td>
-<td><span class="math inline">\(|\psi\rangle\)</span></td>
-<td><span class="math inline">\(I\)</span></td>
-<td><span class="math inline">\(|\psi\rangle\)</span></td>
+<td>mêmes</td>
+<td>mêmes</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(\Psi^+\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(01\)</span></td>
-<td><span class="math inline">\(X|\psi\rangle\)</span></td>
-<td><span class="math inline">\(X\)</span></td>
-<td><span class="math inline">\(|\psi\rangle\)</span></td>
+<td><span class="math inline">\(\Phi^-\)</span></td>
+<td>mêmes</td>
+<td>différentes</td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">\(\Phi^-\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(10\)</span></td>
-<td><span class="math inline">\(Z|\psi\rangle\)</span></td>
-<td><span class="math inline">\(Z\)</span></td>
-<td><span class="math inline">\(|\psi\rangle\)</span></td>
+<td><span class="math inline">\(\Psi^+\)</span></td>
+<td>différentes</td>
+<td>mêmes</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\Psi^-\)</span></td>
-<td style="text-align: right;"><span class="math inline">\(11\)</span></td>
-<td><span class="math inline">\(XZ|\psi\rangle\)</span></td>
-<td><span class="math inline">\(ZX\)</span></td>
-<td><span class="math inline">\(|\psi\rangle\)</span></td>
+<td>différentes</td>
+<td>différentes</td>
 </tr>
 </tbody>
 </table>
-</div>
-<p>De façon compacte, l’état conditionnel de Bob vaut</p>
+<p>Sur un photon isolé, les observables <span class="math inline">\(Z\)</span> et <span class="math inline">\(X\)</span>, associées respectivement aux bases <span class="math inline">\(H/V\)</span> et <span class="math inline">\(D/A\)</span>, sont incompatibles. Ici Alice mesure des <strong>relations</strong> sur deux photons. Les observables correspondantes, <span class="math inline">\(Z_CZ_A\)</span> et <span class="math inline">\(X_CX_A\)</span>, commutent :</p>
 <p><span class="math display">\[
-X^{m_2}Z^{m_1}|\psi\rangle.
+[Z_CZ_A,X_CX_A]=0.
 \]</span></p>
-<p>Après réception des bits, Bob applique l’inverse</p>
+<p>Les deux changements de signe se compensent. Une mesure conjointe peut donc attribuer simultanément les deux relations sans attribuer une polarisation individuelle à <span class="math inline">\(C\)</span> ou à <span class="math inline">\(A\)</span>.</p>
+<p>La première relation distingue les familles <span class="math inline">\(\Phi\)</span> et <span class="math inline">\(\Psi\)</span>. La seconde distingue le signe <span class="math inline">\(+\)</span> du signe <span class="math inline">\(-\)</span>. Par exemple,</p>
 <p><span class="math display">\[
-Z^{m_1}X^{m_2}
+\begin{aligned}
+|\Phi^+\rangle&amp;=\frac{|DD\rangle+|AA\rangle}{\sqrt2},\\
+|\Phi^-\rangle&amp;=\frac{|DA\rangle+|AD\rangle}{\sqrt2}.
+\end{aligned}
 \]</span></p>
-<p>et retrouve <span class="math inline">\(|\psi\rangle\)</span>, éventuellement à une phase globale près selon la convention utilisée pour <span class="math inline">\(XZ\)</span> et <span class="math inline">\(ZX\)</span>.</p>
-<div class="callout callout-style-default callout-important callout-titled" title="Les deux bits ne décrivent pas $|\psi\rangle$">
+<p>Une mesure de Bell idéale associe donc chaque détection à l’une de quatre signatures. Comme quatre étiquettes se codent par deux bits, Alice obtient un message classique <span class="math inline">\(m_1m_2\)</span>. Ce message décrit la relation entre <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span> ; il ne contient ni <span class="math inline">\(\alpha\)</span>, ni <span class="math inline">\(\beta\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Deux informations collectives">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Les deux bits ne décrivent pas <span class="math inline">\(|\psi\rangle\)</span>
+<span class="screen-reader-only">Astuce</span>Deux informations collectives
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Ils ne contiennent ni <span class="math inline">\(\alpha\)</span> ni <span class="math inline">\(\beta\)</span>. Ils indiquent seulement laquelle des quatre erreurs de Pauli affecte le qubit de Bob. Le même message <span class="math inline">\(00\)</span>, par exemple, peut accompagner la téléportation de n’importe quel état.</p>
+<p>La mesure de Bell fournit les valeurs de deux propriétés collectives, sans déterminer la polarisation individuelle de <span class="math inline">\(C\)</span> ni de <span class="math inline">\(A\)</span>. Ses deux bits identifient la signature ; ils ne constituent pas une description classique de l’état d’entrée.</p>
 </div>
 </div>
+<section id="lanalyse-conjointe-avec-des-photons" class="level2">
+<h2 class="anchored" data-anchor-id="lanalyse-conjointe-avec-des-photons">L’analyse conjointe avec des photons</h2>
+<p>Alice superpose les chemins de <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span> sur un séparateur de faisceau. Les deux photons doivent être indiscernables dans leurs profils temporel, spectral et spatial. L’interférence à deux photons, suivie d’analyseurs de polarisation et de détecteurs de coïncidences, associe certaines signatures de Bell à des motifs de détection.</p>
+<p>Le calcul qui suit utilise une mesure idéale distinguant les quatre signatures. Un analyseur passif standard ne reconnaît sans ambiguïté que <span class="math inline">\(\Psi^+\)</span> et <span class="math inline">\(\Psi^-\)</span> : il annonce donc un succès dans la moitié des répétitions. Dans ce montage partiel, Alice transmet un drapeau de succès et l’étiquette <span class="math inline">\(+\)</span> ou <span class="math inline">\(-\)</span> ; les motifs de détection seront détaillés lors de la validation expérimentale.</p>
 </section>
-<section id="comment-effectuer-une-mesure-de-bell" class="level1">
-<h1>7. Comment effectuer une mesure de Bell</h1>
-<p>Une mesure de Bell peut être réalisée à partir de portes déjà connues. Alice applique :</p>
-<ol type="1">
-<li>une CNOT contrôlée par <span class="math inline">\(C\)</span> et ciblant <span class="math inline">\(A\)</span> ;</li>
-<li>une porte de Hadamard <span class="math inline">\(H\)</span> sur <span class="math inline">\(C\)</span> ;</li>
-<li>une mesure des deux qubits dans la base <span class="math inline">\(0/1\)</span>.</li>
-</ol>
-<p><img src="assets/mesure-bell-circuit.svg" class="img-fluid" style="width:96.0%" data-fig-cap="Le circuit transforme les quatre états de Bell en quatre vecteurs distincts de la base calculatoire. Deux mesures ordinaires suffisent alors à les distinguer." alt="Les qubits C et A traversent une CNOT contrôlée par C, puis C traverse une porte de Hadamard. Les deux qubits sont enfin mesurés dans la base calculatoire et donnent les bits m un et m deux."></p>
-<p>Le circuit réalise les correspondances</p>
+</section>
+<section id="quatre-versions-corrigibles-chez-bob" class="level1">
+<h1>Quatre versions corrigibles chez Bob</h1>
+<p>Les quatre signatures donnent des versions de la polarisation reliées par deux transformations optiques simples. Une lame demi-onde d’axe horizontal réalise</p>
 <p><span class="math display">\[
-|\Phi^+\rangle\longmapsto|00\rangle,
+Z|H\rangle=|H\rangle,
 \qquad
-|\Psi^+\rangle\longmapsto|01\rangle,
+Z|V\rangle=-|V\rangle,
 \]</span></p>
+<p>et une lame demi-onde d’axe <span class="math inline">\(45^\circ\)</span> réalise</p>
 <p><span class="math display">\[
-|\Phi^-\rangle\longmapsto|10\rangle,
+X|H\rangle=|V\rangle,
 \qquad
-|\Psi^-\rangle\longmapsto|11\rangle.
+X|V\rangle=|H\rangle.
 \]</span></p>
-<p>Par exemple,</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=\frac{|00\rangle+|11\rangle}{\sqrt2}
-\xrightarrow{\mathrm{CNOT}}
-|+\rangle|0\rangle
-\xrightarrow{H\otimes I}
-|00\rangle.
-\]</span></p>
-<p>La mesure n’est donc pas une lecture séparée immédiate de <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span>. La CNOT convertit d’abord une information portée par leurs corrélations en deux symboles localement mesurables. Cette observation préparera le langage des circuits du carnet suivant.</p>
-</section>
-<section id="pourquoi-le-protocole-respecte-toutes-les-interdictions" class="level1">
-<h1>8. Pourquoi le protocole respecte toutes les interdictions</h1>
-<section id="bob-doit-attendre-deux-bits-classiques" class="level2">
-<h2 class="anchored" data-anchor-id="bob-doit-attendre-deux-bits-classiques">8.1 Bob doit attendre deux bits classiques</h2>
-<p>Avant de connaître le résultat d’Alice, Bob doit moyenner les quatre branches. En posant</p>
-<p><span class="math display">\[
-\rho=|\psi\rangle\langle\psi|,
-\]</span></p>
-<p>son état est</p>
-<p><span class="math display">\[
-\rho_B
-=\frac14
-\left(
-\rho+Z\rho Z+X\rho X+XZ\rho ZX
-\right).
-\]</span></p>
-<p>Écrivons l’état d’entrée sous la forme de Bloch</p>
-<p><span class="math display">\[
-\rho
-=\frac12
-\left(
-I+r_xX+r_yY+r_zZ
-\right).
-\]</span></p>
-<p>Les conjugaisons par <span class="math inline">\(X\)</span> et <span class="math inline">\(Z\)</span> changent les signes des différentes composantes du vecteur de Bloch. Dans la somme des quatre branches, chaque composante <span class="math inline">\(r_x\)</span>, <span class="math inline">\(r_y\)</span> et <span class="math inline">\(r_z\)</span> apparaît deux fois avec un signe plus et deux fois avec un signe moins. Il reste</p>
-<p><span class="math display">\[
-\boxed{\rho_B=\frac I2.}
-\]</span></p>
-<p>Bob observe donc des résultats locaux complètement aléatoires, indépendants de <span class="math inline">\(|\psi\rangle\)</span> et du résultat d’Alice. Il ne peut exploiter le transfert qu’après réception des deux bits par un canal ordinaire.</p>
-</section>
-<section id="létat-initial-nexiste-plus-chez-alice" class="level2">
-<h2 class="anchored" data-anchor-id="létat-initial-nexiste-plus-chez-alice">8.2 L’état initial n’existe plus chez Alice</h2>
-<p>La mesure projette les qubits <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span> sur l’un des quatre états de Bell. Le qubit <span class="math inline">\(C\)</span> n’est plus dans <span class="math inline">\(|\psi\rangle\)</span>. Après correction, Bob possède l’état, mais Alice n’en conserve aucune copie.</p>
-<p>Le protocole réalise donc</p>
-<p><span class="math display">\[
-\text{état chez Alice}
-\longrightarrow
-\text{état chez Bob},
-\]</span></p>
-<p>et non</p>
-<p><span class="math display">\[
-\text{état chez Alice}
-\longrightarrow
-\text{état chez Alice et chez Bob}.
-\]</span></p>
-<p>La téléportation respecte précisément le théorème de non-clonage parce qu’elle <strong>transfère</strong> l’état au lieu de le dupliquer.</p>
-</section>
-<section id="la-comptabilité-des-ressources" class="level2">
-<h2 class="anchored" data-anchor-id="la-comptabilité-des-ressources">8.3 La comptabilité des ressources</h2>
-<p>Pour téléporter idéalement un qubit, il faut</p>
-<p><span class="math display">\[
-\boxed{
-1\ \text{paire de Bell}
-+2\ \text{bits classiques}.
-}
-\]</span></p>
-<p>La paire intriquée est consommée. Aucun objet matériel, aucune énergie et aucune description classique complète de <span class="math inline">\(|\psi\rangle\)</span> ne sont transportés instantanément. C’est l’état quantique du degré de liberté qui est reconstruit chez Bob grâce à une ressource distribuée à l’avance et à un message classique ultérieur.</p>
-</section>
-</section>
-<section id="une-téléportation-réelle-mesurer-la-fidélité" class="level1">
-<h1>9. Une téléportation réelle : mesurer la fidélité</h1>
-<p>Si la paire de Bell, les portes ou les mesures sont imparfaites, Bob reçoit un opérateur densité <span class="math inline">\(\rho_{\mathrm{out}}\)</span> qui n’est plus exactement <span class="math inline">\(|\psi\rangle\langle\psi|\)</span>. Pour une entrée pure, on mesure la qualité du transfert par</p>
-<p><span class="math display">\[
-\boxed{
-F
-=\langle\psi|\rho_{\mathrm{out}}|\psi\rangle.
-}
-\]</span></p>
-<p>La valeur <span class="math inline">\(F=1\)</span> correspond à une téléportation parfaite. Considérons par exemple le modèle dépolarisant</p>
-<p><span class="math display">\[
-\rho_{\mathrm{out}}
-=(1-p)|\psi\rangle\langle\psi|
-+p\frac I2.
-\]</span></p>
-<p>Alors</p>
+<p>La réécriture de l’état initial dans la base de Bell de la paire <span class="math inline">\(CA\)</span> donne</p>
 <p><span class="math display">\[
 \begin{aligned}
-F
-&amp;=(1-p)+\frac p2\\[3pt]
-&amp;=1-\frac p2.
+|\psi\rangle_C|\Phi^+\rangle_{AB}
+=\frac12\bigl[&amp;
+|\Phi^+\rangle_{CA}\,|\psi\rangle_B\\
+&amp;+|\Phi^-\rangle_{CA}\,Z|\psi\rangle_B\\
+&amp;+|\Psi^+\rangle_{CA}\,X|\psi\rangle_B\\
+&amp;+|\Psi^-\rangle_{CA}\,XZ|\psi\rangle_B
+\bigr].
 \end{aligned}
 \]</span></p>
-<p>Cette quantité relie le protocole idéal aux données expérimentales : en préparant de nombreux états tests connus, on peut estimer à quel point le canal réalisé conserve effectivement les états d’entrée.</p>
-</section>
-<section id="exercices" class="level1">
-<h1>10. Exercices</h1>
-<section id="exercice-1-la-cnot-et-létat--rangle" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-1-la-cnot-et-létat--rangle">Exercice 1 — La CNOT et l’état <span class="math inline">\(|-\rangle\)</span></h2>
-<p>On définit</p>
+<p>Chaque branche a la probabilité <span class="math inline">\(1/4\)</span>, indépendamment de <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span>. Une fois la signature connue, le tableau donne l’état conditionnel de Bob et la correction correspondante :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>signature d’Alice</th>
+<th>état conditionnel de <span class="math inline">\(B\)</span></th>
+<th>correction de Bob</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\Phi^+\)</span></td>
+<td><span class="math inline">\(|\psi\rangle\)</span></td>
+<td>aucune</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Phi^-\)</span></td>
+<td><span class="math inline">\(Z|\psi\rangle\)</span></td>
+<td><span class="math inline">\(Z\)</span> : lame d’axe <span class="math inline">\(0^\circ\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\Psi^+\)</span></td>
+<td><span class="math inline">\(X|\psi\rangle\)</span></td>
+<td><span class="math inline">\(X\)</span> : lame d’axe <span class="math inline">\(45^\circ\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Psi^-\)</span></td>
+<td><span class="math inline">\(XZ|\psi\rangle\)</span></td>
+<td><span class="math inline">\(X\)</span> puis <span class="math inline">\(Z\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Pour une polarisation linéaire d’angle <span class="math inline">\(\varphi\)</span>, les angles correspondants avant correction sont</p>
 <p><span class="math display">\[
-|-\rangle
-=\frac{|0\rangle-|1\rangle}{\sqrt2}.
+\begin{gathered}
+\varphi,\qquad -\varphi,\\
+90^\circ-\varphi,\qquad 90^\circ+\varphi.
+\end{gathered}
 \]</span></p>
-<ol type="1">
-<li>Calculer <span class="math inline">\(\operatorname{CNOT}|-0\rangle\)</span>.</li>
-<li>Développer <span class="math inline">\(|-\rangle|-\rangle\)</span>.</li>
-<li>Montrer que la sortie réelle n’est pas constituée de deux copies.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<p>Les mêmes opérations <span class="math inline">\(X\)</span> et <span class="math inline">\(Z\)</span> corrigent aussi les polarisations elliptiques : elles agissent sur les amplitudes complexes, et pas seulement sur l’angle d’une polarisation linéaire.</p>
+<p>Le résultat de Bell est aléatoire, mais ses quatre valeurs conduisent au même état après correction. Les deux bits sélectionnent une opération fixe, indépendante de la polarisation transmise.</p>
+</section>
+<section id="le-message-classique-rend-la-correction-possible" class="level1">
+<h1>Le message classique rend la correction possible</h1>
+<p>Avant de recevoir <span class="math inline">\(m_1m_2\)</span>, Bob ne connaît pas la branche. Ses comptes bruts rassemblent les quatre versions</p>
+<p><span class="math display">\[
+\begin{gathered}
+|\psi\rangle,\qquad Z|\psi\rangle,\\
+X|\psi\rangle,\qquad XZ|\psi\rangle.
+\end{gathered}
+\]</span></p>
+<p>Pour une entrée linéaire, les quatre angles forment deux paires de polarisations orthogonales. Pour une entrée quelconque, posons <span class="math inline">\(\rho=|\psi\rangle\langle\psi|\)</span>. Sans l’étiquette d’Alice, Bob doit moyenner les quatre états conditionnels :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\rho_B&amp;=\frac14\bigl(\rho+Z\rho Z\\
+&amp;\qquad+X\rho X+XZ\rho ZX\bigr)\\
+&amp;=\frac{I}{2}.
+\end{aligned}
+\]</span></p>
+<p>Dans n’importe quel analyseur, l’ensemble complet des essais donne donc</p>
+<p><span class="math display">\[
+\boxed{P_B(+)=P_B(-)=\frac12.}
+\]</span></p>
+<p>Le choix de Victor ne modifie ainsi aucune statistique locale accessible à Bob avant le message. Il est essentiel de ne pas conditionner ces comptes sur le succès ou sur l’issue d’Alice : isoler le sous-ensemble reconnu par un analyseur photonique nécessite déjà son drapeau classique.</p>
+<p>À la réception des deux bits, Bob applique la lame ou la succession de lames associée à la signature. Les quatre branches conduisent alors toutes à <span class="math inline">\(|\psi\rangle_B\)</span>. Pour conserver un photon utilisable, Bob doit le placer dans une ligne à retard jusqu’à l’arrivée du message, puis effectuer la correction avant la mesure.</p>
+<p>Dans une expérience de validation, on peut aussi mesurer d’abord et trier ensuite les données selon les signatures d’Alice. Ce post-traitement vérifie les corrélations conditionnelles, mais le photon détecté n’est plus disponible pour une utilisation ultérieure.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Intrication et information classique">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
+<span class="screen-reader-only">Astuce</span>Intrication et information classique
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Par linéarité,</p>
-<p><span class="math display">\[
-\operatorname{CNOT}|-0\rangle
-=\frac{|00\rangle-|11\rangle}{\sqrt2}
-=|\Phi^-\rangle.
-\]</span></p>
-<p>Deux copies seraient</p>
-<p><span class="math display">\[
-|-\rangle|-\rangle
-=\frac12
-\left(
-|00\rangle-|01\rangle-|10\rangle+|11\rangle
-\right).
-\]</span></p>
-<p>Les amplitudes de <span class="math inline">\(|01\rangle\)</span> et <span class="math inline">\(|10\rangle\)</span> sont nulles dans la sortie réelle et non nulles dans deux copies. Les deux états sont donc distincts.</p>
-</div>
+<p>L’intrication et la mesure de Bell corrèlent chaque signature d’Alice à un état conditionnel de <span class="math inline">\(B\)</span>. Le message classique indique la signature obtenue et permet de choisir la correction. Les statistiques <span class="math inline">\(50/50\)</span> de Bob, calculées sur tous les essais avant ce message, garantissent l’absence de signal instantané.</p>
 </div>
 </div>
 </section>
-<section id="exercice-2-deux-états-non-orthogonaux" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-2-deux-états-non-orthogonaux">Exercice 2 — Deux états non orthogonaux</h2>
-<p>Une machine prétend cloner à la fois <span class="math inline">\(|0\rangle\)</span> et <span class="math inline">\(|+\rangle\)</span>.</p>
-<ol type="1">
-<li>Calculer <span class="math inline">\(|\langle0|+\rangle|\)</span>.</li>
-<li>Comparer le module du produit scalaire des entrées à celui des sorties clonées.</li>
-<li>Conclure.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>On a</p>
+<section id="vérifier-le-transfert-au-laboratoire" class="level1">
+<h1>Vérifier le transfert au laboratoire</h1>
+<p>Victor répète le protocole en choisissant l’un des deux états de trois bases. Il enregistre chaque préparation et ne la révèle qu’au moment de comparer les résultats :</p>
 <p><span class="math display">\[
-|\langle0|+\rangle|=\frac1{\sqrt2}.
+H/V,\qquad D/A,\qquad R/L,
 \]</span></p>
-<p>Une évolution unitaire devrait conserver cette valeur. Or deux copies auraient pour recouvrement</p>
+<p>avec</p>
 <p><span class="math display">\[
-|\langle0|+\rangle|^2=\frac12.
+\begin{aligned}
+|R\rangle&amp;=\frac{|H\rangle+i|V\rangle}{\sqrt2},\\
+|L\rangle&amp;=\frac{|H\rangle-i|V\rangle}{\sqrt2}.
+\end{aligned}
 \]</span></p>
-<p>Comme <span class="math inline">\(1/\sqrt2\neq1/2\)</span>, une même machine physique ne peut cloner parfaitement ces deux états non orthogonaux.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-3-vérifier-la-branche-psi-" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-3-vérifier-la-branche-psi-">Exercice 3 — Vérifier la branche <span class="math inline">\(\Psi^-\)</span></h2>
-<p>Pour</p>
+<p>Après la correction, Bob analyse <span class="math inline">\(B\)</span> dans la base correspondant à la préparation de Victor. La campagne mesure ainsi directement la fidélité cible pour chacun des six états.</p>
+<p>Pourquoi choisir ces trois bases ? Si Victor répète une même préparation et que Bob répartit les photons entre les trois analyseurs, leurs contrastes reconstruisent le vecteur de Stokes. Pour <span class="math inline">\(|\psi\rangle=\alpha|H\rangle+\beta|V\rangle\)</span>, on a</p>
 <p><span class="math display">\[
-|\psi\rangle
-=\alpha|0\rangle+\beta|1\rangle,
+\begin{aligned}
+P_H-P_V&amp;=|\alpha|^2-|\beta|^2,\\
+P_D-P_A&amp;=2\operatorname{Re}(\alpha^*\beta),\\
+P_R-P_L&amp;=2\operatorname{Im}(\alpha^*\beta).
+\end{aligned}
 \]</span></p>
-<p>calculer <span class="math inline">\(XZ|\psi\rangle\)</span>, puis vérifier que la correction <span class="math inline">\(ZX\)</span> redonne exactement <span class="math inline">\(|\psi\rangle\)</span>.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<p>Les trois axes de la sphère de Poincaré sondent donc la différence de populations, puis les parties réelle et imaginaire de la cohérence. Le test à six états n’est pas une tomographie complète de chaque sortie : il vérifie une fidélité cible par entrée, tout en éprouvant le transfert le long des trois axes.</p>
+<p>Pour une préparation <span class="math inline">\(|\chi\rangle\)</span> et sa polarisation orthogonale <span class="math inline">\(|\chi^\perp\rangle\)</span>, la fidélité mesurée dans cette base est</p>
+<p><span class="math display">\[
+F_\chi
+=\frac{N_{\chi}}
+{N_{\chi}+N_{\chi^\perp}}.
+\]</span></p>
+<p>Un relevé illustratif de <span class="math inline">\(944\)</span> clics dans le canal attendu et <span class="math inline">\(56\)</span> dans le canal orthogonal donne <span class="math inline">\(F_\chi=0{,}944\)</span>. La campagne complète fournit une fidélité pour chaque état test, une moyenne accompagnée de son incertitude et la fraction des répétitions effectivement retenues.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Le seuil classique">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
+<span class="screen-reader-only">Note</span>Le seuil classique
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>On trouve</p>
-<p><span class="math display">\[
-XZ|\psi\rangle
-=X(\alpha|0\rangle-\beta|1\rangle)
-=-\beta|0\rangle+\alpha|1\rangle.
-\]</span></p>
-<p>La correction donne</p>
-<p><span class="math display">\[
-ZX\,XZ|\psi\rangle
-=Z X X Z|\psi\rangle
-=Z^2|\psi\rangle
-=|\psi\rangle.
-\]</span></p>
+<p>Pour les six états <span class="math inline">\(H,V,D,A,R,L\)</span> choisis avec la même fréquence, la meilleure stratégie sans intrication — mesurer une fois puis préparer un nouveau photon — atteint une fidélité moyenne de <span class="math inline">\(2/3\)</span>. Une fidélité supérieure à ce seuil, évaluée sur un échantillon équitable, distingue la téléportation d’une stratégie de mesure-préparation. La probabilité de succès doit être publiée séparément.</p>
 </div>
 </div>
 </div>
+<section id="un-analyseur-linéaire-identifie-deux-signatures-de-bell" class="level2">
+<h2 class="anchored" data-anchor-id="un-analyseur-linéaire-identifie-deux-signatures-de-bell">Un analyseur linéaire identifie deux signatures de Bell</h2>
+<p>Une mesure de Bell complète possède quatre issues. Avec un séparateur de faisceau passif, des éléments de polarisation linéaires et des photodétecteurs, l’analyseur standard distingue sans ambiguïté <span class="math inline">\(\Psi^+\)</span> et <span class="math inline">\(\Psi^-\)</span>, mais confond <span class="math inline">\(\Phi^+\)</span> et <span class="math inline">\(\Phi^-\)</span>. Comme les quatre signatures sont équiprobables, deux répétitions sur quatre sont reconnues.</p>
+<p>Après le séparateur, <span class="math inline">\(\Psi^-\)</span> place un photon dans chaque port, tandis que <span class="math inline">\(\Psi^+\)</span> place les deux photons dans le même port avec des polarisations opposées. Les motifs issus de <span class="math inline">\(\Phi^+\)</span> et <span class="math inline">\(\Phi^-\)</span> restent indiscernables dans ce montage.</p>
+<p>La <strong>probabilité de succès</strong> vaut donc idéalement <span class="math inline">\(1/2\)</span> pour ce montage. La <strong>fidélité conditionnelle</strong> décrit, elle, la qualité de l’état transmis dans les répétitions reconnues. Une expérience peut présenter une fidélité élevée tout en restant probabiliste. Des photons auxiliaires, un autre degré de liberté ou des interactions plus riches permettent une analyse de Bell plus efficace.</p>
 </section>
-<section id="exercice-4-les-quatre-résultats-dalice" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-4-les-quatre-résultats-dalice">Exercice 4 — Les quatre résultats d’Alice</h2>
-<p>Une série de <span class="math inline">\(2000\)</span> téléportations donne les nombres</p>
-<p><span class="math display">\[
-N_{\Phi^+}=493,
-\quad
-N_{\Phi^-}=512,
-\quad
-N_{\Psi^+}=501,
-\quad
-N_{\Psi^-}=494.
-\]</span></p>
-<p>Calculer les quatre fréquences. Sont-elles compatibles avec le protocole idéal ? Peut-on en déduire l’état téléporté ?</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+</section>
+<section id="un-seul-photon-porte-létat-final" class="level1">
+<h1>Un seul photon porte l’état final</h1>
+<p>Le non-clonage et la téléportation portent sur deux transformations différentes :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>clonage universel</th>
+<th>téléportation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>entrée et ressource</td>
+<td><span class="math inline">\(C\)</span> dans <span class="math inline">\(|\psi\rangle\)</span>, <span class="math inline">\(R\)</span> dans <span class="math inline">\(H\)</span></td>
+<td><span class="math inline">\(C\)</span> dans <span class="math inline">\(|\psi\rangle\)</span>, paire de Bell <span class="math inline">\(AB\)</span></td>
+</tr>
+<tr class="even">
+<td>état final recherché</td>
+<td><span class="math inline">\(C\)</span> et <span class="math inline">\(R\)</span> dans <span class="math inline">\(|\psi\rangle\)</span></td>
+<td><span class="math inline">\(B\)</span> dans <span class="math inline">\(|\psi\rangle\)</span> après correction</td>
+</tr>
+<tr class="odd">
+<td>devenir de <span class="math inline">\(C\)</span></td>
+<td>conserve <span class="math inline">\(|\psi\rangle\)</span></td>
+<td>participe à la mesure de Bell</td>
+</tr>
+</tbody>
+</table>
+<p>Dans le montage photonique, les détecteurs d’Alice absorbent <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span>. Une mesure de Bell idéale non destructive laisserait de même la paire <span class="math inline">\(CA\)</span> dans l’état de Bell observé, indépendant de <span class="math inline">\(|\psi\rangle\)</span>. L’état initial n’est donc plus disponible chez Alice.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Transfert sans duplication">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
+<span class="screen-reader-only">Important</span>Transfert sans duplication
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Les fréquences valent respectivement</p>
-<p><span class="math display">\[
-0{,}2465,
-\quad
-0{,}256,
-\quad
-0{,}2505,
-\quad
-0{,}247.
-\]</span></p>
-<p>Elles fluctuent autour de <span class="math inline">\(1/4\)</span> et sont compatibles avec le protocole idéal. Elles ne permettent pas de retrouver <span class="math inline">\(\alpha\)</span> ou <span class="math inline">\(\beta\)</span>, puisque la distribution des résultats de Bell est uniforme pour tout état d’entrée.</p>
-</div>
+<p>Après correction, <span class="math inline">\(B\)</span> est dans <span class="math inline">\(|\psi\rangle\)</span>, tandis que la mesure de Bell a consommé l’état initial porté par <span class="math inline">\(C\)</span>. La relation entre l’entrée et la sortie ne décrit ni le déplacement instantané d’un objet entre les laboratoires, ni la création d’une seconde copie.</p>
 </div>
 </div>
 </section>
-<section id="exercice-5-bob-avant-le-message" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-5-bob-avant-le-message">Exercice 5 — Bob avant le message</h2>
-<p>Supposons que l’état téléporté soit <span class="math inline">\(|0\rangle\)</span>. Déterminer les quatre états conditionnels possibles de Bob avant correction, puis calculer leur mélange lorsque le résultat d’Alice est ignoré.</p>
+<section id="exercices" class="level1">
+<h1>Exercices</h1>
+<section id="distinguer-trois-sorties" class="level2">
+<h2 class="anchored" data-anchor-id="distinguer-trois-sorties">Distinguer trois sorties</h2>
+<p>Victor prépare <span class="math inline">\(D\)</span>. Sur deux séries de <span class="math inline">\(1000\)</span> événements, Alice relève</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>base</th>
+<th>comptes observés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(H/V\)</span></td>
+<td><span class="math inline">\(N_{HH}=493,\ N_{HV}=8,\ N_{VH}=7,\ N_{VV}=492\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D/A\)</span></td>
+<td><span class="math inline">\(N_{DD}=487,\ N_{DA}=10,\ N_{AD}=9,\ N_{AA}=494\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Comparer ces résultats aux prédictions pour <span class="math inline">\(D\otimes D\)</span>, pour une loterie <span class="math inline">\(HH/VV\)</span> et pour <span class="math inline">\(|\Phi^+\rangle\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -970,37 +782,20 @@ N_{\Psi^-}=494.
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Les quatre branches sont</p>
-<p><span class="math display">\[
-I|0\rangle=|0\rangle,
-\qquad
-Z|0\rangle=|0\rangle,
-\]</span></p>
-<p><span class="math display">\[
-X|0\rangle=|1\rangle,
-\qquad
-XZ|0\rangle=|1\rangle.
-\]</span></p>
-<p>Chaque branche a la probabilité <span class="math inline">\(1/4\)</span>. Le mélange vaut donc</p>
-<p><span class="math display">\[
-\rho_B
-=\frac12|0\rangle\langle0|
-+\frac12|1\rangle\langle1|
-=\frac I2.
-\]</span></p>
+<p>Deux copies de <span class="math inline">\(D\)</span> donneraient environ <span class="math inline">\(250\)</span> événements dans chacune des quatre cases <span class="math inline">\(HH,HV,VH,VV\)</span>. Les <span class="math inline">\(15\)</span> comptes croisés de la première série écartent l’hypothèse <span class="math inline">\(D\otimes D\)</span>.</p>
+<p>Une loterie <span class="math inline">\(HH/VV\)</span> donnerait environ <span class="math inline">\(250\)</span> événements dans chacune des quatre cases <span class="math inline">\(DD,DA,AD,AA\)</span>. La concentration de la seconde série sur <span class="math inline">\(DD\)</span> et <span class="math inline">\(AA\)</span> révèle la cohérence caractéristique d’une sortie proche de <span class="math inline">\(|\Phi^+\rangle\)</span>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercice-6-téléportation-bruitée" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-6-téléportation-bruitée">Exercice 6 — Téléportation bruitée</h2>
-<p>La sortie est modélisée par</p>
+<section id="calculer-la-branche-psi-" class="level2">
+<h2 class="anchored" data-anchor-id="calculer-la-branche-psi-">Calculer la branche <span class="math inline">\(\Psi^-\)</span></h2>
+<p>Projeter <span class="math inline">\(|\Omega_0\rangle_{CAB}\)</span> sur</p>
 <p><span class="math display">\[
-\rho_{\mathrm{out}}
-=(1-p)|\psi\rangle\langle\psi|
-+p\frac I2.
+|\Psi^-\rangle_{CA}
+=\frac{|HV\rangle-|VH\rangle}{\sqrt2}.
 \]</span></p>
-<p>Calculer la fidélité pour <span class="math inline">\(p=0{,}20\)</span>. Quelle est la probabilité de réussir un test projectif sur <span class="math inline">\(|\psi\rangle\)</span> ?</p>
+<p>Identifier l’état conditionnel de Bob et déterminer la correction optique.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1013,38 +808,51 @@ XZ|0\rangle=|1\rangle.
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La fidélité vaut</p>
+<p>La projection donne</p>
 <p><span class="math display">\[
-F=1-\frac p2=1-0{,}10=0{,}90.
+\begin{aligned}
+\langle\Psi^-|_{CA}|\Omega_0\rangle
+&amp;=\frac12\bigl(-\beta|H\rangle+\alpha|V\rangle\bigr)_B\\
+&amp;=\frac12XZ|\psi\rangle_B.
+\end{aligned}
 \]</span></p>
-<p>Par définition,</p>
+<p>Une lame d’axe <span class="math inline">\(45^\circ\)</span> applique <span class="math inline">\(X\)</span>, puis une lame d’axe <span class="math inline">\(0^\circ\)</span> applique <span class="math inline">\(Z\)</span> :</p>
 <p><span class="math display">\[
-F=\langle\psi|\rho_{\mathrm{out}}|\psi\rangle
+ZX\,XZ|\psi\rangle=|\psi\rangle.
 \]</span></p>
-<p>est précisément la probabilité d’obtenir le résultat « oui » lors du test projectif <span class="math inline">\(|\psi\rangle\langle\psi|\)</span>. Cette probabilité vaut donc <span class="math inline">\(90\%\)</span>.</p>
+<p>La norme au carré du facteur <span class="math inline">\(1/2\)</span> donne la probabilité <span class="math inline">\(1/4\)</span> de cette signature.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="séparer-fidélité-et-probabilité-de-succès" class="level2">
+<h2 class="anchored" data-anchor-id="séparer-fidélité-et-probabilité-de-succès">Séparer fidélité et probabilité de succès</h2>
+<p>Victor alterne les entrées <span class="math inline">\(H,D,R\)</span>. Après correction, Bob mesure</p>
+<p><span class="math display">\[
+F_H=0{,}95,\qquad F_D=0{,}93,\qquad F_R=0{,}94.
+\]</span></p>
+<p>L’analyseur de Bell reconnaît une signature dans <span class="math inline">\(49\%\)</span> des répétitions. Interpréter les comptes bruts de Bob avant le message, les trois fidélités et le taux de succès.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Avant le message, les comptes bruts de Bob restent <span class="math inline">\(50/50\)</span> sur l’ensemble des essais, sans conditionner sur le succès d’Alice, et ne révèlent pas le choix de Victor. Le sous-ensemble réussi ne peut être formé qu’après réception de son drapeau classique. Les trois fidélités testent les populations et les phases relatives ; leur moyenne vaut <span class="math inline">\(0{,}94\)</span>. Le taux de <span class="math inline">\(49\%\)</span> décrit la probabilité de succès de l’analyseur de Bell et non la qualité conditionnelle des états reconnus.</p>
 </div>
 </div>
 </div>
 </section>
 </section>
-<section id="ce-quil-faut-retenir" class="level1">
-<h1>11. Ce qu’il faut retenir</h1>
-<p>La CNOT copie les deux états d’une base orthonormée, mais elle transforme une superposition en un état généralement intriqué. Une machine universelle devrait faire apparaître des produits d’amplitudes, ce que la linéarité interdit : un état quantique arbitraire inconnu ne peut pas être cloné parfaitement.</p>
-<p>La téléportation change la tâche. Alice et Bob partagent d’abord une paire de Bell. Alice mesure conjointement le qubit inconnu et sa moitié de la paire ; son résultat, uniformément distribué parmi quatre possibilités, indique quelle transformation de Pauli affecte le qubit de Bob. Deux bits classiques permettent à Bob d’inverser cette transformation.</p>
-<p><span class="math display">\[
-\boxed{
-\text{un qubit téléporté}
-=
-1\ \text{paire de Bell consommée}
-+2\ \text{bits classiques}.
-}
-\]</span></p>
-<p>Avant les deux bits, Bob possède toujours <span class="math inline">\(I/2\)</span>. Après la correction, il possède <span class="math inline">\(|\psi\rangle\)</span>, tandis que l’exemplaire initial n’existe plus chez Alice. Le protocole transfère donc l’état sans le copier et sans transmettre de signal instantané.</p>
-</section>
-<section id="vers-la-réécriture-des-circuits" class="level1">
-<h1>12. Vers la réécriture des circuits</h1>
-<p>Nous avons calculé l’action de la CNOT et vérifié la téléportation en développant des états dans des bases adaptées. Cette méthode reste fondamentale, mais elle devient encombrante lorsque le nombre de qubits et de portes augmente.</p>
-<p>Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html">carnet 09</a> partira de deux problèmes concrets : décider si deux réseaux de CNOT sont équivalents et reconnaître l’état intriqué préparé par un circuit. Le calcul ZX y sera construit progressivement à partir des opérations déjà connues, puis utilisé comme une méthode de réécriture locale.</p>
+<section id="du-montage-optique-au-calcul-zx" class="level1">
+<h1>Du montage optique au calcul ZX</h1>
+<p>Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html">carnet 09</a> exprimera les mêmes transformations avec des lignes de circuit, les opérations <span class="math inline">\(X\)</span> et <span class="math inline">\(Z\)</span>, puis le calcul ZX. Le photon d’entrée y sera noté <span class="math inline">\(A\)</span> et la paire de Bell <span class="math inline">\(BC\)</span>, au lieu de <span class="math inline">\(C\)</span> et <span class="math inline">\(AB\)</span> ici. Cette relabellisation ne change aucun rôle physique.</p>
 </section>
 <section id="références" class="level1">
 <h1>Références</h1>
@@ -1052,8 +860,9 @@ F=\langle\psi|\rho_{\mathrm{out}}|\psi\rangle
 <li>W. K. Wootters et W. H. Zurek, « A single quantum cannot be cloned », <em>Nature</em> <strong>299</strong>, 802 (1982).</li>
 <li>D. Dieks, « Communication by EPR devices », <em>Physics Letters A</em> <strong>92</strong>, 271 (1982).</li>
 <li>C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres et W. K. Wootters, « Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels », <em>Physical Review Letters</em> <strong>70</strong>, 1895 (1993).</li>
+<li>D. Bouwmeester et al., « Experimental quantum teleportation », <em>Nature</em> <strong>390</strong>, 575 (1997).</li>
+<li>J. Calsamiglia et N. Lütkenhaus, « Maximum efficiency of a linear-optical Bell-state analyzer », <em>Applied Physics B</em> <strong>72</strong>, 67 (2001).</li>
 <li>M. A. Nielsen et I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, chapitres 1 et 2.</li>
-<li>J. Preskill, <em>Lecture Notes for Physics 229: Quantum Information and Computation</em>.</li>
 <li>Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.</li>
 </ul>
 
@@ -1125,8 +934,8 @@ F=\langle\psi|\rho_{\mathrm{out}}|\psi\rangle
                       ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Une paire de Bell au laboratoire")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Bell : quand l’expérience tranche")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}

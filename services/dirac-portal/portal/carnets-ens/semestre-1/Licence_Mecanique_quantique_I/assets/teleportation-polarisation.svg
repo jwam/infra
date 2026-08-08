@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 80 480 860" role="img" aria-labelledby="title desc">
+  <title id="title">Téléportation d’une polarisation</title>
+  <desc id="desc">Victor prépare le photon C. Une source distribue les photons intriqués A et B. Alice mesure conjointement C et A et envoie deux bits classiques. Bob conserve B, applique la correction indiquée et obtient la polarisation initiale.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,8 L10,4 z" fill="#384b4a"/>
+    </marker>
+    <marker id="arrow-classic" markerWidth="11" markerHeight="11" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,8 L10,4 z" fill="#8b5b27"/>
+    </marker>
+  </defs>
+
+  <rect width="480" height="940" fill="#fffdf8"/>
+  <rect x="18" y="100" width="205" height="130" rx="15" fill="#f8eeee" stroke="#c13b5b" stroke-width="3"/>
+  <text x="120" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#a02d49">Victor prépare C</text>
+  <text x="120" y="167" text-anchor="middle" font-family="serif" font-size="21" fill="#182b2a">|ψ⟩ = α|H⟩</text>
+  <text x="120" y="193" text-anchor="middle" font-family="serif" font-size="21" fill="#182b2a">+ β|V⟩</text>
+  <text x="120" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">polariseur + lames</text>
+
+  <rect x="257" y="100" width="205" height="130" rx="15" fill="#edf6f4" stroke="#187a78" stroke-width="3"/>
+  <text x="359" y="134" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#116460">source de Bell</text>
+  <text x="359" y="167" text-anchor="middle" font-family="serif" font-size="20" fill="#182b2a">paire A—B</text>
+  <text x="359" y="193" text-anchor="middle" font-family="serif" font-size="20" fill="#182b2a">(HH + VV)/√2</text>
+  <text x="359" y="218" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">distribuée à l’avance</text>
+
+  <line x1="120" y1="230" x2="120" y2="292" stroke="#384b4a" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="325" y1="230" x2="245" y2="300" stroke="#384b4a" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="275" y="259" font-family="system-ui, sans-serif" font-size="19" fill="#536361">A</text>
+
+  <rect x="18" y="300" width="310" height="270" rx="18" fill="#f7f4ec" stroke="#a99b7d" stroke-width="3"/>
+  <text x="173" y="338" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="700" fill="#6d552c">Alice réunit C et A</text>
+  <rect x="48" y="370" width="250" height="125" rx="14" fill="#fffdf8" stroke="#c13b5b" stroke-width="3"/>
+  <text x="173" y="405" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="650" fill="#a02d49">mesure de Bell idéale</text>
+  <text x="173" y="443" text-anchor="middle" font-family="serif" font-size="23" fill="#182b2a">Φ+   Φ−   Ψ+   Ψ−</text>
+  <text x="173" y="476" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">une signature par répétition</text>
+  <text x="173" y="526" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">séparateur + analyseurs</text>
+  <text x="173" y="551" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">+ détection en coïncidence</text>
+
+  <line x1="410" y1="230" x2="410" y2="615" stroke="#384b4a" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="428" y="270" font-family="system-ui, sans-serif" font-size="19" fill="#536361">B</text>
+  <text x="428" y="302" font-family="system-ui, sans-serif" font-size="18" fill="#536361">ligne</text>
+  <text x="428" y="326" font-family="system-ui, sans-serif" font-size="18" fill="#536361">à retard</text>
+  <text x="400" y="470" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">avant le message</text>
+  <text x="400" y="497" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">comptes 50/50</text>
+
+  <line x1="173" y1="570" x2="260" y2="645" stroke="#8b5b27" stroke-width="4" stroke-dasharray="11 8" marker-end="url(#arrow-classic)"/>
+  <text x="178" y="612" font-family="system-ui, sans-serif" font-size="19" font-weight="650" fill="#8b5b27">deux bits m₁m₂</text>
+
+  <rect x="92" y="650" width="370" height="170" rx="18" fill="#edf6f4" stroke="#187a78" stroke-width="3"/>
+  <text x="277" y="691" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#116460">Bob corrige B</text>
+  <text x="277" y="733" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#182b2a">I, Z, X ou X puis Z</text>
+  <text x="277" y="769" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">lames choisies selon m₁m₂</text>
+  <text x="277" y="798" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#536361">la correction ne dépend pas de α, β</text>
+
+  <line x1="277" y1="820" x2="277" y2="861" stroke="#384b4a" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="63" y="866" width="399" height="55" rx="14" fill="#fffdf8" stroke="#187a78" stroke-width="3"/>
+  <text x="262" y="901" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#116460">photon B après correction : |ψ⟩</text>
+</svg>
