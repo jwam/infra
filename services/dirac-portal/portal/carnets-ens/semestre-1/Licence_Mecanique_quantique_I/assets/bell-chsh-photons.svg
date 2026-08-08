@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Test de Bell avec deux photons polarisés</title>
+  <desc id="desc">Une source centrale émet deux photons vers deux analyseurs de polarisation. Chaque côté choisit entre deux orientations et produit une sortie plus un ou moins un. Les fichiers de résultats sont comparés après les essais.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="10" y="10" width="1180" height="500" rx="24" fill="#fafafa" stroke="#c8c8c8" stroke-width="2"/>
+  <circle cx="600" cy="235" r="72" fill="#eeeeee" stroke="#333" stroke-width="3"/>
+  <text x="600" y="225" text-anchor="middle" font-family="sans-serif" font-size="28">source de</text>
+  <text x="600" y="258" text-anchor="middle" font-family="sans-serif" font-size="24">paires de photons</text>
+
+  <line x1="526" y1="220" x2="350" y2="160" stroke="#333" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="674" y1="220" x2="850" y2="160" stroke="#333" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="408" y="157" font-family="sans-serif" font-size="22">photon A</text>
+  <text x="730" y="157" font-family="sans-serif" font-size="22">photon B</text>
+
+  <rect x="115" y="100" width="245" height="245" rx="18" fill="#f3f3f3" stroke="#333" stroke-width="3"/>
+  <text x="238" y="140" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="bold">analyseur A</text>
+  <text x="238" y="178" text-anchor="middle" font-family="sans-serif" font-size="20">choix : a ou a′</text>
+  <rect x="150" y="205" width="72" height="54" rx="8" fill="#fff" stroke="#555" stroke-width="2"/>
+  <rect x="254" y="205" width="72" height="54" rx="8" fill="#fff" stroke="#555" stroke-width="2"/>
+  <text x="186" y="241" text-anchor="middle" font-family="serif" font-size="29" font-style="italic">a</text>
+  <text x="290" y="241" text-anchor="middle" font-family="serif" font-size="29" font-style="italic">a′</text>
+  <text x="238" y="301" text-anchor="middle" font-family="sans-serif" font-size="20">sortie : A = ±1</text>
+
+  <rect x="840" y="100" width="245" height="245" rx="18" fill="#f3f3f3" stroke="#333" stroke-width="3"/>
+  <text x="963" y="140" text-anchor="middle" font-family="sans-serif" font-size="29" font-weight="bold">analyseur B</text>
+  <text x="963" y="178" text-anchor="middle" font-family="sans-serif" font-size="20">choix : b ou b′</text>
+  <rect x="875" y="205" width="72" height="54" rx="8" fill="#fff" stroke="#555" stroke-width="2"/>
+  <rect x="979" y="205" width="72" height="54" rx="8" fill="#fff" stroke="#555" stroke-width="2"/>
+  <text x="911" y="241" text-anchor="middle" font-family="serif" font-size="29" font-style="italic">b</text>
+  <text x="1015" y="241" text-anchor="middle" font-family="serif" font-size="29" font-style="italic">b′</text>
+  <text x="963" y="301" text-anchor="middle" font-family="sans-serif" font-size="20">sortie : B = ±1</text>
+
+  <line x1="360" y1="400" x2="840" y2="400" stroke="#777" stroke-width="2" stroke-dasharray="10 9"/>
+  <text x="600" y="438" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#444">comparaison des coïncidences après les essais</text>
+  <text x="600" y="475" text-anchor="middle" font-family="serif" font-size="24" font-style="italic">E(a,b), E(a,b′), E(a′,b), E(a′,b′)</text>
+</svg>

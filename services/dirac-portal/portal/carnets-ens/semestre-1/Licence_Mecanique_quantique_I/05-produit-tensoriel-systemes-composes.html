@@ -8,7 +8,7 @@
 
 <meta name="author" content="Carnets ENS">
 
-<title>Deux systèmes quantiques – Carnets ENS</title>
+<title>Comment décrire deux systèmes quantiques ensemble ? – Carnets ENS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -149,45 +149,28 @@ window.Quarto = {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul>
-  <li><a href="#deux-photons-deux-analyseurs" id="toc-deux-photons-deux-analyseurs" class="nav-link active" data-scroll-target="#deux-photons-deux-analyseurs">Deux photons, deux analyseurs</a></li>
-  <li><a href="#construire-lespace-des-résultats-conjoints" id="toc-construire-lespace-des-résultats-conjoints" class="nav-link" data-scroll-target="#construire-lespace-des-résultats-conjoints">1. Construire l’espace des résultats conjoints</a>
+  <li><a href="#comment-décrire-deux-systèmes-quantiques-ensemble" id="toc-comment-décrire-deux-systèmes-quantiques-ensemble" class="nav-link active" data-scroll-target="#comment-décrire-deux-systèmes-quantiques-ensemble">Comment décrire deux systèmes quantiques ensemble ?</a></li>
+  <li><a href="#construire-un-espace-pour-les-deux-résultats" id="toc-construire-un-espace-pour-les-deux-résultats" class="nav-link" data-scroll-target="#construire-un-espace-pour-les-deux-résultats">1. Construire un espace pour les deux résultats</a>
   <ul class="collapse">
-  <li><a href="#deux-espaces-distincts" id="toc-deux-espaces-distincts" class="nav-link" data-scroll-target="#deux-espaces-distincts">1.1 Deux espaces distincts</a></li>
+  <li><a href="#chaque-système-garde-son-espace" id="toc-chaque-système-garde-son-espace" class="nav-link" data-scroll-target="#chaque-système-garde-son-espace">1.1 Chaque système garde son espace</a></li>
   <li><a href="#pourquoi-les-dimensions-se-multiplient" id="toc-pourquoi-les-dimensions-se-multiplient" class="nav-link" data-scroll-target="#pourquoi-les-dimensions-se-multiplient">1.2 Pourquoi les dimensions se multiplient</a></li>
-  <li><a href="#produit-scalaire" id="toc-produit-scalaire" class="nav-link" data-scroll-target="#produit-scalaire">1.3 Produit scalaire</a></li>
   </ul></li>
-  <li><a href="#deux-états-indépendants-donnent-un-état-produit" id="toc-deux-états-indépendants-donnent-un-état-produit" class="nav-link" data-scroll-target="#deux-états-indépendants-donnent-un-état-produit">2. Deux états indépendants donnent un état produit</a>
+  <li><a href="#quand-chacun-prépare-son-propre-état" id="toc-quand-chacun-prépare-son-propre-état" class="nav-link" data-scroll-target="#quand-chacun-prépare-son-propre-état">2. Quand chacun prépare son propre état</a></li>
+  <li><a href="#deux-formes-détat-dans-le-même-espace" id="toc-deux-formes-détat-dans-le-même-espace" class="nav-link" data-scroll-target="#deux-formes-détat-dans-le-même-espace">3. Deux formes d’état dans le même espace</a>
   <ul class="collapse">
-  <li><a href="#écriture-en-colonnes" id="toc-écriture-en-colonnes" class="nav-link" data-scroll-target="#écriture-en-colonnes">2.1 Écriture en colonnes</a></li>
+  <li><a href="#un-état-général-quatre-amplitudes-possibles" id="toc-un-état-général-quatre-amplitudes-possibles" class="nav-link" data-scroll-target="#un-état-général-quatre-amplitudes-possibles">3.1 Un état général : quatre amplitudes possibles</a></li>
+  <li><a href="#un-état-produit-deux-préparations-qui-se-combinent" id="toc-un-état-produit-deux-préparations-qui-se-combinent" class="nav-link" data-scroll-target="#un-état-produit-deux-préparations-qui-se-combinent">3.2 Un état produit : deux préparations qui se combinent</a></li>
+  <li><a href="#un-état-général-qui-ne-peut-pas-être-un-produit" id="toc-un-état-général-qui-ne-peut-pas-être-un-produit" class="nav-link" data-scroll-target="#un-état-général-qui-ne-peut-pas-être-un-produit">3.3 Un état général qui ne peut pas être un produit</a></li>
   </ul></li>
-  <li><a href="#létat-général-de-deux-systèmes" id="toc-létat-général-de-deux-systèmes" class="nav-link" data-scroll-target="#létat-général-de-deux-systèmes">3. L’état général de deux systèmes</a></li>
-  <li><a href="#mesurer-le-tout-ou-une-seule-partie" id="toc-mesurer-le-tout-ou-une-seule-partie" class="nav-link" data-scroll-target="#mesurer-le-tout-ou-une-seule-partie">4. Mesurer le tout ou une seule partie</a>
-  <ul class="collapse">
-  <li><a href="#un-résultat-conjoint" id="toc-un-résultat-conjoint" class="nav-link" data-scroll-target="#un-résultat-conjoint">4.1 Un résultat conjoint</a></li>
-  <li><a href="#mesurer-seulement-a" id="toc-mesurer-seulement-a" class="nav-link" data-scroll-target="#mesurer-seulement-a">4.2 Mesurer seulement <span class="math inline">\(A\)</span></a></li>
-  <li><a href="#si-le-résultat-est-connu" id="toc-si-le-résultat-est-connu" class="nav-link" data-scroll-target="#si-le-résultat-est-connu">4.3 Si le résultat est connu</a></li>
-  </ul></li>
-  <li><a href="#agir-sur-un-seul-système" id="toc-agir-sur-un-seul-système" class="nav-link" data-scroll-target="#agir-sur-un-seul-système">5. Agir sur un seul système</a></li>
-  <li><a href="#deux-systèmes-qui-ninteragissent-pas" id="toc-deux-systèmes-qui-ninteragissent-pas" class="nav-link" data-scroll-target="#deux-systèmes-qui-ninteragissent-pas">6. Deux systèmes qui n’interagissent pas</a></li>
-  <li><a href="#une-interaction-relie-les-deux-systèmes" id="toc-une-interaction-relie-les-deux-systèmes" class="nav-link" data-scroll-target="#une-interaction-relie-les-deux-systèmes">7. Une interaction relie les deux systèmes</a></li>
-  <li><a href="#une-opération-contrôlée" id="toc-une-opération-contrôlée" class="nav-link" data-scroll-target="#une-opération-contrôlée">8. Une opération contrôlée</a></li>
-  <li><a href="#tous-les-états-conjoints-ne-sont-pas-des-produits" id="toc-tous-les-états-conjoints-ne-sont-pas-des-produits" class="nav-link" data-scroll-target="#tous-les-états-conjoints-ne-sont-pas-des-produits">9. Tous les états conjoints ne sont pas des produits</a>
-  <ul class="collapse">
-  <li><a href="#un-test-simple-pour-deux-qubits" id="toc-un-test-simple-pour-deux-qubits" class="nav-link" data-scroll-target="#un-test-simple-pour-deux-qubits">9.1 Un test simple pour deux qubits</a></li>
-  <li><a href="#deux-pièges-utiles" id="toc-deux-pièges-utiles" class="nav-link" data-scroll-target="#deux-pièges-utiles">9.2 Deux pièges utiles</a></li>
-  </ul></li>
-  <li><a href="#plus-de-deux-systèmes" id="toc-plus-de-deux-systèmes" class="nav-link" data-scroll-target="#plus-de-deux-systèmes">10. Plus de deux systèmes</a></li>
-  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">11. Exercices</a>
+  <li><a href="#une-interaction-entre-les-photons-peut-créer-un-état-non-factorisable" id="toc-une-interaction-entre-les-photons-peut-créer-un-état-non-factorisable" class="nav-link" data-scroll-target="#une-interaction-entre-les-photons-peut-créer-un-état-non-factorisable">4. Une interaction entre les photons peut créer un état non factorisable</a></li>
+  <li><a href="#le-petit-réflexe-à-garder" id="toc-le-petit-réflexe-à-garder" class="nav-link" data-scroll-target="#le-petit-réflexe-à-garder">5. Le petit réflexe à garder</a></li>
+  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">6. Exercices</a>
   <ul class="collapse">
   <li><a href="#exercice-1-développer-un-état-produit" id="toc-exercice-1-développer-un-état-produit" class="nav-link" data-scroll-target="#exercice-1-développer-un-état-produit">Exercice 1 — Développer un état produit</a></li>
-  <li><a href="#exercice-2-lire-des-probabilités-conjointes" id="toc-exercice-2-lire-des-probabilités-conjointes" class="nav-link" data-scroll-target="#exercice-2-lire-des-probabilités-conjointes">Exercice 2 — Lire des probabilités conjointes</a></li>
-  <li><a href="#exercice-3-opérateurs-locaux" id="toc-exercice-3-opérateurs-locaux" class="nav-link" data-scroll-target="#exercice-3-opérateurs-locaux">Exercice 3 — Opérateurs locaux</a></li>
-  <li><a href="#exercice-4-énergies-de-deux-systèmes-indépendants" id="toc-exercice-4-énergies-de-deux-systèmes-indépendants" class="nav-link" data-scroll-target="#exercice-4-énergies-de-deux-systèmes-indépendants">Exercice 4 — Énergies de deux systèmes indépendants</a></li>
-  <li><a href="#exercice-5-produit-ou-non" id="toc-exercice-5-produit-ou-non" class="nav-link" data-scroll-target="#exercice-5-produit-ou-non">Exercice 5 — Produit ou non ?</a></li>
-  <li><a href="#exercice-6-préparer-une-paire-de-bell" id="toc-exercice-6-préparer-une-paire-de-bell" class="nav-link" data-scroll-target="#exercice-6-préparer-une-paire-de-bell">Exercice 6 — Préparer une paire de Bell</a></li>
+  <li><a href="#exercice-2-lire-des-probabilités-conjointes-et-locales" id="toc-exercice-2-lire-des-probabilités-conjointes-et-locales" class="nav-link" data-scroll-target="#exercice-2-lire-des-probabilités-conjointes-et-locales">Exercice 2 — Lire des probabilités conjointes et locales</a></li>
+  <li><a href="#exercice-3-une-interaction-contrôlée-produit-elle-toujours-un-état-non-factorisable" id="toc-exercice-3-une-interaction-contrôlée-produit-elle-toujours-un-état-non-factorisable" class="nav-link" data-scroll-target="#exercice-3-une-interaction-contrôlée-produit-elle-toujours-un-état-non-factorisable">Exercice 3 — Une interaction contrôlée produit-elle toujours un état non factorisable ?</a></li>
   </ul></li>
-  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">12. Ce qu’il faut retenir</a></li>
-  <li><a href="#la-question-laissée-ouverte" id="toc-la-question-laissée-ouverte" class="nav-link" data-scroll-target="#la-question-laissée-ouverte">13. La question laissée ouverte</a></li>
+  <li><a href="#le-fil-du-carnet" id="toc-le-fil-du-carnet" class="nav-link" data-scroll-target="#le-fil-du-carnet">7. Le fil du carnet</a></li>
   <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
   </ul>
 </nav>
@@ -197,8 +180,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Deux systèmes quantiques</h1>
-<p class="subtitle lead">Des résultats conjoints au produit tensoriel</p>
+<h1 class="title">Comment décrire deux systèmes quantiques ensemble ?</h1>
+<p class="subtitle lead">Du couple de résultats à l’état commun</p>
 </div>
 
 
@@ -229,24 +212,25 @@ window.Quarto = {
 <p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
 </div>
 <div class="carnet-next">
-<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html">06 · Intrication et états réduits →</a></p>
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html">06 · Le tout en sait plus que ses parties →</a></p>
 </div>
 </div>
-<section id="deux-photons-deux-analyseurs" class="level1">
-<h1>Deux photons, deux analyseurs</h1>
+<section id="comment-décrire-deux-systèmes-quantiques-ensemble" class="level1">
+<h1>Comment décrire deux systèmes quantiques ensemble ?</h1>
 <p>Jusqu’ici, chaque expérience portait sur un seul système quantique. Une mesure donnait un résultat parmi deux : <span class="math inline">\(H\)</span> ou <span class="math inline">\(V\)</span>, spin vers le haut ou vers le bas, niveau <span class="math inline">\(g\)</span> ou niveau <span class="math inline">\(e\)</span>.</p>
-<p>Une source prépare à chaque essai deux photons distingués par leur trajet : l’un suit la voie <span class="math inline">\(A\)</span>, l’autre la voie <span class="math inline">\(B\)</span>. Chaque photon rencontre son propre analyseur, muni de deux sorties <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span>, et l’acquisition associe les deux détections appartenant à la même paire.</p>
-<p><img src="assets/two-photon-analyzers.svg" class="img-fluid" style="width:96.0%" data-fig-cap="Un essai fournit désormais une paire ordonnée de résultats. Le premier symbole désignera toujours le photon $A$, le second le photon $B$." alt="Deux photons A et B suivent deux trajets distincts. Chacun traverse un analyseur de polarisation possédant deux sorties H et V. L’acquisition associe les deux résultats d’un même essai."></p>
-<p>Les quatre résultats possibles sont</p>
+<p>Imaginons maintenant deux photons qui suivent deux trajets. Le photon <span class="math inline">\(A\)</span> rencontre un premier analyseur de polarisation — un appareil qui sépare les sorties <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> — et le photon <span class="math inline">\(B\)</span> en rencontre un second. À chaque essai, on note les deux résultats sur la même ligne. Si <span class="math inline">\(A\)</span> donne <span class="math inline">\(H\)</span> et <span class="math inline">\(B\)</span> donne <span class="math inline">\(V\)</span>, on écrit simplement <span class="math inline">\(HV\)</span>.</p>
+<p><img src="assets/two-photon-analyzers.svg" class="img-fluid" style="width:96.0%" data-fig-cap="À chaque essai, on note les deux résultats ensemble. Le premier symbole désignera toujours le photon $A$, le second le photon $B$." alt="Deux photons A et B suivent deux trajets distincts. Chacun traverse un analyseur de polarisation possédant deux sorties H et V. Les deux résultats d’un même essai sont notés ensemble."></p>
+<p>Quatre résultats conjoints sont possibles :</p>
 <p><span class="math display">\[
 HH,\qquad HV,\qquad VH,\qquad VV.
 \]</span></p>
-<p>Préparons indépendamment les deux photons dans la polarisation diagonale</p>
+<p>Pour avoir un exemple concret, préparons séparément les deux photons dans la polarisation diagonale</p>
 <p><span class="math display">\[
 |D\rangle
 =
 \frac{|H\rangle+|V\rangle}{\sqrt2}.
 \]</span></p>
+<p>La lettre <span class="math inline">\(D\)</span> désigne ici une polarisation diagonale : elle donne les deux sorties <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> avec la même amplitude.</p>
 <p>Sur une série de <span class="math inline">\(2000\)</span> paires, on pourrait compter :</p>
 <table class="caption-top table">
 <thead>
@@ -275,7 +259,7 @@ HH,\qquad HV,\qquad VH,\qquad VV.
 </tr>
 </tbody>
 </table>
-<p>Chaque résultat conjoint apparaît avec une fréquence proche de <span class="math inline">\(1/4\)</span>. Les fréquences locales s’obtiennent en regroupant les paires. Pour le photon <span class="math inline">\(A\)</span>,</p>
+<p>Chaque résultat apparaît avec une fréquence proche de <span class="math inline">\(1/4\)</span>. Les fréquences locales s’obtiennent en regroupant les paires. Pour le photon <span class="math inline">\(A\)</span>,</p>
 <p><span class="math display">\[
 f_A(H)
 =
@@ -284,22 +268,18 @@ f(HH)+f(HV)
 \frac{486+510}{2000}
 =0{,}498.
 \]</span></p>
-<p>Pour le photon <span class="math inline">\(B\)</span>,</p>
-<p><span class="math display">\[
-f_B(H)
-=
-f(HH)+f(VH)
-=
-\frac{486+496}{2000}
-=0{,}491.
-\]</span></p>
-<p>Ces nombres décrivent les résultats dans la base <span class="math inline">\(H/V\)</span>. Ils ne suffisent pas à prévoir ce qui se passera si l’un des analyseurs est tourné : comme dans le premier carnet, il faut conserver des amplitudes et leurs phases.</p>
-<p>La nouveauté n’est donc pas seulement qu’il existe quatre probabilités. Il faut représenter quatre amplitudes tout en sachant quel indice appartient à <span class="math inline">\(A\)</span> et quel indice appartient à <span class="math inline">\(B\)</span>.</p>
+<p>Ces nombres décrivent les résultats dans la base <span class="math inline">\(H/V\)</span>. Ils ne suffisent pas à prévoir ce qui se passera si l’un des analyseurs est tourné : comme dans le premier carnet, il faut conserver des <strong>amplitudes</strong> et leurs phases.</p>
+<p>Le but de ce carnet est précis : apprendre à décrire ces deux systèmes ensemble, sans perdre ce qui appartient à chacun.</p>
+<p>Jusqu’ici, une seule lettre suffisait pour résumer un essai. Désormais, il faut garder deux lettres dans la même description :</p>
+<blockquote class="blockquote">
+<p>Un essai porte désormais sur deux systèmes, mais il doit être décrit par un seul état quantique.</p>
+</blockquote>
+<p>Nous allons commencer par le cas le plus simple — deux préparations séparées — puis demander ce qui change lorsqu’une opération relie les deux systèmes.</p>
 </section>
-<section id="construire-lespace-des-résultats-conjoints" class="level1">
-<h1>1. Construire l’espace des résultats conjoints</h1>
-<section id="deux-espaces-distincts" class="level2">
-<h2 class="anchored" data-anchor-id="deux-espaces-distincts">1.1 Deux espaces distincts</h2>
+<section id="construire-un-espace-pour-les-deux-résultats" class="level1">
+<h1>1. Construire un espace pour les deux résultats</h1>
+<section id="chaque-système-garde-son-espace" class="level2">
+<h2 class="anchored" data-anchor-id="chaque-système-garde-son-espace">1.1 Chaque système garde son espace</h2>
 <p>Le photon <span class="math inline">\(A\)</span> possède l’espace</p>
 <p><span class="math display">\[
 \mathcal H_A
@@ -318,15 +298,15 @@ f(HH)+f(VH)
 |H\rangle_B,|V\rangle_B
 \bigr).
 \]</span></p>
-<p>Pour décrire leur présence simultanée, nous associons un vecteur à chaque paire de vecteurs de base :</p>
+<p>Nous avons déjà la liste des quatre résultats. Il nous faut maintenant un espace où chacune de ces possibilités puisse porter une amplitude :</p>
 <p><span class="math display">\[
 |H\rangle_A\otimes|H\rangle_B,
-\quad
+\qquad
 |H\rangle_A\otimes|V\rangle_B,
 \]</span></p>
 <p><span class="math display">\[
 |V\rangle_A\otimes|H\rangle_B,
-\quad
+\qquad
 |V\rangle_A\otimes|V\rangle_B.
 \]</span></p>
 <p>Le nouvel espace est le <strong>produit tensoriel</strong></p>
@@ -337,16 +317,17 @@ f(HH)+f(VH)
 \mathcal H_A\otimes\mathcal H_B.
 }
 \]</span></p>
-<p>Nous écrirons souvent</p>
+<p>Nous abrégerons</p>
 <p><span class="math display">\[
 |H\rangle_A\otimes|V\rangle_B
-=|HV\rangle.
+=
+|HV\rangle.
 \]</span></p>
-<p>L’ordre est essentiel : <span class="math inline">\(|HV\rangle\)</span> signifie que <span class="math inline">\(A\)</span> donne <span class="math inline">\(H\)</span> et que <span class="math inline">\(B\)</span> donne <span class="math inline">\(V\)</span>.</p>
+<p>L’ordre est essentiel : <span class="math inline">\(|HV\rangle\)</span> signifie que le photon <span class="math inline">\(A\)</span> est associé à <span class="math inline">\(H\)</span> et le photon <span class="math inline">\(B\)</span> à <span class="math inline">\(V\)</span>.</p>
 </section>
 <section id="pourquoi-les-dimensions-se-multiplient" class="level2">
 <h2 class="anchored" data-anchor-id="pourquoi-les-dimensions-se-multiplient">1.2 Pourquoi les dimensions se multiplient</h2>
-<p>Si <span class="math inline">\(\mathcal H_A\)</span> possède <span class="math inline">\(m\)</span> vecteurs de base et <span class="math inline">\(\mathcal H_B\)</span> en possède <span class="math inline">\(n\)</span>, toutes les paires d’indices fournissent <span class="math inline">\(mn\)</span> vecteurs :</p>
+<p>Si <span class="math inline">\(\mathcal H_A\)</span> possède <span class="math inline">\(m\)</span> vecteurs de base et <span class="math inline">\(\mathcal H_B\)</span> en possède <span class="math inline">\(n\)</span>, il existe <span class="math inline">\(mn\)</span> paires de vecteurs de base. Ainsi,</p>
 <p><span class="math display">\[
 \boxed{
 \dim(\mathcal H_A\otimes\mathcal H_B)
@@ -355,73 +336,134 @@ f(HH)+f(VH)
 \dim\mathcal H_B.
 }
 \]</span></p>
-<p>Pour deux polarisations,</p>
+<p>Pour deux photons polarisés,</p>
 <p><span class="math display">\[
 2\times2=4.
 \]</span></p>
 <p>Dans l’ordre</p>
 <p><span class="math display">\[
 \boxed{
-(|HH\rangle,|HV\rangle,|VH\rangle,|VV\rangle),
+\bigl(
+|HH\rangle,|HV\rangle,|VH\rangle,|VV\rangle
+\bigr),
 }
 \]</span></p>
-<p>nous obtenons une base orthonormée de l’espace conjoint.</p>
-<p><img src="assets/tensor-grid.svg" class="img-fluid" style="width:72.0%" data-fig-cap="La base du produit tensoriel est indexée par toutes les paires possibles. Les deux indices restent visibles dans chaque vecteur conjoint." alt="Une grille à deux lignes et deux colonnes. Les lignes portent les résultats de A, les colonnes ceux de B, et chaque case correspond à une paire de résultats."></p>
-<div class="callout callout-style-default callout-note callout-titled" title="Présence simultanée, pas alternative">
+<p>les quatre résultats conjoints forment une base de l’espace commun.</p>
+<p><img src="assets/tensor-grid.svg" class="img-fluid" style="width:72.0%" data-fig-cap="Chaque case conserve les deux indices : une ligne pour le résultat de $A$, une colonne pour celui de $B$." alt="Une grille à deux lignes et deux colonnes. Les lignes portent les résultats de A, les colonnes ceux de B, et chaque case correspond à une paire de résultats."></p>
+<p>Le produit scalaire se lit lui aussi facteur par facteur :</p>
+<p><span class="math display">\[
+\langle ab|a'b'\rangle
+=
+\langle a|a'\rangle
+\langle b|b'\rangle.
+\]</span></p>
+<p>Les quatre vecteurs précédents sont donc orthonormés dès que <span class="math inline">\((|H\rangle,|V\rangle)\)</span> l’est dans chaque espace individuel.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Le repère à garder">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Présence simultanée, pas alternative
+<span class="screen-reader-only">Astuce</span>Le repère à garder
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Une somme directe <span class="math inline">\(\mathcal H_A\oplus\mathcal H_B\)</span> décrit deux secteurs placés côte à côte. Le produit tensoriel décrit deux degrés de liberté présents ensemble : chaque résultat de <span class="math inline">\(A\)</span> doit être associé à chaque résultat de <span class="math inline">\(B\)</span>.</p>
+<p>Pour un seul système, une base énumère les résultats élémentaires. Pour deux systèmes, la base énumère toutes les <strong>paires</strong> de résultats élémentaires. Le produit tensoriel est l’espace qui porte les amplitudes associées à ces paires.</p>
 </div>
 </div>
-</section>
-<section id="produit-scalaire" class="level2">
-<h2 class="anchored" data-anchor-id="produit-scalaire">1.3 Produit scalaire</h2>
-<p>Sur deux vecteurs produits, le produit scalaire est défini par</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Encart — Du produit cartésien au produit tensoriel">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Encart — Du produit cartésien au produit tensoriel
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le symbole <span class="math inline">\(\otimes\)</span> ressemble au produit cartésien des ensembles. Cette ressemblance est utile, à condition de voir ce que la mécanique quantique ajoute.</p>
+<p><strong>1. Le produit cartésien donne les paires possibles.</strong></p>
+<p>Si <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span> sont deux ensembles, leur produit cartésien est</p>
 <p><span class="math display">\[
-\boxed{
-\langle a\otimes b|a'\otimes b'\rangle
+A\times B
 =
-\langle a|a'\rangle
-\langle b|b'\rangle.
-}
+\bigl\{(a,b)\,\big|\,a\in A,\ b\in B\bigr\}.
 \]</span></p>
-<p>Il s’étend ensuite par linéarité à tout l’espace. Si les bases individuelles sont orthonormées,</p>
+<p>Avec les deux résultats <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> de chaque analyseur,</p>
 <p><span class="math display">\[
-\langle ij|k\ell\rangle
+\{H,V\}\times\{H,V\}
 =
-\delta_{ik}\delta_{j\ell}.
+\bigl\{(H,H),(H,V),(V,H),(V,V)\bigr\}.
 \]</span></p>
+<p>C’est exactement la liste des quatre résultats conjoints. Le produit cartésien répond à la question : <strong>quelles paires peut-on obtenir ?</strong></p>
+<p><strong>2. En mécanique quantique, chaque paire doit porter une amplitude.</strong></p>
+<p>Les espaces <span class="math inline">\(\mathcal H_A\)</span> et <span class="math inline">\(\mathcal H_B\)</span> ne sont pas seulement des ensembles : ce sont des espaces vectoriels. Nous voulons donc pouvoir former des combinaisons comme</p>
+<p><span class="math display">\[
+c_{HH}|HH\rangle+c_{HV}|HV\rangle+c_{VH}|VH\rangle+c_{VV}|VV\rangle.
+\]</span></p>
+<p>Le produit tensoriel est l’espace vectoriel construit à partir des paires, de façon à autoriser précisément ces combinaisons. À chaque paire de vecteurs <span class="math inline">\(|a\rangle\)</span> et <span class="math inline">\(|b\rangle\)</span>, il associe un <strong>tenseur simple</strong></p>
+<p><span class="math display">\[
+|a\rangle\otimes|b\rangle.
+\]</span></p>
+<p>Puis il autorise les sommes et les multiplications par des nombres complexes.</p>
+<p><strong>3. Le symbole <span class="math inline">\(\otimes\)</span> doit respecter les superpositions.</strong></p>
+<p>Il est linéaire dans chacun de ses deux facteurs :</p>
+<p><span class="math display">\[
+\bigl(\alpha|a\rangle+\beta|a'\rangle\bigr)\otimes|b\rangle
+=
+\alpha\bigl(|a\rangle\otimes|b\rangle\bigr)
++
+\beta\bigl(|a'\rangle\otimes|b\rangle\bigr),
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+|a\rangle\otimes\bigl(\gamma|b\rangle+\delta|b'\rangle\bigr)
+=
+\gamma\bigl(|a\rangle\otimes|b\rangle\bigr)
++
+\delta\bigl(|a\rangle\otimes|b'\rangle\bigr).
+\]</span></p>
+<p>Ces deux règles expliquent pourquoi</p>
+<p><span class="math display">\[
+(\alpha|H\rangle+\beta|V\rangle)\otimes
+(\gamma|H\rangle+\delta|V\rangle)
+\]</span></p>
+<p>se développe en quatre termes. Le produit tensoriel n’est donc pas une nouvelle multiplication mystérieuse : c’est la manière de transformer des paires en vecteurs, tout en conservant la linéarité des superpositions.</p>
+<p><strong>La phrase rigoureuse.</strong> On part d’un espace vectoriel libre dont les couples <span class="math inline">\((a,b)\)</span> sont des générateurs formels, puis on impose les relations de bilinéarité que nous venons d’écrire. Le quotient obtenu est le produit tensoriel. Cette construction garantit qu’il n’existe pas de relations supplémentaires cachées : toutes les égalités viennent de la linéarité dans le premier facteur, de la linéarité dans le second, et des règles usuelles des espaces vectoriels.</p>
+<p><strong>À ne pas confondre.</strong></p>
+<p>Le produit cartésien <span class="math inline">\(\mathcal H_A\times\mathcal H_B\)</span> contiendrait des couples <span class="math inline">\((|a\rangle,|b\rangle)\)</span> : un vecteur pour <span class="math inline">\(A\)</span> et un vecteur pour <span class="math inline">\(B\)</span>, rangés côte à côte. Le produit tensoriel contient des objets <span class="math inline">\(|a\rangle\otimes|b\rangle\)</span> et leurs superpositions : il porte des amplitudes sur les paires de résultats. Pour deux bases <span class="math inline">\((|e_i\rangle)\)</span> et <span class="math inline">\((|f_j\rangle)\)</span>, sa base naturelle est</p>
+<p><span class="math display">\[
+\bigl\{|e_i\rangle\otimes|f_j\rangle\bigr\}_{i,j}.
+\]</span></p>
+<p>Il y a donc autant de vecteurs de base que de couples d’indices : <span class="math inline">\(m\times n\)</span>.</p>
+<p>Pour les espaces vectoriels, le produit cartésien a une dimension <span class="math inline">\(m+n\)</span>, tandis que le produit tensoriel a une dimension <span class="math inline">\(m\times n\)</span>. Dans le cas de deux espaces de dimension <span class="math inline">\(2\)</span>, ces deux nombres valent par hasard <span class="math inline">\(4\)</span> ; ce sont pourtant des espaces construits différemment et leurs vecteurs n’ont pas le même sens.</p>
+<p><strong>En une phrase :</strong> le produit cartésien fournit les cases ; le produit tensoriel fournit l’espace vectoriel dans lequel ces cases peuvent recevoir des amplitudes et se superposer.</p>
+</div>
+</div>
+</div>
 </section>
 </section>
-<section id="deux-états-indépendants-donnent-un-état-produit" class="level1">
-<h1>2. Deux états indépendants donnent un état produit</h1>
-<p>Supposons que</p>
+<section id="quand-chacun-prépare-son-propre-état" class="level1">
+<h1>2. Quand chacun prépare son propre état</h1>
+<p>Commençons par le cas le plus facile à se représenter : <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span> sont préparés séparément. Supposons que</p>
 <p><span class="math display">\[
 |\psi\rangle_A
 =
-\alpha|H\rangle_A+\beta|V\rangle_A,
+\alpha|H\rangle_A+\beta|V\rangle_A
 \]</span></p>
+<p>et, indépendamment,</p>
 <p><span class="math display">\[
 |\phi\rangle_B
 =
 \gamma|H\rangle_B+\delta|V\rangle_B.
 \]</span></p>
-<p>L’état conjoint doit rester linéaire lorsque l’on modifie l’état de <span class="math inline">\(A\)</span> ou celui de <span class="math inline">\(B\)</span>. Cette exigence donne les relations</p>
+<p>L’état des deux photons est alors</p>
 <p><span class="math display">\[
-(\alpha|H\rangle+\beta|V\rangle)\otimes|\phi\rangle
-=
-\alpha|H\rangle\otimes|\phi\rangle
-+
-\beta|V\rangle\otimes|\phi\rangle,
+|\psi\rangle_A\otimes|\phi\rangle_B.
 \]</span></p>
-<p>et de même dans le second facteur. En développant,</p>
+<p>Le produit tensoriel se développe comme un produit ordinaire, tout en conservant l’ordre des kets :</p>
 <p><span class="math display">\[
 \boxed{
 \begin{aligned}
@@ -437,71 +479,38 @@ f(HH)+f(VH)
 <p>Un vecteur de cette forme est appelé <strong>état produit</strong>.</p>
 <p>Pour les deux photons préparés dans <span class="math inline">\(|D\rangle\)</span>,</p>
 <p><span class="math display">\[
+\begin{aligned}
 |D\rangle_A\otimes|D\rangle_B
-=
+&amp;=
+\frac{|H\rangle+|V\rangle}{\sqrt2}
+\otimes
+\frac{|H\rangle+|V\rangle}{\sqrt2}\\[3pt]
+&amp;=
 \frac12
 \left(
 |HH\rangle+|HV\rangle+|VH\rangle+|VV\rangle
 \right).
+\end{aligned}
 \]</span></p>
 <p>La règle de Born prévoit donc</p>
 <p><span class="math display">\[
 P(HH)=P(HV)=P(VH)=P(VV)=\frac14,
 \]</span></p>
-<p>en accord avec les comptages précédents.</p>
-<p>Plus généralement, un état produit donne, pour toute paire de mesures locales, des probabilités qui se factorisent :</p>
+<p>en accord avec les comptages de départ.</p>
+<p>Pour un état produit et des mesures effectuées séparément sur <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span>, les probabilités se factorisent :</p>
 <p><span class="math display">\[
 \boxed{
 P(i,j)=P_A(i)P_B(j).
 }
 \]</span></p>
-<p>Les résultats de <span class="math inline">\(A\)</span> et de <span class="math inline">\(B\)</span> sont alors statistiquement indépendants pour ces mesures locales.</p>
-<div class="callout callout-style-default callout-tip callout-titled" title="La bilinéarité explique les produits d’amplitudes">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Astuce</span>La bilinéarité explique les produits d’amplitudes
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>L’amplitude <span class="math inline">\(\alpha\gamma\)</span> de <span class="math inline">\(HH\)</span> n’est pas une convention ajoutée après coup. Elle découle du fait que les superpositions doivent rester linéaires séparément pour <span class="math inline">\(A\)</span> et pour <span class="math inline">\(B\)</span>. Le produit tensoriel est précisément la construction qui transforme cette dépendance bilinéaire en un vecteur d’un nouvel espace.</p>
-</div>
-</div>
-<section id="écriture-en-colonnes" class="level2">
-<h2 class="anchored" data-anchor-id="écriture-en-colonnes">2.1 Écriture en colonnes</h2>
-<p>Dans les bases choisies,</p>
-<p><span class="math display">\[
-|\psi\rangle_A
-\leftrightarrow
-\begin{pmatrix}\alpha\\\beta\end{pmatrix},
-\qquad
-|\phi\rangle_B
-\leftrightarrow
-\begin{pmatrix}\gamma\\\delta\end{pmatrix}.
-\]</span></p>
-<p>Leur état produit s’écrit</p>
-<p><span class="math display">\[
-\boxed{
-\begin{pmatrix}\alpha\\\beta\end{pmatrix}
-\otimes
-\begin{pmatrix}\gamma\\\delta\end{pmatrix}
-=
-\begin{pmatrix}
-\alpha\gamma\\
-\alpha\delta\\
-\beta\gamma\\
-\beta\delta
-\end{pmatrix}.
-}
-\]</span></p>
-<p>Cette opération sur les colonnes est le <strong>produit de Kronecker</strong>. Elle est la représentation matricielle du produit tensoriel après choix des bases et de leur ordre.</p>
+<p>Cette factorisation exprime l’indépendance des deux préparations.</p>
 </section>
-</section>
-<section id="létat-général-de-deux-systèmes" class="level1">
-<h1>3. L’état général de deux systèmes</h1>
-<p>Le produit tensoriel contient toutes les combinaisons linéaires des quatre vecteurs de base :</p>
+<section id="deux-formes-détat-dans-le-même-espace" class="level1">
+<h1>3. Deux formes d’état dans le même espace</h1>
+<p>Nous avons construit l’espace commun. Il contient tous les vecteurs qui peuvent décrire les deux photons. Commençons par le cas le plus large : un <strong>état général</strong>, sans supposer qu’il provient de deux préparations séparées. Nous verrons ensuite qu’un <strong>état produit</strong> n’est qu’un cas particulier de cet espace.</p>
+<section id="un-état-général-quatre-amplitudes-possibles" class="level2">
+<h2 class="anchored" data-anchor-id="un-état-général-quatre-amplitudes-possibles">3.1 Un état général : quatre amplitudes possibles</h2>
+<p>Le vecteur le plus général de l’espace commun s’écrit</p>
 <p><span class="math display">\[
 \boxed{
 |\Psi\rangle
@@ -512,473 +521,263 @@ c_{HH}|HH\rangle
 +c_{VV}|VV\rangle.
 }
 \]</span></p>
-<p>La normalisation impose</p>
+<p>Les quatre amplitudes sont complexes et la normalisation impose</p>
 <p><span class="math display">\[
 |c_{HH}|^2+|c_{HV}|^2+|c_{VH}|^2+|c_{VV}|^2=1.
 \]</span></p>
-<p>Dans la base ordonnée <span class="math inline">\((HH,HV,VH,VV)\)</span>,</p>
+<p>Dans la base <span class="math inline">\(H/V\)</span>, la règle de Born donne</p>
 <p><span class="math display">\[
-|\Psi\rangle
-\leftrightarrow
-\begin{pmatrix}
-c_{HH}\\c_{HV}\\c_{VH}\\c_{VV}
-\end{pmatrix}.
-\]</span></p>
-<p>La probabilité d’un résultat conjoint est</p>
-<p><span class="math display">\[
-\boxed{
 P(i,j)=|c_{ij}|^2.
-}
 \]</span></p>
-<p>Les probabilités locales sont obtenues en sommant sur le résultat que l’on ne regarde pas :</p>
-<p><span class="math display">\[
-\boxed{
-P_A(H)
-=
-|c_{HH}|^2+|c_{HV}|^2,
-}
-\]</span></p>
-<p><span class="math display">\[
-\boxed{
-P_B(H)
-=
-|c_{HH}|^2+|c_{VH}|^2.
-}
-\]</span></p>
-<p>Ces sommes sont les <strong>marginales</strong> de la distribution conjointe.</p>
-<div class="callout callout-style-default callout-important callout-titled" title="Quatre amplitudes ne signifient pas deux états séparés">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Quatre amplitudes ne signifient pas deux états séparés
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Pour un état produit, les quatre coefficients proviennent de deux paires d’amplitudes. Mais un vecteur général de <span class="math inline">\(\mathbb C^4\)</span> n’est pas nécessairement de cette forme. Le produit tensoriel est plus grand que l’ensemble des seuls états produits.</p>
-</div>
-</div>
+<p>Dire <strong>état général</strong> signifie seulement que nous ne faisons, pour l’instant, aucune hypothèse sur l’origine des quatre coefficients. Ils peuvent provenir de deux préparations séparées, ou d’une opération qui a mis les deux photons en relation.</p>
 </section>
-<section id="mesurer-le-tout-ou-une-seule-partie" class="level1">
-<h1>4. Mesurer le tout ou une seule partie</h1>
-<section id="un-résultat-conjoint" class="level2">
-<h2 class="anchored" data-anchor-id="un-résultat-conjoint">4.1 Un résultat conjoint</h2>
-<p>Le résultat <span class="math inline">\(HV\)</span> est représenté par le projecteur</p>
+<section id="un-état-produit-deux-préparations-qui-se-combinent" class="level2">
+<h2 class="anchored" data-anchor-id="un-état-produit-deux-préparations-qui-se-combinent">3.2 Un état produit : deux préparations qui se combinent</h2>
+<p>Dans la section précédente, nous avons préparé séparément un état <span class="math inline">\(|\psi\rangle_A\)</span> et un état <span class="math inline">\(|\phi\rangle_B\)</span>. Le mot <strong>produit</strong> signifie que l’état commun garde cette construction :</p>
 <p><span class="math display">\[
-P_{HV}
+|\Psi_{\mathrm{prod}}\rangle
 =
-|HV\rangle\langle HV|
-=
-(|H\rangle\langle H|)_A
-\otimes
-(|V\rangle\langle V|)_B.
+|\psi\rangle_A\otimes|\phi\rangle_B.
 \]</span></p>
-<p>La règle de Born donne</p>
+<p>Si</p>
 <p><span class="math display">\[
-\langle\Psi|P_{HV}|\Psi\rangle
-=
-|c_{HV}|^2.
-\]</span></p>
-</section>
-<section id="mesurer-seulement-a" class="level2">
-<h2 class="anchored" data-anchor-id="mesurer-seulement-a">4.2 Mesurer seulement <span class="math inline">\(A\)</span></h2>
-<p>Demander « <span class="math inline">\(A\)</span> donne-t-il <span class="math inline">\(H\)</span> ? » sans imposer le résultat de <span class="math inline">\(B\)</span> correspond au projecteur</p>
-<p><span class="math display">\[
-\boxed{
-P_H^{(A)}
-=
-|H\rangle\langle H|_A\otimes I_B.
-}
-\]</span></p>
-<p>Comme</p>
-<p><span class="math display">\[
-I_B
-=
-|H\rangle\langle H|_B
-+|V\rangle\langle V|_B,
-\]</span></p>
-<p>nous retrouvons</p>
-<p><span class="math display">\[
-P_H^{(A)}
-=
-P_{HH}+P_{HV}.
-\]</span></p>
-<p>Le facteur identité signifie simplement : « tous les résultats de <span class="math inline">\(B\)</span> sont acceptés ».</p>
-</section>
-<section id="si-le-résultat-est-connu" class="level2">
-<h2 class="anchored" data-anchor-id="si-le-résultat-est-connu">4.3 Si le résultat est connu</h2>
-<p>Si la mesure de <span class="math inline">\(A\)</span> donne <span class="math inline">\(H\)</span>, le vecteur projeté est</p>
-<p><span class="math display">\[
-(P_H^{(A)})|\Psi\rangle
-=
-c_{HH}|HH\rangle+c_{HV}|HV\rangle.
-\]</span></p>
-<p>Après normalisation,</p>
-<p><span class="math display">\[
-\boxed{
-|\Psi_{A=H}\rangle
-=
-\frac{
-c_{HH}|HH\rangle+c_{HV}|HV\rangle
-}{
-\sqrt{|c_{HH}|^2+|c_{HV}|^2}
-}.
-}
-\]</span></p>
-<p>Cette description est conditionnelle au résultat effectivement obtenu. Le carnet suivant distinguera soigneusement ce cas de celui où le résultat de <span class="math inline">\(A\)</span> n’est pas connu.</p>
-</section>
-</section>
-<section id="agir-sur-un-seul-système" class="level1">
-<h1>5. Agir sur un seul système</h1>
-<p>Si <span class="math inline">\(M_A\)</span> agit sur <span class="math inline">\(\mathcal H_A\)</span>, son action sur le système composé est</p>
-<p><span class="math display">\[
-\boxed{
-M_A\otimes I_B.
-}
-\]</span></p>
-<p>Sur un vecteur produit,</p>
-<p><span class="math display">\[
-(M_A\otimes I_B)
-(|a\rangle_A\otimes|b\rangle_B)
-=
-M_A|a\rangle_A\otimes|b\rangle_B.
-\]</span></p>
-<p>Le second facteur ne change pas. De même, une opération sur <span class="math inline">\(B\)</span> s’écrit</p>
-<p><span class="math display">\[
-I_A\otimes M_B.
-\]</span></p>
-<p><img src="assets/local-operators.svg" class="img-fluid" style="width:88.0%" data-fig-cap="Un opérateur local ne modifie qu’un seul indice de la base produit. Le facteur identité conserve l’autre système." alt="Les quatre états de base sont rangés sur une grille. X tensoriel I échange les lignes, tandis que I tensoriel X échange les colonnes."></p>
-<p>Par exemple,</p>
-<p><span class="math display">\[
-(X\otimes I)|HH\rangle=|VH\rangle,
-\]</span></p>
-<p>alors que</p>
-<p><span class="math display">\[
-(I\otimes X)|HH\rangle=|HV\rangle.
-\]</span></p>
-<p>Les opérations portant sur deux facteurs distincts commutent :</p>
-<p><span class="math display">\[
-\boxed{
-[M_A\otimes I,I\otimes M_B]=0.
-}
-\]</span></p>
-<p>Deux rotations locales sont décrites par</p>
-<p><span class="math display">\[
-U_A\otimes U_B.
-\]</span></p>
-<p>Elles transforment un état produit en un autre état produit :</p>
-<p>$$ (U_AU_B) (|_A|_B) = U_A|_A U_B|_B.</p>
-</section>
-<section id="deux-systèmes-qui-ninteragissent-pas" class="level1">
-<h1>6. Deux systèmes qui n’interagissent pas</h1>
-<p>Soient <span class="math inline">\(H_A\)</span> et <span class="math inline">\(H_B\)</span> les Hamiltoniens des deux systèmes. En l’absence d’interaction, l’Hamiltonien total est</p>
-<p><span class="math display">\[
-\boxed{
-H_0
-=
-H_A\otimes I_B
-+
-I_A\otimes H_B.
-}
-\]</span></p>
-<p>Cette somme exprime une propriété simple : les énergies s’additionnent. Si</p>
-<p><span class="math display">\[
-H_A|a_i\rangle=E_i^{(A)}|a_i\rangle,
+|\psi\rangle_A=\alpha|H\rangle_A+\beta|V\rangle_A,
 \qquad
-H_B|b_j\rangle=E_j^{(B)}|b_j\rangle,
+|\phi\rangle_B=\gamma|H\rangle_B+\delta|V\rangle_B,
 \]</span></p>
-<p>alors</p>
+<p>alors les quatre amplitudes ne sont pas choisies librement :</p>
 <p><span class="math display">\[
-H_0|a_ib_j\rangle
-=
-\left(
-E_i^{(A)}+E_j^{(B)}
-\right)|a_ib_j\rangle.
+\begin{aligned}
+c_{HH}&amp;=\alpha\gamma,
+&amp;c_{HV}&amp;=\alpha\delta,\\
+c_{VH}&amp;=\beta\gamma,
+&amp;c_{VV}&amp;=\beta\delta.
+\end{aligned}
 \]</span></p>
-<p>Les deux termes de <span class="math inline">\(H_0\)</span> commutent. L’évolution se factorise donc :</p>
+<p>Prenons l’exemple déjà rencontré,</p>
 <p><span class="math display">\[
-\boxed{
-U_0(t)
-=
-U_A(t)\otimes U_B(t).
-}
-\]</span></p>
-<p>Si l’état initial est produit, il le reste :</p>
-<p><span class="math display">\[
-|\Psi(t)\rangle
-=
-U_A(t)|\psi(0)\rangle_A
-\otimes
-U_B(t)|\phi(0)\rangle_B.
-\]</span></p>
-<p>Des évolutions locales peuvent modifier toutes les amplitudes visibles dans une base, mais elles ne créent pas de lien irréductible entre les deux facteurs.</p>
-</section>
-<section id="une-interaction-relie-les-deux-systèmes" class="level1">
-<h1>7. Une interaction relie les deux systèmes</h1>
-<p>Lorsque les systèmes s’influencent, il faut ajouter un terme qui agit réellement sur la paire :</p>
-<p><span class="math display">\[
-\boxed{
-H
-=
-H_A\otimes I
-+
-I\otimes H_B
-+
-H_{\mathrm{int}}.
-}
-\]</span></p>
-<p>Considérons une interaction qui échange une excitation :</p>
-<p><span class="math display">\[
-H_{\mathrm{ex}}
-=
-\hbar g
-\left(
-|01\rangle\langle10|
-+
-|10\rangle\langle01|
-\right).
-\]</span></p>
-<p>Nous employons ici les étiquettes</p>
-<p><span class="math display">\[
-|0\rangle\equiv|H\rangle,
-\qquad
-|1\rangle\equiv|V\rangle.
-\]</span></p>
-<p>Dans le sous-espace engendré par <span class="math inline">\(|10\rangle\)</span> et <span class="math inline">\(|01\rangle\)</span>, le Hamiltonien est simplement</p>
-<p><span class="math display">\[
-H_{\mathrm{ex}}
-=
-\hbar g
-\begin{pmatrix}
-0&amp;1\\
-1&amp;0
-\end{pmatrix}.
-\]</span></p>
-<p>Le calcul est donc le même que pour les oscillations à deux états du carnet précédent. À partir de <span class="math inline">\(|10\rangle\)</span>,</p>
-<p><span class="math display">\[
-\boxed{
-|\Psi(t)\rangle
-=
-\cos(gt)|10\rangle
--i\sin(gt)|01\rangle.
-}
-\]</span></p>
-<p>À l’instant</p>
-<p><span class="math display">\[
-t=\frac{\pi}{4g},
-\]</span></p>
-<p>l’état vaut</p>
-<p><span class="math display">\[
-|\Psi\rangle
-=
-\frac{|10\rangle-i|01\rangle}{\sqrt2}.
-\]</span></p>
-<p>Il ne décrit plus une excitation attribuable à un système déterminé : les deux possibilités appartiennent au même état cohérent.</p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Le formalisme nouveau réutilise l’ancien">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Astuce</span>Le formalisme nouveau réutilise l’ancien
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>L’échange se déroule dans le sous-espace à deux dimensions engendré par <span class="math inline">\(|10\rangle\)</span> et <span class="math inline">\(|01\rangle\)</span>. Les oscillations de Rabi du carnet 03 réapparaissent donc à l’intérieur d’un espace composé de dimension quatre.</p>
-</div>
-</div>
-</section>
-<section id="une-opération-contrôlée" class="level1">
-<h1>8. Une opération contrôlée</h1>
-<p>Une autre manière de coupler les systèmes consiste à faire dépendre l’action sur <span class="math inline">\(B\)</span> de l’état de <span class="math inline">\(A\)</span>.</p>
-<p>La porte CNOT laisse <span class="math inline">\(B\)</span> inchangé si <span class="math inline">\(A=0\)</span> et échange <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span> si <span class="math inline">\(A=1\)</span> :</p>
-<p><span class="math display">\[
-|00\rangle\mapsto|00\rangle,
-\qquad
-|01\rangle\mapsto|01\rangle,
-\]</span></p>
-<p><span class="math display">\[
-|10\rangle\mapsto|11\rangle,
-\qquad
-|11\rangle\mapsto|10\rangle.
-\]</span></p>
-<p>Son opérateur est</p>
-<p><span class="math display">\[
-\boxed{
-U_{\mathrm{CNOT}}
-=
-|0\rangle\langle0|\otimes I
-+
-|1\rangle\langle1|\otimes X.
-}
-\]</span></p>
-<p>Partons de <span class="math inline">\(|00\rangle\)</span>. Une porte de Hadamard, étiquetée <span class="math inline">\(H\)</span> sur le circuit, transforme <span class="math inline">\(|0\rangle\)</span> en</p>
-<p><span class="math display">\[
-|+\rangle
-=
-\frac{|0\rangle+|1\rangle}{\sqrt2}.
-\]</span></p>
-<p>Appliquée au premier système, elle prépare</p>
-<p><span class="math display">\[
-(H\otimes I)|00\rangle
-=
-\frac{|00\rangle+|10\rangle}{\sqrt2}.
-\]</span></p>
-<p>La CNOT agit ensuite différemment sur les deux composantes :</p>
-<p><span class="math display">\[
-\boxed{
-U_{\mathrm{CNOT}}
-\frac{|00\rangle+|10\rangle}{\sqrt2}
-=
-\frac{|00\rangle+|11\rangle}{\sqrt2}
-\equiv|\Phi^+\rangle.
-}
-\]</span></p>
-<p><img src="assets/cnot-bell.svg" class="img-fluid" style="width:88.0%" data-fig-cap="Une opération locale crée d’abord une superposition. L’opération contrôlée transforme ensuite cette superposition en un état conjoint qui ne se factorise plus." alt="Deux lignes de circuit commencent dans l’état zéro. Une porte de Hadamard agit sur le premier système, puis une porte contrôlée relie les deux lignes. La sortie est l’état Phi plus."></p>
-</section>
-<section id="tous-les-états-conjoints-ne-sont-pas-des-produits" class="level1">
-<h1>9. Tous les états conjoints ne sont pas des produits</h1>
-<section id="un-test-simple-pour-deux-qubits" class="level2">
-<h2 class="anchored" data-anchor-id="un-test-simple-pour-deux-qubits">9.1 Un test simple pour deux qubits</h2>
-<p>Pour un état général</p>
-<p><span class="math display">\[
-|\Psi\rangle
-=
-c_{00}|00\rangle
-+c_{01}|01\rangle
-+c_{10}|10\rangle
-+c_{11}|11\rangle,
-\]</span></p>
-<p>rangeons les coefficients dans la matrice</p>
-<p><span class="math display">\[
-C
-=
-\begin{pmatrix}
-c_{00}&amp;c_{01}\\
-c_{10}&amp;c_{11}
-\end{pmatrix}.
-\]</span></p>
-<p>Si l’état est produit,</p>
-<p><span class="math display">\[
-|\Psi\rangle
-=
-(\alpha|0\rangle+\beta|1\rangle)
-\otimes
-(\gamma|0\rangle+\delta|1\rangle),
-\]</span></p>
-<p>alors</p>
-<p><span class="math display">\[
-C
-=
-\begin{pmatrix}\alpha\\\beta\end{pmatrix}
-\begin{pmatrix}\gamma&amp;\delta\end{pmatrix}.
-\]</span></p>
-<p>La matrice est de rang <span class="math inline">\(1\)</span>, donc</p>
-<p><span class="math display">\[
-\boxed{
-c_{00}c_{11}-c_{01}c_{10}=0.
-}
-\]</span></p>
-<p>Réciproquement, pour une matrice <span class="math inline">\(2\times2\)</span> non nulle, un déterminant nul permet une telle factorisation.</p>
-</section>
-<section id="deux-pièges-utiles" class="level2">
-<h2 class="anchored" data-anchor-id="deux-pièges-utiles">9.2 Deux pièges utiles</h2>
-<p>L’état</p>
-<p><span class="math display">\[
-|+\rangle_A|+\rangle_B
+|D\rangle_A\otimes|D\rangle_B
 =
 \frac12
 \left(
-|00\rangle+|01\rangle+|10\rangle+|11\rangle
-\right)
+|HH\rangle+|HV\rangle+|VH\rangle+|VV\rangle
+\right).
 \]</span></p>
-<p>contient quatre termes, mais il est manifestement produit. Le nombre de termes dépend de la base et ne constitue pas un critère.</p>
-<p>À l’inverse, pour</p>
+<p>Les quatre amplitudes valent <span class="math inline">\(1/2\)</span> parce qu’elles ont toutes la même origine :</p>
+<p><span class="math display">\[
+\frac1{\sqrt2}\times\frac1{\sqrt2}=\frac12.
+\]</span></p>
+<p>On peut donc retrouver l’état commun en donnant une recette à <span class="math inline">\(A\)</span> et une recette à <span class="math inline">\(B\)</span>, puis en les combinant.</p>
+</section>
+<section id="un-état-général-qui-ne-peut-pas-être-un-produit" class="level2">
+<h2 class="anchored" data-anchor-id="un-état-général-qui-ne-peut-pas-être-un-produit">3.3 Un état général qui ne peut pas être un produit</h2>
+<p>Considérons maintenant</p>
 <p><span class="math display">\[
 |\Phi^+\rangle
 =
-\frac{|00\rangle+|11\rangle}{\sqrt2},
+\frac{|HH\rangle+|VV\rangle}{\sqrt2}.
 \]</span></p>
-<p>nous avons</p>
+<p>Ses coefficients dans la base <span class="math inline">\((HH,HV,VH,VV)\)</span> sont donc</p>
 <p><span class="math display">\[
-C_{\Phi^+}
+\left(\frac1{\sqrt2},\,0,\,0,\,\frac1{\sqrt2}\right).
+\]</span></p>
+<p>Cet état appartient bien à l’espace commun : c’est une superposition de deux des quatre vecteurs de base. Mais peut-on le reconstruire à partir d’un état de <span class="math inline">\(A\)</span> et d’un état de <span class="math inline">\(B\)</span> ?</p>
+<p>Supposons que ce soit possible :</p>
+<p><span class="math display">\[
+|\Phi^+\rangle
 =
-\frac1{\sqrt2}
-\begin{pmatrix}
-1&amp;0\\
-0&amp;1
-\end{pmatrix},
+(\alpha|H\rangle+\beta|V\rangle)_A
+\otimes
+(\gamma|H\rangle+\delta|V\rangle)_B.
 \]</span></p>
-<p>et</p>
+<p>En développant puis en identifiant terme à terme les coefficients, on devrait avoir</p>
 <p><span class="math display">\[
-\det C_{\Phi^+}=\frac12\neq0.
+\begin{aligned}
+\alpha\gamma&amp;=\frac1{\sqrt2},
+&amp;\alpha\delta&amp;=0,\\
+\beta\gamma&amp;=0,
+&amp;\beta\delta&amp;=\frac1{\sqrt2}.
+\end{aligned}
 \]</span></p>
-<p>Aucun ket de <span class="math inline">\(A\)</span> et aucun ket de <span class="math inline">\(B\)</span> ne peuvent donc être multipliés pour donner <span class="math inline">\(|\Phi^+\rangle\)</span>.</p>
-<div class="callout callout-style-default callout-important callout-titled" title="Le point nouveau">
+<p>La première égalité impose <span class="math inline">\(\alpha\neq0\)</span> et <span class="math inline">\(\gamma\neq0\)</span>. La quatrième impose <span class="math inline">\(\beta\neq0\)</span> et <span class="math inline">\(\delta\neq0\)</span>. Les quatre nombres <span class="math inline">\(\alpha,\beta,\gamma,\delta\)</span> sont donc non nuls. On aurait alors nécessairement</p>
+<p><span class="math display">\[
+\alpha\delta\neq0
+\qquad\text{et}\qquad
+\beta\gamma\neq0,
+\]</span></p>
+<p>en contradiction avec les deuxième et troisième égalités.</p>
+<p>L’hypothèse de départ est donc impossible : <span class="math inline">\(|\Phi^+\rangle\)</span> est un état <strong>non factorisable</strong>.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="La distinction à retenir">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Le point nouveau
+<span class="screen-reader-only">Important</span>La distinction à retenir
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Le produit tensoriel est engendré par des vecteurs produits, mais tous ses vecteurs ne sont pas eux-mêmes des produits. Les états purs non factorisables sont appelés <strong>intriqués</strong>. Le prochain carnet étudiera leurs conséquences expérimentales.</p>
+<p>Un <strong>état général</strong> est n’importe quel vecteur de <span class="math inline">\(\mathcal H_A\otimes\mathcal H_B\)</span>. Un <strong>état produit</strong> est un état général particulier qui peut s’écrire <span class="math inline">\(|\psi\rangle_A\otimes|\phi\rangle_B\)</span>. Tous les états produits sont généraux ; tous les états généraux ne sont pas produits.</p>
+<p>Nous appellerons simplement <strong>état non factorisable</strong> un état général qui ne peut pas s’écrire comme un produit de deux états individuels.</p>
 </div>
 </div>
 </section>
 </section>
-<section id="plus-de-deux-systèmes" class="level1">
-<h1>10. Plus de deux systèmes</h1>
-<p>Pour trois systèmes,</p>
+<section id="une-interaction-entre-les-photons-peut-créer-un-état-non-factorisable" class="level1">
+<h1>4. Une interaction entre les photons peut créer un état non factorisable</h1>
+<p>Avant de construire cette interaction, retenons une seule idée. Notons <span class="math inline">\(U_A\)</span> et <span class="math inline">\(U_B\)</span> les transformations appliquées séparément aux deux photons. Alors</p>
 <p><span class="math display">\[
-\mathcal H_{ABC}
+(U_A\otimes U_B)
+\bigl(|\psi\rangle_A\otimes|\phi\rangle_B\bigr)
 =
-\mathcal H_A\otimes
-\mathcal H_B\otimes
-\mathcal H_C.
+U_A|\psi\rangle_A\otimes U_B|\phi\rangle_B.
 \]</span></p>
-<p>Pour <span class="math inline">\(N\)</span> qubits,</p>
+<p>Une évolution indépendante conserve donc la forme produit. Pour en sortir, il faut une interaction : un dispositif qui traite le photon <span class="math inline">\(B\)</span> différemment selon la polarisation du photon <span class="math inline">\(A\)</span>.</p>
+<p>Imaginons le dispositif idéal suivant :</p>
+<ul>
+<li>si <span class="math inline">\(A\)</span> est polarisé horizontalement, <span class="math inline">\(B\)</span> ne change pas ;</li>
+<li>si <span class="math inline">\(A\)</span> est polarisé verticalement, le dispositif échange <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> pour <span class="math inline">\(B\)</span>.</li>
+</ul>
+<p>Nous noterons cette opération contrôlée <span class="math inline">\(\mathcal C\)</span>. Le mot « contrôlée » résume une interaction physique : il ne signifie pas que le photon <span class="math inline">\(A\)</span> envoie un signal classique à <span class="math inline">\(B\)</span>. Sur les quatre polarisations conjointes, elle agit ainsi :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal C|HH\rangle&amp;=|HH\rangle,
+&amp;\mathcal C|HV\rangle&amp;=|HV\rangle,\\
+\mathcal C|VH\rangle&amp;=|VV\rangle,
+&amp;\mathcal C|VV\rangle&amp;=|VH\rangle.
+\end{aligned}
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Du modèle idéal au laboratoire">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Du modèle idéal au laboratoire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L’opération contrôlée <span class="math inline">\(\mathcal C\)</span> sert ici à isoler le mécanisme logique : une interaction peut transformer deux préparations séparées en un état commun non factorisable. Une source photonique réelle produit plus directement une superposition des possibilités <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> à l’aide de cristaux non linéaires.</p>
+<p>Le carnet suivant partira de cette source réelle, de ses analyseurs orientables et de ses compteurs de coïncidences. Nous pourrons alors demander expérimentalement ce qui distingue la superposition d’un simple tirage au hasard entre <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>.</p>
+</div>
+</div>
+<p>Préparons d’abord séparément <span class="math inline">\(A\)</span> dans la polarisation diagonale et <span class="math inline">\(B\)</span> dans la polarisation horizontale :</p>
+<p><span class="math display">\[
+|D\rangle_A\otimes|H\rangle_B
+=
+\frac{|HH\rangle+|VH\rangle}{\sqrt2}.
+\]</span></p>
+<p>L’interaction traite séparément les deux composantes :</p>
+<p><span class="math display">\[
+|HH\rangle\longmapsto|HH\rangle,
+\qquad
+|VH\rangle\longmapsto|VV\rangle.
+\]</span></p>
+<p>Par linéarité,</p>
 <p><span class="math display">\[
 \boxed{
-\mathcal H_N
+\mathcal C\left(
+\frac{|HH\rangle+|VH\rangle}{\sqrt2}
+\right)
 =
-(\mathbb C^2)^{\otimes N},
-\qquad
-\dim\mathcal H_N=2^N.
+\frac{|HH\rangle+|VV\rangle}{\sqrt2}
+=|\Phi^+\rangle.
 }
 \]</span></p>
-<p>Un état général s’écrit</p>
+<p><img src="assets/cnot-bell.svg" class="img-fluid" style="width:88.0%" data-fig-cap="Une interaction conditionnelle transforme deux préparations séparées en un état commun non factorisable." alt="Deux photons A et B sont préparés séparément. A est dans une superposition des polarisations H et V, B est horizontal. Une interaction conditionnelle laisse B inchangé si A est H et échange H et V pour B si A est V. La sortie est la superposition des états HH et VV."></p>
+<p>La preuve de la section 3 nous garantit que cet état ne peut pas être reconstruit à partir d’une recette pour <span class="math inline">\(A\)</span> et d’une recette pour <span class="math inline">\(B\)</span>. C’est le geste physique essentiel : une interaction corrèle les deux branches de la superposition.</p>
+<p>Dans la base <span class="math inline">\(H/V\)</span>, on observe seulement</p>
 <p><span class="math display">\[
-|\Psi\rangle
-=
-\sum_{x\in\{0,1\}^N}
-c_x|x\rangle,
+P(HH)=P(VV)=\frac12,
 \qquad
-\sum_x|c_x|^2=1.
+P(HV)=P(VH)=0.
 \]</span></p>
-<p>La croissance de <span class="math inline">\(2^N\)</span> rend la description classique d’un état générique rapidement difficile. Elle ne signifie cependant pas qu’une mesure fournit simultanément les <span class="math inline">\(2^N\)</span> amplitudes : chaque mesure donne un résultat, et il faut répéter l’expérience pour reconstruire des probabilités.</p>
+<p>Dans cette base unique, une autre source pourrait donner au hasard <span class="math inline">\(HH\)</span> ou <span class="math inline">\(VV\)</span> et reproduire exactement les mêmes fréquences. Le prochain carnet commencera par cette ambiguïté expérimentale, puis tournera réellement les analyseurs pour la lever.</p>
+</section>
+<section id="le-petit-réflexe-à-garder" class="level1">
+<h1>5. Le petit réflexe à garder</h1>
+<p>Devant une situation composée, quatre questions suffisent pour organiser le calcul :</p>
+<ol type="1">
+<li><p><strong>Quels sont les sous-systèmes ?</strong> Identifier <span class="math inline">\(\mathcal H_A\)</span>, <span class="math inline">\(\mathcal H_B\)</span>, etc.</p></li>
+<li><p><strong>Quel ordre choisit-on ?</strong> Fixer une base comme <span class="math inline">\((HH,HV,VH,VV)\)</span> et ne plus changer l’ordre silencieusement.</p></li>
+<li><p><strong>L’état est-il préparé séparément ?</strong> Si oui, commencer par un état produit et le développer.</p></li>
+<li><p><strong>Une interaction relie-t-elle les systèmes ?</strong> Une évolution séparée conserve la forme produit ; une interaction peut en sortir.</p></li>
+</ol>
 </section>
 <section id="exercices" class="level1">
-<h1>11. Exercices</h1>
+<h1>6. Exercices</h1>
 <section id="exercice-1-développer-un-état-produit" class="level2">
 <h2 class="anchored" data-anchor-id="exercice-1-développer-un-état-produit">Exercice 1 — Développer un état produit</h2>
 <p>On prépare</p>
 <p><span class="math display">\[
 |u\rangle_A
 =
-\frac{|0\rangle_A+i|1\rangle_A}{\sqrt2},
+\frac{|H\rangle_A+i|V\rangle_A}{\sqrt2},
 \qquad
 |v\rangle_B
 =
-\frac{2|0\rangle_B-|1\rangle_B}{\sqrt5}.
+\frac{2|H\rangle_B-|V\rangle_B}{\sqrt5}.
 \]</span></p>
 <ol type="1">
-<li>Développer <span class="math inline">\(|u\rangle_A\otimes|v\rangle_B\)</span> dans la base <span class="math inline">\((00,01,10,11)\)</span>.</li>
-<li>Donner sa colonne.</li>
-<li>Vérifier sa normalisation.</li>
+<li>Développer <span class="math inline">\(|u\rangle_A\otimes|v\rangle_B\)</span> dans la base <span class="math inline">\((HH,HV,VH,VV)\)</span>.</li>
+<li>Calculer les quatre probabilités de mesure dans la base <span class="math inline">\(H/V\)</span>.</li>
+<li>Vérifier la normalisation.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La distributivité donne</p>
+<p><span class="math display">\[
+|u\rangle\otimes|v\rangle
+=
+\frac1{\sqrt{10}}
+\left(
+2|HH\rangle-|HV\rangle
++2i|VH\rangle-i|VV\rangle
+\right).
+\]</span></p>
+<p>Les probabilités correspondantes sont</p>
+<p><span class="math display">\[
+P(HH)=\frac4{10},
+\quad
+P(HV)=\frac1{10},
+\quad
+P(VH)=\frac4{10},
+\quad
+P(VV)=\frac1{10}.
+\]</span></p>
+<p>Sa norme au carré vaut</p>
+<p><span class="math display">\[
+\frac{4+1+4+1}{10}=1.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-lire-des-probabilités-conjointes-et-locales" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-lire-des-probabilités-conjointes-et-locales">Exercice 2 — Lire des probabilités conjointes et locales</h2>
+<p>Soit</p>
+<p><span class="math display">\[
+|\Psi\rangle
+=
+\frac1{\sqrt{10}}
+\left(
+|HH\rangle+2|HV\rangle+2|VH\rangle+|VV\rangle
+\right).
+\]</span></p>
+<ol type="1">
+<li>Calculer les quatre probabilités conjointes.</li>
+<li>Calculer <span class="math inline">\(P_A(H)\)</span> et <span class="math inline">\(P_B(V)\)</span>.</li>
+<li>Les résultats <span class="math inline">\(A=H\)</span> et <span class="math inline">\(B=V\)</span> sont-ils statistiquement indépendants ?</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
@@ -992,46 +791,48 @@ c_x|x\rangle,
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La bilinéarité donne</p>
+<p>Les probabilités conjointes sont</p>
 <p><span class="math display">\[
-|u\rangle\otimes|v\rangle
-=
-\frac1{\sqrt{10}}
-\left(
-2|00\rangle-|01\rangle
-+2i|10\rangle-i|11\rangle
-\right).
+P(HH)=\frac1{10},
+\quad
+P(HV)=\frac4{10},
+\quad
+P(VH)=\frac4{10},
+\quad
+P(VV)=\frac1{10}.
 \]</span></p>
-<p>Sa colonne est</p>
+<p>Ainsi,</p>
 <p><span class="math display">\[
-\frac1{\sqrt{10}}
-\begin{pmatrix}
-2\\-1\\2i\\-i
-\end{pmatrix},
+P_A(H)=P(HH)+P(HV)=\frac12,
 \]</span></p>
-<p>et sa norme au carré vaut</p>
+<p>et</p>
 <p><span class="math display">\[
-\frac{4+1+4+1}{10}=1.
+P_B(V)=P(HV)+P(VV)=\frac12.
 \]</span></p>
+<p>Si les deux événements étaient indépendants, on aurait</p>
+<p><span class="math display">\[
+P(H,V)=P_A(H)P_B(V)=\frac14.
+\]</span></p>
+<p>Or</p>
+<p><span class="math display">\[
+P(H,V)=\frac4{10}.
+\]</span></p>
+<p>Ils ne sont donc pas indépendants.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercice-2-lire-des-probabilités-conjointes" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-2-lire-des-probabilités-conjointes">Exercice 2 — Lire des probabilités conjointes</h2>
-<p>Soit</p>
+<section id="exercice-3-une-interaction-contrôlée-produit-elle-toujours-un-état-non-factorisable" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-une-interaction-contrôlée-produit-elle-toujours-un-état-non-factorisable">Exercice 3 — Une interaction contrôlée produit-elle toujours un état non factorisable ?</h2>
+<p>On reprend l’opération contrôlée de la section 4 : si <span class="math inline">\(A\)</span> est vertical, elle échange <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> pour <span class="math inline">\(B\)</span> ; si <span class="math inline">\(A\)</span> est horizontal, elle ne change rien.</p>
+<p>Appliquer cette opération à</p>
 <p><span class="math display">\[
-|\Psi\rangle
-=
-\frac1{\sqrt{10}}
-\left(
-|00\rangle+2|01\rangle+2|10\rangle+|11\rangle
-\right).
+(\alpha|H\rangle+\beta|V\rangle)_A\otimes|H\rangle_B.
 \]</span></p>
 <ol type="1">
-<li>Calculer les quatre probabilités conjointes.</li>
-<li>Calculer <span class="math inline">\(P_A(0)\)</span> et <span class="math inline">\(P_B(1)\)</span>.</li>
-<li>Donner l’état conditionnel si la mesure de <span class="math inline">\(A\)</span> produit <span class="math inline">\(0\)</span>.</li>
+<li>Donner l’état final.</li>
+<li>Montrer qu’il reste produit si <span class="math inline">\(\alpha=0\)</span> ou <span class="math inline">\(\beta=0\)</span>.</li>
+<li>Expliquer pourquoi il est non factorisable lorsque <span class="math inline">\(\alpha\beta\neq0\)</span>.</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
@@ -1045,251 +846,24 @@ c_x|x\rangle,
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Les probabilités sont</p>
-<p><span class="math display">\[
-P(00)=\frac1{10},
-\quad
-P(01)=\frac4{10},
-\quad
-P(10)=\frac4{10},
-\quad
-P(11)=\frac1{10}.
-\]</span></p>
-<p>Ainsi,</p>
-<p><span class="math display">\[
-P_A(0)=P(00)+P(01)=\frac12,
-\]</span></p>
-<p><span class="math display">\[
-P_B(1)=P(01)+P(11)=\frac12.
-\]</span></p>
-<p>Après le résultat <span class="math inline">\(A=0\)</span>, l’état normalisé est</p>
-<p><span class="math display">\[
-\frac{|00\rangle+2|01\rangle}{\sqrt5}
-=
-|0\rangle_A
-\otimes
-\frac{|0\rangle_B+2|1\rangle_B}{\sqrt5}.
-\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-3-opérateurs-locaux" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-3-opérateurs-locaux">Exercice 3 — Opérateurs locaux</h2>
-<ol type="1">
-<li>Écrire les matrices de <span class="math inline">\(X\otimes I\)</span> et <span class="math inline">\(I\otimes X\)</span> dans la base <span class="math inline">\((00,01,10,11)\)</span>.</li>
-<li>Vérifier qu’elles commutent.</li>
-<li>Déterminer leur action sur <span class="math inline">\(|01\rangle\)</span>.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Nous obtenons</p>
-<p><span class="math display">\[
-X\otimes I
-=
-\begin{pmatrix}
-0&amp;0&amp;1&amp;0\\
-0&amp;0&amp;0&amp;1\\
-1&amp;0&amp;0&amp;0\\
-0&amp;1&amp;0&amp;0
-\end{pmatrix},
-\]</span></p>
-<p><span class="math display">\[
-I\otimes X
-=
-\begin{pmatrix}
-0&amp;1&amp;0&amp;0\\
-1&amp;0&amp;0&amp;0\\
-0&amp;0&amp;0&amp;1\\
-0&amp;0&amp;1&amp;0
-\end{pmatrix}.
-\]</span></p>
-<p>Comme elles agissent sur des facteurs différents,</p>
-<p><span class="math display">\[
-[X\otimes I,I\otimes X]=0.
-\]</span></p>
-<p>Enfin,</p>
-<p><span class="math display">\[
-(X\otimes I)|01\rangle=|11\rangle,
-\qquad
-(I\otimes X)|01\rangle=|00\rangle.
-\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-4-énergies-de-deux-systèmes-indépendants" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-4-énergies-de-deux-systèmes-indépendants">Exercice 4 — Énergies de deux systèmes indépendants</h2>
-<p>On considère</p>
-<p><span class="math display">\[
-H_A
-=
-\begin{pmatrix}0&amp;0\\0&amp;\varepsilon_A\end{pmatrix},
-\qquad
-H_B
-=
-\begin{pmatrix}0&amp;0\\0&amp;\varepsilon_B\end{pmatrix}.
-\]</span></p>
-<p>Construire</p>
-<p><span class="math display">\[
-H_0=H_A\otimes I+I\otimes H_B
-\]</span></p>
-<p>et donner ses quatre valeurs propres.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Dans la base produit,</p>
-<p><span class="math display">\[
-H_0
-=
-\begin{pmatrix}
-0&amp;0&amp;0&amp;0\\
-0&amp;\varepsilon_B&amp;0&amp;0\\
-0&amp;0&amp;\varepsilon_A&amp;0\\
-0&amp;0&amp;0&amp;\varepsilon_A+\varepsilon_B
-\end{pmatrix}.
-\]</span></p>
-<p>Les énergies associées à <span class="math inline">\(|00\rangle,|01\rangle,|10\rangle,|11\rangle\)</span> sont donc</p>
-<p><span class="math display">\[
-0,\quad
-\varepsilon_B,\quad
-\varepsilon_A,\quad
-\varepsilon_A+\varepsilon_B.
-\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-5-produit-ou-non" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-5-produit-ou-non">Exercice 5 — Produit ou non ?</h2>
-<p>Déterminer lesquels des états suivants se factorisent et donner la factorisation lorsqu’elle existe :</p>
-<p><span class="math display">\[
-|\Psi_1\rangle
-=
-\frac12
-\left(
-|00\rangle+|01\rangle-|10\rangle-|11\rangle
-\right),
-\]</span></p>
-<p><span class="math display">\[
-|\Psi_2\rangle
-=
-\frac1{\sqrt3}
-\left(
-|00\rangle+|01\rangle+|10\rangle
-\right),
-\]</span></p>
-<p><span class="math display">\[
-|\Psi_3\rangle
-=
-\frac{|01\rangle-i|11\rangle}{\sqrt2}.
-\]</span></p>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Les matrices de coefficients ont pour déterminants</p>
-<p><span class="math display">\[
-\det C_1=0,
-\qquad
-\det C_2=-\frac13,
-\qquad
-\det C_3=0.
-\]</span></p>
-<p>Les factorisations sont</p>
-<p><span class="math display">\[
-|\Psi_1\rangle
-=
-\frac{|0\rangle-|1\rangle}{\sqrt2}
-\otimes
-\frac{|0\rangle+|1\rangle}{\sqrt2},
-\]</span></p>
-<p>et</p>
-<p><span class="math display">\[
-|\Psi_3\rangle
-=
-\frac{|0\rangle-i|1\rangle}{\sqrt2}
-\otimes|1\rangle.
-\]</span></p>
-<p>L’état <span class="math inline">\(|\Psi_2\rangle\)</span> n’est pas un produit.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-6-préparer-une-paire-de-bell" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-6-préparer-une-paire-de-bell">Exercice 6 — Préparer une paire de Bell</h2>
-<p>Appliquer CNOT à</p>
-<p><span class="math display">\[
-(\alpha|0\rangle+\beta|1\rangle)\otimes|0\rangle.
-\]</span></p>
-<p>Pour quelles valeurs de <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span> l’état final reste-t-il produit ?</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
 <p>Par linéarité,</p>
 <p><span class="math display">\[
-U_{\mathrm{CNOT}}
+\mathcal C
 \left[
-(\alpha|0\rangle+\beta|1\rangle)\otimes|0\rangle
+(\alpha|H\rangle+\beta|V\rangle)_A\otimes|H\rangle_B
 \right]
 =
-\alpha|00\rangle+\beta|11\rangle.
+\alpha|HH\rangle+\beta|VV\rangle.
 \]</span></p>
-<p>Sa matrice de coefficients est</p>
-<p><span class="math display">\[
-\begin{pmatrix}
-\alpha&amp;0\\
-0&amp;\beta
-\end{pmatrix}.
-\]</span></p>
-<p>L’état est produit si et seulement si</p>
-<p><span class="math display">\[
-\alpha\beta=0.
-\]</span></p>
-<p>Pour <span class="math inline">\(\alpha=\beta=1/\sqrt2\)</span>, on obtient <span class="math inline">\(|\Phi^+\rangle\)</span>.</p>
+<p>Si <span class="math inline">\(\alpha=0\)</span>, l’état final est <span class="math inline">\(|VV\rangle\)</span> à une phase près. Si <span class="math inline">\(\beta=0\)</span>, il est <span class="math inline">\(|HH\rangle\)</span> à une phase près. Dans les deux cas, il est produit.</p>
+<p>Lorsque <span class="math inline">\(\alpha\beta\neq0\)</span>, les termes <span class="math inline">\(|HH\rangle\)</span> et <span class="math inline">\(|VV\rangle\)</span> sont présents, tandis que <span class="math inline">\(|HV\rangle\)</span> et <span class="math inline">\(|VH\rangle\)</span> sont absents. L’identification terme à terme de la section 3 montre qu’une telle structure ne peut pas provenir du développement de deux superpositions individuelles.</p>
 </div>
 </div>
 </div>
 </section>
 </section>
-<section id="ce-quil-faut-retenir" class="level1">
-<h1>12. Ce qu’il faut retenir</h1>
+<section id="le-fil-du-carnet" class="level1">
+<h1>7. Le fil du carnet</h1>
 <p>Deux systèmes décrits par <span class="math inline">\(\mathcal H_A\)</span> et <span class="math inline">\(\mathcal H_B\)</span> possèdent l’espace conjoint</p>
 <p><span class="math display">\[
 \boxed{
@@ -1298,35 +872,22 @@ U_{\mathrm{CNOT}}
 \mathcal H_A\otimes\mathcal H_B.
 }
 \]</span></p>
-<p>Ses dimensions se multiplient, et ses vecteurs de base sont indexés par les paires de résultats.</p>
-<p>Un état produit s’écrit</p>
+<p>Les dimensions se multiplient parce que la base conjointe contient toutes les paires de résultats.</p>
+<p>Deux préparations indépendantes donnent un état produit</p>
 <p><span class="math display">\[
 |\psi\rangle_A\otimes|\phi\rangle_B.
 \]</span></p>
-<p>Un opérateur local s’écrit</p>
-<p><span class="math display">\[
-M_A\otimes I_B
-\qquad\text{ou}\qquad
-I_A\otimes M_B.
-\]</span></p>
-<p>Sans interaction,</p>
-<p><span class="math display">\[
-H_0
-=
-H_A\otimes I+I\otimes H_B,
-\]</span></p>
-<p>et un état produit reste produit. Une interaction ou une opération contrôlée peut au contraire produire un vecteur non factorisable.</p>
-</section>
-<section id="la-question-laissée-ouverte" class="level1">
-<h1>13. La question laissée ouverte</h1>
-<p>La paire</p>
+<p>Sans interaction, un état produit reste produit. Une interaction peut au contraire produire un état non factorisable, comme</p>
 <p><span class="math display">\[
 |\Phi^+\rangle
 =
-\frac{|00\rangle+|11\rangle}{\sqrt2}
+\frac{|HH\rangle+|VV\rangle}{\sqrt2}.
 \]</span></p>
-<p>possède un ket parfaitement connu dans <span class="math inline">\(\mathcal H_A\otimes\mathcal H_B\)</span>, mais aucun ket propre à <span class="math inline">\(A\)</span> et aucun ket propre à <span class="math inline">\(B\)</span>.</p>
-<p>Que peut alors prédire le laboratoire de <span class="math inline">\(A\)</span> s’il n’a accès qu’à son système ? Pourquoi ses résultats sont-ils aléatoires alors que l’état global est pur ? Le prochain carnet fera apparaître la matrice densité et la trace partielle à partir de ces questions expérimentales.</p>
+<p>Le point essentiel n’est donc pas seulement que l’espace possède davantage de dimensions :</p>
+<blockquote class="blockquote">
+<p>l’espace conjoint contient des états du tout qui ne sont pas deux états individuels placés côte à côte.</p>
+</blockquote>
+<p>Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html">carnet suivant, Le tout en sait plus que ses parties</a>, placera cet état dans un montage de polarisation. Deux expériences feront apparaître la cohérence du couple avant d’introduire la matrice densité et la trace partielle.</p>
 </section>
 <section id="références" class="level1">
 <h1>Références</h1>
@@ -1335,7 +896,11 @@ H_A\otimes I+I\otimes H_B,
 <li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>.</li>
 <li>M. A. Nielsen et I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, chapitres 1 et 2.</li>
 <li>J. Preskill, <em>Lecture Notes for Physics 229: Quantum Information and Computation</em>.</li>
-<li>Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL. $$</li>
+<li>Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.</li>
+<li>P. G. Kwiat et al., « New high-intensity source of polarization-entangled photon pairs », <em>Physical Review Letters</em> 75, 4337–4341 (1995).</li>
+<li>P. G. Kwiat et al., « Ultrabright source of polarization-entangled photons », <em>Physical Review A</em> 60, R773–R776 (1999).</li>
+<li>E. Knill, R. Laflamme et G. Milburn, « A scheme for efficient quantum computation with linear optics », <em>Nature</em> 409, 46–52 (2001).</li>
+<li>J. L. O’Brien et al., « Demonstration of an all-optical quantum controlled-NOT gate », <em>Nature</em> 426, 264–267 (2003).</li>
 </ul>
 
 
@@ -1406,8 +971,8 @@ H_A\otimes I+I\otimes H_B,
                       ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Une paire de Bell au laboratoire")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Bell : quand l’expérience tranche")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}

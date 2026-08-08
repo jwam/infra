@@ -8,7 +8,7 @@
 
 <meta name="author" content="Carnets ENS">
 
-<title>Intrication et états réduits – Carnets ENS</title>
+<title>Une paire de Bell au laboratoire – Carnets ENS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -149,52 +149,50 @@ window.Quarto = {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul>
-  <li><a href="#deux-sources-qui-se-ressemblent" id="toc-deux-sources-qui-se-ressemblent" class="nav-link active" data-scroll-target="#deux-sources-qui-se-ressemblent">Deux sources qui se ressemblent</a></li>
-  <li><a href="#dans-la-base-hv-les-deux-sources-sont-indiscernables" id="toc-dans-la-base-hv-les-deux-sources-sont-indiscernables" class="nav-link" data-scroll-target="#dans-la-base-hv-les-deux-sources-sont-indiscernables">1. Dans la base <span class="math inline">\(H/V\)</span>, les deux sources sont indiscernables</a></li>
-  <li><a href="#tourner-les-analyseurs-révèle-la-cohérence" id="toc-tourner-les-analyseurs-révèle-la-cohérence" class="nav-link" data-scroll-target="#tourner-les-analyseurs-révèle-la-cohérence">2. Tourner les analyseurs révèle la cohérence</a>
+  <li><a href="#une-paire-de-bell-au-laboratoire" id="toc-une-paire-de-bell-au-laboratoire" class="nav-link active" data-scroll-target="#une-paire-de-bell-au-laboratoire">Une paire de Bell au laboratoire</a></li>
+  <li><a href="#le-montage-expérimental" id="toc-le-montage-expérimental" class="nav-link" data-scroll-target="#le-montage-expérimental">1. Le montage expérimental</a>
   <ul class="collapse">
-  <li><a href="#ce-que-devient-la-source-classique" id="toc-ce-que-devient-la-source-classique" class="nav-link" data-scroll-target="#ce-que-devient-la-source-classique">2.1 Ce que devient la source classique</a></li>
-  <li><a href="#ce-que-devient-létat-cohérent" id="toc-ce-que-devient-létat-cohérent" class="nav-link" data-scroll-target="#ce-que-devient-létat-cohérent">2.2 Ce que devient l’état cohérent</a></li>
-  <li><a href="#une-phase-invisible-localement" id="toc-une-phase-invisible-localement" class="nav-link" data-scroll-target="#une-phase-invisible-localement">2.3 Une phase invisible localement</a></li>
+  <li><a href="#une-source-de-photons-en-phase" id="toc-une-source-de-photons-en-phase" class="nav-link" data-scroll-target="#une-source-de-photons-en-phase">1.1 Une source de photons en phase</a></li>
+  <li><a href="#enregistrer-les-coïncidences" id="toc-enregistrer-les-coïncidences" class="nav-link" data-scroll-target="#enregistrer-les-coïncidences">1.2 Enregistrer les coïncidences</a></li>
   </ul></li>
-  <li><a href="#état-produit-et-état-intriqué" id="toc-état-produit-et-état-intriqué" class="nav-link" data-scroll-target="#état-produit-et-état-intriqué">3. État produit et état intriqué</a></li>
-  <li><a href="#quel-état-attribuer-à-une-seule-partie" id="toc-quel-état-attribuer-à-une-seule-partie" class="nav-link" data-scroll-target="#quel-état-attribuer-à-une-seule-partie">4. Quel état attribuer à une seule partie ?</a></li>
-  <li><a href="#lopérateur-densité" id="toc-lopérateur-densité" class="nav-link" data-scroll-target="#lopérateur-densité">5. L’opérateur densité</a>
+  <li><a href="#première-mesure-la-base-hv" id="toc-première-mesure-la-base-hv" class="nav-link" data-scroll-target="#première-mesure-la-base-hv">2. Première mesure : la base <span class="math inline">\(H/V\)</span></a></li>
+  <li><a href="#deuxième-mesure-la-base-diagonale" id="toc-deuxième-mesure-la-base-diagonale" class="nav-link" data-scroll-target="#deuxième-mesure-la-base-diagonale">3. Deuxième mesure : la base diagonale</a>
   <ul class="collapse">
-  <li><a href="#réécrire-les-prédictions-dun-ket" id="toc-réécrire-les-prédictions-dun-ket" class="nav-link" data-scroll-target="#réécrire-les-prédictions-dun-ket">5.1 Réécrire les prédictions d’un ket</a></li>
-  <li><a href="#une-source-statistique" id="toc-une-source-statistique" class="nav-link" data-scroll-target="#une-source-statistique">5.2 Une source statistique</a></li>
-  <li><a href="#superposition-ou-mélange" id="toc-superposition-ou-mélange" class="nav-link" data-scroll-target="#superposition-ou-mélange">5.3 Superposition ou mélange</a></li>
-  <li><a href="#pureté-et-boule-de-bloch" id="toc-pureté-et-boule-de-bloch" class="nav-link" data-scroll-target="#pureté-et-boule-de-bloch">5.4 Pureté et boule de Bloch</a></li>
-  </ul></li>
-  <li><a href="#oublier-b-la-trace-partielle" id="toc-oublier-b-la-trace-partielle" class="nav-link" data-scroll-target="#oublier-b-la-trace-partielle">6. Oublier <span class="math inline">\(B\)</span> : la trace partielle</a>
+  <li><a href="#tourner-les-analyseurs" id="toc-tourner-les-analyseurs" class="nav-link" data-scroll-target="#tourner-les-analyseurs">3.1 Tourner les analyseurs</a>
   <ul class="collapse">
-  <li><a href="#le-cahier-des-charges" id="toc-le-cahier-des-charges" class="nav-link" data-scroll-target="#le-cahier-des-charges">6.1 Le cahier des charges</a></li>
-  <li><a href="#la-règle-de-calcul" id="toc-la-règle-de-calcul" class="nav-link" data-scroll-target="#la-règle-de-calcul">6.2 La règle de calcul</a></li>
-  <li><a href="#calcul-pour-la-paire-de-bell" id="toc-calcul-pour-la-paire-de-bell" class="nav-link" data-scroll-target="#calcul-pour-la-paire-de-bell">6.3 Calcul pour la paire de Bell</a></li>
+  <li><a href="#un-état-produit-comme-point-de-comparaison" id="toc-un-état-produit-comme-point-de-comparaison" class="nav-link" data-scroll-target="#un-état-produit-comme-point-de-comparaison">Un état produit comme point de comparaison</a></li>
   </ul></li>
-  <li><a href="#le-même-état-local-peut-cacher-des-situations-globales-différentes" id="toc-le-même-état-local-peut-cacher-des-situations-globales-différentes" class="nav-link" data-scroll-target="#le-même-état-local-peut-cacher-des-situations-globales-différentes">7. Le même état local peut cacher des situations globales différentes</a></li>
-  <li><a href="#résultat-connu-ou-résultat-ignoré" id="toc-résultat-connu-ou-résultat-ignoré" class="nav-link" data-scroll-target="#résultat-connu-ou-résultat-ignoré">8. Résultat connu ou résultat ignoré</a>
+  <li><a href="#le-calcul-du-changement-de-base-pour-létat-de-bell" id="toc-le-calcul-du-changement-de-base-pour-létat-de-bell" class="nav-link" data-scroll-target="#le-calcul-du-changement-de-base-pour-létat-de-bell">3.2 Le calcul du changement de base pour l’état de Bell</a></li>
+  <li><a href="#le-même-calcul-pour-létat-produit" id="toc-le-même-calcul-pour-létat-produit" class="nav-link" data-scroll-target="#le-même-calcul-pour-létat-produit">3.3 Le même calcul pour l’état produit</a></li>
+  </ul></li>
+  <li><a href="#modifier-lécart-entre-les-analyseurs" id="toc-modifier-lécart-entre-les-analyseurs" class="nav-link" data-scroll-target="#modifier-lécart-entre-les-analyseurs">4. Modifier l’écart entre les analyseurs</a>
   <ul class="collapse">
-  <li><a href="#mesure-sélective" id="toc-mesure-sélective" class="nav-link" data-scroll-target="#mesure-sélective">8.1 Mesure sélective</a></li>
-  <li><a href="#mesure-non-sélective" id="toc-mesure-non-sélective" class="nav-link" data-scroll-target="#mesure-non-sélective">8.2 Mesure non sélective</a></li>
+  <li><a href="#une-base-orientée-dun-angle-alpha" id="toc-une-base-orientée-dun-angle-alpha" class="nav-link" data-scroll-target="#une-base-orientée-dun-angle-alpha">4.1 Une base orientée d’un angle <span class="math inline">\(\alpha\)</span></a></li>
+  <li><a href="#une-loi-de-corrélation" id="toc-une-loi-de-corrélation" class="nav-link" data-scroll-target="#une-loi-de-corrélation">4.2 Une loi de corrélation</a></li>
   </ul></li>
-  <li><a href="#la-décomposition-de-schmidt" id="toc-la-décomposition-de-schmidt" class="nav-link" data-scroll-target="#la-décomposition-de-schmidt">9. La décomposition de Schmidt</a>
+  <li><a href="#une-autre-base-de-polarisation" id="toc-une-autre-base-de-polarisation" class="nav-link" data-scroll-target="#une-autre-base-de-polarisation">5. Une autre base de polarisation</a></li>
+  <li><a href="#résultats-locaux-et-dépendance-conjointe" id="toc-résultats-locaux-et-dépendance-conjointe" class="nav-link" data-scroll-target="#résultats-locaux-et-dépendance-conjointe">6. Résultats locaux et dépendance conjointe</a>
   <ul class="collapse">
-  <li><a href="#trouver-les-bonnes-bases-locales" id="toc-trouver-les-bonnes-bases-locales" class="nav-link" data-scroll-target="#trouver-les-bonnes-bases-locales">9.1 Trouver les bonnes bases locales</a></li>
-  <li><a href="#ce-quelle-révèle" id="toc-ce-quelle-révèle" class="nav-link" data-scroll-target="#ce-quelle-révèle">9.2 Ce qu’elle révèle</a></li>
-  <li><a href="#quantifier-lintrication-dun-état-pur" id="toc-quantifier-lintrication-dun-état-pur" class="nav-link" data-scroll-target="#quantifier-lintrication-dun-état-pur">9.3 Quantifier l’intrication d’un état pur</a></li>
+  <li><a href="#chaque-laboratoire-pris-séparément" id="toc-chaque-laboratoire-pris-séparément" class="nav-link" data-scroll-target="#chaque-laboratoire-pris-séparément">6.1 Chaque laboratoire pris séparément</a></li>
+  <li><a href="#la-distribution-conjointe" id="toc-la-distribution-conjointe" class="nav-link" data-scroll-target="#la-distribution-conjointe">6.2 La distribution conjointe</a></li>
+  <li><a href="#ce-que-permet-de-prévoir-un-résultat" id="toc-ce-que-permet-de-prévoir-un-résultat" class="nav-link" data-scroll-target="#ce-que-permet-de-prévoir-un-résultat">6.3 Ce que permet de prévoir un résultat</a></li>
   </ul></li>
-  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">10. Exercices</a>
+  <li><a href="#mesures" id="toc-mesures" class="nav-link" data-scroll-target="#mesures">7. Mesures</a>
   <ul class="collapse">
-  <li><a href="#exercice-1-la-phase-dune-paire" id="toc-exercice-1-la-phase-dune-paire" class="nav-link" data-scroll-target="#exercice-1-la-phase-dune-paire">Exercice 1 — La phase d’une paire</a></li>
-  <li><a href="#exercice-2-plusieurs-termes-ne-suffisent-pas" id="toc-exercice-2-plusieurs-termes-ne-suffisent-pas" class="nav-link" data-scroll-target="#exercice-2-plusieurs-termes-ne-suffisent-pas">Exercice 2 — Plusieurs termes ne suffisent pas</a></li>
-  <li><a href="#exercice-3-une-famille-dopérateurs-densité" id="toc-exercice-3-une-famille-dopérateurs-densité" class="nav-link" data-scroll-target="#exercice-3-une-famille-dopérateurs-densité">Exercice 3 — Une famille d’opérateurs densité</a></li>
-  <li><a href="#exercice-4-trace-partielle-dun-état-général" id="toc-exercice-4-trace-partielle-dun-état-général" class="nav-link" data-scroll-target="#exercice-4-trace-partielle-dun-état-général">Exercice 4 — Trace partielle d’un état général</a></li>
-  <li><a href="#exercice-5-mesure-connue-ou-ignorée" id="toc-exercice-5-mesure-connue-ou-ignorée" class="nav-link" data-scroll-target="#exercice-5-mesure-connue-ou-ignorée">Exercice 5 — Mesure connue ou ignorée</a></li>
-  <li><a href="#exercice-6-de-létat-produit-à-la-paire-de-bell" id="toc-exercice-6-de-létat-produit-à-la-paire-de-bell" class="nav-link" data-scroll-target="#exercice-6-de-létat-produit-à-la-paire-de-bell">Exercice 6 — De l’état produit à la paire de Bell</a></li>
+  <li><a href="#une-corrélation-à-réglages-fixés" id="toc-une-corrélation-à-réglages-fixés" class="nav-link" data-scroll-target="#une-corrélation-à-réglages-fixés">7.1 Une corrélation à réglages fixés</a></li>
+  <li><a href="#plusieurs-configurations-de-mesure" id="toc-plusieurs-configurations-de-mesure" class="nav-link" data-scroll-target="#plusieurs-configurations-de-mesure">7.2 Plusieurs configurations de mesure</a></li>
+  <li><a href="#ce-que-lon-cherche-à-mettre-à-lépreuve" id="toc-ce-que-lon-cherche-à-mettre-à-lépreuve" class="nav-link" data-scroll-target="#ce-que-lon-cherche-à-mettre-à-lépreuve">7.3 Ce que l’on cherche à mettre à l’épreuve</a></li>
   </ul></li>
-  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">11. Ce qu’il faut retenir</a></li>
-  <li><a href="#de-lintrication-au-problème-de-bell" id="toc-de-lintrication-au-problème-de-bell" class="nav-link" data-scroll-target="#de-lintrication-au-problème-de-bell">12. De l’intrication au problème de Bell</a></li>
+  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">Exercices</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-lire-la-base-hv" id="toc-exercice-1-lire-la-base-hv" class="nav-link" data-scroll-target="#exercice-1-lire-la-base-hv">Exercice 1 — Lire la base <span class="math inline">\(H/V\)</span></a></li>
+  <li><a href="#exercice-2-changer-de-base" id="toc-exercice-2-changer-de-base" class="nav-link" data-scroll-target="#exercice-2-changer-de-base">Exercice 2 — Changer de base</a></li>
+  <li><a href="#exercice-3-probabilités-pour-deux-orientations" id="toc-exercice-3-probabilités-pour-deux-orientations" class="nav-link" data-scroll-target="#exercice-3-probabilités-pour-deux-orientations">Exercice 3 — Probabilités pour deux orientations</a></li>
+  <li><a href="#exercice-4-base-circulaire" id="toc-exercice-4-base-circulaire" class="nav-link" data-scroll-target="#exercice-4-base-circulaire">Exercice 4 — Base circulaire</a></li>
+  <li><a href="#exercice-5-résultats-locaux" id="toc-exercice-5-résultats-locaux" class="nav-link" data-scroll-target="#exercice-5-résultats-locaux">Exercice 5 — Résultats locaux</a></li>
+  <li><a href="#exercice-6-tester-lindépendance" id="toc-exercice-6-tester-lindépendance" class="nav-link" data-scroll-target="#exercice-6-tester-lindépendance">Exercice 6 — Tester l’indépendance</a></li>
+  </ul></li>
+  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">Ce qu’il faut retenir</a></li>
   <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
   </ul>
 </nav>
@@ -204,8 +202,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Intrication et états réduits</h1>
-<p class="subtitle lead">De la paire de Bell à la matrice densité</p>
+<h1 class="title">Une paire de Bell au laboratoire</h1>
+<p class="subtitle lead">Corrélations de polarisation selon la mesure</p>
 </div>
 
 
@@ -236,50 +234,51 @@ window.Quarto = {
 <p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
 </div>
 <div class="carnet-next">
-<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html">07 · Le test de Bell →</a></p>
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html">07 · Mesures corrélées →</a></p>
 </div>
 </div>
-<section id="deux-sources-qui-se-ressemblent" class="level1">
-<h1>Deux sources qui se ressemblent</h1>
-<p>Le carnet précédent a préparé l’état</p>
+<section id="une-paire-de-bell-au-laboratoire" class="level1">
+<h1>Une paire de Bell au laboratoire</h1>
+<p>Le carnet précédent a introduit l’espace commun de deux systèmes et l’état</p>
 <p><span class="math display">\[
 |\Phi^+\rangle
 =
-\frac{|HH\rangle+|VV\rangle}{\sqrt2}
+\frac{|HH\rangle+|VV\rangle}{\sqrt2}.
 \]</span></p>
-<p>à partir de deux systèmes initialement séparés. Cet état n’est pas un produit. Pour comprendre ce que cela change, comparons-le à une source beaucoup plus ordinaire.</p>
-<p>Deux photons suivent les trajets <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span>. Chacun rencontre un analyseur de polarisation, et l’acquisition enregistre les deux résultats du même essai. Les analyseurs peuvent être réglés dans la base <span class="math inline">\(H/V\)</span> ou dans la base diagonale</p>
-<p><span class="math display">\[
-|D\rangle
-=
-\frac{|H\rangle+|V\rangle}{\sqrt2},
-\qquad
-|A\rangle
-=
-\frac{|H\rangle-|V\rangle}{\sqrt2}.
-\]</span></p>
-<p>Nous comparons deux préparations :</p>
-<ul>
-<li>la <strong>source C</strong> émet aléatoirement <span class="math inline">\(|HH\rangle\)</span> ou <span class="math inline">\(|VV\rangle\)</span>, avec probabilité <span class="math inline">\(1/2\)</span> pour chaque possibilité ;</li>
-<li>la <strong>source Q</strong> émet à chaque essai le même état cohérent <span class="math inline">\(|\Phi^+\rangle\)</span>.</li>
-</ul>
-<p><img src="assets/two-sources-correlations.svg" class="img-fluid" style="width:100.0%" data-fig-cap="Une corrélation statistique et une superposition cohérente peuvent donner les mêmes comptages dans une base. Il faut changer la mesure pour les distinguer." alt="Deux sources de paires sont comparées. La première choisit aléatoirement entre HH et VV. La seconde prépare la superposition cohérente Phi plus. Les paires sont envoyées vers deux analyseurs."></p>
+<p>Ce carnet étudie les résultats obtenus lorsque les deux photons sont analysés selon différentes polarisations. Une source produit une paire de photons en phase dans cet état. Les photons suivent deux chemins, <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span>, et chaque chemin comporte un analyseur orientable et deux détecteurs.</p>
+<p>On commence par les comptages dans une base, puis on change la base de mesure. Les calculs servent ensuite à relier les tableaux de résultats aux amplitudes de l’état initial.</p>
 </section>
-<section id="dans-la-base-hv-les-deux-sources-sont-indiscernables" class="level1">
-<h1>1. Dans la base <span class="math inline">\(H/V\)</span>, les deux sources sont indiscernables</h1>
-<p>Pour la source C,</p>
+<section id="le-montage-expérimental" class="level1">
+<h1>1. Le montage expérimental</h1>
+<section id="une-source-de-photons-en-phase" class="level2">
+<h2 class="anchored" data-anchor-id="une-source-de-photons-en-phase">1.1 Une source de photons en phase</h2>
+<p>Un laser pompe un cristal non linéaire. Une émission peut conduire à deux photons, l’un sur le chemin <span class="math inline">\(A\)</span>, l’autre sur le chemin <span class="math inline">\(B\)</span>. Le réglage de la source maintient en phase les deux contributions de polarisation <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>.</p>
+<p>Dans ce carnet, « en phase » signifie que la phase relative entre ces deux contributions reste stable pendant la série de mesures. C’est cette stabilité qui est testée en changeant l’orientation des analyseurs.</p>
+<p><img src="assets/bell-source-spdc.svg" class="img-fluid" style="width:96.0%" data-fig-cap="Source, deux chemins et deux analyseurs de polarisation." alt="Un laser pompe un montage de cristaux non linéaires. Deux photons partent sur les chemins A et B vers des analyseurs de polarisation."></p>
+</section>
+<section id="enregistrer-les-coïncidences" class="level2">
+<h2 class="anchored" data-anchor-id="enregistrer-les-coïncidences">1.2 Enregistrer les coïncidences</h2>
+<p>Chaque analyseur possède deux sorties. Pour une base donnée, on note les résultats <span class="math inline">\(+\)</span> et <span class="math inline">\(-\)</span>. L’électronique associe deux clics lorsqu’ils se produisent dans une même fenêtre temporelle. On obtient quatre nombres :</p>
 <p><span class="math display">\[
-P_C(HH)=P_C(VV)=\frac12,
+N_{++},\qquad N_{+-},\qquad N_{-+},\qquad N_{--}.
 \]</span></p>
+<p>Ces nombres seront comparés pour plusieurs réglages des analyseurs.</p>
+</section>
+</section>
+<section id="première-mesure-la-base-hv" class="level1">
+<h1>2. Première mesure : la base <span class="math inline">\(H/V\)</span></h1>
+<p>Les deux analyseurs sont réglés dans la base horizontale-verticale. Les sorties sont alors notées <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span>.</p>
+<p>La règle de Born appliquée à <span class="math inline">\(|\Phi^+\rangle\)</span> donne</p>
 <p><span class="math display">\[
-P_C(HV)=P_C(VH)=0.
+P(HH)=P(VV)=\frac12,
+\qquad
+P(HV)=P(VH)=0.
 \]</span></p>
-<p>Pour la source Q, les amplitudes de <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> valent <span class="math inline">\(1/\sqrt2\)</span>. La règle de Born donne exactement les mêmes probabilités.</p>
-<p>Deux séries idéales de <span class="math inline">\(1000\)</span> paires pourraient produire :</p>
+<p>Sur <span class="math inline">\(2000\)</span> paires, un relevé compatible avec ces probabilités pourrait être :</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>source</th>
+<th>résultat</th>
 <th style="text-align: right;"><span class="math inline">\(HH\)</span></th>
 <th style="text-align: right;"><span class="math inline">\(HV\)</span></th>
 <th style="text-align: right;"><span class="math inline">\(VH\)</span></th>
@@ -288,95 +287,31 @@ P_C(HV)=P_C(VH)=0.
 </thead>
 <tbody>
 <tr class="odd">
-<td>C : choix aléatoire</td>
-<td style="text-align: right;">506</td>
+<td>nombre de paires</td>
+<td style="text-align: right;">991</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">494</td>
-</tr>
-<tr class="even">
-<td>Q : état <span class="math inline">\(|\Phi^+\rangle\)</span></td>
-<td style="text-align: right;">493</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">507</td>
+<td style="text-align: right;">1009</td>
 </tr>
 </tbody>
 </table>
-<p>Les différences entre <span class="math inline">\(506\)</span> et <span class="math inline">\(493\)</span> sont de simples fluctuations de comptage. Dans les deux cas :</p>
-<ul>
-<li>Alice obtient <span class="math inline">\(H\)</span> ou <span class="math inline">\(V\)</span> avec probabilité <span class="math inline">\(1/2\)</span> ;</li>
-<li>Bob obtient <span class="math inline">\(H\)</span> ou <span class="math inline">\(V\)</span> avec probabilité <span class="math inline">\(1/2\)</span> ;</li>
-<li>leurs résultats sont toujours identiques.</li>
-</ul>
-<p>Une corrélation parfaite dans une base ne permet donc pas de conclure à l’intrication.</p>
+<p>Les deux photons donnent le même résultat dans cette base. Cette mesure constitue le point de référence pour les suivantes.</p>
 </section>
-<section id="tourner-les-analyseurs-révèle-la-cohérence" class="level1">
-<h1>2. Tourner les analyseurs révèle la cohérence</h1>
-<section id="ce-que-devient-la-source-classique" class="level2">
-<h2 class="anchored" data-anchor-id="ce-que-devient-la-source-classique">2.1 Ce que devient la source classique</h2>
-<p>Les relations inverses sont</p>
+<section id="deuxième-mesure-la-base-diagonale" class="level1">
+<h1>3. Deuxième mesure : la base diagonale</h1>
+<section id="tourner-les-analyseurs" class="level2">
+<h2 class="anchored" data-anchor-id="tourner-les-analyseurs">3.1 Tourner les analyseurs</h2>
+<p>On tourne les deux analyseurs de <span class="math inline">\(45^\circ\)</span>. Les états mesurés sont alors</p>
 <p><span class="math display">\[
-|H\rangle
-=
-\frac{|D\rangle+|A\rangle}{\sqrt2},
+|D\rangle=\frac{|H\rangle+|V\rangle}{\sqrt2},
 \qquad
-|V\rangle
-=
-\frac{|D\rangle-|A\rangle}{\sqrt2}.
+|A\rangle=\frac{|H\rangle-|V\rangle}{\sqrt2}.
 \]</span></p>
-<p>Ainsi,</p>
-<p><span class="math display">\[
-|HH\rangle
-=
-\frac12
-\left(
-|DD\rangle+|DA\rangle+|AD\rangle+|AA\rangle
-\right),
-\]</span></p>
-<p>et</p>
-<p><span class="math display">\[
-|VV\rangle
-=
-\frac12
-\left(
-|DD\rangle-|DA\rangle-|AD\rangle+|AA\rangle
-\right).
-\]</span></p>
-<p>Lorsqu’un essai de la source C contient réellement <span class="math inline">\(HH\)</span>, les quatre résultats diagonaux ont chacun la probabilité <span class="math inline">\(1/4\)</span>. Il en va de même pour <span class="math inline">\(VV\)</span> : les signes changent, mais les modules carrés ne changent pas.</p>
-<p>Après moyenne sur les deux préparations,</p>
-<p><span class="math display">\[
-\boxed{
-P_C(DD)=P_C(DA)=P_C(AD)=P_C(AA)=\frac14.
-}
-\]</span></p>
-<p>La corrélation observée dans la base <span class="math inline">\(H/V\)</span> a disparu.</p>
-</section>
-<section id="ce-que-devient-létat-cohérent" class="level2">
-<h2 class="anchored" data-anchor-id="ce-que-devient-létat-cohérent">2.2 Ce que devient l’état cohérent</h2>
-<p>Pour la source Q, les deux développements appartiennent au même ket et leurs amplitudes s’ajoutent :</p>
-<p><span class="math display">\[
-\begin{aligned}
-|\Phi^+\rangle
-&amp;=
-\frac{|HH\rangle+|VV\rangle}{\sqrt2}\\[4pt]
-&amp;=
-\frac{|DD\rangle+|AA\rangle}{\sqrt2}.
-\end{aligned}
-\]</span></p>
-<p>Les amplitudes de <span class="math inline">\(DA\)</span> et <span class="math inline">\(AD\)</span> s’annulent. Nous obtenons</p>
-<p><span class="math display">\[
-\boxed{
-P_Q(DD)=P_Q(AA)=\frac12,
-\qquad
-P_Q(DA)=P_Q(AD)=0.
-}
-\]</span></p>
-<p>Voici des comptages possibles :</p>
+<p>Une nouvelle série de comptages donne par exemple :</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>source</th>
+<th>résultat</th>
 <th style="text-align: right;"><span class="math inline">\(DD\)</span></th>
 <th style="text-align: right;"><span class="math inline">\(DA\)</span></th>
 <th style="text-align: right;"><span class="math inline">\(AD\)</span></th>
@@ -385,676 +320,590 @@ P_Q(DA)=P_Q(AD)=0.
 </thead>
 <tbody>
 <tr class="odd">
-<td>C : choix aléatoire</td>
-<td style="text-align: right;">247</td>
-<td style="text-align: right;">256</td>
-<td style="text-align: right;">251</td>
-<td style="text-align: right;">246</td>
-</tr>
-<tr class="even">
-<td>Q : état <span class="math inline">\(|\Phi^+\rangle\)</span></td>
-<td style="text-align: right;">512</td>
+<td>nombre de paires</td>
+<td style="text-align: right;">1016</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">488</td>
+<td style="text-align: right;">984</td>
 </tr>
 </tbody>
 </table>
-<p>Les deux sources, indiscernables dans la première base, deviennent immédiatement différentes dans la seconde.</p>
-<div class="callout callout-style-default callout-important callout-titled" title="Corrélation classique et cohérence globale">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Corrélation classique et cohérence globale
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Dans la source C, <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> appartiennent à des essais différents : leurs amplitudes ne peuvent pas interférer. Dans la source Q, elles sont deux composantes du même état ; après changement de base, certaines amplitudes s’ajoutent et d’autres s’annulent.</p>
-</div>
-</div>
-</section>
-<section id="une-phase-invisible-localement" class="level2">
-<h2 class="anchored" data-anchor-id="une-phase-invisible-localement">2.3 Une phase invisible localement</h2>
-<p>Considérons</p>
+<p>Les résultats restent identiques, mais les symboles qui les décrivent ont changé. L’état de Bell possède donc une corrélation commune aux deux bases <span class="math inline">\(H/V\)</span> et <span class="math inline">\(D/A\)</span>.</p>
+<section id="un-état-produit-comme-point-de-comparaison" class="level3">
+<h3 class="anchored" data-anchor-id="un-état-produit-comme-point-de-comparaison">Un état produit comme point de comparaison</h3>
+<p>Pour attribuer cette observation à la structure de l’état, et non au seul fait d’avoir tourné les analyseurs, on peut refaire la même expérience avec deux photons préparés dans l’état produit</p>
 <p><span class="math display">\[
-|\Phi_\varphi\rangle
-=
-\frac{|HH\rangle+e^{i\varphi}|VV\rangle}{\sqrt2}.
+|HH\rangle=|H\rangle_A\otimes|H\rangle_B.
 \]</span></p>
-<p>Dans la base <span class="math inline">\(H/V\)</span>, toutes les valeurs de <span class="math inline">\(\varphi\)</span> donnent les mêmes probabilités. Dans la base <span class="math inline">\(D/A\)</span>,</p>
-<p><span class="math display">\[
-\boxed{
-P(DD)=P(AA)
-=
-\frac{1+\cos\varphi}{4},
-}
-\]</span></p>
-<p><span class="math display">\[
-\boxed{
-P(DA)=P(AD)
-=
-\frac{1-\cos\varphi}{4}.
-}
-\]</span></p>
-<p>La phase n’est visible dans aucun des deux laboratoires pris séparément. Elle apparaît dans la manière dont leurs résultats se corrèlent.</p>
+<p>Il s’agit d’un état pur, mais ce n’est pas un état de Bell : il ne contient pas de superposition entre les possibilités <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>. Dans la base <span class="math inline">\(H/V\)</span>, il donne pourtant lui aussi un résultat identique sur les deux côtés, toujours <span class="math inline">\(HH\)</span>. La première mesure ne suffit donc pas à distinguer les deux préparations.</p>
+<p>Après rotation à <span class="math inline">\(45^\circ\)</span>, chaque photon a une probabilité <span class="math inline">\(1/2\)</span> de sortir par <span class="math inline">\(D\)</span> ou par <span class="math inline">\(A\)</span>. Comme l’état est un produit, les deux choix se combinent sans corrélation supplémentaire. On s’attend alors à quatre coïncidences équiprobables :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>résultat</th>
+<th style="text-align: right;"><span class="math inline">\(DD\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(DA\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(AD\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(AA\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>probabilité</td>
+<td style="text-align: right;"><span class="math inline">\(1/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/4\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Sur <span class="math inline">\(2000\)</span> paires, un relevé compatible pourrait par exemple contenir environ <span class="math inline">\(500\)</span> événements dans chacune des quatre cases. La différence avec la paire de Bell apparaît donc dans la seconde base : pour <span class="math inline">\(|\Phi^+\rangle\)</span>, les résultats croisés <span class="math inline">\(DA\)</span> et <span class="math inline">\(AD\)</span> disparaissent ; pour <span class="math inline">\(|HH\rangle\)</span>, ils restent présents.</p>
 </section>
 </section>
-<section id="état-produit-et-état-intriqué" class="level1">
-<h1>3. État produit et état intriqué</h1>
-<p>Un état pur bipartite est <strong>produit</strong> s’il existe deux kets tels que</p>
+<section id="le-calcul-du-changement-de-base-pour-létat-de-bell" class="level2">
+<h2 class="anchored" data-anchor-id="le-calcul-du-changement-de-base-pour-létat-de-bell">3.2 Le calcul du changement de base pour l’état de Bell</h2>
+<p>Les relations inverses sont</p>
 <p><span class="math display">\[
-|\Psi\rangle
-=
-|\psi\rangle_A\otimes|\phi\rangle_B.
-\]</span></p>
-<p>Sinon, il est <strong>intriqué</strong>.</p>
-<p>Pour deux qubits,</p>
-<p><span class="math display">\[
-|\Psi\rangle
-=
-c_{00}|00\rangle+c_{01}|01\rangle
-+c_{10}|10\rangle+c_{11}|11\rangle
-\]</span></p>
-<p>est produit si et seulement si</p>
-<p><span class="math display">\[
-\boxed{
-c_{00}c_{11}-c_{01}c_{10}=0.
-}
-\]</span></p>
-<p>Ainsi,</p>
-<p><span class="math display">\[
-|+\rangle|+\rangle
-=
-\frac12
-\left(
-|00\rangle+|01\rangle+|10\rangle+|11\rangle
-\right)
-\]</span></p>
-<p>reste produit malgré ses quatre termes, tandis que</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=
-\frac{|00\rangle+|11\rangle}{\sqrt2}
-\]</span></p>
-<p>est intriqué.</p>
-<p>Les quatre <strong>états de Bell</strong></p>
-<p><span class="math display">\[
-|\Phi^\pm\rangle
-=
-\frac{|00\rangle\pm|11\rangle}{\sqrt2},
-\]</span></p>
-<p><span class="math display">\[
-|\Psi^\pm\rangle
-=
-\frac{|01\rangle\pm|10\rangle}{\sqrt2}
-\]</span></p>
-<p>forment une base orthonormée de l’espace de deux qubits. Ils possèdent des corrélations différentes, mais le même degré maximal d’intrication.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="L’intrication n’est pas « beaucoup de corrélation »">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Avertissement</span>L’intrication n’est pas « beaucoup de corrélation »
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Une source classique peut être parfaitement corrélée dans une base. L’intrication est l’impossibilité de factoriser l’état pur global. Ses conséquences se révèlent en comparant plusieurs mesures incompatibles.</p>
-</div>
-</div>
-</section>
-<section id="quel-état-attribuer-à-une-seule-partie" class="level1">
-<h1>4. Quel état attribuer à une seule partie ?</h1>
-<p>Considérons à nouveau</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=
-\frac{|00\rangle+|11\rangle}{\sqrt2}.
-\]</span></p>
-<p>Si Alice mesure dans la base <span class="math inline">\(0/1\)</span> sans connaître le résultat de Bob,</p>
-<p><span class="math display">\[
-P_A(0)=P_A(1)=\frac12.
-\]</span></p>
-<p>Comme</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=
-\frac{|++\rangle+|--\rangle}{\sqrt2},
-\]</span></p>
-<p>elle obtient aussi</p>
-<p><span class="math display">\[
-P_A(+)=P_A(-)=\frac12.
-\]</span></p>
-<p>En fait, toute mesure binaire sur <span class="math inline">\(A\)</span> donne deux résultats équiprobables. Aucun axe de la sphère de Bloch n’est privilégié.</p>
-<p>Or tout ket pur d’un qubit correspond à un point de la sphère de Bloch. Il existe toujours une base dans laquelle ce ket donne un résultat certain. Aucun ket de <span class="math inline">\(\mathbb C^2\)</span> ne peut donc reproduire les statistiques locales d’Alice.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Ce qui manque, et ce qui ne manque pas">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Ce qui manque, et ce qui ne manque pas
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Le ket global est parfaitement connu et la mécanique quantique fournit toutes les probabilités locales. Seule échoue l’idée qu’une partie d’un état intriqué doit posséder son propre ket pur.</p>
-</div>
-</div>
-<p>Nous cherchons un objet qui rassemble toutes les prédictions accessibles à Alice, sans lui attribuer artificiellement un état pur.</p>
-</section>
-<section id="lopérateur-densité" class="level1">
-<h1>5. L’opérateur densité</h1>
-<section id="réécrire-les-prédictions-dun-ket" class="level2">
-<h2 class="anchored" data-anchor-id="réécrire-les-prédictions-dun-ket">5.1 Réécrire les prédictions d’un ket</h2>
-<p>Pour un état pur <span class="math inline">\(|\psi\rangle\)</span> et une observable <span class="math inline">\(M\)</span>,</p>
-<p><span class="math display">\[
-\langle M\rangle_\psi
-=
-\langle\psi|M|\psi\rangle.
-\]</span></p>
-<p>Dans une base orthonormée <span class="math inline">\((|k\rangle)\)</span>, la trace d’un opérateur est</p>
-<p><span class="math display">\[
-\operatorname{Tr}(A)
-=
-\sum_k\langle k|A|k\rangle.
-\]</span></p>
-<p>Cette somme ne dépend pas de la base choisie. En regroupant le ket et le bra dans l’opérateur</p>
-<p><span class="math display">\[
-\rho_\psi
-=
-|\psi\rangle\langle\psi|,
-\]</span></p>
-<p>nous trouvons</p>
-<p><span class="math display">\[
-\begin{aligned}
-\operatorname{Tr}(\rho_\psi M)
-&amp;=
-\sum_k
-\langle k|\psi\rangle
-\langle\psi|M|k\rangle\\[4pt]
-&amp;=
-\langle\psi|M
-\left(
-\sum_k|k\rangle\langle k|
-\right)
-|\psi\rangle\\[4pt]
-&amp;=
-\langle\psi|M|\psi\rangle.
-\end{aligned}
-\]</span></p>
-<p>Ainsi,</p>
-<p><span class="math display">\[
-\boxed{
-\langle M\rangle_\psi
-=
-\operatorname{Tr}(\rho_\psi M).
-}
-\]</span></p>
-<p>De même, pour un résultat associé au projecteur <span class="math inline">\(P_a\)</span>,</p>
-<p><span class="math display">\[
-\boxed{
-P(a)
-=
-\operatorname{Tr}(\rho_\psi P_a)
-=
-|\langle a|\psi\rangle|^2.
-}
-\]</span></p>
-<p>La règle de Born n’a pas changé ; elle a reçu une écriture qui pourra être généralisée.</p>
-</section>
-<section id="une-source-statistique" class="level2">
-<h2 class="anchored" data-anchor-id="une-source-statistique">5.2 Une source statistique</h2>
-<p>Supposons qu’une source émette <span class="math inline">\(|\psi_j\rangle\)</span> avec probabilité <span class="math inline">\(p_j\)</span>. La moyenne observée est</p>
-<p><span class="math display">\[
-\sum_jp_j\langle\psi_j|M|\psi_j\rangle
-=
-\operatorname{Tr}
-\left[
-\left(
-\sum_jp_j|\psi_j\rangle\langle\psi_j|
-\right)M
-\right].
-\]</span></p>
-<p>Nous définissons donc</p>
-<p><span class="math display">\[
-\boxed{
-\rho
-=
-\sum_jp_j|\psi_j\rangle\langle\psi_j|.
-}
-\]</span></p>
-<p>Un opérateur densité vérifie</p>
-<p><span class="math display">\[
-\boxed{
-\rho^\dagger=\rho,
+|H\rangle=\frac{|D\rangle+|A\rangle}{\sqrt2},
 \qquad
-\rho\geq0,
-\qquad
-\operatorname{Tr}\rho=1.
-}
+|V\rangle=\frac{|D\rangle-|A\rangle}{\sqrt2}.
 \]</span></p>
-<p>L’hermiticité garantit des valeurs moyennes réelles, la positivité interdit les probabilités négatives et la trace <span class="math inline">\(1\)</span> normalise la somme des probabilités.</p>
-</section>
-<section id="superposition-ou-mélange" class="level2">
-<h2 class="anchored" data-anchor-id="superposition-ou-mélange">5.3 Superposition ou mélange</h2>
-<p>Pour</p>
+<p>Développons les deux termes de l’état initial :</p>
 <p><span class="math display">\[
-|+\rangle
-=
-\frac{|0\rangle+|1\rangle}{\sqrt2},
-\]</span></p>
-<p>l’opérateur densité est</p>
-<p><span class="math display">\[
-\rho_+
-=
-|+\rangle\langle+|
-=
-\frac12
-\begin{pmatrix}
-1&amp;1\\
-1&amp;1
-\end{pmatrix}.
-\]</span></p>
-<p>Une source qui choisit <span class="math inline">\(|0\rangle\)</span> ou <span class="math inline">\(|1\rangle\)</span> avec probabilité <span class="math inline">\(1/2\)</span> donne au contraire</p>
-<p><span class="math display">\[
-\rho_{\mathrm{mél}}
-=
-\frac12|0\rangle\langle0|
-+\frac12|1\rangle\langle1|
-=
-\frac12
-\begin{pmatrix}
-1&amp;0\\
-0&amp;1
-\end{pmatrix}
-=
-\frac I2.
-\]</span></p>
-<p>Les deux sources donnent <span class="math inline">\(0\)</span> ou <span class="math inline">\(1\)</span> avec probabilité <span class="math inline">\(1/2\)</span>. Mais dans la base <span class="math inline">\(+/-\)</span>,</p>
-<p><span class="math display">\[
-P_+(+)=1,
-\qquad
-P_{\mathrm{mél}}(+)=\frac12.
-\]</span></p>
-<p><img src="assets/density-matrix-coherence.svg" class="img-fluid" style="width:78.0%" data-fig-cap="Dans une base donnée, la diagonale donne les populations et les termes hors diagonale conservent les cohérences nécessaires aux interférences. Cette distinction dépend de la base." alt="Une matrice densité deux par deux dont les éléments diagonaux représentent les probabilités dans la base choisie et les éléments hors diagonale les cohérences sensibles aux changements de base."></p>
-</section>
-<section id="pureté-et-boule-de-bloch" class="level2">
-<h2 class="anchored" data-anchor-id="pureté-et-boule-de-bloch">5.4 Pureté et boule de Bloch</h2>
-<p>La quantité</p>
-<p><span class="math display">\[
-\boxed{
-\gamma=\operatorname{Tr}(\rho^2)
-}
-\]</span></p>
-<p>est appelée <strong>pureté</strong>. En dimension deux,</p>
-<p><span class="math display">\[
-\frac12\leq\gamma\leq1.
-\]</span></p>
-<p>Un état pur vérifie <span class="math inline">\(\gamma=1\)</span> ; l’état maximalement mélangé <span class="math inline">\(I/2\)</span> vérifie <span class="math inline">\(\gamma=1/2\)</span>.</p>
-<p>Tout état d’un qubit peut s’écrire</p>
-<p><span class="math display">\[
-\boxed{
-\rho
-=
-\frac12
+|HH\rangle
+=\frac12
 \left(
-I+\mathbf r\cdot\boldsymbol\sigma
+|DD\rangle+|DA\rangle+|AD\rangle+|AA\rangle
 \right),
-\qquad
-\|\mathbf r\|\leq1.
-}
 \]</span></p>
-<p>Les états purs occupent la surface de la sphère de Bloch, les états mixtes son intérieur, et <span class="math inline">\(I/2\)</span> son centre.</p>
-</section>
-</section>
-<section id="oublier-b-la-trace-partielle" class="level1">
-<h1>6. Oublier <span class="math inline">\(B\)</span> : la trace partielle</h1>
-<section id="le-cahier-des-charges" class="level2">
-<h2 class="anchored" data-anchor-id="le-cahier-des-charges">6.1 Le cahier des charges</h2>
-<p>Soit <span class="math inline">\(\rho_{AB}\)</span> l’état global. L’état local <span class="math inline">\(\rho_A\)</span> doit reproduire la valeur moyenne de toute observable accessible à Alice :</p>
 <p><span class="math display">\[
-\boxed{
-\operatorname{Tr}_A(\rho_A M_A)
-=
-\operatorname{Tr}_{AB}
-\left[
-\rho_{AB}(M_A\otimes I_B)
-\right].
-}
-\]</span></p>
-<p>Cette condition détermine <span class="math inline">\(\rho_A\)</span>. On le note</p>
-<p><span class="math display">\[
-\boxed{
-\rho_A
-=
-\operatorname{Tr}_B(\rho_{AB}).
-}
-\]</span></p>
-<p>Prendre la trace partielle sur <span class="math inline">\(B\)</span> signifie sommer sur une base complète des résultats de <span class="math inline">\(B\)</span>, exactement comme une probabilité marginale somme sur les résultats que l’on ne regarde pas.</p>
-</section>
-<section id="la-règle-de-calcul" class="level2">
-<h2 class="anchored" data-anchor-id="la-règle-de-calcul">6.2 La règle de calcul</h2>
-<p>Dans une base produit,</p>
-<p><span class="math display">\[
-\boxed{
-\operatorname{Tr}_B
+|VV\rangle
+=\frac12
 \left(
-|i\rangle\langle k|
-\otimes
-|j\rangle\langle\ell|
-\right)
-=
-\langle\ell|j\rangle
-|i\rangle\langle k|.
-}
-\]</span></p>
-<p>Pour une base orthonormée, <span class="math inline">\(\langle\ell|j\rangle=\delta_{\ell j}\)</span>. Les termes dont les indices de <span class="math inline">\(B\)</span> diffèrent disparaissent.</p>
-<p>En composantes,</p>
-<p><span class="math display">\[
-\boxed{
-(\rho_A)_{ik}
-=
-\sum_j
-(\rho_{AB})_{ij,kj}.
-}
-\]</span></p>
-<p><img src="assets/partial-trace-map.svg" class="img-fluid" style="width:92.0%" data-fig-cap="La trace partielle identifie les indices bra et ket du système ignoré puis les somme. Il reste un opérateur agissant sur $A$." alt="Une matrice globale indexée par deux indices de ligne et deux indices de colonne est réduite en sommant les termes dont les deux indices du système B sont égaux."></p>
-</section>
-<section id="calcul-pour-la-paire-de-bell" class="level2">
-<h2 class="anchored" data-anchor-id="calcul-pour-la-paire-de-bell">6.3 Calcul pour la paire de Bell</h2>
-<p>L’opérateur global est</p>
-<p><span class="math display">\[
-\begin{aligned}
-\rho_{AB}
-&amp;=
-|\Phi^+\rangle\langle\Phi^+|\\[4pt]
-&amp;=
-\frac12
-\bigl(
-|00\rangle\langle00|
-+|00\rangle\langle11|\\
-&amp;\qquad
-+|11\rangle\langle00|
-+|11\rangle\langle11|
-\bigr).
-\end{aligned}
-\]</span></p>
-<p>Traçons sur <span class="math inline">\(B\)</span> terme par terme :</p>
-<p><span class="math display">\[
-\operatorname{Tr}_B(|00\rangle\langle00|)
-=
-|0\rangle\langle0|,
-\]</span></p>
-<p><span class="math display">\[
-\operatorname{Tr}_B(|00\rangle\langle11|)
-=
-\langle1|0\rangle
-|0\rangle\langle1|
-=0,
-\]</span></p>
-<p><span class="math display">\[
-\operatorname{Tr}_B(|11\rangle\langle00|)
-=0,
-\]</span></p>
-<p><span class="math display">\[
-\operatorname{Tr}_B(|11\rangle\langle11|)
-=
-|1\rangle\langle1|.
-\]</span></p>
-<p>Par conséquent,</p>
-<p><span class="math display">\[
-\boxed{
-\rho_A
-=
-\frac12
-\left(
-|0\rangle\langle0|
-+|1\rangle\langle1|
-\right)
-=
-\frac I2.
-}
-\]</span></p>
-<p>De même,</p>
-<p><span class="math display">\[
-\rho_B=\frac I2.
-\]</span></p>
-<p>Le ket global contient des cohérences entre <span class="math inline">\(|00\rangle\)</span> et <span class="math inline">\(|11\rangle\)</span>. Elles ne deviennent pas des cohérences locales, car les états correspondants de l’autre système sont orthogonaux. Elles subsistent dans les corrélations conjointes.</p>
-<div class="callout callout-style-default callout-important callout-titled" title="Un tout pur peut avoir des parties mixtes">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Un tout pur peut avoir des parties mixtes
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>La pureté globale vaut</p>
-<p><span class="math display">\[
-\operatorname{Tr}(\rho_{AB}^2)=1,
-\]</span></p>
-<p>alors que</p>
-<p><span class="math display">\[
-\operatorname{Tr}(\rho_A^2)
-=
-\operatorname{Tr}(\rho_B^2)
-=
-\frac12.
-\]</span></p>
-<p>Il n’y a pas contradiction : « pur » et « mixte » ne qualifient pas le même système.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="le-même-état-local-peut-cacher-des-situations-globales-différentes" class="level1">
-<h1>7. Le même état local peut cacher des situations globales différentes</h1>
-<p>Considérons d’abord une source locale qui choisit <span class="math inline">\(|0\rangle_A\)</span> ou <span class="math inline">\(|1\rangle_A\)</span> avec probabilité <span class="math inline">\(1/2\)</span> :</p>
-<p><span class="math display">\[
-\rho_A^{\mathrm{source}}
-=
-\frac I2.
-\]</span></p>
-<p>Considérons ensuite la moitié <span class="math inline">\(A\)</span> d’une paire de Bell :</p>
-<p><span class="math display">\[
-\rho_A^{\mathrm{Bell}}
-=
-\operatorname{Tr}_B
-\left(
-|\Phi^+\rangle\langle\Phi^+|
-\right)
-=
-\frac I2.
-\]</span></p>
-<p>Aucune expérience réalisée uniquement sur <span class="math inline">\(A\)</span> ne distingue ces deux situations. Pour toute observable <span class="math inline">\(M_A\)</span>,</p>
-<p><span class="math display">\[
-\operatorname{Tr}
-\left(
-\rho_A^{\mathrm{source}}M_A
-\right)
-=
-\operatorname{Tr}
-\left(
-\rho_A^{\mathrm{Bell}}M_A
+|DD\rangle-|DA\rangle-|AD\rangle+|AA\rangle
 \right).
 \]</span></p>
-<p>Pourtant, les situations globales diffèrent :</p>
-<p><span class="math display">\[
-\rho_C
-=
-\frac12|00\rangle\langle00|
-+\frac12|11\rangle\langle11|
-\]</span></p>
-<p>est un mélange, tandis que</p>
-<p><span class="math display">\[
-\rho_Q
-=
-|\Phi^+\rangle\langle\Phi^+|
-\]</span></p>
-<p>est pur. Les mesures conjointes dans la base <span class="math inline">\(D/A\)</span> les distinguent.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Ce que signifie un état réduit">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Ce que signifie un état réduit
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>L’état réduit contient toute l’information utilisable localement et rien de plus. Il ne permet pas, à lui seul, de reconstruire les corrélations avec un système extérieur.</p>
-</div>
-</div>
-</section>
-<section id="résultat-connu-ou-résultat-ignoré" class="level1">
-<h1>8. Résultat connu ou résultat ignoré</h1>
-<section id="mesure-sélective" class="level2">
-<h2 class="anchored" data-anchor-id="mesure-sélective">8.1 Mesure sélective</h2>
-<p>Alice mesure son photon dans la base <span class="math inline">\(0/1\)</span>. Si elle obtient <span class="math inline">\(0\)</span>, la projection de <span class="math inline">\(|\Phi^+\rangle\)</span> donne</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-\longrightarrow
-|00\rangle.
-\]</span></p>
-<p>Conditionnellement à ce résultat, Bob attribue à son photon l’état</p>
-<p><span class="math display">\[
-|0\rangle_B.
-\]</span></p>
-<p>Si Alice obtient <span class="math inline">\(1\)</span>, Bob attribue <span class="math inline">\(|1\rangle_B\)</span>. Chaque branche a la probabilité <span class="math inline">\(1/2\)</span>.</p>
-<p>Il en va de même dans la base <span class="math inline">\(+/-\)</span> :</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=
-\frac{|++\rangle+|--\rangle}{\sqrt2}.
-\]</span></p>
-<p>Connaître le résultat <span class="math inline">\(+\)</span> d’Alice permet de prévoir <span class="math inline">\(+\)</span> chez Bob.</p>
-</section>
-<section id="mesure-non-sélective" class="level2">
-<h2 class="anchored" data-anchor-id="mesure-non-sélective">8.2 Mesure non sélective</h2>
-<p>Supposons maintenant que Bob ignore quel résultat Alice a obtenu. Il doit moyenner les deux possibilités :</p>
-<p><span class="math display">\[
-\rho_B'
-=
-\frac12|0\rangle\langle0|
-+\frac12|1\rangle\langle1|
-=
-\frac I2.
-\]</span></p>
-<p>C’est exactement son état avant la mesure d’Alice :</p>
-<p><span class="math display">\[
-\rho_B=\frac I2.
-\]</span></p>
-<p><img src="assets/selective-nonselective.svg" class="img-fluid" style="width:96.0%" data-fig-cap="Un résultat connu sélectionne une branche. Sans transmission de ce résultat, Bob doit conserver la moyenne des branches et ses statistiques locales ne changent pas." alt="Une mesure sur A se sépare en deux branches conditionnelles. Lorsque le résultat est connu, chaque branche donne un état pur différent à B. Lorsque le résultat est ignoré, les branches sont moyennées et l’état local de B reste inchangé."></p>
-<div class="callout callout-style-default callout-important callout-titled" title="Corrélation ne signifie pas signal instantané">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Corrélation ne signifie pas signal instantané
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Alice peut choisir sa base de mesure, mais Bob ne peut pas reconnaître ce choix à partir de ses seuls résultats : son état réduit reste <span class="math inline">\(I/2\)</span>. Pour exploiter les corrélations conditionnelles, Alice doit lui communiquer son réglage et son résultat par un canal classique.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="la-décomposition-de-schmidt" class="level1">
-<h1>9. La décomposition de Schmidt</h1>
-<section id="trouver-les-bonnes-bases-locales" class="level2">
-<h2 class="anchored" data-anchor-id="trouver-les-bonnes-bases-locales">9.1 Trouver les bonnes bases locales</h2>
-<p>L’écriture d’un état intriqué peut comporter de nombreux termes. Pour un état pur bipartite, il existe toujours des bases locales dans lesquelles les corrélations prennent une forme appariée :</p>
+<p>En les additionnant,</p>
 <p><span class="math display">\[
 \boxed{
-|\Psi\rangle
-=
-\sum_{k=1}^{r}
-\sqrt{\lambda_k}
-|u_k\rangle_A\otimes|v_k\rangle_B,
+|\Phi^+\rangle
+=\frac{|DD\rangle+|AA\rangle}{\sqrt2}.
 }
 \]</span></p>
-<p>avec</p>
+<p>Les amplitudes de <span class="math inline">\(DA\)</span> et <span class="math inline">\(AD\)</span> s’annulent. La mesure diagonale donne donc bien uniquement <span class="math inline">\(DD\)</span> et <span class="math inline">\(AA\)</span>.</p>
+</section>
+<section id="le-même-calcul-pour-létat-produit" class="level2">
+<h2 class="anchored" data-anchor-id="le-même-calcul-pour-létat-produit">3.3 Le même calcul pour l’état produit</h2>
+<p>Les mêmes relations de changement de base permettent de vérifier la prédiction précédente. Pour deux photons dans l’état <span class="math inline">\(|HH\rangle\)</span>,</p>
 <p><span class="math display">\[
-\lambda_k&gt;0,
+\begin{aligned}
+|HH\rangle
+&amp;=\left(\frac{|D\rangle+|A\rangle}{\sqrt2}\right)_A
+\left(\frac{|D\rangle+|A\rangle}{\sqrt2}\right)_B\\
+&amp;=\frac12\left(|DD\rangle+|DA\rangle+|AD\rangle+|AA\rangle\right).
+\end{aligned}
+\]</span></p>
+<p>Les quatre amplitudes ont le même module <span class="math inline">\(1/2\)</span>. La règle de Born donne donc</p>
+<p><span class="math display">\[
+P(DD)=P(DA)=P(AD)=P(AA)=\frac14.
+\]</span></p>
+<p>Dans ce cas, aucun terme ne vient annuler les coïncidences croisées. C’est précisément ce qui distingue l’état produit de la superposition cohérente</p>
+<p><span class="math display">\[
+|\Phi^+\rangle=\frac{|HH\rangle+|VV\rangle}{\sqrt2},
+\]</span></p>
+<p>pour laquelle les amplitudes de <span class="math inline">\(DA\)</span> et <span class="math inline">\(AD\)</span> se compensent. La comparaison porte donc sur deux états purs ; elle ne fait pas intervenir de mélange statistique.</p>
+</section>
+</section>
+<section id="modifier-lécart-entre-les-analyseurs" class="level1">
+<h1>4. Modifier l’écart entre les analyseurs</h1>
+<section id="une-base-orientée-dun-angle-alpha" class="level2">
+<h2 class="anchored" data-anchor-id="une-base-orientée-dun-angle-alpha">4.1 Une base orientée d’un angle <span class="math inline">\(\alpha\)</span></h2>
+<p>Les deux premières mesures ont utilisé deux réglages particuliers : les bases <span class="math inline">\(H/V\)</span> et <span class="math inline">\(D/A\)</span>, séparées de <span class="math inline">\(45^\circ\)</span>. Dans ces deux cas, la paire donne toujours des résultats identiques. Pour savoir comment cette corrélation évolue entre ces situations, on fait maintenant tourner les analyseurs d’un angle quelconque et on relève les coïncidences pour chaque paire.</p>
+<p>Un analyseur tourné d’un angle <span class="math inline">\(\alpha\)</span> sépare les polarisations selon deux directions perpendiculaires. Les sorties <span class="math inline">\(+\)</span> et <span class="math inline">\(-\)</span> correspondent aux états</p>
+<p><span class="math display">\[
+|+_\alpha\rangle
+=\cos\alpha|H\rangle+\sin\alpha|V\rangle,
+\]</span></p>
+<p><span class="math display">\[
+|-_\alpha\rangle
+=-\sin\alpha|H\rangle+\cos\alpha|V\rangle.
+\]</span></p>
+<p>L’angle est mesuré à partir de la direction horizontale. Alice règle son analyseur à <span class="math inline">\(\alpha\)</span> et Bob à <span class="math inline">\(\beta\)</span>. Une paire ne donne qu’un des quatre couples de sorties <span class="math inline">\(++\)</span>, <span class="math inline">\(+-\)</span>, <span class="math inline">\(-+\)</span> ou <span class="math inline">\(--\)</span> ; la question est donc de calculer l’amplitude de chacun de ces événements.</p>
+<p>Commençons par le couple <span class="math inline">\(++\)</span>. Les projections de <span class="math inline">\(|H\rangle\)</span> et <span class="math inline">\(|V\rangle\)</span> sur la sortie <span class="math inline">\(+_\alpha\)</span> sont respectivement <span class="math inline">\(\cos\alpha\)</span> et <span class="math inline">\(\sin\alpha\)</span>. Pour l’état</p>
+<p><span class="math display">\[
+|\Phi^+\rangle=\frac{|HH\rangle+|VV\rangle}{\sqrt2},
+\]</span></p>
+<p>les deux chemins contribuent à la même amplitude :</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle +_\alpha,+_\beta|\Phi^+\rangle
+&amp;=\frac1{\sqrt2}
+\left(
+\cos\alpha\cos\beta+\sin\alpha\sin\beta
+\right)\\
+&amp;=\frac{\cos(\alpha-\beta)}{\sqrt2}.
+\end{aligned}
+\]</span></p>
+<p>La probabilité de la coïncidence <span class="math inline">\(++\)</span> est le carré du module de cette amplitude. Le même calcul pour les trois autres couples donne</p>
+<p><span class="math display">\[
+P_{++}(\alpha,\beta)
+=P_{--}(\alpha,\beta)
+=\frac12\cos^2(\alpha-\beta),
+\]</span></p>
+<p><span class="math display">\[
+P_{+-}(\alpha,\beta)
+=P_{-+}(\alpha,\beta)
+=\frac12\sin^2(\alpha-\beta).
+\]</span></p>
+<p>La dépendance porte uniquement sur l’écart</p>
+<p><span class="math display">\[
+\delta=\alpha-\beta.
+\]</span></p>
+<p>Tourner les deux analyseurs du même angle ne change donc pas la répartition des coïncidences : seule leur orientation relative est pertinente pour cette paire de Bell. En regroupant les deux résultats identiques et les deux résultats différents, on obtient</p>
+<p><span class="math display">\[
+\boxed{
+P_{\mathrm{mêmes}}=\cos^2\delta,
 \qquad
-\sum_k\lambda_k=1,
+P_{\mathrm{différents}}=\sin^2\delta.
+}
 \]</span></p>
-<p>et des familles orthonormées <span class="math inline">\((|u_k\rangle)\)</span> et <span class="math inline">\((|v_k\rangle)\)</span>.</p>
-<p>Cette écriture est la <strong>décomposition de Schmidt</strong>. Elle s’obtient, en dimension finie, par la décomposition en valeurs singulières de la matrice des coefficients.</p>
-<p><img src="assets/schmidt-decomposition.svg" class="img-fluid" style="width:96.0%" data-fig-cap="La décomposition de Schmidt choisit les bases locales dans lesquelles les corrélations d’un état pur sont appariées terme à terme." alt="Un état bipartite exprimé dans des bases quelconques est réécrit comme une somme de paires de vecteurs locaux orthonormés pondérées par des coefficients de Schmidt."></p>
+<p>Cette formule décrit ce que l’on doit retrouver dans une série de comptages. À <span class="math inline">\(\delta=0\)</span>, les sorties sont toujours identiques ; à <span class="math inline">\(\delta=45^\circ\)</span>, les deux types de coïncidences sont aussi fréquents. Entre ces deux réglages, la transition est continue.</p>
 </section>
-<section id="ce-quelle-révèle" class="level2">
-<h2 class="anchored" data-anchor-id="ce-quelle-révèle">9.2 Ce qu’elle révèle</h2>
-<p>En traçant sur <span class="math inline">\(B\)</span>,</p>
+<section id="une-loi-de-corrélation" class="level2">
+<h2 class="anchored" data-anchor-id="une-loi-de-corrélation">4.2 Une loi de corrélation</h2>
+<p>Les quatre nombres de coïncidences dépendent du nombre de paires produites. Pour comparer deux réglages, on normalise les comptages et on cherche une quantité qui résume le sens de la corrélation. On code la sortie <span class="math inline">\(+\)</span> par <span class="math inline">\(+1\)</span> et la sortie <span class="math inline">\(-\)</span> par <span class="math inline">\(-1\)</span>. Pour une paire, le produit des deux valeurs vaut alors</p>
+<p><span class="math display">\[
+AB=
+\begin{cases}
++1,&amp;\text{si les sorties sont identiques},\\
+-1,&amp;\text{si les sorties sont différentes}.
+\end{cases}
+\]</span></p>
+<p>La moyenne de ce produit sur un grand nombre de paires est donc</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(\alpha,\beta)
+&amp;=\frac{N_{++}+N_{--}-N_{+-}-N_{-+}}
+{N_{++}+N_{--}+N_{+-}+N_{-+}}\\
+&amp;=P_{\mathrm{mêmes}}-P_{\mathrm{différents}}.
+\end{aligned}
+\]</span></p>
+<p>Cette définition donne une lecture directe des cas limites : <span class="math inline">\(E=+1\)</span> signifie que les résultats sont toujours identiques, <span class="math inline">\(E=-1\)</span> qu’ils sont toujours opposés, et <span class="math inline">\(E=0\)</span> que les deux types de paires se compensent en moyenne. La corrélation ne caractérise donc pas une paire isolée ; elle décrit la tendance statistique d’une série de mesures.</p>
+<p>En utilisant les probabilités de la section précédente,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(\alpha,\beta)
+&amp;=\cos^2(\alpha-\beta)-\sin^2(\alpha-\beta)\\
+&amp;=\cos\bigl(2(\alpha-\beta)\bigr).
+\end{aligned}
+\]</span></p>
+<p>Ainsi, l’angle entre les polariseurs apparaît d’abord dans les probabilités, puis dans une différence normalisée de comptages. Quelques valeurs permettent de lire cette expression :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">écart <span class="math inline">\(\alpha-\beta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(P_{\mathrm{mêmes}}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(P_{\mathrm{différents}}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(0^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(22{,}5^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac{2+\sqrt2}{4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac{2-\sqrt2}{4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(+\frac1{\sqrt2}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(45^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac12\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(67{,}5^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac{2-\sqrt2}{4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac{2+\sqrt2}{4}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-\frac1{\sqrt2}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(90^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><img src="assets/bell-angle-correlations.svg" class="img-fluid" style="width:96.0%" data-fig-cap="La corrélation de la paire de Bell dépend de l’écart entre les deux orientations, pas de leurs valeurs prises séparément." alt="Deux courbes donnent les probabilités de résultats identiques et différents pour une paire de Bell en fonction de l’écart entre les orientations des analyseurs. Elles se croisent à quarante-cinq degrés."></p>
+</section>
+</section>
+<section id="une-autre-base-de-polarisation" class="level1">
+<h1>5. Une autre base de polarisation</h1>
+<p>On peut aussi utiliser les polarisations circulaires</p>
+<p><span class="math display">\[
+|R\rangle=\frac{|H\rangle+i|V\rangle}{\sqrt2},
+\qquad
+|L\rangle=\frac{|H\rangle-i|V\rangle}{\sqrt2}.
+\]</span></p>
+<p>Les relations inverses sont</p>
+<p><span class="math display">\[
+|H\rangle=\frac{|R\rangle+|L\rangle}{\sqrt2},
+\qquad
+|V\rangle=-i\frac{|R\rangle-|L\rangle}{\sqrt2}.
+\]</span></p>
+<p>En les insérant dans <span class="math inline">\(|\Phi^+\rangle\)</span>, on trouve</p>
 <p><span class="math display">\[
 \boxed{
-\rho_A
-=
-\sum_k
-\lambda_k
-|u_k\rangle\langle u_k|.
+|\Phi^+\rangle
+=\frac{|RL\rangle+|LR\rangle}{\sqrt2}.
 }
+\]</span></p>
+<p>Dans cette base, les résultats sont opposés :</p>
+<p><span class="math display">\[
+P(RL)=P(LR)=\frac12,
+\qquad
+P(RR)=P(LL)=0.
+\]</span></p>
+<p>La paire est corrélée dans plusieurs bases, mais la forme de la corrélation dépend de la base choisie.</p>
+</section>
+<section id="résultats-locaux-et-dépendance-conjointe" class="level1">
+<h1>6. Résultats locaux et dépendance conjointe</h1>
+<p>Les mesures donnent deux types d’information. Les probabilités <strong>locales</strong> décrivent ce qu’observe un laboratoire lorsqu’il ne conserve pas le résultat de l’autre. Les probabilités <strong>conjointes</strong> décrivent la distribution des deux résultats enregistrés sur une même paire.</p>
+<section id="chaque-laboratoire-pris-séparément" class="level2">
+<h2 class="anchored" data-anchor-id="chaque-laboratoire-pris-séparément">6.1 Chaque laboratoire pris séparément</h2>
+<p>Les probabilités conjointes de la section 4 donnent les résultats d’un seul côté par sommation. Pour Alice,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P_A(+\mid\alpha,\beta)
+&amp;=P_{++}(\alpha,\beta)+P_{+-}(\alpha,\beta)\\
+&amp;=\frac12\cos^2(\alpha-\beta)+\frac12\sin^2(\alpha-\beta)\\
+&amp;=\frac12.
+\end{aligned}
 \]</span></p>
 <p>De même,</p>
 <p><span class="math display">\[
-\rho_B
-=
-\sum_k
-\lambda_k
-|v_k\rangle\langle v_k|.
+P_A(-\mid\alpha,\beta)=P_B(+\mid\alpha,\beta)=P_B(-\mid\alpha,\beta)=\frac12.
 \]</span></p>
-<p>Les deux états réduits possèdent donc les mêmes valeurs propres non nulles.</p>
-<p>Trois cas se lisent immédiatement :</p>
-<ul>
-<li>un seul <span class="math inline">\(\lambda_k\)</span> vaut <span class="math inline">\(1\)</span> : l’état est produit ;</li>
-<li>plusieurs <span class="math inline">\(\lambda_k\)</span> sont non nuls : l’état est intriqué ;</li>
-<li>pour deux qubits, <span class="math inline">\(\lambda_1=\lambda_2=1/2\)</span> : l’état est maximalement intriqué.</li>
-</ul>
-<p>Pour la paire de Bell,</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=
-\sqrt{\frac12}|00\rangle
-+\sqrt{\frac12}|11\rangle.
-\]</span></p>
+<p>Les fréquences observées dans un seul laboratoire ne dépendent donc pas de l’orientation choisie dans l’autre. Ce résultat concerne les marges locales ; il ne dit pas que les deux résultats sont indépendants.</p>
 </section>
-<section id="quantifier-lintrication-dun-état-pur" class="level2">
-<h2 class="anchored" data-anchor-id="quantifier-lintrication-dun-état-pur">9.3 Quantifier l’intrication d’un état pur</h2>
-<p>Pour un état global pur, l’entropie de l’un des états réduits mesure l’intrication :</p>
+<section id="la-distribution-conjointe" class="level2">
+<h2 class="anchored" data-anchor-id="la-distribution-conjointe">6.2 La distribution conjointe</h2>
+<p>Pour <span class="math inline">\(\delta=\alpha-\beta\)</span>, la section 4 donne la table complète</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Bob : <span class="math inline">\(+\)</span></th>
+<th style="text-align: right;">Bob : <span class="math inline">\(-\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Alice : <span class="math inline">\(+\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac12\cos^2\delta\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac12\sin^2\delta\)</span></td>
+</tr>
+<tr class="even">
+<td>Alice : <span class="math inline">\(-\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac12\sin^2\delta\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac12\cos^2\delta\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Les quatre cases ont chacune une signification expérimentale. En revanche, les résultats seraient indépendants si chaque case était le produit des probabilités locales. Comme <span class="math inline">\(P_A(+)=P_B(+)=1/2\)</span>, l’indépendance imposerait</p>
 <p><span class="math display">\[
-\boxed{
-E(|\Psi\rangle)
-=
--\sum_k
-\lambda_k\log_2\lambda_k.
-}
+P_{++}=P_A(+)P_B(+)=\frac14.
 \]</span></p>
-<p>Un état produit donne <span class="math inline">\(E=0\)</span>. Une paire de Bell donne</p>
+<p>Or la mécanique quantique prévoit</p>
 <p><span class="math display">\[
-E(|\Phi^+\rangle)=1
+P_{++}=\frac12\cos^2\delta,
 \]</span></p>
-<p>bit d’intrication.</p>
-<p>Cette formule ne doit pas être appliquée telle quelle à un état global mixte : la quantification de son intrication demande des outils supplémentaires.</p>
+<p>qui n’est égal à <span class="math inline">\(1/4\)</span> que pour certains écarts, notamment <span class="math inline">\(\delta=45^\circ\)</span>. Pour <span class="math inline">\(\delta=0^\circ\)</span>,</p>
+<p><span class="math display">\[
+P_{++}=\frac12
+\qquad\text{alors que}\qquad
+P_A(+)P_B(+)=\frac14.
+\]</span></p>
+<p>Les deux résultats sont donc statistiquement dépendants, même si chaque résultat pris séparément reste équiprobable.</p>
+</section>
+<section id="ce-que-permet-de-prévoir-un-résultat" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-permet-de-prévoir-un-résultat">6.3 Ce que permet de prévoir un résultat</h2>
+<p>La dépendance se lit aussi dans les probabilités conditionnelles. Si Alice a obtenu <span class="math inline">\(+\)</span>, alors</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(B=+\mid A=+;\alpha,\beta)
+&amp;=\frac{P_{++}(\alpha,\beta)}{P_A(+\mid\alpha,\beta)}\\
+&amp;=\cos^2(\alpha-\beta),
+\end{aligned}
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+P(B=-\mid A=+;\alpha,\beta)=\sin^2(\alpha-\beta).
+\]</span></p>
+<p>Quelques écarts donnent une lecture directe :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 36%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">écart <span class="math inline">\(\delta\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(P(B=+\mid A=+)\)</span></th>
+<th>interprétation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(0^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td>mêmes résultats à chaque paire</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(22{,}5^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac{2+\sqrt2}{4}\simeq0{,}854\)</span></td>
+<td>forte préférence pour le même résultat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(45^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\frac12\)</span></td>
+<td>aucune préférence conditionnelle</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(90^\circ\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0\)</span></td>
+<td>résultats opposés à chaque paire</td>
+</tr>
+</tbody>
+</table>
+<p>La corrélation introduite précédemment résume cette dépendance :</p>
+<p><span class="math display">\[
+E(\alpha,\beta)
+=P_{\mathrm{mêmes}}-P_{\mathrm{différents}}
+=\cos\bigl(2(\alpha-\beta)\bigr).
+\]</span></p>
+<p>Avec des sorties codées <span class="math inline">\(A,B\in\{+1,-1\}\)</span>, leurs moyennes locales sont nulles et</p>
+<p><span class="math display">\[
+\operatorname{Cov}(A,B)
+=\langle AB\rangle-\langle A\rangle\langle B\rangle
+=E(\alpha,\beta).
+\]</span></p>
+<p>La covariance est donc non nulle sauf lorsque <span class="math inline">\(\alpha-\beta=45^\circ\)</span> modulo <span class="math inline">\(90^\circ\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Dépendance statistique et absence de signal">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Dépendance statistique et absence de signal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le résultat d’Alice modifie la probabilité conditionnelle du résultat de Bob, une fois les deux fichiers comparés. Il ne modifie pas la distribution locale que Bob observe avant cette comparaison : celle-ci reste <span class="math inline">\(50/50\)</span>, quelle que soit l’orientation d’Alice. La dépendance est une propriété de la distribution conjointe, pas un canal de communication.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="mesures" class="level1">
+<h1>7. Mesures</h1>
+<p>La section 6 a établi une dépendance entre les deux résultats : les photons ne donnent pas deux sorties indépendantes lorsqu’on compare les deux fichiers. Avant de modifier les réglages, on peut se demander ce qu’une explication classique est capable de reproduire pour une seule configuration de mesure.</p>
+<section id="une-corrélation-à-réglages-fixés" class="level2">
+<h2 class="anchored" data-anchor-id="une-corrélation-à-réglages-fixés">7.1 Une corrélation à réglages fixés</h2>
+<p>Fixons les deux analyseurs dans la base <span class="math inline">\(H/V\)</span>. Imaginons une source classique qui attribue à chaque paire l’un des quatre couples de polarisations <span class="math inline">\(HH\)</span>, <span class="math inline">\(VV\)</span>, <span class="math inline">\(HV\)</span> ou <span class="math inline">\(VH\)</span>. Le couple choisi est une propriété commune de la paire ; une fois cette préparation effectuée, chaque analyseur ne lit que la polarisation de son propre photon.</p>
+<p>Pour une valeur <span class="math inline">\(e\)</span> comprise entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>, choisissons les fréquences suivantes :</p>
+<p><span class="math display">\[
+P(HH)=P(VV)=\frac{1+e}{4},
+\qquad
+P(HV)=P(VH)=\frac{1-e}{4}.
+\]</span></p>
+<p>Les résultats locaux restent équiprobables. Par exemple,</p>
+<p><span class="math display">\[
+P_A(H)=P(HH)+P(HV)=\frac12,
+\]</span></p>
+<p>et de même <span class="math inline">\(P_B(H)=1/2\)</span>. Mais les résultats conjoints ont</p>
+<p><span class="math display">\[
+P_{\mathrm{mêmes}}=P(HH)+P(VV)=\frac{1+e}{2},
+\]</span></p>
+<p>et</p>
+<p><span class="math display">\[
+P_{\mathrm{différents}}=P(HV)+P(VH)=\frac{1-e}{2}.
+\]</span></p>
+<p>La corrélation mesurée vaut donc</p>
+<p><span class="math display">\[
+E=P_{\mathrm{mêmes}}-P_{\mathrm{différents}}=e.
+\]</span></p>
+<p>Par exemple, pour <span class="math inline">\(e=1/2\)</span>, la source prépare <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> avec une fréquence <span class="math inline">\(3/8\)</span> chacun, et <span class="math inline">\(HV\)</span> et <span class="math inline">\(VH\)</span> avec une fréquence <span class="math inline">\(1/8\)</span> chacun. Sur <span class="math inline">\(2000\)</span> paires, on obtient en moyenne <span class="math inline">\(1500\)</span> résultats identiques et <span class="math inline">\(500\)</span> résultats différents, donc</p>
+<p><span class="math display">\[
+E=\frac{1500-500}{2000}=\frac12.
+\]</span></p>
+<p>Cette construction explique donc classiquement une corrélation donnée, avec des propriétés locales parfaitement aléatoires et sans action d’un analyseur sur l’autre. Elle ne constitue pas une autre écriture de l’état de Bell : c’est un modèle classique distinct, construit pour une configuration de mesure donnée.</p>
+</section>
+<section id="plusieurs-configurations-de-mesure" class="level2">
+<h2 class="anchored" data-anchor-id="plusieurs-configurations-de-mesure">7.2 Plusieurs configurations de mesure</h2>
+<p>Une seule configuration fournit une seule moyenne. Pour mettre à l’épreuve la possibilité d’une explication classique commune, il faut demander à la même préparation de paires de rendre compte de plusieurs changements d’orientation.</p>
+<p>Alice dispose de deux orientations physiques de son analyseur, notées <span class="math inline">\(a\)</span> et <span class="math inline">\(a'\)</span>. Bob dispose de deux orientations, notées <span class="math inline">\(b\)</span> et <span class="math inline">\(b'\)</span>. Ces lettres désignent des angles de polarisation, pas des opérations abstraites : sur chaque paire, chaque laboratoire règle effectivement son analyseur sur l’une des deux positions, puis enregistre la sortie <span class="math inline">\(+\)</span> ou <span class="math inline">\(-\)</span>.</p>
+<p>Une paire ne rencontre donc qu’une seule combinaison de réglages. En répétant l’expérience, on répartit les paires dans quatre séries de comptages :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">Bob : <span class="math inline">\(b\)</span></th>
+<th style="text-align: right;">Bob : <span class="math inline">\(b'\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Alice : <span class="math inline">\(a\)</span></td>
+<td style="text-align: right;"><span class="math inline">\((a,b)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\((a,b')\)</span></td>
+</tr>
+<tr class="even">
+<td>Alice : <span class="math inline">\(a'\)</span></td>
+<td style="text-align: right;"><span class="math inline">\((a',b)\)</span></td>
+<td style="text-align: right;"><span class="math inline">\((a',b')\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Chaque série fournit une corrélation :</p>
+<p><span class="math display">\[
+E(a,b),\qquad E(a,b'),\qquad E(a',b),\qquad E(a',b').
+\]</span></p>
+<p>L’orientation <span class="math inline">\(a\)</span> d’Alice intervient dans deux séries, avec <span class="math inline">\(b\)</span> puis avec <span class="math inline">\(b'\)</span>. Une explication locale doit donc attribuer à Alice la même règle de réponse dans ces deux comparaisons ; elle ne peut pas changer cette règle selon l’orientation choisie à distance. Le même raisonnement vaut pour <span class="math inline">\(a'\)</span>, <span class="math inline">\(b\)</span> et <span class="math inline">\(b'\)</span>.</p>
+</section>
+<section id="ce-que-lon-cherche-à-mettre-à-lépreuve" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-lon-cherche-à-mettre-à-lépreuve">7.3 Ce que l’on cherche à mettre à l’épreuve</h2>
+<p>Avec deux réglages par côté, les quatre corrélations forment un réseau où chaque réglage est comparé aux deux réglages de l’autre laboratoire. C’est cette structure commune, et non le nombre de détecteurs, qui permet de confronter une explication locale à l’ensemble des observations.</p>
+<p>Il ne s’agit pas de mesurer simultanément les deux orientations d’un même analyseur. Les quatre corrélations sont obtenues sur quatre sous-ensembles de paires distincts, préparées de la même manière. La question est de savoir si un modèle local unique pourrait expliquer les quatre séries à la fois, avec une réponse prévue pour chacune des orientations possibles.</p>
+<p>Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html">carnet 07</a> introduira alors la combinaison particulière de ces quatre corrélations qui conduit à la borne de Bell-CHSH. Les angles seront choisis ensuite ; ici, nous avons seulement construit les séries de mesures auxquelles il faudra appliquer le même raisonnement.</p>
 </section>
 </section>
 <section id="exercices" class="level1">
-<h1>10. Exercices</h1>
-<section id="exercice-1-la-phase-dune-paire" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-1-la-phase-dune-paire">Exercice 1 — La phase d’une paire</h2>
-<p>Soit</p>
+<h1>Exercices</h1>
+<section id="exercice-1-lire-la-base-hv" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-1-lire-la-base-hv">Exercice 1 — Lire la base <span class="math inline">\(H/V\)</span></h2>
+<p>À partir de <span class="math inline">\(|\Phi^+\rangle\)</span>, calculer les quatre probabilités <span class="math inline">\(P(HH)\)</span>, <span class="math inline">\(P(HV)\)</span>, <span class="math inline">\(P(VH)\)</span> et <span class="math inline">\(P(VV)\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Les coefficients de <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> valent <span class="math inline">\(1/\sqrt2\)</span>, tandis que ceux de <span class="math inline">\(HV\)</span> et <span class="math inline">\(VH\)</span> sont nuls. Les probabilités sont donc <span class="math inline">\(1/2,0,0,1/2\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-2-changer-de-base" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-changer-de-base">Exercice 2 — Changer de base</h2>
+<p>Retrouver le développement de <span class="math inline">\(|\Phi^+\rangle\)</span> dans la base <span class="math inline">\(D/A\)</span> en développant <span class="math inline">\(|HH\rangle\)</span> et <span class="math inline">\(|VV\rangle\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Les termes <span class="math inline">\(DA\)</span> et <span class="math inline">\(AD\)</span> ont des coefficients opposés et disparaissent. Les termes <span class="math inline">\(DD\)</span> et <span class="math inline">\(AA\)</span> s’additionnent : <span class="math inline">\(|\Phi^+\rangle=(|DD\rangle+|AA\rangle)/\sqrt2\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-3-probabilités-pour-deux-orientations" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-probabilités-pour-deux-orientations">Exercice 3 — Probabilités pour deux orientations</h2>
+<p>Calculer <span class="math inline">\(P_{\mathrm{mêmes}}\)</span> et <span class="math inline">\(P_{\mathrm{différents}}\)</span> lorsque <span class="math inline">\(\alpha=10^\circ\)</span> et <span class="math inline">\(\beta=35^\circ\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>L’écart vaut <span class="math inline">\(25^\circ\)</span>. Ainsi,</p>
 <p><span class="math display">\[
-|\Phi_\varphi\rangle
-=
-\frac{|00\rangle+e^{i\varphi}|11\rangle}{\sqrt2}.
+P_{\mathrm{mêmes}}=\cos^2(25^\circ),
+\qquad
+P_{\mathrm{différents}}=\sin^2(25^\circ).
 \]</span></p>
-<ol type="1">
-<li>Montrer que cet état est intriqué pour toute valeur de <span class="math inline">\(\varphi\)</span>.</li>
-<li>Calculer les quatre probabilités dans la base <span class="math inline">\(+/-\)</span>.</li>
-<li>Interpréter les cas <span class="math inline">\(\varphi=0\)</span> et <span class="math inline">\(\varphi=\pi\)</span>.</li>
-</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-4-base-circulaire" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-4-base-circulaire">Exercice 4 — Base circulaire</h2>
+<p>Vérifier que <span class="math inline">\(|\Phi^+\rangle=(|RL\rangle+|LR\rangle)/\sqrt2\)</span> avec les conventions de la section 5.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On remplace <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> par leurs expressions en <span class="math inline">\(R\)</span> et <span class="math inline">\(L\)</span>. Les termes <span class="math inline">\(RR\)</span> et <span class="math inline">\(LL\)</span> s’annulent ; les termes <span class="math inline">\(RL\)</span> et <span class="math inline">\(LR\)</span> s’additionnent.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-5-résultats-locaux" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-5-résultats-locaux">Exercice 5 — Résultats locaux</h2>
+<p>Montrer que <span class="math inline">\(P_A(+\mid\alpha,\beta)=1/2\)</span> pour tous les angles <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Il suffit d’additionner les deux possibilités du côté de Bob :</p>
+<p><span class="math display">\[
+P_A(+)=P_{++}+P_{+-}
+=\frac12(\cos^2(\alpha-\beta)+\sin^2(\alpha-\beta))=\frac12.
+\]</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-6-tester-lindépendance" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-6-tester-lindépendance">Exercice 6 — Tester l’indépendance</h2>
+<p>Pour (-5^), calculer (P_{++}), (P_A(+)P_B(+)) et (P(B=+A=+)).</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1067,384 +916,45 @@ E(|\Phi^+\rangle)=1
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La matrice des coefficients est</p>
+<p>On obtient</p>
 <p><span class="math display">\[
-C
-=
-\frac1{\sqrt2}
-\begin{pmatrix}
-1&amp;0\\
-0&amp;e^{i\varphi}
-\end{pmatrix},
+P_{++}=\frac12\cos^2(22{,}5^\circ)=\frac{2+\sqrt2}{8},
 \]</span></p>
-<p>donc</p>
+<p>alors que</p>
 <p><span class="math display">\[
-\det C=\frac{e^{i\varphi}}2\neq0.
+P_A(+)P_B(+)=\frac14.
 \]</span></p>
-<p>Dans la base <span class="math inline">\(+/-\)</span>,</p>
+<p>Enfin,</p>
 <p><span class="math display">\[
-P(++)=P(--)
-=
-\frac{1+\cos\varphi}{4},
+P(B=+\mid A=+)=\cos^2(22{,}5^\circ)=\frac{2+\sqrt2}{4}.
 \]</span></p>
-<p><span class="math display">\[
-P(+-)=P(-+)
-=
-\frac{1-\cos\varphi}{4}.
-\]</span></p>
-<p>Pour <span class="math inline">\(\varphi=0\)</span>, les résultats sont identiques. Pour <span class="math inline">\(\varphi=\pi\)</span>, ils sont opposés.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-2-plusieurs-termes-ne-suffisent-pas" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-2-plusieurs-termes-ne-suffisent-pas">Exercice 2 — Plusieurs termes ne suffisent pas</h2>
-<p>Déterminer si</p>
-<p><span class="math display">\[
-|\Psi\rangle
-=
-\frac12
-\left(
-|00\rangle-|01\rangle+|10\rangle-|11\rangle
-\right)
-\]</span></p>
-<p>est produit ou intriqué.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>La matrice des coefficients est</p>
-<p><span class="math display">\[
-C
-=
-\frac12
-\begin{pmatrix}
-1&amp;-1\\
-1&amp;-1
-\end{pmatrix}.
-\]</span></p>
-<p>Son déterminant est nul. On reconnaît</p>
-<p><span class="math display">\[
-|\Psi\rangle
-=
-\frac{|0\rangle+|1\rangle}{\sqrt2}
-\otimes
-\frac{|0\rangle-|1\rangle}{\sqrt2}
-=
-|+\rangle|-\rangle.
-\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-3-une-famille-dopérateurs-densité" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-3-une-famille-dopérateurs-densité">Exercice 3 — Une famille d’opérateurs densité</h2>
-<p>On considère</p>
-<p><span class="math display">\[
-\rho_p
-=
-\begin{pmatrix}
-p&amp;0\\
-0&amp;1-p
-\end{pmatrix}.
-\]</span></p>
-<ol type="1">
-<li>Pour quelles valeurs de <span class="math inline">\(p\)</span> cet opérateur est-il un état ?</li>
-<li>Calculer sa pureté.</li>
-<li>Pour quelles valeurs l’état est-il pur ?</li>
-<li>Donner son vecteur de Bloch.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>La matrice est hermitienne et de trace <span class="math inline">\(1\)</span>. Elle est positive si et seulement si</p>
-<p><span class="math display">\[
-0\leq p\leq1.
-\]</span></p>
-<p>Sa pureté vaut</p>
-<p><span class="math display">\[
-\operatorname{Tr}(\rho_p^2)
-=
-p^2+(1-p)^2.
-\]</span></p>
-<p>Elle vaut <span class="math inline">\(1\)</span> pour <span class="math inline">\(p=0\)</span> ou <span class="math inline">\(p=1\)</span> : ce sont les deux états purs <span class="math inline">\(|1\rangle\)</span> et <span class="math inline">\(|0\rangle\)</span>. Elle est minimale, égale à <span class="math inline">\(1/2\)</span>, pour <span class="math inline">\(p=1/2\)</span>.</p>
-<p>Comme</p>
-<p><span class="math display">\[
-\rho_p
-=
-\frac12
-\left[
-I+(2p-1)Z
-\right],
-\]</span></p>
-<p>le vecteur de Bloch est</p>
-<p><span class="math display">\[
-\mathbf r=(0,0,2p-1).
-\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-4-trace-partielle-dun-état-général" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-4-trace-partielle-dun-état-général">Exercice 4 — Trace partielle d’un état général</h2>
-<p>Soit</p>
-<p><span class="math display">\[
-|\Psi\rangle
-=
-a|00\rangle+b|01\rangle+c|10\rangle+d|11\rangle,
-\]</span></p>
-<p>avec</p>
-<p><span class="math display">\[
-|a|^2+|b|^2+|c|^2+|d|^2=1.
-\]</span></p>
-<ol type="1">
-<li>Calculer <span class="math inline">\(\rho_A\)</span>.</li>
-<li>Montrer que</li>
-</ol>
-<p><span class="math display">\[
-\det\rho_A=|ad-bc|^2.
-\]</span></p>
-<ol start="3" type="1">
-<li>Relier ce résultat au critère de factorisation.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>En sommant sur l’indice de <span class="math inline">\(B\)</span>,</p>
-<p><span class="math display">\[
-\boxed{
-\rho_A
-=
-\begin{pmatrix}
-|a|^2+|b|^2&amp;ac^*+bd^*\\
-a^*c+b^*d&amp;|c|^2+|d|^2
-\end{pmatrix}.
-}
-\]</span></p>
-<p>Son déterminant se simplifie en</p>
-<p><span class="math display">\[
-\det\rho_A
-=
-|ad-bc|^2.
-\]</span></p>
-<p>Pour un état pur global, <span class="math inline">\(\rho_A\)</span> est pur si et seulement si son déterminant est nul. Nous retrouvons</p>
-<p><span class="math display">\[
-\rho_A\text{ pur}
-\iff
-ad-bc=0
-\iff
-|\Psi\rangle\text{ produit}.
-\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-5-mesure-connue-ou-ignorée" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-5-mesure-connue-ou-ignorée">Exercice 5 — Mesure connue ou ignorée</h2>
-<p>Alice et Bob partagent</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=
-\frac{|00\rangle+|11\rangle}{\sqrt2}.
-\]</span></p>
-<p>Alice mesure dans la base <span class="math inline">\(+/-\)</span>.</p>
-<ol type="1">
-<li>Donner les deux résultats possibles et leurs probabilités.</li>
-<li>Donner l’état conditionnel de Bob dans chaque branche.</li>
-<li>Calculer l’état de Bob lorsque le résultat d’Alice est ignoré.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Comme</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=
-\frac{|++\rangle+|--\rangle}{\sqrt2},
-\]</span></p>
-<p>Alice obtient <span class="math inline">\(+\)</span> ou <span class="math inline">\(-\)</span> avec probabilité <span class="math inline">\(1/2\)</span>. Conditionnellement, Bob possède respectivement <span class="math inline">\(|+\rangle\)</span> ou <span class="math inline">\(|-\rangle\)</span>.</p>
-<p>Si le résultat est ignoré,</p>
-<p><span class="math display">\[
-\rho_B
-=
-\frac12|+\rangle\langle+|
-+\frac12|-\rangle\langle-|
-=
-\frac I2.
-\]</span></p>
-</div>
-</div>
-</div>
-</section>
-<section id="exercice-6-de-létat-produit-à-la-paire-de-bell" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-6-de-létat-produit-à-la-paire-de-bell">Exercice 6 — De l’état produit à la paire de Bell</h2>
-<p>Pour</p>
-<p><span class="math display">\[
-|\Psi(\theta)\rangle
-=
-\cos\theta|00\rangle+\sin\theta|11\rangle,
-\qquad
-0\leq\theta\leq\frac{\pi}{4},
-\]</span></p>
-<ol type="1">
-<li>donner les coefficients de Schmidt ;</li>
-<li>calculer <span class="math inline">\(\rho_A\)</span> ;</li>
-<li>calculer sa pureté ;</li>
-<li>calculer l’entropie d’intrication ;</li>
-<li>interpréter <span class="math inline">\(\theta=0\)</span> et <span class="math inline">\(\theta=\pi/4\)</span>.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Les coefficients de Schmidt au carré sont</p>
-<p><span class="math display">\[
-\lambda_1=\cos^2\theta,
-\qquad
-\lambda_2=\sin^2\theta.
-\]</span></p>
-<p>L’état réduit est</p>
-<p><span class="math display">\[
-\rho_A
-=
-\cos^2\theta|0\rangle\langle0|
-+\sin^2\theta|1\rangle\langle1|.
-\]</span></p>
-<p>Sa pureté vaut</p>
-<p><span class="math display">\[
-\operatorname{Tr}(\rho_A^2)
-=
-\cos^4\theta+\sin^4\theta.
-\]</span></p>
-<p>L’entropie d’intrication est</p>
-<p><span class="math display">\[
-E
-=
--\cos^2\theta\log_2(\cos^2\theta)
--\sin^2\theta\log_2(\sin^2\theta),
-\]</span></p>
-<p>avec la convention <span class="math inline">\(0\log 0=0\)</span>.</p>
-<p>À <span class="math inline">\(\theta=0\)</span>, l’état est produit, la pureté locale vaut <span class="math inline">\(1\)</span> et <span class="math inline">\(E=0\)</span>. À <span class="math inline">\(\theta=\pi/4\)</span>, l’état est une paire de Bell, la pureté locale vaut <span class="math inline">\(1/2\)</span> et <span class="math inline">\(E=1\)</span>.</p>
+<p>Le produit des probabilités locales ne reproduit donc pas la probabilité conjointe.</p>
 </div>
 </div>
 </div>
 </section>
 </section>
 <section id="ce-quil-faut-retenir" class="level1">
-<h1>11. Ce qu’il faut retenir</h1>
-<p>Un état pur de deux systèmes est intriqué lorsqu’il ne se factorise pas :</p>
-<p><span class="math display">\[
-|\Psi\rangle
-\neq
-|\psi\rangle_A\otimes|\phi\rangle_B.
-\]</span></p>
-<p>L’opérateur densité décrit dans un même langage les états purs, les sources statistiques et les parties d’un système intriqué :</p>
-<p><span class="math display">\[
-\rho
-=
-\sum_jp_j|\psi_j\rangle\langle\psi_j|.
-\]</span></p>
-<p>Les prédictions s’écrivent</p>
-<p><span class="math display">\[
-P(a)=\operatorname{Tr}(\rho P_a),
-\qquad
-\langle M\rangle=\operatorname{Tr}(\rho M).
-\]</span></p>
-<p>L’état local est obtenu par trace partielle :</p>
-<p><span class="math display">\[
-\boxed{
-\rho_A
-=
-\operatorname{Tr}_B(\rho_{AB}).
-}
-\]</span></p>
-<p>Pour une paire de Bell,</p>
-<p><span class="math display">\[
-\rho_{AB}
-=
-|\Phi^+\rangle\langle\Phi^+|
-\]</span></p>
-<p>est pur, alors que</p>
-<p><span class="math display">\[
-\rho_A=\rho_B=\frac I2.
-\]</span></p>
-<p>La décomposition de Schmidt</p>
-<p><span class="math display">\[
-|\Psi\rangle
-=
-\sum_k\sqrt{\lambda_k}|u_k\rangle|v_k\rangle
-\]</span></p>
-<p>donne les valeurs propres communes des deux états réduits et mesure directement l’intrication d’un état global pur.</p>
-</section>
-<section id="de-lintrication-au-problème-de-bell" class="level1">
-<h1>12. De l’intrication au problème de Bell</h1>
-<p>Le carnet suivant utilisera surtout l’état singulet</p>
-<p><span class="math display">\[
-\boxed{
-|\Psi^-\rangle
-=
-\frac{|01\rangle-|10\rangle}{\sqrt2}.
-}
-\]</span></p>
-<p>Ses deux états réduits valent encore</p>
-<p><span class="math display">\[
-\rho_A=\rho_B=\frac I2.
-\]</span></p>
-<p>Chaque laboratoire observe donc localement une suite aléatoire. Pourtant, lorsque les deux spins sont mesurés suivant la même direction, leurs résultats sont toujours opposés.</p>
-<p>Une explication classique semble d’abord possible : chaque paire aurait pu recevoir à la source deux réponses opposées. Le carnet 07 demandera si une telle explication locale peut reproduire simultanément les corrélations observées lorsque Alice et Bob choisissent entre plusieurs directions.</p>
+<h1>Ce qu’il faut retenir</h1>
+<ul>
+<li>Dans la base <span class="math inline">\(H/V\)</span>, la paire de Bell donne uniquement <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>.</li>
+<li>Dans la base diagonale, elle donne uniquement <span class="math inline">\(DD\)</span> et <span class="math inline">\(AA\)</span>.</li>
+<li>Un état produit comme <span class="math inline">\(|HH\rangle\)</span> peut donner des résultats identiques dans <span class="math inline">\(H/V\)</span>, mais les quatre issues <span class="math inline">\(DD\)</span>, <span class="math inline">\(DA\)</span>, <span class="math inline">\(AD\)</span> et <span class="math inline">\(AA\)</span> deviennent équiprobables dans la base diagonale.</li>
+<li>Pour deux orientations quelconques, les probabilités dépendent de l’écart <span class="math inline">\(\alpha-\beta\)</span>.</li>
+<li>La corrélation vaut <span class="math inline">\(E(\alpha,\beta)=\cos 2(\alpha-\beta)\)</span>.</li>
+<li>En base circulaire, la paire <span class="math inline">\(|\Phi^+\rangle\)</span> donne des résultats opposés <span class="math inline">\(RL\)</span> et <span class="math inline">\(LR\)</span>.</li>
+<li>Chaque résultat local reste équiprobable, mais les deux résultats ne sont pas indépendants : la probabilité conditionnelle de Bob dépend du résultat d’Alice et de l’écart des orientations.</li>
+<li>Cette dépendance est statistique et ne constitue pas un canal de signal.</li>
+<li>Ces quatre ingrédients seront utilisés dans le test de Bell-CHSH.</li>
+</ul>
 </section>
 <section id="références" class="level1">
 <h1>Références</h1>
 <ul>
 <li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I.</li>
-<li>J. J. Sakurai et J. Napolitano, <em>Modern Quantum Mechanics</em>.</li>
-<li>M. A. Nielsen et I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, chapitres 2 et 11.</li>
-<li>J. Preskill, <em>Lecture Notes for Physics 229: Quantum Information and Computation</em>.</li>
-<li>A. Peres, <em>Quantum Theory: Concepts and Methods</em>.</li>
 <li>Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.</li>
+<li>P. G. Kwiat et al., « New high-intensity source of polarization-entangled photon pairs », <em>Physical Review Letters</em> <strong>75</strong>, 4337 (1995), <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.75.4337">APS</a>.</li>
+<li>A. Aspect, J. Dalibard et G. Roger, « Experimental Test of Bell’s Inequalities Using Time-Varying Analyzers », <em>Physical Review Letters</em> <strong>49</strong>, 1804 (1982), <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.49.1804">APS</a>.</li>
 </ul>
 
 
@@ -1515,8 +1025,8 @@ P(a)=\operatorname{Tr}(\rho P_a),
                       ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Une paire de Bell au laboratoire")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Bell : quand l’expérience tranche")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
