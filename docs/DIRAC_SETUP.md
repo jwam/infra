@@ -15,6 +15,7 @@
 - Debian netinst : https://www.debian.org/distrib/netinst
 - Tailscale Debian `trixie` : https://pkgs.tailscale.com/stable/#debian
 - Codex CLI : https://github.com/openai/codex
+- Quarto CLI : https://github.com/quarto-dev/quarto-cli/releases/tag/v1.9.38
 
 ## Installation Debian
 
@@ -59,9 +60,22 @@ Lancer le bootstrap reproductible :
 TARGET_HOSTNAME=dirac TARGET_USER=ulygaufre ./bootstrap/install-server.sh
 ```
 
-Le script installe la base systeme, SSH, Tailscale, Docker et Codex CLI. Il
-laisse volontairement l'authentification SSH par mot de passe active tant que
-les cles SSH depuis le MacBook ne sont pas validees.
+Le script installe la base systeme, SSH, Tailscale, Docker, Quarto `1.9.38` et
+Codex CLI. La version Quarto et le SHA-256 de son paquet Debian sont epingles
+dans `bootstrap/install-quarto.sh`, afin que Haldane et Dirac utilisent le meme
+moteur de rendu.
+
+Le bootstrap laisse volontairement l'authentification SSH par mot de passe
+active tant que les cles SSH depuis le MacBook ne sont pas validees.
+
+Pour installer ou reparer uniquement Quarto sur un Dirac deja configure :
+
+```bash
+cd ~/workspace/infra
+./bootstrap/install-quarto.sh
+quarto --version
+quarto check
+```
 
 ## Activation Tailscale
 
@@ -139,6 +153,8 @@ tailscale status
 tailscale ip -4
 docker --version
 docker compose version
+quarto --version
+quarto check
 codex --version
 ```
 
@@ -189,3 +205,48 @@ http://<tailscale-ip-dirac>:8888/lab  # JupyterLab
 `/data/documents` est un fourre-tout non structure. `/data/codex` contient les
 notebooks et projets actifs. Le portail ajoute aussi un explorateur des Nobel
 de physique par annee avec un lien de lecture pedagogique.
+
+## Sources et rendu des Carnets ENS
+
+Le depot `infra` contient deux arborescences distinctes :
+
+```text
+services/dirac-portal/carnets-ens-source  # sources Quarto .qmd
+services/dirac-portal/portal/carnets-ens  # site HTML genere
+```
+
+Le miroir GitHub contient les 71 pages Quarto publiees. Les brouillons
+`_drafts`, les metadonnees Git et les caches ne sont pas publies dans ce depot.
+
+Apres un `git pull --ff-only`, verifier les deux arborescences :
+
+```bash
+cd ~/workspace/infra
+find services/dirac-portal/carnets-ens-source -type f -name '*.qmd' | wc -l
+find services/dirac-portal/portal/carnets-ens -type f -name '*.html' | wc -l
+```
+
+Si `/data/codex/carnets-ens` n'existe pas encore, initialiser la copie de
+travail :
+
+```bash
+sudo install -d -m 0755 -o ulygaufre -g ulygaufre /data/codex/carnets-ens
+cp -a services/dirac-portal/carnets-ens-source/. /data/codex/carnets-ens/
+```
+
+Si la destination existe deja, la comparer avant toute copie afin de ne pas
+ecraser un travail local :
+
+```bash
+diff -qr \
+  services/dirac-portal/carnets-ens-source \
+  /data/codex/carnets-ens | sed -n '1,120p'
+```
+
+Enfin, valider Quarto et les sources sans modifier le site suivi par Git :
+
+```bash
+SOURCE_DIR=/data/codex/carnets-ens \
+OUTPUT_DIR=/tmp/carnets-ens-dirac-test \
+./scripts/render-carnets-ens.sh
+```
