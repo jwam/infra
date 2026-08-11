@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Carnets ENS">
+
+<title>Mesurer les quatre états de Bell – Carnets ENS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-eb3f41b0d4e5a4f784ba972888b90bde.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/carnets-ens.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Carnets ENS</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Carnets</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Portail</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#annexe-mesurer-les-quatre-états-de-bell" id="toc-annexe-mesurer-les-quatre-états-de-bell" class="nav-link active" data-scroll-target="#annexe-mesurer-les-quatre-états-de-bell">Annexe — Mesurer les quatre états de Bell</a>
+  <ul class="collapse">
+  <li><a href="#ajouter-deux-photons-auxiliaires-le-calcul-du-succès-à-34" id="toc-ajouter-deux-photons-auxiliaires-le-calcul-du-succès-à-34" class="nav-link" data-scroll-target="#ajouter-deux-photons-auxiliaires-le-calcul-du-succès-à-34">Ajouter deux photons auxiliaires : le calcul du succès à <span class="math inline">\(3/4\)</span></a>
+  <ul class="collapse">
+  <li><a href="#pourquoi-les-secteurs-4h-et-4v-ne-donnent-pas-létiquette" id="toc-pourquoi-les-secteurs-4h-et-4v-ne-donnent-pas-létiquette" class="nav-link" data-scroll-target="#pourquoi-les-secteurs-4h-et-4v-ne-donnent-pas-létiquette">Pourquoi les secteurs <span class="math inline">\(4H\)</span> et <span class="math inline">\(4V\)</span> ne donnent pas l’étiquette</a></li>
+  </ul></li>
+  <li><a href="#ajouter-la-fréquence-un-exemple-couleurpolarisation" id="toc-ajouter-la-fréquence-un-exemple-couleurpolarisation" class="nav-link" data-scroll-target="#ajouter-la-fréquence-un-exemple-couleurpolarisation">Ajouter la fréquence : un exemple couleur–polarisation</a></li>
+  <li><a href="#faire-interagir-les-photons-deux-mesures-de-parité" id="toc-faire-interagir-les-photons-deux-mesures-de-parité" class="nav-link" data-scroll-target="#faire-interagir-les-photons-deux-mesures-de-parité">Faire interagir les photons : deux mesures de parité</a></li>
+  <li><a href="#ouverture-des-photons-aux-qubits-de-matière-puis-au-carnet-09" id="toc-ouverture-des-photons-aux-qubits-de-matière-puis-au-carnet-09" class="nav-link" data-scroll-target="#ouverture-des-photons-aux-qubits-de-matière-puis-au-carnet-09">Ouverture : des photons aux qubits de matière, puis au carnet 09</a></li>
+  </ul></li>
+  <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mesurer les quatre états de Bell</h1>
+<p class="subtitle lead">Comment dépasser la limite de 50 % avec des photons</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Auteur·rice</div>
+    <div class="quarto-title-meta-contents">
+             <p>Carnets ENS </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="carnet-sequence" aria-label="Navigation dans la série">
+<div class="carnet-prev">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html">← 08 · Transférer une polarisation</a></p>
+</div>
+<div class="carnet-overview">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
+</div>
+<div class="carnet-next">
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html">09 · Préparer et manipuler des états de Bell →</a></p>
+</div>
+</div>
+<section id="annexe-mesurer-les-quatre-états-de-bell" class="level1">
+<h1>Annexe — Mesurer les quatre états de Bell</h1>
+<p>Le montage du <a href="../../semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html">carnet 08</a> reconnaît les deux signatures <span class="math inline">\(\Psi^+\)</span> et <span class="math inline">\(\Psi^-\)</span> avec une probabilité totale de <span class="math inline">\(1/2\)</span>. Cette annexe étudie trois ressources qui permettent d’aller plus loin. Dans chaque cas, le calcul suit le même ordre : état incident complet, transformation de l’appareil, état global <span class="math inline">\(|\Omega_{\mathrm{sortie}}\rangle\)</span>, puis lecture des motifs.</p>
+<p>Nous conservons les notations du carnet 08 : le photon <span class="math inline">\(C\)</span> porte l’état inconnu, <span class="math inline">\(A\)</span> est le photon d’Alice issu de la paire, et <span class="math inline">\(B\)</span> celui de Bob. L’état incident de téléportation est</p>
+<p><span class="math display">\[
+|\Omega_0\rangle_{CAB}
+=\frac12\left[
+|\Phi^+\rangle_{CA}|\psi\rangle_B
++|\Phi^-\rangle_{CA}Z|\psi\rangle_B
++|\Psi^+\rangle_{CA}X|\psi\rangle_B
++|\Psi^-\rangle_{CA}XZ|\psi\rangle_B
+\right].
+\]</span></p>
+<p>Les calculs ci-dessous sont idéaux : ils supposent des photons indiscernables, des détecteurs parfaits et l’absence de pertes. Ils décrivent la probabilité intrinsèque d’obtenir une étiquette de Bell.</p>
+<section id="ajouter-deux-photons-auxiliaires-le-calcul-du-succès-à-34" class="level2">
+<h2 class="anchored" data-anchor-id="ajouter-deux-photons-auxiliaires-le-calcul-du-succès-à-34">Ajouter deux photons auxiliaires : le calcul du succès à <span class="math inline">\(3/4\)</span></h2>
+<p>Notons <span class="math inline">\(1=C\)</span> et <span class="math inline">\(2=A\)</span> les deux chemins des photons à analyser. Ajoutons deux photons auxiliaires dans les chemins <span class="math inline">\(3\)</span> et <span class="math inline">\(4\)</span>, préparés dans</p>
+<p><span class="math display">\[
+|\Upsilon\rangle_{34}
+=\frac{|H_3H_4\rangle+|V_3V_4\rangle}{\sqrt2}.
+\]</span></p>
+<p>L’état global qui entre dans le réseau est donc</p>
+<p><span class="math display">\[
+|\Omega_{\mathrm{in}}^{3/4}\rangle
+=|\Omega_0\rangle_{12B}\otimes|\Upsilon\rangle_{34}.
+\]</span></p>
+<p>Le réseau comporte quatre sorties. Pour toute polarisation <span class="math inline">\(p=H,V\)</span>, il agit sur un photon entrant par l’une des quatre voies selon</p>
+<p><span class="math display">\[
+\begin{aligned}
+|p\rangle_1&amp;\longmapsto
+\frac{|p_1\rangle+i|p_2\rangle+i|p_3\rangle-|p_4\rangle}{2},\\
+|p\rangle_2&amp;\longmapsto
+\frac{i|p_1\rangle+|p_2\rangle-|p_3\rangle+i|p_4\rangle}{2},\\
+|p\rangle_3&amp;\longmapsto
+\frac{i|p_1\rangle-|p_2\rangle+|p_3\rangle+i|p_4\rangle}{2},\\
+|p\rangle_4&amp;\longmapsto
+\frac{-|p_1\rangle+i|p_2\rangle+i|p_3\rangle+|p_4\rangle}{2}.
+\end{aligned}
+\]</span></p>
+<p>Ces quatre relations et la linéarité déterminent tous les motifs à quatre photons. Pour raccourcir les lignes qui suivent, notons <span class="math inline">\(|\Lambda_M\rangle\)</span> la superposition obtenue en appliquant ces quatre relations, photon par photon, à l’état incident</p>
+<p><span class="math display">\[
+|M\rangle_{12}|\Upsilon\rangle_{34},
+\qquad
+M=\Phi^+,\Phi^-,\Psi^+,\Psi^-.
+\]</span></p>
+<p>Cette notation désigne donc seulement <strong>l’état à la sortie du réseau</strong> ; elle n’introduit ni opérateur ni transformation supplémentaire. Ainsi, <span class="math inline">\(|\Lambda_{\Phi^+}\rangle\)</span> est la superposition de tous les motifs de sortie obtenue à partir de</p>
+<p><span class="math display">\[
+\frac{|H_1H_2\rangle+|V_1V_2\rangle}{\sqrt2}
+\frac{|H_3H_4\rangle+|V_3V_4\rangle}{\sqrt2},
+\]</span></p>
+<p>en remplaçant successivement chaque ket <span class="math inline">\(|p\rangle_j\)</span> par la ligne correspondante du tableau précédent. Elle contient, par exemple, des motifs comme <span class="math inline">\(|H_1H_2V_3V_4\rangle\)</span> ou <span class="math inline">\(|H_1V_2H_3V_4\rangle\)</span>. L’état complet après le réseau est</p>
+<p><span class="math display">\[
+\boxed{
+\begin{aligned}
+|\Omega_{\mathrm{sortie}}^{3/4}\rangle
+=\frac12\bigl(&amp;
+|\Lambda_{\Phi^+}\rangle|\psi\rangle_B
++|\Lambda_{\Phi^-}\rangle Z|\psi\rangle_B\\
+&amp;+|\Lambda_{\Psi^+}\rangle X|\psi\rangle_B
++|\Lambda_{\Psi^-}\rangle XZ|\psi\rangle_B
+\bigr).
+\end{aligned}
+}
+\]</span></p>
+<p>Les détecteurs résolvant le nombre de photons lisent ensuite le motif. Notons <span class="math inline">\(n_H,n_V\)</span> les nombres totaux de polarisations <span class="math inline">\(H,V\)</span>, <span class="math inline">\(n_{13}\)</span> le nombre de photons dans les sorties <span class="math inline">\(1,3\)</span>, et <span class="math inline">\(n_{12}\)</span> celui des sorties <span class="math inline">\(1,2\)</span>.</p>
+<p>Pour <span class="math inline">\(\Psi^\pm\)</span>, un photon <span class="math inline">\(H\)</span> et un photon <span class="math inline">\(V\)</span> arrivent par <span class="math inline">\(1,2\)</span> ; la ressource auxiliaire apporte deux <span class="math inline">\(H\)</span> ou deux <span class="math inline">\(V\)</span>. On a donc toujours</p>
+<p><span class="math display">\[
+n_H,n_V=(3,1)\quad\text{ou}\quad(1,3).
+\]</span></p>
+<p>Le signe est lu par la parité de <span class="math inline">\(n_{13}\)</span> :</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Lambda_{\Psi^+}\rangle&amp;:\quad n_H,n_V\ \text{impairs},\quad n_{13}\ \text{pair},\\
+|\Lambda_{\Psi^-}\rangle&amp;:\quad n_H,n_V\ \text{impairs},\quad n_{13}\ \text{impair}.
+\end{aligned}
+\]</span></p>
+<p>Les deux branches correspondantes de <span class="math inline">\(|\Omega_{\mathrm{sortie}}^{3/4}\rangle\)</span> laissent donc Bob dans <span class="math inline">\(X|\psi\rangle\)</span> ou <span class="math inline">\(XZ|\psi\rangle\)</span>, comme dans le montage simple.</p>
+<p>Pour les deux branches <span class="math inline">\(\Phi\)</span>, développons l’état avant le réseau :</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Phi^\pm\rangle_{12}|\Upsilon\rangle_{34}
+=\frac12\bigl(&amp;
+|H_1H_2H_3H_4\rangle
++|H_1H_2V_3V_4\rangle\\
+&amp;\pm|V_1V_2H_3H_4\rangle
+\pm|V_1V_2V_3V_4\rangle
+\bigr).
+\end{aligned}
+\]</span></p>
+<section id="pourquoi-les-secteurs-4h-et-4v-ne-donnent-pas-létiquette" class="level3">
+<h3 class="anchored" data-anchor-id="pourquoi-les-secteurs-4h-et-4v-ne-donnent-pas-létiquette">Pourquoi les secteurs <span class="math inline">\(4H\)</span> et <span class="math inline">\(4V\)</span> ne donnent pas l’étiquette</h3>
+<p><span class="math inline">\(\Phi^\pm\)</span></p>
+<p>Les termes <span class="math inline">\(4H\)</span> et <span class="math inline">\(4V\)</span> ne sont pas confondus l’un avec l’autre : les détecteurs distinguent parfaitement quatre photons <span class="math inline">\(H\)</span> de quatre photons <span class="math inline">\(V\)</span>. Leur ambiguïté est plus précise : <strong>un même motif tout-<span class="math inline">\(H\)</span> ou tout-<span class="math inline">\(V\)</span> a la même probabilité pour <span class="math inline">\(\Phi^+\)</span> et pour <span class="math inline">\(\Phi^-\)</span>.</strong> Il ne renseigne donc pas le signe recherché.</p>
+<p>Voyons-le directement. Notons <span class="math inline">\(|\chi_p\rangle\)</span> l’état produit par le réseau lorsqu’un photon de polarisation <span class="math inline">\(p\)</span> entre dans chacune de ses quatre entrées. Les indices qui suivent désignent les sorties. Les quatre relations du réseau donnent, pour <span class="math inline">\(p=H\)</span> ou <span class="math inline">\(p=V\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+|p\rangle_{1,\mathrm{in}}|p\rangle_{2,\mathrm{in}}
+|p\rangle_{3,\mathrm{in}}|p\rangle_{4,\mathrm{in}}
+\longmapsto |\chi_p\rangle
+={}&amp;\frac12|p_1p_2p_3p_4\rangle\\
+&amp;+\frac14\bigl(
+|p_1p_1p_2p_2\rangle
++|p_1p_1p_3p_3\rangle
+-|p_1p_1p_4p_4\rangle\\
+&amp;\hspace{18mm}
+-|p_2p_2p_3p_3\rangle
++|p_2p_2p_4p_4\rangle
++|p_3p_3p_4p_4\rangle
+\bigr)\\
+&amp;+\frac{\sqrt6}{8}
+\bigl(
+|p_1p_1p_1p_1\rangle
++|p_2p_2p_2p_2\rangle\\
+&amp;\hspace{25mm}
++|p_3p_3p_3p_3\rangle
++|p_4p_4p_4p_4\rangle
+\bigr).
+\end{aligned}
+\]</span></p>
+<p>Par exemple, l’amplitude pour que les quatre photons sortent tous par la sortie <span class="math inline">\(1\)</span> vaut</p>
+<p><span class="math display">\[
+\sqrt{4!}\left(\frac12\right)
+\left(\frac{i}{2}\right)
+\left(\frac{i}{2}\right)
+\left(\frac{-1}{2}\right)
+=\frac{\sqrt6}{8}.
+\]</span></p>
+<p>Le facteur <span class="math inline">\(\sqrt{4!}\)</span> vient de la normalisation du ket <span class="math inline">\(|p_1p_1p_1p_1\rangle\)</span>, qui contient quatre photons identiques dans la même sortie. Les autres termes de <span class="math inline">\(|\chi_p\rangle\)</span> se déduisent de la même manière en additionnant les amplitudes qui conduisent au même motif.</p>
+<p>Dans le développement de <span class="math inline">\(|\Phi^\pm\rangle|\Upsilon\rangle\)</span>, la partie qui contient quatre polarisations identiques devient donc</p>
+<p><span class="math display">\[
+|\Gamma_\pm\rangle
+=\frac12\left(|\chi_H\rangle\pm|\chi_V\rangle\right).
+\]</span></p>
+<p>Prenons un motif quelconque <span class="math inline">\(m\)</span> des sorties et notons <span class="math inline">\(a_m\)</span> son amplitude dans <span class="math inline">\(|\chi_p\rangle\)</span>. Pour le motif tout-<span class="math inline">\(H\)</span> correspondant,</p>
+<p><span class="math display">\[
+\langle m_H|\Gamma_\pm\rangle=\frac{a_m}{2},
+\qquad
+P_\pm(m_H)=\frac{|a_m|^2}{4}.
+\]</span></p>
+<p>Pour le motif tout-<span class="math inline">\(V\)</span> correspondant,</p>
+<p><span class="math display">\[
+\langle m_V|\Gamma_\pm\rangle=\pm\frac{a_m}{2},
+\qquad
+P_\pm(m_V)=\frac{|a_m|^2}{4}.
+\]</span></p>
+<p>Le signe <span class="math inline">\(\pm\)</span> change une amplitude, mais disparaît lorsque l’on prend son module carré. Par exemple,</p>
+<p><span class="math display">\[
+P_+\bigl(H_1H_1H_1H_1\bigr)
+=P_-\bigl(H_1H_1H_1H_1\bigr)
+=\frac14\left|\frac{\sqrt6}{8}\right|^2
+=\frac{3}{128},
+\]</span></p>
+<p>et la même égalité vaut pour <span class="math inline">\(|V_1V_1V_1V_1\rangle\)</span>. Dans ce secteur, les deux alternatives <span class="math inline">\(|\chi_H\rangle\)</span> et <span class="math inline">\(|\chi_V\rangle\)</span> aboutissent à des clics de polarisation différents ; le détecteur ne les recombine donc pas pour faire apparaître leur phase relative. Les secteurs <span class="math inline">\(4H\)</span> et <span class="math inline">\(4V\)</span> restent ainsi muets sur le choix entre <span class="math inline">\(\Phi^+\)</span> et <span class="math inline">\(\Phi^-\)</span>.</p>
+<p>Les deux termes contenant <span class="math inline">\(2H\)</span> et <span class="math inline">\(2V\)</span> ont aussi un poids total de <span class="math inline">\(1/2\)</span>. Dans ce second secteur, l’interféromètre convertit au contraire le signe relatif en parité :</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Lambda_{\Phi^+}\rangle&amp;:\quad n_H=n_V=2,\quad n_{12}\ \text{pair},\\
+|\Lambda_{\Phi^-}\rangle&amp;:\quad n_H=n_V=2,\quad n_{12}\ \text{impair}.
+\end{aligned}
+\]</span></p>
+<p>La moitié des branches <span class="math inline">\(\Phi^+\)</span> laisse donc Bob dans <span class="math inline">\(|\psi\rangle\)</span> et la moitié des branches <span class="math inline">\(\Phi^-\)</span> dans <span class="math inline">\(Z|\psi\rangle\)</span> ; ces essais deviennent eux aussi utilisables. Le bilan est</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>branche de Bell</th>
+<th style="text-align: right;">fraction reconnue</th>
+<th>état de Bob avant correction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\Psi^+\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(X|\psi\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Psi^-\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(XZ|\psi\rangle\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\Phi^+\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+<td><span class="math inline">\(|\psi\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\Phi^-\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1/2\)</span></td>
+<td><span class="math inline">\(Z|\psi\rangle\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Comme les quatre branches de <span class="math inline">\(|\Omega_0\rangle\)</span> ont chacune le poids <span class="math inline">\(1/4\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+P_{\mathrm{succès}}
+=\frac14\left(1+1+\frac12+\frac12\right)
+=\frac34.
+}
+\]</span></p>
+<p>Des réseaux plus grands, nourris par davantage de photons auxiliaires, atteignent idéalement <span class="math inline">\(1-2^{-N}\)</span> :</p>
+<p><span class="math display">\[
+\frac12,\qquad \frac34,\qquad \frac78,\qquad \ldots
+\]</span></p>
+<p>La probabilité tend vers <span class="math inline">\(1\)</span>, tandis que le nombre de photons, de chemins et de détections à résoudre augmente rapidement.</p>
+</section>
+</section>
+<section id="ajouter-la-fréquence-un-exemple-couleurpolarisation" class="level2">
+<h2 class="anchored" data-anchor-id="ajouter-la-fréquence-un-exemple-couleurpolarisation">Ajouter la fréquence : un exemple couleur–polarisation</h2>
+<p>La fréquence est une propriété directement mesurable d’un photon : elle fixe sa couleur. Choisissons deux bandes spectrales étroites, que nous nommons <span class="math inline">\(r\)</span> et <span class="math inline">\(b\)</span> (pour « rouge » et « bleu »), de fréquences centrales <span class="math inline">\(\omega_r\)</span> et <span class="math inline">\(\omega_b\)</span>. Elles jouent le rôle d’un degré de liberté auxiliaire, indépendant de la polarisation.</p>
+<p>Cette ressource modifie la préparation du protocole : avant d’inscrire l’état inconnu <span class="math inline">\(|\psi\rangle\)</span> dans la polarisation de <span class="math inline">\(C\)</span>, il faut préparer <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span> dans une corrélation de fréquences connue. L’information inconnue reste entièrement portée par la polarisation. Prenons, par exemple, deux photons de couleurs opposées, sans savoir lequel est rouge ou bleu :</p>
+<p><span class="math display">\[
+|T^+\rangle_{\omega}
+=\frac{|r\rangle_C|b\rangle_A+|b\rangle_C|r\rangle_A}{\sqrt2}.
+\]</span></p>
+<p>L’état incident complet est alors</p>
+<p><span class="math display">\[
+|\Omega_{\mathrm{in}}^{\omega}\rangle
+=|\Omega_0\rangle_{CAB}\otimes|T^+\rangle_{\omega}.
+\]</span></p>
+<p>Chaque photon traverse ensuite un convertisseur de fréquence contrôlé par sa polarisation. Physiquement, un séparateur polarisant peut envoyer la composante <span class="math inline">\(V\)</span> vers un convertisseur de fréquence réversible, tandis que la composante <span class="math inline">\(H\)</span> le contourne ; les deux composantes sont ensuite réunies. Dans le modèle idéal, l’appareil réalise précisément</p>
+<p><span class="math display">\[
+\begin{aligned}
+|H,r\rangle&amp;\longmapsto|H,r\rangle, &amp;
+|H,b\rangle&amp;\longmapsto|H,b\rangle,\\
+|V,r\rangle&amp;\longmapsto|V,b\rangle, &amp;
+|V,b\rangle&amp;\longmapsto|V,r\rangle.
+\end{aligned}
+\]</span></p>
+<p>Il conserve la polarisation et échange les deux couleurs uniquement pour <span class="math inline">\(V\)</span>. Appliquons-le aux quatre composantes de polarisation :</p>
+<p><span class="math display">\[
+\begin{aligned}
+|HH\rangle|T^+\rangle_{\omega}
+&amp;\longmapsto |HH\rangle|T^+\rangle_{\omega},\\
+|VV\rangle|T^+\rangle_{\omega}
+&amp;\longmapsto |VV\rangle|T^+\rangle_{\omega},\\
+|HV\rangle|T^+\rangle_{\omega}
+&amp;\longmapsto |HV\rangle|S^+\rangle_{\omega},\\
+|VH\rangle|T^+\rangle_{\omega}
+&amp;\longmapsto |VH\rangle|S^+\rangle_{\omega},
+\end{aligned}
+\]</span></p>
+<p>où</p>
+<p><span class="math display">\[
+|S^+\rangle_{\omega}
+=\frac{|r\rangle_C|r\rangle_A+|b\rangle_C|b\rangle_A}{\sqrt2}.
+\]</span></p>
+<p>Deux polarisations identiques provoquent donc zéro ou deux échanges de couleur et conservent <span class="math inline">\(|T^+\rangle_{\omega}\)</span> ; deux polarisations différentes provoquent un seul échange et produisent <span class="math inline">\(|S^+\rangle_{\omega}\)</span>. Par linéarité,</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Phi^\pm\rangle_{CA}|T^+\rangle_{\omega}
+&amp;\longmapsto |\Phi^\pm\rangle_{CA}|T^+\rangle_{\omega},\\
+|\Psi^\pm\rangle_{CA}|T^+\rangle_{\omega}
+&amp;\longmapsto |\Psi^\pm\rangle_{CA}|S^+\rangle_{\omega}.
+\end{aligned}
+\]</span></p>
+<p>Orientons ensuite les analyseurs de polarisation à <span class="math inline">\(45^\circ\)</span>. Dans la base <span class="math inline">\(D/A\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Phi^+\rangle&amp;=\frac{|DD\rangle+|AA\rangle}{\sqrt2}, &amp;
+|\Phi^-\rangle&amp;=\frac{|DA\rangle+|AD\rangle}{\sqrt2},\\
+|\Psi^+\rangle&amp;=\frac{|DD\rangle-|AA\rangle}{\sqrt2}, &amp;
+|\Psi^-\rangle&amp;=\frac{|DA\rangle-|AD\rangle}{\sqrt2}.
+\end{aligned}
+\]</span></p>
+<p>L’état complet à la sortie est donc</p>
+<p><span class="math display">\[
+\boxed{
+\begin{aligned}
+|\Omega_{\mathrm{sortie}}^{\omega}\rangle
+=\frac{1}{2\sqrt2}\bigl\{&amp;
+|T^+\rangle_{\omega}
+\bigl[(|DD\rangle+|AA\rangle)|\psi\rangle_B\\
+&amp;\hspace{23mm}+(|DA\rangle+|AD\rangle)Z|\psi\rangle_B\bigr]\\
+&amp;+|S^+\rangle_{\omega}
+\bigl[(|DD\rangle-|AA\rangle)X|\psi\rangle_B\\
+&amp;\hspace{23mm}+(|DA\rangle-|AD\rangle)XZ|\psi\rangle_B\bigr]\bigr\}.
+\end{aligned}
+}
+\]</span></p>
+<p>Un spectromètre ou des filtres à bande étroite déterminent si les deux photons sont de même couleur (<span class="math inline">\(rr\)</span> ou <span class="math inline">\(bb\)</span>) ou de couleurs différentes (<span class="math inline">\(rb\)</span> ou <span class="math inline">\(br\)</span>). Les analyseurs à <span class="math inline">\(45^\circ\)</span> déterminent simultanément le signe :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>couleurs détectées</th>
+<th>résultats en <span class="math inline">\(D/A\)</span></th>
+<th>état identifié</th>
+<th>état de Bob</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>différentes (<span class="math inline">\(rb\)</span> ou <span class="math inline">\(br\)</span>)</td>
+<td>mêmes résultats</td>
+<td><span class="math inline">\(\Phi^+\)</span></td>
+<td><span class="math inline">\(|\psi\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td>différentes (<span class="math inline">\(rb\)</span> ou <span class="math inline">\(br\)</span>)</td>
+<td>résultats différents</td>
+<td><span class="math inline">\(\Phi^-\)</span></td>
+<td><span class="math inline">\(Z|\psi\rangle\)</span></td>
+</tr>
+<tr class="odd">
+<td>mêmes (<span class="math inline">\(rr\)</span> ou <span class="math inline">\(bb\)</span>)</td>
+<td>mêmes résultats</td>
+<td><span class="math inline">\(\Psi^+\)</span></td>
+<td><span class="math inline">\(X|\psi\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td>mêmes (<span class="math inline">\(rr\)</span> ou <span class="math inline">\(bb\)</span>)</td>
+<td>résultats différents</td>
+<td><span class="math inline">\(\Psi^-\)</span></td>
+<td><span class="math inline">\(XZ|\psi\rangle\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Chaque état possède ainsi une signature distincte : le succès intrinsèque est <span class="math inline">\(1\)</span>. La ressource supplémentaire est ici une intrication de fréquences, et non un étiquetage par des chemins spatiaux.</p>
+</section>
+<section id="faire-interagir-les-photons-deux-mesures-de-parité" class="level2">
+<h2 class="anchored" data-anchor-id="faire-interagir-les-photons-deux-mesures-de-parité">Faire interagir les photons : deux mesures de parité</h2>
+<p>Une interaction optique non linéaire peut inscrire dans une sonde une information sur la relation entre les deux photons sans révéler séparément leur polarisation. Notons <span class="math inline">\(|s\rangle\)</span> la réponse pour deux polarisations identiques et <span class="math inline">\(|d\rangle\)</span> la réponse pour deux polarisations différentes. Le dispositif idéal réalise</p>
+<p><span class="math display">\[
+\begin{aligned}
+|HH\rangle|r\rangle&amp;\longmapsto|HH\rangle|s\rangle,&amp;
+|VV\rangle|r\rangle&amp;\longmapsto|VV\rangle|s\rangle,\\
+|HV\rangle|r\rangle&amp;\longmapsto|HV\rangle|d\rangle,&amp;
+|VH\rangle|r\rangle&amp;\longmapsto|VH\rangle|d\rangle,
+\end{aligned}
+\]</span></p>
+<p>avec <span class="math inline">\(\langle s|d\rangle=0\)</span> dans le modèle idéal. Les superpositions <span class="math inline">\(HH\pm VV\)</span> et <span class="math inline">\(HV\pm VH\)</span> restent cohérentes, car chaque paire d’alternatives produit la même réponse de sonde.</p>
+<p>L’état incident étendu est</p>
+<p><span class="math display">\[
+|\Omega_{\mathrm{in}}^{\mathrm{int}}\rangle
+=|\Omega_0\rangle_{CAB}|r_1\rangle|r_2\rangle.
+\]</span></p>
+<p>Après la première mesure de parité,</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Omega_1\rangle
+=\frac12\bigl[&amp;
+|\Phi^+\rangle|\psi\rangle_B|s_1\rangle
++|\Phi^-\rangle Z|\psi\rangle_B|s_1\rangle\\
+&amp;+|\Psi^+\rangle X|\psi\rangle_B|d_1\rangle
++|\Psi^-\rangle XZ|\psi\rangle_B|d_1\rangle
+\bigr]|r_2\rangle.
+\end{aligned}
+\]</span></p>
+<p>Une rotation de <span class="math inline">\(45^\circ\)</span> transforme le signe <span class="math inline">\(+\)</span> en polarisations diagonales identiques et le signe <span class="math inline">\(-\)</span> en polarisations diagonales différentes. La seconde sonde fournit alors l’état de sortie</p>
+<p><span class="math display">\[
+\boxed{
+\begin{aligned}
+|\Omega_{\mathrm{sortie}}^{\mathrm{int}}\rangle
+=\frac{1}{2\sqrt2}\bigl[&amp;
+(|DD\rangle+|AA\rangle)|\psi\rangle_B|s_1s_2\rangle\\
+&amp;+(|DA\rangle+|AD\rangle)Z|\psi\rangle_B|s_1d_2\rangle\\
+&amp;+(|DD\rangle-|AA\rangle)X|\psi\rangle_B|d_1s_2\rangle\\
+&amp;+(|DA\rangle-|AD\rangle)XZ|\psi\rangle_B|d_1d_2\rangle
+\bigr].
+\end{aligned}
+}
+\]</span></p>
+<p>Les deux réponses de sonde donnent quatre signatures :</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>première sonde</th>
+<th>seconde sonde</th>
+<th>état identifié</th>
+<th>état de Bob</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(s\)</span></td>
+<td><span class="math inline">\(s\)</span></td>
+<td><span class="math inline">\(\Phi^+\)</span></td>
+<td><span class="math inline">\(|\psi\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s\)</span></td>
+<td><span class="math inline">\(d\)</span></td>
+<td><span class="math inline">\(\Phi^-\)</span></td>
+<td><span class="math inline">\(Z|\psi\rangle\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(d\)</span></td>
+<td><span class="math inline">\(s\)</span></td>
+<td><span class="math inline">\(\Psi^+\)</span></td>
+<td><span class="math inline">\(X|\psi\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(d\)</span></td>
+<td><span class="math inline">\(d\)</span></td>
+<td><span class="math inline">\(\Psi^-\)</span></td>
+<td><span class="math inline">\(XZ|\psi\rangle\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Cette analyse est déterministe dans le modèle idéal. Une réalisation physique possible utilise une interaction de Kerr croisée,</p>
+<p><span class="math display">\[
+H_{\mathrm{int}}=\hbar\chi\,\hat n_{\mathrm{signal}}
+\hat n_{\mathrm{sonde}},
+\]</span></p>
+<p>qui déphase une sonde cohérente :</p>
+<p><span class="math display">\[
+|n\rangle|\gamma\rangle
+\longmapsto
+|n\rangle\left|\gamma e^{-in\theta}\right\rangle,
+\qquad \theta=\chi t.
+\]</span></p>
+<p>Des séparateurs polarisants dirigent <span class="math inline">\(HH,VV,HV,VH\)</span> vers des zones choisies pour que les deux composantes d’une même parité produisent la même phase de sonde. Les interactions à un photon restent aujourd’hui difficiles : leur faiblesse, les pertes et le recouvrement des modes limitent le succès observé.</p>
+</section>
+<section id="ouverture-des-photons-aux-qubits-de-matière-puis-au-carnet-09" class="level2">
+<h2 class="anchored" data-anchor-id="ouverture-des-photons-aux-qubits-de-matière-puis-au-carnet-09">Ouverture : des photons aux qubits de matière, puis au carnet 09</h2>
+<p>Une cavité peut faire interagir la lumière avec un atome, un ion ou un spin ; la relation entre deux photons s’inscrit alors temporairement dans un degré de liberté matériel. Ces qubits de matière possèdent des interactions plus fortes et facilitent les mesures conjointes, au prix d’une interface lumière–matière.</p>
+<p>Cette annexe a suivi des chemins, polarisations, phases de sonde et coïncidences. Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html">carnet 09</a> introduira le langage plus compact des circuits, des opérations contrôlées et du calcul ZX. Les photons y porteront d’autres lettres, mais les états et les transformations resteront les mêmes.</p>
+</section>
+</section>
+<section id="références" class="level1">
+<h1>Références</h1>
+<ul>
+<li>W. P. Grice, « Arbitrarily complete Bell-state measurement using only linear optical elements », <em>Physical Review A</em> <strong>84</strong>, 042331 (2011).</li>
+<li>P. G. Kwiat et H. Weinfurter, « Embedded Bell-state analysis », <em>Physical Review A</em> <strong>58</strong>, R2623 (1998).</li>
+<li>S. P. Walborn, S. Pádua et C. H. Monken, « Hyperentanglement-assisted Bell-state analysis », <em>Physical Review A</em> <strong>68</strong>, 042313 (2003).</li>
+<li>Y.-B. Sheng, F.-G. Deng et G. L. Long, « Complete hyperentangled-Bell-state analysis for quantum communication », <em>Physical Review A</em> <strong>82</strong>, 032318 (2010).</li>
+<li>L. Olislager <em>et al.</em>, « Frequency-bin entangled photons », <em>Physical Review A</em> <strong>82</strong>, 013804 (2010).</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+(function () {
+  function pageHref(target) {
+    if (target === "/") {
+      return "/";
+    }
+
+    const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+    return offset + target;
+  }
+
+  function link(target, label) {
+    return `<a class="carnets-nav-link" href="${pageHref(target)}">${label}</a>`;
+  }
+
+  function installProgressiveNav() {
+    const collapse = document.getElementById("navbarCollapse");
+    if (!collapse || collapse.dataset.carnetsNav === "ready") {
+      return;
+    }
+
+    collapse.dataset.carnetsNav = "ready";
+    collapse.innerHTML = `
+      <ul class="navbar-nav navbar-nav-scroll me-auto carnets-progressive-nav">
+        <li class="nav-item carnets-menu-root">
+          <details class="carnets-nav-details">
+            <summary class="nav-link carnets-nav-summary">Carnets</summary>
+            <div class="carnets-nav-panel">
+              ${link("index.html", "Accueil des carnets")}
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 1</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-1/index.html", "Vue du semestre")}
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mathématiques pour physiciens</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Convergences_en_analyse.html", "Passer à la limite")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Mesure_et_integration.html", "Mesurer avant d’intégrer")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espaces_Lp.html", "Mesurer l’écart")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Espace_L2.html", "L2 comme Hilbert")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Dualite.html", "Le dual")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Distributions.html", "Les distributions")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Bases_impropres.html", "Bases impropres")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Transformee_de_Fourier.html", "Fourier")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Differentielle_calcul_Rn.html", "Différentielle")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Integrales_multiples_changements_coordonnees.html", "Intégrales multiples")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Probabilites_mesure.html", "Probabilités")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Gaussienne_lois_limites_fonctions_caracteristiques.html", "Gaussienne et limites")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Holomorphie.html", "Holomorphie")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Residus_integrales_complexes.html", "Résidus")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Operateurs_domaines.html", "Opérateurs et domaines")}
+                      ${link("semestre-1/Licence_Mathematiques_pour_physiciens/Derivees_faibles_Sobolev.html", "Sobolev")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique quantique I</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/01-un-photon-deux-sorties.html", "Un photon, deux sorties")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/02-spin-un-demi.html", "Le spin 1/2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Une paire de Bell au laboratoire")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Bell : quand l’expérience tranche")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html", "De C^N à l’espace de Hilbert infini")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-classification-espaces-hilbert.html", "Annexe — Les deux types d’espaces de Hilbert")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/11-operateurs-domaines-autoadjonction.html", "Opérateurs, domaines et auto-adjonction")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/12-theoreme-spectral-mesures.html", "Théorème spectral et mesures quantiques")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/13-position-impulsion-fourier.html", "Position, impulsion et transformée de Fourier")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/14-bases-impropres-x-p.html", "Bases impropres |x⟩ et |p⟩")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/15-schrodinger-potentiels-1d.html", "Équation de Schrödinger et potentiels unidimensionnels")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/16-oscillateur-perturbations.html", "Oscillateur harmonique et théorie des perturbations")}
+                    </div>
+                  </details>
+                  <details class="carnets-nav-details">
+                    <summary class="carnets-nav-summary">Mécanique analytique</summary>
+                    <div class="carnets-nav-panel">
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/index.html", "Vue du cours")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Principe_de_moindre_action.html", "Principe de moindre action")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Equations_Euler_Lagrange.html", "Euler-Lagrange")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Coordonnees_generalisees_contraintes.html", "Coordonnees et contraintes")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformee_de_Legendre.html", "Transformee de Legendre")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Formalisme_hamiltonien.html", "Formalisme hamiltonien")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Espace_des_phases.html", "Espace des phases")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Crochets_de_Poisson.html", "Crochets de Poisson")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Symetries_theoreme_de_Noether.html", "Noether")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Theoreme_de_Liouville.html", "Liouville")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Transformations_canoniques.html", "Transformations canoniques")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Hamilton_Jacobi.html", "Hamilton-Jacobi")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Petites_oscillations_modes_normaux.html", "Petites oscillations")}
+                      ${link("semestre-1/Licence_Elements_de_mecanique_analytique/Variables_action_angle.html", "Variables action-angle")}
+                    </div>
+                  </details>
+                  ${link("semestre-1/Licence_Mecanique_des_milieux_continus/index.html", "Mécanique des milieux continus")}
+                  ${link("semestre-1/Licence_Physique_statistique_des_systemes_en_equilibre/index.html", "Physique statistique")}
+                  ${link("semestre-1/Licence_Physique_experimentale_I_et_II/index.html", "Physique expérimentale I et II")}
+                  ${link("semestre-1/Licence_Python_pour_scientifiques_I/index.html", "Python pour scientifiques I")}
+                  ${link("semestre-1/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-1/Licence_International_Physicist_Tournament/index.html", "International Physicist Tournament")}
+                </div>
+              </details>
+              <details class="carnets-nav-details">
+                <summary class="carnets-nav-summary">Semestre 2</summary>
+                <div class="carnets-nav-panel">
+                  ${link("semestre-2/index.html", "Vue du semestre")}
+                  ${link("semestre-2/Licence_Grande_dimension/index.html", "Grande dimension")}
+                  ${link("semestre-2/Licence_Hydrodynamique/index.html", "Hydrodynamique")}
+                  ${link("semestre-2/Licence_Immersion_en_laboratoire/index.html", "Immersion en laboratoire")}
+                  ${link("semestre-2/Licence_Introduction_a_l_astrophysique/index.html", "Introduction à l'astrophysique")}
+                  ${link("semestre-2/Licence_Mecanique_quantique_II/index.html", "Mécanique quantique II")}
+                  ${link("semestre-2/Licence_Optique/index.html", "Optique")}
+                  ${link("semestre-2/Licence_Physique_des_particules/index.html", "Physique des particules")}
+                  ${link("semestre-2/Licence_Physique_du_solide/index.html", "Physique du solide")}
+                  ${link("semestre-2/Licence_Physique_du_vivant/index.html", "Physique du vivant")}
+                  ${link("semestre-2/Licence_Projet_de_physique_experimentale/index.html", "Projet de physique expérimentale")}
+                  ${link("semestre-2/Licence_Relativite_et_electromagnetisme/index.html", "Relativité et électromagnétisme")}
+                  ${link("semestre-2/Licence_Seminaire_de_la_FIP/index.html", "Séminaire de la FIP")}
+                </div>
+              </details>
+            </div>
+          </details>
+        </li>
+      </ul>
+      <ul class="navbar-nav navbar-nav-scroll ms-auto carnets-progressive-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Portail</a>
+        </li>
+      </ul>
+    `;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installProgressiveNav);
+  } else {
+    installProgressiveNav();
+  }
+})();
+</script>
+<script>
+(function () {
+  const storageKey = "carnets-ens-parcours";
+  const validModes = new Set(["physique", "mathematique", "complet"]);
+  const statusMessages = {
+    physique: "Parcours physique : le fil phénoménologique et les outils indispensables sont affichés.",
+    mathematique: "Parcours mathématique : le socle commun et les développements rigoureux sont affichés.",
+    complet: "Cours complet : toutes les sections sont affichées."
+  };
+
+  function storedMode(fallback) {
+    try {
+      const mode = window.localStorage.getItem(storageKey);
+      return validModes.has(mode) ? mode : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function saveMode(mode) {
+    try {
+      window.localStorage.setItem(storageKey, mode);
+    } catch (_error) {
+      // Le filtrage reste utilisable si le stockage local est indisponible.
+    }
+  }
+
+  function sectionModes(section) {
+    return (section.dataset.parcours || "")
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function sectionForHash() {
+    if (!window.location.hash) {
+      return null;
+    }
+
+    let id;
+    try {
+      id = decodeURIComponent(window.location.hash.slice(1));
+    } catch (_error) {
+      id = window.location.hash.slice(1);
+    }
+
+    return document.getElementById(id)?.closest("section.parcours-section") || null;
+  }
+
+  function installParcoursFilter(selector) {
+    const sections = Array.from(document.querySelectorAll("section.parcours-section"));
+
+    if (!selector.querySelector("[data-parcours-choice]")) {
+      selector.innerHTML = `
+        <p class="parcours-selector-title">Choisir une lecture de ce carnet</p>
+        <div class="parcours-selector-buttons" role="group" aria-label="Choisir le parcours de lecture">
+          <button type="button" data-parcours-choice="physique" aria-pressed="false">Parcours physique</button>
+          <button type="button" data-parcours-choice="mathematique" aria-pressed="false">Parcours mathématique</button>
+          <button type="button" data-parcours-choice="complet" aria-pressed="true">Cours complet</button>
+        </div>
+        <p class="parcours-selector-status" data-parcours-status aria-live="polite">Cours complet : toutes les sections sont affichées.</p>
+      `;
+    }
+
+    const buttons = Array.from(selector.querySelectorAll("[data-parcours-choice]"));
+    const status = selector.querySelector("[data-parcours-status]");
+
+    if (sections.length === 0 || buttons.length === 0) {
+      return;
+    }
+
+    const fallback = validModes.has(selector.dataset.defaultParcours)
+      ? selector.dataset.defaultParcours
+      : "complet";
+    let currentMode = storedMode(fallback);
+
+    function isVisible(section, mode) {
+      if (mode === "complet") {
+        return true;
+      }
+
+      const modes = sectionModes(section);
+      return modes.includes("commun") || modes.includes(mode);
+    }
+
+    function updateToc() {
+      document.querySelectorAll("#TOC a.nav-link, nav[role='doc-toc'] a").forEach(function (link) {
+        const hash = link.hash;
+        if (!hash) {
+          return;
+        }
+
+        let id;
+        try {
+          id = decodeURIComponent(hash.slice(1));
+        } catch (_error) {
+          id = hash.slice(1);
+        }
+
+        const target = document.getElementById(id);
+        const section = target?.closest("section.parcours-section");
+        const item = link.closest("li");
+        if (section && item) {
+          item.hidden = section.hidden;
+        }
+      });
+    }
+
+    function applyMode(mode, persist) {
+      currentMode = validModes.has(mode) ? mode : "complet";
+
+      sections.forEach(function (section) {
+        section.hidden = !isVisible(section, currentMode);
+      });
+
+      buttons.forEach(function (button) {
+        const active = button.dataset.parcoursChoice === currentMode;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
+      selector.dataset.activeParcours = currentMode;
+      document.documentElement.dataset.parcours = currentMode;
+      if (status) {
+        status.textContent = statusMessages[currentMode];
+      }
+      updateToc();
+
+      if (persist) {
+        saveMode(currentMode);
+      }
+    }
+
+    function revealLinkedSection() {
+      const section = sectionForHash();
+      if (!section || !section.hidden) {
+        return;
+      }
+
+      const modes = sectionModes(section);
+      const compatibleMode = ["physique", "mathematique"].find(function (mode) {
+        return modes.includes(mode);
+      });
+
+      applyMode(compatibleMode || "complet", true);
+
+      if (section.hidden) {
+        applyMode("complet", true);
+      }
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        applyMode(button.dataset.parcoursChoice, true);
+      });
+    });
+
+    applyMode(currentMode, false);
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+  }
+
+  function installAllParcoursFilters() {
+    document.querySelectorAll("[data-parcours-selector]").forEach(installParcoursFilter);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installAllParcoursFilters);
+  } else {
+    installAllParcoursFilters();
+  }
+})();
+</script>
+<script>
+(function () {
+  function cleanLabel(text) {
+    return text.replace(/[←→]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  function shortLabel(text, role) {
+    const clean = cleanLabel(text);
+
+    if (/vue d’ensemble/i.test(clean)) {
+      return "MQ I";
+    }
+
+    if (/accueil des carnets/i.test(clean)) {
+      return role === "prev" ? "← Carnets" : "Carnets →";
+    }
+
+    const token = clean.match(/^\d{2}/)?.[0]
+      || clean.match(/^annexe/i)?.[0]
+      || (role === "prev" ? "Préc." : "Suite");
+
+    return role === "prev" ? `← ${token}` : `${token} →`;
+  }
+
+  function compactTopLink(anchor, role) {
+    if (!anchor) {
+      return;
+    }
+
+    const original = anchor.textContent.replace(/\s+/g, " ").trim();
+    anchor.setAttribute("aria-label", original);
+    anchor.replaceChildren();
+
+    const full = document.createElement("span");
+    full.className = "carnet-label-full";
+    full.textContent = original;
+
+    const short = document.createElement("span");
+    short.className = "carnet-label-short";
+    short.setAttribute("aria-hidden", "true");
+    short.textContent = shortLabel(original, role);
+
+    anchor.append(full, short);
+  }
+
+  function footerCard(source, role) {
+    if (!source) {
+      return null;
+    }
+
+    const card = document.createElement("a");
+    card.className = `carnet-footer-card carnet-footer-card-${role}`;
+    card.href = source.href;
+
+    const original = source.textContent.replace(/\s+/g, " ").trim();
+    card.setAttribute("aria-label", original);
+
+    const direction = document.createElement("span");
+    direction.className = "carnet-footer-direction";
+    direction.textContent = role === "prev" ? "Précédent" : "À suivre";
+
+    const title = document.createElement("span");
+    title.className = "carnet-footer-title";
+    const label = cleanLabel(original);
+    title.textContent = role === "prev" ? `← ${label}` : `${label} →`;
+
+    card.append(direction, title);
+    return card;
+  }
+
+  function installSequenceNavigation() {
+    const main = document.querySelector("main.content, #quarto-document-content");
+    const top = main?.querySelector(":scope > .carnet-sequence");
+
+    if (!main || !top || main.querySelector(":scope > .carnet-sequence-footer")) {
+      return;
+    }
+
+    const prev = top.querySelector(".carnet-prev a");
+    const overview = top.querySelector(".carnet-overview a");
+    const next = top.querySelector(".carnet-next a");
+
+    const footer = document.createElement("nav");
+    footer.className = "carnet-sequence-footer";
+    footer.setAttribute("aria-label", "Navigation de fin de carnet");
+
+    const cards = document.createElement("div");
+    cards.className = "carnet-sequence-footer-cards";
+
+    const prevCard = footerCard(prev, "prev");
+    const nextCard = footerCard(next, "next");
+    if (prevCard) cards.append(prevCard);
+    if (nextCard) cards.append(nextCard);
+    footer.append(cards);
+
+    if (overview) {
+      const overviewLink = document.createElement("a");
+      overviewLink.className = "carnet-footer-overview";
+      overviewLink.href = overview.href;
+      overviewLink.textContent = "Vue d’ensemble du cours";
+      footer.append(overviewLink);
+    }
+
+    main.append(footer);
+
+    compactTopLink(prev, "prev");
+    compactTopLink(overview, "overview");
+    compactTopLink(next, "next");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installSequenceNavigation);
+  } else {
+    installSequenceNavigation();
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("\/carnets-ens\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

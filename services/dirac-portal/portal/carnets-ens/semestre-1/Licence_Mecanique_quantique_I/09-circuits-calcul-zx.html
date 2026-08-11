@@ -8,7 +8,7 @@
 
 <meta name="author" content="Carnets ENS">
 
-<title>Simplifier un circuit quantique – Carnets ENS</title>
+<title>Préparer, transformer et mesurer des états de polarisation – Carnets ENS</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -149,45 +149,66 @@ window.Quarto = {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul>
-  <li><a href="#pourquoi-changer-de-calcul" id="toc-pourquoi-changer-de-calcul" class="nav-link active" data-scroll-target="#pourquoi-changer-de-calcul">Pourquoi changer de calcul ?</a></li>
-  <li><a href="#suivre-létat-dans-un-circuit" id="toc-suivre-létat-dans-un-circuit" class="nav-link" data-scroll-target="#suivre-létat-dans-un-circuit">1. Suivre l’état dans un circuit</a>
+  <li><a href="#préparer-des-états" id="toc-préparer-des-états" class="nav-link active" data-scroll-target="#préparer-des-états">1. Préparer des états</a>
   <ul class="collapse">
-  <li><a href="#une-ligne-un-qubit-qui-évolue" id="toc-une-ligne-un-qubit-qui-évolue" class="nav-link" data-scroll-target="#une-ligne-un-qubit-qui-évolue">1.1 Une ligne, un qubit qui évolue</a></li>
-  <li><a href="#plusieurs-lignes-décrivent-un-seul-état-conjoint" id="toc-plusieurs-lignes-décrivent-un-seul-état-conjoint" class="nav-link" data-scroll-target="#plusieurs-lignes-décrivent-un-seul-état-conjoint">1.2 Plusieurs lignes décrivent un seul état conjoint</a></li>
-  <li><a href="#quand-deux-circuits-sont-ils-équivalents" id="toc-quand-deux-circuits-sont-ils-équivalents" class="nav-link" data-scroll-target="#quand-deux-circuits-sont-ils-équivalents">1.3 Quand deux circuits sont-ils équivalents ?</a></li>
+  <li><a href="#préparer-un-photon-puis-une-polarisation-inconnue" id="toc-préparer-un-photon-puis-une-polarisation-inconnue" class="nav-link" data-scroll-target="#préparer-un-photon-puis-une-polarisation-inconnue">1.1 Préparer un photon, puis une polarisation inconnue</a></li>
+  <li><a href="#lire-un-spider-de-préparation" id="toc-lire-un-spider-de-préparation" class="nav-link" data-scroll-target="#lire-un-spider-de-préparation">1.2 Lire un spider de préparation</a></li>
+  <li><a href="#une-préparation-à-deux-photons" id="toc-une-préparation-à-deux-photons" class="nav-link" data-scroll-target="#une-préparation-à-deux-photons">1.3 Une préparation à deux photons</a></li>
+  <li><a href="#les-quatre-états-de-bell-dans-la-base-hv" id="toc-les-quatre-états-de-bell-dans-la-base-hv" class="nav-link" data-scroll-target="#les-quatre-états-de-bell-dans-la-base-hv">1.4 Les quatre états de Bell dans la base <span class="math inline">\(H/V\)</span></a></li>
+  <li><a href="#les-quatre-états-de-bell-dans-la-base-da" id="toc-les-quatre-états-de-bell-dans-la-base-da" class="nav-link" data-scroll-target="#les-quatre-états-de-bell-dans-la-base-da">1.5 Les quatre états de Bell dans la base <span class="math inline">\(D/A\)</span></a></li>
+  <li><a href="#une-famille-continue-de-bases-de-lecture" id="toc-une-famille-continue-de-bases-de-lecture" class="nav-link" data-scroll-target="#une-famille-continue-de-bases-de-lecture">1.6 Une famille continue de bases de lecture</a></li>
+  <li><a href="#composer-des-préparations-létat-omega_0rangle" id="toc-composer-des-préparations-létat-omega_0rangle" class="nav-link" data-scroll-target="#composer-des-préparations-létat-omega_0rangle">1.7 Composer des préparations : l’état <span class="math inline">\(|\Omega_0\rangle\)</span></a></li>
   </ul></li>
-  <li><a href="#deux-cnot-avec-le-même-contrôle" id="toc-deux-cnot-avec-le-même-contrôle" class="nav-link" data-scroll-target="#deux-cnot-avec-le-même-contrôle">2. Deux CNOT avec le même contrôle</a></li>
-  <li><a href="#ouvrir-la-porte-cnot" id="toc-ouvrir-la-porte-cnot" class="nav-link" data-scroll-target="#ouvrir-la-porte-cnot">3. Ouvrir la porte CNOT</a>
+  <li><a href="#transformer-des-états" id="toc-transformer-des-états" class="nav-link" data-scroll-target="#transformer-des-états">2. Transformer des états</a>
   <ul class="collapse">
-  <li><a href="#le-nœud-vert-copie-les-étiquettes-0-et-1" id="toc-le-nœud-vert-copie-les-étiquettes-0-et-1" class="nav-link" data-scroll-target="#le-nœud-vert-copie-les-étiquettes-0-et-1">3.1 Le nœud vert copie les étiquettes <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span></a></li>
-  <li><a href="#le-nœud-rouge-calcule-une-parité" id="toc-le-nœud-rouge-calcule-une-parité" class="nav-link" data-scroll-target="#le-nœud-rouge-calcule-une-parité">3.2 Le nœud rouge calcule une parité</a></li>
-  <li><a href="#leur-connexion-est-une-cnot" id="toc-leur-connexion-est-une-cnot" class="nav-link" data-scroll-target="#leur-connexion-est-une-cnot">3.3 Leur connexion est une CNOT</a></li>
-  </ul></li>
-  <li><a href="#fusionner-deux-spiders-de-même-couleur" id="toc-fusionner-deux-spiders-de-même-couleur" class="nav-link" data-scroll-target="#fusionner-deux-spiders-de-même-couleur">4. Fusionner deux spiders de même couleur</a></li>
-  <li><a href="#spiders-à-plusieurs-entrées-et-sorties" id="toc-spiders-à-plusieurs-entrées-et-sorties" class="nav-link" data-scroll-target="#spiders-à-plusieurs-entrées-et-sorties">5. Spiders à plusieurs entrées et sorties</a>
+  <li><a href="#deux-compensateurs-une-seule-phase-observable" id="toc-deux-compensateurs-une-seule-phase-observable" class="nav-link" data-scroll-target="#deux-compensateurs-une-seule-phase-observable">2.1 Deux compensateurs, une seule phase observable</a></li>
+  <li><a href="#la-règle-de-fusion" id="toc-la-règle-de-fusion" class="nav-link" data-scroll-target="#la-règle-de-fusion">2.2 La règle de fusion</a>
   <ul class="collapse">
-  <li><a href="#action-dun-spider-vert-sur-la-base-calculatoire" id="toc-action-dun-spider-vert-sur-la-base-calculatoire" class="nav-link" data-scroll-target="#action-dun-spider-vert-sur-la-base-calculatoire">5.1 Action d’un spider vert sur la base calculatoire</a></li>
-  <li><a href="#écriture-comme-application-linéaire" id="toc-écriture-comme-application-linéaire" class="nav-link" data-scroll-target="#écriture-comme-application-linéaire">5.2 Écriture comme application linéaire</a></li>
-  <li><a href="#le-spider-rouge" id="toc-le-spider-rouge" class="nav-link" data-scroll-target="#le-spider-rouge">5.3 Le spider rouge</a></li>
-  <li><a href="#les-phases-sajoutent-lors-dune-fusion" id="toc-les-phases-sajoutent-lors-dune-fusion" class="nav-link" data-scroll-target="#les-phases-sajoutent-lors-dune-fusion">5.4 Les phases s’ajoutent lors d’une fusion</a></li>
+  <li><a href="#quand-un-spider-vert-rencontre-un-spider-rouge" id="toc-quand-un-spider-vert-rencontre-un-spider-rouge" class="nav-link" data-scroll-target="#quand-un-spider-vert-rencontre-un-spider-rouge">2.2.1 Quand un spider vert rencontre un spider rouge</a></li>
+  <li><a href="#changer-la-couleur-dune-relation" id="toc-changer-la-couleur-dune-relation" class="nav-link" data-scroll-target="#changer-la-couleur-dune-relation">2.2.2 Changer la couleur d’une relation</a></li>
+  <li><a href="#une-égalité-de-transformations" id="toc-une-égalité-de-transformations" class="nav-link" data-scroll-target="#une-égalité-de-transformations">2.2.3 Une égalité de transformations</a></li>
   </ul></li>
-  <li><a href="#le-hadamard-change-la-couleur" id="toc-le-hadamard-change-la-couleur" class="nav-link" data-scroll-target="#le-hadamard-change-la-couleur">6. Le Hadamard change la couleur</a>
+  <li><a href="#ce-que-la-réécriture-rend-visible" id="toc-ce-que-la-réécriture-rend-visible" class="nav-link" data-scroll-target="#ce-que-la-réécriture-rend-visible">2.3 Ce que la réécriture rend visible</a></li>
+  </ul></li>
+  <li><a href="#mesurer-des-états" id="toc-mesurer-des-états" class="nav-link" data-scroll-target="#mesurer-des-états">3. Mesurer des états</a>
   <ul class="collapse">
-  <li><a href="#application-inverser-contrôle-et-cible" id="toc-application-inverser-contrôle-et-cible" class="nav-link" data-scroll-target="#application-inverser-contrôle-et-cible">Application : inverser contrôle et cible</a></li>
-  </ul></li>
-  <li><a href="#calculer-létat-préparé-par-un-circuit" id="toc-calculer-létat-préparé-par-un-circuit" class="nav-link" data-scroll-target="#calculer-létat-préparé-par-un-circuit">7. Calculer l’état préparé par un circuit</a></li>
-  <li><a href="#une-branche-de-la-téléportation" id="toc-une-branche-de-la-téléportation" class="nav-link" data-scroll-target="#une-branche-de-la-téléportation">8. Une branche de la téléportation</a></li>
-  <li><a href="#exercices" id="toc-exercices" class="nav-link" data-scroll-target="#exercices">9. Exercices</a>
+  <li><a href="#retourner-une-préparation-un-effet-de-mesure" id="toc-retourner-une-préparation-un-effet-de-mesure" class="nav-link" data-scroll-target="#retourner-une-préparation-un-effet-de-mesure">3.1 Retourner une préparation : un effet de mesure</a></li>
+  <li><a href="#ce-que-le-montage-uv-mesure-réellement" id="toc-ce-que-le-montage-uv-mesure-réellement" class="nav-link" data-scroll-target="#ce-que-le-montage-uv-mesure-réellement">3.2 Ce que le montage <span class="math inline">\(u,v\)</span> mesure réellement</a>
   <ul class="collapse">
-  <li><a href="#exercice-1-lire-lordre-des-portes" id="toc-exercice-1-lire-lordre-des-portes" class="nav-link" data-scroll-target="#exercice-1-lire-lordre-des-portes">Exercice 1 — Lire l’ordre des portes</a></li>
-  <li><a href="#exercice-2-vérifier-le-nœud-rouge" id="toc-exercice-2-vérifier-le-nœud-rouge" class="nav-link" data-scroll-target="#exercice-2-vérifier-le-nœud-rouge">Exercice 2 — Vérifier le nœud rouge</a></li>
-  <li><a href="#exercice-3-deux-cnot-avec-la-même-cible" id="toc-exercice-3-deux-cnot-avec-la-même-cible" class="nav-link" data-scroll-target="#exercice-3-deux-cnot-avec-la-même-cible">Exercice 3 — Deux CNOT avec la même cible</a></li>
-  <li><a href="#exercice-4-fusion-de-deux-phases" id="toc-exercice-4-fusion-de-deux-phases" class="nav-link" data-scroll-target="#exercice-4-fusion-de-deux-phases">Exercice 4 — Fusion de deux phases</a></li>
-  <li><a href="#exercice-5-un-état-ghz-à-quatre-qubits" id="toc-exercice-5-un-état-ghz-à-quatre-qubits" class="nav-link" data-scroll-target="#exercice-5-un-état-ghz-à-quatre-qubits">Exercice 5 — Un état GHZ à quatre qubits</a></li>
-  <li><a href="#exercice-6-la-branche-phi-" id="toc-exercice-6-la-branche-phi-" class="nav-link" data-scroll-target="#exercice-6-la-branche-phi-">Exercice 6 — La branche <span class="math inline">\(\Phi^-\)</span></a></li>
+  <li><a href="#le-séparateur-transforme-les-chemins" id="toc-le-séparateur-transforme-les-chemins" class="nav-link" data-scroll-target="#le-séparateur-transforme-les-chemins">3.2.1 Le séparateur transforme les chemins</a></li>
+  <li><a href="#les-deux-interférences-reconnaissables" id="toc-les-deux-interférences-reconnaissables" class="nav-link" data-scroll-target="#les-deux-interférences-reconnaissables">3.2.2 Les deux interférences reconnaissables</a></li>
   </ul></li>
-  <li><a href="#les-cinq-règles-obtenues" id="toc-les-cinq-règles-obtenues" class="nav-link" data-scroll-target="#les-cinq-règles-obtenues">10. Les cinq règles obtenues</a></li>
-  <li><a href="#avant-de-quitter-la-dimension-finie" id="toc-avant-de-quitter-la-dimension-finie" class="nav-link" data-scroll-target="#avant-de-quitter-la-dimension-finie">11. Avant de quitter la dimension finie</a></li>
+  <li><a href="#téléporter-une-simplification-non-triviale" id="toc-téléporter-une-simplification-non-triviale" class="nav-link" data-scroll-target="#téléporter-une-simplification-non-triviale">3.3 Téléporter : une simplification non triviale</a>
+  <ul class="collapse">
+  <li><a href="#la-branche-psi--le-calcul-en-polarisations" id="toc-la-branche-psi--le-calcul-en-polarisations" class="nav-link" data-scroll-target="#la-branche-psi--le-calcul-en-polarisations">3.3.1 La branche <span class="math inline">\(\Psi^-\)</span> : le calcul en polarisations</a></li>
+  <li><a href="#la-même-contraction-en-zx" id="toc-la-même-contraction-en-zx" class="nav-link" data-scroll-target="#la-même-contraction-en-zx">3.3.2 La même contraction en ZX</a></li>
+  <li><a href="#la-branche-idéale-phi" id="toc-la-branche-idéale-phi" class="nav-link" data-scroll-target="#la-branche-idéale-phi">3.3.3 La branche idéale <span class="math inline">\(\Phi^+\)</span></a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#prolonger-les-trois-gestes-simplifier-et-relier-plusieurs-photons" id="toc-prolonger-les-trois-gestes-simplifier-et-relier-plusieurs-photons" class="nav-link" data-scroll-target="#prolonger-les-trois-gestes-simplifier-et-relier-plusieurs-photons">4. Prolonger les trois gestes : simplifier et relier plusieurs photons</a>
+  <ul class="collapse">
+  <li><a href="#échanger-lintrication-quatre-photons-une-relation-distante" id="toc-échanger-lintrication-quatre-photons-une-relation-distante" class="nav-link" data-scroll-target="#échanger-lintrication-quatre-photons-une-relation-distante">4.1 Échanger l’intrication : quatre photons, une relation distante</a></li>
+  <li><a href="#quand-un-spider-relie-plusieurs-photons" id="toc-quand-un-spider-relie-plusieurs-photons" class="nav-link" data-scroll-target="#quand-un-spider-relie-plusieurs-photons">4.2 Quand un spider relie plusieurs photons</a></li>
+  <li><a href="#simplifier-deux-interactions-contrôlées" id="toc-simplifier-deux-interactions-contrôlées" class="nav-link" data-scroll-target="#simplifier-deux-interactions-contrôlées">4.3 Simplifier deux interactions contrôlées</a></li>
+  <li><a href="#de-la-paire-de-bell-à-ghz" id="toc-de-la-paire-de-bell-à-ghz" class="nav-link" data-scroll-target="#de-la-paire-de-bell-à-ghz">4.4 De la paire de Bell à GHZ</a></li>
+  </ul></li>
+  <li><a href="#conclusion-ce-que-révèle-le-langage-zx" id="toc-conclusion-ce-que-révèle-le-langage-zx" class="nav-link" data-scroll-target="#conclusion-ce-que-révèle-le-langage-zx">5. Conclusion — ce que révèle le langage ZX</a>
+  <ul class="collapse">
+  <li><a href="#préparer-et-mesurer-deux-bords-dun-même-calcul" id="toc-préparer-et-mesurer-deux-bords-dun-même-calcul" class="nav-link" data-scroll-target="#préparer-et-mesurer-deux-bords-dun-même-calcul">5.1 Préparer et mesurer : deux bords d’un même calcul</a></li>
+  <li><a href="#une-structure-algébrique-et-une-vue-catégorique" id="toc-une-structure-algébrique-et-une-vue-catégorique" class="nav-link" data-scroll-target="#une-structure-algébrique-et-une-vue-catégorique">5.2 Une structure algébrique et une vue catégorique</a></li>
+  <li><a href="#un-outil-dingénierie-quantique" id="toc-un-outil-dingénierie-quantique" class="nav-link" data-scroll-target="#un-outil-dingénierie-quantique">5.3 Un outil d’ingénierie quantique</a></li>
+  </ul></li>
+  <li><a href="#exercices-progressifs" id="toc-exercices-progressifs" class="nav-link" data-scroll-target="#exercices-progressifs">6. Exercices progressifs</a>
+  <ul class="collapse">
+  <li><a href="#exercice-1-lire-la-table-de-mathcal-c" id="toc-exercice-1-lire-la-table-de-mathcal-c" class="nav-link" data-scroll-target="#exercice-1-lire-la-table-de-mathcal-c">Exercice 1 — Lire la table de <span class="math inline">\(\mathcal C\)</span></a></li>
+  <li><a href="#exercice-2-retrouver-la-signature-psi" id="toc-exercice-2-retrouver-la-signature-psi" class="nav-link" data-scroll-target="#exercice-2-retrouver-la-signature-psi">Exercice 2 — Retrouver la signature <span class="math inline">\(\Psi^+\)</span></a></li>
+  <li><a href="#exercice-3-vérifier-le-spider-rouge-à-deux-entrées" id="toc-exercice-3-vérifier-le-spider-rouge-à-deux-entrées" class="nav-link" data-scroll-target="#exercice-3-vérifier-le-spider-rouge-à-deux-entrées">Exercice 3 — Vérifier le spider rouge à deux entrées</a></li>
+  <li><a href="#exercice-4-suivre-la-branche-psi-" id="toc-exercice-4-suivre-la-branche-psi-" class="nav-link" data-scroll-target="#exercice-4-suivre-la-branche-psi-">Exercice 4 — Suivre la branche <span class="math inline">\(\Psi^-\)</span></a></li>
+  <li><a href="#exercice-5-deux-contrôles-une-cible-commune" id="toc-exercice-5-deux-contrôles-une-cible-commune" class="nav-link" data-scroll-target="#exercice-5-deux-contrôles-une-cible-commune">Exercice 5 — Deux contrôles, une cible commune</a></li>
+  <li><a href="#exercice-6-ghz-à-quatre-photons" id="toc-exercice-6-ghz-à-quatre-photons" class="nav-link" data-scroll-target="#exercice-6-ghz-à-quatre-photons">Exercice 6 — GHZ à quatre photons</a></li>
+  </ul></li>
+  <li><a href="#repères-terminologiques" id="toc-repères-terminologiques" class="nav-link" data-scroll-target="#repères-terminologiques">7. Repères terminologiques</a></li>
+  <li><a href="#ce-quil-faut-retenir" id="toc-ce-quil-faut-retenir" class="nav-link" data-scroll-target="#ce-quil-faut-retenir">8. Ce qu’il faut retenir</a></li>
   <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
   </ul>
 </nav>
@@ -197,8 +218,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Simplifier un circuit quantique</h1>
-<p class="subtitle lead">Une introduction concrète au calcul ZX</p>
+<h1 class="title">Préparer, transformer et mesurer des états de polarisation</h1>
+<p class="subtitle lead">Lire les calculs des carnets 06 et 08 avec le langage ZX</p>
 </div>
 
 
@@ -223,286 +244,348 @@ window.Quarto = {
 
 <div class="carnet-sequence" aria-label="Navigation dans la série">
 <div class="carnet-prev">
-<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html">← 08 · Non-clonage et téléportation</a></p>
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/annexe-mesure-bell-complete-photons.html">← Annexe · Mesurer les quatre états de Bell</a></p>
 </div>
 <div class="carnet-overview">
 <p><a href="../../semestre-1/Licence_Mecanique_quantique_I/index.html">Vue d’ensemble</a></p>
 </div>
 <div class="carnet-next">
-<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html">Annexe · Hilbert de dimension 2 →</a></p>
+<p><a href="../../semestre-1/Licence_Mecanique_quantique_I/annexe-decoherence-polarisation.html">Décohérence →</a></p>
 </div>
 </div>
-<section id="pourquoi-changer-de-calcul" class="level1">
-<h1>Pourquoi changer de calcul ?</h1>
-<p>Un circuit de <span class="math inline">\(n\)</span> qubits agit sur un espace de dimension <span class="math inline">\(2^n\)</span>. Sa matrice possède donc <span class="math inline">\(2^n\)</span> lignes et <span class="math inline">\(2^n\)</span> colonnes. Dès <span class="math inline">\(20\)</span> qubits, cela représente</p>
+<section id="préparer-des-états" class="level1">
+<h1>1. Préparer des états</h1>
+<p>La préparation fixe l’état disponible à la sortie d’un montage optique. Les diagrammes ZX en donnent une écriture visuelle, organisée par la base de polarisation, la phase relative et le nombre de photons suivis.</p>
+<section id="préparer-un-photon-puis-une-polarisation-inconnue" class="level2">
+<h2 class="anchored" data-anchor-id="préparer-un-photon-puis-une-polarisation-inconnue">1.1 Préparer un photon, puis une polarisation inconnue</h2>
+<p>Un polariseur horizontal prépare <span class="math inline">\(|H\rangle\)</span> ; un polariseur vertical prépare <span class="math inline">\(|V\rangle\)</span>. Une lame demi-onde orientée à <span class="math inline">\(22{,}5^\circ\)</span> suivie d’un polariseur prépare par exemple <span class="math inline">\(|D\rangle\)</span>, tandis que l’orientation opposée prépare <span class="math inline">\(|A\rangle\)</span>. Ces quatre états sont donc les sorties calibrées de montages simples :</p>
 <p><span class="math display">\[
-(2^{20})^2=2^{40}&gt;10^{12}
+|D\rangle=\frac{|H\rangle+|V\rangle}{\sqrt2},\qquad
+|A\rangle=\frac{|H\rangle-|V\rangle}{\sqrt2}.
 \]</span></p>
-<p>coefficients. Or une égalité entre deux circuits peut parfois provenir d’une modification très locale : deux portes commutent, deux phases s’additionnent ou deux opérations se compensent. Développer toute la matrice masque alors la raison simple de l’égalité.</p>
-<p>Le <strong>calcul ZX</strong> remplace certaines portes par des nœuds colorés. Des règles locales permettent ensuite de fusionner ou de transformer ces nœuds sans changer l’application linéaire représentée.</p>
-<p>Nous traiterons deux calculs de bout en bout :</p>
-<ol type="1">
-<li>comparer deux circuits formés de portes CNOT ;</li>
-<li>déterminer l’état produit par un circuit de préparation GHZ.</li>
-</ol>
-<p>Dans chaque cas, un calcul sur les kets donnera d’abord le résultat. Le diagramme ZX montrera ensuite d’où vient la simplification.</p>
-</section>
-<section id="suivre-létat-dans-un-circuit" class="level1">
-<h1>1. Suivre l’état dans un circuit</h1>
-<section id="une-ligne-un-qubit-qui-évolue" class="level2">
-<h2 class="anchored" data-anchor-id="une-ligne-un-qubit-qui-évolue">1.1 Une ligne, un qubit qui évolue</h2>
-<p>Chaque ligne horizontale correspond à un qubit, et le temps s’écoule de gauche à droite. Si ce qubit est préparé dans l’état <span class="math inline">\(|\psi\rangle\)</span>, puis traverse <span class="math inline">\(U\)</span> et <span class="math inline">\(V\)</span>, on lit successivement</p>
+<p>Plus généralement, le préparateur de Victor du carnet 08 fournit un photon dont la polarisation est</p>
 <p><span class="math display">\[
+|\psi\rangle=\alpha|H\rangle+\beta|V\rangle,
+\qquad |\alpha|^2+|\beta|^2=1.
+\]</span></p>
+<p>Un fil sortant représente le photon disponible après le préparateur.</p>
+<p>Deux lames demi-onde servent tout au long du carnet à modifier localement cette polarisation. Une lame d’axe (45^) échange les deux directions, et une lame d’axe (0^) introduit une phase relative () :</p>
+<p><span class="math display">\[
+\boxed{
+\mathsf X=|H\rangle\langle V|+|V\rangle\langle H|,
+\qquad
+\mathsf Z=|H\rangle\langle H|-|V\rangle\langle V|.}
+\]</span></p>
+<p>Ainsi (X|H=|V), (X|V=|H), tandis que (Z|H=|H) et (Z|V=-|V). Les lettres droites (X) et (Z) désignent des transformations optiques sur un photon ; les lettres italiques (X) et (Z), introduites ci-dessous, désigneront des relations ZX.</p>
+</section>
+<section id="lire-un-spider-de-préparation" class="level2">
+<h2 class="anchored" data-anchor-id="lire-un-spider-de-préparation">1.2 Lire un spider de préparation</h2>
+<p>Dans la base <span class="math inline">\(H/V\)</span>, le spider vert de phase <span class="math inline">\(\alpha\)</span>, avec <span class="math inline">\(n\)</span> fils entrants et <span class="math inline">\(m\)</span> fils sortants, représente l’application non normalisée</p>
+<p><span class="math display">\[
+\boxed{
+Z_\alpha^{n,m}
+=|H\rangle^{\otimes m}\langle H|^{\otimes n}
++e^{i\alpha}|V\rangle^{\otimes m}\langle V|^{\otimes n}.}
+\]</span></p>
+<p>La lettre <span class="math inline">\(Z\)</span> indique la relation écrite dans l’alphabet <span class="math inline">\(H/V\)</span>. L’indice <span class="math inline">\(\alpha\)</span> règle la phase relative des deux alternatives. Les exposants se lisent dans l’ordre « <span class="math inline">\(n\)</span> entrées, <span class="math inline">\(m\)</span> sorties ». Avec zéro entrée et une sortie, cette relation prépare une superposition :</p>
+<p><span class="math display">\[
+Z_0^{0,1}=|H\rangle+|V\rangle=\sqrt2|D\rangle,
+\qquad
+Z_\pi^{0,1}=|H\rangle-|V\rangle=\sqrt2|A\rangle.
+\]</span></p>
+<p>Dans la base <span class="math inline">\(D/A\)</span>, le spider rouge de même phase et de mêmes arités est</p>
+<p><span class="math display">\[
+\boxed{
+X_\alpha^{n,m}
+=|D\rangle^{\otimes m}\langle D|^{\otimes n}
++e^{i\alpha}|A\rangle^{\otimes m}\langle A|^{\otimes n}.}
+\]</span></p>
+<p>Ses préparations à une sortie sont</p>
+<p><span class="math display">\[
+X_0^{0,1}=|D\rangle+|A\rangle=\sqrt2|H\rangle,
+\qquad
+X_\pi^{0,1}=|D\rangle-|A\rangle=\sqrt2|V\rangle.
+\]</span></p>
+<p>Les deux préparations rouges décrivent aussi le préparateur de Victor avec ses amplitudes physiques <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span> :</p>
+<p><span class="math display">\[
+\boxed{
 |\psi\rangle
-\longmapsto
-U|\psi\rangle
-\longmapsto
-VU|\psi\rangle.
+=\alpha|H\rangle+\beta|V\rangle
+=\frac{1}{\sqrt2}
+\left(\alpha X_0^{0,1}+\beta X_\pi^{0,1}\right).}
 \]</span></p>
-<p>L’état immédiatement après <span class="math inline">\(U\)</span> est <span class="math inline">\(U|\psi\rangle\)</span> ; après <span class="math inline">\(V\)</span>, il est <span class="math inline">\(V(U|\psi\rangle)\)</span>. L’opérateur total est donc <span class="math inline">\(VU\)</span>. La porte rencontrée en premier apparaît à droite dans le produit, car elle agit la première sur le ket.</p>
-</section>
-<section id="plusieurs-lignes-décrivent-un-seul-état-conjoint" class="level2">
-<h2 class="anchored" data-anchor-id="plusieurs-lignes-décrivent-un-seul-état-conjoint">1.2 Plusieurs lignes décrivent un seul état conjoint</h2>
-<p>Avec deux lignes, on ne dispose pas forcément de deux états séparés. On dispose d’un <strong>état conjoint</strong></p>
+<p>Le membre de droite est la somme pondérée de deux préparations rouges. Les coefficients <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span> restent les amplitudes réglées par le montage de Victor ; les indices <span class="math inline">\(0\)</span> et <span class="math inline">\(\pi\)</span> des spiders fixent leurs phases relatives.</p>
+<p>Une lame demi-onde d’axe <span class="math inline">\(22{,}5^\circ\)</span> effectue le changement de base</p>
 <p><span class="math display">\[
-\mathbb C^2\otimes\mathbb C^2.
+\mathsf H|H\rangle=|D\rangle,\qquad
+\mathsf H|V\rangle=|A\rangle,\qquad \mathsf H^2=I.
 \]</span></p>
-<p>Si <span class="math inline">\(A\)</span> agit sur le premier qubit et <span class="math inline">\(B\)</span> sur le second, leur action sur un vecteur de base est</p>
-<p><span class="math display">\[
-(A\otimes B)|a,b\rangle
-=A|a\rangle\otimes B|b\rangle.
-\]</span></p>
-<p>La linéarité étend cette relation à tout état <span class="math inline">\(|\Psi\rangle\)</span>, y compris à un état intriqué :</p>
-<p><span class="math display">\[
-|\Psi\rangle
-\longmapsto
-(A\otimes B)|\Psi\rangle.
-\]</span></p>
-<p><img src="assets/09-lire-circuit.svg" class="img-fluid" style="width:92.0%" data-fig-cap="Un circuit se lit en suivant l’état : la succession des portes devient un produit d’opérateurs ; les opérations parallèles deviennent un produit tensoriel." alt="Deux exemples verticaux. Le premier suit un qubit dans l’état psi à travers U puis V et annote les états U psi puis VU psi. Le second montre deux qubits soumis en parallèle à A et B et l’opérateur A tensoriel B."></p>
-</section>
-<section id="quand-deux-circuits-sont-ils-équivalents" class="level2">
-<h2 class="anchored" data-anchor-id="quand-deux-circuits-sont-ils-équivalents">1.3 Quand deux circuits sont-ils équivalents ?</h2>
-<p>Deux circuits sont équivalents s’ils donnent la même sortie pour <strong>toute</strong> entrée. Pour des applications linéaires sur trois qubits, il suffit de vérifier leur action sur les huit vecteurs</p>
-<p><span class="math display">\[
-|a,b,c\rangle,
-\qquad
-a,b,c\in\{0,1\}.
-\]</span></p>
-<p>En effet, tout état est une combinaison linéaire de ces vecteurs. Si deux applications coïncident sur une base, leur linéarité impose qu’elles coïncident partout.</p>
-<p>La vérification qui suit se fera donc sur les vecteurs de la base calculatoire.</p>
-</section>
-</section>
-<section id="deux-cnot-avec-le-même-contrôle" class="level1">
-<h1>2. Deux CNOT avec le même contrôle</h1>
-<p>Une CNOT conserve son bit de contrôle et ajoute sa valeur au bit cible, modulo deux. Sur trois qubits, nous noterons</p>
-<p><span class="math display">\[
-\begin{aligned}
-C_{1\to2}|a,b,c\rangle&amp;=|a,b\oplus a,c\rangle,\\
-C_{1\to3}|a,b,c\rangle&amp;=|a,b,c\oplus a\rangle.
-\end{aligned}
-\]</span></p>
-<p>Le symbole <span class="math inline">\(\oplus\)</span> désigne l’addition modulo deux : <span class="math inline">\(0\oplus a=a\)</span> et <span class="math inline">\(1\oplus a\)</span> est le bit opposé à <span class="math inline">\(a\)</span>.</p>
-<p>Comparons les deux circuits suivants :</p>
-<ul>
-<li>circuit A : <span class="math inline">\(C_{1\to2}\)</span>, puis <span class="math inline">\(C_{1\to3}\)</span> ;</li>
-<li>circuit B : <span class="math inline">\(C_{1\to3}\)</span>, puis <span class="math inline">\(C_{1\to2}\)</span>.</li>
-</ul>
-<p><img src="assets/09-deux-cnot.svg" class="img-fluid" style="width:92.0%" data-fig-cap="Question de départ : inverser l’ordre de deux CNOT qui possèdent le même contrôle change-t-il la transformation ?" alt="Deux circuits à trois qubits. Dans le premier, le qubit un contrôle d’abord le qubit deux puis le qubit trois. Dans le second, l’ordre des deux CNOT est inversé."></p>
-<p>Dans le circuit A, la porte de droite dans le produit d’opérateurs agit la première :</p>
-<p><span class="math display">\[
-\begin{aligned}
-|a,b,c\rangle
-&amp;\xrightarrow{C_{1\to2}}
-|a,b\oplus a,c\rangle\\
-&amp;\xrightarrow{C_{1\to3}}
-|a,b\oplus a,c\oplus a\rangle.
-\end{aligned}
-\]</span></p>
-<p>Pour le circuit B,</p>
-<p><span class="math display">\[
-\begin{aligned}
-|a,b,c\rangle
-&amp;\xrightarrow{C_{1\to3}}
-|a,b,c\oplus a\rangle\\
-&amp;\xrightarrow{C_{1\to2}}
-|a,b\oplus a,c\oplus a\rangle.
-\end{aligned}
-\]</span></p>
-<p>Les deux ordres donnent le même ket pour chacun des huit choix de <span class="math inline">\((a,b,c)\)</span>. Ils définissent donc la même application linéaire :</p>
+<p>On l’appelle la transformation de Hadamard et on écrit son symbole en droit, <span class="math inline">\(\mathsf H\)</span>, pour le distinguer de la polarisation <span class="math inline">\(|H\rangle\)</span>. Elle relie les deux familles de spiders :</p>
 <p><span class="math display">\[
 \boxed{
-C_{1\to3}C_{1\to2}
-=
-C_{1\to2}C_{1\to3}.
-}
-\]</span></p>
-<p>Le bit <span class="math inline">\(a\)</span> est envoyé vers deux cibles différentes ; aucune des deux portes ne modifie ce contrôle. La décomposition ZX de la CNOT va rendre cette structure visible.</p>
-</section>
-<section id="ouvrir-la-porte-cnot" class="level1">
-<h1>3. Ouvrir la porte CNOT</h1>
-<p>Une CNOT effectue deux opérations conceptuellement distinctes :</p>
-<ol type="1">
-<li>elle conserve la valeur du contrôle ;</li>
-<li>elle ajoute cette valeur à la cible modulo deux.</li>
-</ol>
-<p>Les deux couleurs de ZX vont représenter ces deux opérations.</p>
-<section id="le-nœud-vert-copie-les-étiquettes-0-et-1" class="level2">
-<h2 class="anchored" data-anchor-id="le-nœud-vert-copie-les-étiquettes-0-et-1">3.1 Le nœud vert copie les étiquettes <span class="math inline">\(0\)</span> et <span class="math inline">\(1\)</span></h2>
-<p>Définissons l’application</p>
-<p><span class="math display">\[
-\delta_Z:\mathbb C^2
-\longrightarrow
-\mathbb C^2\otimes\mathbb C^2
-\]</span></p>
-<p>par</p>
-<p><span class="math display">\[
-\delta_Z|0\rangle=|00\rangle,
+X_\alpha^{n,m}=\mathsf H^{\otimes m}
+Z_\alpha^{n,m}\mathsf H^{\otimes n},
 \qquad
-\delta_Z|1\rangle=|11\rangle.
+Z_\alpha^{n,m}=\mathsf H^{\otimes m}
+X_\alpha^{n,m}\mathsf H^{\otimes n}.}
 \]</span></p>
-<p>Nous la dessinons comme un nœud vert ayant une entrée et deux sorties. Sur les deux vecteurs de la base calculatoire <span class="math inline">\(\{|0\rangle,|1\rangle\}\)</span>, l’étiquette reçue en entrée apparaît sur chacune des sorties.</p>
-<p>Sur une superposition, la linéarité impose</p>
-<p><span class="math display">\[
-\delta_Z
-(\alpha|0\rangle+\beta|1\rangle)
-=
-\alpha|00\rangle+\beta|11\rangle.
-\]</span></p>
-<p>Ce résultat est généralement intriqué. En effet,</p>
-<p><span class="math display">\[
-(\alpha|0\rangle+\beta|1\rangle)^{\otimes2}
-=\alpha^2|00\rangle
-+\alpha\beta|01\rangle
-+\alpha\beta|10\rangle
-+\beta^2|11\rangle,
-\]</span></p>
-<p>ce qui n’est pas la sortie de <span class="math inline">\(\delta_Z\)</span>. Le nœud vert copie donc les <strong>étiquettes d’une base</strong>, et non un état quantique arbitraire. Il ne contredit pas le théorème de non-clonage du carnet 08.</p>
+<p>La seconde égalité suit de <span class="math inline">\(\mathsf H^2=I\)</span>.</p>
+<svg viewbox="0 0 760 330" role="img" aria-label="Les spiders de préparation Z et X, avec la couleur, la phase et les arités zéro entrée une sortie." style="width:100%;max-width:760px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.zxt{font-family:system-ui,sans-serif;fill:#18362f}.zxs{font-family:system-ui,sans-serif;fill:#43524b;font-size:15px}.zxm{font-family:Georgia,serif;fill:#17251f;font-size:20px}.zxg{fill:#48a96e;stroke:#19613d;stroke-width:2}.zxr{fill:#df5b68;stroke:#99323e;stroke-width:2}.zxw{stroke:#31443c;stroke-width:3;stroke-linecap:round}</style>
+<text x="380" y="34" text-anchor="middle" class="zxt" font-size="23" font-weight="700">Lire un spider de préparation</text> <rect x="28" y="57" width="704" height="52" rx="10" fill="#f2f5ef"></rect> <text x="50" y="80" class="zxs">notation</text><text x="175" y="80" class="zxm">Z₀⁰,¹</text><text x="285" y="80" class="zxs">: 0 entrées, 1 sortie ; phase 0 ; relation dans H/V</text> <text x="175" y="101" class="zxm">Xπ⁰,¹</text><text x="285" y="101" class="zxs">: même lecture, relation dans D/A</text> <rect x="28" y="128" width="338" height="172" rx="12" fill="#f7fbf7" stroke="#bcd7c4"></rect> <text x="197" y="154" text-anchor="middle" class="zxt" font-size="18" font-weight="700">base H/V : spiders verts Z</text> <circle cx="116" cy="204" r="27" class="zxg"></circle><line x1="137" y1="223" x2="137" y2="262" class="zxw"></line><text x="116" y="210" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><text x="151" y="275" class="zxm">√2 |D⟩</text> <circle cx="278" cy="204" r="27" class="zxg"></circle><line x1="299" y1="223" x2="299" y2="262" class="zxw"></line><text x="278" y="210" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">π</text><text x="312" y="275" class="zxm">√2 |A⟩</text> <rect x="394" y="128" width="338" height="172" rx="12" fill="#fff7f7" stroke="#edbbc0"></rect> <text x="563" y="154" text-anchor="middle" class="zxt" font-size="18" font-weight="700">base D/A : spiders rouges X</text> <circle cx="482" cy="204" r="27" class="zxr"></circle><line x1="503" y1="223" x2="503" y2="262" class="zxw"></line><text x="482" y="210" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><text x="516" y="275" class="zxm">√2 |H⟩</text> <circle cx="644" cy="204" r="27" class="zxr"></circle><line x1="665" y1="223" x2="665" y2="262" class="zxw"></line><text x="644" y="210" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">π</text><text x="678" y="275" class="zxm">√2 |V⟩</text>
+</svg>
+<p class="figcaption">
+Un spider avec zéro entrée et une sortie représente un montage qui prépare un photon. La couleur fixe la base dans laquelle la relation est écrite.
+</p>
+<svg viewbox="0 0 760 235" role="img" aria-label="Une lame de Hadamard transforme H en D et V en A ; une lame sur chaque patte transforme un spider vert en spider rouge." style="width:100%;max-width:760px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.hdt{font-family:system-ui,sans-serif;fill:#18362f}.hds{font-family:Georgia,serif;fill:#17251f;font-size:20px}.hdw{stroke:#31443c;stroke-width:3;stroke-linecap:round}.hdb{fill:white;stroke:#596a62;stroke-width:2}.hdg{fill:#48a96e;stroke:#19613d;stroke-width:2}.hdr{fill:#df5b68;stroke:#99323e;stroke-width:2}</style>
+<text x="380" y="33" text-anchor="middle" class="hdt" font-size="23" font-weight="700">La lame de Hadamard change l’alphabet de lecture</text> <text x="91" y="88" class="hds">|H⟩</text><line x1="135" y1="81" x2="240" y2="81" class="hdw"></line><rect x="164" y="60" width="46" height="42" rx="6" class="hdb"></rect><text x="187" y="87" text-anchor="middle" class="hdt" font-weight="700">H</text><text x="255" y="88" class="hds">|D⟩</text> <text x="91" y="142" class="hds">|V⟩</text><line x1="135" y1="135" x2="240" y2="135" class="hdw"></line><rect x="164" y="114" width="46" height="42" rx="6" class="hdb"></rect><text x="187" y="141" text-anchor="middle" class="hdt" font-weight="700">H</text><text x="255" y="142" class="hds">|A⟩</text> <circle cx="440" cy="112" r="34" class="hdg"></circle><line x1="457" y1="83" x2="499" y2="59" class="hdw"></line><line x1="461" y1="135" x2="499" y2="163" class="hdw"></line><rect x="499" y="39" width="42" height="38" rx="6" class="hdb"></rect><rect x="499" y="145" width="42" height="38" rx="6" class="hdb"></rect><text x="520" y="64" text-anchor="middle" class="hdt" font-weight="700">H</text><text x="520" y="170" text-anchor="middle" class="hdt" font-weight="700">H</text><line x1="541" y1="58" x2="602" y2="58" class="hdw"></line><line x1="541" y1="164" x2="602" y2="164" class="hdw"></line><circle cx="635" cy="112" r="34" class="hdr"></circle><text x="440" y="118" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">Z</text><text x="635" y="118" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">X</text> <text x="540" y="211" text-anchor="middle" class="hdt" font-size="15">H sur chaque patte : Z devient X</text>
+</svg>
+<p class="figcaption">
+La même lame, posée sur chaque fil, transforme une relation verte en relation rouge.
+</p>
 </section>
-<section id="le-nœud-rouge-calcule-une-parité" class="level2">
-<h2 class="anchored" data-anchor-id="le-nœud-rouge-calcule-une-parité">3.2 Le nœud rouge calcule une parité</h2>
-<p>L’adjoint de <span class="math inline">\(\delta_Z\)</span> agit de deux qubits vers un seul. Il conserve les configurations dont les deux bits sont égaux :</p>
+<section id="une-préparation-à-deux-photons" class="level2">
+<h2 class="anchored" data-anchor-id="une-préparation-à-deux-photons">1.3 Une préparation à deux photons</h2>
+<p>Dans le laboratoire, la paire <span class="math inline">\(|\Phi^+\rangle\)</span> est produite par une source : un laser pompe un cristal non linéaire, et les deux photons sont recueillis dans les chemins <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span>. Le calcul commence avec les deux polarisations de sortie :</p>
 <p><span class="math display">\[
-\delta_Z^\dagger|00\rangle=|0\rangle,
+|\Phi^+\rangle_{AB}=\frac{|HH\rangle+|VV\rangle}{\sqrt2}.
+\]</span></p>
+<p><img src="assets/09-source-bell-vers-etat.svg" class="img-fluid" style="width:100.0%" data-fig-cap="La préparation de la source fournit les deux photons suivis dans le calcul, sur les chemins A et B." alt="Un laser pompe une source de paires de photons. Les chemins A et B portent les deux photons de la paire Phi plus. À droite, le dispositif est représenté par une préparation à deux fils sortants."></p>
+<p>Une préparation à deux sorties est l’application</p>
+<p><span class="math display">\[
+p_{\Phi^+}:\mathbb C\longrightarrow
+\mathcal H_A\otimes\mathcal H_B,
 \qquad
-\delta_Z^\dagger|11\rangle=|1\rangle,
+p_{\Phi^+}(1)=|\Phi^+\rangle.
 \]</span></p>
-<p>et</p>
-<p><span class="math display">\[
-\delta_Z^\dagger|01\rangle
-=
-\delta_Z^\dagger|10\rangle
-=0.
-\]</span></p>
-<p>Pour obtenir une addition modulo deux, plaçons un Hadamard sur chacune des deux entrées, appliquons ce filtre d’égalité, puis plaçons un dernier Hadamard sur la sortie. La composition est</p>
-<p><span class="math display">\[
-\mu_X
-=
-H\circ\delta_Z^\dagger\circ(H\otimes H).
-\]</span></p>
-<p>Cette application sera dessinée comme un nœud rouge à deux entrées et une sortie.</p>
-<p>Calculons son action sur un vecteur de base <span class="math inline">\(|a,b\rangle\)</span>, avec <span class="math inline">\(a,b\in\{0,1\}\)</span>. La formule</p>
-<p><span class="math display">\[
-H|a\rangle
-=\frac{|0\rangle+(-1)^a|1\rangle}{\sqrt2}
-\]</span></p>
-<p>donne, pour les deux entrées,</p>
+<p>Le nombre <span class="math inline">\(1\in\mathbb C\)</span> représente l’unique entrée scalaire d’une préparation. Les deux fils sortants sont les photons des chemins <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span>.</p>
+</section>
+<section id="les-quatre-états-de-bell-dans-la-base-hv" class="level2">
+<h2 class="anchored" data-anchor-id="les-quatre-états-de-bell-dans-la-base-hv">1.4 Les quatre états de Bell dans la base <span class="math inline">\(H/V\)</span></h2>
+<p>Les transformations locales <span class="math inline">\(\mathsf X\)</span> et <span class="math inline">\(\mathsf Z\)</span>, définies à partir des lames demi-onde, engendrent les trois autres états de Bell à partir de la paire produite par la source. Lorsqu’un indice <span class="math inline">\(A\)</span> ou <span class="math inline">\(B\)</span> est ajouté, l’identité sur l’autre photon est implicite : <span class="math inline">\(\mathsf Z_B\)</span> signifie donc <span class="math inline">\(I_A\otimes\mathsf Z\)</span>, et de même pour <span class="math inline">\(\mathsf X_B\)</span>. Appliquons-les au photon <span class="math inline">\(B\)</span> :</p>
 <p><span class="math display">\[
 \begin{aligned}
-(H\otimes H)|a,b\rangle
-=\frac12\bigl(&amp;|00\rangle
-+(-1)^b|01\rangle\\
-&amp;+(-1)^a|10\rangle
-+(-1)^{a+b}|11\rangle\bigr).
+|\Phi^+\rangle
+&amp;=\frac{|HH\rangle+|VV\rangle}{\sqrt2},\\[1mm]
+\mathsf Z_B|\Phi^+\rangle
+&amp;=\frac{|HH\rangle-|VV\rangle}{\sqrt2}
+=|\Phi^-\rangle,\\[1mm]
+\mathsf X_B|\Phi^+\rangle
+&amp;=\frac{|HV\rangle+|VH\rangle}{\sqrt2}
+=|\Psi^+\rangle,\\[1mm]
+\mathsf X_B\mathsf Z_B|\Phi^+\rangle
+&amp;=\frac{|HV\rangle-|VH\rangle}{\sqrt2}
+=|\Psi^-\rangle.
 \end{aligned}
 \]</span></p>
-<p>Le filtre <span class="math inline">\(\delta_Z^\dagger\)</span> élimine les termes <span class="math inline">\(|01\rangle\)</span> et <span class="math inline">\(|10\rangle\)</span> :</p>
+<p>Cette dérivation donne immédiatement le sens des noms : <span class="math inline">\(\Phi\)</span> rassemble les résultats identiques <span class="math inline">\(HH,VV\)</span>, tandis que <span class="math inline">\(\Psi\)</span> rassemble les résultats opposés <span class="math inline">\(HV,VH\)</span>. Le signe <span class="math inline">\(+\)</span> ou <span class="math inline">\(-\)</span> est la phase relative entre les deux alternatives, observable lorsque l’on change la base des analyseurs.</p>
+<p>La formule du spider vert à zéro entrée et deux sorties donne</p>
 <p><span class="math display">\[
-\delta_Z^\dagger(H\otimes H)|a,b\rangle
-=\frac12
-\left(|0\rangle+(-1)^{a+b}|1\rangle\right).
+\boxed{Z^{0,2}_0=|HH\rangle+|VV\rangle.}
 \]</span></p>
-<p>Posons <span class="math inline">\(p=a\oplus b\)</span>. Les entiers <span class="math inline">\(a+b\)</span> et <span class="math inline">\(p\)</span> ont la même parité, donc <span class="math inline">\((-1)^{a+b}=(-1)^p\)</span>. L’expression précédente vaut alors</p>
+<p>La phase <span class="math inline">\(\pi\)</span> change le signe de la contribution <span class="math inline">\(VV\)</span> :</p>
 <p><span class="math display">\[
-\frac12
-\left(|0\rangle+(-1)^p|1\rangle\right)
-=\frac1{\sqrt2}H|p\rangle.
+Z^{0,2}_\pi=|HH\rangle-|VV\rangle.
 \]</span></p>
-<p>Le Hadamard final donne donc</p>
+<p>Dans la notation ZX, les quatre préparations s’écrivent avec des spiders et des phases sur une patte :</p>
 <p><span class="math display">\[
 \boxed{
-\mu_X|a,b\rangle
-=\frac1{\sqrt2}|a\oplus b\rangle.
-}
+\begin{aligned}
+|\Phi^+\rangle&amp;=\frac1{\sqrt2}Z^{0,2}_0,&amp;
+|\Phi^-\rangle&amp;=\frac1{\sqrt2}Z^{0,2}_\pi,\\
+|\Psi^+\rangle&amp;=\frac1{\sqrt2}X^{1,1}_{\pi,B}Z^{0,2}_0,&amp;
+|\Psi^-\rangle&amp;=\frac1{\sqrt2}X^{1,1}_{\pi,B}Z^{0,2}_\pi.
+\end{aligned}}
 \]</span></p>
-<p>Le bit de sortie est bien la parité <span class="math inline">\(a\oplus b\)</span>. Le facteur commun <span class="math inline">\(1/\sqrt2\)</span> vient des Hadamard normalisés ; il faudra le conserver lorsque ce nœud sera inséré dans un réseau.</p>
-<p><img src="assets/09-spiders-elementaires.svg" class="img-fluid" style="width:92.0%" data-fig-cap="Les deux briques élémentaires : le vert recopie les étiquettes de la base Z ; le rouge additionne deux étiquettes modulo deux, avec le facteur fixé par la convention ZX." alt="En haut, un nœud vert à une entrée et deux sorties avec les règles zéro vers zéro zéro et un vers un un. En bas, un nœud rouge à deux entrées et une sortie avec la table de parité zéro zéro vers zéro, zéro un et un zéro vers un, un un vers zéro, chaque fois avec le facteur un sur racine de deux."></p>
+<p>Les deux dernières lignes portent un spider rouge de phase <span class="math inline">\(\pi\)</span> sur le fil <span class="math inline">\(B\)</span> : c’est l’écriture ZX de l’échange <span class="math inline">\(H\leftrightarrow V\)</span>. Les quatre lignes donnent les mêmes kets que le calcul par lames ci-dessus, sous une forme prête à être raccordée à d’autres relations.</p>
 </section>
-<section id="leur-connexion-est-une-cnot" class="level2">
-<h2 class="anchored" data-anchor-id="leur-connexion-est-une-cnot">3.3 Leur connexion est une CNOT</h2>
-<p>Prenons un contrôle <span class="math inline">\(|a\rangle\)</span> et une cible <span class="math inline">\(|b\rangle\)</span>. La copie verte agit sur le premier qubit, tandis que l’identité <span class="math inline">\(I_2\)</span> laisse la cible inchangée :</p>
+<section id="les-quatre-états-de-bell-dans-la-base-da" class="level2">
+<h2 class="anchored" data-anchor-id="les-quatre-états-de-bell-dans-la-base-da">1.5 Les quatre états de Bell dans la base <span class="math inline">\(D/A\)</span></h2>
+<p>Tourner les analyseurs de <span class="math inline">\(45^\circ\)</span> conduit aux identités</p>
 <p><span class="math display">\[
-(\delta_Z\otimes I_2)|a,b\rangle
-=|a,a,b\rangle.
+|H\rangle=\frac{|D\rangle+|A\rangle}{\sqrt2},
+\qquad
+|V\rangle=\frac{|D\rangle-|A\rangle}{\sqrt2}.
 \]</span></p>
-<p>Les trois facteurs sont maintenant ordonnés ainsi : la première copie de <span class="math inline">\(a\)</span>, la seconde copie de <span class="math inline">\(a\)</span>, puis <span class="math inline">\(b\)</span>. Appliquons <span class="math inline">\(\mu_X\)</span> aux deux derniers :</p>
+<p>Le développement des quatre états donne</p>
 <p><span class="math display">\[
-(I_2\otimes\mu_X)|a,a,b\rangle
-=\frac1{\sqrt2}|a,a\oplus b\rangle.
+\begin{aligned}
+|\Phi^+\rangle
+&amp;=\frac{|DD\rangle+|AA\rangle}{\sqrt2},\\[1mm]
+|\Phi^-\rangle
+&amp;=\frac{|DA\rangle+|AD\rangle}{\sqrt2},\\[1mm]
+|\Psi^+\rangle
+&amp;=\frac{|DD\rangle-|AA\rangle}{\sqrt2},\\[1mm]
+|\Psi^-\rangle
+&amp;=\frac{|AD\rangle-|DA\rangle}{\sqrt2}.
+\end{aligned}
 \]</span></p>
-<p>Le premier bit ressort inchangé et le second devient <span class="math inline">\(a\oplus b\)</span>, exactement comme pour une CNOT. La seule différence est le facteur <span class="math inline">\(1/\sqrt2\)</span>. Par conséquent,</p>
+<p>La première identité exprime la même corrélation après le changement de base. La définition du spider rouge devient ici</p>
 <p><span class="math display">\[
 \boxed{
-C_{1\to2}
-=
-\sqrt2\,
-(I_2\otimes\mu_X)
-\circ
-(\delta_Z\otimes I_2).
+X^{0,2}_\alpha
+=(\mathsf H\otimes\mathsf H)Z^{0,2}_\alpha.
 }
 \]</span></p>
-<p>Le symbole usuel de la CNOT cache ainsi une copie verte du contrôle reliée à une addition rouge sur la cible.</p>
-<p>Un nœud coloré est appelé un <strong>spider</strong> ; chacun de ses fils est une <strong>patte</strong>.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Un spider n’est pas nécessairement une porte physique">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Avertissement</span>Un spider n’est pas nécessairement une porte physique
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Le nœud rouge transforme deux qubits en un seul : il n’est donc pas unitaire lorsqu’il est pris isolément. C’est la composition complète, avec le nœud vert et le facteur <span class="math inline">\(\sqrt2\)</span>, qui représente la porte unitaire CNOT.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled" title="Égalité ou proportionnalité ?">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Égalité ou proportionnalité ?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Le signe <span class="math inline">\(=\)</span> conservera tous les facteurs. Le signe <span class="math inline">\(|\psi\rangle\propto|\phi\rangle\)</span> indiquera seulement que les deux vecteurs représentent le même état pur après normalisation. Une probabilité exige toujours de revenir à un vecteur correctement normalisé.</p>
-</div>
-</div>
+<p>Ainsi,</p>
+<p><span class="math display">\[
+X^{0,2}_0=|DD\rangle+|AA\rangle=Z^{0,2}_0,
+\qquad
+X^{0,2}_\pi=|DD\rangle-|AA\rangle=|HV\rangle+|VH\rangle.
+\]</span></p>
+<p>Dans le tableau, le facteur commun <span class="math inline">\(1/\sqrt2\)</span> est omis. Chaque entrée est une écriture ZX : les petits spiders à une entrée et une sortie sont placés sur le fil indiqué. La colonne de gauche développe les corrélations dans l’alphabet <span class="math inline">\(H/V\)</span> ; celle de droite les rassemble dans l’alphabet <span class="math inline">\(D/A\)</span> :</p>
+<p><span class="math display">\[
+\begin{array}{c|c|c}
+\text{état} &amp; \text{écriture issue de }H/V &amp; \text{écriture issue de }D/A\\ \hline
+|\Phi^+\rangle &amp; Z^{0,2}_0 &amp; X^{0,2}_0\\[1mm]
+|\Phi^-\rangle &amp; Z^{0,2}_\pi &amp; Z^{1,1}_{\pi,A}X^{0,2}_0\\[1mm]
+|\Psi^+\rangle &amp; X^{1,1}_{\pi,B}Z^{0,2}_0 &amp; X^{0,2}_\pi\\[1mm]
+|\Psi^-\rangle &amp; X^{1,1}_{\pi,B}Z^{0,2}_\pi &amp; Z^{1,1}_{\pi,A}X^{0,2}_\pi
+\end{array}
+\]</span></p>
+<p>La couleur indique la base dans laquelle est écrite la relation de corrélation.</p>
+<p><img src="assets/09-quatre-bell-zx.svg" class="img-fluid" style="width:100.0%" data-fig-cap="Les quatre états de Bell dans les deux bases de polarisation et leur écriture ZX." alt="Les quatre états de Bell sont écrits dans les bases H/V et D/A. Les relations vertes sont exprimées dans H/V ; les rouges sont obtenues par Hadamard sur chaque patte. Phi plus et Psi plus sont des spiders rouges seuls, les deux états de signe moins comportent aussi un spider vert de phase π."></p>
+</section>
+<section id="une-famille-continue-de-bases-de-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="une-famille-continue-de-bases-de-lecture">1.6 Une famille continue de bases de lecture</h2>
+<p>Des lames retardatrices règlent continûment deux polarisations orthogonales</p>
+<p><span class="math display">\[
+|D_\varphi^+\rangle
+=\frac{|H\rangle+e^{i\varphi}|V\rangle}{\sqrt2},
+\qquad
+|D_\varphi^-\rangle
+=\frac{|H\rangle-e^{i\varphi}|V\rangle}{\sqrt2}.
+\]</span></p>
+<p>Dans le langage ZX, ces deux préparations sont directement les spiders verts de phase <span class="math inline">\(\varphi\)</span> et <span class="math inline">\(\varphi+\pi\)</span> :</p>
+<p><span class="math display">\[
+\boxed{
+|D_\varphi^+\rangle=\frac1{\sqrt2}Z_\varphi^{0,1},
+\qquad
+|D_\varphi^-\rangle=\frac1{\sqrt2}Z_{\varphi+\pi}^{0,1}.}
+\]</span></p>
+<svg viewbox="0 0 760 180" role="img" aria-label="Deux spiders verts préparent les états D phi plus et D phi moins ; leurs phases diffèrent de pi." style="width:100%;max-width:760px;display:block;margin:1.1rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.dpt{font-family:system-ui,sans-serif;fill:#18362f}.dpm{font-family:Georgia,serif;fill:#17251f;font-size:21px}.dpg{fill:#48a96e;stroke:#19613d;stroke-width:2}.dpw{stroke:#31443c;stroke-width:3;stroke-linecap:round}</style>
+<text x="380" y="30" text-anchor="middle" class="dpt" font-size="22" font-weight="700">Deux réglages de phase, deux polarisations orthogonales</text> <circle cx="196" cy="91" r="32" class="dpg"></circle><text x="196" y="98" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">φ</text><line x1="219" y1="114" x2="219" y2="150" class="dpw"></line><text x="252" y="151" class="dpm">|Dφ⁺⟩</text><text x="170" y="174" class="dpm">Zφ⁰,¹ / √2</text> <circle cx="565" cy="91" r="32" class="dpg"></circle><text x="565" y="98" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">φ+π</text><line x1="588" y1="114" x2="588" y2="150" class="dpw"></line><text x="621" y="151" class="dpm">|Dφ⁻⟩</text><text x="516" y="174" class="dpm">Zφ+π⁰,¹ / √2</text>
+</svg>
+<p class="figcaption">
+Ajouter <span class="math inline">\(\pi\)</span> à la phase inverse le signe de la composante <span class="math inline">\(|V\rangle\)</span> et prépare l’état orthogonal.
+</p>
+<p>Le cas <span class="math inline">\(\varphi=0\)</span> est la base <span class="math inline">\(D/A\)</span>. Pour conserver la corrélation de <span class="math inline">\(|\Phi^+\rangle\)</span>, les deux analyseurs doivent être réglés avec des phases opposées. Le développement direct donne d’abord</p>
+<p><span class="math display">\[
+\boxed{
+|\Phi^+\rangle
+=\frac{
+|D_\varphi^+,D_{-\varphi}^+\rangle
++|D_\varphi^-,D_{-\varphi}^-\rangle
+}{\sqrt2}.
+}
+\]</span></p>
+<p>Posons <span class="math inline">\(p=|D_\varphi^+\rangle\)</span> et <span class="math inline">\(m=|D_\varphi^-\rangle\)</span> pour le bras <span class="math inline">\(A\)</span>, et utilisons la base d’angle <span class="math inline">\(-\varphi\)</span> pour le bras <span class="math inline">\(B\)</span>. Le même changement de base donne</p>
+<p><span class="math display">\[
+\begin{aligned}
+|\Phi^+\rangle&amp;=\frac{|pp\rangle+|mm\rangle}{\sqrt2},\\
+|\Phi^-\rangle&amp;=\frac{|pm\rangle+|mp\rangle}{\sqrt2},\\
+|\Psi^+\rangle&amp;=\frac{\cos\varphi\,(|pp\rangle-|mm\rangle)
++i\sin\varphi\,(|mp\rangle-|pm\rangle)}{\sqrt2},\\
+|\Psi^-\rangle&amp;=\frac{i\sin\varphi\,(|pp\rangle-|mm\rangle)
++\cos\varphi\,(|mp\rangle-|pm\rangle)}{\sqrt2}.
+\end{aligned}
+\]</span></p>
+<p>À <span class="math inline">\(\varphi=0\)</span>, on retrouve les quatre lignes de la base <span class="math inline">\(D/A\)</span>. La phase relative redistribue les amplitudes entre les signatures « mêmes » et « différentes ».</p>
+</section>
+<section id="composer-des-préparations-létat-omega_0rangle" class="level2">
+<h2 class="anchored" data-anchor-id="composer-des-préparations-létat-omega_0rangle">1.7 Composer des préparations : l’état <span class="math inline">\(|\Omega_0\rangle\)</span></h2>
+<p>La préparation de Victor et la source de paires sont deux montages indépendants. Les placer côte à côte représente leur produit tensoriel :</p>
+<p><span class="math display">\[
+|\Omega_0\rangle_{CAB}
+=|\psi\rangle_C\otimes|\Phi^+\rangle_{AB}.
+\]</span></p>
+<p>En remplaçant les deux préparations par leurs amplitudes <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span>, on obtient d’abord l’état à trois photons entièrement développé :</p>
+<p><span class="math display">\[
+\boxed{
+|\Omega_0\rangle_{CAB}
+=\frac{1}{\sqrt2}\bigl(
+\alpha|HHH\rangle+\alpha|HVV\rangle
++\beta|VHH\rangle+\beta|VVV\rangle
+\bigr)_{CAB}.}
+\]</span></p>
+<p>Le premier symbole de chaque ket concerne le photon <span class="math inline">\(C\)</span> de Victor ; les deux autres concernent les photons <span class="math inline">\(A,B\)</span> de la paire. La même préparation se réduit en ZX à</p>
+<p><span class="math display">\[
+\boxed{
+|\Omega_0\rangle_{CAB}
+=\frac12\left(
+\alpha X^{0,1}_{0,C}+\beta X^{0,1}_{\pi,C}
+\right)\otimes Z^{0,2}_{0,AB}.}
+\]</span></p>
+<p>Le premier facteur prépare <span class="math inline">\(|\psi\rangle_C\)</span> ; le spider vert à deux sorties prépare la paire <span class="math inline">\(|\Phi^+\rangle_{AB}\)</span>. Cette factorisation conserve les amplitudes de Victor et la corrélation de la source sans énumérer les quatre termes à chaque étape.</p>
+<svg viewbox="0 0 760 270" role="img" aria-label="La préparation ZX de Omega zéro : une somme pondérée de spiders rouges prépare le photon C, à côté d’un spider vert qui prépare la paire AB." style="width:100%;max-width:760px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.omt{font-family:system-ui,sans-serif;fill:#18362f}.omm{font-family:Georgia,serif;fill:#17251f;font-size:21px}.omr{fill:#df5b68;stroke:#99323e;stroke-width:2}.omg{fill:#48a96e;stroke:#19613d;stroke-width:2}.omw{stroke:#31443c;stroke-width:3;stroke-linecap:round}</style>
+<text x="380" y="32" text-anchor="middle" class="omt" font-size="23" font-weight="700">Préparer Ω₀ : Victor à côté de la source</text> <rect x="34" y="55" width="286" height="174" rx="12" fill="#fff7f7" stroke="#edbbc0"></rect><text x="177" y="82" text-anchor="middle" class="omt" font-size="17" font-weight="700">photon C préparé par Victor</text> <text x="81" y="121" class="omm">α</text><circle cx="132" cy="114" r="27" class="omr"></circle><text x="132" y="120" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><line x1="153" y1="133" x2="244" y2="133" class="omw"></line> <text x="81" y="177" class="omm">β</text><circle cx="132" cy="170" r="27" class="omr"></circle><text x="132" y="176" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">π</text><line x1="153" y1="151" x2="244" y2="151" class="omw"></line><text x="257" y="149" class="omm">C</text> <text x="337" y="150" class="omm">⊗</text> <rect x="383" y="55" width="343" height="174" rx="12" fill="#f7fbf7" stroke="#bcd7c4"></rect><text x="554" y="82" text-anchor="middle" class="omt" font-size="17" font-weight="700">paire AB produite par la source</text> <circle cx="486" cy="144" r="33" class="omg"></circle><text x="486" y="150" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><line x1="507" y1="124" x2="620" y2="101" class="omw"></line><line x1="507" y1="164" x2="620" y2="187" class="omw"></line><text x="637" y="106" class="omm">A</text><text x="637" y="193" class="omm">B</text> <text x="380" y="255" text-anchor="middle" class="omt" font-size="16">la juxtaposition des deux préparations représente le produit tensoriel</text>
+</svg>
+<p class="figcaption">
+La forme ZX de <span class="math inline">\(|\Omega_0\rangle\)</span> garde visibles les deux sources physiques : le préparateur de Victor et la source de paire intriquée.
+</p>
 </section>
 </section>
-<section id="fusionner-deux-spiders-de-même-couleur" class="level1">
-<h1>4. Fusionner deux spiders de même couleur</h1>
-<p>Appliquons deux copies vertes successives à un bit <span class="math inline">\(a\)</span>. On peut recopier d’abord la première sortie,</p>
+<section id="transformer-des-états" class="level1">
+<h1>2. Transformer des états</h1>
+<p>Les lames <span class="math inline">\(\mathsf X\)</span> et <span class="math inline">\(\mathsf Z\)</span>, définies dans la première partie, modifient les amplitudes de toute polarisation préparée par Victor :</p>
 <p><span class="math display">\[
-(\delta_Z\otimes I_2)\,\delta_Z|a\rangle
-=|a,a,a\rangle,
+\boxed{
+\mathsf X|\psi\rangle=\beta|H\rangle+\alpha|V\rangle,
+\qquad
+\mathsf Z|\psi\rangle=\alpha|H\rangle-\beta|V\rangle.}
 \]</span></p>
-<p>ou recopier la seconde,</p>
+<p>La première échange les deux amplitudes ; la seconde change la phase relative de la composante verticale. Dans la notation ZX, la première est le spider rouge <span class="math inline">\(X^{1,1}_\pi\)</span> et la seconde le spider vert <span class="math inline">\(Z^{1,1}_\pi\)</span> :</p>
 <p><span class="math display">\[
-(I_2\otimes\delta_Z)\,\delta_Z|a\rangle
-=|a,a,a\rangle.
+\mathsf X=X^{1,1}_\pi,\qquad \mathsf Z=Z^{1,1}_\pi.
 \]</span></p>
-<p>Dans les deux dessins, les deux spiders reliés ne font qu’imposer une même étiquette <span class="math inline">\(a\)</span> sur les trois sorties. On les remplace donc par un unique spider vert à une entrée et trois sorties. Plus généralement :</p>
+<svg viewbox="0 0 760 245" role="img" aria-label="Les transformations X et Z sur une polarisation de photon : X échange H et V, Z introduit une phase moins sur V." style="width:100%;max-width:760px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.xzt{font-family:system-ui,sans-serif;fill:#18362f}.xzm{font-family:Georgia,serif;fill:#17251f;font-size:21px}.xzw{stroke:#31443c;stroke-width:3;stroke-linecap:round}.xzb{fill:white;stroke:#596a62;stroke-width:2}</style>
+<text x="380" y="31" text-anchor="middle" class="xzt" font-size="23" font-weight="700">Deux transformations locales de polarisation</text> <rect x="30" y="54" width="334" height="158" rx="12" fill="#fff7f7" stroke="#edbbc0"></rect><text x="197" y="81" text-anchor="middle" class="xzt" font-size="19" font-weight="700">lame X : axe 45°</text> <text x="66" y="121" class="xzm">|H⟩</text><line x1="111" y1="114" x2="244" y2="114" class="xzw"></line><rect x="154" y="92" width="48" height="42" rx="6" class="xzb"></rect><text x="178" y="119" text-anchor="middle" class="xzt" font-weight="700">X</text><text x="259" y="121" class="xzm">|V⟩</text> <text x="66" y="175" class="xzm">|V⟩</text><line x1="111" y1="168" x2="244" y2="168" class="xzw"></line><rect x="154" y="146" width="48" height="42" rx="6" class="xzb"></rect><text x="178" y="173" text-anchor="middle" class="xzt" font-weight="700">X</text><text x="259" y="175" class="xzm">|H⟩</text> <rect x="396" y="54" width="334" height="158" rx="12" fill="#f7fbf7" stroke="#bcd7c4"></rect><text x="563" y="81" text-anchor="middle" class="xzt" font-size="19" font-weight="700">lame Z : axe 0°</text> <text x="432" y="121" class="xzm">|H⟩</text><line x1="477" y1="114" x2="610" y2="114" class="xzw"></line><rect x="520" y="92" width="48" height="42" rx="6" class="xzb"></rect><text x="544" y="119" text-anchor="middle" class="xzt" font-weight="700">Z</text><text x="625" y="121" class="xzm">|H⟩</text> <text x="424" y="175" class="xzm">|V⟩</text><line x1="477" y1="168" x2="610" y2="168" class="xzw"></line><rect x="520" y="146" width="48" height="42" rx="6" class="xzb"></rect><text x="544" y="173" text-anchor="middle" class="xzt" font-weight="700">Z</text><text x="621" y="175" class="xzm">−|V⟩</text> <text x="380" y="237" text-anchor="middle" class="xzt" font-size="15">les boîtes sont des lames ; les spiders représentent les mêmes applications en notation ZX</text>
+</svg>
+<p class="figcaption">
+Une transformation agit sur un fil : elle modifie la polarisation du photon qui traverse la lame.
+</p>
+<p>Les fils et les boîtes d’un circuit relient ces actions : une succession est une composition, deux actions sur deux chemins forment un produit tensoriel.</p>
+<section id="deux-compensateurs-une-seule-phase-observable" class="level2">
+<h2 class="anchored" data-anchor-id="deux-compensateurs-une-seule-phase-observable">2.1 Deux compensateurs, une seule phase observable</h2>
+<p>Une lame retardatrice réglée par un angle de phase <span class="math inline">\(\theta\)</span> conserve <span class="math inline">\(|H\rangle\)</span> et multiplie <span class="math inline">\(|V\rangle\)</span> par <span class="math inline">\(e^{i\theta}\)</span>. Elle réalise</p>
+<p><span class="math display">\[
+\boxed{
+\mathsf Z_\theta
+=|H\rangle\langle H|+e^{i\theta}|V\rangle\langle V|
+=Z^{1,1}_\theta,
+\qquad \mathsf Z_\pi=\mathsf Z.}
+\]</span></p>
+<p>Plaçons deux compensateurs sur les bras <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span> d’une source réglée pour <span class="math inline">\(|\Phi^+\rangle\)</span>. Le calcul par kets suit les deux alternatives de la paire :</p>
+<p><span class="math display">\[
+\begin{aligned}
+(\mathsf Z_{\alpha,A}\otimes\mathsf Z_{\beta,B})|\Phi^+\rangle
+&amp;=\frac{|HH\rangle+e^{i\alpha}e^{i\beta}|VV\rangle}{\sqrt2}\\
+&amp;=\frac{|HH\rangle+e^{i(\alpha+\beta)}|VV\rangle}{\sqrt2}.
+\end{aligned}
+\]</span></p>
+<p>Les réglages des deux lames s’additionnent : déplacer une partie du retard d’un bras vers l’autre sans changer <span class="math inline">\(\alpha+\beta\)</span> laisse la même préparation de paire.</p>
+<p>En ZX, le résultat tient en une réduction locale :</p>
+<p><span class="math display">\[
+\boxed{
+\frac1{\sqrt2}
+Z^{1,1}_{\beta,B}Z^{1,1}_{\alpha,A}Z^{0,2}_{0,AB}
+=\frac1{\sqrt2}Z^{0,2}_{\alpha+\beta,AB}.}
+\]</span></p>
+<svg viewbox="0 0 760 290" role="img" aria-label="Deux lames de phase sur les deux bras d’une paire Phi plus se réduisent à un unique spider vert de phase alpha plus beta." style="width:100%;max-width:760px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.cpt{font-family:system-ui,sans-serif;fill:#18362f}.cpm{font-family:Georgia,serif;fill:#17251f;font-size:20px}.cpg{fill:#48a96e;stroke:#19613d;stroke-width:2}.cpw{stroke:#31443c;stroke-width:3;stroke-linecap:round}.cpb{fill:white;stroke:#596a62;stroke-width:2}</style>
+<text x="380" y="31" text-anchor="middle" class="cpt" font-size="23" font-weight="700">Deux compensateurs sur une paire de Bell</text> <text x="185" y="61" text-anchor="middle" class="cpt" font-size="17" font-weight="700">montage détaillé</text><text x="575" y="61" text-anchor="middle" class="cpt" font-size="17" font-weight="700">forme réduite</text> <circle cx="110" cy="151" r="32" class="cpg"></circle><text x="110" y="157" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><line x1="132" y1="130" x2="220" y2="101" class="cpw"></line><line x1="132" y1="172" x2="220" y2="201" class="cpw"></line> <rect x="220" y="80" width="52" height="42" rx="6" class="cpb"></rect><text x="246" y="107" text-anchor="middle" class="cpt" font-weight="700">Zα</text><rect x="220" y="180" width="52" height="42" rx="6" class="cpb"></rect><text x="246" y="207" text-anchor="middle" class="cpt" font-weight="700">Zβ</text><line x1="272" y1="101" x2="324" y2="101" class="cpw"></line><line x1="272" y1="201" x2="324" y2="201" class="cpw"></line><text x="333" y="107" class="cpm">A</text><text x="333" y="207" class="cpm">B</text> <text x="394" y="158" text-anchor="middle" class="cpm">=</text> <circle cx="518" cy="151" r="37" class="cpg"></circle><text x="518" y="157" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">α+β</text><line x1="544" y1="126" x2="637" y2="101" class="cpw"></line><line x1="544" y1="176" x2="637" y2="201" class="cpw"></line><text x="650" y="107" class="cpm">A</text><text x="650" y="207" class="cpm">B</text> <text x="380" y="264" text-anchor="middle" class="cpt" font-size="16">la phase relative de la paire est la somme des retards</text>
+</svg>
+<p class="figcaption">
+La réduction ZX exprime une égalité entre deux montages optiques : la position des retards change, mais leur phase totale reste la même.
+</p>
+</section>
+<section id="la-règle-de-fusion" class="level2">
+<h2 class="anchored" data-anchor-id="la-règle-de-fusion">2.2 La règle de fusion</h2>
+<p>Le calcul précédent met en évidence une règle générale. Deux spiders de même couleur reliés par un fil imposent une seule relation de polarisation : ils fusionnent en un seul spider. Leurs phases s’additionnent et toutes les pattes extérieures sont conservées.</p>
 <div class="callout callout-style-default callout-important callout-titled" title="Règle de fusion">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -513,400 +596,554 @@ C_{1\to2}
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Deux spiders de même couleur reliés par un fil fusionnent en un seul spider. Toutes les pattes extérieures sont conservées.</p>
+<p>Un spider vert de phase <span class="math inline">\(\alpha\)</span> raccordé à un spider vert de phase <span class="math inline">\(\beta\)</span> se réduit à un spider vert de phase <span class="math inline">\(\alpha+\beta\)</span> ; la même règle vaut pour deux spiders rouges.</p>
 </div>
 </div>
-<p>La règle vaut aussi pour les spiders rouges, car ils expriment la même condition d’égalité dans la base <span class="math inline">\(X\)</span>.</p>
-<p>Un spider sans phase ayant une entrée et une sortie vaut</p>
+<p>La fusion évite de développer les branches <span class="math inline">\(H\)</span> et <span class="math inline">\(V\)</span> à chaque nouvelle lame. Elle devient particulièrement utile lorsqu’une source, des compensateurs et des effets de mesure sont raccordés dans un même montage.</p>
+<section id="quand-un-spider-vert-rencontre-un-spider-rouge" class="level3">
+<h3 class="anchored" data-anchor-id="quand-un-spider-vert-rencontre-un-spider-rouge">2.2.1 Quand un spider vert rencontre un spider rouge</h3>
+<p>Un spider vert et un spider rouge ne décrivent pas la même relation : le premier organise les alternatives dans la base <span class="math inline">\(H/V\)</span>, le second dans la base <span class="math inline">\(D/A\)</span>. Ils ne se fusionnent donc pas. Leur rencontre possède cependant sa propre règle de réécriture, appelée <strong>règle de bialgèbre</strong>.</p>
+<p>Pour la lire, suivons deux polarisations à travers une composition rouge puis verte. Le spider rouge <span class="math inline">\(X_0^{2,1}\)</span> rassemble les deux entrées selon leur parité ; le spider vert <span class="math inline">\(Z_0^{1,2}\)</span> recopie ensuite le résultat sur deux sorties. La même transformation s’obtient en copiant d’abord chacune des deux entrées avec deux spiders verts, puis en calculant deux parités rouges. Les quatre fils intermédiaires se croisent au centre :</p>
 <p><span class="math display">\[
-|0\rangle\langle0|
-+|1\rangle\langle1|
-=I_2.
+\boxed{Z_0^{1,2}X_0^{2,1}
+=\sqrt2\,
+\bigl(X_0^{2,1}\otimes X_0^{2,1}\bigr)
+\bigl(I\otimes\tau\otimes I\bigr)
+\bigl(Z_0^{1,2}\otimes Z_0^{1,2}\bigr).}
 \]</span></p>
-<p>Il agit comme l’identité et peut être remplacé par un fil continu.</p>
-<p>Dans chacun des deux circuits, remplaçons chaque CNOT par sa copie verte et sa parité rouge :</p>
-<ul>
-<li>sur le premier qubit, un spider vert recopie le contrôle ;</li>
-<li>sur la cible concernée, un spider rouge calcule la parité ;</li>
-<li>chaque CNOT apporte un facteur <span class="math inline">\(\sqrt2\)</span>.</li>
-</ul>
-<p>Dans le circuit A, le contrôle traverse le spider vert de <span class="math inline">\(C_{1\to2}\)</span>, puis celui de <span class="math inline">\(C_{1\to3}\)</span>. Ces deux spiders sont directement reliés et fusionnent. Le spider obtenu possède une entrée et trois sorties : une poursuit le premier qubit, une rejoint la cible <span class="math inline">\(2\)</span>, et une rejoint la cible <span class="math inline">\(3\)</span>.</p>
-<p>Dans le circuit B, les deux spiders verts apparaissent dans l’ordre inverse. Leur fusion produit pourtant le même spider à trois sorties, relié aux mêmes deux spiders rouges.</p>
-<p>Après cette fusion, les deux traductions possèdent exactement :</p>
-<ul>
-<li>un même nœud vert sur le premier qubit ;</li>
-<li>une connexion vers le nœud rouge du deuxième qubit ;</li>
-<li>une connexion vers le nœud rouge du troisième qubit ;</li>
-<li>le même facteur global <span class="math inline">\((\sqrt2)^2=2\)</span>.</li>
-</ul>
-<p>L’ordre initial des deux CNOT a disparu. Les deux circuits se réduisent au même diagramme.</p>
-<p><img src="assets/09-fusion-cnot.svg" class="img-fluid" style="width:94.0%" data-fig-cap="La première preuve ZX : traduire les deux CNOT, fusionner les nœuds verts voisins, puis constater que les deux circuits donnent le même réseau." alt="Deux chemins verticaux partent des circuits ayant deux CNOT dans des ordres opposés. Chaque circuit est traduit en deux couples de spiders rouges et verts. Les deux spiders verts du contrôle fusionnent. Les deux chemins aboutissent au même diagramme, un spider vert relié à deux spiders rouges."></p>
-<p>Les deux diagrammes réduits possèdent les mêmes entrées, les mêmes sorties, les mêmes connexions et le même facteur. Ils représentent donc exactement la même application :</p>
+<p>Ici, <span class="math inline">\(\tau\)</span> échange les deux fils centraux. Le facteur <span class="math inline">\(\sqrt2\)</span> provient de la convention de normalisation des spiders rouges dans la base <span class="math inline">\(D/A\)</span>.</p>
+<svg viewbox="0 0 780 340" role="img" aria-label="Règle de bialgèbre : un spider rouge suivi d’un spider vert équivaut, à un facteur racine de deux près, à deux spiders verts suivis de deux spiders rouges reliés en carré." style="width:100%;max-width:780px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.bgt{font-family:system-ui,sans-serif;fill:#18362f}.bgm{font-family:Georgia,serif;fill:#17251f;font-size:19px}.bgg{fill:#48a96e;stroke:#19613d;stroke-width:2}.bgr{fill:#df5b68;stroke:#99323e;stroke-width:2}.bgw{stroke:#31443c;stroke-width:3;stroke-linecap:round}</style>
+<text x="390" y="30" text-anchor="middle" class="bgt" font-size="23" font-weight="700">La règle d’interaction vert–rouge</text> <text x="190" y="62" text-anchor="middle" class="bgt" font-size="16" font-weight="700">une parité, puis une copie</text> <line x1="120" y1="84" x2="170" y2="130" class="bgw"></line><line x1="260" y1="84" x2="210" y2="130" class="bgw"></line> <circle cx="190" cy="149" r="30" class="bgr"></circle><text x="190" y="155" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text> <line x1="190" y1="179" x2="190" y2="208" class="bgw"></line><circle cx="190" cy="238" r="30" class="bgg"></circle><text x="190" y="244" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text> <line x1="170" y1="260" x2="120" y2="306" class="bgw"></line><line x1="210" y1="260" x2="260" y2="306" class="bgw"></line> <text x="390" y="196" text-anchor="middle" class="bgm" font-size="30">= √2 ×</text> <text x="611" y="62" text-anchor="middle" class="bgt" font-size="16" font-weight="700">deux copies, puis deux parités</text> <line x1="520" y1="84" x2="560" y2="126" class="bgw"></line><line x1="700" y1="84" x2="660" y2="126" class="bgw"></line> <circle cx="560" cy="150" r="27" class="bgg"></circle><circle cx="660" cy="150" r="27" class="bgg"></circle><text x="560" y="156" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><text x="660" y="156" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text> <line x1="542" y1="170" x2="548" y2="219" class="bgw"></line><line x1="578" y1="170" x2="632" y2="219" class="bgw"></line><line x1="642" y1="170" x2="588" y2="219" class="bgw"></line><line x1="678" y1="170" x2="672" y2="219" class="bgw"></line> <circle cx="568" cy="242" r="27" class="bgr"></circle><circle cx="652" cy="242" r="27" class="bgr"></circle><text x="568" y="248" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><text x="652" y="248" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text> <line x1="568" y1="269" x2="520" y2="306" class="bgw"></line><line x1="652" y1="269" x2="700" y2="306" class="bgw"></line> <text x="390" y="332" text-anchor="middle" class="bgt" font-size="15">vert : relation dans H/V · rouge : relation dans D/A</text>
+</svg>
+<p class="figcaption">
+La bialgèbre ne mélange pas les couleurs en un seul nœud : elle distribue leur interaction. C’est la règle qui rend manipulables les réseaux où copie et parité se rencontrent.
+</p>
+<p>La vérification sur les états de base rend l’égalité concrète :</p>
 <p><span class="math display">\[
-C_{1\to3}C_{1\to2}
-=
-C_{1\to2}C_{1\to3}.
+\begin{array}{c|c|c}
+\text{entrée} &amp; Z_0^{1,2}X_0^{2,1} &amp; \sqrt2\,(X_0^{2,1}\otimes X_0^{2,1})(I\otimes\tau\otimes I)(Z_0^{1,2}\otimes Z_0^{1,2})\\ \hline
+|HH\rangle &amp; |HH\rangle/\sqrt2 &amp; |HH\rangle/\sqrt2\\[1mm]
+|HV\rangle &amp; |VV\rangle/\sqrt2 &amp; |VV\rangle/\sqrt2\\[1mm]
+|VH\rangle &amp; |VV\rangle/\sqrt2 &amp; |VV\rangle/\sqrt2\\[1mm]
+|VV\rangle &amp; |HH\rangle/\sqrt2 &amp; |HH\rangle/\sqrt2
+\end{array}
 \]</span></p>
-<p>La commutation vient ainsi d’un fait précis : les deux CNOT partagent la même opération de copie sur le contrôle, et cette copie peut être fusionnée en un seul nœud.</p>
+<p>La règle est donc, elle aussi, une égalité entre applications linéaires. Elle décrit l’interaction entre les deux structures de polarisation plutôt qu’une fusion de deux structures identiques.</p>
 </section>
-<section id="spiders-à-plusieurs-entrées-et-sorties" class="level1">
-<h1>5. Spiders à plusieurs entrées et sorties</h1>
-<section id="action-dun-spider-vert-sur-la-base-calculatoire" class="level2">
-<h2 class="anchored" data-anchor-id="action-dun-spider-vert-sur-la-base-calculatoire">5.1 Action d’un spider vert sur la base calculatoire</h2>
-<p>Notons <span class="math inline">\(Z_\alpha^{m,n}\)</span> un spider vert possédant <span class="math inline">\(m\)</span> entrées, <span class="math inline">\(n\)</span> sorties et une phase <span class="math inline">\(\alpha\)</span>. Pour <span class="math inline">\(m\geq1\)</span>, son action sur un vecteur de base <span class="math inline">\(|x_1,\ldots,x_m\rangle\)</span> est</p>
-<p><span class="math display">\[
-Z_\alpha^{m,n}|x_1,\ldots,x_m\rangle
-=
-\begin{cases}
-|0\rangle^{\otimes n},
-&amp;\text{si }x_1=\cdots=x_m=0,\\[2mm]
-e^{i\alpha}|1\rangle^{\otimes n},
-&amp;\text{si }x_1=\cdots=x_m=1,\\[2mm]
-0,
-&amp;\text{sinon.}
-\end{cases}
-\]</span></p>
-<p>Ainsi, toutes les entrées doivent porter la même étiquette. Cette étiquette est reproduite sur chaque sortie ; la branche composée de <span class="math inline">\(1\)</span> reçoit en plus la phase <span class="math inline">\(e^{i\alpha}\)</span>.</p>
-<p>Par exemple,</p>
-<p><span class="math display">\[
-Z_0^{2,2}|00\rangle=|00\rangle,
-\qquad
-Z_0^{2,2}|11\rangle=|11\rangle,
-\qquad
-Z_0^{2,2}|01\rangle=0.
-\]</span></p>
+<section id="changer-la-couleur-dune-relation" class="level3">
+<h3 class="anchored" data-anchor-id="changer-la-couleur-dune-relation">2.2.2 Changer la couleur d’une relation</h3>
+<p>Le spider rouge s’obtient en plaçant <span class="math inline">\(\mathsf H\)</span> sur chaque fil du spider vert. Cette opération change simultanément la base de toutes ses entrées et de toutes ses sorties : la relation <span class="math inline">\(H/V\)</span> devient la relation <span class="math inline">\(D/A\)</span>.</p>
+<p>Le même geste a été représenté dans la figure de la section 1.2 : une lame <span class="math inline">\(\mathsf H\)</span> sur chaque patte transforme le nœud vert en nœud rouge.</p>
 </section>
-<section id="écriture-comme-application-linéaire" class="level2">
-<h2 class="anchored" data-anchor-id="écriture-comme-application-linéaire">5.2 Écriture comme application linéaire</h2>
-<p>La définition précédente s’écrit</p>
+<section id="une-égalité-de-transformations" class="level3">
+<h3 class="anchored" data-anchor-id="une-égalité-de-transformations">2.2.3 Une égalité de transformations</h3>
+<p>Un montage détaillé et sa forme fusionnée doivent donner les mêmes amplitudes pour tous les réglages des analyseurs. Dans l’exemple des compensateurs, cela se vérifie directement par le calcul des deux termes <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>.</p>
+<p>La réduction n’est donc pas un raccourci graphique : elle conserve l’application linéaire et les facteurs de normalisation.</p>
+</section>
+</section>
+<section id="ce-que-la-réécriture-rend-visible" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-la-réécriture-rend-visible">2.3 Ce que la réécriture rend visible</h2>
+<p>Avec des phases arbitraires, des spiders <span class="math inline">\(Z/X\)</span>, des fils, des scalaires et des transformations de Hadamard, le calcul ZX peut représenter les opérations linéaires sur des qubits. Ici, nous construisons cette idée à partir des trois gestes expérimentaux : préparer une polarisation, la transformer, puis associer une amplitude à un résultat de mesure.</p>
+<p>La règle de fusion fait disparaître les détails intermédiaires qui ne changent pas le résultat. Dans la téléportation, elle réduit ainsi la composition d’une préparation inconnue et d’une mesure conjointe.</p>
+</section>
+</section>
+<section id="mesurer-des-états" class="level1">
+<h1>3. Mesurer des états</h1>
+<section id="retourner-une-préparation-un-effet-de-mesure" class="level2">
+<h2 class="anchored" data-anchor-id="retourner-une-préparation-un-effet-de-mesure">3.1 Retourner une préparation : un effet de mesure</h2>
+<p>Une préparation possède un fil sortant ; l’effet associé se lit dans l’autre sens et possède un fil entrant. Ainsi, les quatre préparations élémentaires de la première partie donnent les quatre amplitudes de projection :</p>
 <p><span class="math display">\[
 \boxed{
-Z_\alpha^{m,n}
-=
-|0\rangle^{\otimes n}
-\langle0|^{\otimes m}
-+e^{i\alpha}
-|1\rangle^{\otimes n}
-\langle1|^{\otimes m}.
+\frac1{\sqrt2}X_0^{1,0}=\langle H|,
+\quad
+\frac1{\sqrt2}X_\pi^{1,0}=\langle V|,
+\quad
+\frac1{\sqrt2}Z_0^{1,0}=\langle D|,
+\quad
+\frac1{\sqrt2}Z_\pi^{1,0}=\langle A|.}
+\]</span></p>
+<p>Un détecteur réglé sur <span class="math inline">\(H\)</span> associe donc à une polarisation <span class="math inline">\(|\psi\rangle\)</span> l’amplitude <span class="math inline">\(\langle H|\psi\rangle\)</span> ; son module carré donne la probabilité du clic correspondant. Les effets de Bell se construisent de la même façon en retournant les préparations à deux photons :</p>
+<p><span class="math display">\[
+\langle\Phi^+|=\frac1{\sqrt2}Z^{2,0}_0,
+\qquad
+\langle\Phi^-|=\frac1{\sqrt2}Z^{2,0}_\pi,
+\qquad
+\langle\Psi^+|=\frac1{\sqrt2}X^{2,0}_\pi,
+\qquad
+\langle\Psi^-|=\frac1{\sqrt2}
+\left(Z^{1,1}_{\pi,C}X^{0,2}_{\pi,CA}\right)^\dagger.
+\]</span></p>
+<p>L’effet <span class="math inline">\(\langle\Psi^-|\)</span> porte la phase qui rend l’état antisymétrique. Raccordé à une préparation, un effet sélectionne ainsi une branche de mesure et calcule son amplitude.</p>
+</section>
+<section id="ce-que-le-montage-uv-mesure-réellement" class="level2">
+<h2 class="anchored" data-anchor-id="ce-que-le-montage-uv-mesure-réellement">3.2 Ce que le montage <span class="math inline">\(u,v\)</span> mesure réellement</h2>
+<p>Les photons <span class="math inline">\(C\)</span> et <span class="math inline">\(A\)</span> entrent dans un séparateur de faisceau <span class="math inline">\(50/50\)</span>. Les sorties <span class="math inline">\(u,v\)</span> sont analysées dans la base <span class="math inline">\(H/V\)</span> et conduisent aux quatre détecteurs du montage.</p>
+<p><img src="assets/analyseur-bell-polarisation.svg" class="img-fluid" style="width:100.0%" data-fig-cap="Le montage de Bell physique : les chemins sont mélangés, puis les motifs de clics sont lus dans la base de polarisation $H/V$." alt="Les photons C et A arrivent sur un séparateur de faisceau 50/50. Les sorties u et v sont analysées dans la base H/V et conduisent à quatre détecteurs."></p>
+<section id="le-séparateur-transforme-les-chemins" class="level3">
+<h3 class="anchored" data-anchor-id="le-séparateur-transforme-les-chemins">3.2.1 Le séparateur transforme les chemins</h3>
+<p>Pour toute polarisation <span class="math inline">\(p=H,V\)</span>, choisissons la convention</p>
+<p><span class="math display">\[
+|p\rangle_C\longmapsto
+\frac{|p\rangle_u+|p\rangle_v}{\sqrt2},
+\qquad
+|p\rangle_A\longmapsto
+\frac{|p\rangle_u-|p\rangle_v}{\sqrt2}.
+\]</span></p>
+<p>Le séparateur mélange les <strong>chemins</strong> <span class="math inline">\(C,A\)</span> et conserve la polarisation. Pour les deux alternatives qui composent <span class="math inline">\(|\Psi^\pm\rangle\)</span>, on obtient</p>
+<p><span class="math display">\[
+\begin{aligned}
+|H_CV_A\rangle&amp;\longmapsto\frac12\bigl(
+|H_uV_u\rangle-|H_uV_v\rangle
++|H_vV_u\rangle-|H_vV_v\rangle
+\bigr),\\
+|V_CH_A\rangle&amp;\longmapsto\frac12\bigl(
+|H_uV_u\rangle+|H_uV_v\rangle
+-|H_vV_u\rangle-|H_vV_v\rangle
+\bigr).
+\end{aligned}
+\]</span></p>
+</section>
+<section id="les-deux-interférences-reconnaissables" class="level3">
+<h3 class="anchored" data-anchor-id="les-deux-interférences-reconnaissables">3.2.2 Les deux interférences reconnaissables</h3>
+<p>Dans l’état antisymétrique, les deux développements se soustraient :</p>
+<p><span class="math display">\[
+\boxed{
+|\Psi^-\rangle
+\longmapsto
+\frac{-|H_uV_v\rangle+|H_vV_u\rangle}{\sqrt2}.
 }
 \]</span></p>
-<p>Le premier terme sélectionne l’entrée <span class="math inline">\(|0\cdots0\rangle\)</span> et produit <span class="math inline">\(|0\cdots0\rangle\)</span>. Le second sélectionne <span class="math inline">\(|1\cdots1\rangle\)</span>, produit <span class="math inline">\(|1\cdots1\rangle\)</span> et multiplie son amplitude par <span class="math inline">\(e^{i\alpha}\)</span>. Tous les autres vecteurs de base sont orthogonaux aux deux bras et sont donc annulés.</p>
-<p>La convention <span class="math inline">\(|0\rangle^{\otimes0}=|1\rangle^{\otimes0}=1\)</span> couvre aussi les cas sans entrée ou sans sortie :</p>
-<ul>
-<li>si <span class="math inline">\(m=0\)</span>, le spider prépare l’état non normalisé <span class="math inline">\(|0\rangle^{\otimes n}+e^{i\alpha}|1\rangle^{\otimes n}\)</span> ;</li>
-<li>si <span class="math inline">\(n=0\)</span>, il produit un nombre complexe, c’est-à-dire une amplitude.</li>
-</ul>
-<p>Quelques cas déjà rencontrés deviennent :</p>
-<div class="table-responsive">
+<p>Un photon apparaît dans chaque sortie, avec des polarisations opposées. Dans l’état symétrique, les deux développements s’ajoutent :</p>
+<p><span class="math display">\[
+\boxed{
+|\Psi^+\rangle
+\longmapsto
+\frac{|H_uV_u\rangle-|H_vV_v\rangle}{\sqrt2}.
+}
+\]</span></p>
+<p>Les deux photons sortent alors par le même bras, l’un <span class="math inline">\(H\)</span> et l’autre <span class="math inline">\(V\)</span>. Ces signatures reconnaissent <span class="math inline">\(\Psi^-\)</span> et <span class="math inline">\(\Psi^+\)</span>, mais pas <span class="math inline">\(\Phi^+\)</span> et <span class="math inline">\(\Phi^-\)</span> : leur signe relatif reste invisible aux détecteurs <span class="math inline">\(H/V\)</span> de ce montage passif.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>spider vert</th>
-<th>application</th>
+<th>état incident</th>
+<th>signature du montage <span class="math inline">\(u,v\)</span></th>
+<th>état reconnu ?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><span class="math inline">\(Z_\alpha^{1,1}\)</span></td>
-<td><span class="math inline">\(|0\rangle\langle0|+e^{i\alpha}|1\rangle\langle1|\)</span>, une porte de phase</td>
+<td><span class="math inline">\(\Psi^-\)</span></td>
+<td>un photon dans chaque sortie, polarisations opposées</td>
+<td>oui</td>
 </tr>
 <tr class="even">
-<td><span class="math inline">\(Z_0^{1,2}\)</span></td>
-<td><span class="math inline">\(\delta_Z\)</span>, la copie de la base calculatoire</td>
+<td><span class="math inline">\(\Psi^+\)</span></td>
+<td>deux photons dans une sortie, l’un <span class="math inline">\(H\)</span>, l’autre <span class="math inline">\(V\)</span></td>
+<td>oui</td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">\(Z_0^{2,1}\)</span></td>
-<td><span class="math inline">\(\delta_Z^\dagger\)</span>, le filtre d’égalité</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(Z_0^{0,2}\)</span></td>
-<td><span class="math inline">\(|00\rangle+|11\rangle\)</span>, une paire de Bell non normalisée</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(Z_0^{0,3}\)</span></td>
-<td><span class="math inline">\(|000\rangle+|111\rangle\)</span>, un état GHZ non normalisé</td>
+<td><span class="math inline">\(\Phi^\pm\)</span></td>
+<td>deux photons de même polarisation dans une sortie</td>
+<td>indistingués</td>
 </tr>
 </tbody>
 </table>
-</div>
-<p>Le nombre de pattes change, mais la règle reste toujours la même : seules les configurations entièrement composées de <span class="math inline">\(0\)</span> ou entièrement composées de <span class="math inline">\(1\)</span> subsistent.</p>
-</section>
-<section id="le-spider-rouge" class="level2">
-<h2 class="anchored" data-anchor-id="le-spider-rouge">5.3 Le spider rouge</h2>
-<p>Le spider rouge applique la même règle dans la base <span class="math inline">\(X\)</span>, formée des vecteurs</p>
-<p><span class="math display">\[
-|+\rangle
-=\frac{|0\rangle+|1\rangle}{\sqrt2},
-\qquad
-|-\rangle
-=\frac{|0\rangle-|1\rangle}{\sqrt2}.
-\]</span></p>
-<p>En effet, <span class="math inline">\(H|0\rangle=|+\rangle\)</span> et <span class="math inline">\(H|1\rangle=|-\rangle\)</span>. On convertit donc les entrées de la base <span class="math inline">\(X\)</span> vers la base calculatoire, on applique le spider vert, puis on reconvertit les sorties :</p>
-<p><span class="math display">\[
-\boxed{
-X_\alpha^{m,n}
-=
-H^{\otimes n}
-Z_\alpha^{m,n}
-H^{\otimes m}.
-}
-\]</span></p>
-<p>Par exemple,</p>
-<p><span class="math display">\[
-X_0^{1,2}|+\rangle=|++\rangle,
-\qquad
-X_0^{1,2}|-\rangle=|--\rangle.
-\]</span></p>
-<p>Son adjoint <span class="math inline">\(X_0^{2,1}=\mu_X\)</span> est le nœud rouge déjà calculé. Dans la base calculatoire, il donne la parité avec le facteur <span class="math inline">\(1/\sqrt2\)</span>.</p>
-</section>
-<section id="les-phases-sajoutent-lors-dune-fusion" class="level2">
-<h2 class="anchored" data-anchor-id="les-phases-sajoutent-lors-dune-fusion">5.4 Les phases s’ajoutent lors d’une fusion</h2>
-<p>Considérons d’abord deux spiders verts <span class="math inline">\(1\to1\)</span> successifs. Sur <span class="math inline">\(|0\rangle\)</span>, chacun agit comme l’identité. Sur <span class="math inline">\(|1\rangle\)</span>, le premier multiplie l’amplitude par <span class="math inline">\(e^{i\alpha}\)</span>, puis le second par <span class="math inline">\(e^{i\beta}\)</span> :</p>
-<p><span class="math display">\[
-e^{i\alpha}
-\quad\text{et}\quad
-e^{i\beta}.
-\]</span></p>
-<p>Le produit vaut <span class="math inline">\(e^{i(\alpha+\beta)}\)</span>. Les deux nœuds équivalent donc à un seul spider de phase</p>
-<p><span class="math display">\[
-\alpha+\beta
-\pmod{2\pi}.
-\]</span></p>
-<p>Pour davantage de pattes, la connexion impose toujours une étiquette commune à tous les fils extérieurs et les mêmes deux facteurs de phase se multiplient. La règle de fusion devient donc : <strong>même couleur, un seul spider, phases additionnées</strong>. La démonstration est identique pour les spiders rouges.</p>
-</section>
-</section>
-<section id="le-hadamard-change-la-couleur" class="level1">
-<h1>6. Le Hadamard change la couleur</h1>
-<p>La définition</p>
-<p><span class="math display">\[
-X_\alpha^{m,n}
-=H^{\otimes n}Z_\alpha^{m,n}H^{\otimes m}
-\]</span></p>
-<p>se lit directement sur un diagramme : un Hadamard est placé sur chacune des <span class="math inline">\(m\)</span> entrées et chacune des <span class="math inline">\(n\)</span> sorties du spider vert. L’ensemble est égal au spider rouge de même phase. L’opération inverse est identique puisque</p>
-<p><span class="math display">\[
-H^2=I_2.
-\]</span></p>
-<p>Il faut donc un Hadamard sur <strong>chaque</strong> patte. Un seul Hadamard sur l’un des fils ne suffit pas à changer la couleur.</p>
-<section id="application-inverser-contrôle-et-cible" class="level2">
-<h2 class="anchored" data-anchor-id="application-inverser-contrôle-et-cible">Application : inverser contrôle et cible</h2>
-<p>Partons d’une CNOT dont le premier qubit est le contrôle. Plaçons un Hadamard avant et après la porte sur chacun des deux qubits. Comme les opérateurs de droite agissent en premier, le circuit complet est</p>
-<p><span class="math display">\[
-(H\otimes H)
-C_{1\to2}
-(H\otimes H).
-\]</span></p>
-<p>Ouvrons maintenant la CNOT en conservant son facteur <span class="math inline">\(\sqrt2\)</span>. Le spider vert possède trois pattes : l’entrée et la sortie du contrôle, plus la connexion interne. Le spider rouge possède lui aussi trois pattes : l’entrée et la sortie de la cible, plus cette même connexion.</p>
-<p>Les quatre Hadamard extérieurs couvrent déjà les deux pattes externes de chaque spider. Il manque un Hadamard sur la patte interne de chacun. On insère donc deux Hadamard successifs sur le fil interne ; leur produit vaut l’identité et ne modifie pas le circuit.</p>
-<p>Les étapes sont alors :</p>
-<ol type="1">
-<li>les trois Hadamard adjacents au spider vert le transforment en spider rouge ;</li>
-<li>les trois Hadamard adjacents au spider rouge le transforment en spider vert ;</li>
-<li>tous les Hadamard ont été absorbés et le facteur <span class="math inline">\(\sqrt2\)</span> est inchangé ;</li>
-<li>le spider vert se trouve maintenant sur le second qubit : celui-ci est devenu le contrôle.</li>
-</ol>
-<p><img src="assets/09-changement-couleur.svg" class="img-fluid" style="width:92.0%" data-fig-cap="L’identité H² = I₂ permet de placer un Hadamard sur chaque patte ; le changement de couleur inverse alors contrôle et cible." alt="Suite verticale de cinq étapes. Une CNOT entourée de quatre Hadamard est traduite en spiders. Une paire de Hadamard est ajoutée sur leur connexion interne. Tous les Hadamard changent les couleurs. Le réseau final est reconnu comme une CNOT dont le contrôle et la cible sont inversés."></p>
-<p>Le diagramme final est donc la CNOT de contrôle <span class="math inline">\(2\)</span> et de cible <span class="math inline">\(1\)</span> :</p>
-<p><span class="math display">\[
-\boxed{
-(H\otimes H)
-C_{1\to2}
-(H\otimes H)
-=
-C_{2\to1}.
-}
-\]</span></p>
-<p>Le mécanisme est le changement de base : Hadamard échange les bases <span class="math inline">\(Z\)</span> et <span class="math inline">\(X\)</span>, donc échange la copie verte et la parité rouge qui composent la CNOT.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Vérification sur les opérateurs">
+<p>Les quatre branches de la téléportation idéale ayant chacune la probabilité <span class="math inline">\(1/4\)</span>, le succès intrinsèque du montage simple vaut <span class="math inline">\(1/2\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Montage, mesure idéale et effet de Bell">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Vérification sur les opérateurs
+<span class="screen-reader-only">Note</span>Montage, mesure idéale et effet de Bell
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>La CNOT de contrôle <span class="math inline">\(1\)</span> s’écrit</p>
-<p><span class="math display">\[
-C_{1\to2}
-=|0\rangle\langle0|\otimes I_2
-+|1\rangle\langle1|\otimes X.
-\]</span></p>
-<p>Or</p>
-<p><span class="math display">\[
-H|0\rangle\langle0|H=\frac{I_2+X}{2},
-\qquad
-H|1\rangle\langle1|H=\frac{I_2-X}{2},
-\qquad
-HXH=Z.
-\]</span></p>
-<p>Après conjugaison par <span class="math inline">\(H\otimes H\)</span>, on obtient</p>
-<p><span class="math display">\[
-I_2\otimes|0\rangle\langle0|
-+X\otimes|1\rangle\langle1|,
-\]</span></p>
-<p>qui applique <span class="math inline">\(X\)</span> au premier qubit lorsque le second vaut <span class="math inline">\(1\)</span> : c’est bien <span class="math inline">\(C_{2\to1}\)</span>.</p>
+<p>Le montage <span class="math inline">\(u,v\)</span> reconnaît deux états sur quatre. Une mesure de Bell complète distingue les quatre résultats. Dans les diagrammes, l’effet de Bell correspondant sélectionne une branche et calcule son amplitude.</p>
 </div>
 </div>
 </section>
 </section>
-<section id="calculer-létat-préparé-par-un-circuit" class="level1">
-<h1>7. Calculer l’état préparé par un circuit</h1>
-<p>Considérons trois qubits initialement dans <span class="math inline">\(|000\rangle\)</span>. Le premier subit <span class="math inline">\(H\)</span>, puis contrôle successivement <span class="math inline">\(C_{1\to2}\)</span> et <span class="math inline">\(C_{1\to3}\)</span>.</p>
-<p>Le calcul sur les kets donne</p>
+<section id="téléporter-une-simplification-non-triviale" class="level2">
+<h2 class="anchored" data-anchor-id="téléporter-une-simplification-non-triviale">3.3 Téléporter : une simplification non triviale</h2>
+<p>Le montage de téléportation raccorde trois ingrédients déjà rencontrés : le préparateur <span class="math inline">\(|\psi\rangle_C\)</span>, la source <span class="math inline">\(|\Phi^+\rangle_{AB}\)</span> et un effet de Bell sur les photons <span class="math inline">\(C,A\)</span>. Écrit avec des kets, il faut développer quatre amplitudes puis sélectionner celles qui correspondent au résultat lu.</p>
+<p>La mesure idéale décompose l’état incident selon ses quatre résultats de Bell. Avant que le résultat soit lu, cette décomposition s’écrit</p>
 <p><span class="math display">\[
-|000\rangle
-\xrightarrow{H_1}
-\frac{|000\rangle+|100\rangle}{\sqrt2}
-\xrightarrow{C_{1\to2}}
-\frac{|000\rangle+|110\rangle}{\sqrt2}
-\xrightarrow{C_{1\to3}}
-\frac{|000\rangle+|111\rangle}{\sqrt2}.
+\boxed{
+\begin{aligned}
+|\Omega_{\mathrm{sortie}}\rangle_{CAB}=\frac12\bigl(&amp;
+|\Phi^+\rangle_{CA}|\psi\rangle_B
++|\Phi^-\rangle_{CA}\,\mathsf Z|\psi\rangle_B\\
+&amp;+|\Psi^+\rangle_{CA}\,\mathsf X|\psi\rangle_B
++|\Psi^-\rangle_{CA}\,\mathsf X\mathsf Z|\psi\rangle_B
+\bigr).
+\end{aligned}}
 \]</span></p>
-<p>Le circuit prépare donc l’état GHZ</p>
+<p>Une lecture du résultat conserve une seule ligne : elle donne à Bob une polarisation qui dépend du résultat de Bell, puis les lames correspondantes la ramènent à <span class="math inline">\(|\psi\rangle\)</span>. Le calcul ZX va réduire directement cette composition de source et d’effet.</p>
+<p>En remplaçant les quatre états de Bell par leurs préparations ZX, la même égalité devient</p>
 <p><span class="math display">\[
-|\mathrm{GHZ}_3\rangle
-=
-\frac{|000\rangle+|111\rangle}{\sqrt2}.
+\boxed{
+\begin{aligned}
+|\Omega_{\mathrm{sortie}}\rangle_{CAB}
+=\frac{1}{2\sqrt2}\bigl(&amp;
+Z_{0,CA}^{0,2}\otimes|\psi\rangle_B
++Z_{\pi,CA}^{0,2}\otimes\mathsf Z|\psi\rangle_B\\
+&amp;+X_{\pi,CA}^{0,2}\otimes\mathsf X|\psi\rangle_B
++Z_{\pi,C}^{1,1}X_{\pi,CA}^{0,2}\otimes
+\mathsf X\mathsf Z|\psi\rangle_B
+\bigr).
+\end{aligned}}
 \]</span></p>
-<p>Passons au diagramme ZX. Après le Hadamard, les trois qubits sont préparés dans <span class="math inline">\(|+\rangle\)</span>, <span class="math inline">\(|0\rangle\)</span> et <span class="math inline">\(|0\rangle\)</span>. Ces états s’écrivent</p>
+<p>Chaque terme contient un spider qui étiquette le résultat sur <span class="math inline">\(C,A\)</span> et le fil de Bob avec la polarisation correspondante. La préparation de <span class="math inline">\(|\psi\rangle_B\)</span> se lit elle-même comme <span class="math inline">\(\bigl(\alpha X_0^{0,1}+\beta X_\pi^{0,1}\bigr)/\sqrt2\)</span>.</p>
+<svg viewbox="0 0 760 350" role="img" aria-label="Les quatre branches de la mesure de Bell : Phi plus donne psi, Phi moins donne Z psi, Psi plus donne X psi et Psi moins donne XZ psi." style="width:100%;max-width:760px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.obt{font-family:system-ui,sans-serif;fill:#18362f}.obm{font-family:Georgia,serif;fill:#17251f;font-size:20px}.obg{fill:#48a96e;stroke:#19613d;stroke-width:2}.obr{fill:#df5b68;stroke:#99323e;stroke-width:2}.obw{stroke:#31443c;stroke-width:3;stroke-linecap:round}.obb{fill:white;stroke:#596a62;stroke-width:2}</style>
+<text x="380" y="31" text-anchor="middle" class="obt" font-size="23" font-weight="700">Les quatre sorties possibles de la mesure de Bell</text> <rect x="42" y="54" width="160" height="58" rx="10" fill="#f2f5ef"></rect><text x="122" y="79" text-anchor="middle" class="obm">Ω₀</text><text x="122" y="101" text-anchor="middle" class="obt" font-size="14">entrée C,A,B</text> <line x1="202" y1="83" x2="286" y2="83" class="obw"></line><rect x="286" y="52" width="160" height="62" rx="10" class="obb"></rect><text x="366" y="77" text-anchor="middle" class="obt" font-weight="700">mesure de Bell</text><text x="366" y="99" text-anchor="middle" class="obt" font-size="14">sur les fils C,A</text> <line x1="446" y1="83" x2="502" y2="83" class="obw"></line><line x1="502" y1="83" x2="502" y2="307" class="obw"></line> <line x1="502" y1="147" x2="548" y2="147" class="obw"></line><circle cx="578" cy="147" r="23" class="obg"></circle><text x="578" y="153" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><line x1="601" y1="147" x2="646" y2="147" class="obw"></line><text x="658" y="153" class="obm">Φ⁺ : |ψ⟩</text> <line x1="502" y1="200" x2="548" y2="200" class="obw"></line><circle cx="578" cy="200" r="23" class="obg"></circle><text x="578" y="206" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">π</text><line x1="601" y1="200" x2="646" y2="200" class="obw"></line><rect x="646" y="181" width="33" height="37" rx="5" class="obb"></rect><text x="662" y="205" text-anchor="middle" class="obt" font-weight="700">Z</text><text x="691" y="206" class="obm">|ψ⟩</text> <line x1="502" y1="253" x2="548" y2="253" class="obw"></line><circle cx="578" cy="253" r="23" class="obr"></circle><text x="578" y="259" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">π</text><line x1="601" y1="253" x2="646" y2="253" class="obw"></line><rect x="646" y="234" width="33" height="37" rx="5" class="obb"></rect><text x="662" y="258" text-anchor="middle" class="obt" font-weight="700">X</text><text x="691" y="259" class="obm">|ψ⟩</text> <line x1="502" y1="306" x2="548" y2="306" class="obw"></line><circle cx="568" cy="306" r="23" class="obr"></circle><circle cx="598" cy="306" r="23" class="obg"></circle><text x="568" y="312" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">π</text><text x="598" y="312" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">π</text><line x1="621" y1="306" x2="646" y2="306" class="obw"></line><rect x="646" y="287" width="51" height="37" rx="5" class="obb"></rect><text x="672" y="311" text-anchor="middle" class="obt" font-weight="700">XZ</text><text x="706" y="312" class="obm">|ψ⟩</text>
+</svg>
+<p class="figcaption">
+Les spiders caractérisent les quatre résultats de Bell. Les boîtes sur le fil de Bob indiquent la polarisation conditionnelle avant la correction.
+</p>
+<section id="la-branche-psi--le-calcul-en-polarisations" class="level3">
+<h3 class="anchored" data-anchor-id="la-branche-psi--le-calcul-en-polarisations">3.3.1 La branche <span class="math inline">\(\Psi^-\)</span> : le calcul en polarisations</h3>
+<p>La signature « un photon dans chaque sortie, polarisations opposées » projette les photons <span class="math inline">\(C,A\)</span> sur</p>
 <p><span class="math display">\[
-|+\rangle
-=\frac1{\sqrt2}Z_0^{0,1},
-\qquad
-|0\rangle
-=\frac1{\sqrt2}X_0^{0,1}.
+|\Psi^-\rangle_{CA}
+=\frac{|HV\rangle_{CA}-|VH\rangle_{CA}}{\sqrt2}.
 \]</span></p>
-<p>La réduction s’effectue en quatre étapes.</p>
-<ol type="1">
-<li><strong>Ouvrir les CNOT.</strong> Chacune devient un spider vert <span class="math inline">\(Z_0^{1,2}\)</span> relié à un spider rouge <span class="math inline">\(X_0^{2,1}\)</span>, avec un facteur <span class="math inline">\(\sqrt2\)</span>.</li>
-<li><strong>Fusionner les cibles.</strong> Sur chaque cible, le spider de préparation <span class="math inline">\(X_0^{0,1}\)</span> touche le spider rouge <span class="math inline">\(X_0^{2,1}\)</span> de la CNOT. Leur fusion donne <span class="math inline">\(X_0^{1,1}=I_2\)</span> : le nœud rouge disparaît et il reste un fil.</li>
-<li><strong>Fusionner le contrôle.</strong> Le spider de préparation <span class="math inline">\(Z_0^{0,1}\)</span> et les deux spiders verts des CNOT sont maintenant connectés. Leur fusion donne un unique spider sans entrée et à trois sorties :</li>
-</ol>
-<p><span class="math display">\[
-Z_0^{0,3}
-=|000\rangle+|111\rangle.
-\]</span></p>
-<ol start="4" type="1">
-<li><strong>Regrouper les facteurs.</strong> Les trois préparations apportent chacune <span class="math inline">\(1/\sqrt2\)</span>, et les deux CNOT apportent chacune <span class="math inline">\(\sqrt2\)</span>. Le facteur total est</li>
-</ol>
-<p><span class="math display">\[
-\left(\frac1{\sqrt2}\right)^3
-(\sqrt2)^2
-=\frac1{\sqrt2}.
-\]</span></p>
-<p>Le diagramme réduit représente donc</p>
-<p><span class="math display">\[
-\frac1{\sqrt2}Z_0^{0,3}
-=\frac{|000\rangle+|111\rangle}{\sqrt2}
-=|\mathrm{GHZ}_3\rangle.
-\]</span></p>
-<p><img src="assets/09-ghz-zx.svg" class="img-fluid" style="width:92.0%" data-fig-cap="Le calcul ZX du circuit GHZ : traduire les préparations et les CNOT, fusionner les couleurs identiques, puis multiplier les facteurs de normalisation." alt="Suite verticale. Le circuit part de trois zéros, applique un Hadamard puis deux CNOT. Les trois états initiaux et les deux CNOT sont traduits en spiders rouges et verts avec leurs facteurs. Les spiders de même couleur fusionnent. Le diagramme final est un spider vert à trois sorties multiplié par un sur racine de deux, donc l’état GHZ."></p>
-<p>Le spider final exprime directement la corrélation caractéristique de GHZ : les trois bits sont tous <span class="math inline">\(0\)</span> ou tous <span class="math inline">\(1\)</span>, sans autre configuration possible.</p>
-</section>
-<section id="une-branche-de-la-téléportation" class="level1">
-<h1>8. Une branche de la téléportation</h1>
-<p>Prenons un qubit <span class="math inline">\(A\)</span> dans l’état inconnu</p>
-<p><span class="math display">\[
-|\psi\rangle_A
-=\alpha|0\rangle_A+\beta|1\rangle_A
-\]</span></p>
-<p>et une paire de Bell partagée entre <span class="math inline">\(B\)</span> et <span class="math inline">\(C\)</span> :</p>
-<p><span class="math display">\[
-|\Phi^+\rangle_{BC}
-=\frac{|00\rangle_{BC}+|11\rangle_{BC}}{\sqrt2}.
-\]</span></p>
-<p>Supposons qu’Alice projette les qubits <span class="math inline">\(A,B\)</span> sur <span class="math inline">\(|\Phi^+\rangle_{AB}\)</span>. Avant cette projection, l’état des trois qubits est</p>
+<p>En développant <span class="math inline">\(|\Omega_0\rangle\)</span>, puis en conservant les composantes <span class="math inline">\(HV\)</span> et <span class="math inline">\(VH\)</span> avec leurs signes, on obtient</p>
 <p><span class="math display">\[
 \begin{aligned}
-|\psi\rangle_A|\Phi^+\rangle_{BC}
-=\frac1{\sqrt2}\bigl(&amp;
-\alpha|000\rangle
-+\alpha|011\rangle\\
-&amp;+\beta|100\rangle
-+\beta|111\rangle
-\bigr).
+\langle\Psi^-|_{CA}|\Omega_0\rangle_{CAB}
+&amp;=\frac12
+\left(-\beta|H\rangle+\alpha|V\rangle\right)_B\\
+&amp;=\frac12\mathsf X\mathsf Z|\psi\rangle_B.
 \end{aligned}
 \]</span></p>
-<p>Le bra</p>
+<p>La norme au carré vaut <span class="math inline">\(1/4\)</span>. Après ce résultat, Bob applique d’abord <span class="math inline">\(\mathsf X\)</span>, puis <span class="math inline">\(\mathsf Z\)</span> ; l’opération totale est <span class="math inline">\(\mathsf Z\mathsf X\)</span> et</p>
 <p><span class="math display">\[
-\langle\Phi^+|_{AB}
-=\frac{\langle00|_{AB}+\langle11|_{AB}}{\sqrt2}
+\mathsf Z\mathsf X\,\mathsf X\mathsf Z|\psi\rangle=|\psi\rangle.
 \]</span></p>
-<p>annule les termes dont les deux premiers bits sont <span class="math inline">\(01\)</span> ou <span class="math inline">\(10\)</span>. Il conserve <span class="math inline">\(|000\rangle\)</span> et <span class="math inline">\(|111\rangle\)</span>, avec un nouveau facteur <span class="math inline">\(1/\sqrt2\)</span>. L’état non normalisé restant sur <span class="math inline">\(C\)</span> est donc</p>
-<p><span class="math display">\[
-(\langle\Phi^+|_{AB}\otimes I_C)
-\bigl(|\psi\rangle_A\otimes|\Phi^+\rangle_{BC}\bigr)
-=\frac12
-\left(\alpha|0\rangle_C+\beta|1\rangle_C\right)
-=\frac12|\psi\rangle_C.
-\]</span></p>
-<p>La norme au carré de ce vecteur vaut <span class="math inline">\(1/4\)</span> lorsque <span class="math inline">\(|\psi\rangle\)</span> est normalisé. C’est la probabilité de cette branche. Après conditionnement sur ce résultat, Bob possède exactement l’état <span class="math inline">\(|\psi\rangle\)</span>.</p>
-<p>La même réduction tient en une fusion ZX. La paire de Bell et le bras correspondant s’écrivent</p>
-<p><span class="math display">\[
-|\Phi^+\rangle
-=\frac1{\sqrt2}Z_0^{0,2},
-\qquad
-\langle\Phi^+|
-=\frac1{\sqrt2}Z_0^{2,0}.
-\]</span></p>
-<p>Les deux spiders partagent le fil <span class="math inline">\(B\)</span>. Leur fusion laisse une entrée, celle de <span class="math inline">\(A\)</span>, et une sortie, celle de <span class="math inline">\(C\)</span>. Le nœud restant est</p>
-<p><span class="math display">\[
-Z_0^{1,1}
-=|0\rangle\langle0|+|1\rangle\langle1|
-=I_2.
-\]</span></p>
-<p>Les deux normalisations de Bell fournissent le facteur <span class="math inline">\(1/2\)</span>, d’où la même application de <span class="math inline">\(A\)</span> vers <span class="math inline">\(C\)</span> :</p>
-<p><span class="math display">\[
-(\langle\Phi^+|_{AB}\otimes I_C)
-(I_A\otimes|\Phi^+\rangle_{BC})
-=\frac12 I_2.
-\]</span></p>
-<p>Les trois autres résultats de la mesure de Bell laissent une porte de Pauli entre l’entrée et la sortie. Les deux bits transmis par Alice indiquent à Bob quelle correction appliquer, comme dans le carnet 08.</p>
 </section>
-<section id="exercices" class="level1">
-<h1>9. Exercices</h1>
-<section id="exercice-1-lire-lordre-des-portes" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-1-lire-lordre-des-portes">Exercice 1 — Lire l’ordre des portes</h2>
-<p>Le premier qubit traverse <span class="math inline">\(U\)</span>, puis <span class="math inline">\(V\)</span>. Simultanément, le second qubit traverse <span class="math inline">\(W\)</span>.</p>
-<ol type="1">
-<li>Quel opérateur agit sur le premier qubit ?</li>
-<li>Quel opérateur agit sur l’état conjoint ?</li>
-<li>L’écriture reste-t-elle valable si les deux qubits sont intriqués ?</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<section id="la-même-contraction-en-zx" class="level3">
+<h3 class="anchored" data-anchor-id="la-même-contraction-en-zx">3.3.2 La même contraction en ZX</h3>
+<p>Partons des deux termes de <span class="math inline">\(|\Omega_0\rangle\)</span> qui peuvent déclencher le résultat <span class="math inline">\(\Psi^-\)</span> :</p>
+<p><span class="math display">\[
+\frac{1}{\sqrt2}
+\left(
+\alpha|H_CV_A\rangle|V_B\rangle
++\beta|V_CH_A\rangle|H_B\rangle
+\right).
+\]</span></p>
+<p>L’effet <span class="math inline">\(\langle\Psi^-|=(\langle HV|-\langle VH|)/\sqrt2\)</span> donne un signe <span class="math inline">\(+\)</span> au premier terme et un signe <span class="math inline">\(-\)</span> au second. Les deux photons mesurés sont alors absorbés par l’effet ; il reste sur le chemin de Bob</p>
+<p><span class="math display">\[
+\frac12\left(\alpha|V\rangle-\beta|H\rangle\right)_B.
+\]</span></p>
+<p>Le diagramme ZX organise exactement cette sélection. La source <span class="math inline">\(|\Phi^+\rangle_{AB}\)</span> est le spider vert qui relie les alternatives <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>. L’effet <span class="math inline">\(\langle\Psi^-|_{CA}\)</span> est la relation de Bell opposée, munie d’une phase <span class="math inline">\(\pi\)</span>. Raccorder leurs pattes <span class="math inline">\(A\)</span> fait disparaître ce fil interne par fusion : le seul fil quantique qui relie encore une entrée à une sortie va de Victor <span class="math inline">\(C\)</span> à Bob <span class="math inline">\(B\)</span>.</p>
+<p>Sur ce fil restant, les phases du résultat de Bell donnent l’action</p>
+<p><span class="math display">\[
+\mathsf X\mathsf Z|H\rangle=|V\rangle,
+\qquad
+\mathsf X\mathsf Z|V\rangle=-|H\rangle.
+\]</span></p>
+<p>Les deux normalisations, celle de la source et celle de l’effet de Bell, fournissent le facteur <span class="math inline">\(1/2\)</span>. La contraction est donc une égalité entre applications linéaires, valable pour toute polarisation entrante :</p>
+<p><span class="math display">\[
+\boxed{
+(\langle\Psi^-|_{CA}\otimes I_B)
+(I_C\otimes|\Phi^+\rangle_{AB})
+=\frac12\mathsf X\mathsf Z.
+}
+\]</span></p>
+<svg viewbox="0 0 760 230" role="img" aria-label="Contraction ZX de la branche Psi moins : le photon psi et la paire Phi plus sont reliés à un effet de Bell, puis la sortie de Bob porte XZ psi sur deux." style="width:100%;max-width:760px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.pmt{font-family:system-ui,sans-serif;fill:#18362f}.pmm{font-family:Georgia,serif;fill:#17251f;font-size:21px}.pmg{fill:#48a96e;stroke:#19613d;stroke-width:2}.pmr{fill:#df5b68;stroke:#99323e;stroke-width:2}.pmw{stroke:#31443c;stroke-width:3;stroke-linecap:round}.pmb{fill:white;stroke:#596a62;stroke-width:2}</style>
+<text x="380" y="31" text-anchor="middle" class="pmt" font-size="23" font-weight="700">Contraction de la branche Ψ⁻</text> <text x="42" y="93" class="pmm">|ψ⟩</text><line x1="87" y1="86" x2="215" y2="86" class="pmw"></line><circle cx="251" cy="86" r="30" class="pmr"></circle><text x="251" y="92" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">π</text> <circle cx="141" cy="166" r="31" class="pmg"></circle><text x="141" y="172" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><line x1="164" y1="145" x2="222" y2="106" class="pmw"></line><line x1="164" y1="185" x2="437" y2="185" class="pmw"></line><text x="104" y="220" class="pmt" font-size="15">paire Φ⁺</text> <line x1="281" y1="86" x2="340" y2="86" class="pmw"></line><line x1="340" y1="86" x2="340" y2="133" class="pmw"></line><line x1="340" y1="133" x2="437" y2="133" class="pmw"></line><rect x="437" y="110" width="82" height="46" rx="7" class="pmb"></rect><text x="478" y="139" text-anchor="middle" class="pmt" font-weight="700">effet Ψ⁻</text> <line x1="519" y1="133" x2="579" y2="133" class="pmw"></line><rect x="579" y="110" width="52" height="46" rx="7" class="pmb"></rect><text x="605" y="139" text-anchor="middle" class="pmt" font-weight="700">XZ</text><line x1="631" y1="133" x2="710" y2="133" class="pmw"></line><text x="602" y="188" text-anchor="middle" class="pmm">|ψ⟩ / 2</text>
+</svg>
+<p class="figcaption">
+Le raccordement entre l’effet de Bell et la paire fusionne les relations ZX ; il reste sur le fil de Bob la transformation <span class="math inline">\(\mathsf X\mathsf Z\)</span> et le facteur <span class="math inline">\(1/2\)</span>.
+</p>
+<p>Le calcul <span class="math inline">\(u,v\)</span> identifie <strong>le motif de clics</strong> qui sélectionne <span class="math inline">\(\Psi^-\)</span>. La contraction ZX calcule ensuite <strong>la transformation conditionnelle</strong> : avant correction, le photon de Bob porte <span class="math inline">\(\mathsf X\mathsf Z|\psi\rangle\)</span> ; après les deux lames inverses, il porte <span class="math inline">\(|\psi\rangle\)</span>.</p>
+</section>
+<section id="la-branche-idéale-phi" class="level3">
+<h3 class="anchored" data-anchor-id="la-branche-idéale-phi">3.3.3 La branche idéale <span class="math inline">\(\Phi^+\)</span></h3>
+<p>La branche <span class="math inline">\(\Phi^+\)</span> sélectionne au contraire les deux alternatives de même polarisation. Dans <span class="math inline">\(|\Omega_0\rangle\)</span>, elles sont</p>
+<p><span class="math display">\[
+\frac{1}{\sqrt2}
+\left(
+\alpha|H_CH_A\rangle|H_B\rangle
++\beta|V_CV_A\rangle|V_B\rangle
+\right).
+\]</span></p>
+<p>L’effet <span class="math inline">\(\langle\Phi^+|=(\langle HH|+\langle VV|)/\sqrt2\)</span> les conserve avec le même signe. Le calcul par kets donne donc</p>
+<p><span class="math display">\[
+\begin{aligned}
+(\langle\Phi^+|_{CA}\otimes I_B)|\Omega_0\rangle_{CAB}
+&amp;=\frac12\left(\alpha|H\rangle+\beta|V\rangle\right)_B\\
+&amp;=\frac12|\psi\rangle_B.
+\end{aligned}
+\]</span></p>
+<p>En ZX, la source et l’effet sont tous deux des spiders verts de phase zéro. La fusion ne laisse aucune phase sur le fil qui va de <span class="math inline">\(C\)</span> à <span class="math inline">\(B\)</span> : ce fil porte donc l’identité. Les deux normalisations de Bell restent visibles :</p>
+<p><span class="math display">\[
+\boxed{
+(\langle\Phi^+|_{CA}\otimes I_B)
+(I_C\otimes|\Phi^+\rangle_{AB})
+=\frac12I_2.}
+\]</span></p>
+<svg viewbox="0 0 760 205" role="img" aria-label="Contraction ZX de la branche Phi plus : l’effet Phi plus est raccordé à une paire Phi plus et laisse un fil direct entre Victor et Bob, avec un facteur un demi." style="width:100%;max-width:760px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.ppt{font-family:system-ui,sans-serif;fill:#18362f}.ppm{font-family:Georgia,serif;fill:#17251f;font-size:21px}.ppg{fill:#48a96e;stroke:#19613d;stroke-width:2}.ppw{stroke:#31443c;stroke-width:3;stroke-linecap:round}.ppb{fill:white;stroke:#596a62;stroke-width:2}</style>
+<text x="380" y="31" text-anchor="middle" class="ppt" font-size="23" font-weight="700">Contraction de la branche Φ⁺</text> <text x="42" y="102" class="ppm">|ψ⟩</text><line x1="87" y1="95" x2="218" y2="95" class="ppw"></line><circle cx="250" cy="95" r="30" class="ppg"></circle><text x="250" y="101" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text> <circle cx="142" cy="164" r="31" class="ppg"></circle><text x="142" y="170" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text><line x1="164" y1="145" x2="221" y2="113" class="ppw"></line><line x1="164" y1="184" x2="448" y2="184" class="ppw"></line><text x="102" y="196" class="ppt" font-size="15">paire Φ⁺</text> <line x1="280" y1="95" x2="344" y2="95" class="ppw"></line><line x1="344" y1="95" x2="344" y2="139" class="ppw"></line><line x1="344" y1="139" x2="448" y2="139" class="ppw"></line><rect x="448" y="116" width="84" height="46" rx="7" class="ppb"></rect><text x="490" y="145" text-anchor="middle" class="ppt" font-weight="700">effet Φ⁺</text> <line x1="532" y1="139" x2="611" y2="139" class="ppw"></line><text x="627" y="146" class="ppm">|ψ⟩ / 2</text><text x="603" y="187" text-anchor="middle" class="ppt" font-size="15">fil direct : I</text>
+</svg>
+<p class="figcaption">
+Deux spiders verts de phase zéro se fusionnent sans laisser de phase : la branche Φ⁺ transmet directement la polarisation de Victor à Bob.
+</p>
+<p>Après conditionnement, Bob reçoit donc directement <span class="math inline">\(|\psi\rangle\)</span> ; aucune lame de correction n’est nécessaire. La comparaison avec la branche <span class="math inline">\(\Psi^-\)</span> résume les deux contractions :</p>
+<p><span class="math display">\[
+\begin{array}{c|c|c}
+\text{résultat de Bell} &amp; \text{état non normalisé chez Bob} &amp; \text{correction}\\ \hline
+\Phi^+ &amp; |\psi\rangle/2 &amp; I\\[1mm]
+\Psi^- &amp; \mathsf X\mathsf Z|\psi\rangle/2 &amp; \mathsf Z\mathsf X
+\end{array}
+\]</span></p>
+<p>Le montage <span class="math inline">\(u,v\)</span> regroupe les contributions <span class="math inline">\(\Phi^+\)</span> et <span class="math inline">\(\Phi^-\)</span> ; cette contraction décrit la branche d’une mesure de Bell complète, où le résultat <span class="math inline">\(\Phi^+\)</span> est effectivement distingué.</p>
+</section>
+</section>
+</section>
+<section id="prolonger-les-trois-gestes-simplifier-et-relier-plusieurs-photons" class="level1">
+<h1>4. Prolonger les trois gestes : simplifier et relier plusieurs photons</h1>
+<section id="échanger-lintrication-quatre-photons-une-relation-distante" class="level2">
+<h2 class="anchored" data-anchor-id="échanger-lintrication-quatre-photons-une-relation-distante">4.1 Échanger l’intrication : quatre photons, une relation distante</h2>
+<p>Une source de Bell peut distribuer ses deux photons à deux stations éloignées. Plaçons deux telles sources côte à côte : la première prépare <span class="math inline">\(|\Phi^+\rangle_{AB}\)</span>, la seconde <span class="math inline">\(|\Phi^+\rangle_{CD}\)</span>. Les photons <span class="math inline">\(B\)</span> et <span class="math inline">\(C\)</span> se rencontrent dans un analyseur de Bell central ; les photons <span class="math inline">\(A\)</span> et <span class="math inline">\(D\)</span> ne se rencontrent jamais.</p>
+<p>Considérons la branche idéale où l’analyseur projette <span class="math inline">\(B,C\)</span> sur <span class="math inline">\(|\Phi^+\rangle\)</span>. Le calcul par kets sélectionne les deux alternatives <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span> communes aux deux sources :</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;(\langle\Phi^+|_{BC}\otimes I_{AD})
+\bigl(|\Phi^+\rangle_{AB}\otimes|\Phi^+\rangle_{CD}\bigr)\\[1mm]
+&amp;\qquad=
+\frac{1}{2\sqrt2}
+\left(|H_AH_D\rangle+|V_AV_D\rangle\right)
+=\frac12|\Phi^+\rangle_{AD}.
+\end{aligned}
+\]</span></p>
+<p>Une mesure conjointe au centre a donc préparé une paire de Bell entre les stations distantes. Le facteur <span class="math inline">\(1/2\)</span> est l’amplitude de cette branche ; sa probabilité vaut <span class="math inline">\(1/4\)</span>.</p>
+<p>En ZX, les deux sources sont deux spiders verts à deux sorties et l’effet central est le même spider vert retourné. Raccorder les fils <span class="math inline">\(B,C\)</span> ne laisse qu’une relation « même polarisation » entre <span class="math inline">\(A,D\)</span> :</p>
+<p><span class="math display">\[
+\boxed{
+\frac1{\sqrt2}\bigl(I_A\otimes Z^{2,0}_{0,BC}\otimes I_D\bigr)
+\left(
+\frac1{\sqrt2}Z^{0,2}_{0,AB}\otimes
+\frac1{\sqrt2}Z^{0,2}_{0,CD}
+\right)
+=\frac1{2\sqrt2}Z^{0,2}_{0,AD}
+=\frac12|\Phi^+\rangle_{AD}.}
+\]</span></p>
+<svg viewbox="0 0 800 330" role="img" aria-label="Échange d’intrication : deux sources de paires Phi plus sont reliées à une mesure de Bell centrale et se réduisent à une paire Phi plus entre les stations distantes A et D." style="width:100%;max-width:800px;display:block;margin:1.2rem auto;border:1px solid #d8d3c6;border-radius:12px;background:#fffdf8">
+<style>.est{font-family:system-ui,sans-serif;fill:#18362f}.esm{font-family:Georgia,serif;fill:#17251f;font-size:20px}.esg{fill:#48a96e;stroke:#19613d;stroke-width:2}.esw{stroke:#31443c;stroke-width:3;stroke-linecap:round}.esb{fill:white;stroke:#596a62;stroke-width:2}</style>
+<text x="400" y="31" text-anchor="middle" class="est" font-size="23" font-weight="700">Échange d’intrication</text> <text x="191" y="62" text-anchor="middle" class="est" font-size="16" font-weight="700">montage à quatre photons</text> <circle cx="95" cy="170" r="30" class="esg"></circle><text x="95" y="176" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text> <line x1="117" y1="151" x2="193" y2="103" class="esw"></line><line x1="117" y1="189" x2="246" y2="189" class="esw"></line><text x="197" y="96" class="esm">A</text><text x="252" y="196" class="esm">B</text> <circle cx="95" cy="267" r="30" class="esg"></circle><text x="95" y="273" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text> <line x1="117" y1="248" x2="246" y2="248" class="esw"></line><line x1="117" y1="286" x2="193" y2="307" class="esw"></line><text x="252" y="254" class="esm">C</text><text x="197" y="318" class="esm">D</text> <line x1="267" y1="189" x2="330" y2="189" class="esw"></line><line x1="267" y1="248" x2="330" y2="248" class="esw"></line><rect x="330" y="188" width="105" height="61" rx="8" class="esb"></rect><text x="382" y="214" text-anchor="middle" class="est" font-weight="700">effet de Bell</text><text x="382" y="235" text-anchor="middle" class="esm">Φ⁺</text> <text x="471" y="211" text-anchor="middle" class="esm" font-size="31">=</text> <text x="639" y="62" text-anchor="middle" class="est" font-size="16" font-weight="700">forme ZX réduite</text> <circle cx="639" cy="192" r="38" class="esg"></circle><text x="639" y="198" text-anchor="middle" fill="white" font-family="system-ui" font-weight="700">0</text> <line x1="614" y1="171" x2="536" y2="112" class="esw"></line><line x1="614" y1="213" x2="536" y2="272" class="esw"></line><text x="514" y="107" class="esm">A</text><text x="514" y="281" class="esm">D</text> <text x="639" y="303" text-anchor="middle" class="est" font-size="16">une seule paire distante</text>
+</svg>
+<p class="figcaption">
+Les deux relations de Bell et l’effet central fusionnent : le diagramme rend visible la corrélation créée entre les photons qui n’ont pas interagi.
+</p>
+<p>Le montage passif <span class="math inline">\(u,v\)</span> de la partie 3 reconnaît directement la branche <span class="math inline">\(\Psi^-\)</span>. Avec les mêmes sources, un tel motif de clics annonce de façon analogue</p>
+<p><span class="math display">\[
+(\langle\Psi^-|_{BC}\otimes I_{AD})
+\bigl(|\Phi^+\rangle_{AB}\otimes|\Phi^+\rangle_{CD}\bigr)
+=\frac12|\Psi^-\rangle_{AD}.
+\]</span></p>
+<p>La branche <span class="math inline">\(\Phi^+\)</span> isole la fusion verte ; la branche <span class="math inline">\(\Psi^-\)</span> ajoute la phase et le changement de base déjà rencontrés dans la téléportation.</p>
+</section>
+<section id="quand-un-spider-relie-plusieurs-photons" class="level2">
+<h2 class="anchored" data-anchor-id="quand-un-spider-relie-plusieurs-photons">4.2 Quand un spider relie plusieurs photons</h2>
+<p>Les préparations et les effets ont montré les spiders avec seulement des sorties ou seulement des entrées. Dans une interaction à deux photons, une patte peut être une entrée et deux autres des sorties. Le spider vert</p>
+<p><span class="math display">\[
+Z_0^{1,2}|H\rangle=|HH\rangle,
+\qquad
+Z_0^{1,2}|V\rangle=|VV\rangle
+\]</span></p>
+<p>propage la même étiquette <span class="math inline">\(H/V\)</span> sur deux fils. Son partenaire rouge à deux entrées et une sortie vaut</p>
+<p><span class="math display">\[
+X_0^{2,1}=|D\rangle\langle DD|+|A\rangle\langle AA|.
+\]</span></p>
+<p>Dans la base <span class="math inline">\(H/V\)</span>, il rassemble les deux étiquettes en une parité :</p>
+<p><span class="math display">\[
+\begin{array}{c|c}
+\text{entrée} &amp; \text{sortie de }X_0^{2,1}\\ \hline
+|HH\rangle &amp; \dfrac1{\sqrt2}|H\rangle\\[2mm]
+|HV\rangle &amp; \dfrac1{\sqrt2}|V\rangle\\[2mm]
+|VH\rangle &amp; \dfrac1{\sqrt2}|V\rangle\\[2mm]
+|VV\rangle &amp; \dfrac1{\sqrt2}|H\rangle
+\end{array}
+\]</span></p>
+<p>La composition des deux relations ouvre la boîte de l’interaction contrôlée du carnet 05 :</p>
+<p><span class="math display">\[
+\boxed{
+C_{A\to B}
+=\sqrt2\,(I_A\otimes X_0^{2,1})
+(Z_0^{1,2}\otimes I_B).}
+\]</span></p>
+<p>Le premier spider maintient l’étiquette du contrôle ; le second combine cette étiquette avec celle de la cible. Avec <span class="math inline">\(A\)</span> préparé dans <span class="math inline">\(D\)</span> et <span class="math inline">\(B\)</span> dans <span class="math inline">\(H\)</span>, le résultat retrouve la paire connue :</p>
+<p><span class="math display">\[
+C_{A\to B}|D,H\rangle
+=\frac{|HH\rangle+|VV\rangle}{\sqrt2}
+=|\Phi^+\rangle.
+\]</span></p>
+<p><img src="assets/09-cnot-zx-polarisation.svg" class="img-fluid" style="width:92.0%" data-fig-cap="L’interaction contrôlée est une composition de deux relations ZX : propagation de l’étiquette sur le contrôle et parité sur la cible." alt="Deux fils représentent le contrôle et la cible. Un spider vert sur le contrôle est relié à un spider rouge sur la cible. Avec le facteur racine de deux, le réseau représente l’interaction contrôlée C."></p>
+</section>
+<section id="simplifier-deux-interactions-contrôlées" class="level2">
+<h2 class="anchored" data-anchor-id="simplifier-deux-interactions-contrôlées">4.3 Simplifier deux interactions contrôlées</h2>
+<p>Considérons trois photons. Le premier contrôle une interaction avec le deuxième, puis une interaction avec le troisième. Dans la base <span class="math inline">\(H/V\)</span>, notons temporairement leurs étiquettes binaires <span class="math inline">\(a,b,c\)</span>.</p>
+<p>Dans le premier ordre,</p>
+<p><span class="math display">\[
+|a,b,c\rangle
+\xrightarrow{C_{1\to2}}
+|a,b\oplus a,c\rangle
+\xrightarrow{C_{1\to3}}
+|a,b\oplus a,c\oplus a\rangle.
+\]</span></p>
+<p>Dans l’ordre inverse,</p>
+<p><span class="math display">\[
+|a,b,c\rangle
+\xrightarrow{C_{1\to3}}
+|a,b,c\oplus a\rangle
+\xrightarrow{C_{1\to2}}
+|a,b\oplus a,c\oplus a\rangle.
+\]</span></p>
+<p>Les deux circuits ont donc la même action sur les huit états de base et, par linéarité, sur toute polarisation à trois photons.</p>
+<p>Ouvrons maintenant les deux CNOT. Sur le fil de contrôle apparaissent deux spiders verts reliés : ils fusionnent. Dans les deux ordres, il reste un même spider vert relié aux deux spiders rouges des cibles. Ainsi,</p>
+<p><span class="math display">\[
+\boxed{
+C_{1\to3}C_{1\to2}
+=C_{1\to2}C_{1\to3}.
+}
+\]</span></p>
+<p><img src="assets/09-fusion-cnot.svg" class="img-fluid" style="width:88.0%" data-fig-cap="La réécriture rend visible la raison de la commutation : les deux interactions propagent la même étiquette $H/V$ vers deux cibles différentes." alt="Deux circuits appliquent les mêmes CNOT dans des ordres opposés. Après traduction en spiders et fusion des deux nœuds verts du contrôle, ils donnent le même diagramme."></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Changer simultanément de base">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Changer simultanément de base
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\mathsf H\)</span> échange les structures verte et rouge. En plaçant <span class="math inline">\(\mathsf H\)</span> avant et après la CNOT sur chacun des deux fils, contrôle et cible sont échangés :</p>
+<p><span class="math display">\[
+(\mathsf H\otimes\mathsf H)
+C_{1\to2}
+(\mathsf H\otimes\mathsf H)
+=C_{2\to1}.
+\]</span></p>
+<p>Cette identité exprime la porte dans les deux bases complémentaires <span class="math inline">\(H/V\)</span> et <span class="math inline">\(D/A\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="de-la-paire-de-bell-à-ghz" class="level2">
+<h2 class="anchored" data-anchor-id="de-la-paire-de-bell-à-ghz">4.4 De la paire de Bell à GHZ</h2>
+<p>Partons de trois photons horizontaux. <span class="math inline">\(\mathsf H\)</span> transforme le premier en <span class="math inline">\(D\)</span> :</p>
+<p><span class="math display">\[
+|HHH\rangle
+\xrightarrow{\mathsf H_1}
+\frac{|HHH\rangle+|VHH\rangle}{\sqrt2}.
+\]</span></p>
+<p>La première interaction contrôlée corrèle le deuxième photon :</p>
+<p><span class="math display">\[
+\frac{|HHH\rangle+|VHH\rangle}{\sqrt2}
+\xrightarrow{C_{1\to2}}
+\frac{|HHH\rangle+|VVH\rangle}{\sqrt2}.
+\]</span></p>
+<p>La seconde corrèle le troisième :</p>
+<p><span class="math display">\[
+\frac{|HHH\rangle+|VVH\rangle}{\sqrt2}
+\xrightarrow{C_{1\to3}}
+\frac{|HHH\rangle+|VVV\rangle}{\sqrt2}.
+\]</span></p>
+<p>On obtient</p>
+<p><span class="math display">\[
+|\mathrm{GHZ}_3\rangle
+=\frac{|HHH\rangle+|VVV\rangle}{\sqrt2}.
+\]</span></p>
+<p>La paire de Bell imposait « les deux polarisations ont la même étiquette <span class="math inline">\(H/V\)</span> ». GHZ étend exactement cette relation à trois photons. En ZX, les préparations et les spiders verts des deux CNOT fusionnent en un unique spider à trois sorties :</p>
+<p><span class="math display">\[
+|\mathrm{GHZ}_3\rangle
+=\frac1{\sqrt2}Z_0^{0,3}.
+\]</span></p>
+<p><img src="assets/09-ghz-zx.svg" class="img-fluid" style="width:82.0%" data-fig-cap="GHZ prolonge la cohérence $HH+VV$ à trois photons." alt="Un circuit part de trois polarisations H, applique Hadamard puis deux CNOT, et se réduit à un spider vert à trois sorties représentant HHH plus VVV."></p>
+<p>Le rôle de GHZ est d’étendre la même relation à un nombre quelconque de photons :</p>
+<p><span class="math display">\[
+\boxed{
+|\mathrm{GHZ}_n\rangle
+=\frac{|H\rangle^{\otimes n}+|V\rangle^{\otimes n}}{\sqrt2}
+=\frac1{\sqrt2}Z_0^{0,n}.}
+\]</span></p>
+<p>Un seul nœud relie alors toutes les stations d’un réseau et rend visible la corrélation multipartite. Ces états servent à préparer, distribuer et tester des corrélations à plusieurs photons ; ils sont aussi les briques des réseaux d’intrication qui prolongent l’échange d’intrication.</p>
+</section>
+</section>
+<section id="conclusion-ce-que-révèle-le-langage-zx" class="level1">
+<h1>5. Conclusion — ce que révèle le langage ZX</h1>
+<p>Les calculs sur les kets donnent les amplitudes et relient un motif de détecteurs à une branche physique. ZX regroupe ces mêmes amplitudes selon les relations de polarisation qui composent le montage.</p>
+<p>Cette compression devient importante lorsque le nombre de systèmes augmente. Un circuit de <span class="math inline">\(n\)</span> qubits agit sur un espace de dimension <span class="math inline">\(2^n\)</span> ; sa matrice possède <span class="math inline">\(2^{2n}\)</span> coefficients. À vingt qubits, cela dépasse <span class="math inline">\(10^{12}\)</span> coefficients. Une égalité entre deux circuits peut pourtant provenir d’une fusion locale de deux nœuds.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="Les deux apports du langage ZX">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Les deux apports du langage ZX
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les spiders écrivent de façon factorisée les préparations, transformations et effets de mesure. Les règles de fusion simplifient ensuite un montage sans modifier son application linéaire : les compensateurs se résument à leur phase totale, la téléportation se réduit à <span class="math inline">\(\mathsf X\mathsf Z/2\)</span> et l’échange d’intrication à une paire distante.</p>
+</div>
+</div>
+<section id="préparer-et-mesurer-deux-bords-dun-même-calcul" class="level2">
+<h2 class="anchored" data-anchor-id="préparer-et-mesurer-deux-bords-dun-même-calcul">5.1 Préparer et mesurer : deux bords d’un même calcul</h2>
+<p>Le fil d’un diagramme porte un espace de polarisation. Un préparateur est une application qui n’a pas de fil entrant et fournit un état ; un effet de mesure est une application qui n’a pas de fil sortant et fournit une amplitude. Les deux gestes sont adjoints l’un de l’autre :</p>
+<p><span class="math display">\[
+|\chi\rangle:\mathbb C\longrightarrow\mathbb C^2,
+\qquad
+\langle\chi|:\mathbb C^2\longrightarrow\mathbb C.
+\]</span></p>
+<p>Raccorder leur fil calcule <span class="math inline">\(\langle\chi|\psi\rangle\)</span>. Raccorder deux transformations l’une à la suite de l’autre compose leurs applications ; les placer côte à côte forme leur produit tensoriel. La dualité entre préparation et mesure, la succession des gestes et la juxtaposition de plusieurs photons appartiennent ainsi à une même algèbre de diagrammes.</p>
+</section>
+<section id="une-structure-algébrique-et-une-vue-catégorique" class="level2">
+<h2 class="anchored" data-anchor-id="une-structure-algébrique-et-une-vue-catégorique">5.2 Une structure algébrique et une vue catégorique</h2>
+<p>Les spiders verts et rouges munis de leurs règles constituent les deux structures complémentaires qui organisent les bases <span class="math inline">\(H/V\)</span> et <span class="math inline">\(D/A\)</span>. La fusion exprime l’association de relations de même base ; la bialgèbre exprime l’interaction entre les deux bases. Avec des phases arbitraires, des Hadamard et des scalaires, le calcul ZX est universel : il peut représenter toute transformation linéaire entre des systèmes de qubits.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Perspective catégorique">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Correction
+<span class="screen-reader-only">Note</span>Perspective catégorique
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Le premier qubit subit <span class="math inline">\(VU\)</span>. L’opérateur conjoint est</p>
-<p><span class="math display">\[
-(VU)\otimes W.
-\]</span></p>
-<p>Cette expression agit sur tout vecteur de <span class="math inline">\(\mathbb C^2\otimes\mathbb C^2\)</span>, produit ou intriqué. Elle ne suppose donc aucune séparabilité de l’état.</p>
+<p>Dans le langage des catégories monoïdales dagger-compactes, un système de polarisation est un objet et un montage optique une flèche entre objets. Le raccordement des fils est la composition, la juxtaposition est le produit tensoriel et le retournement d’un diagramme est l’adjoint. Les spiders définissent deux algèbres de Frobenius commutatives spéciales, complémentaires l’une de l’autre. Cette structure garantit que les réécritures graphiques préservent exactement les applications linéaires qu’elles représentent.</p>
 </div>
 </div>
 </div>
+<p>Cette lecture ouvre la voie à l’étude systématique des réseaux quantiques : raisonner sur leurs connexions plutôt que sur une matrice globale, comparer des montages de manière locale et relier les protocoles photoniques à des architectures de qubits très différentes.</p>
 </section>
-<section id="exercice-2-vérifier-le-nœud-rouge" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-2-vérifier-le-nœud-rouge">Exercice 2 — Vérifier le nœud rouge</h2>
-<p>À partir de</p>
-<p><span class="math display">\[
-\mu_X
-=H\circ\delta_Z^\dagger\circ(H\otimes H),
-\]</span></p>
-<p>calculer son action sur les quatre vecteurs de la base calculatoire.</p>
+<section id="un-outil-dingénierie-quantique" class="level2">
+<h2 class="anchored" data-anchor-id="un-outil-dingénierie-quantique">5.3 Un outil d’ingénierie quantique</h2>
+<p>Cette structure est utilisée pour compiler et optimiser des programmes quantiques. Un compilateur peut traduire un circuit en diagramme ZX, appliquer des règles locales de réécriture, puis produire un circuit équivalent qui emploie moins de portes, moins de profondeur ou moins d’interactions coûteuses sur le matériel visé. Les mêmes règles servent aussi à vérifier que deux circuits, issus de conceptions ou de compilations différentes, réalisent la même transformation.</p>
+<p>Le calcul étudié ici part de l’optique : polariseurs, lames, séparateur de faisceau et détecteurs. Sa structure s’applique aussi aux plateformes à ions, atomes neutres, supraconducteurs ou spins. C’est ce passage d’un montage physique lisible à une algèbre de transformations qui fait du langage ZX un outil central de l’ingénierie de l’ordinateur quantique.</p>
+</section>
+</section>
+<section id="exercices-progressifs" class="level1">
+<h1>6. Exercices progressifs</h1>
+<section id="exercice-1-lire-la-table-de-mathcal-c" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-1-lire-la-table-de-mathcal-c">Exercice 1 — Lire la table de <span class="math inline">\(\mathcal C\)</span></h2>
+<ol type="1">
+<li>Quel photon est le contrôle et lequel est la cible ?</li>
+<li>Calculer <span class="math inline">\(\mathcal C|A,H\rangle\)</span> avec <span class="math inline">\(|A\rangle=(|H\rangle-|V\rangle)/\sqrt2\)</span>.</li>
+<li>La sortie contient-elle deux copies de <span class="math inline">\(A\)</span> ?</li>
+</ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -919,34 +1156,26 @@ Z_0^{1,1}
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Le calcul donne</p>
+<p>Le photon <span class="math inline">\(A\)</span> est le contrôle et <span class="math inline">\(B\)</span> la cible. Par linéarité,</p>
 <p><span class="math display">\[
-\mu_X|00\rangle
-=\frac1{\sqrt2}|0\rangle,
-\qquad
-\mu_X|01\rangle
-=\frac1{\sqrt2}|1\rangle,
+\mathcal C|A,H\rangle
+=\frac{|HH\rangle-|VV\rangle}{\sqrt2}
+=|\Phi^-\rangle.
 \]</span></p>
-<p><span class="math display">\[
-\mu_X|10\rangle
-=\frac1{\sqrt2}|1\rangle,
-\qquad
-\mu_X|11\rangle
-=\frac1{\sqrt2}|0\rangle.
-\]</span></p>
-<p>La sortie porte donc le bit <span class="math inline">\(a\oplus b\)</span>, avec le même facteur <span class="math inline">\(1/\sqrt2\)</span> dans les quatre cas.</p>
+<p>La sortie contient les deux amplitudes corrélées <span class="math inline">\(HH\)</span> et <span class="math inline">\(VV\)</span>, avec une phase relative <span class="math inline">\(\pi\)</span>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercice-3-deux-cnot-avec-la-même-cible" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-3-deux-cnot-avec-la-même-cible">Exercice 3 — Deux CNOT avec la même cible</h2>
-<p>Notons <span class="math inline">\(C_{1\to3}\)</span> la CNOT de contrôle <span class="math inline">\(1\)</span> et de cible <span class="math inline">\(3\)</span>, et <span class="math inline">\(C_{2\to3}\)</span> celle de contrôle <span class="math inline">\(2\)</span> et de cible <span class="math inline">\(3\)</span>.</p>
-<ol type="1">
-<li>Calculer <span class="math inline">\(C_{2\to3}C_{1\to3}|a,b,c\rangle\)</span>.</li>
-<li>Montrer que <span class="math inline">\(C_{1\to3}\)</span> et <span class="math inline">\(C_{2\to3}\)</span> commutent.</li>
-<li>Expliquer pourquoi la preuve ZX fusionne cette fois les spiders rouges de la cible.</li>
-</ol>
+<section id="exercice-2-retrouver-la-signature-psi" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-2-retrouver-la-signature-psi">Exercice 2 — Retrouver la signature <span class="math inline">\(\Psi^+\)</span></h2>
+<p>À partir des transformations de <span class="math inline">\(|H_CV_A\rangle\)</span> et <span class="math inline">\(|V_CH_A\rangle\)</span> par le séparateur <span class="math inline">\(50/50\)</span>, les additionner et vérifier que</p>
+<p><span class="math display">\[
+|\Psi^+\rangle
+\longmapsto
+\frac{|H_uV_u\rangle-|H_vV_v\rangle}{\sqrt2}.
+\]</span></p>
+<p>Quels détecteurs peuvent cliquer ensemble ?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -959,53 +1188,18 @@ Z_0^{1,1}
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Dans le premier ordre, <span class="math inline">\(C_{1\to3}\)</span> agit d’abord :</p>
-<p><span class="math display">\[
-\begin{aligned}
-|a,b,c\rangle
-&amp;\xrightarrow{C_{1\to3}}
-|a,b,c\oplus a\rangle\\
-&amp;\xrightarrow{C_{2\to3}}
-|a,b,c\oplus a\oplus b\rangle.
-\end{aligned}
-\]</span></p>
-<p>Dans l’autre ordre,</p>
-<p><span class="math display">\[
-\begin{aligned}
-|a,b,c\rangle
-&amp;\xrightarrow{C_{2\to3}}
-|a,b,c\oplus b\rangle\\
-&amp;\xrightarrow{C_{1\to3}}
-|a,b,c\oplus b\oplus a\rangle.
-\end{aligned}
-\]</span></p>
-<p>L’addition modulo deux est commutative, donc les sorties sont égales et</p>
-<p><span class="math display">\[
-C_{2\to3}C_{1\to3}
-=
-C_{1\to3}C_{2\to3}.
-\]</span></p>
-<p>Dans la traduction ZX, les deux CNOT partagent maintenant l’opération de parité située sur le troisième fil. Les deux spiders rouges successifs fusionnent et les deux ordres donnent le même réseau.</p>
+<p>Les termes répartis entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> ont des coefficients opposés et s’annulent. Il reste <span class="math inline">\(u_H,u_V\)</span> ou <span class="math inline">\(v_H,v_V\)</span> : deux photons dans le même bras, l’un horizontal et l’autre vertical.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercice-4-fusion-de-deux-phases" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-4-fusion-de-deux-phases">Exercice 4 — Fusion de deux phases</h2>
-<p>En posant</p>
+<section id="exercice-3-vérifier-le-spider-rouge-à-deux-entrées" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-3-vérifier-le-spider-rouge-à-deux-entrées">Exercice 3 — Vérifier le spider rouge à deux entrées</h2>
+<p>Calculer</p>
 <p><span class="math display">\[
-P(\alpha)
-=Z_\alpha^{1,1}
-=
-|0\rangle\langle0|
-+e^{i\alpha}|1\rangle\langle1|,
+X_0^{2,1}=|D\rangle\langle DD|+|A\rangle\langle AA|
 \]</span></p>
-<p>montrer directement que</p>
-<p><span class="math display">\[
-P(\beta)P(\alpha)
-=P(\alpha+\beta).
-\]</span></p>
-<p>Interpréter cette égalité comme une fusion de spiders.</p>
+<p>sur <span class="math inline">\(|HH\rangle\)</span>, <span class="math inline">\(|HV\rangle\)</span>, <span class="math inline">\(|VH\rangle\)</span> et <span class="math inline">\(|VV\rangle\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1018,29 +1212,21 @@ P(\beta)P(\alpha)
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Les projecteurs croisés s’annulent, car <span class="math inline">\(\langle0|1\rangle=\langle1|0\rangle=0\)</span>. Il reste</p>
+<p>On obtient respectivement</p>
 <p><span class="math display">\[
-\begin{aligned}
-P(\beta)P(\alpha)
-&amp;=|0\rangle\langle0|
-+e^{i\beta}e^{i\alpha}|1\rangle\langle1|\\
-&amp;=|0\rangle\langle0|
-+e^{i(\alpha+\beta)}|1\rangle\langle1|\\
-&amp;=P(\alpha+\beta).
-\end{aligned}
+\frac{|H\rangle}{\sqrt2},\qquad
+\frac{|V\rangle}{\sqrt2},\qquad
+\frac{|V\rangle}{\sqrt2},\qquad
+\frac{|H\rangle}{\sqrt2}.
 \]</span></p>
-<p>Les deux portes de phase sont deux spiders verts <span class="math inline">\(1\to1\)</span> successifs. Leur fusion additionne les phases.</p>
+<p>La sortie distingue les étiquettes identiques des étiquettes différentes.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercice-5-un-état-ghz-à-quatre-qubits" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-5-un-état-ghz-à-quatre-qubits">Exercice 5 — Un état GHZ à quatre qubits</h2>
-<p>On prépare <span class="math inline">\(|0000\rangle\)</span>, on applique <span class="math inline">\(H\)</span> au premier qubit, puis les trois portes</p>
-<p><span class="math display">\[
-C_{1\to2},\qquad C_{1\to3},\qquad C_{1\to4}.
-\]</span></p>
-<p>Déterminer l’état final par un calcul sur les kets, puis décrire la simplification ZX.</p>
+<section id="exercice-4-suivre-la-branche-psi-" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-4-suivre-la-branche-psi-">Exercice 4 — Suivre la branche <span class="math inline">\(\Psi^-\)</span></h2>
+<p>Développer <span class="math inline">\(|\psi\rangle_C|\Phi^+\rangle_{AB}\)</span>, appliquer <span class="math inline">\(\langle\Psi^-|_{CA}\)</span> et retrouver <span class="math inline">\(\mathsf X\mathsf Z|\psi\rangle_B/2\)</span>. Vérifier la probabilité de la branche et l’ordre des corrections de Bob.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1053,54 +1239,19 @@ C_{1\to2},\qquad C_{1\to3},\qquad C_{1\to4}.
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Après le Hadamard,</p>
+<p>La projection conserve les composantes <span class="math inline">\(HV\)</span> et <span class="math inline">\(VH\)</span> avec des signes opposés :</p>
 <p><span class="math display">\[
-\frac{|0000\rangle+|1000\rangle}{\sqrt2}.
+\frac12(-\beta|H\rangle+\alpha|V\rangle)
+=\frac12\mathsf X\mathsf Z|\psi\rangle.
 \]</span></p>
-<p>Les trois CNOT agissent successivement ainsi :</p>
-<p><span class="math display">\[
-\begin{aligned}
-\frac{|0000\rangle+|1000\rangle}{\sqrt2}
-&amp;\xrightarrow{C_{1\to2}}
-\frac{|0000\rangle+|1100\rangle}{\sqrt2}\\
-&amp;\xrightarrow{C_{1\to3}}
-\frac{|0000\rangle+|1110\rangle}{\sqrt2}\\
-&amp;\xrightarrow{C_{1\to4}}
-\frac{|0000\rangle+|1111\rangle}{\sqrt2}.
-\end{aligned}
-\]</span></p>
-<p>Ainsi,</p>
-<p><span class="math display">\[
-\boxed{
-|\mathrm{GHZ}_4\rangle
-=
-\frac{|0000\rangle+|1111\rangle}{\sqrt2}.
-}
-\]</span></p>
-<p>En ZX, chaque préparation <span class="math inline">\(|0\rangle=(1/\sqrt2)X_0^{0,1}\)</span> fusionne avec le spider rouge de sa CNOT et produit l’identité <span class="math inline">\(X_0^{1,1}\)</span>. La préparation <span class="math inline">\(|+\rangle=(1/\sqrt2)Z_0^{0,1}\)</span> fusionne avec les trois spiders verts du contrôle. Il reste <span class="math inline">\(Z_0^{0,4}\)</span>, avec le facteur</p>
-<p><span class="math display">\[
-\left(\frac1{\sqrt2}\right)^4(\sqrt2)^3
-=\frac1{\sqrt2}.
-\]</span></p>
+<p>La norme au carré vaut <span class="math inline">\(1/4\)</span>. Bob applique <span class="math inline">\(\mathsf X\)</span>, puis <span class="math inline">\(\mathsf Z\)</span> ; l’opérateur <span class="math inline">\(\mathsf Z\mathsf X\)</span> ramène son photon dans l’état <span class="math inline">\(|\psi\rangle\)</span>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="exercice-6-la-branche-phi-" class="level2">
-<h2 class="anchored" data-anchor-id="exercice-6-la-branche-phi-">Exercice 6 — La branche <span class="math inline">\(\Phi^-\)</span></h2>
-<p>On a</p>
-<p><span class="math display">\[
-\langle\Phi^-|
-=\frac1{\sqrt2}
-(\langle00|-\langle11|)
-=\frac1{\sqrt2}Z_\pi^{2,0}.
-\]</span></p>
-<p>Simplifier</p>
-<p><span class="math display">\[
-(\langle\Phi^-|_{AB}\otimes I_C)
-(I_A\otimes|\Phi^+\rangle_{BC})
-\]</span></p>
-<p>et donner la probabilité de cette branche ainsi que la correction de Bob.</p>
+<section id="exercice-5-deux-contrôles-une-cible-commune" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-5-deux-contrôles-une-cible-commune">Exercice 5 — Deux contrôles, une cible commune</h2>
+<p>Calculer les deux ordres de <span class="math inline">\(C_{1\to3}\)</span> et <span class="math inline">\(C_{2\to3}\)</span> sur <span class="math inline">\(|a,b,c\rangle\)</span>. Quels spiders fusionnent dans la preuve ZX ?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Correction">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1113,60 +1264,176 @@ C_{1\to2},\qquad C_{1\to3},\qquad C_{1\to4}.
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La fusion des deux spiders verts additionne les phases <span class="math inline">\(0\)</span> et <span class="math inline">\(\pi\)</span>. Le spider <span class="math inline">\(1\to1\)</span> restant est</p>
+<p>Les deux ordres donnent</p>
 <p><span class="math display">\[
-Z_\pi^{1,1}
-=
-|0\rangle\langle0|
--|1\rangle\langle1|
-=Z.
+|a,b,c\oplus a\oplus b\rangle.
 \]</span></p>
-<p>Les deux facteurs <span class="math inline">\(1/\sqrt2\)</span> donnent</p>
+<p>Cette fois, ce sont les spiders rouges successifs de la cible commune qui fusionnent.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="exercice-6-ghz-à-quatre-photons" class="level2">
+<h2 class="anchored" data-anchor-id="exercice-6-ghz-à-quatre-photons">Exercice 6 — GHZ à quatre photons</h2>
+<p>Préparer <span class="math inline">\(|HHHH\rangle\)</span>, appliquer <span class="math inline">\(\mathsf H\)</span> au premier photon, puis trois interactions contrôlées de ce photon vers les trois autres. Donner l’état final et sa forme ZX.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Correction">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Correction
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On obtient</p>
 <p><span class="math display">\[
-(\langle\Phi^-|_{AB}\otimes I_C)
-(I_A\otimes|\Phi^+\rangle_{BC})
-=\frac12 Z.
+|\mathrm{GHZ}_4\rangle
+=\frac{|HHHH\rangle+|VVVV\rangle}{\sqrt2}
+=\frac1{\sqrt2}Z_0^{0,4}.
 \]</span></p>
-<p>Pour une entrée normalisée,</p>
-<p><span class="math display">\[
-\left\|\frac12Z|\psi\rangle\right\|^2
-=\frac14\langle\psi|Z^\dagger Z|\psi\rangle
-=\frac14.
-\]</span></p>
-<p>Après conditionnement, Bob reçoit <span class="math inline">\(Z|\psi\rangle\)</span>. Comme <span class="math inline">\(Z^2=I_2\)</span>, il applique <span class="math inline">\(Z\)</span> pour retrouver <span class="math inline">\(|\psi\rangle\)</span>.</p>
 </div>
 </div>
 </div>
 </section>
 </section>
-<section id="les-cinq-règles-obtenues" class="level1">
-<h1>10. Les cinq règles obtenues</h1>
-<p>Un circuit suit l’évolution d’un état : les portes successives se composent et les portes parallèles agissent par produit tensoriel. Deux circuits sont équivalents lorsqu’ils possèdent la même action sur toute entrée ; par linéarité, une vérification sur une base suffit.</p>
-<p>Le calcul ZX décompose certaines opérations en deux structures complémentaires :</p>
+<section id="repères-terminologiques" class="level1">
+<h1>7. Repères terminologiques</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>terme</th>
+<th>sens dans ce carnet</th>
+<th>anglais</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>entrée / sortie</td>
+<td>état avant / après une transformation</td>
+<td>input / output</td>
+</tr>
+<tr class="even">
+<td>fil</td>
+<td>support quantique reliant deux opérations</td>
+<td>wire</td>
+</tr>
+<tr class="odd">
+<td>porte</td>
+<td>application linéaire placée dans un circuit</td>
+<td>quantum gate</td>
+</tr>
+<tr class="even">
+<td>circuit</td>
+<td>raccordement ordonné de préparations et d’opérations</td>
+<td>quantum circuit</td>
+</tr>
+<tr class="odd">
+<td>contrôle / cible</td>
+<td>rôles des deux photons dans <span class="math inline">\(\mathcal C\)</span></td>
+<td>control / target</td>
+</tr>
+<tr class="even">
+<td>CNOT</td>
+<td>nom circuit de l’interaction <span class="math inline">\(\mathcal C\)</span></td>
+<td>controlled-NOT</td>
+</tr>
+<tr class="odd">
+<td>qubit</td>
+<td>système quantique à deux états de base</td>
+<td>qubit</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathsf X\)</span></td>
+<td>lame demi-onde d’axe <span class="math inline">\(45^\circ\)</span> ; échange <span class="math inline">\(H,V\)</span></td>
+<td>Pauli X</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathsf Z\)</span></td>
+<td>lame demi-onde d’axe <span class="math inline">\(0^\circ\)</span> ; phase relative <span class="math inline">\(\pi\)</span></td>
+<td>Pauli Z</td>
+</tr>
+<tr class="even">
+<td>Hadamard</td>
+<td>changement de base <span class="math inline">\(H/V\leftrightarrow D/A\)</span></td>
+<td>Hadamard gate</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(Z_\alpha^{n,m}\)</span></td>
+<td>spider vert, relation écrite dans <span class="math inline">\(H/V\)</span></td>
+<td>Z-spider</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(X_\alpha^{n,m}\)</span></td>
+<td>spider rouge, relation écrite dans <span class="math inline">\(D/A\)</span></td>
+<td>X-spider</td>
+</tr>
+<tr class="odd">
+<td>effet</td>
+<td>application associée à une branche de mesure</td>
+<td>effect</td>
+</tr>
+<tr class="even">
+<td>spider / patte</td>
+<td>nœud ZX / fil incident à ce nœud</td>
+<td>spider / leg</td>
+</tr>
+<tr class="odd">
+<td>phase</td>
+<td>facteur relatif <span class="math inline">\(e^{i\alpha}\)</span> porté par la branche <span class="math inline">\(V\)</span></td>
+<td>phase</td>
+</tr>
+<tr class="even">
+<td>fusion</td>
+<td>remplacement de deux spiders de même couleur par un seul</td>
+<td>spider fusion</td>
+</tr>
+<tr class="odd">
+<td>changement de couleur</td>
+<td>conjugaison de toutes les pattes par Hadamard</td>
+<td>colour change</td>
+</tr>
+<tr class="even">
+<td>règle de réécriture</td>
+<td>égalité locale entre deux diagrammes</td>
+<td>rewrite rule</td>
+</tr>
+<tr class="odd">
+<td>circuits équivalents</td>
+<td>circuits représentant la même application</td>
+<td>equivalent circuits</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ce-quil-faut-retenir" class="level1">
+<h1>8. Ce qu’il faut retenir</h1>
 <ul>
-<li>les spiders verts imposent l’égalité des étiquettes dans la base <span class="math inline">\(Z\)</span> ;</li>
-<li>les spiders rouges font de même dans la base <span class="math inline">\(X\)</span> et réalisent notamment la parité dans la base calculatoire ;</li>
-<li>leur connexion reconstruit la CNOT ;</li>
-<li>deux spiders de même couleur fusionnent ;</li>
-<li>un Hadamard sur chaque patte échange les couleurs.</li>
+<li><strong>Préparer</strong> commence avec <span class="math inline">\(H,V,D,A\)</span> et <span class="math inline">\(|\psi\rangle\)</span>, puis compose ces sorties pour former une paire de Bell et l’état <span class="math inline">\(|\Omega_0\rangle\)</span> de la téléportation.</li>
+<li>Les quatre états de Bell se lisent dans les bases <span class="math inline">\(H/V\)</span>, <span class="math inline">\(D/A\)</span> et <span class="math inline">\(D_\varphi^\pm\)</span>. Les couleurs ZX organisent ces changements de base.</li>
+<li><strong>Transformer</strong> revient d’abord à orienter des lames, donc à appliquer <span class="math inline">\(\mathsf X\)</span>, <span class="math inline">\(\mathsf Z_\theta\)</span> ou <span class="math inline">\(\mathsf H\)</span>. La fusion montre que les retards déposés sur une paire de Bell s’additionnent.</li>
+<li><strong>Mesurer</strong> revient aux clics : le montage passif <span class="math inline">\(u,v\)</span> reconnaît <span class="math inline">\(\Psi^+\)</span> et <span class="math inline">\(\Psi^-\)</span>, donc deux états de Bell sur quatre. L’effet ZX calcule la branche sélectionnée.</li>
+<li>La branche <span class="math inline">\(\Psi^-\)</span> annoncée par les détecteurs laisse Bob dans <span class="math inline">\(\mathsf X\mathsf Z|\psi\rangle\)</span> avant correction.</li>
+<li>Plus loin, les spiders à plusieurs entrées décrivent l’interaction contrôlée et prolongent la même réduction jusqu’aux états GHZ.</li>
 </ul>
-<p>Ces règles ont permis de rendre visible la commutation de deux CNOT, d’inverser contrôle et cible par changement de base et de réduire un circuit de préparation GHZ à un unique spider.</p>
-<p>ZX n’ajoute pas une nouvelle dynamique à la mécanique quantique. Il fournit une écriture factorisée de la même algèbre linéaire, conçue pour effectuer certaines simplifications avant que les matrices deviennent gigantesques.</p>
-</section>
-<section id="avant-de-quitter-la-dimension-finie" class="level1">
-<h1>11. Avant de quitter la dimension finie</h1>
-<p>Les neuf premiers carnets ont utilisé des vecteurs, des produits scalaires, des bases, des observables et des unitaires dans des espaces finis. Le cas le plus simple, <span class="math inline">\(\mathbb C^2\)</span>, contient déjà l’essentiel de cette structure.</p>
-<p>L’<a href="../../semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html">annexe sur l’espace de Hilbert de dimension 2</a> rassemble ces objets dans un même dictionnaire et les relie à la sphère de Bloch, aux mesures et aux systèmes physiques à deux états.</p>
-<p>Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html">carnet 10</a> montrera ensuite ce qui subsiste et ce qui doit être reconstruit lorsque les amplitudes deviennent une fonction <span class="math inline">\(x\mapsto\psi(x)\)</span>.</p>
+<p>Le <a href="../../semestre-1/Licence_Mecanique_quantique_I/10-hilbert-dimension-infinie.html">carnet 10</a> quittera maintenant les espaces finis à deux états pour étudier une amplitude qui dépend continûment de la position.</p>
 </section>
 <section id="références" class="level1">
 <h1>Références</h1>
 <ul>
-<li>A. Kissinger et J. van de Wetering, <em>Picturing Quantum Software: An Introduction to the ZX-Calculus and Quantum Compilation</em>, 2024, chapitres 2 et 3.</li>
+<li>C. Cohen-Tannoudji, B. Diu et F. Laloë, <em>Mécanique quantique</em>, tome I.</li>
+<li>N. Lütkenhaus, J. Calsamiglia et K.-A. Suominen, « Bell measurements for teleportation », <em>Physical Review A</em> <strong>59</strong>, 3295 (1999).</li>
+<li>J. Calsamiglia et N. Lütkenhaus, « Maximum efficiency of a linear-optical Bell-state analyzer », <em>Applied Physics B</em> <strong>72</strong>, 67 (2001).</li>
+<li>W. P. Grice, « Arbitrarily complete Bell-state measurement using only linear optical elements », <em>Physical Review A</em> <strong>84</strong>, 042331 (2011).</li>
 <li>B. Coecke et A. Kissinger, <em>Picturing Quantum Processes: A First Course in Quantum Theory and Diagrammatic Reasoning</em>, Cambridge University Press (2017).</li>
 <li>J. van de Wetering, « ZX-calculus for the working quantum computer scientist », arXiv:2012.13966.</li>
-<li>B. Coecke, « Basic ZX-calculus for students and professionals », arXiv:2303.03163.</li>
-<li>M. A. Nielsen et I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, chapitres 1 et 2.</li>
 <li>Adel Bilal, cours d’introduction à la mécanique quantique, ENS-PSL.</li>
 </ul>
 
@@ -1238,8 +1505,8 @@ Z_\pi^{1,1}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/03-ammoniac-deux-etats.html", "L’ammoniac, système à deux états")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/04-synthese-dimension-finie.html", "Mesures et évolution")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/05-produit-tensoriel-systemes-composes.html", "Deux systèmes quantiques")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Intrication et états réduits")}
-                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Le test de Bell")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/06-intrication-etats-reduits.html", "Une paire de Bell au laboratoire")}
+                      ${link("semestre-1/Licence_Mecanique_quantique_I/07-epr-bell.html", "Bell : quand l’expérience tranche")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/08-non-clonage-teleportation.html", "Non-clonage et téléportation")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/09-circuits-calcul-zx.html", "Circuits quantiques et calcul ZX")}
                       ${link("semestre-1/Licence_Mecanique_quantique_I/annexe-hilbert-dimension-2.html", "Annexe — Hilbert de dimension 2")}

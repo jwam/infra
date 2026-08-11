@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">De la source de Bell au diagramme d'état</title>
+  <desc id="desc">À gauche une source de paires de photons pompée par un laser, à droite le résumé diagrammatique avec zéro fil quantique entrant et deux fils sortants.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#46545b"/></marker>
+  </defs>
+  <style>
+    .outer{fill:#fff;stroke:#b9c2c8;stroke-width:2}.panel{fill:#f8fafb;stroke:#d1d9dd;stroke-width:2}
+    .wire{stroke:#1c252b;stroke-width:5;fill:none}.thin{stroke:#59676e;stroke-width:3;fill:none}
+    .green{fill:#4caf68;stroke:#176b31;stroke-width:4}.source{fill:#fff1c9;stroke:#a87000;stroke-width:4}
+    .title{font:700 29px system-ui,sans-serif;fill:#13242d}.head{font:700 22px system-ui,sans-serif;fill:#173746}
+    .label{font:20px system-ui,sans-serif;fill:#25343b}.small{font:18px system-ui,sans-serif;fill:#46545b}
+    .math{font:24px Georgia,serif;fill:#1f2a30}.node{font:700 21px system-ui,sans-serif;fill:#fff}
+  </style>
+  <rect x="10" y="10" width="940" height="580" rx="22" class="outer"/>
+  <text x="480" y="50" text-anchor="middle" class="title">Une source physique, puis son résumé pour le calcul</text>
+  <rect x="35" y="82" width="410" height="455" rx="18" class="panel"/>
+  <text x="62" y="120" class="head">Ce qui se passe au laboratoire</text>
+  <rect x="68" y="210" width="116" height="58" rx="16" fill="#ffd6d6" stroke="#b74141" stroke-width="3"/>
+  <text x="126" y="247" text-anchor="middle" class="label">laser</text>
+  <line x1="184" y1="239" x2="246" y2="239" class="thin" marker-end="url(#arrow)"/>
+  <rect x="255" y="176" width="110" height="126" rx="14" class="source"/>
+  <text x="310" y="222" text-anchor="middle" class="label">cristal</text>
+  <text x="310" y="252" text-anchor="middle" class="small">source</text>
+  <path d="M365 215 C396 192 397 160 416 145" class="wire"/>
+  <path d="M365 263 C396 287 397 319 416 337" class="wire"/>
+  <text x="390" y="134" class="label">photon A</text>
+  <text x="390" y="371" class="label">photon B</text>
+  <text x="240" y="438" text-anchor="middle" class="math">(|HH⟩ + |VV⟩)/√2</text>
+  <text x="240" y="479" text-anchor="middle" class="small">Les détails de la pompe sont réels,</text>
+  <text x="240" y="505" text-anchor="middle" class="small">mais ne sont pas des fils du calcul.</text>
+  <line x1="462" y1="310" x2="500" y2="310" class="thin" marker-end="url(#arrow)"/>
+  <text x="481" y="283" text-anchor="middle" class="small">on retient</text>
+  <rect x="520" y="82" width="405" height="455" rx="18" class="panel"/>
+  <text x="548" y="120" class="head">Ce que le diagramme représente</text>
+  <circle cx="655" cy="308" r="39" class="green"/>
+  <text x="655" y="316" text-anchor="middle" class="node">Z</text>
+  <path d="M694 304 C758 297 788 217 865 202" class="wire"/>
+  <path d="M694 312 C758 319 788 399 865 414" class="wire"/>
+  <text x="780" y="183" class="label">sortie A</text>
+  <text x="780" y="449" class="label">sortie B</text>
+  <text x="655" y="245" text-anchor="middle" class="small">aucun fil quantique entrant</text>
+  <text x="655" y="489" text-anchor="middle" class="math">Z₀⁰˒² : 1 ↦ |HH⟩ + |VV⟩</text>
+  <text x="723" y="520" text-anchor="middle" class="small">0 entrée logique ; 2 photons suivis en sortie</text>
+</svg>

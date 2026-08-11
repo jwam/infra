@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1050" viewBox="0 0 1040 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Les quatre états de Bell dans les bases H V et D A</title>
+  <desc id="desc">Chaque état de Bell est écrit dans la base H V avec un spider vert et dans la base D A avec un spider rouge. Les états de signe moins ajoutent une phase Z locale dans l'autre couleur.</desc>
+  <style>
+    .outer{fill:#fff;stroke:#b9c2c8;stroke-width:2}.headbox{fill:#edf4f6;stroke:#c4d2d8;stroke-width:2}.row{fill:#f8fafb;stroke:#d1d9dd;stroke-width:2}
+    .wire{stroke:#1c252b;stroke-width:4.5;fill:none}.green{fill:#4caf68;stroke:#176b31;stroke-width:3.5}.red{fill:#e4616b;stroke:#8d202b;stroke-width:3.5}.gate{fill:#fff;stroke:#43565e;stroke-width:3}
+    .title{font:700 29px system-ui,sans-serif;fill:#13242d}.head{font:700 22px system-ui,sans-serif;fill:#173746}.state{font:700 25px Georgia,serif;fill:#1f2a30}.label{font:20px system-ui,sans-serif;fill:#25343b}.small{font:18px system-ui,sans-serif;fill:#46545b}.math{font:21px Georgia,serif;fill:#1f2a30}.node{font:700 19px system-ui,sans-serif;fill:#fff}.gateword{font:700 17px system-ui,sans-serif;fill:#33464e}
+  </style>
+  <rect x="10" y="10" width="1020" height="1030" rx="22" class="outer"/>
+  <text x="520" y="50" text-anchor="middle" class="title">Les quatre états de Bell, calculés dans deux bases</text>
+  <rect x="38" y="82" width="464" height="82" rx="14" class="headbox"/><rect x="538" y="82" width="464" height="82" rx="14" class="headbox"/>
+  <text x="270" y="118" text-anchor="middle" class="head">Base H/V : relation verte</text><text x="270" y="145" text-anchor="middle" class="small">les équations de gauche sont les préparations dans H/V</text>
+  <text x="770" y="118" text-anchor="middle" class="head">Base D/A : relation rouge</text><text x="770" y="145" text-anchor="middle" class="small">les équations de droite sont les mêmes états dans D/A</text>
+
+  <rect x="38" y="188" width="964" height="190" rx="16" class="row"/>
+  <text x="62" y="224" class="state">Φ⁺</text><text x="62" y="254" class="small">mêmes polarisation, même phase</text>
+  <circle cx="235" cy="285" r="31" class="green"/><text x="235" y="292" text-anchor="middle" class="node">0</text><path d="M266 280 C312 270 340 245 390 238" class="wire"/><path d="M266 290 C312 300 340 325 390 332" class="wire"/>
+  <text x="65" y="348" class="math">(|HH⟩ + |VV⟩)/√2</text>
+  <circle cx="735" cy="285" r="31" class="red"/><text x="735" y="292" text-anchor="middle" class="node">0</text><path d="M766 280 C812 270 840 245 890 238" class="wire"/><path d="M766 290 C812 300 840 325 890 332" class="wire"/>
+  <text x="564" y="348" class="math">(|DD⟩ + |AA⟩)/√2</text>
+
+  <rect x="38" y="398" width="964" height="190" rx="16" class="row"/>
+  <text x="62" y="434" class="state">Φ⁻</text><text x="62" y="464" class="small">mêmes polarisation, phase opposée</text>
+  <circle cx="235" cy="495" r="31" class="green"/><text x="235" y="502" text-anchor="middle" class="node">π</text><path d="M266 490 C312 480 340 455 390 448" class="wire"/><path d="M266 500 C312 510 340 535 390 542" class="wire"/>
+  <text x="65" y="558" class="math">(|HH⟩ − |VV⟩)/√2</text>
+  <circle cx="706" cy="495" r="31" class="red"/><text x="706" y="502" text-anchor="middle" class="node">0</text><path d="M737 490 C765 485 779 466 800 456" class="wire"/><path d="M737 500 C786 510 817 535 890 542" class="wire"/>
+  <rect x="800" y="435" width="44" height="42" rx="8" class="gate"/><text x="822" y="463" text-anchor="middle" class="gateword">Z</text><line x1="844" y1="456" x2="890" y2="448" class="wire"/>
+  <text x="564" y="558" class="math">(|DA⟩ + |AD⟩)/√2</text>
+
+  <rect x="38" y="608" width="964" height="190" rx="16" class="row"/>
+  <text x="62" y="644" class="state">Ψ⁺</text><text x="62" y="674" class="small">polarisations opposées, même phase</text>
+  <circle cx="203" cy="705" r="31" class="green"/><text x="203" y="712" text-anchor="middle" class="node">0</text><path d="M234 700 C266 690 285 665 320 658" class="wire"/><path d="M234 710 C281 720 320 745 390 752" class="wire"/>
+  <rect x="320" y="637" width="44" height="42" rx="8" class="gate"/><text x="342" y="665" text-anchor="middle" class="gateword">X</text><line x1="364" y1="658" x2="390" y2="658" class="wire"/>
+  <text x="65" y="768" class="math">(|HV⟩ + |VH⟩)/√2</text>
+  <circle cx="735" cy="705" r="31" class="red"/><text x="735" y="712" text-anchor="middle" class="node">π</text><path d="M766 700 C812 690 840 665 890 658" class="wire"/><path d="M766 710 C812 720 840 745 890 752" class="wire"/>
+  <text x="564" y="768" class="math">(|DD⟩ − |AA⟩)/√2</text>
+
+  <rect x="38" y="818" width="964" height="190" rx="16" class="row"/>
+  <text x="62" y="854" class="state">Ψ⁻</text><text x="62" y="884" class="small">polarisations opposées, phase opposée</text>
+  <circle cx="203" cy="915" r="31" class="green"/><text x="203" y="922" text-anchor="middle" class="node">π</text><path d="M234 910 C266 900 285 875 320 868" class="wire"/><path d="M234 920 C281 930 320 955 390 962" class="wire"/>
+  <rect x="320" y="847" width="44" height="42" rx="8" class="gate"/><text x="342" y="875" text-anchor="middle" class="gateword">X</text><line x1="364" y1="868" x2="390" y2="868" class="wire"/>
+  <text x="65" y="978" class="math">(|HV⟩ − |VH⟩)/√2</text>
+  <circle cx="706" cy="915" r="31" class="red"/><text x="706" y="922" text-anchor="middle" class="node">π</text><path d="M737 910 C765 905 779 886 800 876" class="wire"/><path d="M737 920 C786 930 817 955 890 962" class="wire"/>
+  <rect x="800" y="855" width="44" height="42" rx="8" class="gate"/><text x="822" y="883" text-anchor="middle" class="gateword">Z</text><line x1="844" y1="876" x2="890" y2="868" class="wire"/>
+  <text x="564" y="978" class="math">(|AD⟩ − |DA⟩)/√2</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="450" viewBox="0 0 920 450" role="img" aria-labelledby="title desc">
+  <title id="title">Analyseur de Bell photonique d'Alice</title>
+  <desc id="desc">Les photons C et A arrivent simultanément sur un séparateur de faisceau cinquante-cinquante. Chaque sortie est analysée en polarisation H/V. Les signatures Psi moins et Psi plus donnent des motifs de coïncidences différents.</desc>
+  <style>
+    .wire{stroke:#24343b;stroke-width:4;fill:none}.dash{stroke:#687980;stroke-width:3;stroke-dasharray:8 7;fill:none}
+    .box{fill:#f7fafb;stroke:#9babb2;stroke-width:2}.bs{fill:#dfe9ed;stroke:#1e586c;stroke-width:3}
+    .pbs{fill:#fff3d6;stroke:#9a6917;stroke-width:3}.det{fill:#344c59;stroke:#172b35;stroke-width:2}
+    .t{font:22px system-ui,sans-serif;fill:#172b35}.small{font:19px system-ui,sans-serif;fill:#304750}.bold{font:700 22px system-ui,sans-serif;fill:#172b35}
+    .psi{font:700 21px system-ui,sans-serif;fill:#4b2361}.ok{font:700 20px system-ui,sans-serif;fill:#277144}
+  </style>
+  <rect x="10" y="10" width="900" height="430" rx="20" class="box"/>
+  <text x="460" y="47" text-anchor="middle" class="bold">La mesure de Bell d'Alice : interférer C et A, puis lire des coïncidences</text>
+  <line x1="75" y1="145" x2="325" y2="145" class="wire"/>
+  <line x1="75" y1="270" x2="325" y2="270" class="wire"/>
+  <text x="48" y="151" class="bold">C</text><text x="48" y="276" class="bold">A</text>
+  <text x="90" y="121" class="small">polarisation inconnue</text><text x="90" y="300" class="small">photon de la paire AB</text>
+  <rect x="300" y="165" width="90" height="90" rx="7" class="bs" transform="rotate(45 345 210)"/>
+  <text x="345" y="216" text-anchor="middle" class="bold">50/50</text>
+  <text x="345" y="332" text-anchor="middle" class="small">arrivée simultanée</text>
+  <path d="M390 180 L505 110" class="wire"/><path d="M390 240 L505 310" class="wire"/>
+  <text x="445" y="125" class="small">sortie u</text><text x="445" y="337" class="small">sortie v</text>
+  <rect x="505" y="70" width="105" height="80" rx="10" class="pbs"/><rect x="505" y="270" width="105" height="80" rx="10" class="pbs"/>
+  <text x="557" y="115" text-anchor="middle" class="bold">PBS H/V</text><text x="557" y="315" text-anchor="middle" class="bold">PBS H/V</text>
+  <line x1="610" y1="91" x2="715" y2="70" class="wire"/><line x1="610" y1="130" x2="715" y2="150" class="wire"/>
+  <line x1="610" y1="291" x2="715" y2="270" class="wire"/><line x1="610" y1="330" x2="715" y2="350" class="wire"/>
+  <circle cx="738" cy="66" r="22" class="det"/><circle cx="738" cy="154" r="22" class="det"/><circle cx="738" cy="266" r="22" class="det"/><circle cx="738" cy="354" r="22" class="det"/>
+  <text x="778" y="72" class="t">u,H</text><text x="778" y="160" class="t">u,V</text><text x="778" y="272" class="t">v,H</text><text x="778" y="360" class="t">v,V</text>
+  <path d="M810 100 L878 100" class="dash"/><path d="M810 310 L878 310" class="dash"/>
+  <text x="65" y="402" class="psi">Ψ⁻ : un clic dans chaque sortie, polarisations opposées</text>
+  <text x="490" y="402" class="psi">Ψ⁺ : deux clics dans une sortie, H et V</text>
+  <text x="460" y="430" text-anchor="middle" class="ok">Ces deux motifs identifient sans ambiguïté Ψ⁻ et Ψ⁺.</text>
+</svg>
